@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
+import { FeedbackButton } from "./FeedbackButton";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Кабинет" },
@@ -42,14 +43,17 @@ export function Shell({ children }: { children: ReactNode }) {
             );
           })}
         </nav>
-        <div className="md:mt-auto px-5 py-4 border-t border-hairline">
+        <div className="md:mt-auto px-5 py-4 border-t border-hairline space-y-2">
           <p className="text-xs text-muted truncate">{user?.email}</p>
-          <button
-            onClick={logout}
-            className="focus-ring mt-2 text-sm font-medium text-brick hover:underline"
-          >
-            Выйти
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={logout}
+              className="focus-ring text-sm font-medium text-brick hover:underline"
+            >
+              Выйти
+            </button>
+            <FeedbackButton />
+          </div>
         </div>
       </aside>
       <main className="flex-1 px-4 py-6 md:px-10 md:py-10">{children}</main>
