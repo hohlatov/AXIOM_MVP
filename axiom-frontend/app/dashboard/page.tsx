@@ -6,6 +6,7 @@ import { Shell } from "@/components/Shell";
 import { useRequireAuth } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
+import { Onboarding } from "@/components/Onboarding";
 
 type SubjectProgress = { subject: string; subject_label: string; percent: number };
 type Recommendation = { topic: string; reason: string };
@@ -53,6 +54,7 @@ export default function DashboardPage() {
 
   return (
     <Shell>
+      <Onboarding userId={user.id} />
       <h1 className="font-display font-extrabold text-2xl text-ink">
         Привет{user.email ? `, ${user.email.split("@")[0]}` : ""}!
       </h1>

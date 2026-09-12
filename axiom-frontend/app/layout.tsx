@@ -3,8 +3,8 @@ import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "AXIOM — персональный ИИ-репетитор",
-  description: "Подготовка к ОГЭ с персональным ИИ-репетитором",
+  title: "AXIOM — тренажёр для подготовки к ОГЭ",
+  description: "Тренажёр по математике и русскому языку с живой картой навыков для подготовки к ОГЭ",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
