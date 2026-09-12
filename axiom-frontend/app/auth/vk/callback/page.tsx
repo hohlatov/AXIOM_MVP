@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { setAccessToken, setRefreshToken, API_URL } from "@/lib/api";
+import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
 
 function VkCallbackInner() {
@@ -17,8 +18,13 @@ function VkCallbackInner() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (errorParam) setError("VK не подтвердил авторизацию. Попробуйте войти ещё раз.");
-    else if (!code || !state) setError("Отсутствует код авторизации от VK. Попробуйте войти ещё раз.");
+    if (errorParam) {
+      setError("VK не подтвердил авторизацию. Попробуйте войти ещё раз.");
+      track("vk_oauth_failed", { error_code: errorParam });
+    } else if (!code || !state) {
+      setError("Отсутствует код авторизации от VK. Попробуйте войти ещё раз.");
+      track("vk_oauth_failed", { error_code: "missing_code_or_state" });
+    }
   }, [code, state, errorParam]);
 
   async function finish() {
@@ -39,8 +45,10 @@ function VkCallbackInner() {
       const tokens = await res.json();
       setAccessToken(tokens.access_token);
       setRefreshToken(tokens.refresh_token);
+      track("login", { method: "vk" });
       router.replace("/dashboard");
     } catch (err) {
+      track("vk_oauth_failed", { error_code: err instanceof Error ? err.message : "unknown" });
       setError(err instanceof Error ? err.message : "Не удалось войти через VK");
       setSubmitting(false);
     }

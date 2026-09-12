@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth, ApiError } from "@/lib/auth";
 import { apiFetch, API_URL } from "@/lib/api";
+import { track } from "@/lib/analytics";
 import { Button, TextField } from "@/components/ui";
 
 export default function LoginPage() {
@@ -38,6 +39,7 @@ export default function LoginPage() {
       const { authorize_url } = await apiFetch<{ authorize_url: string }>(
         "/api/v1/auth/vk/login"
       );
+      track("vk_oauth_started");
       window.location.href = authorize_url;
     } catch {
       setError("VK ID временно недоступен");

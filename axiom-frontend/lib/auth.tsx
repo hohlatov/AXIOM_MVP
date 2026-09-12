@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch, setAccessToken, setRefreshToken, ApiError } from "./api";
+import { track } from "./analytics";
 
 type User = {
   id: string;
@@ -42,24 +43,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   async function login(email: string, password: string) {
-    const tokens = await apiFetch<{ access_token: string; refresh_token: string }>(
-      "/api/v1/auth/login",
-      { method: "POST", body: JSON.stringify({ email, password }) }
-    );
-    setAccessToken(tokens.access_token);
-    setRefreshToken(tokens.refresh_token);
-    await loadUser();
+    try {
+      const tokens = await apiFetch<{ access_token: string; refresh_token: string }>(
+        "/api/v1/auth/login",
+        { method: "POST", body: JSON.stringify({ email, password }) }
+      );
+      setAccessToken(tokens.access_token);
+      setRefreshToken(tokens.refresh_token);
+      await loadUser();
+      track("login", { method: "email" });
+    } catch (err) {
+      track("login_failed", {
+        method: "email",
+        error_code: err instanceof ApiError ? String(err.status) : "network_error",
+      });
+      throw err;
+    }
   }
 
   async function register(email: string, password: string, grade: number | null, parentalConsent: boolean) {
-    await apiFetch("/api/v1/auth/register", {
-      method: "POST",
-      body: JSON.stringify({ email, password, grade, parental_consent: parentalConsent }),
-    });
+    try {
+      await apiFetch("/api/v1/auth/register", {
+        method: "POST",
+        body: JSON.stringify({ email, password, grade, parental_consent: parentalConsent }),
+      });
+    } catch (err) {
+      track("signup_failed", {
+        method: "email",
+        error_code: err instanceof ApiError ? String(err.status) : "network_error",
+      });
+      throw err;
+    }
+    track("signup", { grade, parental_consent: parentalConsent, method: "email" });
     await login(email, password);
   }
 
   function logout() {
+    track("logout");
     setAccessToken(null);
     setRefreshToken(null);
     setUser(null);

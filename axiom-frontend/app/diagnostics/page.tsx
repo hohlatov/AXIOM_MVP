@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { useRequireAuth } from "@/lib/auth";
 import { apiFetch, ApiError } from "@/lib/api";
+import { track } from "@/lib/analytics";
 import { Button, Notice } from "@/components/ui";
 
 type DiagnosticItem = {
@@ -32,6 +33,31 @@ export default function DiagnosticsPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Для diagnostic_abandoned нужны актуальные значения в cleanup-функции
+  // useEffect с пустыми зависимостями — обычный state там был бы устаревшим
+  // (замыкание на момент монтирования), поэтому дублируем в ref.
+  const stageRef = useRef(stage);
+  stageRef.current = stage;
+  const sessionIdRef = useRef(sessionId);
+  sessionIdRef.current = sessionId;
+  const subjectRef = useRef(subject);
+  subjectRef.current = subject;
+  const answersCountRef = useRef(0);
+  const startedAtRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (stageRef.current === "in-progress") {
+        track("diagnostic_abandoned", {
+          subject: subjectRef.current,
+          diagnostic_session_id: sessionIdRef.current,
+          questions_answered: answersCountRef.current,
+        });
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function start() {
     setBusy(true);
     setError(null);
@@ -40,9 +66,12 @@ export default function DiagnosticsPage() {
         method: "POST",
       });
       setSessionId(res.session_id);
+      answersCountRef.current = 0;
+      startedAtRef.current = Date.now();
       if (res.item.is_final) {
         await finish(res.session_id);
       } else {
+        track("diagnostic_started", { subject, diagnostic_session_id: res.session_id });
         setItem(res.item);
         setStage("in-progress");
       }
@@ -66,6 +95,7 @@ export default function DiagnosticsPage() {
         method: "POST",
         body: JSON.stringify({ session_id: sessionId, item_id: item.item_id, answer: value }),
       });
+      answersCountRef.current += 1;
       setAnswer("");
       if (res.item.is_final) {
         await finish(sessionId);
@@ -83,6 +113,15 @@ export default function DiagnosticsPage() {
     try {
       const res = await apiFetch<ResultOut>(`/api/v1/diagnostics/${sid}/finalize`, {
         method: "POST",
+      });
+      const weakTopics = res.topics.filter((t) => t.weak).map((t) => t.topic);
+      track("diagnostic_completed", {
+        subject: subjectRef.current,
+        diagnostic_session_id: sid,
+        questions_answered: answersCountRef.current,
+        duration_seconds: startedAtRef.current ? Math.round((Date.now() - startedAtRef.current) / 1000) : null,
+        weak_topics: weakTopics,
+        weak_topics_count: weakTopics.length,
       });
       setResult(res);
       setStage("finished");

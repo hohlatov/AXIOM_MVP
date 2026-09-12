@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { useRequireAuth } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
+import { track } from "@/lib/analytics";
 
 type SubjectProgress = { subject: string; subject_label: string; percent: number };
 type Recommendation = { topic: string; reason: string };
@@ -28,6 +29,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (!user) return;
+    track("dashboard_viewed");
     apiFetch<DashboardSummary>("/api/v1/dashboard/summary")
       .then(setSummary)
       .finally(() => setLoading(false));
@@ -172,6 +174,7 @@ export default function DashboardPage() {
                     </div>
                     <Link
                       href="/trainer"
+                      onClick={() => track("recommendation_clicked", { topic: r.topic, reason: r.reason })}
                       className="focus-ring text-sm font-medium text-indigo hover:underline"
                     >
                       Тренировать

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { useRequireAuth } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
+import { track } from "@/lib/analytics";
 import { Notice } from "@/components/ui";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -24,6 +25,14 @@ export default function AssistantPage() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  useEffect(() => {
+    if (!user) return;
+    // "при реальной отрисовке страницы" (см. analytics-spec.md), не при клике
+    // по ссылке в меню — поэтому событие здесь, а не в Shell/навигации.
+    track("AI_opened", { subject, entry_point: document.referrer ? "nav" : "direct_url" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
 
   function startNewChat(newSubject: "math" | "russian") {
     setSubject(newSubject);
@@ -48,8 +57,19 @@ export default function AssistantPage() {
       });
       setSessionId(res.session_id);
       setMessages((prev) => [...prev, { role: "assistant", content: res.answer }]);
+      track("AI_message", {
+        chat_session_id: res.session_id,
+        subject,
+        message_length: text.length,
+        response_length: res.answer.length,
+        // AI_SERVICE_MOCK=true пока не подключён реальный сервис — обязательно
+        // фиксируем это, иначе после подключения нельзя отличить старые
+        // фиктивные сессии от новых в ретроспективном анализе.
+        is_mock: true,
+      });
     } catch {
       setError("Не удалось получить ответ. Попробуйте ещё раз.");
+      track("AI_message_failed", { subject, error_code: "request_failed" });
     } finally {
       setSending(false);
     }

@@ -130,6 +130,28 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: AsyncSession
     return user
 
 
+oauth2_scheme_optional = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
+
+
+async def get_current_user_optional(
+    token: str | None = Depends(oauth2_scheme_optional), db: AsyncSession = Depends(get_db)
+) -> User | None:
+    """Как get_current_user, но не требует авторизации — для эндпоинтов вроде
+    /events, которые обязаны принимать события и до логина (signup_failed,
+    login_failed), но должны безопасно проставлять user_id, когда токен есть,
+    а не доверять user_id, присланному клиентом в теле запроса."""
+    if not token:
+        return None
+    try:
+        payload = decode_token(token)
+        if payload.get("type") != "access":
+            return None
+        user_id = uuid.UUID(payload["sub"])
+    except (JWTError, ValueError, KeyError):
+        return None
+    return await db.get(User, user_id)
+
+
 @router.get("/me", response_model=UserOut)
 async def read_current_user(user: User = Depends(get_current_user)):
     return user

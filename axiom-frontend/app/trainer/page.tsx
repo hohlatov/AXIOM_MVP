@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { useRequireAuth } from "@/lib/auth";
 import { apiFetch, ApiError } from "@/lib/api";
+import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
 
 type Task = {
@@ -27,6 +28,7 @@ export default function TrainerPage() {
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const taskStartedAtRef = useRef<number | null>(null);
 
   async function loadNext() {
     setLoading(true);
@@ -36,6 +38,8 @@ export default function TrainerPage() {
     try {
       const t = await apiFetch<Task>(`/api/v1/trainer/next-task?subject=${subject}`);
       setTask(t);
+      taskStartedAtRef.current = Date.now();
+      track("task_started", { subject: t.subject, topic: t.topic, task_id: t.id, difficulty: t.difficulty });
     } catch (err) {
       setError(
         err instanceof ApiError && err.status === 404
@@ -68,6 +72,17 @@ export default function TrainerPage() {
         method: "POST",
         body: JSON.stringify({ task_id: task.id, answer: value }),
       });
+      const timeToAnswerSeconds = taskStartedAtRef.current
+        ? Math.round((Date.now() - taskStartedAtRef.current) / 1000)
+        : null;
+      const eventProps = {
+        task_id: task.id,
+        subject: task.subject,
+        topic: task.topic,
+        difficulty: task.difficulty,
+        time_to_answer_seconds: timeToAnswerSeconds,
+      };
+      track(r.is_correct ? "task_completed" : "task_failed", eventProps);
       setResult(r);
     } catch {
       setError("Не удалось проверить ответ");

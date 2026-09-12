@@ -7,6 +7,7 @@ from app.api.v1.auth import router as auth_router
 from app.api.v1.assistant import router as assistant_router
 from app.api.v1.dashboard import router as dashboard_router
 from app.api.v1.diagnostics import router as diagnostics_router
+from app.api.v1.events import router as events_router
 from app.api.v1.feedback import router as feedback_router
 from app.api.v1.trainer import router as trainer_router
 from app.core.config import settings
@@ -27,6 +28,7 @@ app.include_router(auth_router, prefix="/api/v1")
 app.include_router(assistant_router, prefix="/api/v1")
 app.include_router(dashboard_router, prefix="/api/v1")
 app.include_router(diagnostics_router, prefix="/api/v1")
+app.include_router(events_router, prefix="/api/v1")
 app.include_router(feedback_router, prefix="/api/v1")
 app.include_router(trainer_router, prefix="/api/v1")
 

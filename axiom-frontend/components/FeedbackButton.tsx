@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { apiFetch } from "@/lib/api";
+import { track } from "@/lib/analytics";
 import { Button } from "./ui";
 
 /** Канал обратной связи (P1, docs/roadmap/90-day-plan.md) — доступен из любого
- * защищённого экрана через Shell. Единственный явный сигнал от первых
- * пользователей, пока не подключена событийная аналитика. */
+ * защищённого экрана через Shell. Качественный сигнал (текст сообщения) —
+ * в дополнение к количественной событийной аналитике, не вместо неё. */
 export function FeedbackButton() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -29,6 +30,7 @@ export function FeedbackButton() {
         method: "POST",
         body: JSON.stringify({ message: message.trim(), page: pathname ?? undefined }),
       });
+      track("feedback_submitted", { page: pathname, message_length: message.trim().length });
       setStatus("sent");
     } catch {
       setStatus("error");
