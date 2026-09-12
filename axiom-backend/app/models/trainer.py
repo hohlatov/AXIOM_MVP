@@ -26,7 +26,10 @@ class TaskAttempt(Base):
     __tablename__ = "task_attempts"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    # task_id намеренно без ondelete — trainer_tasks это контент, а не персональные
+    # данные, удаление пользователя не должно её касаться (и удаление задания —
+    # отдельный, не 152-ФЗ, вопрос, не в объёме этой миграции).
     task_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("trainer_tasks.id"), index=True)
     submitted_answer: Mapped[str] = mapped_column(String(255))
     is_correct: Mapped[bool] = mapped_column(Boolean)

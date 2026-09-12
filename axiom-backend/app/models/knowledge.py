@@ -21,7 +21,7 @@ class KnowledgeState(Base):
     __table_args__ = (UniqueConstraint("user_id", "subject", "topic", name="uq_knowledge_state_user_subject_topic"),)
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True)
     subject: Mapped[str] = mapped_column(String(32))
     topic: Mapped[str] = mapped_column(String(128))
     ability_score: Mapped[float] = mapped_column(Float)  # EWMA, 0.0-1.0

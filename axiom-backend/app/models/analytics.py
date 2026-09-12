@@ -24,7 +24,16 @@ class AnalyticsEvent(Base):
     # пользователь аутентифицирован; user_id заполняется из JWT, если он валиден
     # (см. get_current_user_optional), а не из тела запроса — клиенту нельзя доверять
     # чужой user_id.
-    user_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True, index=True)
+    #
+    # ondelete=SET NULL (не CASCADE, в отличие от остальных FK на users): при удалении
+    # аккаунта агрегатная статистика (воронки, счётчики событий) остаётся — теряется
+    # только привязка к конкретному человеку, а не сам факт события. В отличие от
+    # чатов/диагностики/фидбека это не персональный контент, который нужно стирать
+    # целиком, — событие само по себе анонимно полезно (например, для funnel-анализа)
+    # и без user_id.
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     event_name: Mapped[str] = mapped_column(String(64))
     properties: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)
     session_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
