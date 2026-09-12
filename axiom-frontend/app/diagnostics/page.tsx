@@ -35,15 +35,21 @@ export default function DiagnosticsPage() {
 
   // Для diagnostic_abandoned нужны актуальные значения в cleanup-функции
   // useEffect с пустыми зависимостями — обычный state там был бы устаревшим
-  // (замыкание на момент монтирования), поэтому дублируем в ref.
+  // (замыкание на момент монтирования), поэтому дублируем в ref. Сама
+  // синхронизация — в отдельном эффекте (после коммита), а не прямым
+  // присваиванием в теле компонента: рефы нельзя трогать во время рендера
+  // (react-hooks/refs).
   const stageRef = useRef(stage);
-  stageRef.current = stage;
   const sessionIdRef = useRef(sessionId);
-  sessionIdRef.current = sessionId;
   const subjectRef = useRef(subject);
-  subjectRef.current = subject;
   const answersCountRef = useRef(0);
   const startedAtRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    stageRef.current = stage;
+    sessionIdRef.current = sessionId;
+    subjectRef.current = subject;
+  }, [stage, sessionId, subject]);
 
   useEffect(() => {
     return () => {
@@ -55,7 +61,6 @@ export default function DiagnosticsPage() {
         });
       }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function start() {
