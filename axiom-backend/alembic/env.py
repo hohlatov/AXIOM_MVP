@@ -13,6 +13,7 @@ from app.models.assistant import ChatSession, ChatMessage  # noqa: F401
 from app.models.knowledge import KnowledgeState  # noqa: F401
 from app.models.feedback import Feedback  # noqa: F401
 from app.models.analytics import AnalyticsEvent  # noqa: F401
+from app.models.progress import Mistake, XpEvent  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:

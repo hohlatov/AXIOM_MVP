@@ -98,7 +98,8 @@ async def test_skill_map_shows_unattempted_topic(client, auth_headers):
     )
     assert resp.status_code == 200
     body = resp.json()
-    assert body == [{"topic": "Тест", "ability_score": None, "attempts_count": 0}]
+    assert body == [{"topic": "Тест", "ability_score": None, "attempts_count": 0,
+                          "state": "not_started", "review_due": False}]
 
 
 async def test_skill_map_updates_via_ewma_after_attempts(client, auth_headers):
@@ -233,4 +234,5 @@ async def test_skill_map_isolated_per_user(client, auth_headers):
     other_map = (
         await client.get("/api/v1/trainer/skill-map", params={"subject": "math"}, headers=other_headers)
     ).json()
-    assert other_map == [{"topic": "Тест", "ability_score": None, "attempts_count": 0}]
+    assert other_map == [{"topic": "Тест", "ability_score": None, "attempts_count": 0,
+                          "state": "not_started", "review_due": False}]

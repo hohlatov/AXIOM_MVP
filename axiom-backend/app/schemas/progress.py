@@ -1,0 +1,39 @@
+import uuid
+from datetime import datetime
+
+from pydantic import BaseModel, Field
+
+from app.schemas.trainer import TrainerTaskOut
+
+
+class ProgressOut(BaseModel):
+    level: int
+    xp_total: int
+    xp_into_level: int
+    xp_for_next_level: int
+    open_mistakes: int
+    timezone: str
+
+
+class ProgressSettingsIn(BaseModel):
+    timezone: str | None = Field(default=None, max_length=64)
+
+
+class MistakeOut(BaseModel):
+    id: uuid.UUID
+    task_id: uuid.UUID
+    subject: str
+    topic: str
+    status: str  # "open" | "reviewed" | "fixed"
+    question: str
+    submitted_answer: str
+    created_at: datetime
+    reviewed_at: datetime | None
+    fixed_at: datetime | None
+
+
+class MistakeReviewOut(BaseModel):
+    mistake: MistakeOut
+    correct_answer: str
+    explanation: str
+    analog_task: TrainerTaskOut | None  # None — в теме нет других заданий

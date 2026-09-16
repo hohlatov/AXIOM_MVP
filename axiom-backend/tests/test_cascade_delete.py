@@ -15,6 +15,7 @@ from app.models.assistant import ChatMessage, ChatSession
 from app.models.diagnostics import DiagnosticAnswer, DiagnosticSession
 from app.models.feedback import Feedback
 from app.models.knowledge import KnowledgeState
+from app.models.progress import Mistake, XpEvent
 from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
 
@@ -38,8 +39,13 @@ async def test_deleting_user_cascades_through_all_personal_data():
         db.add(DiagnosticAnswer(session_id=diag_session.id, item_id="mock-1", answer="4"))
 
         task = (await db.scalars(select(TrainerTask).limit(1))).first()
-        db.add(TaskAttempt(id=uuid.uuid4(), user_id=user_id, task_id=task.id,
-                            submitted_answer="4", is_correct=True))
+        attempt = TaskAttempt(id=uuid.uuid4(), user_id=user_id, task_id=task.id,
+                              submitted_answer="4", is_correct=True)
+        db.add(attempt)
+        await db.flush()
+        db.add(XpEvent(user_id=user_id, amount=15, reason="correct_answer", attempt_id=attempt.id))
+        db.add(Mistake(user_id=user_id, task_id=task.id, subject="math", topic=task.topic, status="open",
+                       submitted_answer="5", attempt_id=attempt.id))
         db.add(KnowledgeState(user_id=user_id, subject="math", topic=task.topic, ability_score=1.0, attempts_count=1))
         db.add(Feedback(user_id=user_id, message="тест"))
         event = AnalyticsEvent(
@@ -65,6 +71,8 @@ async def test_deleting_user_cascades_through_all_personal_data():
         assert await db.scalar(select(TaskAttempt).where(TaskAttempt.user_id == user_id)) is None
         assert await db.scalar(select(KnowledgeState).where(KnowledgeState.user_id == user_id)) is None
         assert await db.scalar(select(Feedback).where(Feedback.user_id == user_id)) is None
+        assert await db.scalar(select(XpEvent).where(XpEvent.user_id == user_id)) is None
+        assert await db.scalar(select(Mistake).where(Mistake.user_id == user_id)) is None
 
         # analytics_events — SET NULL, не CASCADE: событие остаётся для агрегатной
         # статистики, но привязка к удалённому человеку пропадает.
