@@ -17,10 +17,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
 from app.api.v1.progress import record_attempt_progress, state_of, topic_stats, xp_total
+from app.api.v1.sessions import pending_block
 from app.core import progress as rules
 from app.core.answer_check import answers_match
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
+from app.models.session import LearningSession
 from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
 from app.schemas.trainer import SkillMapTopic, SubmitAnswer, SubmitResult, TrainerTaskOut
@@ -120,6 +122,16 @@ async def submit_answer(
     if not task:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Задание не найдено")
 
+    session = None
+    if payload.session_id:
+        session = await db.get(LearningSession, payload.session_id)
+        if not session or session.user_id != user.id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Сессия не найдена")
+        if session.status != "active":
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Сессия уже завершена")
+        if session.subject != task.subject:
+            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Задание другого предмета")
+
     is_correct = answers_match(payload.answer, task.correct_answer)
     now = datetime.now(timezone.utc)
     level_before = rules.level_for_xp(await xp_total(db, user.id)).level
@@ -130,6 +142,8 @@ async def submit_answer(
         task_id=task.id,
         submitted_answer=payload.answer,
         is_correct=is_correct,
+        session_id=session.id if session else None,
+        session_block=pending_block(session, task.id) if session else None,
     )
     db.add(attempt)
     ks = await _knowledge_state(db, user, task)

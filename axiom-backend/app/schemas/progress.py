@@ -17,6 +17,7 @@ class ProgressOut(BaseModel):
 
 class ProgressSettingsIn(BaseModel):
     timezone: str | None = Field(default=None, max_length=64)
+    rhythm_goal: int | None = None  # 2 | 3 | 4 сессии в неделю; новая цель — со следующего понедельника
 
 
 class MistakeOut(BaseModel):

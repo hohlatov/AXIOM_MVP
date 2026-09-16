@@ -194,6 +194,12 @@ async def update_progress_settings(
         if not rules.is_valid_timezone(payload.timezone):
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Неизвестный часовой пояс")
         user.timezone = payload.timezone
+    if payload.rhythm_goal is not None:
+        # импорт внутри функции: rhythm.py → models.session, а progress.py импортируется
+        # из sessions.py — на уровне модуля это дало бы циклический импорт
+        from app.api.v1.rhythm import set_rhythm_goal
+
+        await set_rhythm_goal(db, user, payload.rhythm_goal, datetime.now(timezone.utc))
     await db.commit()
     return await _progress_out(db, user)
 
