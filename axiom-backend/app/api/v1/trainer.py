@@ -146,6 +146,10 @@ async def submit_answer(
         session_block=pending_block(session, task.id) if session else None,
     )
     db.add(attempt)
+    if session and attempt.session_block:
+        # Выданное задание отвечено: повторная попытка («Ещё раз») остаётся в сессии
+        # (активное время), но не засчитывается в блок второй раз.
+        session.plan = {**session.plan, "pending": None}
     ks = await _knowledge_state(db, user, task)
     ks_before = KnowledgeState(ability_score=ks.ability_score, attempts_count=ks.attempts_count) if ks else None
     progress = await record_attempt_progress(db, user, task, attempt, ks_before, now)

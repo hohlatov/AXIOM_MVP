@@ -7,9 +7,11 @@ import { useAuth } from "@/lib/auth";
 import { FeedbackButton } from "./FeedbackButton";
 
 const NAV_ITEMS = [
-  { href: "/dashboard", label: "Кабинет" },
+  { href: "/dashboard", label: "Сегодня" },
+  { href: "/session", label: "Сессия" },
+  { href: "/mistakes", label: "Ошибки" },
+  { href: "/trainer", label: "Практика" },
   { href: "/diagnostics", label: "Диагностика" },
-  { href: "/trainer", label: "Тренажёр" },
   { href: "/assistant", label: "Ассистент" },
 ];
 

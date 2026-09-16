@@ -15,6 +15,10 @@ from datetime import date, datetime, timedelta
 DEFAULT_GOAL = 3
 ALLOWED_GOALS = (2, 3, 4)
 MIN_COUNTED_ACTIVE_SECONDS = 20 * 60
+# Нижняя граница для пути «пройден весь план»: без неё план из ~10 заданий можно
+# «пройти» случайными ответами за минуту и получить засчитанную сессию (найдено
+# на проверке в рабочем режиме, W0 шаг 3). 10 заданий реально решить не быстрее ~8 минут.
+MIN_PLAN_ACTIVE_SECONDS = 8 * 60
 SHIELD_EVERY_WEEKS = 4
 MAX_SHIELDS = 2
 PAUSE_DAYS_PER_QUARTER = 14
@@ -37,9 +41,11 @@ def goal_for_week(changes: list[tuple[date, int]], monday: date) -> int:
 
 def is_counted(active_seconds: int, blocks_completed: bool) -> bool:
     """Сессия засчитывается в ритм: ≥ 20 минут активной работы или пройдены все
-    блоки плана (разминка, фокус, работа над ошибками). Лимит «1 в день» —
-    отдельно, на уровне БД (частичный уникальный индекс)."""
-    return active_seconds >= MIN_COUNTED_ACTIVE_SECONDS or blocks_completed
+    блоки плана (разминка, фокус, работа над ошибками) не быстрее чем за 8 минут.
+    Лимит «1 в день» — отдельно, на уровне БД (частичный уникальный индекс)."""
+    if active_seconds >= MIN_COUNTED_ACTIVE_SECONDS:
+        return True
+    return blocks_completed and active_seconds >= MIN_PLAN_ACTIVE_SECONDS
 
 
 @dataclass(frozen=True)

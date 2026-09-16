@@ -114,6 +114,24 @@ async def test_focus_is_chosen_then_tasks_are_served_and_blocks_recorded(client,
     assert after["task"]["id"] != step["task"]["id"]
 
 
+async def test_retry_of_same_task_is_not_counted_twice(client, auth_headers):
+    headers, _ = auth_headers
+    answers = await _answers()
+    session = await _start(client, headers)
+    await _next(client, headers, session["id"])
+    await client.post(f"/api/v1/sessions/{session['id']}/focus", headers=headers, json={"topic": "Тест"})
+    step = await _next(client, headers, session["id"])
+    task_id = step["task"]["id"]
+
+    await _answer(client, headers, session["id"], task_id, "999")
+    retry = await _answer(client, headers, session["id"], task_id, answers[task_id])
+    assert retry["is_correct"] is True and retry["xp_awarded"] == 10  # без бонуса первой попытки
+
+    after = await _next(client, headers, session["id"])
+    assert after["progress"]["focus"]["done"] == 1
+    assert after["task"]["id"] != task_id
+
+
 async def test_focus_switches_to_next_topic_when_bank_runs_out(client, auth_headers):
     headers, _ = auth_headers
     session, blocks, done = await _run_whole_session(client, headers)
@@ -140,9 +158,30 @@ async def test_wrong_answers_lead_to_fix_block(client, auth_headers):
     assert step["progress"]["fix"] == {"done": 0, "target": 0}
 
 
+async def _spread_session_attempts(session_id, minutes):
+    """Растягивает уже сделанные попытки сессии на `minutes` минут назад от текущего
+    момента — вместо реального ожидания в тесте."""
+    async with AsyncSessionLocal() as db:
+        attempts = (await db.scalars(select(TaskAttempt).where(TaskAttempt.session_id == session_id)
+                                     .order_by(TaskAttempt.created_at))).all()
+        now = datetime.now(timezone.utc)
+        step = minutes / max(len(attempts) - 1, 1)
+        for i, attempt in enumerate(attempts):
+            attempt.created_at = now - timedelta(minutes=minutes - i * step)
+        await db.commit()
+
+
+async def test_plan_rushed_in_seconds_is_not_counted(client, auth_headers):
+    headers, _ = auth_headers
+    session, _, _ = await _run_whole_session(client, headers)
+    summary = (await client.post(f"/api/v1/sessions/{session['id']}/finish", headers=headers)).json()
+    assert summary["counted"] is False and summary["not_counted_reason"] == "too_short"
+
+
 async def test_completed_plan_is_counted_once_per_day(client, auth_headers):
     headers, _ = auth_headers
     session, _, _ = await _run_whole_session(client, headers)
+    await _spread_session_attempts(session["id"], minutes=9)  # 4 попытки с шагом 3 мин — паузы не урезаются
     summary = (await client.post(f"/api/v1/sessions/{session['id']}/finish", headers=headers)).json()
     assert summary["counted"] is True and summary["not_counted_reason"] is None
     assert summary["tasks_answered"] == 4 and summary["correct_answers"] == 4

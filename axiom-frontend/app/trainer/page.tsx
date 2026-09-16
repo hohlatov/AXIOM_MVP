@@ -6,18 +6,7 @@ import { useRequireAuth } from "@/lib/auth";
 import { apiFetch, ApiError } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
-
-type Task = {
-  id: string;
-  subject: string;
-  topic: string;
-  difficulty: number;
-  question: string;
-  options: string[] | null;
-};
-type SubmitResult = { is_correct: boolean; correct_answer: string; explanation: string };
-
-const SUBJECT_LABELS: Record<string, string> = { math: "Математика", russian: "Русский язык" };
+import { SUBJECT_LABELS, SubmitResult, Task } from "@/lib/progress";
 
 export default function TrainerPage() {
   const { user, loading: authLoading } = useRequireAuth();
@@ -28,6 +17,7 @@ export default function TrainerPage() {
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showSolution, setShowSolution] = useState(false);
   const taskStartedAtRef = useRef<number | null>(null);
 
   async function loadNext() {
@@ -35,6 +25,7 @@ export default function TrainerPage() {
     setResult(null);
     setAnswer("");
     setError(null);
+    setShowSolution(false);
     try {
       const t = await apiFetch<Task>(`/api/v1/trainer/next-task?subject=${subject}`);
       setTask(t);
@@ -61,7 +52,7 @@ export default function TrainerPage() {
   async function handleSubmit(chosenAnswer?: string) {
     const value = chosenAnswer ?? answer;
     if (!value.trim()) {
-      setError("Введите ответ перед проверкой");
+      setError("Введи ответ перед проверкой");
       return;
     }
     if (!task) return;
@@ -85,7 +76,7 @@ export default function TrainerPage() {
       track(r.is_correct ? "task_completed" : "task_failed", eventProps);
       setResult(r);
     } catch {
-      setError("Не удалось проверить ответ");
+      setError("Не получилось проверить ответ. Проверь соединение и попробуй ещё раз.");
     } finally {
       setSubmitting(false);
     }
@@ -96,7 +87,10 @@ export default function TrainerPage() {
   return (
     <Shell>
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <h1 className="font-display font-extrabold text-2xl text-ink">Тренажёр</h1>
+        <div>
+          <h1 className="font-display font-extrabold text-2xl text-ink">Свободная практика</h1>
+          <p className="mt-1 text-sm text-muted">Задания без плана. XP и журнал ошибок работают, в ритм недели не засчитывается.</p>
+        </div>
         <div className="flex gap-1 rounded-lg border border-hairline bg-card p-1">
           {(["math", "russian"] as const).map((s) => (
             <button
@@ -145,7 +139,7 @@ export default function TrainerPage() {
                       value={answer}
                       onChange={(e) => setAnswer(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
-                      placeholder="Ваш ответ"
+                      placeholder="Твой ответ"
                       className="focus-ring flex-1 rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm text-ink"
                     />
                     <Button onClick={() => handleSubmit()} disabled={submitting}>
@@ -157,17 +151,46 @@ export default function TrainerPage() {
               </div>
             ) : (
               <div className="mt-5">
-                <div
-                  className={`rounded-lg px-4 py-3 text-sm font-medium ${
-                    result.is_correct ? "bg-teal-soft text-teal" : "bg-brick-soft text-brick"
-                  }`}
-                >
-                  {result.is_correct ? "Верно!" : `Неверно. Правильный ответ: ${result.correct_answer}`}
+                {result.is_correct ? (
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg bg-teal-soft px-4 py-3 text-sm">
+                    <span className="font-medium text-teal">Верно</span>
+                    {result.xp_awarded > 0 && <span className="font-mono text-teal">+{result.xp_awarded} XP</span>}
+                  </div>
+                ) : (
+                  <div className="rounded-lg bg-paper px-4 py-3 text-sm text-ink">
+                    Не сошлось. Ошибка записана в журнал — к ней можно вернуться.
+                  </div>
+                )}
+                {result.is_correct && result.mistakes_fixed > 0 && (
+                  <p className="mt-3 text-sm text-ink">Старая ошибка по этой теме исправлена.</p>
+                )}
+                {(result.is_correct || showSolution) && (
+                  <div className="mt-3 space-y-1 text-sm">
+                    {!result.is_correct && (
+                      <p className="text-ink">
+                        Ответ: <span className="font-mono font-semibold">{result.correct_answer}</span>
+                      </p>
+                    )}
+                    <p className="text-ink leading-relaxed">{result.explanation}</p>
+                  </div>
+                )}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {!result.is_correct && !showSolution && (
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        setShowSolution(true);
+                        if (result.mistake_id) {
+                          track("mistake_review_opened", { task_id: task.id, topic: task.topic, source: "trainer" });
+                          apiFetch(`/api/v1/mistakes/${result.mistake_id}/review`, { method: "POST" }).catch(() => {});
+                        }
+                      }}
+                    >
+                      Показать решение
+                    </Button>
+                  )}
+                  <Button onClick={loadNext}>Следующее задание</Button>
                 </div>
-                <p className="mt-3 text-sm text-ink leading-relaxed">{result.explanation}</p>
-                <Button onClick={loadNext} className="mt-4">
-                  Следующее задание
-                </Button>
               </div>
             )}
           </div>

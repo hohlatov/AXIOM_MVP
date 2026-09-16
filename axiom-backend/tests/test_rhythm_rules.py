@@ -28,8 +28,9 @@ def test_goal_history_applies_by_week():
 
 def test_is_counted():
     assert rules.is_counted(20 * 60, False)
-    assert rules.is_counted(5 * 60, True)
+    assert rules.is_counted(8 * 60, True)
     assert not rules.is_counted(19 * 60, False)
+    assert not rules.is_counted(60, True)  # весь план «пройден» за минуту — не засчитываем
 
 
 def test_streak_grows_and_current_week_counts_only_when_met():

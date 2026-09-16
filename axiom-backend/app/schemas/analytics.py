@@ -27,6 +27,13 @@ ALLOWED_EVENTS: set[str] = {
     # Диагностика фронтенда
     "client_error_shown",
     "grade_content_mismatch_shown",
+    # Геймификация W0 (docs/product/user-scenarios, события из сценариев S01–S04, S10, N01)
+    "session_started", "session_focus_changed", "session_completed", "session_abandoned",
+    "content_exhausted", "session_summary_viewed",
+    "mistake_retry", "mistake_review_opened", "task_content_reported",
+    "struggle_detected", "struggle_option_selected",
+    "rhythm_goal_changed", "rhythm_pause_set",
+    "level_up",
     # Заготовки на будущее — фичи ещё нет, но схема закреплена заранее
     # (см. analytics-spec.md §3), чтобы её не забыли при реализации.
     "onboarding_completed", "hint_used",
