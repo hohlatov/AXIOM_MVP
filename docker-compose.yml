@@ -41,7 +41,10 @@ services:
       - "8000:8000"
     volumes:
       - ./axiom-backend:/app
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    # Миграции и сид — здесь же, а не только в entrypoint.sh: этот `command`
+    # перекрывает CMD образа, поэтому dev-стек поднимался со старой схемой БД и
+    # падал после первой же новой миграции (найдено 18.09.2026 на миграциях W0).
+    command: sh -c "alembic upgrade head && python -m app.seed_tasks && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
 
   # Заглушка. Здесь будет сервис Валентины (RAG-ассистент + диагностика),
   # контракт см. в docs/ai-service-contract.md. Пока backend читает
