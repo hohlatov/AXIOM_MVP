@@ -47,7 +47,8 @@ class FocusIn(BaseModel):
 
 
 class NextTaskOut(BaseModel):
-    # "warmup" | "choose_focus" | "focus" | "fix" | "done"
+    # "warmup" | "focus" | "fix" | "done" — тема фокуса выбирается сервером при старте,
+    # отдельного шага выбора нет (упрощение 19.09.2026)
     block: str
     task: TrainerTaskOut | None
     # тема фокуса закончилась в банке — система перешла на соседнюю (сигнал контент-команде)
@@ -70,18 +71,14 @@ class PauseOut(BaseModel):
 
 class RhythmOut(BaseModel):
     goal: int
-    next_week_goal: int
     week_start: date
     done_this_week: int
     days: list[DayOut]
     current_streak: int
     best_streak: int
-    shields: int
     last_week_met: bool | None
-    shield_used_last_week: bool
     streak_ended_last_week: bool
     paused_now: bool
-    pause_days_left_this_quarter: int
     pauses: list[PauseOut]  # текущие и будущие
     earliest_pause_start: date
 

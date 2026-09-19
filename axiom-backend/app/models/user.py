@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import String, DateTime, func
+from sqlalchemy import DateTime, Integer, String, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -21,4 +21,7 @@ class User(Base):
     # IANA-пояс ученика: граница «дня» для дневного лимита XP и недели ритма.
     # В РФ 11 часовых поясов — считать всех по Москве нельзя.
     timezone: Mapped[str] = mapped_column(String(64), default="Europe/Moscow", server_default="Europe/Moscow")
+    # Цель ритма: 2, 3 или 4 сессии в неделю. Действует сразу — истории изменений нет
+    # (убрана 19.09.2026 вместе со щитами: правило должно объясняться одной фразой).
+    rhythm_goal: Mapped[int] = mapped_column(Integer, default=3, server_default="3")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

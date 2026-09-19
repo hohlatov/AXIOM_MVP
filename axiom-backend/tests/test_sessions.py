@@ -62,9 +62,6 @@ async def _run_whole_session(client, headers, correct=True):
     session = await _start(client, headers)
     blocks = []
     step = await _next(client, headers, session["id"])
-    if step["block"] == "choose_focus":
-        await client.post(f"/api/v1/sessions/{session['id']}/focus", headers=headers, json={"topic": "Тест"})
-        step = await _next(client, headers, session["id"])
     while step["block"] != "done":
         blocks.append(step["block"])
         task_id = step["task"]["id"]
@@ -80,6 +77,8 @@ async def test_start_new_session_and_resume(client, auth_headers):
     assert session["warmup_topics"] == []  # новичку нечего повторять
     assert {o["topic"] for o in session["focus_options"]} == {"Тест", EXTRA_TOPIC}
     assert all(o["state"] == "not_started" and o["reason"] for o in session["focus_options"])
+    # тема фокуса выбрана сразу — отдельного шага выбора нет
+    assert session["focus_topic"] == session["focus_options"][0]["topic"]
 
     again = await _start(client, headers)
     assert again["id"] == session["id"] and again["resumed"] is True
@@ -93,12 +92,12 @@ async def test_sessions_are_math_only_on_w0(client, auth_headers):
     assert resp.status_code == 422
 
 
-async def test_focus_is_chosen_then_tasks_are_served_and_blocks_recorded(client, auth_headers):
+async def test_tasks_are_served_immediately_and_topic_can_be_changed(client, auth_headers):
     headers, _ = auth_headers
     answers = await _answers()
     session = await _start(client, headers)
     step = await _next(client, headers, session["id"])
-    assert step["block"] == "choose_focus" and step["task"] is None
+    assert step["block"] == "focus" and step["task"] is not None  # первое задание сразу
 
     chosen = await client.post(f"/api/v1/sessions/{session['id']}/focus", headers=headers, json={"topic": "Тест"})
     assert chosen.json()["focus_topic"] == "Тест"
@@ -118,7 +117,6 @@ async def test_retry_of_same_task_is_not_counted_twice(client, auth_headers):
     headers, _ = auth_headers
     answers = await _answers()
     session = await _start(client, headers)
-    await _next(client, headers, session["id"])
     await client.post(f"/api/v1/sessions/{session['id']}/focus", headers=headers, json={"topic": "Тест"})
     step = await _next(client, headers, session["id"])
     task_id = step["task"]["id"]
@@ -143,7 +141,6 @@ async def test_wrong_answers_lead_to_fix_block(client, auth_headers):
     headers, _ = auth_headers
     answers = await _answers()
     session = await _start(client, headers)
-    await _next(client, headers, session["id"])
     await client.post(f"/api/v1/sessions/{session['id']}/focus", headers=headers, json={"topic": "Тест"})
 
     # ошибка в первом задании темы «Тест», остальные три — верно, но без второго
@@ -220,7 +217,6 @@ async def test_short_session_is_not_counted(client, auth_headers):
     headers, _ = auth_headers
     answers = await _answers()
     session = await _start(client, headers)
-    await _next(client, headers, session["id"])
     await client.post(f"/api/v1/sessions/{session['id']}/focus", headers=headers, json={"topic": "Тест"})
     step = await _next(client, headers, session["id"])
     await _answer(client, headers, session["id"], step["task"]["id"], answers[step["task"]["id"]])
@@ -283,17 +279,14 @@ async def test_rhythm_defaults_and_goal_change(client, auth_headers):
     assert rhythm["goal"] == 3 and rhythm["current_streak"] == 0 and len(rhythm["days"]) == 7
     assert sum(d["is_today"] for d in rhythm["days"]) == 1
 
-    # без истории — цель сразу (выбор на онбординге)
+    # цель действует сразу — истории изменений нет
     await client.patch("/api/v1/progress/settings", headers=headers, json={"rhythm_goal": 2})
-    rhythm = (await client.get("/api/v1/progress/rhythm", headers=headers)).json()
-    assert rhythm["goal"] == 2
+    assert (await client.get("/api/v1/progress/rhythm", headers=headers)).json()["goal"] == 2
 
-    # после первой засчитанной сессии — только со следующей недели
     session = await _start(client, headers)
     await _finish_with_active_minutes(client, headers, session["id"], minutes=22)
     await client.patch("/api/v1/progress/settings", headers=headers, json={"rhythm_goal": 4})
-    rhythm = (await client.get("/api/v1/progress/rhythm", headers=headers)).json()
-    assert rhythm["goal"] == 2 and rhythm["next_week_goal"] == 4
+    assert (await client.get("/api/v1/progress/rhythm", headers=headers)).json()["goal"] == 4
 
     bad = await client.patch("/api/v1/progress/settings", headers=headers, json={"rhythm_goal": 7})
     assert bad.status_code == 422
@@ -336,7 +329,7 @@ async def test_pause_validation_and_deletion(client, auth_headers):
                               json=body(start, start - timedelta(days=1)))).status_code == 422
     assert (await client.post("/api/v1/progress/rhythm/pauses", headers=headers,
                               json=body(start, start + timedelta(days=14)))).status_code == 422
-    too_early = datetime.fromisoformat(rhythm["earliest_pause_start"]).date() - timedelta(days=1)
+    too_early = datetime.fromisoformat(rhythm["earliest_pause_start"]).date() - timedelta(days=1)  # прошлая неделя
     assert (await client.post("/api/v1/progress/rhythm/pauses", headers=headers,
                               json=body(too_early, too_early))).status_code == 422
 

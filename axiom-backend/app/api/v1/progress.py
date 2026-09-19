@@ -95,11 +95,9 @@ class AttemptProgress:
 
 
 async def record_attempt_progress(
-    db: AsyncSession, user: User, task: TrainerTask, attempt: TaskAttempt,
-    ks_before: KnowledgeState | None, now: datetime,
+    db: AsyncSession, user: User, task: TrainerTask, attempt: TaskAttempt, now: datetime,
 ) -> AttemptProgress:
-    """Вызывается до commit, после того как attempt добавлен в сессию, но до
-    обновления knowledge_state (нужно состояние темы *до* этой попытки)."""
+    """Вызывается до commit, после того как attempt добавлен в сессию."""
     previous = (
         await db.execute(
             select(TaskAttempt.is_correct).where(
@@ -110,14 +108,10 @@ async def record_attempt_progress(
     already_solved = any(previous)
     first_attempt_on_task = not previous
 
-    stats = (await topic_stats(db, user.id, task.subject, exclude_attempt_id=attempt.id)).get(task.topic)
-    state_before = state_of(ks_before, stats)
     daily = rules.daily_multiplier(await active_seconds_today(db, user, now, exclude_attempt_id=attempt.id))
-    k = rules.difficulty_multiplier(state_before, ks_before.ability_score if ks_before else None, task.difficulty)
-
     base, bonus = rules.xp_for_answer(
         is_correct=attempt.is_correct, already_solved=already_solved,
-        first_attempt_on_task=first_attempt_on_task, k=k, daily=daily,
+        first_attempt_on_task=first_attempt_on_task, daily=daily,
     )
     awarded = 0
     for amount, reason in ((base, "correct_answer"), (bonus, "first_try_bonus")):
@@ -195,11 +189,11 @@ async def update_progress_settings(
             raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Неизвестный часовой пояс")
         user.timezone = payload.timezone
     if payload.rhythm_goal is not None:
-        # импорт внутри функции: rhythm.py → models.session, а progress.py импортируется
-        # из sessions.py — на уровне модуля это дало бы циклический импорт
+        # импорт внутри функции: progress.py импортируется из sessions.py, а тот —
+        # из rhythm.py; на уровне модуля это дало бы циклический импорт
         from app.api.v1.rhythm import set_rhythm_goal
 
-        await set_rhythm_goal(db, user, payload.rhythm_goal, datetime.now(timezone.utc))
+        set_rhythm_goal(user, payload.rhythm_goal)
     await db.commit()
     return await _progress_out(db, user)
 

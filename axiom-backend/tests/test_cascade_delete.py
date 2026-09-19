@@ -17,7 +17,7 @@ from app.models.diagnostics import DiagnosticAnswer, DiagnosticSession
 from app.models.feedback import Feedback
 from app.models.knowledge import KnowledgeState
 from app.models.progress import Mistake, XpEvent
-from app.models.session import LearningSession, RhythmGoalChange, RhythmPause
+from app.models.session import LearningSession, RhythmPause
 from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
 
@@ -44,7 +44,6 @@ async def test_deleting_user_cascades_through_all_personal_data():
         learning_session = LearningSession(user_id=user_id, subject="math", plan={}, skills_before={},
                                            counted=True, counted_local_date=date(2026, 9, 14))
         db.add(learning_session)
-        db.add(RhythmGoalChange(user_id=user_id, goal=3, effective_from=date(2026, 9, 14)))
         db.add(RhythmPause(user_id=user_id, start_date=date(2026, 9, 20), end_date=date(2026, 9, 22)))
         await db.flush()
         attempt = TaskAttempt(id=uuid.uuid4(), user_id=user_id, task_id=task.id,
@@ -82,7 +81,6 @@ async def test_deleting_user_cascades_through_all_personal_data():
         assert await db.scalar(select(XpEvent).where(XpEvent.user_id == user_id)) is None
         assert await db.scalar(select(Mistake).where(Mistake.user_id == user_id)) is None
         assert await db.scalar(select(LearningSession).where(LearningSession.user_id == user_id)) is None
-        assert await db.scalar(select(RhythmGoalChange).where(RhythmGoalChange.user_id == user_id)) is None
         assert await db.scalar(select(RhythmPause).where(RhythmPause.user_id == user_id)) is None
 
         # analytics_events — SET NULL, не CASCADE: событие остаётся для агрегатной

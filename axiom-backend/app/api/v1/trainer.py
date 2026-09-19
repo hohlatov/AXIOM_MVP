@@ -151,8 +151,7 @@ async def submit_answer(
         # (активное время), но не засчитывается в блок второй раз.
         session.plan = {**session.plan, "pending": None}
     ks = await _knowledge_state(db, user, task)
-    ks_before = KnowledgeState(ability_score=ks.ability_score, attempts_count=ks.attempts_count) if ks else None
-    progress = await record_attempt_progress(db, user, task, attempt, ks_before, now)
+    progress = await record_attempt_progress(db, user, task, attempt, now)
     await _update_knowledge_state(db, user, task, is_correct, ks)
     await db.commit()
 

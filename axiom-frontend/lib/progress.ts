@@ -50,23 +50,19 @@ export type Pause = { id: string; start_date: string; end_date: string };
 
 export type Rhythm = {
   goal: number;
-  next_week_goal: number;
   week_start: string;
   done_this_week: number;
   days: RhythmDay[];
   current_streak: number;
   best_streak: number;
-  shields: number;
   last_week_met: boolean | null;
-  shield_used_last_week: boolean;
   streak_ended_last_week: boolean;
   paused_now: boolean;
-  pause_days_left_this_quarter: number;
   pauses: Pause[];
   earliest_pause_start: string;
 };
 
-export type Block = "warmup" | "choose_focus" | "focus" | "fix" | "done";
+export type Block = "warmup" | "focus" | "fix" | "done";
 
 export type BlockProgress = { done: number; target: number };
 export type SessionProgress = {
@@ -148,7 +144,7 @@ export const STATE_LABELS: Record<SkillState, string> = {
   mastered: "Освоено",
 };
 
-export const BLOCK_LABELS: Record<Exclude<Block, "done" | "choose_focus">, string> = {
+export const BLOCK_LABELS: Record<Exclude<Block, "done">, string> = {
   warmup: "Разминка",
   focus: "Фокус",
   fix: "Работа над ошибками",

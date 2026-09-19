@@ -125,24 +125,17 @@ def daily_multiplier(active_today_seconds: int) -> float:
     return 1.0
 
 
-def difficulty_multiplier(state_before: str, ability_before: float | None, difficulty: int) -> float:
-    """k из 05 §3.1: 0.5 для освоенной темы, 1.5 для задания заметно выше текущего
-    владения, иначе 1.0. Сложность 1–5 переводится в ожидаемое владение 0..1."""
-    if state_before == MASTERED:
-        return 0.5
-    if ability_before is not None and (difficulty - 1) / 4 > ability_before + 0.25:
-        return 1.5
-    return 1.0
-
-
 def xp_for_answer(*, is_correct: bool, already_solved: bool, first_attempt_on_task: bool,
-                  k: float, daily: float) -> tuple[int, int]:
+                  daily: float) -> tuple[int, int]:
     """Возвращает (XP за верный ответ, бонус первой попытки).
 
-    Неверный ответ — 0, никогда не отрицательный. Повторное верное решение того же
-    задания XP не даёт (антифарм на маленьком банке заданий)."""
+    Плоская шкала: 10 за верный ответ, +5 за первую попытку. Множители за сложность
+    и за освоенную тему убраны 19.09.2026 — ученик всё равно видел только «+15» и
+    не мог объяснить разницу. Неверный ответ — 0, никогда не отрицательный.
+    Повторное верное решение того же задания XP не даёт (антифарм на маленьком
+    банке заданий)."""
     if not is_correct or already_solved:
         return 0, 0
-    base = round(XP_CORRECT_BASE * k * daily)
+    base = round(XP_CORRECT_BASE * daily)
     bonus = round(XP_FIRST_TRY_BONUS * daily) if first_attempt_on_task else 0
     return base, bonus

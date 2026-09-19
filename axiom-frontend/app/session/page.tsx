@@ -7,7 +7,7 @@ import { useRequireAuth } from "@/lib/auth";
 import { apiFetch, ApiError } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
-import { StateBadge, WeekDots } from "@/components/progress";
+import { StateBadge } from "@/components/progress";
 import {
   Block,
   BLOCK_LABELS,
@@ -28,7 +28,7 @@ import {
  * блоков и выбор заданий ведёт сервер; страница показывает задание, принимает
  * ответ и в конце — итог «что выросло».
  */
-type Phase = "loading" | "choose_focus" | "task" | "summary" | "error";
+type Phase = "loading" | "change_topic" | "task" | "summary" | "error";
 
 const STRUGGLE_STREAK = 3;
 
@@ -73,8 +73,6 @@ export default function SessionPage() {
         }
         if (next.block === "done") {
           await finish(sessionId, "plan_done");
-        } else if (next.block === "choose_focus") {
-          setPhase("choose_focus");
         } else {
           setPhase("task");
         }
@@ -157,7 +155,7 @@ export default function SessionPage() {
           </div>
         )}
 
-        {phase === "choose_focus" && session && <FocusChooser session={session} onChoose={chooseFocus} />}
+        {phase === "change_topic" && session && <FocusChooser session={session} onChoose={chooseFocus} />}
 
         {phase === "task" && session && step?.task && (
           <TaskCard
@@ -178,7 +176,7 @@ export default function SessionPage() {
               setLevelUp(null);
               loadNext(session.id);
             }}
-            onChangeTopic={() => setPhase("choose_focus")}
+            onChangeTopic={() => setPhase("change_topic")}
           />
         )}
 
@@ -190,10 +188,11 @@ export default function SessionPage() {
 
 function BlockPills({ progress, current }: { progress: SessionProgress; current: Block }) {
   const blocks = (["warmup", "focus", "fix"] as const).filter((b) => progress[b].target > 0 || b === current);
+
   return (
     <ol className="mt-4 flex flex-wrap gap-2" aria-label="Блоки сессии">
       {blocks.map((b) => {
-        const active = b === current || (current === "choose_focus" && b === "focus");
+        const active = b === current;
         return (
           <li
             key={b}
@@ -223,8 +222,8 @@ function FocusChooser({ session, onChoose }: { session: Session; onChoose: (topi
 
   return (
     <div className="mt-6">
-      <p className="font-display font-bold text-lg text-ink">На чём сфокусируемся?</p>
-      <p className="mt-1 text-sm text-muted">Около 20 минут на одной теме. Выбирай сам — вот что предлагаем.</p>
+      <p className="font-display font-bold text-lg text-ink">Сменить тему</p>
+      <p className="mt-1 text-sm text-muted">Фокус — около 20 минут на одной теме. Можно взять другую.</p>
       <div className="mt-4 grid gap-3">
         {session.focus_options.map((o) => (
           <button
@@ -368,7 +367,7 @@ function TaskCard({
       )}
       <div className="rounded-card border border-hairline bg-card p-6">
         <p className="text-xs font-medium uppercase tracking-wide text-indigo">
-          {block !== "done" && block !== "choose_focus" ? BLOCK_LABELS[block] : ""} · {task.topic}
+          {block !== "done" ? BLOCK_LABELS[block] : ""} · {task.topic}
         </p>
         <p className="mt-3 text-base text-ink leading-relaxed">{task.question}</p>
 
@@ -466,11 +465,11 @@ function TaskCard({
                   Разобрать
                 </Button>
               )}
-              {struggling && block === "focus" && (
+              {block === "focus" && (
                 <Button
                   variant="secondary"
                   onClick={() => {
-                    track("struggle_option_selected", { option: "change_topic" });
+                    if (struggling) track("struggle_option_selected", { option: "change_topic" });
                     onChangeTopic();
                   }}
                 >
@@ -530,12 +529,16 @@ function Summary({ summary }: { summary: SessionSummary }) {
       </dl>
 
       <section className="mt-6 rounded-card border border-hairline bg-card p-5">
-        <h2 className="font-medium text-ink">Что изменилось</h2>
-        {summary.topics.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">Ответов не было — карта навыков не изменилась.</p>
+        <h2 className="font-medium text-ink">Что выросло</h2>
+        {grown.length === 0 ? (
+          <p className="mt-2 text-sm text-muted">
+            {summary.topics.length === 0
+              ? "Ответов не было — карта навыков не изменилась."
+              : "Сегодня без видимого роста — так бывает: ошибки записаны, и следующая сессия начнётся с них."}
+          </p>
         ) : (
           <ul className="mt-3 space-y-3">
-            {summary.topics.map((t) => (
+            {grown.map((t) => (
               <li key={t.topic} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="text-ink">{t.topic}</span>
                 <span className="flex items-center gap-2">
@@ -546,19 +549,10 @@ function Summary({ summary }: { summary: SessionSummary }) {
                     </>
                   )}
                   <StateBadge state={t.state_after} />
-                  <span className="w-20 text-right font-mono text-xs text-muted">
-                    {t.ability_before === null ? "—" : `${Math.round(t.ability_before * 100)}%`} →{" "}
-                    {t.ability_after === null ? "—" : `${Math.round(t.ability_after * 100)}%`}
-                  </span>
                 </span>
               </li>
             ))}
           </ul>
-        )}
-        {grown.length === 0 && summary.topics.length > 0 && (
-          <p className="mt-3 text-sm text-muted">
-            Сегодня без видимого роста — так бывает: ошибки записаны, и следующая сессия начнётся с них.
-          </p>
         )}
         {(summary.mistakes_opened > 0 || summary.mistakes_fixed > 0) && (
           <p className="mt-4 text-sm text-ink">
@@ -566,23 +560,11 @@ function Summary({ summary }: { summary: SessionSummary }) {
             {summary.mistakes_opened > 0 && `Новых в журнале: ${summary.mistakes_opened} — вернёмся к ним.`}
           </p>
         )}
-      </section>
-
-      <section className="mt-4 rounded-card border border-hairline bg-card p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-medium text-ink">Ритм недели</h2>
-          <p className="text-sm text-muted">
-            Серия: <span className="font-mono text-ink">{pluralWeeks(summary.rhythm.current_streak)}</span>
-          </p>
-        </div>
-        <div className="mt-4 max-w-sm">
-          <WeekDots rhythm={summary.rhythm} />
-        </div>
-        <p className="mt-4 text-sm text-ink">
+        <p className="mt-4 border-t border-hairline pt-4 text-sm text-ink">
           {summary.counted
             ? left > 0
-              ? `Ещё ${pluralSessions(left)} — и неделя в ритме.`
-              : "Неделя в ритме."
+              ? `Неделя: ${summary.rhythm.done_this_week} из ${summary.rhythm.goal}. Ещё ${pluralSessions(left)} — и неделя в ритме.`
+              : `Неделя в ритме. Серия: ${pluralWeeks(summary.rhythm.current_streak)}.`
             : NOT_COUNTED_TEXT[summary.not_counted_reason ?? "too_short"]}
         </p>
       </section>

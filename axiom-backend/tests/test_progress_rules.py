@@ -54,21 +54,15 @@ def test_daily_multiplier():
     assert rules.daily_multiplier(90 * 60) == 0.0
 
 
-def test_difficulty_multiplier():
-    assert rules.difficulty_multiplier(rules.MASTERED, 0.9, 5) == 0.5
-    assert rules.difficulty_multiplier(rules.PRACTICE, 0.2, 5) == 1.5   # ожидаемое 1.0 > 0.2 + 0.25
-    assert rules.difficulty_multiplier(rules.PRACTICE, 0.5, 2) == 1.0
-    assert rules.difficulty_multiplier(rules.NOT_STARTED, None, 5) == 1.0
-
-
 def test_xp_for_answer():
-    common = dict(k=1.0, daily=1.0)
+    """Плоская шкала: 10 за верный ответ и +5 за первую попытку, без множителей за сложность."""
+    common = dict(daily=1.0)
     assert rules.xp_for_answer(is_correct=False, already_solved=False, first_attempt_on_task=True, **common) == (0, 0)
     assert rules.xp_for_answer(is_correct=True, already_solved=True, first_attempt_on_task=False, **common) == (0, 0)
     assert rules.xp_for_answer(is_correct=True, already_solved=False, first_attempt_on_task=True, **common) == (10, 5)
     assert rules.xp_for_answer(is_correct=True, already_solved=False, first_attempt_on_task=False, **common) == (10, 0)
-    assert rules.xp_for_answer(is_correct=True, already_solved=False, first_attempt_on_task=True, k=0.5, daily=0.5) == (2, 2)
-    assert rules.xp_for_answer(is_correct=True, already_solved=False, first_attempt_on_task=True, k=1.0, daily=0.0) == (0, 0)
+    assert rules.xp_for_answer(is_correct=True, already_solved=False, first_attempt_on_task=True, daily=0.5) == (5, 2)
+    assert rules.xp_for_answer(is_correct=True, already_solved=False, first_attempt_on_task=True, daily=0.0) == (0, 0)
 
 
 def test_timezone_resolution_falls_back_to_moscow():

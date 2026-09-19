@@ -2,8 +2,9 @@
 Учебная сессия «План AXIOM» (M03) и её итог (M21) — сценарий S03,
 docs/product/user-scenarios/02-scenarios-core.md.
 
-Сессия ведётся сервером: он собирает план (темы разминки, 3 варианта фокуса),
-выдаёт задания по блокам (разминка → фокус → работа над ошибками), считает
+Сессия ведётся сервером: он собирает план (темы разминки, тема фокуса и ещё
+2 варианта на замену), выдаёт задания по блокам (разминка → фокус → работа над
+ошибками), считает
 активное время по меткам попыток и решает, засчитывается ли сессия в ритм.
 Клиент только показывает задания и отправляет ответы.
 
@@ -215,9 +216,7 @@ async def _serve_next(db: AsyncSession, user: User, session: LearningSession) ->
         else:
             plan["warmup_target"] = progress.warmup.done
 
-    if task is None and plan.get("focus_topic") is None:
-        block = "choose_focus"
-    elif task is None and progress.focus.done < plan["focus_target"]:
+    if task is None and progress.focus.done < plan["focus_target"]:
         topic = plan["focus_topic"]
         while topic is not None:
             task = await _pick_task(db, user, session.subject, topic, exclude)
@@ -233,7 +232,7 @@ async def _serve_next(db: AsyncSession, user: User, session: LearningSession) ->
         if task is None:
             plan["focus_target"] = progress.focus.done  # предмет исчерпан — блок фокуса завершён
 
-    if task is None and block != "choose_focus":
+    if task is None:
         opened = await _session_mistakes(db, attempts)
         fix_target = min(FIX_MAX, len(opened))
         if not plan.get("fix_exhausted") and progress.fix.done < fix_target:
@@ -389,12 +388,16 @@ async def start_session(
     if not snapshot:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Для этого предмета пока нет заданий")
     warmup = await _warmup_topics(db, user, payload.subject, snapshot, now)
+    options = _focus_options(snapshot)
     session = LearningSession(
         id=uuid.uuid4(), user_id=user.id, subject=payload.subject, mode="plan", status="active",
         skills_before=snapshot,
         plan={
             "warmup_topics": warmup, "warmup_target": len(warmup),
-            "focus_options": _focus_options(snapshot), "focus_topic": None, "focus_topics_used": [],
+            # Тема фокуса выбирается сразу — лучшая по тому же приоритету, что и варианты.
+            # Отдельного экрана «на чём сфокусируемся» нет (упрощение 19.09.2026): это
+            # лишний шаг до первого задания, сменить тему можно в любой момент.
+            "focus_options": options, "focus_topic": options[0]["topic"], "focus_topics_used": [options[0]["topic"]],
             "focus_target": FOCUS_TARGET, "fix_exhausted": False, "pending": None,
         },
     )

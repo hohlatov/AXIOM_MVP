@@ -41,20 +41,6 @@ class LearningSession(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
-class RhythmGoalChange(Base):
-    """История цели ритма (2/3/4 сессии в неделю). Новая цель действует со
-    следующего понедельника — иначе цель можно понизить в воскресенье, чтобы
-    «спасти» неделю. История нужна, чтобы прошлые недели считались по той цели,
-    которая действовала тогда."""
-    __tablename__ = "rhythm_goal_changes"
-
-    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    goal: Mapped[int] = mapped_column(Integer)
-    effective_from: Mapped[date] = mapped_column(Date)  # понедельник
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-
-
 class RhythmPause(Base):
     """Пауза ритма (каникулы, болезнь, соревнования) — причину не спрашиваем.
     Неделя с недобором, на которую приходится пауза, не ломает серию."""

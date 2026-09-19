@@ -223,7 +223,7 @@ function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: () => vo
     setMessage(null);
     try {
       await apiFetch("/api/v1/progress/settings", { method: "PATCH", body: JSON.stringify({ rhythm_goal: goal }) });
-      track("rhythm_goal_changed", { from: rhythm.next_week_goal, to: goal });
+      track("rhythm_goal_changed", { from: rhythm.goal, to: goal });
       onChanged();
     } catch (err) {
       setMessage(err instanceof ApiError ? err.message : "Не получилось сохранить цель");
@@ -261,9 +261,7 @@ function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: () => vo
     }
   }
 
-  const note = rhythm.shield_used_last_week
-    ? "Прошлая неделя была неполной — щит сохранил серию."
-    : rhythm.streak_ended_last_week
+  const note = rhythm.streak_ended_last_week
     ? `Серия завершилась. Лучший результат — ${pluralWeeks(rhythm.best_streak)} — сохранён.`
     : rhythm.paused_now
     ? "Сейчас пауза — серия в безопасности."
@@ -289,12 +287,6 @@ function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: () => vo
             <dt className="text-muted">Лучшая</dt>
             <dd className="font-mono font-semibold text-ink">{pluralWeeks(rhythm.best_streak)}</dd>
           </div>
-          <div>
-            <dt className="text-muted" title="Щит автоматически сохраняет серию, если неделя вышла неполной. Даётся за каждые 4 недели в ритме">
-              Щиты
-            </dt>
-            <dd className="font-mono font-semibold text-ink">{rhythm.shields}</dd>
-          </div>
         </dl>
       </div>
 
@@ -311,22 +303,18 @@ function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: () => vo
               key={g}
               disabled={saving}
               onClick={() => setGoal(g)}
-              aria-pressed={rhythm.next_week_goal === g}
+              aria-pressed={rhythm.goal === g}
               className={`focus-ring h-8 w-8 rounded-md font-mono text-sm ${
-                rhythm.next_week_goal === g ? "bg-indigo text-white" : "border border-hairline text-ink hover:bg-paper"
+                rhythm.goal === g ? "bg-indigo text-white" : "border border-hairline text-ink hover:bg-paper"
               }`}
             >
               {g}
             </button>
           ))}
-          {rhythm.next_week_goal !== rhythm.goal && (
-            <span className="text-xs text-muted">со следующей недели</span>
-          )}
         </div>
         <button onClick={() => setPauseOpen((o) => !o)} className="focus-ring font-medium text-indigo hover:underline">
           {pauseOpen ? "Скрыть" : "Поставить паузу"}
         </button>
-        <span className="text-xs text-muted">Осталось дней паузы в четверти: {rhythm.pause_days_left_this_quarter}</span>
       </div>
 
       {pauseOpen && (
@@ -357,7 +345,7 @@ function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: () => vo
             Поставить паузу
           </Button>
           <p className="basis-full text-xs text-muted">
-            Каникулы, болезнь, соревнования — причину объяснять не нужно. До 14 дней за четверть.
+            Каникулы, болезнь, соревнования — причину объяснять не нужно. До 14 дней.
           </p>
         </div>
       )}
