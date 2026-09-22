@@ -1,0 +1,600 @@
+"""
+Занятие по теме — «Путь ученика», шаги 06–11. Заменяет «сессию План AXIOM»
+(решение 22.09.2026: одна единица занятия вместо двух).
+
+Занятие ведёт сервер: чек темы (4 задания) → развилка по результату → тренировка
+тремя блоками по 5 с подстройкой сложности → контроль (3 задания, нужно 2) →
+итог. Выходы: успех, частичный («Закончить»), зависание (3 ошибки подряд, после
+смены подхода — «отложим»), обрыв (закрывается само через 24 часа).
+
+Повторение (mode="review") — 5 заданий по освоенной теме; 4 верных подтверждают,
+что знание держится, и отодвигают следующее повторение.
+
+Состояние занятия лежит в LearningSession.plan (JSONB): это внутренняя структура
+одного занятия, по ней не строятся запросы. Выданное задание запоминается в
+plan["pending"] — ответ засчитывается только на него.
+"""
+import random
+import uuid
+from datetime import datetime, timedelta, timezone
+
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import func, or_, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.v1.auth import get_current_user
+from app.api.v1.progress import xp_total
+from app.api.v1.rhythm import compute_rhythm, local_now
+from app.api.v1.trainer import record_answer
+from app.core import lesson as L
+from app.core import path as P
+from app.core import progress as progress_rules
+from app.core import rhythm as rhythm_rules
+from app.db.session import get_db
+from app.models.progress import Mistake, XpEvent
+from app.models.session import LearningSession
+from app.models.trainer import TaskAttempt, TrainerTask
+from app.models.user import User
+from app.schemas.learning import (
+    BlockBreakOut, BranchOut, LessonActionIn, LessonAnswerOut, LessonBrief, LessonProgress, LessonStartIn,
+    LessonStepOut, LessonSummaryOut, StageProgress, StuckOut, WorkedExample, AnswerIn,
+)
+from app.schemas.session import RhythmOut
+from app.schemas.trainer import TrainerTaskOut
+
+router = APIRouter(tags=["lessons"])
+
+STALE_AFTER = timedelta(hours=24)
+LESSON_MODES = ("lesson", "review")
+XP_TOPIC_CHECK = 20
+XP_LESSON_PASSED = 50
+
+
+# --- Факты о темах и статусы пути --------------------------------------------------
+
+
+async def topic_facts(db: AsyncSession, user: User, subject: str) -> dict[str, P.TopicFacts]:
+    sessions = (await db.scalars(
+        select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.subject == subject)
+        .order_by(LearningSession.started_at)
+    )).all()
+    active: set[str] = set()
+    confirmations: dict[str, list[datetime]] = {}
+    placement_scores: dict[str, int] = {}
+    for s in sessions:
+        plan = s.plan or {}
+        if s.mode in LESSON_MODES:
+            topic = plan.get("topic")
+            if s.status == "active":
+                active.add(topic)
+            elif plan.get("outcome") in ("passed", "review_ok"):
+                confirmations.setdefault(topic, []).append(s.finished_at or s.started_at)
+        elif s.mode == "placement" and s.status == "completed" and plan.get("scores"):
+            placement_scores = plan["scores"]  # последняя завершённая диагностика
+    topics = {st.topic for st in P.PATHS.get(subject, ())}
+    return {
+        t: P.TopicFacts(
+            active_lesson=t in active,
+            confirmations=len(confirmations.get(t, [])),
+            last_confirmed_at=max(confirmations[t]) if t in confirmations else None,
+            placement_score=placement_scores.get(t),
+        )
+        for t in topics
+    }
+
+
+async def path_states(db: AsyncSession, user: User, subject: str, now: datetime) -> list[P.StepState]:
+    return P.step_states(P.PATHS[subject], await topic_facts(db, user, subject), now)
+
+
+def _step_for(subject: str, topic: str) -> P.Step | None:
+    return next((s for s in P.PATHS.get(subject, ()) if s.topic == topic), None)
+
+
+# --- Подбор заданий -------------------------------------------------------------------
+
+
+async def pick_task(db: AsyncSession, user: User, subject: str, topic: str, difficulty: int,
+                    exclude: set[str]) -> TrainerTask | None:
+    """Задание темы нужной сложности: не встречалось в этом занятии, без незакрытой
+    ошибки ученика (исправить ошибку можно только другим заданием). Сначала — ни
+    разу не решавшиеся; если нужной сложности нет — ближайшая."""
+    tasks = (await db.scalars(
+        select(TrainerTask).where(TrainerTask.subject == subject, TrainerTask.topic == topic)
+    )).all()
+    unfixed = {str(t) for t in (await db.scalars(
+        select(Mistake.task_id).where(Mistake.user_id == user.id, Mistake.status != "fixed")
+    )).all()}
+    attempted = {str(t) for t in (await db.scalars(
+        select(TaskAttempt.task_id).where(TaskAttempt.user_id == user.id)
+    )).all()}
+    pool = [t for t in tasks if str(t.id) not in exclude and str(t.id) not in unfixed]
+    if not pool:
+        return None
+    for fresh_only in (True, False):
+        for delta in (0, 1, 2):
+            candidates = [t for t in pool if abs(t.difficulty - difficulty) == delta
+                          and (not fresh_only or str(t.id) not in attempted)]
+            if candidates:
+                return random.choice(candidates)
+    return None
+
+
+def _example(task: TrainerTask) -> WorkedExample:
+    return WorkedExample(question=task.question, answer=task.correct_answer, explanation=task.explanation)
+
+
+# --- Состояние занятия -----------------------------------------------------------------
+
+
+async def _attempts(db: AsyncSession, session: LearningSession) -> list[TaskAttempt]:
+    return list((await db.scalars(
+        select(TaskAttempt).where(TaskAttempt.session_id == session.id).order_by(TaskAttempt.created_at)
+    )).all())
+
+
+def _progress(plan: dict, active_seconds: int) -> LessonProgress:
+    training = plan.get("training", {}).get("results", [])
+    total_training = L.BLOCKS * L.BLOCK_SIZE
+    return LessonProgress(
+        check=StageProgress(done=len(plan.get("check", {}).get("results", [])), target=len(L.CHECK_DIFFICULTIES)),
+        training=StageProgress(done=len(training), target=plan.get("training", {}).get("target", total_training)),
+        block=min(len(training) // L.BLOCK_SIZE + 1, L.BLOCKS),
+        blocks=L.BLOCKS,
+        control=StageProgress(done=len(plan.get("control", {}).get("results", [])), target=len(L.CONTROL_DIFFICULTIES)),
+        review=StageProgress(done=len(plan.get("review", {}).get("results", [])), target=len(L.REVIEW_DIFFICULTIES)),
+        active_seconds=active_seconds,
+    )
+
+
+def _save(session: LearningSession, plan: dict) -> None:
+    session.plan = plan  # новый объект — SQLAlchemy увидит изменение JSONB
+
+
+async def _award(db: AsyncSession, user: User, session: LearningSession, amount: int, reason: str) -> None:
+    db.add(XpEvent(user_id=user.id, amount=amount, reason=reason, session_id=session.id))
+
+
+async def _check_xp_already_given(db: AsyncSession, user: User, topic: str, current: uuid.UUID) -> bool:
+    lessons = (await db.scalars(
+        select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.mode == "lesson",
+                                      LearningSession.id != current)
+    )).all()
+    return any((s.plan or {}).get("topic") == topic and (s.plan or {}).get("check_awarded") for s in lessons)
+
+
+async def _serve(db: AsyncSession, user: User, session: LearningSession) -> LessonStepOut:
+    """Следующий шаг занятия. Меняет plan (выданное задание, этап) и коммитит."""
+    plan = dict(session.plan)
+    topic = plan["topic"]
+    used = set(plan.get("used", []))
+    attempts = await _attempts(db, session)
+    active = progress_rules.active_seconds([a.created_at for a in attempts])
+
+    def out(phase: str, task: TrainerTask | None = None, **extra) -> LessonStepOut:
+        return LessonStepOut(id=session.id, topic=topic, mode=session.mode, phase=phase,
+                             task=TrainerTaskOut.model_validate(task) if task else None,
+                             progress=_progress(plan, active), outcome=plan.get("outcome"), **extra)
+
+    async def give(stage: str, difficulty: int) -> TrainerTask | None:
+        pending = plan.get("pending")
+        if pending and pending["stage"] == stage:
+            # задание уже выдано и не отвечено (перезагрузили страницу) — отдаём его же
+            return await db.get(TrainerTask, uuid.UUID(pending["task_id"]))
+        task = await pick_task(db, user, session.subject, topic, difficulty, used)
+        if task:
+            used.add(str(task.id))
+            plan["used"] = sorted(used)
+            plan["pending"] = {"task_id": str(task.id), "stage": stage}
+        return task
+
+    async def done() -> LessonStepOut:
+        plan["phase"] = "done"
+        plan["pending"] = None
+        _save(session, plan)
+        await db.commit()
+        return out("done")
+
+    phase = plan["phase"]
+
+    if phase == "done":
+        return out("done")
+
+    if phase == "review":
+        results = plan["review"]["results"]
+        if len(results) < len(L.REVIEW_DIFFICULTIES):
+            task = await give("review", L.REVIEW_DIFFICULTIES[len(results)])
+            if task:
+                _save(session, plan)
+                await db.commit()
+                return out("review", task)
+        correct = sum(1 for r in results if r)
+        plan["outcome"] = "review_ok" if results and L.review_passed(correct) else "review_weak"
+        return await done()
+
+    if phase == "check":
+        results = plan["check"]["results"]
+        if len(results) < len(L.CHECK_DIFFICULTIES):
+            task = await give("check", L.CHECK_DIFFICULTIES[len(results)])
+            if task:
+                _save(session, plan)
+                await db.commit()
+                return out("check", task)
+        # задания кончились раньше — развилка по тому, что успели
+        plan["phase"] = phase = "branch"
+        plan["branch"] = L.branch_for(sum(1 for r in results if r), max(len(results), 1))
+
+    if phase == "branch":
+        kind = plan["branch"]
+        results = plan["check"]["results"]
+        correct, total = sum(1 for r in results if r), len(results)
+        example = None
+        actions: list[str]
+        if kind == L.ZERO:
+            ids = plan.setdefault("examples", [])
+            if not ids:
+                t = await pick_task(db, user, session.subject, topic, 1, used)
+                if t:
+                    ids.append(str(t.id))
+                    used.add(str(t.id))
+                    plan["used"] = sorted(used)
+            if ids:
+                example = _example(await db.get(TrainerTask, uuid.UUID(ids[-1])))
+            actions = ["intro_done"] + (["explain_again"] if len(ids) < 2 else [])
+        elif kind == L.GAP:
+            wrong = next((tid for tid, r in zip(plan["check"]["tasks"], results) if not r), None)
+            if wrong:
+                example = _example(await db.get(TrainerTask, uuid.UUID(wrong)))
+            actions = ["start_training"]
+        else:
+            actions = ["confirm", "train"]
+        _save(session, plan)
+        await db.commit()
+        return out("branch", branch=BranchOut(
+            kind=kind, score=correct, total=total,
+            comment=L.check_comment(topic, correct, total, kind), example=example, actions=actions))
+
+    if phase == "training":
+        tr = plan["training"]
+        results = tr["results"]
+        target = tr.get("target", L.BLOCKS * L.BLOCK_SIZE)
+        if len(results) >= target:
+            plan["phase"] = phase = "control"
+        else:
+            completed_blocks = len(results) // L.BLOCK_SIZE
+            if completed_blocks > tr["acked"]:
+                block = results[(completed_blocks - 1) * L.BLOCK_SIZE: completed_blocks * L.BLOCK_SIZE]
+                return out("block_break", block_break=BlockBreakOut(
+                    block=completed_blocks, correct=sum(1 for r in block if r), total=len(block),
+                    blocks_left=L.BLOCKS - completed_blocks, suggest_finish=active >= L.SUGGEST_FINISH_SECONDS))
+            if L.is_stuck(tr["bad"]):
+                example = None
+                if tr.get("stuck_example"):
+                    example = _example(await db.get(TrainerTask, uuid.UUID(tr["stuck_example"])))
+                step = _step_for(session.subject, topic)
+                facts = await topic_facts(db, user, session.subject)
+                prereq = next((p for p in (step.prereqs if step else ()) if facts[p].confirmations == 0), None)
+                return out("stuck", stuck=StuckOut(
+                    can_explain_again=not tr.get("explain_used"), example=example, prereq=prereq))
+            task = await give("training", tr["difficulty"])
+            if task:
+                _save(session, plan)
+                await db.commit()
+                return out("training", task)
+            tr["target"] = len(results)  # тема исчерпана в банке — идём на контроль
+            plan["phase"] = phase = "control"
+
+    if phase == "control":
+        results = plan.setdefault("control", {"results": []})["results"]
+        if len(results) < len(L.CONTROL_DIFFICULTIES):
+            task = await give("control", L.CONTROL_DIFFICULTIES[len(results)])
+            if task:
+                _save(session, plan)
+                await db.commit()
+                return out("control", task)
+        correct = sum(1 for r in results if r)
+        passed = len(results) == len(L.CONTROL_DIFFICULTIES) and L.control_passed(correct)
+        plan["outcome"] = "passed" if passed else "control_failed"
+        if passed and not plan.get("passed_awarded"):
+            plan["passed_awarded"] = True
+            await _award(db, user, session, XP_LESSON_PASSED, "lesson_passed")
+        return await done()
+
+    raise HTTPException(status_code=500, detail=f"Неизвестный этап занятия: {phase}")
+
+
+# --- Завершение, итог, ленивое закрытие ---------------------------------------------------
+
+
+async def finalize(db: AsyncSession, user: User, session: LearningSession, now: datetime,
+                   default_outcome: str = "partial") -> None:
+    attempts = await _attempts(db, session)
+    active = progress_rules.active_seconds([a.created_at for a in attempts])
+    plan = dict(session.plan or {})
+    plan["pending"] = None
+    if session.mode in LESSON_MODES and not plan.get("outcome"):
+        plan["outcome"] = default_outcome
+    session.active_seconds = active
+    session.finished_at = now
+
+    if not attempts:
+        session.status = "abandoned"
+        plan["not_counted_reason"] = "empty"
+    else:
+        session.status = "completed"
+        plan["not_counted_reason"] = None
+        if session.mode == "placement":
+            plan["not_counted_reason"] = "placement"  # диагностика в ритм не идёт
+        else:
+            local_day = local_now(user, attempts[-1].created_at).date()
+            completed = plan.get("outcome") in ("passed", "review_ok")
+            if not rhythm_rules.is_counted(active, completed):
+                plan["not_counted_reason"] = "too_short"
+            elif await db.scalar(select(LearningSession.id).where(
+                LearningSession.user_id == user.id, LearningSession.counted.is_(True),
+                LearningSession.counted_local_date == local_day,
+            )):
+                plan["not_counted_reason"] = "already_counted_today"
+            else:
+                session.counted = True
+                session.counted_local_date = local_day
+    _save(session, plan)
+    await db.commit()
+
+
+async def finalize_stale(db: AsyncSession, user: User, now: datetime) -> None:
+    """Обрыв: занятие без активности 24 часа закрывается само, прогресс остаётся."""
+    active = (await db.scalars(
+        select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.status == "active")
+    )).all()
+    for session in active:
+        last = await db.scalar(select(func.max(TaskAttempt.created_at)).where(TaskAttempt.session_id == session.id))
+        if now - (last or session.started_at) > STALE_AFTER:
+            await finalize(db, user, session, now, default_outcome="abandoned")
+
+
+async def _summary(db: AsyncSession, user: User, session: LearningSession, now: datetime) -> LessonSummaryOut:
+    plan = session.plan
+    attempts = await _attempts(db, session)
+    ids = [a.id for a in attempts]
+    xp_filter = XpEvent.session_id == session.id
+    if ids:
+        xp_filter = or_(xp_filter, XpEvent.attempt_id.in_(ids))
+    xp_earned = int(await db.scalar(select(func.coalesce(func.sum(XpEvent.amount), 0)).where(xp_filter)))
+    total = await xp_total(db, user.id)
+    level = progress_rules.level_for_xp(total).level
+
+    states = await path_states(db, user, session.subject, now)
+    after = next((s.status for s in states if s.topic == plan["topic"]), P.AVAILABLE)
+    opened = await db.scalar(select(func.count()).select_from(Mistake).where(Mistake.attempt_id.in_(ids))) if ids else 0
+    fixed = await db.scalar(select(func.count()).select_from(Mistake).where(Mistake.fixed_by_attempt_id.in_(ids))) if ids else 0
+    return LessonSummaryOut(
+        id=session.id, topic=plan["topic"], mode=session.mode, outcome=plan.get("outcome") or "partial",
+        status_before=plan.get("status_before", P.AVAILABLE), status_after=after,
+        tasks_answered=len(attempts), correct_answers=sum(1 for a in attempts if a.is_correct),
+        xp_earned=xp_earned, active_minutes=round(session.active_seconds / 60),
+        counted=session.counted, not_counted_reason=plan.get("not_counted_reason"),
+        mistakes_opened=opened or 0, mistakes_fixed=fixed or 0,
+        level=level, level_up=progress_rules.level_for_xp(total - xp_earned).level < level,
+        postpone_to=plan.get("postpone_to"), next_topic=P.recommended_topic(states),
+        rhythm=await compute_rhythm(db, user, now),
+    )
+
+
+# --- API ------------------------------------------------------------------------------------
+
+
+async def _own(db: AsyncSession, user: User, lesson_id: uuid.UUID) -> LearningSession:
+    session = await db.get(LearningSession, lesson_id)
+    if not session or session.user_id != user.id or session.mode not in LESSON_MODES:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Занятие не найдено")
+    return session
+
+
+def _require_active(session: LearningSession) -> None:
+    if session.status != "active":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Занятие уже завершено")
+
+
+@router.post("/lessons", response_model=LessonStepOut)
+async def start_lesson(payload: LessonStartIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Начать занятие или продолжить незаконченное. Одновременно открыто одно
+    занятие: начатое по другой теме закрывается как частичное (прогресс сохранён)."""
+    subject = "math"  # путь на W1 — только математика (решение 16.09.2026)
+    if not _step_for(subject, payload.topic):
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Такой ступени нет на пути")
+    now = datetime.now(timezone.utc)
+    await finalize_stale(db, user, now)
+
+    active = (await db.scalars(
+        select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.status == "active",
+                                      LearningSession.mode.in_(LESSON_MODES))
+    )).all()
+    for s in active:
+        if s.plan.get("topic") == payload.topic and s.mode == payload.mode:
+            return await _serve(db, user, s)
+        await finalize(db, user, s, now)
+
+    states = {s.topic: s for s in await path_states(db, user, subject, now)}
+    before = states[payload.topic].status
+    if payload.mode == "review" and before not in (P.MASTERED, P.REVIEW_DUE):
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                            detail="Повторение доступно для освоенных тем")
+    plan: dict = {"topic": payload.topic, "status_before": before, "used": [], "pending": None, "outcome": None}
+    if payload.mode == "review":
+        plan.update(phase="review", review={"results": []})
+    else:
+        plan.update(phase="check", check={"results": [], "tasks": []}, branch=None,
+                    training={"results": [], "acked": 0, "difficulty": 1, "ok": 0, "bad": 0,
+                              "explain_used": False, "stuck_example": None})
+    session = LearningSession(id=uuid.uuid4(), user_id=user.id, subject=subject, mode=payload.mode,
+                              status="active", plan=plan, skills_before={})
+    db.add(session)
+    await db.commit()
+    return await _serve(db, user, session)
+
+
+@router.get("/lessons/current", response_model=LessonBrief | None)
+async def current_lesson(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    await finalize_stale(db, user, datetime.now(timezone.utc))
+    s = await db.scalar(select(LearningSession).where(
+        LearningSession.user_id == user.id, LearningSession.status == "active", LearningSession.mode.in_(LESSON_MODES)))
+    return LessonBrief(id=s.id, topic=s.plan["topic"], mode=s.mode, phase=s.plan["phase"], started_at=s.started_at) if s else None
+
+
+@router.get("/lessons/{lesson_id}/next", response_model=LessonStepOut)
+async def next_step(lesson_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    session = await _own(db, user, lesson_id)
+    _require_active(session)
+    return await _serve(db, user, session)
+
+
+@router.post("/lessons/{lesson_id}/answer", response_model=LessonAnswerOut)
+async def answer(lesson_id: uuid.UUID, payload: AnswerIn,
+                 user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    session = await _own(db, user, lesson_id)
+    _require_active(session)
+    plan = dict(session.plan)
+    task = await db.get(TrainerTask, payload.task_id)
+    if not task:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Задание не найдено")
+    level_before = progress_rules.level_for_xp(await xp_total(db, user.id)).level
+    last = plan.get("last_answered")
+
+    if payload.retry:
+        # «Ещё раз» — только сразу после ошибки в тренировке и только один раз
+        if not (last and last["task_id"] == str(task.id) and last["stage"] == "training"
+                and not last["correct"] and not last.get("retried")):
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Повторить можно только последнее задание один раз")
+        attempt, progress = await record_answer(db, user, task, payload.answer, session_id=session.id, block="retry")
+        plan["last_answered"] = {**last, "retried": True}
+        stage = "retry"
+    else:
+        pending = plan.get("pending")
+        if not pending or pending["task_id"] != str(task.id):
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание сейчас не выдано")
+        stage = pending["stage"]
+        scouting = stage == "check"
+        attempt, progress = await record_answer(db, user, task, payload.answer, session_id=session.id,
+                                                block=stage, with_progress=not scouting)
+        result = None if payload.answer is None and scouting else attempt.is_correct
+        plan["pending"] = None
+        plan["last_answered"] = {"task_id": str(task.id), "stage": stage, "correct": attempt.is_correct}
+
+        if stage == "check":
+            plan["check"] = {"results": [*plan["check"]["results"], result],
+                             "tasks": [*plan["check"]["tasks"], str(task.id)]}
+            results = plan["check"]["results"]
+            if len(results) == len(L.CHECK_DIFFICULTIES):
+                plan["phase"] = "branch"
+                plan["branch"] = L.branch_for(sum(1 for r in results if r), len(results))
+                if not await _check_xp_already_given(db, user, plan["topic"], session.id):
+                    plan["check_awarded"] = True
+                    await _award(db, user, session, XP_TOPIC_CHECK, "topic_check")
+        elif stage == "training":
+            tr = dict(plan["training"])
+            tr["results"] = [*tr["results"], attempt.is_correct]
+            a = L.adapt(tr["difficulty"], tr["ok"], tr["bad"], attempt.is_correct)
+            tr.update(difficulty=a.difficulty, ok=a.streak_ok, bad=a.streak_bad)
+            plan["training"] = tr
+        elif stage == "control":
+            plan["control"] = {"results": [*plan.get("control", {"results": []})["results"], attempt.is_correct]}
+        elif stage == "review":
+            plan["review"] = {"results": [*plan["review"]["results"], attempt.is_correct]}
+
+    _save(session, plan)
+    await db.commit()
+    total = await xp_total(db, user.id)
+    level = progress_rules.level_for_xp(total).level
+    hide = stage == "check"  # чек — разведка: верность и ответ не показываем
+    return LessonAnswerOut(
+        is_correct=None if hide else attempt.is_correct,
+        correct_answer=None if hide else task.correct_answer,
+        explanation=None if hide else task.explanation,
+        xp_awarded=progress.xp_awarded, xp_total=total, level=level, level_up=level > level_before,
+        mistake_id=progress.mistake_id, mistakes_fixed=progress.mistakes_fixed,
+    )
+
+
+@router.post("/lessons/{lesson_id}/action", response_model=LessonStepOut)
+async def action(lesson_id: uuid.UUID, payload: LessonActionIn,
+                 user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    session = await _own(db, user, lesson_id)
+    _require_active(session)
+    plan = dict(session.plan)
+    phase, act = plan["phase"], payload.action
+
+    def conflict():
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это действие сейчас недоступно")
+
+    if act == "skip_check":
+        if phase != "check":
+            conflict()
+        # «Я эту тему совсем не знаю» — сразу к основам, без оставшихся заданий чека
+        plan.update(phase="branch", branch=L.ZERO, pending=None)
+    elif act in ("intro_done", "start_training", "train"):
+        if phase != "branch" or (act == "train" and plan["branch"] != L.STRONG):
+            conflict()
+        tr = dict(plan["training"])
+        tr["difficulty"] = L.training_start_difficulty(plan["branch"])
+        plan.update(phase="training", training=tr)
+    elif act == "confirm":
+        if phase != "branch" or plan["branch"] != L.STRONG:
+            conflict()
+        plan.update(phase="control", control={"results": []})
+    elif act == "explain_again":
+        used = set(plan.get("used", []))
+        if phase == "branch" and plan["branch"] == L.ZERO and len(plan.get("examples", [])) < 2:
+            t = await pick_task(db, user, session.subject, plan["topic"], 1, used)
+            if t:
+                plan["examples"] = [*plan.get("examples", []), str(t.id)]
+                plan["used"] = sorted(used | {str(t.id)})
+        elif phase == "training" and L.is_stuck(plan["training"]["bad"]) and not plan["training"].get("explain_used"):
+            t = await pick_task(db, user, session.subject, plan["topic"], 1, used)
+            tr = dict(plan["training"])
+            tr.update(explain_used=True, stuck_example=str(t.id) if t else None)
+            plan["training"] = tr
+            if t:
+                plan["used"] = sorted(used | {str(t.id)})
+        else:
+            conflict()
+    elif act == "keep_going":
+        if phase != "training" or not L.is_stuck(plan["training"]["bad"]):
+            conflict()
+        tr = dict(plan["training"])
+        tr.update(bad=0, ok=0, stuck_example=None, difficulty=max(1, tr["difficulty"] - 1))
+        plan.update(training=tr, pending=None)
+    elif act == "postpone":
+        if phase != "training" or not L.is_stuck(plan["training"]["bad"]):
+            conflict()
+        step = _step_for(session.subject, plan["topic"])
+        facts = await topic_facts(db, user, session.subject)
+        prereq = next((p for p in (step.prereqs if step else ()) if facts[p].confirmations == 0), None)
+        plan.update(outcome="stuck", postpone_to=prereq, phase="done", pending=None)
+    elif act == "continue":
+        tr = dict(plan.get("training", {}))
+        if phase != "training" or len(tr.get("results", [])) // L.BLOCK_SIZE <= tr.get("acked", 0):
+            conflict()
+        tr["acked"] = len(tr["results"]) // L.BLOCK_SIZE
+        plan["training"] = tr
+
+    _save(session, plan)
+    await db.commit()
+    return await _serve(db, user, session)
+
+
+@router.post("/lessons/{lesson_id}/finish", response_model=LessonSummaryOut)
+async def finish(lesson_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Идемпотентно: повторный вызов для завершённого занятия возвращает тот же итог."""
+    now = datetime.now(timezone.utc)
+    session = await _own(db, user, lesson_id)
+    if session.status == "active":
+        await finalize(db, user, session, now)
+    return await _summary(db, user, session, now)
+
+
+@router.get("/progress/rhythm", response_model=RhythmOut)
+async def read_rhythm(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    now = datetime.now(timezone.utc)
+    await finalize_stale(db, user, now)
+    return await compute_rhythm(db, user, now)

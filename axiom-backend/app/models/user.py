@@ -24,4 +24,10 @@ class User(Base):
     # Цель ритма: 2, 3 или 4 сессии в неделю. Действует сразу — истории изменений нет
     # (убрана 19.09.2026 вместе со щитами: правило должно объясняться одной фразой).
     rhythm_goal: Mapped[int] = mapped_column(Integer, default=3, server_default="3")
+    # Цель (экран после регистрации): целевая отметка 3/4/5 или None — «пока не знаю»;
+    # дни занятий «0,2,4» (0 — понедельник) — пригодятся для напоминаний; goal_set_at
+    # отмечает, что экран цели пройден или пропущен, и больше его не показываем.
+    target_grade: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    study_days: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    goal_set_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

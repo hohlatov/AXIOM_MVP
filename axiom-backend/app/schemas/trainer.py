@@ -19,7 +19,6 @@ class TrainerTaskOut(BaseModel):
 class SubmitAnswer(BaseModel):
     task_id: uuid.UUID
     answer: str = Field(min_length=1, max_length=255)
-    session_id: uuid.UUID | None = None  # ответ внутри учебной сессии (M03); None — свободная практика
 
 
 class SubmitResult(BaseModel):

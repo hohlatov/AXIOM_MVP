@@ -16,13 +16,11 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
-from app.api.v1.progress import record_attempt_progress, state_of, topic_stats, xp_total
-from app.api.v1.sessions import pending_block
+from app.api.v1.progress import AttemptProgress, record_attempt_progress, state_of, topic_stats, xp_total
 from app.core import progress as rules
 from app.core.answer_check import answers_match
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
-from app.models.session import LearningSession
 from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
 from app.schemas.trainer import SkillMapTopic, SubmitAnswer, SubmitResult, TrainerTaskOut
@@ -112,47 +110,45 @@ async def next_task(
     return task
 
 
+async def record_answer(
+    db: AsyncSession, user: User, task: TrainerTask, answer: str | None, *,
+    session_id: uuid.UUID | None = None, block: str | None = None, with_progress: bool = True,
+) -> tuple[TaskAttempt, AttemptProgress]:
+    """Единая запись ответа: попытка, карта навыков и — если with_progress — XP и
+    журнал ошибок. answer=None — «не знаю»: попытка неверная, но это честный
+    сигнал для карты, а не ошибка для журнала.
+
+    with_progress=False — для чека темы и входной диагностики: это разведка, за
+    каждый ответ там XP не начисляется и ошибки в журнал не пишутся."""
+    now = datetime.now(timezone.utc)
+    is_correct = answer is not None and answers_match(answer, task.correct_answer)
+    attempt = TaskAttempt(
+        id=uuid.uuid4(), user_id=user.id, task_id=task.id,
+        submitted_answer=answer if answer is not None else "не знаю",
+        is_correct=is_correct, session_id=session_id, session_block=block,
+    )
+    db.add(attempt)
+    ks = await _knowledge_state(db, user, task)
+    progress = (await record_attempt_progress(db, user, task, attempt, now) if with_progress
+                else AttemptProgress(xp_awarded=0, mistake_id=None, mistakes_fixed=0))
+    await _update_knowledge_state(db, user, task, is_correct, ks)
+    return attempt, progress
+
+
 @router.post("/submit", response_model=SubmitResult)
 async def submit_answer(
     payload: SubmitAnswer,
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
+    """Свободная практика и задания-аналоги из журнала ошибок — вне занятия."""
     task = await db.get(TrainerTask, payload.task_id)
     if not task:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Задание не найдено")
 
-    session = None
-    if payload.session_id:
-        session = await db.get(LearningSession, payload.session_id)
-        if not session or session.user_id != user.id:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Сессия не найдена")
-        if session.status != "active":
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Сессия уже завершена")
-        if session.subject != task.subject:
-            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Задание другого предмета")
-
-    is_correct = answers_match(payload.answer, task.correct_answer)
-    now = datetime.now(timezone.utc)
     level_before = rules.level_for_xp(await xp_total(db, user.id)).level
-
-    attempt = TaskAttempt(
-        id=uuid.uuid4(),
-        user_id=user.id,
-        task_id=task.id,
-        submitted_answer=payload.answer,
-        is_correct=is_correct,
-        session_id=session.id if session else None,
-        session_block=pending_block(session, task.id) if session else None,
-    )
-    db.add(attempt)
-    if session and attempt.session_block:
-        # Выданное задание отвечено: повторная попытка («Ещё раз») остаётся в сессии
-        # (активное время), но не засчитывается в блок второй раз.
-        session.plan = {**session.plan, "pending": None}
-    ks = await _knowledge_state(db, user, task)
-    progress = await record_attempt_progress(db, user, task, attempt, now)
-    await _update_knowledge_state(db, user, task, is_correct, ks)
+    attempt, progress = await record_answer(db, user, task, payload.answer)
+    is_correct = attempt.is_correct
     await db.commit()
 
     level_after = rules.level_for_xp(await xp_total(db, user.id))
