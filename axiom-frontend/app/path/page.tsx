@@ -1,0 +1,220 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Shell } from "@/components/Shell";
+import { useRequireAuth } from "@/lib/auth";
+import { apiFetch } from "@/lib/api";
+import { track } from "@/lib/analytics";
+import { RhythmCard } from "@/components/RhythmCard";
+import { XpBar } from "@/components/progress";
+import { browserTimezone, Progress, Rhythm } from "@/lib/progress";
+import {
+  Goal, lessonHref, PathData, PathStep, PLACEMENT_LABELS, STEP_STATUS_LABELS, StepStatus,
+} from "@/lib/learning";
+
+/**
+ * «Путь» — главный экран (шаг 03): ступени-темы сверху вниз, у каждой статус и
+ * причина. Подсвечена одна — «начать здесь»; открыть можно любую, даже закрытую.
+ */
+export default function PathPage() {
+  const { user, loading: authLoading } = useRequireAuth();
+  const router = useRouter();
+  const [path, setPath] = useState<PathData | null>(null);
+  const [progress, setProgress] = useState<Progress | null>(null);
+  const [rhythm, setRhythm] = useState<Rhythm | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [showRhythm, setShowRhythm] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      const goal = await apiFetch<Goal>("/api/v1/progress/goal");
+      if (!goal.goal_set) {
+        router.replace("/goal");
+        return;
+      }
+      const [p, pr, r] = await Promise.all([
+        apiFetch<PathData>("/api/v1/path"),
+        apiFetch<Progress>("/api/v1/progress/me"),
+        apiFetch<Rhythm>("/api/v1/progress/rhythm"),
+      ]);
+      setPath(p);
+      setProgress(pr);
+      setRhythm(r);
+      setError(null);
+      const tz = browserTimezone();
+      if (tz && tz !== pr.timezone) {
+        apiFetch("/api/v1/progress/settings", { method: "PATCH", body: JSON.stringify({ timezone: tz }) }).catch(() => {});
+      }
+    } catch {
+      setError("Не получилось загрузить путь. Обнови страницу через минуту.");
+    }
+  }, [router]);
+
+  useEffect(() => {
+    if (!user) return;
+    track("path_viewed");
+    load();
+  }, [user, load]);
+
+  if (authLoading || !user) return null;
+
+  const recommended = path?.steps.find((s) => s.topic === path.recommended_topic) ?? null;
+
+  return (
+    <Shell>
+      <div className="max-w-3xl">
+        {progress && rhythm && (
+          <section className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-card border border-hairline bg-card px-5 py-4">
+            <div className="min-w-[180px] flex-1">
+              <p className="text-xs text-muted">
+                Уровень <span className="font-mono font-semibold text-ink">{progress.level}</span>
+              </p>
+              <div className="mt-1.5">
+                <XpBar into={progress.xp_into_level} next={progress.xp_for_next_level} />
+              </div>
+            </div>
+            <button onClick={() => setShowRhythm((v) => !v)} className="focus-ring text-left" aria-expanded={showRhythm}>
+              <p className="text-xs text-muted">Неделя</p>
+              <p className="font-mono text-ink">
+                <span className="font-semibold">{rhythm.done_this_week}</span> из {rhythm.goal}
+              </p>
+            </button>
+            <Link href="/mistakes" className="focus-ring">
+              <p className="text-xs text-muted">Ошибки</p>
+              <p className="font-mono text-ink">{progress.open_mistakes}</p>
+            </Link>
+          </section>
+        )}
+        {showRhythm && rhythm && (
+          <div className="mt-3">
+            <RhythmCard rhythm={rhythm} onChanged={load} />
+          </div>
+        )}
+
+        {error && <p className="mt-8 text-sm text-brick">{error}</p>}
+        {!path && !error && <p className="mt-8 text-sm text-muted">Загрузка…</p>}
+
+        {path && (
+          <>
+            {recommended ? (
+              <section className="relative mt-5 overflow-hidden rounded-card border border-indigo/40 bg-card p-6">
+                <div className="absolute inset-0 bg-dot-grid opacity-40 pointer-events-none" />
+                <div className="relative">
+                  <p className="text-xs font-medium uppercase tracking-wide text-indigo">Начать здесь</p>
+                  <p className="mt-2 font-display font-bold text-xl text-ink">{recommended.topic}</p>
+                  <p className="mt-1 text-sm text-muted">
+                    {recommended.reason} · ~{recommended.minutes} минут
+                  </p>
+                  <Link
+                    href={lessonHref(recommended.topic, recommended.status === "review_due" ? "review" : "lesson")}
+                    className="focus-ring mt-4 inline-flex rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-hover"
+                  >
+                    {recommended.status === "in_progress"
+                      ? "Продолжить"
+                      : recommended.status === "review_due"
+                      ? "Повторить за 5 минут"
+                      : "Открыть занятие"}
+                  </Link>
+                </div>
+              </section>
+            ) : (
+              <section className="mt-5 rounded-card border border-hairline bg-card p-6">
+                <p className="font-display font-bold text-lg text-ink">Все ступени освоены</p>
+                <p className="mt-1 text-sm text-muted">Можно перепройти любую тему или потренироваться в свободной практике.</p>
+              </section>
+            )}
+
+            {path.placement.state !== "done" && (
+              <Link
+                href="/placement"
+                className="focus-ring mt-3 flex items-center justify-between gap-4 rounded-card border border-hairline bg-card px-5 py-4 hover:bg-paper"
+              >
+                <span>
+                  <span className="block text-sm font-semibold text-ink">
+                    {path.placement.state === "in_progress" ? "Продолжить диагностику" : "Разметить весь путь за 10 минут"}
+                  </span>
+                  <span className="block text-sm text-muted">
+                    {path.placement.state === "in_progress"
+                      ? `Осталось заданий: ${path.placement.total - path.placement.answered}`
+                      : "Короткая диагностика покажет, что уже получается и где быстрее всего появятся баллы"}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="text-indigo">→</span>
+              </Link>
+            )}
+
+            <section className="mt-8">
+              <div className="flex items-baseline justify-between gap-2">
+                <h1 className="font-display font-bold text-lg text-ink">Путь · математика</h1>
+                <span className="text-xs text-muted">{path.exam_hint}</span>
+              </div>
+              <ol className="mt-4 space-y-2">
+                {path.steps.map((s) => (
+                  <StepRow key={s.topic} step={s} highlighted={s.topic === path.recommended_topic} />
+                ))}
+              </ol>
+              <p className="mt-4 text-xs text-muted">
+                Русский язык появится на пути, когда в банке станет больше заданий. Пока — в свободной практике.
+              </p>
+            </section>
+
+            <section className="mt-8 grid gap-3 sm:grid-cols-2">
+              <Link href="/mistakes" className="focus-ring rounded-card border border-hairline bg-card p-4 hover:bg-paper">
+                <p className="text-sm font-semibold text-ink">Журнал ошибок</p>
+                <p className="mt-1 text-sm text-muted">
+                  {progress?.open_mistakes ? `В работе: ${progress.open_mistakes}` : "Сейчас ничего не ждёт разбора"}
+                </p>
+              </Link>
+              <Link href="/trainer" className="focus-ring rounded-card border border-hairline bg-card p-4 hover:bg-paper">
+                <p className="text-sm font-semibold text-ink">Свободная практика</p>
+                <p className="mt-1 text-sm text-muted">Любая тема без плана. В ритм недели не засчитывается</p>
+              </Link>
+            </section>
+          </>
+        )}
+      </div>
+    </Shell>
+  );
+}
+
+const STATUS_STYLES: Record<StepStatus, string> = {
+  locked: "border-dashed border-hairline text-muted",
+  available: "border-hairline text-ink",
+  in_progress: "border-indigo text-indigo",
+  mastered: "border-indigo bg-indigo text-white",
+  review_due: "border-amber text-amber",
+};
+
+function StepRow({ step, highlighted }: { step: PathStep; highlighted: boolean }) {
+  const mode = step.status === "review_due" ? "review" : "lesson";
+  return (
+    <li>
+      <Link
+        href={lessonHref(step.topic, mode)}
+        className={`focus-ring flex items-center gap-4 rounded-card border bg-card px-4 py-3 hover:bg-paper ${
+          highlighted ? "border-indigo/50" : "border-hairline"
+        }`}
+      >
+        <span
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 font-mono text-sm ${STATUS_STYLES[step.status]}`}
+          aria-hidden="true"
+        >
+          {step.status === "mastered" ? "✓" : step.order}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-baseline gap-x-2">
+            <span className={`font-medium ${step.status === "locked" ? "text-muted" : "text-ink"}`}>{step.topic}</span>
+            <span className="text-xs text-muted">{STEP_STATUS_LABELS[step.status]}</span>
+            {step.placement && step.status === "available" && (
+              <span className="text-xs text-muted">· по диагностике: {PLACEMENT_LABELS[step.placement]}</span>
+            )}
+          </span>
+          <span className="block truncate text-sm text-muted">{step.reason}</span>
+        </span>
+        <span className="text-xs text-muted">~{step.minutes} мин</span>
+      </Link>
+    </li>
+  );
+}

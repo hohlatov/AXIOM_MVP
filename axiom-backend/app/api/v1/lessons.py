@@ -60,6 +60,7 @@ async def topic_facts(db: AsyncSession, user: User, subject: str) -> dict[str, P
     )).all()
     active: set[str] = set()
     confirmations: dict[str, list[datetime]] = {}
+    last_lesson: dict[str, LearningSession] = {}
     placement_scores: dict[str, int] = {}
     for s in sessions:
         plan = s.plan or {}
@@ -69,18 +70,28 @@ async def topic_facts(db: AsyncSession, user: User, subject: str) -> dict[str, P
                 active.add(topic)
             elif plan.get("outcome") in ("passed", "review_ok"):
                 confirmations.setdefault(topic, []).append(s.finished_at or s.started_at)
+            if s.mode == "lesson" and s.status != "active":
+                last_lesson[topic] = s
         elif s.mode == "placement" and s.status == "completed" and plan.get("scores"):
             placement_scores = plan["scores"]  # последняя завершённая диагностика
     topics = {st.topic for st in P.PATHS.get(subject, ())}
     return {
         t: P.TopicFacts(
             active_lesson=t in active,
+            resumable=t in last_lesson and _resumable(last_lesson[t]),
             confirmations=len(confirmations.get(t, [])),
             last_confirmed_at=max(confirmations[t]) if t in confirmations else None,
             placement_score=placement_scores.get(t),
         )
         for t in topics
     }
+
+
+def _resumable(lesson: LearningSession) -> bool:
+    """Частичный выход или обрыв посреди занятия — следующее занятие по теме
+    продолжит с того же этапа, а ступень на пути остаётся «в работе»."""
+    plan = lesson.plan or {}
+    return plan.get("outcome") in ("partial", "abandoned") and plan.get("phase") not in (None, "done")
 
 
 async def path_states(db: AsyncSession, user: User, subject: str, now: datetime) -> list[P.StepState]:
@@ -417,12 +428,23 @@ async def start_lesson(payload: LessonStartIn, user: User = Depends(get_current_
 
     states = {s.topic: s for s in await path_states(db, user, subject, now)}
     before = states[payload.topic].status
+    previous = await db.scalar(
+        select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.mode == "lesson",
+                                      LearningSession.status != "active")
+        .order_by(LearningSession.started_at.desc())
+        .where(LearningSession.plan["topic"].astext == payload.topic).limit(1)
+    )
     if payload.mode == "review" and before not in (P.MASTERED, P.REVIEW_DUE):
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                             detail="Повторение доступно для освоенных тем")
     plan: dict = {"topic": payload.topic, "status_before": before, "used": [], "pending": None, "outcome": None}
     if payload.mode == "review":
         plan.update(phase="review", review={"results": []})
+    elif previous is not None and _resumable(previous):
+        # продолжаем с того этапа, где ученик остановился: чек, ветка и счётчики блоков сохраняются
+        carried = {k: previous.plan[k] for k in ("phase", "check", "branch", "examples", "training", "control", "used")
+                   if k in previous.plan}
+        plan.update(carried, resumed_from=str(previous.id), check_awarded=previous.plan.get("check_awarded", False))
     else:
         plan.update(phase="check", check={"results": [], "tasks": []}, branch=None,
                     training={"results": [], "acked": 0, "difficulty": 1, "ok": 0, "bad": 0,

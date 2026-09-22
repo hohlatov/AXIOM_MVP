@@ -1,0 +1,564 @@
+"use client";
+
+import { Suspense, useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Shell } from "@/components/Shell";
+import { useRequireAuth } from "@/lib/auth";
+import { apiFetch, ApiError } from "@/lib/api";
+import { track } from "@/lib/analytics";
+import { Button } from "@/components/ui";
+import { pluralSessions } from "@/lib/progress";
+import {
+  lessonHref, LessonAnswer, LessonStep, LessonSummary, PathData, PathStep, STEP_STATUS_LABELS, WorkedExample,
+} from "@/lib/learning";
+
+/**
+ * Занятие по теме — шаги 06–11 пути: обложка → короткий чек → развилка →
+ * тренировка блоками по 5 → контроль → итог. Порядок ведёт сервер, страница
+ * показывает текущий шаг и отправляет ответы и действия.
+ */
+export default function LessonPage() {
+  return (
+    <Suspense fallback={null}>
+      <Lesson />
+    </Suspense>
+  );
+}
+
+const ACTION_LABELS: Record<string, string> = {
+  intro_done: "Понятно, дальше",
+  explain_again: "Объясни иначе",
+  start_training: "Тренироваться",
+  confirm: "Подтвердить за 3 задания",
+  train: "Всё равно потренироваться",
+};
+
+function Lesson() {
+  const { user, loading } = useRequireAuth();
+  const params = useSearchParams();
+  const topic = params.get("topic") ?? "";
+  const mode = params.get("mode") === "review" ? "review" : "lesson";
+  const [cover, setCover] = useState<PathStep | null>(null);
+  const [step, setStep] = useState<LessonStep | null>(null);
+  const [summary, setSummary] = useState<LessonSummary | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!user || !topic) return;
+    apiFetch<PathData>("/api/v1/path")
+      .then((p) => setCover(p.steps.find((s) => s.topic === topic) ?? null))
+      .catch(() => setError("Не получилось загрузить тему"));
+  }, [user, topic]);
+
+  const finish = useCallback(async (lessonId: string) => {
+    setBusy(true);
+    try {
+      const s = await apiFetch<LessonSummary>(`/api/v1/lessons/${lessonId}/finish`, { method: "POST" });
+      track("lesson_finished", { topic: s.topic, mode: s.mode, outcome: s.outcome, counted: s.counted, xp: s.xp_earned });
+      setSummary(s);
+    } catch {
+      setError("Не получилось завершить занятие. Ответы сохранены — попробуй ещё раз");
+    } finally {
+      setBusy(false);
+    }
+  }, []);
+
+  const apply = useCallback(
+    async (next: LessonStep) => {
+      setStep(next);
+      if (next.phase === "branch" && next.branch) {
+        track("lesson_branch", { topic: next.topic, kind: next.branch.kind, score: next.branch.score });
+      }
+      if (next.phase === "done") await finish(next.id);
+    },
+    [finish]
+  );
+
+  async function start() {
+    setBusy(true);
+    setError(null);
+    try {
+      const s = await apiFetch<LessonStep>("/api/v1/lessons", { method: "POST", body: JSON.stringify({ topic, mode }) });
+      track("lesson_started", { topic, mode, phase: s.phase });
+      await apply(s);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Не получилось начать занятие");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function act(action: string) {
+    if (!step) return;
+    setBusy(true);
+    setError(null);
+    try {
+      track("lesson_action", { topic, action, phase: step.phase });
+      await apply(await apiFetch<LessonStep>(`/api/v1/lessons/${step.id}/action`, {
+        method: "POST",
+        body: JSON.stringify({ action }),
+      }));
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Не получилось");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function next() {
+    if (!step) return;
+    setBusy(true);
+    try {
+      await apply(await apiFetch<LessonStep>(`/api/v1/lessons/${step.id}/next`));
+    } catch {
+      setError("Не получилось загрузить следующее задание. Проверь соединение");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (loading || !user) return null;
+  if (!topic) {
+    return (
+      <Shell>
+        <p className="text-sm text-muted">Тема не выбрана. <Link href="/path" className="text-indigo">Открыть путь</Link></p>
+      </Shell>
+    );
+  }
+
+  return (
+    <Shell>
+      <div className="max-w-2xl">
+        {summary ? (
+          <Summary summary={summary} />
+        ) : !step ? (
+          <Cover topic={topic} mode={mode} cover={cover} busy={busy} error={error} onStart={start} />
+        ) : (
+          <>
+            <Header step={step} onFinish={() => finish(step.id)} busy={busy} />
+            {error && <p className="mt-4 text-sm text-brick">{error}</p>}
+            {step.phase === "branch" && step.branch && (
+              <Branch branch={step.branch} busy={busy} onAct={act} />
+            )}
+            {step.phase === "block_break" && step.block_break && (
+              <BlockBreak info={step.block_break} busy={busy} onContinue={() => act("continue")} onFinish={() => finish(step.id)} />
+            )}
+            {step.phase === "stuck" && step.stuck && (
+              <Stuck info={step.stuck} busy={busy} onAct={act} />
+            )}
+            {["check", "training", "control", "review"].includes(step.phase) && step.task && (
+              <TaskCard key={step.task.id} step={step} onNext={next} onSkipCheck={() => act("skip_check")} />
+            )}
+          </>
+        )}
+      </div>
+    </Shell>
+  );
+}
+
+function Cover({ topic, mode, cover, busy, error, onStart }: {
+  topic: string; mode: string; cover: PathStep | null; busy: boolean; error: string | null; onStart: () => void;
+}) {
+  const inProgress = cover?.status === "in_progress";
+  return (
+    <div>
+      <p className="text-xs font-medium uppercase tracking-wide text-indigo">
+        {mode === "review" ? "Повторение" : "Занятие"}
+        {cover && ` · ${STEP_STATUS_LABELS[cover.status]}`}
+      </p>
+      <h1 className="mt-2 font-display font-extrabold text-2xl text-ink">{topic}</h1>
+      {cover && <p className="mt-1 text-sm text-muted">{cover.blurb}</p>}
+      <div className="mt-5 rounded-card border border-hairline bg-card p-5 text-sm text-ink">
+        {mode === "review" ? (
+          <p>5 заданий, около 5 минут. Проверим, что тема держится: 4 верных — и следующее повторение отодвинется.</p>
+        ) : (
+          <ol className="space-y-2">
+            <li><span className="font-mono text-indigo">1</span> · Короткий чек — 4 задания, чтобы понять, с чего начинать</li>
+            <li><span className="font-mono text-indigo">2</span> · Тренировка — 3 блока по 5 заданий, сложность подстраивается</li>
+            <li><span className="font-mono text-indigo">3</span> · Контроль — 3 задания без подсказок, нужно 2 верных</li>
+          </ol>
+        )}
+        {cover && <p className="mt-4 text-muted">Около {cover.minutes} минут · закончить можно в любой момент</p>}
+        {cover?.status === "locked" && (
+          <p className="mt-3 text-amber">{cover.reason}. Открыть можно и так — но будет труднее.</p>
+        )}
+      </div>
+      {error && <p className="mt-3 text-sm text-brick">{error}</p>}
+      <div className="mt-5 flex gap-3">
+        <Button onClick={onStart} disabled={busy}>
+          {inProgress ? "Продолжить" : "Начать"}
+        </Button>
+        <Link href="/path" className="focus-ring rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
+          На путь
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function Header({ step, onFinish, busy }: { step: LessonStep; onFinish: () => void; busy: boolean }) {
+  const p = step.progress;
+  const stages =
+    step.mode === "review"
+      ? [{ key: "review", label: "Повторение", done: p.review.done, target: p.review.target }]
+      : [
+          { key: "check", label: "Чек", done: p.check.done, target: p.check.target },
+          { key: "training", label: `Тренировка`, done: p.training.done, target: p.training.target },
+          { key: "control", label: "Контроль", done: p.control.done, target: p.control.target },
+        ];
+  const current =
+    step.phase === "branch" ? "check" : ["block_break", "stuck"].includes(step.phase) ? "training" : step.phase;
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display font-extrabold text-2xl text-ink">{step.topic}</h1>
+        <button onClick={onFinish} disabled={busy} className="focus-ring text-sm font-medium text-muted hover:text-ink">
+          Закончить занятие
+        </button>
+      </div>
+      <ol className="mt-3 flex flex-wrap gap-2" aria-label="Этапы занятия">
+        {stages.map((s) => (
+          <li
+            key={s.key}
+            aria-current={s.key === current ? "step" : undefined}
+            className={`rounded-full px-3 py-1 text-xs font-medium ${
+              s.key === current ? "bg-indigo text-white" : "border border-hairline text-muted"
+            }`}
+          >
+            {s.label} <span className="font-mono">{s.done}/{s.target}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Example({ title, example }: { title: string; example: WorkedExample }) {
+  return (
+    <div className="mt-4 rounded-lg bg-paper p-4 text-sm">
+      <p className="text-xs font-medium uppercase tracking-wide text-muted">{title}</p>
+      <p className="mt-2 text-ink leading-relaxed">{example.question}</p>
+      <p className="mt-2 text-ink">
+        Ответ: <span className="font-mono font-semibold">{example.answer}</span>
+      </p>
+      <p className="mt-2 text-ink leading-relaxed">{example.explanation}</p>
+    </div>
+  );
+}
+
+function Branch({ branch, busy, onAct }: {
+  branch: NonNullable<LessonStep["branch"]>; busy: boolean; onAct: (a: string) => void;
+}) {
+  const title = branch.kind === "zero" ? "Разберём на примере" : "Где не сошлось";
+  return (
+    <div className="mt-6 rounded-card border border-hairline bg-card p-6">
+      <p className="text-sm text-ink leading-relaxed">{branch.comment}</p>
+      {branch.example && <Example title={title} example={branch.example} />}
+      <div className="mt-5 flex flex-wrap gap-2">
+        {branch.actions.map((a, i) => (
+          <Button key={a} variant={i === 0 ? "primary" : "secondary"} disabled={busy} onClick={() => onAct(a)}>
+            {ACTION_LABELS[a] ?? a}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BlockBreak({ info, busy, onContinue, onFinish }: {
+  info: NonNullable<LessonStep["block_break"]>; busy: boolean; onContinue: () => void; onFinish: () => void;
+}) {
+  return (
+    <div className="mt-6 rounded-card border border-hairline bg-card p-6">
+      <p className="text-xs font-medium uppercase tracking-wide text-indigo">Блок {info.block} пройден</p>
+      <p className="mt-2 font-display font-bold text-xl text-ink">
+        {info.correct} из {info.total}
+      </p>
+      <p className="mt-1 text-sm text-muted">
+        {info.blocks_left > 0 ? `Осталось блоков: ${info.blocks_left}, потом короткий контроль.` : "Дальше — контроль."}
+      </p>
+      {info.suggest_finish && (
+        <p className="mt-3 text-sm text-ink">Ты занимаешься уже полчаса. Можно остановиться — продолжишь с этого места.</p>
+      )}
+      <div className="mt-5 flex flex-wrap gap-2">
+        <Button onClick={onContinue} disabled={busy}>Дальше</Button>
+        <Button variant="secondary" onClick={onFinish} disabled={busy}>Закончить</Button>
+      </div>
+    </div>
+  );
+}
+
+function Stuck({ info, busy, onAct }: {
+  info: NonNullable<LessonStep["stuck"]>; busy: boolean; onAct: (a: string) => void;
+}) {
+  return (
+    <div className="mt-6 rounded-card border border-hairline bg-card p-6">
+      <p className="text-sm text-ink leading-relaxed">
+        Три подряд не сошлись. Скорее всего, не хватает одного шага — это нормально.
+      </p>
+      {info.example && <Example title="Посмотри на пример, потом попробуем проще" example={info.example} />}
+      <div className="mt-5 flex flex-wrap gap-2">
+        {info.can_explain_again && !info.example && (
+          <Button disabled={busy} onClick={() => onAct("explain_again")}>Объясни иначе</Button>
+        )}
+        <Button variant={info.example ? "primary" : "secondary"} disabled={busy} onClick={() => onAct("keep_going")}>
+          {info.example ? "Понятно, продолжим" : "Продолжить всё равно"}
+        </Button>
+        <Button variant="secondary" disabled={busy} onClick={() => onAct("postpone")}>
+          Отложим до завтра
+        </Button>
+      </div>
+      {info.prereq && (
+        <p className="mt-3 text-sm text-muted">
+          Если отложим — сначала пройдём «{info.prereq}»: без неё эта тема не встанет.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function TaskCard({ step, onNext, onSkipCheck }: { step: LessonStep; onNext: () => void; onSkipCheck: () => void }) {
+  const task = step.task!;
+  const phase = step.phase;
+  const [answer, setAnswer] = useState("");
+  const [result, setResult] = useState<LessonAnswer | null>(null);
+  const [retried, setRetried] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit(value: string | null, retry = false) {
+    if (value !== null && !value.trim()) {
+      setError("Введи ответ" + (phase === "check" ? " или нажми «Не знаю»" : ""));
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await apiFetch<LessonAnswer>(`/api/v1/lessons/${step.id}/answer`, {
+        method: "POST",
+        body: JSON.stringify({ task_id: task.id, answer: value, retry }),
+      });
+      track(r.is_correct === false ? "task_failed" : "task_completed", {
+        task_id: task.id, topic: task.topic, phase, retry, lesson_id: step.id,
+      });
+      if (r.level_up) track("level_up", { level: r.level });
+      if (phase === "check") {
+        onNext(); // чек — разведка: без обратной связи по каждому заданию
+        return;
+      }
+      setResult(r);
+    } catch {
+      setError("Не получилось отправить ответ. Проверь соединение");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function retry() {
+    track("mistake_retry", { task_id: task.id, topic: task.topic });
+    setRetried(true);
+    setResult(null);
+    setAnswer("");
+  }
+
+  const headline =
+    phase === "check"
+      ? "Короткий чек — пойму, с чего начинать. Это не оценка 🔍"
+      : phase === "control"
+      ? "Контроль: без подсказок"
+      : phase === "review"
+      ? "Повторение"
+      : `Блок ${step.progress.block} из ${step.progress.blocks}`;
+
+  return (
+    <div className="mt-6 rounded-card border border-hairline bg-card p-6">
+      <p className="text-xs font-medium uppercase tracking-wide text-indigo">{headline}</p>
+      <p className="mt-3 text-base text-ink leading-relaxed">{task.question}</p>
+
+      {!result ? (
+        <div className="mt-5">
+          {task.options ? (
+            <div className="flex flex-col gap-2">
+              {task.options.map((o) => (
+                <button
+                  key={o}
+                  disabled={busy}
+                  onClick={() => submit(o, retried)}
+                  className="focus-ring rounded-lg border border-hairline px-4 py-2.5 text-left text-sm text-ink hover:bg-paper"
+                >
+                  {o}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <form
+              className="flex gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                submit(answer, retried);
+              }}
+            >
+              <input
+                id="lesson-answer"
+                value={answer}
+                onChange={(e) => setAnswer(e.target.value)}
+                placeholder="Твой ответ"
+                autoComplete="off"
+                className="focus-ring flex-1 rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm text-ink"
+              />
+              <Button type="submit" disabled={busy}>
+                {busy ? "Проверяем…" : "Ответить"}
+              </Button>
+            </form>
+          )}
+          {phase === "check" && (
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              <button onClick={() => submit(null)} disabled={busy} className="focus-ring text-sm font-medium text-muted hover:text-ink">
+                Не знаю
+              </button>
+              <button onClick={onSkipCheck} disabled={busy} className="focus-ring text-sm font-medium text-muted hover:text-ink">
+                Я эту тему совсем не знаю
+              </button>
+            </div>
+          )}
+          {error && <p className="mt-2 text-sm text-brick">{error}</p>}
+        </div>
+      ) : result.is_correct ? (
+        <div className="mt-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg bg-teal-soft px-4 py-3 text-sm">
+            <span className="font-medium text-teal">Верно</span>
+            {result.xp_awarded > 0 && <span className="font-mono text-teal">+{result.xp_awarded} XP</span>}
+          </div>
+          {result.mistakes_fixed > 0 && (
+            <p className="mt-3 text-sm text-ink">Старая ошибка по этой теме исправлена — самое ценное действие.</p>
+          )}
+          {retried && <p className="mt-3 text-sm text-muted">Со второй попытки — засчитано, но без бонуса первой.</p>}
+          <Button onClick={onNext} className="mt-4">Дальше</Button>
+        </div>
+      ) : (
+        <div className="mt-5">
+          <div className="rounded-lg bg-paper px-4 py-3 text-sm text-ink">Не сошлось. Разберём, где расхождение?</div>
+          {showSolution && (
+            <div className="mt-4 space-y-2 text-sm">
+              <p className="text-ink">
+                Ответ: <span className="font-mono font-semibold">{result.correct_answer}</span>
+              </p>
+              <p className="text-ink leading-relaxed">{result.explanation}</p>
+              <p className="text-muted">Ошибка в журнале. Через день попадётся похожее задание — решишь, и она закроется.</p>
+            </div>
+          )}
+          <div className="mt-4 flex flex-wrap gap-2">
+            {phase === "training" && !retried && !showSolution && (
+              <Button variant="secondary" onClick={retry}>Ещё раз</Button>
+            )}
+            {!showSolution && (
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setShowSolution(true);
+                  if (result.mistake_id) {
+                    track("mistake_review_opened", { task_id: task.id, topic: task.topic, source: "lesson" });
+                    apiFetch(`/api/v1/mistakes/${result.mistake_id}/review`, { method: "POST" }).catch(() => {});
+                  }
+                }}
+              >
+                Разобрать
+              </Button>
+            )}
+            <Button onClick={onNext}>Дальше</Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const OUTCOME_TEXT: Record<LessonSummary["outcome"], { title: string; text: string }> = {
+  passed: { title: "Тема освоена", text: "Тренировка и контроль пройдены. Через неделю попросим коротко повторить — так знание закрепится." },
+  control_failed: { title: "Почти", text: "Контроль пока не сдался. Тема остаётся доступной — попробуй ещё раз в следующий заход." },
+  partial: { title: "Занятие сохранено", text: "Продолжишь с того же места — ступень на пути отмечена «в работе»." },
+  abandoned: { title: "Занятие сохранено", text: "Продолжишь с того же места." },
+  stuck: { title: "Отложим до завтра", text: "Это не провал: тема просто требует опоры. Вернёмся к ней, когда опора будет." },
+  review_ok: { title: "Тема держится", text: "Повторение пройдено — следующее не скоро." },
+  review_weak: { title: "Стоит освежить", text: "Часть заданий не сошлась. Можно пройти занятие по теме ещё раз." },
+};
+
+const NOT_COUNTED: Record<string, string> = {
+  too_short: "В ритм недели не попало: засчитываются 20 минут работы или занятие, пройденное целиком, но не быстрее 8 минут.",
+  already_counted_today: "Сегодня занятие уже засчитано — в ритм идёт одно в день.",
+  empty: "В этом занятии не было ответов.",
+};
+
+function Summary({ summary }: { summary: LessonSummary }) {
+  const o = OUTCOME_TEXT[summary.outcome];
+  const left = Math.max(0, summary.rhythm.goal - summary.rhythm.done_this_week);
+  return (
+    <div>
+      <p className="text-xs font-medium uppercase tracking-wide text-indigo">Итог · {summary.topic}</p>
+      <h1 className="mt-2 font-display font-extrabold text-2xl text-ink">{o.title}</h1>
+      <p className="mt-2 text-sm text-ink leading-relaxed">{o.text}</p>
+      {summary.level_up && (
+        <p className="mt-3 rounded-lg border border-indigo/30 bg-indigo-soft px-4 py-3 text-sm text-ink">
+          Новый уровень: <span className="font-mono font-semibold">{summary.level}</span>
+        </p>
+      )}
+
+      <section className="mt-5 rounded-card border border-hairline bg-card p-5">
+        <p className="text-sm text-ink">
+          «{summary.topic}»: {STEP_STATUS_LABELS[summary.status_before].toLowerCase()} →{" "}
+          <span className="font-semibold">{STEP_STATUS_LABELS[summary.status_after].toLowerCase()}</span>
+        </p>
+        <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
+          {[
+            ["Заданий", summary.tasks_answered],
+            ["Верно", summary.correct_answers],
+            ["XP", `+${summary.xp_earned}`],
+          ].map(([label, value]) => (
+            <div key={label as string} className="rounded-lg bg-paper px-2 py-3">
+              <dt className="text-xs text-muted">{label}</dt>
+              <dd className="mt-1 font-mono text-xl font-semibold text-ink">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {(summary.mistakes_opened > 0 || summary.mistakes_fixed > 0) && (
+          <p className="mt-4 text-sm text-ink">
+            {summary.mistakes_fixed > 0 && `Исправлено старых ошибок: ${summary.mistakes_fixed}. `}
+            {summary.mistakes_opened > 0 && `Новых в журнале: ${summary.mistakes_opened}.`}
+          </p>
+        )}
+        <p className="mt-4 border-t border-hairline pt-4 text-sm text-ink">
+          {summary.counted
+            ? left > 0
+              ? `Неделя: ${summary.rhythm.done_this_week} из ${summary.rhythm.goal}. Ещё ${pluralSessions(left)} — и неделя в ритме.`
+              : "Неделя в ритме."
+            : NOT_COUNTED[summary.not_counted_reason ?? "too_short"] ?? ""}
+        </p>
+        {summary.postpone_to && (
+          <p className="mt-3 text-sm text-ink">Следующим лучше пройти «{summary.postpone_to}» — это опора для этой темы.</p>
+        )}
+      </section>
+
+      <div className="mt-6 flex flex-wrap gap-3">
+        {summary.next_topic && summary.next_topic !== summary.topic && (
+          <Link
+            href={lessonHref(summary.postpone_to ?? summary.next_topic)}
+            className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-hover"
+          >
+            Дальше: «{summary.postpone_to ?? summary.next_topic}»
+          </Link>
+        )}
+        <Link href="/path" className="focus-ring rounded-lg border border-hairline bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
+          На путь
+        </Link>
+        {summary.mistakes_opened > 0 && (
+          <Link href="/mistakes" className="focus-ring rounded-lg border border-hairline bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
+            Разобрать ошибки
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}

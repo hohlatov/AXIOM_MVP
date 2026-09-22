@@ -34,6 +34,9 @@ ALLOWED_EVENTS: set[str] = {
     "struggle_detected", "struggle_option_selected",
     "rhythm_goal_changed", "rhythm_pause_set",
     "level_up",
+    # Путь ученика: цель, путь, входная диагностика, занятие по теме
+    "goal_set", "path_viewed", "placement_started", "placement_completed",
+    "lesson_started", "lesson_branch", "lesson_action", "lesson_finished",
     # Заготовки на будущее — фичи ещё нет, но схема закреплена заранее
     # (см. analytics-spec.md §3), чтобы её не забыли при реализации.
     "onboarding_completed", "hint_used",

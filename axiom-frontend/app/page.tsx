@@ -27,7 +27,7 @@ export default function Home() {
 
   useEffect(() => {
     if (loading || !user) return;
-    router.replace("/dashboard");
+    router.replace("/path");
   }, [user, loading, router]);
 
   if (loading) {
@@ -38,7 +38,7 @@ export default function Home() {
     );
   }
 
-  if (user) return null; // уже авторизован — эффект выше уводит на /dashboard
+  if (user) return null; // уже авторизован — эффект выше уводит на /path
 
   return (
     <div className="min-h-screen bg-paper">

@@ -41,6 +41,7 @@ NEXT_REVIEW_AFTER = timedelta(days=21)
 @dataclass(frozen=True)
 class TopicFacts:
     active_lesson: bool = False
+    resumable: bool = False                # последнее занятие прервано — продолжим с того же этапа
     confirmations: int = 0                 # успешные занятия + успешные повторения
     last_confirmed_at: datetime | None = None
     placement_score: int | None = None     # 0..2 по входной диагностике
@@ -76,8 +77,8 @@ def step_states(path: tuple[Step, ...], facts: dict[str, TopicFacts], now: datet
         f = facts.get(step.topic, TopicFacts())
         missing = tuple(p for p in step.prereqs if not _passed(facts.get(p, TopicFacts())))
         placement = _placement_label(f.placement_score)
-        if f.active_lesson:
-            status, reason = IN_PROGRESS, "Занятие начато — можно продолжить с того же места"
+        if f.active_lesson or f.resumable:
+            status, reason = IN_PROGRESS, "Занятие начато — продолжишь с того же места"
         elif _review_due(f, now):
             status, reason = REVIEW_DUE, "Пора проверить, что тема держится: 5 минут"
         elif _passed(f):

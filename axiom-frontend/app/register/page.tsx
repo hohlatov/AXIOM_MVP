@@ -30,7 +30,7 @@ export default function RegisterPage() {
     setSubmitting(true);
     try {
       await register(email, password, grade ? Number(grade) : null, consent);
-      router.replace("/dashboard");
+      router.replace("/goal");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Не удалось зарегистрироваться");
     } finally {

@@ -46,7 +46,7 @@ function VkCallbackInner() {
       setAccessToken(tokens.access_token);
       setRefreshToken(tokens.refresh_token);
       track("login", { method: "vk" });
-      router.replace("/dashboard");
+      router.replace("/path");
     } catch (err) {
       track("vk_oauth_failed", { error_code: err instanceof Error ? err.message : "unknown" });
       setError(err instanceof Error ? err.message : "Не удалось войти через VK");

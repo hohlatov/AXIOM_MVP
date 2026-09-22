@@ -315,6 +315,24 @@ async def test_partial_exit_and_one_active_lesson(client, auth_headers):
     assert summary["not_counted_reason"] == "too_short"
 
 
+async def test_partial_exit_resumes_from_the_same_stage(client, auth_headers):
+    headers, _ = auth_headers
+    answers = await _answers()
+    step = await _post(client, headers, "/api/v1/lessons", {"topic": "Функции"})
+    for _ in range(2):
+        await _answer(client, headers, step["id"], step, answers)
+        step = await _step(client, headers, step["id"])
+    summary = await _post(client, headers, f"/api/v1/lessons/{step['id']}/finish")
+    assert summary["outcome"] == "partial" and summary["status_after"] == "in_progress"
+
+    path = {s["topic"]: s for s in (await _get(client, headers, "/api/v1/path"))["steps"]}
+    assert path["Функции"]["status"] == "in_progress" and path["Функции"]["active_lesson_id"] is None
+
+    again = await _post(client, headers, "/api/v1/lessons", {"topic": "Функции"})
+    assert again["id"] != step["id"]
+    assert again["phase"] == "check" and again["progress"]["check"]["done"] == 2
+
+
 async def test_passed_lesson_counts_into_rhythm(client, auth_headers):
     headers, _ = auth_headers
     lid = await _pass_lesson(client, headers, "Проценты", await _answers())
