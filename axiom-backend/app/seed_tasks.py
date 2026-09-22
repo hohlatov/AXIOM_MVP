@@ -16,6 +16,7 @@ import asyncio
 
 from sqlalchemy import select
 
+from app.content.generators import GENERATORS, generate_pool
 from app.db.session import AsyncSessionLocal
 from app.models.trainer import TrainerTask
 
@@ -230,7 +231,18 @@ RUSSIAN_TASKS = [
          explanation="я-б-л-о-к-о — 6 букв."),
 ]
 
-ALL_TASKS = MATH_TASKS + RUSSIAN_TASKS
+# Сгенерированные задания по математике: занятию нужно ~20 заданий на тему, а
+# вручную написано 5–7. Генераторы детерминированы (app/content/generators.py),
+# поэтому пул одинаков при каждом запуске и сид остаётся идемпотентным.
+GENERATED_PER_DIFFICULTY = 12
+GENERATED_TASKS = [
+    dict(subject="math", topic=t.topic, difficulty=t.difficulty, question=t.question, options=None,
+         correct_answer=t.correct_answer, explanation=t.explanation, source="generated")
+    for topic in GENERATORS
+    for t in generate_pool(topic, GENERATED_PER_DIFFICULTY)
+]
+
+ALL_TASKS = MATH_TASKS + RUSSIAN_TASKS + GENERATED_TASKS
 
 
 async def seed():

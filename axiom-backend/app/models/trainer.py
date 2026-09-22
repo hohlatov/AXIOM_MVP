@@ -19,6 +19,9 @@ class TrainerTask(Base):
     options: Mapped[list[str] | None] = mapped_column(ARRAY(String), nullable=True)  # None => свободный ответ
     correct_answer: Mapped[str] = mapped_column(String(255))
     explanation: Mapped[str] = mapped_column(Text)  # разбор ошибки — показывается после ответа
+    # "bank" — написано вручную (seed_tasks.py), "generated" — из генератора
+    # (app/content/generators.py). Нужно, чтобы отличать в аналитике и при ревью контента.
+    source: Mapped[str] = mapped_column(String(16), default="bank", server_default="bank")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
