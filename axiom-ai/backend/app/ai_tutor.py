@@ -7,8 +7,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from openai import OpenAI
-
+from . import llm
 from .pedagogy_rag import PedagogyRAG
 from .skills import SkillsService
 
@@ -16,15 +15,13 @@ from .skills import SkillsService
 class AITutorService:
     def __init__(self, kb_dir: Path):
         self.kb_dir = kb_dir
-        self.model = os.getenv("AXIOM_OPENAI_MODEL", "gpt-5.6-luna")
-        self.api_key = os.getenv("OPENAI_API_KEY")
         self.mock = os.getenv("AXIOM_MOCK_LLM") == "1"
         self.pedagogy = PedagogyRAG(kb_dir.parent / "rag")
         self._topics = self._load_topics()
 
     @property
     def enabled(self) -> bool:
-        return self.mock or bool(self.api_key)
+        return self.mock or llm.has_key()
 
     def _load_topics(self) -> list[dict[str, Any]]:
         manifest = json.loads((self.kb_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -175,15 +172,8 @@ class AITutorService:
 - закончи одним коротким вопросом для проверки понимания, если это уместно;
 - верни только JSON с полями answer (строка) и visual_spec (объект или null), без Markdown-ограждения.
 """.strip()
-        client = OpenAI(api_key=self.api_key)
-        response = client.responses.create(
-            model=self.model,
-            input=prompt,
-            reasoning={"effort": "low"},
-            max_output_tokens=700,
-            store=False,
-        )
-        raw = re.sub(r"^```(?:json)?|```$", "", response.output_text.strip(), flags=re.MULTILINE).strip()
+        text = llm.complete(user=prompt, default_model="gpt-5.6-luna", max_tokens=700, json_mode=True)
+        raw = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.MULTILINE).strip()
         visual_spec = None
         try:
             generated = json.loads(raw)

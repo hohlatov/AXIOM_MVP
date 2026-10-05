@@ -1,0 +1,119 @@
+import json
+from types import SimpleNamespace
+
+import pytest
+
+from app import llm
+
+
+class FakeClient:
+    """Записывает, как именно адаптер вызвал провайдера."""
+
+    def __init__(self, text='{"answer": "ok", "visual_spec": null}'):
+        self.calls = []
+        self.text = text
+        self.responses = SimpleNamespace(create=self._responses)
+        self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._chat))
+
+    def _responses(self, **kw):
+        self.calls.append(("responses", kw))
+        return SimpleNamespace(output_text=self.text)
+
+    def _chat(self, **kw):
+        self.calls.append(("chat", kw))
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=self.text))])
+
+
+@pytest.fixture
+def fake(monkeypatch):
+    for name in ("AXIOM_LLM_API", "AXIOM_LLM_MODEL", "AXIOM_OPENAI_MODEL", "OPENAI_BASE_URL",
+                 "AXIOM_LLM_API_KEY", "AXIOM_MOCK_LLM"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    client = FakeClient()
+    monkeypatch.setattr(llm, "_make_client", lambda: client)
+    return client
+
+
+def test_no_key_raises(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("AXIOM_LLM_API_KEY", raising=False)
+    assert not llm.has_key()
+    with pytest.raises(llm.LLMError):
+        llm.complete(user="x", default_model="m")
+
+
+def test_responses_style_keeps_openai_only_params(fake):
+    schema = {"type": "object"}
+    llm.complete(user="u", default_model="m1", max_tokens=700, json_schema=schema, schema_name="g")
+    style, kw = fake.calls[0]
+    assert style == "responses"
+    assert kw["model"] == "m1" and kw["store"] is False
+    assert kw["reasoning"] == {"effort": "low"} and kw["max_output_tokens"] == 700
+    assert kw["text"]["format"]["strict"] is True and kw["text"]["format"]["name"] == "g"
+
+
+def test_base_url_switches_to_chat_without_openai_only_params(fake, monkeypatch):
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://llm.example/v1")
+    schema = {"type": "object", "properties": {"score": {"type": "integer"}}}
+    llm.complete(system="sys", user="u", default_model="m", max_tokens=300, json_schema=schema)
+    style, kw = fake.calls[0]
+    assert style == "chat"
+    assert not {"reasoning", "store", "text"} & kw.keys()
+    assert kw["response_format"] == {"type": "json_object"}
+    assert "score" in kw["messages"][0]["content"]  # схема дописана в промпт
+    assert kw["max_tokens"] == 300
+
+
+def test_explicit_api_overrides_caller_preference(fake, monkeypatch):
+    llm.complete(user="u", default_model="m", api="chat")
+    assert fake.calls[0][0] == "chat"
+    monkeypatch.setenv("AXIOM_LLM_API", "responses")
+    llm.complete(user="u", default_model="m", api="chat")
+    assert fake.calls[1][0] == "responses"
+
+
+def test_model_resolution_order(fake, monkeypatch):
+    assert llm.resolve_model("dflt") == "dflt"
+    monkeypatch.setenv("AXIOM_OPENAI_MODEL", "legacy")
+    assert llm.resolve_model("dflt") == "legacy"
+    monkeypatch.setenv("AXIOM_LLM_MODEL", "new")
+    assert llm.resolve_model("dflt") == "new"
+
+
+def test_services_go_through_adapter(fake, monkeypatch):
+    from pathlib import Path
+
+    from app.ai_tutor import AITutorService
+    from app.tutor import ShortTaskTutor
+
+    root = Path(__file__).resolve().parents[1]
+    service = AITutorService(root / "data" / "kb")
+    # RAG-индекс тянет модель эмбеддингов — в этом тесте проверяем только вызов LLM
+    service.pedagogy = SimpleNamespace(search=lambda *a, **k: [], format_cards=lambda cards: "")
+    assert service.enabled
+    out = service.ask(message="как решать линейные уравнения?", history=[], subtopic_id="3.1.1")
+    assert out["ai_used"] and out["answer"] == "ok"
+
+    fake.text = "Подсказка"
+    tutor = ShortTaskTutor()
+    tutor.pedagogy = SimpleNamespace(safe_format_context=lambda *a, **k: "", format_cards=lambda c: "",
+                                     search=lambda *a, **k: [])
+    hint = tutor.help(task={"topic": "Уравнения", "condition": "x+1=2", "answer": "1"},
+                      attempts=[{"answer": "3", "correct": False}], questions=[], question=None)
+    assert hint.ai_used and hint.hint == "Подсказка"
+    assert [c[0] for c in fake.calls] == ["responses", "responses"]
+
+
+def test_skills_json_mode_retries_on_garbage(fake):
+    from pathlib import Path
+
+    from app.skills import SkillsService
+
+    skills = SkillsService(Path(__file__).resolve().parents[1] / "data" / "kb")
+    fake.text = "не json"
+    with pytest.raises(RuntimeError):
+        skills._chat_json("sys", {"a": 1}, 0.2)
+    assert len(fake.calls) == 3 and all(c[0] == "chat" for c in fake.calls)
+    fake.text = json.dumps({"ok": True})
+    assert skills._chat_json("sys", {"a": 1}, 0.2) == {"ok": True}

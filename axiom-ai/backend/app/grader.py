@@ -2,10 +2,10 @@
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 from typing import Any
 
+from . import llm
 from .pedagogy_rag import PedagogyRAG
 from .schemas import GradeResponse, StructuralCheck
 
@@ -101,13 +101,11 @@ def build_prompt(
 
 class AIGrader:
     def __init__(self):
-        self.api_key = os.getenv("OPENAI_API_KEY")
-        self.model = os.getenv("AXIOM_OPENAI_MODEL", "gpt-5.6-luna")
         self.pedagogy = PedagogyRAG(Path(__file__).resolve().parents[1] / "data" / "rag")
 
     @property
     def enabled(self) -> bool:
-        return bool(self.api_key)
+        return llm.has_key()
 
     def grade(
         self,
@@ -132,43 +130,27 @@ class AIGrader:
                 structural_check=structural,
             )
 
-        from openai import OpenAI
-        client = OpenAI(api_key=self.api_key)
         pedagogy = self.pedagogy.safe_format_context(
             f"Задание ОГЭ №{task.get('task_number')}. {task.get('condition', '')}. "
             f"Проверка развёрнутого решения и объяснение ошибок."
         )
 
-        response = client.responses.create(
-            model=self.model,
-            input=[{
-                "role": "user",
-                "content": [{
-                    "type": "input_text",
-                    "text": build_prompt(
-                        task=task,
-                        solution=solution,
-                        graph=graph,
-                        geometry=geometry,
-                        structural=structural,
-                        pedagogy=pedagogy,
-                    ),
-                }],
-            }],
-            reasoning={"effort": "low"},
-            text={
-                "format": {
-                    "type": "json_schema",
-                    "name": "oge_extended_grade",
-                    "strict": True,
-                    "schema": GRADE_SCHEMA,
-                }
-            },
-            max_output_tokens=700,
-            store=False,
+        text = llm.complete(
+            user=build_prompt(
+                task=task,
+                solution=solution,
+                graph=graph,
+                geometry=geometry,
+                structural=structural,
+                pedagogy=pedagogy,
+            ),
+            default_model="gpt-5.6-luna",
+            max_tokens=700,
+            json_schema=GRADE_SCHEMA,
+            schema_name="oge_extended_grade",
         )
 
-        raw = json.loads(response.output_text)
+        raw = json.loads(text)
         score = max(0, min(max_score, int(raw["score"])))
 
         return GradeResponse(

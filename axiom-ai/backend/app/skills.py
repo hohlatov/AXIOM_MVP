@@ -9,7 +9,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from openai import OpenAI
+from . import llm
 
 from .pedagogy_rag import PedagogyRAG
 
@@ -20,8 +20,7 @@ logger = logging.getLogger(__name__)
 class SkillsService:
     def __init__(self, kb_dir: Path):
         self.kb_dir = kb_dir
-        self.model = os.getenv("AXIOM_OPENAI_MODEL") or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-        self.base_url = os.getenv("OPENAI_BASE_URL") or None
+        self.default_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
         self.mock = os.getenv("AXIOM_MOCK_LLM") == "1"
         self.pedagogy = PedagogyRAG(Path(__file__).resolve().parents[1] / "data" / "rag")
         self._topics = self._load_topics()
@@ -31,7 +30,7 @@ class SkillsService:
 
     @property
     def enabled(self) -> bool:
-        return self.mock or bool(os.getenv("OPENAI_API_KEY"))
+        return self.mock or llm.has_key()
 
     def _load_topics(self) -> list[dict[str, Any]]:
         manifest = json.loads((self.kb_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -269,20 +268,17 @@ class SkillsService:
         raise KeyError("Неизвестная подтема или навык.")
 
     def _chat_json(self, system: str, payload: dict[str, Any], temperature: float) -> dict[str, Any]:
-        client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], base_url=self.base_url)
         last_error: Exception | None = None
         for attempt in range(3):
             try:
-                response = client.chat.completions.create(
-                    model=self.model,
+                raw = llm.complete(
+                    system=system,
+                    user=json.dumps(payload, ensure_ascii=False),
+                    default_model=self.default_model,
                     temperature=temperature if attempt == 0 else min(temperature, 0.3),
-                    response_format={"type": "json_object"},
-                    messages=[
-                        {"role": "system", "content": system},
-                        {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
-                    ],
-                )
-                raw = response.choices[0].message.content or "{}"
+                    json_mode=True,
+                    api="chat",
+                ) or "{}"
                 cleaned = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.MULTILINE).strip()
                 if not cleaned.startswith("{"):
                     match = re.search(r"\{[\s\S]*\}", cleaned)

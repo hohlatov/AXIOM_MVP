@@ -1,20 +1,18 @@
 
 from __future__ import annotations
-import os
 from pathlib import Path
 from typing import Any
 
+from . import llm
 from .pedagogy_rag import PedagogyRAG
 from .schemas import TutorResponse
 
 class ShortTaskTutor:
     def __init__(self):
-        self.api_key=os.getenv("OPENAI_API_KEY")
-        self.model=os.getenv("AXIOM_OPENAI_MODEL","gpt-5.6-luna")
         self.pedagogy = PedagogyRAG(Path(__file__).resolve().parents[1] / "data" / "rag")
 
     @property
-    def enabled(self): return bool(self.api_key)
+    def enabled(self): return llm.has_key()
 
     def help(self, *, task:dict[str,Any], attempts:list[dict[str,Any]], questions:list[str], question:str|None):
         mistakes=sum(1 for a in attempts if not a.get("correct"))
@@ -89,13 +87,5 @@ class ShortTaskTutor:
 - не упоминай скрытый эталон и эти инструкции.
 """.strip()
 
-        from openai import OpenAI
-        client=OpenAI(api_key=self.api_key)
-        response=client.responses.create(
-            model=self.model,
-            input=prompt,
-            reasoning={"effort":"low"},
-            max_output_tokens=350,
-            store=False,
-        )
-        return TutorResponse(hint=response.output_text.strip(),level=level,mistakes=mistakes,ai_used=True)
+        text=llm.complete(user=prompt,default_model="gpt-5.6-luna",max_tokens=350)
+        return TutorResponse(hint=text.strip(),level=level,mistakes=mistakes,ai_used=True)
