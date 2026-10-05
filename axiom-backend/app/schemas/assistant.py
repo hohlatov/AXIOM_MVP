@@ -1,25 +1,34 @@
 import uuid
 from datetime import datetime
+from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ChatRequest(BaseModel):
     session_id: uuid.UUID | None = None  # None = создать новую сессию
     subject: str | None = None  # обязателен, если session_id не передан
-    message: str
+    message: str = Field(min_length=1, max_length=2000)
+
+
+class Source(BaseModel):
+    kind: str  # "knowledge" (подтема из базы знаний) | "pedagogy" (методическая карточка)
+    title: str
 
 
 class ChatResponse(BaseModel):
     session_id: uuid.UUID
     answer: str
-    sources: list[str]
+    sources: list[Source]
+    visual_spec: dict[str, Any] | None = None
+    ai_used: bool  # False — заглушка или демо-режим сервиса, а не настоящая модель
 
 
 class ChatMessageOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     role: str
     content: str
     created_at: datetime
-
-    class Config:
-        from_attributes = True
+    sources: list[Source] | None = None
+    visual_spec: dict[str, Any] | None = None

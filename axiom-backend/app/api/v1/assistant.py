@@ -4,6 +4,7 @@
 делегирует ИИ-сервису Валентины (docs/ai-service-contract.md, раздел 1).
 Работает в mock-режиме (AI_SERVICE_MOCK=true), пока её сервис не задеплоен.
 """
+import logging
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -13,10 +14,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.auth import get_current_user
 from app.core.ai_client import AIServiceError, get_chat_answer
 from app.core.rate_limit import rate_limit_by_key
+from app.core.student_context import build_student_context
 from app.db.session import get_db
 from app.models.assistant import ChatMessage, ChatSession
 from app.models.user import User
 from app.schemas.assistant import ChatMessageOut, ChatRequest, ChatResponse
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/assistant", tags=["assistant"])
 
@@ -60,19 +64,26 @@ async def chat(
     db.add(user_msg)
     await db.commit()
 
+    student_context = await build_student_context(db, user, session.subject)
     try:
-        result = await get_chat_answer(str(user.id), session.subject, payload.message, history)
+        result = await get_chat_answer(payload.message, history, student_context)
     except AIServiceError as e:
-        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e))
+        # Подробности (адрес внутреннего сервиса, текст ошибки) — в лог, не ученику.
+        logger.error("AI service error: %s", e)
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                            detail="Ассистент временно недоступен. Попробуйте чуть позже.")
 
-    assistant_msg = ChatMessage(session_id=session.id, role="assistant", content=result["answer"])
+    assistant_msg = ChatMessage(session_id=session.id, role="assistant", content=result["answer"],
+                                sources=result["sources"] or None, visual_spec=result["visual_spec"])
     db.add(assistant_msg)
     await db.commit()
 
     return ChatResponse(
         session_id=session.id,
         answer=result["answer"],
-        sources=result.get("sources", []),
+        sources=result["sources"],
+        visual_spec=result["visual_spec"],
+        ai_used=result["ai_used"],
     )
 
 

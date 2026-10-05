@@ -6,9 +6,18 @@ AI_SERVICE_MOCK=true (по умолчанию в dev) — не ходит по �
 end-to-end уже сейчас, до того как её сервис задеплоен. В проде выставить
 AI_SERVICE_MOCK=false — тогда все вызовы идут по HTTP на AI_SERVICE_URL.
 """
+import json
+import logging
+
 import httpx
 
 from app.core.config import settings
+
+
+logger = logging.getLogger(__name__)
+
+VISUAL_TYPES = ("cartesian", "figure")
+VISUAL_MAX_BYTES = 20_000
 
 
 class AIServiceError(Exception):
@@ -70,22 +79,64 @@ async def finalize_session(session_id: str, subject: str, previous_answers: list
     return resp.json()["topics"]
 
 
-async def get_chat_answer(user_id: str, subject: str, message: str, history: list[dict]) -> dict:
-    """history: [{"role": "user"|"assistant", "content": "..."}] — контракт п.1 ai-service-contract.md."""
+def sanitize_visual_spec(spec) -> dict | None:
+    """visual_spec приходит от модели через внешний сервис — это недоверенный ввод.
+    Пропускаем только известные типы и ограниченный размер; всё остальное отбрасываем.
+    Интерпретировать выражения (expr) фронт обязан сам и безопасно, без eval."""
+    if not isinstance(spec, dict) or spec.get("type") not in VISUAL_TYPES:
+        return None
+    try:
+        if len(json.dumps(spec, ensure_ascii=False)) > VISUAL_MAX_BYTES:
+            return None
+    except (TypeError, ValueError):
+        return None
+    return spec
+
+
+def _clean_sources(raw) -> list[dict]:
+    out = []
+    for item in raw or []:
+        if isinstance(item, dict) and isinstance(item.get("title"), str):
+            out.append({"kind": str(item.get("kind", "knowledge"))[:16], "title": item["title"][:200]})
+        elif isinstance(item, str):  # совместимость со старым форматом контракта
+            out.append({"kind": "knowledge", "title": item[:200]})
+    return out[:10]
+
+
+async def get_chat_answer(
+    message: str, history: list[dict], student_context: dict | None = None, subtopic_id: str | None = None,
+) -> dict:
+    """Ответ репетитора. history: [{"role": "user"|"assistant", "content": "..."}].
+
+    Контракт — docs/architecture/ai-integration.md: POST /api/ai-tutor/chat.
+    user_id намеренно не передаём: сервис не хранит профили и не должен знать, кто спрашивает.
+    Возвращает {"answer", "sources": [{"kind","title"}], "visual_spec", "ai_used"}."""
     if settings.ai_service_mock:
         # заглушка для локальной разработки/тестов — не настоящий RAG
         return {
-            "answer": f"(mock) По теме «{subject}» на вопрос «{message[:60]}» полноценный ответ "
-                       f"даст сервис AI. Это тестовая заглушка для проверки интеграции.",
-            "sources": [],
-            "latency_ms": 5,
+            "answer": f"(mock) На вопрос «{message[:60]}» полноценный ответ даст сервис AI. "
+                      f"Это тестовая заглушка для проверки интеграции.",
+            "sources": [], "visual_spec": None, "ai_used": False,
         }
 
-    payload = {"user_id": user_id, "subject": subject, "message": message, "history": history}
+    payload: dict = {"message": message, "history": history[-20:]}
+    if subtopic_id:
+        payload["subtopic_id"] = subtopic_id
+    if student_context:
+        payload["student_context"] = student_context
     async with httpx.AsyncClient(timeout=settings.ai_service_timeout_seconds) as client:
         try:
-            resp = await client.post(f"{settings.ai_service_url}/v1/assistant/chat", json=payload, headers=_headers())
+            resp = await client.post(f"{settings.ai_service_url}/api/ai-tutor/chat", json=payload, headers=_headers())
             resp.raise_for_status()
-        except httpx.HTTPError as e:
+            data = resp.json()
+        except (httpx.HTTPError, ValueError) as e:
             raise AIServiceError(f"AI-сервис недоступен: {e}") from e
-    return resp.json()
+    answer = str(data.get("answer", "")).strip()
+    if not answer:
+        raise AIServiceError("AI-сервис вернул пустой ответ")
+    return {
+        "answer": answer,
+        "sources": _clean_sources(data.get("sources")),
+        "visual_spec": sanitize_visual_spec(data.get("visual_spec")),
+        "ai_used": bool(data.get("ai_used", True)),
+    }

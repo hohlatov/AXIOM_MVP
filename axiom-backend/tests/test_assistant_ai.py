@@ -1,0 +1,169 @@
+"""
+Чат ассистента поверх реального контракта ИИ-сервиса (docs/architecture/ai-integration.md):
+контекст ученика, sources/visual_spec, безопасность ответов об ошибках.
+Сам ИИ-сервис подменяется — здесь проверяем нашу сторону интеграции.
+"""
+import json
+import uuid
+
+import httpx
+import pytest
+from sqlalchemy import select
+
+from app.api.v1 import assistant as assistant_api
+from app.core import ai_client
+from app.core.config import settings
+from app.core.student_context import build_student_context
+from app.db.session import AsyncSessionLocal
+from app.models.knowledge import KnowledgeState
+from app.models.progress import Mistake
+from app.models.trainer import TaskAttempt, TrainerTask
+from app.models.user import User
+
+
+async def _user(email: str) -> User:
+    async with AsyncSessionLocal() as db:
+        return (await db.scalars(select(User).where(User.email == email))).one()
+
+
+async def _seed_weak_state_and_mistake(user: User):
+    async with AsyncSessionLocal() as db:
+        task = (await db.scalars(select(TrainerTask).limit(1))).first()
+        db.add(KnowledgeState(user_id=user.id, subject="math", topic="Проценты", ability_score=0.2, attempts_count=4))
+        db.add(KnowledgeState(user_id=user.id, subject="math", topic="Уравнения", ability_score=0.9, attempts_count=9))
+        db.add(KnowledgeState(user_id=user.id, subject="math", topic="Функции", ability_score=0.1, attempts_count=1))
+        attempt = TaskAttempt(id=uuid.uuid4(), user_id=user.id, task_id=task.id, submitted_answer="5", is_correct=False)
+        db.add(attempt)
+        await db.flush()
+        db.add(Mistake(user_id=user.id, task_id=task.id, subject="math", topic=task.topic, status="open",
+                       submitted_answer="5" * 100, attempt_id=attempt.id))
+        await db.commit()
+
+
+async def test_student_context_has_weak_topics_and_open_mistakes(client, auth_headers):
+    _, email = auth_headers
+    user = await _user(email)
+    await _seed_weak_state_and_mistake(user)
+    async with AsyncSessionLocal() as db:
+        ctx = await build_student_context(db, user, "math")
+    assert ctx["weak_topics"] == ["Проценты"]  # «Функции» — одна попытка, «Уравнения» — сильная
+    assert len(ctx["recent_mistakes"]) == 1 and "2 + 2" in ctx["recent_mistakes"][0]
+    assert "5" * 41 not in ctx["recent_mistakes"][0]  # ответ ученика обрезан
+
+
+async def test_student_context_never_contains_identity(client, auth_headers):
+    _, email = auth_headers
+    user = await _user(email)
+    await _seed_weak_state_and_mistake(user)
+    async with AsyncSessionLocal() as db:
+        ctx = await build_student_context(db, user, "math")
+    blob = str(ctx)
+    assert email not in blob and str(user.id) not in blob
+
+
+async def test_chat_passes_context_and_stores_sources_and_visual(client, auth_headers, monkeypatch):
+    headers, email = auth_headers
+    await _seed_weak_state_and_mistake(await _user(email))
+    seen = {}
+
+    async def fake_answer(message, history, student_context=None, subtopic_id=None):
+        seen.update(message=message, history=history, ctx=student_context)
+        return {"answer": "Разберём $x+2=5$.", "sources": [{"kind": "knowledge", "title": "Линейные уравнения"}],
+                "visual_spec": {"type": "cartesian", "elements": []}, "ai_used": True}
+
+    monkeypatch.setattr(assistant_api, "get_chat_answer", fake_answer)
+    resp = await client.post("/api/v1/assistant/chat", headers=headers,
+                             json={"subject": "math", "message": "как решать?"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["ai_used"] is True and body["sources"][0]["title"] == "Линейные уравнения"
+    assert body["visual_spec"]["type"] == "cartesian"
+    assert seen["ctx"]["weak_topics"] == ["Проценты"]
+
+    history = await client.get(f"/api/v1/assistant/sessions/{body['session_id']}/history", headers=headers)
+    assistant_msg = history.json()[-1]
+    assert assistant_msg["sources"][0]["kind"] == "knowledge" and assistant_msg["visual_spec"]["type"] == "cartesian"
+    assert history.json()[0]["sources"] is None  # у сообщения ученика источников нет
+
+
+async def test_mock_mode_is_marked_as_not_ai(client, auth_headers):
+    headers, _ = auth_headers
+    resp = await client.post("/api/v1/assistant/chat", headers=headers, json={"subject": "math", "message": "привет"})
+    assert resp.status_code == 200 and resp.json()["ai_used"] is False and resp.json()["sources"] == []
+
+
+async def test_service_failure_does_not_leak_internals(client, auth_headers, monkeypatch):
+    headers, _ = auth_headers
+
+    async def boom(*a, **k):
+        raise ai_client.AIServiceError("AI-сервис недоступен: Connection refused http://ai:8100/api/ai-tutor/chat")
+
+    monkeypatch.setattr(assistant_api, "get_chat_answer", boom)
+    resp = await client.post("/api/v1/assistant/chat", headers=headers, json={"subject": "math", "message": "привет"})
+    assert resp.status_code == 503
+    assert "8100" not in resp.text and "ai:" not in resp.text and "Connection" not in resp.text
+
+
+async def test_message_length_is_limited(client, auth_headers):
+    headers, _ = auth_headers
+    too_long = await client.post("/api/v1/assistant/chat", headers=headers,
+                                 json={"subject": "math", "message": "а" * 2001})
+    empty = await client.post("/api/v1/assistant/chat", headers=headers, json={"subject": "math", "message": ""})
+    assert too_long.status_code == 422 and empty.status_code == 422
+
+
+# --- клиент: что именно уходит в ИИ-сервис и как разбирается ответ -----------------------
+
+
+_REAL_ASYNC_CLIENT = httpx.AsyncClient
+
+
+def _patch_http(monkeypatch, handler):
+    monkeypatch.setattr(ai_client.httpx, "AsyncClient",
+                        lambda **kw: _REAL_ASYNC_CLIENT(transport=httpx.MockTransport(handler), **kw))
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    monkeypatch.setattr(settings, "ai_service_url", "http://ai.test")
+    monkeypatch.setattr(settings, "ai_service_token", "s3cret")
+
+
+async def test_client_sends_expected_request_without_identity(monkeypatch):
+    captured = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured["url"] = str(request.url)
+        captured["token"] = request.headers.get("x-service-token")
+        captured["body"] = json.loads(request.read())
+        return httpx.Response(200, json={"answer": "ok", "sources": [{"kind": "pedagogy", "title": "Карточка"}],
+                                         "ai_used": True, "visual_spec": None})
+
+    _patch_http(monkeypatch, handler)
+    out = await ai_client.get_chat_answer("вопрос", [{"role": "user", "content": "a"}],
+                                          {"weak_topics": ["Проценты"], "recent_mistakes": []})
+    assert captured["url"] == "http://ai.test/api/ai-tutor/chat" and captured["token"] == "s3cret"
+    assert "user_id" not in captured["body"] and captured["body"]["student_context"]["weak_topics"] == ["Проценты"]
+    assert out["answer"] == "ok" and out["sources"] == [{"kind": "pedagogy", "title": "Карточка"}]
+
+
+@pytest.mark.parametrize("status", [401, 502, 503])
+async def test_client_maps_http_errors_to_service_error(monkeypatch, status):
+    _patch_http(monkeypatch, lambda request: httpx.Response(status, json={"detail": "x"}))
+    with pytest.raises(ai_client.AIServiceError):
+        await ai_client.get_chat_answer("вопрос", [])
+
+
+async def test_client_rejects_empty_answer_and_non_json(monkeypatch):
+    _patch_http(monkeypatch, lambda request: httpx.Response(200, json={"answer": "  "}))
+    with pytest.raises(ai_client.AIServiceError):
+        await ai_client.get_chat_answer("вопрос", [])
+    _patch_http(monkeypatch, lambda request: httpx.Response(200, text="<html>proxy</html>"))
+    with pytest.raises(ai_client.AIServiceError):
+        await ai_client.get_chat_answer("вопрос", [])
+
+
+def test_visual_spec_is_sanitized():
+    ok = {"type": "figure", "points": {"A": [0, 0]}}
+    assert ai_client.sanitize_visual_spec(ok) == ok
+    assert ai_client.sanitize_visual_spec({"type": "script", "x": 1}) is None
+    assert ai_client.sanitize_visual_spec("<script>") is None
+    assert ai_client.sanitize_visual_spec(None) is None
+    assert ai_client.sanitize_visual_spec({"type": "cartesian", "blob": "x" * 30_000}) is None
