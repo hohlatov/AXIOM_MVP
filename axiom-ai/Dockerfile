@@ -12,13 +12,15 @@ COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu "torch==2.7.1+cpu" \
     && pip install --no-cache-dir -r /app/backend/requirements.txt
 
-COPY backend/ /app/backend/
-
-# Индекс методических карточек и модель эмбеддингов запекаются в образ,
-# чтобы первый запрос не качал модель.
+# Модель эмбеддингов качается отдельным слоем до копирования кода: правки кода не
+# заставляют заново тянуть ~1 ГБ. Запекается в образ, чтобы первый запрос не качал её.
 ENV HF_HOME=/app/.cache/huggingface
-RUN cd /app/backend && python -m app.pedagogy_rag --force
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-base')"
 ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+
+COPY backend/ /app/backend/
+# Индекс методических карточек собирается из кэша модели, без сети.
+RUN cd /app/backend && python -m app.pedagogy_rag --force
 
 RUN chown -R user:user /app
 USER user

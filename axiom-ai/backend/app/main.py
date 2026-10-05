@@ -43,12 +43,13 @@ app.add_middleware(
 
 @app.middleware("http")
 async def require_service_token(request: Request, call_next):
-    """Межсервисная авторизация: если задан AXIOM_SERVICE_TOKEN, все /api/* кроме
-    /api/health требуют заголовок X-Service-Token. Без токена (dev, HF Space) —
+    """Межсервисная авторизация: если задан AXIOM_SERVICE_TOKEN, любой путь кроме
+    /api/health требует заголовок X-Service-Token (закрыто всё, а не только /api/*,
+    чтобы новые маршруты не оказались открытыми по умолчанию). Без токена (dev, HF Space) —
     открыто. Токен читается на каждый запрос, чтобы его можно было менять в тестах."""
     token = os.getenv("AXIOM_SERVICE_TOKEN")
     path = request.url.path
-    if token and request.method != "OPTIONS" and path.startswith("/api/") and path != "/api/health":
+    if token and request.method != "OPTIONS" and path != "/api/health":
         given = request.headers.get("x-service-token", "")
         if not hmac.compare_digest(given.encode(), token.encode()):
             return JSONResponse({"error": "unauthorized"}, status_code=401)

@@ -21,3 +21,11 @@ def test_token_required_when_configured(monkeypatch):
 def test_health_stays_open_for_healthchecks(monkeypatch):
     monkeypatch.setenv("AXIOM_SERVICE_TOKEN", "s3cret")
     assert client.get("/api/health").status_code == 200
+
+
+def test_every_path_is_guarded_not_only_api(monkeypatch):
+    monkeypatch.setenv("AXIOM_SERVICE_TOKEN", "s3cret")
+    assert client.get("/v1/assistant/chat").status_code == 401
+    assert client.get("/docs").status_code == 401
+    assert client.get("/nonexistent").status_code == 401
+    assert client.get("/v1/assistant/chat", headers={"X-Service-Token": "s3cret"}).status_code == 404
