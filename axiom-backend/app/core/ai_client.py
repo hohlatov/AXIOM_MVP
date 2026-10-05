@@ -15,6 +15,11 @@ class AIServiceError(Exception):
     pass
 
 
+def _headers() -> dict[str, str]:
+    """Межсервисная авторизация: axiom-ai без токена закрыт (docs/architecture/ai-integration.md)."""
+    return {"X-Service-Token": settings.ai_service_token} if settings.ai_service_token else {}
+
+
 # Небольшой фиксированный банк вопросов для mock-режима — только для локальной
 # разработки/тестов, не настоящая CAT/IRT-логика (та будет на стороне Валентины).
 _MOCK_ITEMS = {
@@ -40,7 +45,7 @@ async def get_next_item(session_id: str, subject: str, previous_answers: list[di
     payload = {"session_id": session_id, "subject": subject, "previous_answers": previous_answers}
     async with httpx.AsyncClient(timeout=settings.ai_service_timeout_seconds) as client:
         try:
-            resp = await client.post(f"{settings.ai_service_url}/v1/diagnostics/next-item", json=payload)
+            resp = await client.post(f"{settings.ai_service_url}/v1/diagnostics/next-item", json=payload, headers=_headers())
             resp.raise_for_status()
         except httpx.HTTPError as e:
             raise AIServiceError(f"AI-сервис недоступен: {e}") from e
@@ -58,7 +63,7 @@ async def finalize_session(session_id: str, subject: str, previous_answers: list
     payload = {"session_id": session_id, "subject": subject, "previous_answers": previous_answers}
     async with httpx.AsyncClient(timeout=settings.ai_service_timeout_seconds) as client:
         try:
-            resp = await client.post(f"{settings.ai_service_url}/v1/diagnostics/finalize", json=payload)
+            resp = await client.post(f"{settings.ai_service_url}/v1/diagnostics/finalize", json=payload, headers=_headers())
             resp.raise_for_status()
         except httpx.HTTPError as e:
             raise AIServiceError(f"AI-сервис недоступен: {e}") from e
@@ -79,7 +84,7 @@ async def get_chat_answer(user_id: str, subject: str, message: str, history: lis
     payload = {"user_id": user_id, "subject": subject, "message": message, "history": history}
     async with httpx.AsyncClient(timeout=settings.ai_service_timeout_seconds) as client:
         try:
-            resp = await client.post(f"{settings.ai_service_url}/v1/assistant/chat", json=payload)
+            resp = await client.post(f"{settings.ai_service_url}/v1/assistant/chat", json=payload, headers=_headers())
             resp.raise_for_status()
         except httpx.HTTPError as e:
             raise AIServiceError(f"AI-сервис недоступен: {e}") from e

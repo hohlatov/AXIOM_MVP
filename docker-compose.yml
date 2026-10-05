@@ -34,6 +34,7 @@ services:
       - .env
     environment:
       AI_SERVICE_URL: http://ai:8100
+      AI_SERVICE_TOKEN: ${AXIOM_SERVICE_TOKEN:-}
     depends_on:
       db:
         condition: service_healthy
@@ -56,6 +57,7 @@ services:
     build: ./axiom-ai
     restart: unless-stopped
     environment:
+      AXIOM_SERVICE_TOKEN: ${AXIOM_SERVICE_TOKEN:-}
       AXIOM_MOCK_LLM: ${AXIOM_MOCK_LLM:-1}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}

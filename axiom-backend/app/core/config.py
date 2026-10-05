@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     # AI service (Valentina)
     ai_service_url: str = "http://localhost:8100"
     ai_service_timeout_seconds: int = 20
+    ai_service_token: str = ""  # X-Service-Token; должен совпадать с AXIOM_SERVICE_TOKEN у axiom-ai
     ai_service_mock: bool = True  # true = не ходит по сети, отдаёт тестовые данные (см. app/core/ai_client.py)
 
 

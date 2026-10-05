@@ -1,12 +1,15 @@
 
 from __future__ import annotations
 
+import hmac
 import os
 from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
+from fastapi import Request
 from fastapi.responses import FileResponse
 
 from .grader import AIGrader
@@ -37,6 +40,20 @@ app.add_middleware(
     allow_methods=["GET","POST"],
     allow_headers=["*"],
 )
+
+@app.middleware("http")
+async def require_service_token(request: Request, call_next):
+    """Межсервисная авторизация: если задан AXIOM_SERVICE_TOKEN, все /api/* кроме
+    /api/health требуют заголовок X-Service-Token. Без токена (dev, HF Space) —
+    открыто. Токен читается на каждый запрос, чтобы его можно было менять в тестах."""
+    token = os.getenv("AXIOM_SERVICE_TOKEN")
+    path = request.url.path
+    if token and request.method != "OPTIONS" and path.startswith("/api/") and path != "/api/health":
+        given = request.headers.get("x-service-token", "")
+        if not hmac.compare_digest(given.encode(), token.encode()):
+            return JSONResponse({"error": "unauthorized"}, status_code=401)
+    return await call_next(request)
+
 
 @app.get("/api/health")
 def health():
