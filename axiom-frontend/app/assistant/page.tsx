@@ -6,9 +6,25 @@ import { useRequireAuth } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Notice } from "@/components/ui";
+import { MathText } from "@/components/MathText";
+import { VisualSpec } from "@/components/VisualSpec";
 
-type Message = { role: "user" | "assistant"; content: string };
-type ChatResponse = { session_id: string; answer: string; sources: string[] };
+type Source = { kind: string; title: string };
+type Message = {
+  role: "user" | "assistant";
+  content: string;
+  sources?: Source[];
+  visual_spec?: Record<string, unknown> | null;
+};
+type ChatResponse = {
+  session_id: string;
+  answer: string;
+  sources: Source[];
+  visual_spec: Record<string, unknown> | null;
+  ai_used: boolean;
+};
+
+const SOURCE_KIND: Record<string, string> = { knowledge: "Тема", pedagogy: "Методика" };
 
 const SUBJECT_LABELS: Record<string, string> = { math: "Математика", russian: "Русский язык" };
 
@@ -20,6 +36,8 @@ export default function AssistantPage() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // null — ответов ещё не было; false — ответил демо-режим сервиса, а не модель
+  const [aiUsed, setAiUsed] = useState<boolean | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -39,6 +57,7 @@ export default function AssistantPage() {
     setSessionId(null);
     setMessages([]);
     setError(null);
+    setAiUsed(null);
   }
 
   async function send() {
@@ -56,16 +75,19 @@ export default function AssistantPage() {
         ),
       });
       setSessionId(res.session_id);
-      setMessages((prev) => [...prev, { role: "assistant", content: res.answer }]);
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: res.answer, sources: res.sources, visual_spec: res.visual_spec },
+      ]);
+      setAiUsed(res.ai_used);
       track("AI_message", {
         chat_session_id: res.session_id,
         subject,
         message_length: text.length,
         response_length: res.answer.length,
-        // AI_SERVICE_MOCK=true пока не подключён реальный сервис — обязательно
-        // фиксируем это, иначе после подключения нельзя отличить старые
-        // фиктивные сессии от новых в ретроспективном анализе.
-        is_mock: true,
+        // Сервер говорит, ответила ли настоящая модель: без этого нельзя отличить
+        // фиктивные сессии от реальных в ретроспективном анализе.
+        is_mock: !res.ai_used,
       });
     } catch {
       setError("Не удалось получить ответ. Попробуйте ещё раз.");
@@ -96,11 +118,13 @@ export default function AssistantPage() {
         </div>
       </div>
 
-      <Notice className="mt-4 max-w-2xl">
-        Сейчас ассистент отвечает заготовленными объяснениями, а не полноценной ИИ-моделью —
-        мы в процессе подключения настоящей модели. Тренажёр и проверка ответов уже работают
-        по-настоящему.
-      </Notice>
+      {aiUsed === false && (
+        <Notice className="mt-4 max-w-2xl">
+          Сейчас ассистент отвечает заготовленными объяснениями, а не полноценной ИИ-моделью —
+          мы в процессе подключения настоящей модели. Тренажёр и проверка ответов уже работают
+          по-настоящему.
+        </Notice>
+      )}
 
       <div className="mt-6 max-w-2xl">
         <div className="rounded-card border border-hairline bg-card flex flex-col h-[60vh]">
@@ -122,7 +146,13 @@ export default function AssistantPage() {
                       : "bg-paper text-ink border border-hairline"
                   }`}
                 >
-                  {m.content}
+                  {m.role === "assistant" ? <MathText text={m.content} /> : m.content}
+                  {m.role === "assistant" && <VisualSpec spec={m.visual_spec} />}
+                  {m.role === "assistant" && m.sources && m.sources.length > 0 && (
+                    <p className="mt-2 text-xs text-muted">
+                      {m.sources.map((s) => `${SOURCE_KIND[s.kind] ?? "Источник"}: ${s.title}`).join(" · ")}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}

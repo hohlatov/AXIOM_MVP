@@ -1,6 +1,6 @@
 
 from __future__ import annotations
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from pydantic import BaseModel, Field
 
 
@@ -114,10 +114,19 @@ class AITutorMessage(BaseModel):
     content: str = Field(min_length=1, max_length=6000)
 
 
+class StudentContext(BaseModel):
+    """Контекст ученика от платформы AXIOM: то, чего сервис сам знать не может.
+    Все поля необязательны и ограничены по длине — это входные данные, а не доверенный текст."""
+    current_topic: str | None = Field(default=None, max_length=120)
+    weak_topics: list[Annotated[str, Field(max_length=120)]] = Field(default_factory=list, max_length=5)
+    recent_mistakes: list[Annotated[str, Field(max_length=300)]] = Field(default_factory=list, max_length=5)
+
+
 class AITutorRequest(BaseModel):
     message: str = Field(min_length=1, max_length=6000)
     history: list[AITutorMessage] = Field(default_factory=list, max_length=20)
     subtopic_id: str | None = None
+    student_context: StudentContext | None = None
 
 
 class AITutorSource(BaseModel):

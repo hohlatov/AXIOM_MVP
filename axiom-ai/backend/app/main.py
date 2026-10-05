@@ -77,6 +77,7 @@ def ai_tutor_chat(req: AITutorRequest):
             message=req.message.strip(),
             history=[item.model_dump() for item in req.history],
             subtopic_id=req.subtopic_id,
+            student_context=req.student_context.model_dump() if req.student_context else None,
         )
     except Exception as exc:
         raise HTTPException(502, f"AI-репетитор временно недоступен: {exc}") from exc

@@ -117,3 +117,38 @@ def test_skills_json_mode_retries_on_garbage(fake):
     assert len(fake.calls) == 3 and all(c[0] == "chat" for c in fake.calls)
     fake.text = json.dumps({"ok": True})
     assert skills._chat_json("sys", {"a": 1}, 0.2) == {"ok": True}
+
+
+def test_student_context_reaches_prompt_and_is_optional(fake):
+    from pathlib import Path
+
+    from app.ai_tutor import AITutorService
+
+    service = AITutorService(Path(__file__).resolve().parents[1] / "data" / "kb")
+    service.pedagogy = SimpleNamespace(search=lambda *a, **k: [], format_cards=lambda cards: "")
+    service.ask(message="помоги", history=[], subtopic_id=None,
+                student_context={"current_topic": "Уравнения", "weak_topics": ["Проценты"],
+                                 "recent_mistakes": ["x+2=5: ответил 7"]})
+    prompt = fake.calls[-1][1]["input"]
+    assert "КОНТЕКСТ УЧЕНИКА" in prompt and "Проценты" in prompt and "ответил 7" in prompt
+    service.ask(message="помоги", history=[], subtopic_id=None)
+    assert "Контекст ученика не передан" in fake.calls[-1][1]["input"]
+
+
+def test_chat_endpoint_accepts_student_context_and_rejects_oversize(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    monkeypatch.setenv("AXIOM_MOCK_LLM", "1")
+    from app import main
+
+    main.ai_tutor.mock = True
+    main.ai_tutor.pedagogy = SimpleNamespace(search=lambda *a, **k: [], format_cards=lambda cards: "")
+    c = TestClient(app)
+    ok = c.post("/api/ai-tutor/chat", json={"message": "привет", "history": [],
+                                            "student_context": {"weak_topics": ["Проценты"]}})
+    assert ok.status_code == 200
+    bad = c.post("/api/ai-tutor/chat", json={"message": "привет", "history": [],
+                                             "student_context": {"recent_mistakes": ["x" * 301]}})
+    assert bad.status_code == 422
