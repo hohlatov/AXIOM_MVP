@@ -1,0 +1,583 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "hard",
+  "section_id": "15",
+  "section": "Мост к ЕГЭ: алгебра",
+  "topic_id": "15.2",
+  "topic": "Модуль",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "11.2"
+  ],
+  "oge_kim_relevance": false,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "15.2.1",
+      "title": "Уравнения с модулем",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "15.2.1.s1",
+          "title": "раскрывать модуль по определению"
+        },
+        {
+          "skill_id": "15.2.1.s2",
+          "title": "использовать геометрический смысл"
+        },
+        {
+          "skill_id": "15.2.1.s3",
+          "title": "решать несколько случаев"
+        },
+        {
+          "skill_id": "15.2.1.s4",
+          "title": "отбирать корни"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: раскрывать модуль по определению; использовать геометрический смысл; решать несколько случаев; отбирать корни.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: negative_rhs, one_case, check, geometric.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Уравнения с модулем: не более двух модулей; точки раскрытия — целые.",
+          "В неравенствах различать $|f| < a$ (двойное) и $|f| > a$ (совокупность); случай $a < 0$ включать явно."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "15.2.1.negative_rhs",
+          "description": "Не замечено, что модуль не может равняться отрицательному числу."
+        },
+        {
+          "error_code": "15.2.1.one_case",
+          "description": "Рассмотрен один случай раскрытия модуля."
+        },
+        {
+          "error_code": "15.2.1.check",
+          "description": "Корень не проверен на условие случая."
+        },
+        {
+          "error_code": "15.2.1.geometric",
+          "description": "Ошибка в геометрической интерпретации."
+        }
+      ],
+      "prerequisites": [
+        "11.2.2"
+      ],
+      "examples": [
+        {
+          "id": "E-15.2.1-01",
+          "difficulty": 1,
+          "skill_id": "15.2.1.s1",
+          "skill": "раскрывать модуль по определению",
+          "statement": "Решите уравнение $|x - 3| = 5$.",
+          "answer": "$-2;\\ 8$",
+          "solution": "$x - 3 = 5$ или $x - 3 = -5$.",
+          "common_mistake": "Найти только $8$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-15.2.1-02",
+          "difficulty": 1,
+          "skill_id": "15.2.1.s2",
+          "skill": "использовать геометрический смысл",
+          "statement": "Решите уравнение $|x + 2| = 4$, используя геометрический смысл модуля.",
+          "answer": "$-6;\\ 2$",
+          "solution": "Точки на расстоянии $4$ от $-2$.",
+          "common_mistake": "Взять точки на расстоянии $4$ от $2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-15.2.1-03",
+          "difficulty": 2,
+          "skill_id": "15.2.1.s3",
+          "skill": "решать несколько случаев",
+          "statement": "Решите уравнение $|2x - 1| = x + 4$.",
+          "answer": "$-1;\\ 5$",
+          "solution": "Нужно $x + 4 \\ge 0$. $2x - 1 = x + 4 \\Rightarrow x = 5$; $2x - 1 = -x - 4 \\Rightarrow x = -1$; оба $\\ge -4$.",
+          "common_mistake": "Не проверить знак правой части.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-15.2.1-04",
+          "difficulty": 2,
+          "skill_id": "15.2.1.s4",
+          "skill": "отбирать корни",
+          "statement": "Решите уравнение $|x^2 - 4| = 3$.",
+          "answer": "$\\pm 1;\\ \\pm\\sqrt{7}$",
+          "solution": "$x^2 - 4 = 3 \\Rightarrow x = \\pm\\sqrt7$; $x^2 - 4 = -3 \\Rightarrow x = \\pm 1$.",
+          "common_mistake": "Потерять пару корней.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-15.2.1-05",
+          "difficulty": 3,
+          "skill_id": "15.2.1.s3",
+          "skill": "решать несколько случаев",
+          "statement": "Решите уравнение $|x - 1| + |x - 3| = 4$.",
+          "answer": "$0;\\ 4$",
+          "solution": "При $x < 1$: $4 - 2x = 4 \\Rightarrow x = 0$ ✓; при $1 \\le x \\le 3$: $2 = 4$ — нет; при $x > 3$: $2x - 4 = 4 \\Rightarrow x = 4$ ✓.",
+          "common_mistake": "Не рассмотреть средний промежуток.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-15.2.1-01",
+          "difficulty": 1,
+          "skill_id": "15.2.1.s1",
+          "skill": "раскрывать модуль по определению",
+          "statement": "Решите уравнение $|x + 5| = 2$.",
+          "answer": "$-7;\\ -3$",
+          "solution": "$x + 5 = \\pm 2$.",
+          "diagnostic": {
+            "isolates": "15.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$-3$",
+                "error_code": "15.2.1.one_case",
+                "hint": "Есть второй случай $x + 5 = -2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-15.2.1-02",
+          "difficulty": 1,
+          "skill_id": "15.2.1.s2",
+          "skill": "использовать геометрический смысл",
+          "statement": "Решите уравнение $|x - 4| = -1$.",
+          "answer": "корней нет",
+          "solution": "Модуль неотрицателен.",
+          "diagnostic": {
+            "isolates": "15.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$3;\\ 5$",
+                "error_code": "15.2.1.negative_rhs",
+                "hint": "Модуль не может равняться $-1$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-15.2.1-03",
+          "difficulty": 2,
+          "skill_id": "15.2.1.s3",
+          "skill": "решать несколько случаев",
+          "statement": "Решите уравнение $|3x - 2| = x + 2$.",
+          "answer": "$0;\\ 2$",
+          "solution": "$x \\ge -2$: $3x - 2 = x + 2 \\Rightarrow x = 2$; $3x - 2 = -x - 2 \\Rightarrow x = 0$.",
+          "diagnostic": {
+            "isolates": "15.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "15.2.1.one_case",
+                "hint": "Второй случай $3x - 2 = -(x + 2)$ даёт $x = 0$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-15.2.1-04",
+          "difficulty": 2,
+          "skill_id": "15.2.1.s4",
+          "skill": "отбирать корни",
+          "statement": "Решите уравнение $|x^2 - 2x| = 3$.",
+          "answer": "$-1;\\ 3$",
+          "solution": "$x^2 - 2x = 3 \\Rightarrow x = 3, -1$; $x^2 - 2x = -3$ — $D < 0$.",
+          "diagnostic": {
+            "isolates": "15.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "15.2.1.one_case",
+                "hint": "Уравнение $x^2 - 2x - 3 = 0$ имеет два корня."
+              },
+              {
+                "answer": "$-1;\\ 3;\\ 1$",
+                "error_code": "15.2.1.check",
+                "hint": "$x^2 - 2x + 3 = 0$ корней не имеет."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-15.2.1-05",
+          "difficulty": 3,
+          "skill_id": "15.2.1.s3",
+          "skill": "решать несколько случаев",
+          "statement": "Решите уравнение $|x + 2| + |x - 2| = 6$.",
+          "answer": "$-3;\\ 3$",
+          "solution": "$x < -2$: $-2x = 6 \\Rightarrow x = -3$ ✓; $-2 \\le x \\le 2$: $4 = 6$ — нет; $x > 2$: $2x = 6 \\Rightarrow x = 3$ ✓.",
+          "diagnostic": {
+            "isolates": "15.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "15.2.1.one_case",
+                "hint": "Симметрично есть корень $-3$."
+              },
+              {
+                "answer": "$-3;\\ 3;\\ 0$",
+                "error_code": "15.2.1.check",
+                "hint": "На $[-2; 2]$ сумма модулей равна $4 \\ne 6$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "15.2.2",
+      "title": "Неравенства с модулем",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "15.2.2.s1",
+          "title": "использовать двойные неравенства"
+        },
+        {
+          "skill_id": "15.2.2.s2",
+          "title": "раскрывать модуль по промежуткам"
+        },
+        {
+          "skill_id": "15.2.2.s3",
+          "title": "решать системы и совокупности"
+        },
+        {
+          "skill_id": "15.2.2.s4",
+          "title": "работать с несколькими модулями"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать двойные неравенства; раскрывать модуль по промежуткам; решать системы и совокупности; работать с несколькими модулями.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: double, union_intersect, negative_rhs, intervals.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Уравнения с модулем: не более двух модулей; точки раскрытия — целые.",
+          "В неравенствах различать $|f| < a$ (двойное) и $|f| > a$ (совокупность); случай $a < 0$ включать явно."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "15.2.2.double",
+          "description": "Неверное двойное неравенство для $|f| < a$ или $|f| > a$."
+        },
+        {
+          "error_code": "15.2.2.union_intersect",
+          "description": "Перепутаны объединение и пересечение."
+        },
+        {
+          "error_code": "15.2.2.negative_rhs",
+          "description": "Не учтено, что $|f| > a$ при $a < 0$ верно всегда, а $|f| < a$ — никогда."
+        },
+        {
+          "error_code": "15.2.2.intervals",
+          "description": "Ошибка при раскрытии модулей по промежуткам."
+        }
+      ],
+      "prerequisites": [
+        "15.2.1"
+      ],
+      "examples": [
+        {
+          "id": "E-15.2.2-01",
+          "difficulty": 1,
+          "skill_id": "15.2.2.s1",
+          "skill": "использовать двойные неравенства",
+          "statement": "Решите неравенство $|x - 1| < 3$.",
+          "answer": "$(-2;\\ 4)$",
+          "solution": "$-3 < x - 1 < 3$.",
+          "common_mistake": "Записать $x < 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.2.2-02",
+          "difficulty": 1,
+          "skill_id": "15.2.2.s1",
+          "skill": "использовать двойные неравенства",
+          "statement": "Решите неравенство $|x + 2| \\ge 5$.",
+          "answer": "$(-\\infty;\\ -7] \\cup [3;\\ +\\infty)$",
+          "solution": "$x + 2 \\ge 5$ или $x + 2 \\le -5$.",
+          "common_mistake": "Записать пересечение.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.2.2-03",
+          "difficulty": 2,
+          "skill_id": "15.2.2.s3",
+          "skill": "решать системы и совокупности",
+          "statement": "Решите неравенство $|2x - 3| \\le x$.",
+          "answer": "$[1;\\ 3]$",
+          "solution": "$-x \\le 2x - 3 \\le x \\Rightarrow x \\ge 1$ и $x \\le 3$.",
+          "common_mistake": "Забыть левую часть двойного неравенства.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.2.2-04",
+          "difficulty": 2,
+          "skill_id": "15.2.2.s2",
+          "skill": "раскрывать модуль по промежуткам",
+          "statement": "Решите неравенство $|x - 4| > 2x$.",
+          "answer": "$(-\\infty;\\ \\dfrac{4}{3})$",
+          "solution": "При $x < 0$ верно всегда. При $x \\ge 0$: $x - 4 > 2x \\Rightarrow x < -4$ (нет) или $x - 4 < -2x \\Rightarrow x < \\dfrac43$. Итого $x < \\dfrac43$.",
+          "common_mistake": "Потерять случай $x < 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.2.2-05",
+          "difficulty": 3,
+          "skill_id": "15.2.2.s4",
+          "skill": "работать с несколькими модулями",
+          "statement": "Решите неравенство $|x + 1| + |x - 2| \\le 5$.",
+          "answer": "$[-2;\\ 3]$",
+          "solution": "$x < -1$: $1 - 2x \\le 5 \\Rightarrow x \\ge -2$; $-1 \\le x \\le 2$: $3 \\le 5$ верно; $x > 2$: $2x - 1 \\le 5 \\Rightarrow x \\le 3$.",
+          "common_mistake": "Пропустить средний промежуток.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-15.2.2-01",
+          "difficulty": 1,
+          "skill_id": "15.2.2.s1",
+          "skill": "использовать двойные неравенства",
+          "statement": "Решите неравенство $|x + 3| \\le 4$.",
+          "answer": "$[-7;\\ 1]$",
+          "solution": "$-4 \\le x + 3 \\le 4$.",
+          "diagnostic": {
+            "isolates": "15.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ 1]$",
+                "error_code": "15.2.2.double",
+                "hint": "Модуль меньше числа — двойное неравенство с обеих сторон."
+              },
+              {
+                "answer": "$(-\\infty;\\ -7] \\cup [1;\\ +\\infty)$",
+                "error_code": "15.2.2.union_intersect",
+                "hint": "Это решение для $|x + 3| \\ge 4$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.2.2-02",
+          "difficulty": 1,
+          "skill_id": "15.2.2.s1",
+          "skill": "использовать двойные неравенства",
+          "statement": "Решите неравенство $|3 - x| > 1$.",
+          "answer": "$(-\\infty;\\ 2) \\cup (4;\\ +\\infty)$",
+          "solution": "$3 - x > 1$ или $3 - x < -1$.",
+          "diagnostic": {
+            "isolates": "15.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$(2;\\ 4)$",
+                "error_code": "15.2.2.union_intersect",
+                "hint": "Модуль больше числа — совокупность, точки вне отрезка."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.2.2-03",
+          "difficulty": 2,
+          "skill_id": "15.2.2.s3",
+          "skill": "решать системы и совокупности",
+          "statement": "Решите неравенство $|x - 6| < x$.",
+          "answer": "$(3;\\ +\\infty)$",
+          "solution": "$-x < x - 6 < x \\Rightarrow x > 3$ (правое верно всегда).",
+          "diagnostic": {
+            "isolates": "15.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$(3;\\ 6)$",
+                "error_code": "15.2.2.double",
+                "hint": "Правое неравенство $x - 6 < x$ верно при всех $x$ — ограничения справа нет."
+              },
+              {
+                "answer": "$(-\\infty;\\ 3)$",
+                "error_code": "15.2.2.double",
+                "hint": "Из $-x < x - 6$ следует $x > 3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.2.2-04",
+          "difficulty": 2,
+          "skill_id": "15.2.2.s2",
+          "skill": "раскрывать модуль по промежуткам",
+          "statement": "Решите неравенство $|2x + 1| \\ge -3$.",
+          "answer": "$(-\\infty;\\ +\\infty)$",
+          "solution": "Модуль всегда $\\ge 0 > -3$.",
+          "diagnostic": {
+            "isolates": "15.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ -2] \\cup [1;\\ +\\infty)$",
+                "error_code": "15.2.2.negative_rhs",
+                "hint": "Правая часть отрицательна — неравенство верно при любом $x$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.2.2-05",
+          "difficulty": 3,
+          "skill_id": "15.2.2.s4",
+          "skill": "работать с несколькими модулями",
+          "statement": "Решите неравенство $|x - 1| + |x + 3| > 6$.",
+          "answer": "$(-\\infty;\\ -4) \\cup (2;\\ +\\infty)$",
+          "solution": "$x < -3$: $-2x - 2 > 6 \\Rightarrow x < -4$; $-3 \\le x \\le 1$: $4 > 6$ неверно; $x > 1$: $2x + 2 > 6 \\Rightarrow x > 2$.",
+          "diagnostic": {
+            "isolates": "15.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$(2;\\ +\\infty)$",
+                "error_code": "15.2.2.intervals",
+                "hint": "На промежутке $x < -3$ есть решения $x < -4$."
+              },
+              {
+                "answer": "$(-4;\\ 2)$",
+                "error_code": "15.2.2.union_intersect",
+                "hint": "Сумма модулей больше $6$ вне отрезка $[-4; 2]$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

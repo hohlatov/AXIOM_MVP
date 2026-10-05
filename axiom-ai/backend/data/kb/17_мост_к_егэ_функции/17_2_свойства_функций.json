@@ -1,0 +1,808 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "hard",
+  "section_id": "17",
+  "section": "Мост к ЕГЭ: функции",
+  "topic_id": "17.2",
+  "topic": "Свойства функций",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "17.1"
+  ],
+  "oge_kim_relevance": false,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "17.2.1",
+      "title": "Монотонность, экстремумы и чётность",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "17.2.1.s1",
+          "title": "определять промежутки монотонности"
+        },
+        {
+          "skill_id": "17.2.1.s2",
+          "title": "находить экстремумы"
+        },
+        {
+          "skill_id": "17.2.1.s3",
+          "title": "определять чётность"
+        },
+        {
+          "skill_id": "17.2.1.s4",
+          "title": "анализировать график"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: определять промежутки монотонности; находить экстремумы; определять чётность; анализировать график.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: axis, extremum, parity, graph.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Промежутки монотонности — по оси $Ox$; различать точку экстремума и экстремум.",
+          "Чётность проверять через $f(-x)$; обратная функция — только для монотонных на указанном промежутке."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "17.2.1.axis",
+          "description": "Промежутки монотонности записаны по оси $Oy$."
+        },
+        {
+          "error_code": "17.2.1.extremum",
+          "description": "Перепутаны точка экстремума и экстремум (значение)."
+        },
+        {
+          "error_code": "17.2.1.parity",
+          "description": "Ошибка при проверке $f(-x)$."
+        },
+        {
+          "error_code": "17.2.1.graph",
+          "description": "Неверно прочитан график."
+        }
+      ],
+      "prerequisites": [
+        "17.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-17.2.1-01",
+          "difficulty": 1,
+          "skill_id": "17.2.1.s1",
+          "skill": "определять промежутки монотонности",
+          "statement": "По графику функции найдите промежутки возрастания.",
+          "answer": "$[-4;\\ -2]$ и $[0;\\ 2]$",
+          "solution": "График идёт вверх.",
+          "common_mistake": "Записать $[-2;\\ 3]$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -3,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -2,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-17.2.1-02",
+          "difficulty": 1,
+          "skill_id": "17.2.1.s2",
+          "skill": "находить экстремумы",
+          "statement": "По графику найдите точки максимума функции.",
+          "answer": "$-2;\\ 2$",
+          "solution": "Точки, где возрастание сменяется убыванием.",
+          "common_mistake": "Ответить $3;\\ 4$ (значения).",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -3,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -2,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-17.2.1-03",
+          "difficulty": 2,
+          "skill_id": "17.2.1.s3",
+          "skill": "определять чётность",
+          "statement": "Является ли функция $f(x) = x^4 - 3x^2$ чётной?",
+          "answer": "да",
+          "solution": "$f(-x) = x^4 - 3x^2 = f(x)$.",
+          "common_mistake": "Считать нечётной из-за степени $3$ в коэффициенте.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-17.2.1-04",
+          "difficulty": 2,
+          "skill_id": "17.2.1.s3",
+          "skill": "определять чётность",
+          "statement": "Определите чётность функции $f(x) = x^3 + x$.",
+          "answer": "нечётная",
+          "solution": "$f(-x) = -x^3 - x = -f(x)$.",
+          "common_mistake": "Считать чётной.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-17.2.1-05",
+          "difficulty": 3,
+          "skill_id": "17.2.1.s4",
+          "skill": "анализировать график",
+          "statement": "По графику найдите наибольшее значение функции на отрезке $[-3;\\ 1]$ и точку минимума функции на этом отрезке.",
+          "answer": "наибольшее $3$ (при $x = -2$); точка минимума $0$",
+          "solution": "На $[-3; 1]$ наибольшая ордината $3$ достигается при $x = -2$; убывание сменяется возрастанием при $x = 0$ — точка минимума.",
+          "common_mistake": "Перепутать значение и точку.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -3,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -2,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-17.2.1-01",
+          "difficulty": 1,
+          "skill_id": "17.2.1.s1",
+          "skill": "определять промежутки монотонности",
+          "statement": "По графику найдите промежутки убывания функции.",
+          "answer": "$[-2;\\ 0]$ и $[2;\\ 4]$",
+          "solution": "График идёт вниз.",
+          "diagnostic": {
+            "isolates": "17.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$[1;\\ 3]$ и $[0;\\ 4]$",
+                "error_code": "17.2.1.axis",
+                "hint": "Промежутки записываются по оси $Ox$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -3,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -2,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-17.2.1-02",
+          "difficulty": 1,
+          "skill_id": "17.2.1.s2",
+          "skill": "находить экстремумы",
+          "statement": "По графику найдите точку минимума функции и минимум.",
+          "answer": "точка $0$; минимум $1$",
+          "solution": "Убывание сменяется возрастанием при $x = 0$; $f(0) = 1$.",
+          "diagnostic": {
+            "isolates": "17.2.1.s2",
+            "distractors": [
+              {
+                "answer": "точка $1$; минимум $0$",
+                "error_code": "17.2.1.extremum",
+                "hint": "Точка минимума — абсцисса $0$, минимум — ордината $1$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -3,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -2,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-17.2.1-03",
+          "difficulty": 2,
+          "skill_id": "17.2.1.s3",
+          "skill": "определять чётность",
+          "statement": "Определите чётность функции $f(x) = \\dfrac{x}{x^2 + 1}$.",
+          "answer": "нечётная",
+          "solution": "$f(-x) = \\dfrac{-x}{x^2 + 1} = -f(x)$.",
+          "diagnostic": {
+            "isolates": "17.2.1.s3",
+            "distractors": [
+              {
+                "answer": "чётная",
+                "error_code": "17.2.1.parity",
+                "hint": "Числитель меняет знак при замене $x \\to -x$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-17.2.1-04",
+          "difficulty": 2,
+          "skill_id": "17.2.1.s3",
+          "skill": "определять чётность",
+          "statement": "Определите чётность функции $f(x) = x^2 + x$.",
+          "answer": "ни чётная, ни нечётная",
+          "solution": "$f(-x) = x^2 - x$ не равно ни $f(x)$, ни $-f(x)$.",
+          "diagnostic": {
+            "isolates": "17.2.1.s3",
+            "distractors": [
+              {
+                "answer": "чётная",
+                "error_code": "17.2.1.parity",
+                "hint": "$f(-1) = 0 \\ne f(1) = 2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-17.2.1-05",
+          "difficulty": 3,
+          "skill_id": "17.2.1.s4",
+          "skill": "анализировать график",
+          "statement": "По графику найдите число точек экстремума на $[-4;\\ 4]$ и наибольшее значение функции.",
+          "answer": "$3$ точки; наибольшее $4$",
+          "solution": "Экстремумы при $x = -2, 0, 2$; максимум $4$ при $x = 2$.",
+          "diagnostic": {
+            "isolates": "17.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$2$ точки; $4$",
+                "error_code": "17.2.1.graph",
+                "hint": "Точка $x = 0$ — локальный минимум, тоже экстремум."
+              },
+              {
+                "answer": "$3$ точки; $2$",
+                "error_code": "17.2.1.extremum",
+                "hint": "$2$ — точка, наибольшее значение $f(2) = 4$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -3,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -2,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "17.2.2",
+      "title": "Композиция и обратная функция",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "17.2.2.s1",
+          "title": "вычислять композицию"
+        },
+        {
+          "skill_id": "17.2.2.s2",
+          "title": "находить область определения композиции"
+        },
+        {
+          "skill_id": "17.2.2.s3",
+          "title": "понимать обратную функцию"
+        },
+        {
+          "skill_id": "17.2.2.s4",
+          "title": "находить простую обратную функцию"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: вычислять композицию; находить область определения композиции; понимать обратную функцию; находить простую обратную функцию.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: order, domain, inverse, reciprocal.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Промежутки монотонности — по оси $Ox$; различать точку экстремума и экстремум.",
+          "Чётность проверять через $f(-x)$; обратная функция — только для монотонных на указанном промежутке."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "17.2.2.order",
+          "description": "Перепутан порядок композиции $f(g(x))$ и $g(f(x))$."
+        },
+        {
+          "error_code": "17.2.2.domain",
+          "description": "ОДЗ композиции определено без учёта внутренней функции."
+        },
+        {
+          "error_code": "17.2.2.inverse",
+          "description": "Обратная функция найдена без выражения $x$ через $y$."
+        },
+        {
+          "error_code": "17.2.2.reciprocal",
+          "description": "Обратная функция перепутана с $\\dfrac{1}{f(x)}$."
+        }
+      ],
+      "prerequisites": [
+        "17.2.1"
+      ],
+      "examples": [
+        {
+          "id": "E-17.2.2-01",
+          "difficulty": 1,
+          "skill_id": "17.2.2.s1",
+          "skill": "вычислять композицию",
+          "statement": "$f(x) = 2x + 1$, $g(x) = x^2$. Найдите $f(g(3))$.",
+          "answer": "$19$",
+          "solution": "$g(3) = 9$, $f(9) = 19$.",
+          "common_mistake": "Вычислить $g(f(3)) = 49$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-17.2.2-02",
+          "difficulty": 1,
+          "skill_id": "17.2.2.s1",
+          "skill": "вычислять композицию",
+          "statement": "$f(x) = x - 3$, $g(x) = \\sqrt{x}$. Найдите $g(f(x))$.",
+          "answer": "$\\sqrt{x - 3}$",
+          "solution": "Подставляем $f$ внутрь $g$.",
+          "common_mistake": "Записать $\\sqrt{x} - 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-17.2.2-03",
+          "difficulty": 2,
+          "skill_id": "17.2.2.s2",
+          "skill": "находить область определения композиции",
+          "statement": "Найдите область определения $g(f(x))$ при $f(x) = x - 3$, $g(x) = \\sqrt{x}$.",
+          "answer": "$[3;\\ +\\infty)$",
+          "solution": "$x - 3 \\ge 0$.",
+          "common_mistake": "Ответить $x \\ge 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-17.2.2-04",
+          "difficulty": 2,
+          "skill_id": "17.2.2.s3",
+          "skill": "понимать обратную функцию",
+          "statement": "Какая функция является обратной к $y = 3x - 6$?",
+          "answer": "$y = \\dfrac{x + 6}{3}$",
+          "solution": "Из $y = 3x - 6$: $x = \\dfrac{y + 6}{3}$; меняем обозначения.",
+          "common_mistake": "Записать $y = \\dfrac{1}{3x - 6}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-17.2.2-05",
+          "difficulty": 3,
+          "skill_id": "17.2.2.s4",
+          "skill": "находить простую обратную функцию",
+          "statement": "Найдите функцию, обратную к $y = \\dfrac{2}{x - 1}$, и её область определения.",
+          "answer": "$y = \\dfrac{2}{x} + 1$; $x \\ne 0$",
+          "solution": "$x - 1 = \\dfrac2y \\Rightarrow x = \\dfrac2y + 1$.",
+          "common_mistake": "Не выразить $x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-17.2.2-01",
+          "difficulty": 1,
+          "skill_id": "17.2.2.s1",
+          "skill": "вычислять композицию",
+          "statement": "$f(x) = x^2 - 1$, $g(x) = 3x$. Найдите $g(f(2))$.",
+          "answer": "$9$",
+          "solution": "$f(2) = 3$, $g(3) = 9$.",
+          "diagnostic": {
+            "isolates": "17.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$35$",
+                "error_code": "17.2.2.order",
+                "hint": "$g(f(2))$: сначала $f$, потом $g$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-17.2.2-02",
+          "difficulty": 1,
+          "skill_id": "17.2.2.s1",
+          "skill": "вычислять композицию",
+          "statement": "$f(x) = x + 2$, $g(x) = \\dfrac{1}{x}$. Найдите $f(g(x))$.",
+          "answer": "$\\dfrac{1}{x} + 2$",
+          "solution": "Подставляем $g$ в $f$.",
+          "diagnostic": {
+            "isolates": "17.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{1}{x + 2}$",
+                "error_code": "17.2.2.order",
+                "hint": "Это $g(f(x))$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-17.2.2-03",
+          "difficulty": 2,
+          "skill_id": "17.2.2.s2",
+          "skill": "находить область определения композиции",
+          "statement": "Найдите область определения $f(g(x))$ при $f(x) = \\sqrt{x}$, $g(x) = 4 - x^2$.",
+          "answer": "$[-2;\\ 2]$",
+          "solution": "$4 - x^2 \\ge 0$.",
+          "diagnostic": {
+            "isolates": "17.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$[0;\\ +\\infty)$",
+                "error_code": "17.2.2.domain",
+                "hint": "Под корнем стоит $4 - x^2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-17.2.2-04",
+          "difficulty": 2,
+          "skill_id": "17.2.2.s3",
+          "skill": "понимать обратную функцию",
+          "statement": "Найдите функцию, обратную к $y = \\dfrac{x}{2} + 4$.",
+          "answer": "$y = 2x - 8$",
+          "solution": "$x = 2(y - 4)$.",
+          "diagnostic": {
+            "isolates": "17.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$y = \\dfrac{2}{x} + 4$",
+                "error_code": "17.2.2.reciprocal",
+                "hint": "Обратная функция — не $1/f$; выразите $x$ через $y$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-17.2.2-05",
+          "difficulty": 3,
+          "skill_id": "17.2.2.s4",
+          "skill": "находить простую обратную функцию",
+          "statement": "Найдите функцию, обратную к $y = x^2$ при $x \\ge 0$, и укажите её область определения.",
+          "answer": "$y = \\sqrt{x}$; $[0;\\ +\\infty)$",
+          "solution": "На $x \\ge 0$ функция монотонна; $x = \\sqrt{y}$.",
+          "diagnostic": {
+            "isolates": "17.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$y = \\pm\\sqrt{x}$",
+                "error_code": "17.2.2.inverse",
+                "hint": "При $x \\ge 0$ обратная однозначна: $\\sqrt{x}$."
+              },
+              {
+                "answer": "$y = \\dfrac{1}{x^2}$",
+                "error_code": "17.2.2.reciprocal",
+                "hint": "Это не обратная функция."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

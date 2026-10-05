@@ -1,0 +1,758 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "5",
+  "section": "Функции и графики",
+  "topic_id": "5.1",
+  "topic": "Понятие функции",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "3.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "5.1.1",
+      "title": "Значение функции и аргумента",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "5.1.1.s1",
+          "title": "находить значение функции по формуле"
+        },
+        {
+          "skill_id": "5.1.1.s2",
+          "title": "находить аргумент по значению"
+        },
+        {
+          "skill_id": "5.1.1.s3",
+          "title": "работать с таблицей функции"
+        },
+        {
+          "skill_id": "5.1.1.s4",
+          "title": "определять принадлежность точки графику"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить значение функции по формуле; находить аргумент по значению; работать с таблицей функции; определять принадлежность точки графику.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: swap, table, check, roots.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Формулы функций — линейные, квадратичные или $k/x$; аргументы и значения — целые.",
+          "Область определения и множество значений по графику — только с graph_spec type cartesian."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "5.1.1.swap",
+          "description": "Подставлено значение функции вместо аргумента."
+        },
+        {
+          "error_code": "5.1.1.table",
+          "description": "Перепутаны строки таблицы."
+        },
+        {
+          "error_code": "5.1.1.check",
+          "description": "Ошибка при проверке принадлежности точки."
+        },
+        {
+          "error_code": "5.1.1.roots",
+          "description": "Найден один корень из двух."
+        }
+      ],
+      "prerequisites": [
+        "3.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-5.1.1-01",
+          "difficulty": 1,
+          "skill_id": "5.1.1.s1",
+          "skill": "находить значение функции по формуле",
+          "statement": "Функция задана формулой $y = 3x - 7$. Найдите значение функции при $x = 4$.",
+          "answer": "$5$",
+          "solution": "$y(4) = 3 \\cdot 4 - 7 = 5$.",
+          "common_mistake": "Подставить $4$ вместо $y$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-5.1.1-02",
+          "difficulty": 1,
+          "skill_id": "5.1.1.s2",
+          "skill": "находить аргумент по значению",
+          "statement": "Функция задана формулой $y = -2x + 9$. При каком значении аргумента значение функции равно $1$?",
+          "answer": "$4$",
+          "solution": "$-2x + 9 = 1$, $-2x = -8$, $x = 4$.",
+          "common_mistake": "Подставить $1$ вместо $x$ и найти $y = 7$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-5.1.1-03",
+          "difficulty": 2,
+          "skill_id": "5.1.1.s3",
+          "skill": "работать с таблицей функции",
+          "statement": "Функция задана таблицей: $x$: $-2,\\ -1,\\ 0,\\ 1,\\ 2$; $y$: $7,\\ 4,\\ 1,\\ -2,\\ -5$. Найдите $y(-1)$ и значение $x$, при котором $y = -5$.",
+          "answer": "$y(-1) = 4$; $x = 2$",
+          "solution": "Читаем по столбцам: $x = -1 \\to y = 4$; $y = -5 \\to x = 2$.",
+          "common_mistake": "Перепутать строки аргумента и значения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-5.1.1-04",
+          "difficulty": 2,
+          "skill_id": "5.1.1.s4",
+          "skill": "определять принадлежность точки графику",
+          "statement": "Принадлежит ли точка $(-3;\\ 2)$ графику функции $y = x^2 - 7$?",
+          "answer": "да",
+          "solution": "$(-3)^2 - 7 = 9 - 7 = 2$ — совпадает с ординатой точки.",
+          "common_mistake": "Вычислить $-3^2 = -9$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-5.1.1-05",
+          "difficulty": 3,
+          "skill_id": "5.1.1.s2",
+          "skill": "находить аргумент по значению",
+          "statement": "Функция задана формулой $y = x^2 - 4x$. При каких значениях $x$ значение функции равно $5$?",
+          "answer": "$-1;\\ 5$",
+          "solution": "$x^2 - 4x - 5 = 0$, $D = 36$, $x = 5$ или $x = -1$.",
+          "common_mistake": "Найти только один корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-5.1.1-01",
+          "difficulty": 1,
+          "skill_id": "5.1.1.s1",
+          "skill": "находить значение функции по формуле",
+          "statement": "Функция задана формулой $y = 5 - 2x$. Найдите $y(-3)$.",
+          "answer": "$11$",
+          "solution": "$5 - 2 \\cdot (-3) = 11$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$-1$",
+                "error_code": "5.1.1.swap",
+                "hint": "$5 - 2 \\cdot (-3) = 11$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-5.1.1-02",
+          "difficulty": 1,
+          "skill_id": "5.1.1.s2",
+          "skill": "находить аргумент по значению",
+          "statement": "Функция задана формулой $y = 4x - 6$. При каком $x$ значение функции равно $10$?",
+          "answer": "$4$",
+          "solution": "$4x - 6 = 10$, $x = 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$34$",
+                "error_code": "5.1.1.swap",
+                "hint": "Дано $y = 10$; решите $4x - 6 = 10$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-5.1.1-03",
+          "difficulty": 2,
+          "skill_id": "5.1.1.s3",
+          "skill": "работать с таблицей функции",
+          "statement": "Функция задана таблицей: $x$: $1, 2, 3, 4, 5$; $y$: $3, 6, 9, 12, 15$. Запишите формулу функции и найдите $y(7)$.",
+          "answer": "$y = 3x$; $21$",
+          "solution": "Каждое значение втрое больше аргумента: $y = 3x$; $y(7) = 21$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$y = x + 2$; $9$",
+                "error_code": "5.1.1.table",
+                "hint": "При $x = 2$ получилось бы $4$, а в таблице $6$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-5.1.1-04",
+          "difficulty": 2,
+          "skill_id": "5.1.1.s4",
+          "skill": "определять принадлежность точки графику",
+          "statement": "Принадлежит ли точка $A(2;\\ -1)$ графику функции $y = \\dfrac{6}{x} - 4$?",
+          "answer": "да",
+          "solution": "$\\dfrac62 - 4 = -1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.1.1.s4",
+            "distractors": [
+              {
+                "answer": "нет",
+                "error_code": "5.1.1.check",
+                "hint": "$\\dfrac62 - 4 = -1$ — совпадает."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-5.1.1-05",
+          "difficulty": 3,
+          "skill_id": "5.1.1.s4",
+          "skill": "определять принадлежность точки графику",
+          "statement": "При каких значениях $a$ точка $(a;\\ 10)$ лежит на графике функции $y = x^2 + 1$?",
+          "answer": "$-3;\\ 3$",
+          "solution": "$a^2 + 1 = 10$, $a^2 = 9$, $a = \\pm 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "5.1.1.roots",
+                "hint": "$a^2 = 9$ даёт и $a = -3$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "5.1.2",
+      "title": "Область определения и множество значений",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "5.1.2.s1",
+          "title": "находить область определения простых функций"
+        },
+        {
+          "skill_id": "5.1.2.s2",
+          "title": "читать область определения по графику"
+        },
+        {
+          "skill_id": "5.1.2.s3",
+          "title": "находить множество значений по графику"
+        },
+        {
+          "skill_id": "5.1.2.s4",
+          "title": "учитывать ограничения формулы"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить область определения простых функций; читать область определения по графику; находить множество значений по графику; учитывать ограничения формулы.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: numerator, strict, axis, partial.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Формулы функций — линейные, квадратичные или $k/x$; аргументы и значения — целые.",
+          "Область определения и множество значений по графику — только с graph_spec type cartesian."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "5.1.2.numerator",
+          "description": "Ограничение взято из числителя."
+        },
+        {
+          "error_code": "5.1.2.strict",
+          "description": "Строгое/нестрогое неравенство под корнем."
+        },
+        {
+          "error_code": "5.1.2.axis",
+          "description": "Область определения и множество значений перепутаны."
+        },
+        {
+          "error_code": "5.1.2.partial",
+          "description": "Учтено не все ограничения."
+        }
+      ],
+      "prerequisites": [
+        "5.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-5.1.2-01",
+          "difficulty": 1,
+          "skill_id": "5.1.2.s1",
+          "skill": "находить область определения простых функций",
+          "statement": "Найдите область определения функции $y = \\dfrac{5}{x - 3}$.",
+          "answer": "$x \\ne 3$",
+          "solution": "Знаменатель не равен нулю: $x - 3 \\ne 0$.",
+          "common_mistake": "Записать $x \\ne 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-5.1.2-02",
+          "difficulty": 1,
+          "skill_id": "5.1.2.s4",
+          "skill": "учитывать ограничения формулы",
+          "statement": "Найдите область определения функции $y = \\sqrt{x + 2}$.",
+          "answer": "$[-2;\\ +\\infty)$",
+          "solution": "Подкоренное выражение неотрицательно: $x + 2 \\ge 0$, $x \\ge -2$.",
+          "common_mistake": "Написать строгое неравенство $x > -2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-5.1.2-03",
+          "difficulty": 2,
+          "skill_id": "5.1.2.s2",
+          "skill": "читать область определения по графику",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Найдите область определения функции.",
+          "answer": "$[-3;\\ 4]$",
+          "solution": "График существует при $x$ от $-3$ до $4$ включительно (крайние точки закрашены).",
+          "common_mistake": "Записать множество значений вместо области определения.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -1,
+                    3
+                  ],
+                  [
+                    2,
+                    -2
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "label": "y=f(x)"
+              },
+              {
+                "kind": "point",
+                "x": -3,
+                "y": 1,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 4,
+                "y": 1,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-5.1.2-04",
+          "difficulty": 2,
+          "skill_id": "5.1.2.s3",
+          "skill": "находить множество значений по графику",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Найдите множество значений функции.",
+          "answer": "$[-2;\\ 3]$",
+          "solution": "Наименьшая ордината точки графика $-2$ (при $x=2$), наибольшая $3$ (при $x=-1$).",
+          "common_mistake": "Взять ординаты крайних точек $1$ и $1$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -1,
+                    3
+                  ],
+                  [
+                    2,
+                    -2
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "label": "y=f(x)"
+              },
+              {
+                "kind": "point",
+                "x": -3,
+                "y": 1,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 4,
+                "y": 1,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-5.1.2-05",
+          "difficulty": 3,
+          "skill_id": "5.1.2.s4",
+          "skill": "учитывать ограничения формулы",
+          "statement": "Найдите область определения функции $y = \\dfrac{\\sqrt{6 - 2x}}{x + 1}$.",
+          "answer": "$(-\\infty;\\ -1) \\cup (-1;\\ 3]$",
+          "solution": "$6 - 2x \\ge 0 \\Rightarrow x \\le 3$; $x + 1 \\ne 0 \\Rightarrow x \\ne -1$.",
+          "common_mistake": "Забыть исключить $x = -1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-5.1.2-01",
+          "difficulty": 1,
+          "skill_id": "5.1.2.s1",
+          "skill": "находить область определения простых функций",
+          "statement": "Найдите область определения функции $y = \\dfrac{3}{2x + 8}$.",
+          "answer": "$x \\ne -4$",
+          "solution": "$2x + 8 \\ne 0$, $x \\ne -4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$x \\ne 4$",
+                "error_code": "5.1.2.numerator",
+                "hint": "$2x + 8 = 0 \\Rightarrow x = -4$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-5.1.2-02",
+          "difficulty": 1,
+          "skill_id": "5.1.2.s4",
+          "skill": "учитывать ограничения формулы",
+          "statement": "Найдите область определения функции $y = \\sqrt{3 - x}$.",
+          "answer": "$(-\\infty;\\ 3]$",
+          "solution": "$3 - x \\ge 0$, $x \\le 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ 3)$",
+                "error_code": "5.1.2.strict",
+                "hint": "$3 - x \\ge 0$ — нестрого."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-5.1.2-03",
+          "difficulty": 2,
+          "skill_id": "5.1.2.s2",
+          "skill": "читать область определения по графику",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Найдите её область определения.",
+          "answer": "$[-4;\\ 5]$",
+          "solution": "Абсциссы точек графика заполняют отрезок от $-4$ до $5$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    2
+                  ],
+                  [
+                    -2,
+                    -1
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    5,
+                    -2
+                  ]
+                ],
+                "label": "y=f(x)"
+              },
+              {
+                "kind": "point",
+                "x": -4,
+                "y": 2,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 5,
+                "y": -2,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$[-2;\\ 3]$",
+                "error_code": "5.1.2.axis",
+                "hint": "Это множество значений; область определения — по оси $x$."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-5.1.2-04",
+          "difficulty": 2,
+          "skill_id": "5.1.2.s3",
+          "skill": "находить множество значений по графику",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Найдите множество значений функции.",
+          "answer": "$[-2;\\ 3]$",
+          "solution": "Наименьшая ордината $-2$ (при $x = 5$), наибольшая $3$ (при $x = 1$).",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    2
+                  ],
+                  [
+                    -2,
+                    -1
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    5,
+                    -2
+                  ]
+                ],
+                "label": "y=f(x)"
+              },
+              {
+                "kind": "point",
+                "x": -4,
+                "y": 2,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 5,
+                "y": -2,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$[-4;\\ 5]$",
+                "error_code": "5.1.2.axis",
+                "hint": "Множество значений читается по оси $y$."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-5.1.2-05",
+          "difficulty": 3,
+          "skill_id": "5.1.2.s4",
+          "skill": "учитывать ограничения формулы",
+          "statement": "Найдите область определения функции $y = \\dfrac{1}{x^2 - 9}$.",
+          "answer": "$x \\ne -3,\\ x \\ne 3$",
+          "solution": "$x^2 - 9 \\ne 0$, $x \\ne \\pm 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$x \\ne 3$",
+                "error_code": "5.1.2.partial",
+                "hint": "$x^2 - 9 = 0$ и при $x = -3$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

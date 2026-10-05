@@ -1,0 +1,558 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "6",
+  "section": "Последовательности",
+  "topic_id": "6.2",
+  "topic": "Арифметическая прогрессия",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "6.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "6.2.1",
+      "title": "n-й член арифметической прогрессии",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "6.2.1.s1",
+          "title": "находить разность"
+        },
+        {
+          "skill_id": "6.2.1.s2",
+          "title": "находить n-й член"
+        },
+        {
+          "skill_id": "6.2.1.s3",
+          "title": "восстанавливать первый член"
+        },
+        {
+          "skill_id": "6.2.1.s4",
+          "title": "определять номер члена"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить разность; находить n-й член; восстанавливать первый член; определять номер члена.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: d_sign, n_minus_1, steps, back.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Разность и члены — целые или конечные десятичные; на difficulty 3 задавать прогрессию двумя произвольными членами.",
+          "В задачах на сумму число членов не более 30; уравнения относительно $n$ — с натуральным корнем."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "6.2.1.d_sign",
+          "description": "Разность найдена с неверным знаком."
+        },
+        {
+          "error_code": "6.2.1.n_minus_1",
+          "description": "Использован множитель $n$ вместо $n - 1$."
+        },
+        {
+          "error_code": "6.2.1.steps",
+          "description": "Неверное число шагов между членами."
+        },
+        {
+          "error_code": "6.2.1.back",
+          "description": "Ошибка при восстановлении $a_1$."
+        }
+      ],
+      "prerequisites": [
+        "6.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-6.2.1-01",
+          "difficulty": 1,
+          "skill_id": "6.2.1.s1",
+          "skill": "находить разность",
+          "statement": "Найдите разность арифметической прогрессии $7,\\ 11,\\ 15,\\ \\dots$",
+          "answer": "$4$",
+          "solution": "$d = a_2 - a_1 = 11 - 7 = 4$.",
+          "common_mistake": "Вычесть в обратном порядке и получить $-4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.2.1-02",
+          "difficulty": 1,
+          "skill_id": "6.2.1.s2",
+          "skill": "находить n-й член",
+          "statement": "В арифметической прогрессии $a_1 = 5$, $d = -3$. Найдите $a_{10}$.",
+          "answer": "$-22$",
+          "solution": "$a_{10} = a_1 + 9d = 5 - 27 = -22$.",
+          "common_mistake": "Умножить $d$ на $10$, а не на $9$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.2.1-03",
+          "difficulty": 2,
+          "skill_id": "6.2.1.s3",
+          "skill": "восстанавливать первый член",
+          "statement": "В арифметической прогрессии $a_6 = 20$, $d = 3$. Найдите $a_1$.",
+          "answer": "$5$",
+          "solution": "$a_6 = a_1 + 5d$, $a_1 = 20 - 15 = 5$.",
+          "common_mistake": "Вычесть $6d$ вместо $5d$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.2.1-04",
+          "difficulty": 2,
+          "skill_id": "6.2.1.s4",
+          "skill": "определять номер члена",
+          "statement": "Арифметическая прогрессия задана условиями $a_1 = -8$, $d = 5$. Найдите номер члена, равного $47$.",
+          "answer": "$12$",
+          "solution": "$-8 + 5(n-1) = 47$, $n - 1 = 11$, $n = 12$.",
+          "common_mistake": "Забыть прибавить $1$ после нахождения $n-1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.2.1-05",
+          "difficulty": 3,
+          "skill_id": "6.2.1.s2",
+          "skill": "находить n-й член",
+          "statement": "В арифметической прогрессии $a_3 = 10$, $a_7 = 22$. Найдите $a_{15}$.",
+          "answer": "$46$",
+          "solution": "$a_7 - a_3 = 4d = 12$, $d = 3$; $a_{15} = a_7 + 8d = 22 + 24 = 46$.",
+          "common_mistake": "Считать, что между $a_3$ и $a_7$ три шага $d$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-6.2.1-01",
+          "difficulty": 1,
+          "skill_id": "6.2.1.s1",
+          "skill": "находить разность",
+          "statement": "Найдите разность арифметической прогрессии $12,\\ 9,\\ 6,\\ \\dots$",
+          "answer": "$-3$",
+          "solution": "$d = 9 - 12 = -3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "6.2.1.d_sign",
+                "hint": "$d = a_2 - a_1 = 9 - 12$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.2.1-02",
+          "difficulty": 1,
+          "skill_id": "6.2.1.s2",
+          "skill": "находить n-й член",
+          "statement": "В арифметической прогрессии $a_1 = -4$, $d = 2{,}5$. Найдите $a_8$.",
+          "answer": "$13{,}5$",
+          "solution": "$a_8 = -4 + 7 \\cdot 2{,}5 = 13{,}5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$16$",
+                "error_code": "6.2.1.n_minus_1",
+                "hint": "$a_8 = a_1 + 7d$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.2.1-03",
+          "difficulty": 2,
+          "skill_id": "6.2.1.s3",
+          "skill": "восстанавливать первый член",
+          "statement": "В арифметической прогрессии $a_9 = 30$, $d = -2$. Найдите $a_1$.",
+          "answer": "$46$",
+          "solution": "$a_1 = a_9 - 8d = 30 + 16 = 46$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$14$",
+                "error_code": "6.2.1.back",
+                "hint": "$a_1 = a_9 - 8d = 30 + 16$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.2.1-04",
+          "difficulty": 2,
+          "skill_id": "6.2.1.s4",
+          "skill": "определять номер члена",
+          "statement": "В арифметической прогрессии $a_1 = 2$, $d = 7$. Какой по счёту член равен $65$?",
+          "answer": "$10$",
+          "solution": "$2 + 7(n-1) = 65$, $n - 1 = 9$, $n = 10$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$9$",
+                "error_code": "6.2.1.n_minus_1",
+                "hint": "$n - 1 = 9 \\Rightarrow n = 10$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.2.1-05",
+          "difficulty": 3,
+          "skill_id": "6.2.1.s2",
+          "skill": "находить n-й член",
+          "statement": "В арифметической прогрессии $a_4 = 1$, $a_{10} = 19$. Найдите $a_{20}$.",
+          "answer": "$49$",
+          "solution": "$6d = 18$, $d = 3$; $a_{20} = a_{10} + 10d = 49$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$46$",
+                "error_code": "6.2.1.steps",
+                "hint": "От $a_{10}$ до $a_{20}$ десять шагов: $19 + 30$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "6.2.2",
+      "title": "Сумма арифметической прогрессии",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "6.2.2.s1",
+          "title": "использовать формулу суммы"
+        },
+        {
+          "skill_id": "6.2.2.s2",
+          "title": "находить сумму первых n членов"
+        },
+        {
+          "skill_id": "6.2.2.s3",
+          "title": "восстанавливать параметр по сумме"
+        },
+        {
+          "skill_id": "6.2.2.s4",
+          "title": "решать прикладные задачи"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать формулу суммы; находить сумму первых n членов; восстанавливать параметр по сумме; решать прикладные задачи.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: half, n_minus_1, count, quadratic.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Разность и члены — целые или конечные десятичные; на difficulty 3 задавать прогрессию двумя произвольными членами.",
+          "В задачах на сумму число членов не более 30; уравнения относительно $n$ — с натуральным корнем."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "6.2.2.half",
+          "description": "Не разделено на $2$ в формуле суммы."
+        },
+        {
+          "error_code": "6.2.2.n_minus_1",
+          "description": "Множитель $n$ вместо $n - 1$."
+        },
+        {
+          "error_code": "6.2.2.count",
+          "description": "Неверно найдено число членов."
+        },
+        {
+          "error_code": "6.2.2.quadratic",
+          "description": "Ошибка при решении уравнения относительно $n$."
+        }
+      ],
+      "prerequisites": [
+        "6.2.1"
+      ],
+      "examples": [
+        {
+          "id": "E-6.2.2-01",
+          "difficulty": 1,
+          "skill_id": "6.2.2.s2",
+          "skill": "находить сумму первых n членов",
+          "statement": "В арифметической прогрессии $a_1 = 3$, $d = 4$. Найдите сумму первых десяти членов.",
+          "answer": "$210$",
+          "solution": "$S_{10} = \\dfrac{2a_1 + 9d}{2} \\cdot 10 = \\dfrac{6 + 36}{2} \\cdot 10 = 210$.",
+          "common_mistake": "Использовать $10d$ вместо $9d$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.2.2-02",
+          "difficulty": 1,
+          "skill_id": "6.2.2.s1",
+          "skill": "использовать формулу суммы",
+          "statement": "В арифметической прогрессии $a_1 = 2$, $a_{12} = 35$. Найдите $S_{12}$.",
+          "answer": "$222$",
+          "solution": "$S_{12} = \\dfrac{a_1 + a_{12}}{2} \\cdot 12 = \\dfrac{37}{2} \\cdot 12 = 222$.",
+          "common_mistake": "Забыть разделить на $2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.2.2-03",
+          "difficulty": 2,
+          "skill_id": "6.2.2.s3",
+          "skill": "восстанавливать параметр по сумме",
+          "statement": "В арифметической прогрессии $a_1 = 1$, $d = 2$. При каком $n$ сумма первых $n$ членов равна $100$?",
+          "answer": "$10$",
+          "solution": "$S_n = \\dfrac{2 + 2(n-1)}{2} \\cdot n = n^2$; $n^2 = 100$, $n = 10$.",
+          "common_mistake": "Оставить $n = -10$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.2.2-04",
+          "difficulty": 2,
+          "skill_id": "6.2.2.s4",
+          "skill": "решать прикладные задачи",
+          "statement": "Найдите сумму всех нечётных чисел от $1$ до $49$ включительно.",
+          "answer": "$625$",
+          "solution": "Прогрессия $1, 3, \\dots, 49$: $d = 2$, $n = 25$, $S = \\dfrac{1 + 49}{2} \\cdot 25 = 625$.",
+          "common_mistake": "Взять $n = 49$ или $n = 24$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.2.2-05",
+          "difficulty": 3,
+          "skill_id": "6.2.2.s4",
+          "skill": "решать прикладные задачи",
+          "statement": "В амфитеатре $12$ рядов. В первом ряду $20$ мест, в каждом следующем — на $2$ больше, чем в предыдущем. Сколько всего мест в амфитеатре?",
+          "answer": "$372$",
+          "solution": "$a_{12} = 20 + 11 \\cdot 2 = 42$; $S_{12} = \\dfrac{20 + 42}{2} \\cdot 12 = 372$.",
+          "common_mistake": "Найти число мест в последнем ряду и остановиться.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-6.2.2-01",
+          "difficulty": 1,
+          "skill_id": "6.2.2.s2",
+          "skill": "находить сумму первых n членов",
+          "statement": "В арифметической прогрессии $a_1 = -5$, $d = 3$. Найдите $S_8$.",
+          "answer": "$44$",
+          "solution": "$S_8 = \\dfrac{-10 + 21}{2} \\cdot 8 = 44$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$88$",
+                "error_code": "6.2.2.half",
+                "hint": "$S_8 = \\dfrac{2a_1 + 7d}{2} \\cdot 8$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.2.2-02",
+          "difficulty": 1,
+          "skill_id": "6.2.2.s1",
+          "skill": "использовать формулу суммы",
+          "statement": "В арифметической прогрессии $a_1 = 7$, $a_{20} = 64$. Найдите $S_{20}$.",
+          "answer": "$710$",
+          "solution": "$S_{20} = \\dfrac{7 + 64}{2} \\cdot 20 = 710$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$1420$",
+                "error_code": "6.2.2.half",
+                "hint": "$\\dfrac{7 + 64}{2} \\cdot 20$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.2.2-03",
+          "difficulty": 2,
+          "skill_id": "6.2.2.s3",
+          "skill": "восстанавливать параметр по сумме",
+          "statement": "В арифметической прогрессии $a_1 = 4$ и $S_5 = 50$. Найдите разность $d$.",
+          "answer": "$3$",
+          "solution": "$\\dfrac{8 + 4d}{2} \\cdot 5 = 50$, $8 + 4d = 20$, $d = 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$2{,}4$",
+                "error_code": "6.2.2.n_minus_1",
+                "hint": "$S_5 = \\dfrac{2 \\cdot 4 + 4d}{2} \\cdot 5$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.2.2-04",
+          "difficulty": 2,
+          "skill_id": "6.2.2.s4",
+          "skill": "решать прикладные задачи",
+          "statement": "Найдите сумму всех натуральных чисел, кратных $3$, от $3$ до $60$ включительно.",
+          "answer": "$630$",
+          "solution": "$n = 20$, $S = \\dfrac{3 + 60}{2} \\cdot 20 = 630$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$1890$",
+                "error_code": "6.2.2.count",
+                "hint": "Членов $20$ (от $3$ до $60$ с шагом $3$)."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.2.2-05",
+          "difficulty": 3,
+          "skill_id": "6.2.2.s3",
+          "skill": "восстанавливать параметр по сумме",
+          "statement": "В арифметической прогрессии $a_1 = 5$, $d = 2$. Найдите число членов $n$, при котором $S_n = 140$.",
+          "answer": "$10$",
+          "solution": "$S_n = \\dfrac{10 + 2(n-1)}{2} n = n(n + 4) = 140$; $n^2 + 4n - 140 = 0$, $n = 10$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$-14$",
+                "error_code": "6.2.2.quadratic",
+                "hint": "Номер натуральный: $n = 10$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

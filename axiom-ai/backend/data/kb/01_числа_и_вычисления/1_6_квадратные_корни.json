@@ -1,0 +1,820 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "1",
+  "section": "Числа и вычисления",
+  "topic_id": "1.6",
+  "topic": "Квадратные корни",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.5"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 3,
+  "example_count": 15,
+  "assessment_task_count": 15,
+  "subtopics": [
+    {
+      "subtopic_id": "1.6.1",
+      "title": "Арифметический квадратный корень",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "1.6.1.s1",
+          "title": "вычислять корни из полных квадратов"
+        },
+        {
+          "skill_id": "1.6.1.s2",
+          "title": "оценивать квадратный корень"
+        },
+        {
+          "skill_id": "1.6.1.s3",
+          "title": "сравнивать корни"
+        },
+        {
+          "skill_id": "1.6.1.s4",
+          "title": "использовать определение корня"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: вычислять корни из полных квадратов; оценивать квадратный корень; сравнивать корни; использовать определение корня.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: pm, square, estimate, compare.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Подкоренные числа — полные квадраты или произведения полного квадрата на 2, 3, 5, 7.",
+          "Ответ записывать в виде $a\\sqrt{b}$ с несократимым подкоренным выражением."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.6.1.pm",
+          "description": "Записать арифметический корень с двумя знаками."
+        },
+        {
+          "error_code": "1.6.1.square",
+          "description": "Перепутать квадрат и корень."
+        },
+        {
+          "error_code": "1.6.1.estimate",
+          "description": "Неверная оценка между целыми."
+        },
+        {
+          "error_code": "1.6.1.compare",
+          "description": "Сравнение корней без внесения множителя."
+        }
+      ],
+      "prerequisites": [
+        "1.5.4"
+      ],
+      "examples": [
+        {
+          "id": "E-1.6.1-01",
+          "difficulty": 1,
+          "skill_id": "1.6.1.s1",
+          "skill": "вычислять корни из полных квадратов",
+          "statement": "Вычислите $\\sqrt{144}$.",
+          "answer": "$12$",
+          "solution": "$12^2 = 144$.",
+          "common_mistake": "Ответить $\\pm 12$: арифметический корень неотрицателен.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.1-02",
+          "difficulty": 1,
+          "skill_id": "1.6.1.s4",
+          "skill": "использовать определение корня",
+          "statement": "Найдите $x$, если $\\sqrt{x} = 9$.",
+          "answer": "$81$",
+          "solution": "По определению $x = 9^2 = 81$.",
+          "common_mistake": "Извлечь корень из $9$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.1-03",
+          "difficulty": 2,
+          "skill_id": "1.6.1.s2",
+          "skill": "оценивать квадратный корень",
+          "statement": "Между какими соседними целыми числами расположено $\\sqrt{40}$?",
+          "answer": "между $6$ и $7$",
+          "solution": "$36 < 40 < 49$, значит $6 < \\sqrt{40} < 7$.",
+          "common_mistake": "Указать $20$ и $21$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-1.6.1-04",
+          "difficulty": 2,
+          "skill_id": "1.6.1.s3",
+          "skill": "сравнивать корни",
+          "statement": "Сравните $\\sqrt{50}$ и $7$.",
+          "answer": "$\\sqrt{50} > 7$",
+          "solution": "$7 = \\sqrt{49}$; $50 > 49$.",
+          "common_mistake": "Считать $\\sqrt{50} \\approx 7$ «равно».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.1-05",
+          "difficulty": 3,
+          "skill_id": "1.6.1.s2",
+          "skill": "оценивать квадратный корень",
+          "statement": "Сколько целых чисел расположено между $\\sqrt{10}$ и $\\sqrt{95}$?",
+          "answer": "$6$",
+          "solution": "$3 < \\sqrt{10} < 4$, $9 < \\sqrt{95} < 10$; целые $4, 5, 6, 7, 8, 9$.",
+          "common_mistake": "Посчитать $10 - 3 = 7$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.6.1-01",
+          "difficulty": 1,
+          "skill_id": "1.6.1.s1",
+          "skill": "вычислять корни из полных квадратов",
+          "statement": "Вычислите $\\sqrt{0{,}49}$.",
+          "answer": "$0{,}7$",
+          "solution": "$0{,}7^2 = 0{,}49$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.1.s1",
+            "distractors": [
+              {
+                "answer": "$0{,}07$",
+                "error_code": "1.6.1.square",
+                "hint": "$0{,}7^2 = 0{,}49$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.6.1-02",
+          "difficulty": 1,
+          "skill_id": "1.6.1.s4",
+          "skill": "использовать определение корня",
+          "statement": "Решите уравнение $\\sqrt{x} = 0{,}5$.",
+          "answer": "$0{,}25$",
+          "solution": "$x = 0{,}5^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.1.s4",
+            "distractors": [
+              {
+                "answer": "$\\pm 0{,}25$",
+                "error_code": "1.6.1.pm",
+                "hint": "Уравнение $\\sqrt{x} = a$ имеет один корень $x = a^2$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.6.1-03",
+          "difficulty": 2,
+          "skill_id": "1.6.1.s2",
+          "skill": "оценивать квадратный корень",
+          "statement": "Между какими соседними целыми числами расположено $\\sqrt{75}$?",
+          "answer": "между $8$ и $9$",
+          "solution": "$64 < 75 < 81$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.1.s2",
+            "distractors": [
+              {
+                "answer": "между $37$ и $38$",
+                "error_code": "1.6.1.estimate",
+                "hint": "Ищите квадраты: $64 < 75 < 81$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-1.6.1-04",
+          "difficulty": 2,
+          "skill_id": "1.6.1.s3",
+          "skill": "сравнивать корни",
+          "statement": "Сравните $2\\sqrt{3}$ и $\\sqrt{13}$.",
+          "answer": "$2\\sqrt{3} < \\sqrt{13}$",
+          "solution": "$2\\sqrt3 = \\sqrt{12} < \\sqrt{13}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.1.s3",
+            "distractors": [
+              {
+                "answer": "$2\\sqrt{3} > \\sqrt{13}$",
+                "error_code": "1.6.1.compare",
+                "hint": "Внесите $2$ под корень: $\\sqrt{12}$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-1.6.1-05",
+          "difficulty": 3,
+          "skill_id": "1.6.1.s2",
+          "skill": "оценивать квадратный корень",
+          "statement": "Укажите наибольшее целое число, меньшее $\\sqrt{130}$.",
+          "answer": "$11$",
+          "solution": "$11^2 = 121 < 130 < 144$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.1.s2",
+            "distractors": [
+              {
+                "answer": "$12$",
+                "error_code": "1.6.1.estimate",
+                "hint": "$12^2 = 144 > 130$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.6.2",
+      "title": "Свойства квадратных корней",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "1.6.2.s1",
+          "title": "извлекать корень из произведения"
+        },
+        {
+          "skill_id": "1.6.2.s2",
+          "title": "извлекать корень из дроби"
+        },
+        {
+          "skill_id": "1.6.2.s3",
+          "title": "вносить множитель под корень"
+        },
+        {
+          "skill_id": "1.6.2.s4",
+          "title": "выносить множитель из-под корня"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: извлекать корень из произведения; извлекать корень из дроби; вносить множитель под корень; выносить множитель из-под корня.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: sum, partial, incomplete, insert.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Подкоренные числа — полные квадраты или произведения полного квадрата на 2, 3, 5, 7.",
+          "Ответ записывать в виде $a\\sqrt{b}$ с несократимым подкоренным выражением."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.6.2.sum",
+          "description": "Извлекать корень из суммы почленно."
+        },
+        {
+          "error_code": "1.6.2.partial",
+          "description": "Извлечь корень только из числителя/множителя."
+        },
+        {
+          "error_code": "1.6.2.incomplete",
+          "description": "Вынести множитель не полностью."
+        },
+        {
+          "error_code": "1.6.2.insert",
+          "description": "Внести множитель без возведения в квадрат."
+        }
+      ],
+      "prerequisites": [
+        "1.6.1"
+      ],
+      "examples": [
+        {
+          "id": "E-1.6.2-01",
+          "difficulty": 1,
+          "skill_id": "1.6.2.s1",
+          "skill": "извлекать корень из произведения",
+          "statement": "Вычислите $\\sqrt{16 \\cdot 25}$.",
+          "answer": "$20$",
+          "solution": "$\\sqrt{16} \\cdot \\sqrt{25} = 4 \\cdot 5$.",
+          "common_mistake": "Извлекать корень из суммы вместо произведения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.2-02",
+          "difficulty": 1,
+          "skill_id": "1.6.2.s2",
+          "skill": "извлекать корень из дроби",
+          "statement": "Вычислите $\\sqrt{\\dfrac{36}{49}}$.",
+          "answer": "$\\dfrac{6}{7}$",
+          "solution": "$\\dfrac{\\sqrt{36}}{\\sqrt{49}}$.",
+          "common_mistake": "Извлечь корень только из числителя.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.2-03",
+          "difficulty": 2,
+          "skill_id": "1.6.2.s4",
+          "skill": "выносить множитель из-под корня",
+          "statement": "Вынесите множитель из-под знака корня: $\\sqrt{72}$.",
+          "answer": "$6\\sqrt{2}$",
+          "solution": "$72 = 36 \\cdot 2$; $\\sqrt{36} \\cdot \\sqrt{2}$.",
+          "common_mistake": "Вынести $\\sqrt{4}$ и получить $2\\sqrt{18}$ — не до конца.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.2-04",
+          "difficulty": 2,
+          "skill_id": "1.6.2.s3",
+          "skill": "вносить множитель под корень",
+          "statement": "Внесите множитель под знак корня: $3\\sqrt{5}$.",
+          "answer": "$\\sqrt{45}$",
+          "solution": "$3 = \\sqrt{9}$; $\\sqrt{9 \\cdot 5}$.",
+          "common_mistake": "Записать $\\sqrt{15}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.2-05",
+          "difficulty": 3,
+          "skill_id": "1.6.2.s1",
+          "skill": "извлекать корень из произведения",
+          "statement": "Вычислите $\\sqrt{2{,}5} \\cdot \\sqrt{10} + \\sqrt{0{,}09}$.",
+          "answer": "$5{,}3$",
+          "solution": "$\\sqrt{25} + 0{,}3 = 5 + 0{,}3$.",
+          "common_mistake": "Вычислять $\\sqrt{2{,}5}$ приближённо.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.6.2-01",
+          "difficulty": 1,
+          "skill_id": "1.6.2.s1",
+          "skill": "извлекать корень из произведения",
+          "statement": "Вычислите $\\sqrt{9 \\cdot 121}$.",
+          "answer": "$33$",
+          "solution": "$3 \\cdot 11$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.2.s1",
+            "distractors": [
+              {
+                "answer": "$14$",
+                "error_code": "1.6.2.sum",
+                "hint": "$\\sqrt{9 \\cdot 121} = 3 \\cdot 11$, а не $3 + 11$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.6.2-02",
+          "difficulty": 1,
+          "skill_id": "1.6.2.s2",
+          "skill": "извлекать корень из дроби",
+          "statement": "Вычислите $\\sqrt{\\dfrac{4}{81}}$.",
+          "answer": "$\\dfrac{2}{9}$",
+          "solution": "$\\dfrac{2}{9}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.2.s2",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2}{81}$",
+                "error_code": "1.6.2.partial",
+                "hint": "Корень извлекается и из знаменателя."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.6.2-03",
+          "difficulty": 2,
+          "skill_id": "1.6.2.s4",
+          "skill": "выносить множитель из-под корня",
+          "statement": "Вынесите множитель из-под корня: $\\sqrt{200}$.",
+          "answer": "$10\\sqrt{2}$",
+          "solution": "$200 = 100 \\cdot 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.2.s4",
+            "distractors": [
+              {
+                "answer": "$2\\sqrt{50}$",
+                "error_code": "1.6.2.incomplete",
+                "hint": "$50 = 25 \\cdot 2$ — можно вынести ещё."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.6.2-04",
+          "difficulty": 2,
+          "skill_id": "1.6.2.s3",
+          "skill": "вносить множитель под корень",
+          "statement": "Внесите множитель под корень: $2\\sqrt{7}$.",
+          "answer": "$\\sqrt{28}$",
+          "solution": "$\\sqrt{4 \\cdot 7}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.2.s3",
+            "distractors": [
+              {
+                "answer": "$\\sqrt{14}$",
+                "error_code": "1.6.2.insert",
+                "hint": "$2 = \\sqrt4$: $\\sqrt{4 \\cdot 7}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.6.2-05",
+          "difficulty": 3,
+          "skill_id": "1.6.2.s1",
+          "skill": "извлекать корень из произведения",
+          "statement": "Вычислите $\\sqrt{12} \\cdot \\sqrt{27}$.",
+          "answer": "$18$",
+          "solution": "$\\sqrt{324} = 18$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.2.s1",
+            "distractors": [
+              {
+                "answer": "$\\sqrt{39}$",
+                "error_code": "1.6.2.sum",
+                "hint": "Корни перемножаются: $\\sqrt{12 \\cdot 27} = \\sqrt{324}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.6.3",
+      "title": "Преобразование выражений с корнями",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "1.6.3.s1",
+          "title": "упрощать выражения с корнями"
+        },
+        {
+          "skill_id": "1.6.3.s2",
+          "title": "приводить подобные радикалы"
+        },
+        {
+          "skill_id": "1.6.3.s3",
+          "title": "рационализировать простейший знаменатель"
+        },
+        {
+          "skill_id": "1.6.3.s4",
+          "title": "вычислять значения выражений"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: упрощать выражения с корнями; приводить подобные радикалы; рационализировать простейший знаменатель; вычислять значения выражений.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: radicand_add, square_root, rationalize, fsu.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Подкоренные числа — полные квадраты или произведения полного квадрата на 2, 3, 5, 7.",
+          "Ответ записывать в виде $a\\sqrt{b}$ с несократимым подкоренным выражением."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.6.3.radicand_add",
+          "description": "Складывать подкоренные выражения."
+        },
+        {
+          "error_code": "1.6.3.square_root",
+          "description": "Ошибка при возведении $a\\sqrt{b}$ в квадрат."
+        },
+        {
+          "error_code": "1.6.3.rationalize",
+          "description": "Умножить на корень только числитель."
+        },
+        {
+          "error_code": "1.6.3.fsu",
+          "description": "Неверно раскрыть квадрат суммы с корнем."
+        }
+      ],
+      "prerequisites": [
+        "1.6.2"
+      ],
+      "examples": [
+        {
+          "id": "E-1.6.3-01",
+          "difficulty": 1,
+          "skill_id": "1.6.3.s2",
+          "skill": "приводить подобные радикалы",
+          "statement": "Упростите $5\\sqrt{3} - 2\\sqrt{3} + \\sqrt{3}$.",
+          "answer": "$4\\sqrt{3}$",
+          "solution": "Приводим подобные: $(5 - 2 + 1)\\sqrt3$.",
+          "common_mistake": "Сложить и подкоренные числа.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.3-02",
+          "difficulty": 1,
+          "skill_id": "1.6.3.s4",
+          "skill": "вычислять значения выражений",
+          "statement": "Вычислите $(\\sqrt{7})^2 + \\sqrt{7^2}$.",
+          "answer": "$14$",
+          "solution": "$7 + 7$.",
+          "common_mistake": "Получить $\\sqrt{7^2} = -7$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.3-03",
+          "difficulty": 2,
+          "skill_id": "1.6.3.s1",
+          "skill": "упрощать выражения с корнями",
+          "statement": "Упростите $\\sqrt{50} - \\sqrt{18}$.",
+          "answer": "$2\\sqrt{2}$",
+          "solution": "$5\\sqrt2 - 3\\sqrt2$.",
+          "common_mistake": "Вычесть подкоренные: $\\sqrt{32}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.3-04",
+          "difficulty": 2,
+          "skill_id": "1.6.3.s3",
+          "skill": "рационализировать простейший знаменатель",
+          "statement": "Освободитесь от иррациональности в знаменателе: $\\dfrac{6}{\\sqrt{3}}$.",
+          "answer": "$2\\sqrt{3}$",
+          "solution": "$\\dfrac{6\\sqrt3}{3}$.",
+          "common_mistake": "Умножить только числитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.3-05",
+          "difficulty": 3,
+          "skill_id": "1.6.3.s4",
+          "skill": "вычислять значения выражений",
+          "statement": "Найдите значение выражения $(\\sqrt{5} - 2)(\\sqrt{5} + 2) + \\dfrac{\\sqrt{48}}{\\sqrt{3}}$.",
+          "answer": "$5$",
+          "solution": "$5 - 4 = 1$; $\\sqrt{16} = 4$; $1 + 4 = 5$.",
+          "common_mistake": "Раскрыть произведение как $\\sqrt5^2 - 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.6.3-01",
+          "difficulty": 1,
+          "skill_id": "1.6.3.s2",
+          "skill": "приводить подобные радикалы",
+          "statement": "Упростите $3\\sqrt{2} + 7\\sqrt{2} - 4\\sqrt{2}$.",
+          "answer": "$6\\sqrt{2}$",
+          "solution": "$(3 + 7 - 4)\\sqrt2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.3.s2",
+            "distractors": [
+              {
+                "answer": "$6\\sqrt{6}$",
+                "error_code": "1.6.3.radicand_add",
+                "hint": "Подкоренное число не меняется: $6\\sqrt2$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.6.3-02",
+          "difficulty": 1,
+          "skill_id": "1.6.3.s4",
+          "skill": "вычислять значения выражений",
+          "statement": "Вычислите $(2\\sqrt{3})^2$.",
+          "answer": "$12$",
+          "solution": "$4 \\cdot 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.3.s4",
+            "distractors": [
+              {
+                "answer": "$6$",
+                "error_code": "1.6.3.square_root",
+                "hint": "$(2\\sqrt3)^2 = 4 \\cdot 3$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.6.3-03",
+          "difficulty": 2,
+          "skill_id": "1.6.3.s1",
+          "skill": "упрощать выражения с корнями",
+          "statement": "Упростите $\\sqrt{45} + \\sqrt{20}$.",
+          "answer": "$5\\sqrt{5}$",
+          "solution": "$3\\sqrt5 + 2\\sqrt5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.3.s1",
+            "distractors": [
+              {
+                "answer": "$\\sqrt{65}$",
+                "error_code": "1.6.3.radicand_add",
+                "hint": "Вынесите множители: $3\\sqrt5 + 2\\sqrt5$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.6.3-04",
+          "difficulty": 2,
+          "skill_id": "1.6.3.s3",
+          "skill": "рационализировать простейший знаменатель",
+          "statement": "Освободитесь от иррациональности: $\\dfrac{10}{\\sqrt{5}}$.",
+          "answer": "$2\\sqrt{5}$",
+          "solution": "$\\dfrac{10\\sqrt5}{5}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.3.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{10\\sqrt5}{\\sqrt5}$",
+                "error_code": "1.6.3.rationalize",
+                "hint": "Умножьте и знаменатель: $\\dfrac{10\\sqrt5}{5}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.6.3-05",
+          "difficulty": 3,
+          "skill_id": "1.6.3.s4",
+          "skill": "вычислять значения выражений",
+          "statement": "Найдите значение выражения $(\\sqrt{6} + 1)^2 - 2\\sqrt{6}$.",
+          "answer": "$7$",
+          "solution": "$6 + 2\\sqrt6 + 1 - 2\\sqrt6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.6.3.s4",
+            "distractors": [
+              {
+                "answer": "$5$",
+                "error_code": "1.6.3.fsu",
+                "hint": "$(\\sqrt6 + 1)^2 = 6 + 2\\sqrt6 + 1$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

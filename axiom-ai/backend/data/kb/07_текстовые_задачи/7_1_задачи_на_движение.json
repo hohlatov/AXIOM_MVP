@@ -1,0 +1,822 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "7",
+  "section": "Текстовые задачи",
+  "topic_id": "7.1",
+  "topic": "Задачи на движение",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.2",
+    "3.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 3,
+  "example_count": 15,
+  "assessment_task_count": 15,
+  "subtopics": [
+    {
+      "subtopic_id": "7.1.1",
+      "title": "Равномерное движение",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "7.1.1.s1",
+          "title": "использовать s=vt"
+        },
+        {
+          "skill_id": "7.1.1.s2",
+          "title": "находить скорость"
+        },
+        {
+          "skill_id": "7.1.1.s3",
+          "title": "находить время"
+        },
+        {
+          "skill_id": "7.1.1.s4",
+          "title": "составлять уравнение по условию"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать s=vt; находить скорость; находить время; составлять уравнение по условию.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: formula, time_units, average, stages.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Скорости и времена — целые или конечные десятичные; минуты переводить в часы дробью.",
+          "Для движения по воде разделять собственную скорость и скорость течения; на difficulty 3 — уравнение с дробями и целым корнем."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "7.1.1.formula",
+          "description": "Перепутаны $s = vt$, $v = s/t$, $t = s/v$."
+        },
+        {
+          "error_code": "7.1.1.time_units",
+          "description": "Ошибка при переводе минут в часы."
+        },
+        {
+          "error_code": "7.1.1.average",
+          "description": "Средняя скорость как среднее арифметическое."
+        },
+        {
+          "error_code": "7.1.1.stages",
+          "description": "Ошибка при разбиении пути на этапы."
+        }
+      ],
+      "prerequisites": [
+        "1.2.6",
+        "3.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-7.1.1-01",
+          "difficulty": 1,
+          "skill_id": "7.1.1.s2",
+          "skill": "находить скорость",
+          "statement": "Автомобиль проехал $150$ км за $2{,}5$ ч. Найдите его скорость.",
+          "answer": "$60$ км/ч",
+          "solution": "$v = \\dfrac{s}{t} = \\dfrac{150}{2{,}5} = 60$ км/ч.",
+          "common_mistake": "Умножить путь на время.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.1.1-02",
+          "difficulty": 1,
+          "skill_id": "7.1.1.s3",
+          "skill": "находить время",
+          "statement": "Пешеход прошёл $12$ км со скоростью $4$ км/ч. Сколько времени он был в пути?",
+          "answer": "$3$ ч",
+          "solution": "$t = \\dfrac{s}{v} = 12 : 4 = 3$ ч.",
+          "common_mistake": "Разделить скорость на путь.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.1.1-03",
+          "difficulty": 2,
+          "skill_id": "7.1.1.s1",
+          "skill": "использовать s=vt",
+          "statement": "Поезд ехал $1$ ч $20$ мин со скоростью $75$ км/ч. Какое расстояние он проехал?",
+          "answer": "$100$ км",
+          "solution": "$1$ ч $20$ мин $= \\dfrac43$ ч; $s = 75 \\cdot \\dfrac43 = 100$ км.",
+          "common_mistake": "Записать $1$ ч $20$ мин как $1{,}2$ ч.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.1.1-04",
+          "difficulty": 2,
+          "skill_id": "7.1.1.s4",
+          "skill": "составлять уравнение по условию",
+          "statement": "Первые $2$ ч автомобиль ехал со скоростью $60$ км/ч, следующие $3$ ч — со скоростью $80$ км/ч. Найдите среднюю скорость на всём пути.",
+          "answer": "$72$ км/ч",
+          "solution": "Путь: $120 + 240 = 360$ км; время $5$ ч; $v_{ср} = 360 : 5 = 72$.",
+          "common_mistake": "Взять среднее арифметическое скоростей ($70$).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.1.1-05",
+          "difficulty": 3,
+          "skill_id": "7.1.1.s4",
+          "skill": "составлять уравнение по условию",
+          "statement": "Первую часть пути длиной $120$ км автомобиль проехал за $2$ ч, а вторую часть длиной $90$ км — со скоростью на $15$ км/ч меньше. Сколько времени занял весь путь?",
+          "answer": "$4$ ч",
+          "solution": "$v_1 = 60$, $v_2 = 45$; $t_2 = 90 : 45 = 2$ ч; всего $2 + 2 = 4$ ч.",
+          "common_mistake": "Вычесть $15$ из времени, а не из скорости.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-7.1.1-01",
+          "difficulty": 1,
+          "skill_id": "7.1.1.s2",
+          "skill": "находить скорость",
+          "statement": "Велосипедист проехал $210$ км за $3{,}5$ ч. Найдите его скорость.",
+          "answer": "$60$ км/ч",
+          "solution": "$210 : 3{,}5 = 60$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$735$",
+                "error_code": "7.1.1.formula",
+                "hint": "$v = s : t$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.1.1-02",
+          "difficulty": 1,
+          "skill_id": "7.1.1.s3",
+          "skill": "находить время",
+          "statement": "Расстояние $45$ км катер прошёл со скоростью $18$ км/ч. Найдите время движения.",
+          "answer": "$2{,}5$ ч",
+          "solution": "$45 : 18 = 2{,}5$ ч.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$0{,}4$ ч",
+                "error_code": "7.1.1.formula",
+                "hint": "$t = s : v = 45 : 18$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.1.1-03",
+          "difficulty": 2,
+          "skill_id": "7.1.1.s1",
+          "skill": "использовать s=vt",
+          "statement": "Автобус ехал $45$ мин со скоростью $80$ км/ч. Найдите пройденный путь.",
+          "answer": "$60$ км",
+          "solution": "$45$ мин $= 0{,}75$ ч; $80 \\cdot 0{,}75 = 60$ км.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$36$ км",
+                "error_code": "7.1.1.time_units",
+                "hint": "$45$ мин $= 0{,}75$ ч."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.1.1-04",
+          "difficulty": 2,
+          "skill_id": "7.1.1.s4",
+          "skill": "составлять уравнение по условию",
+          "statement": "Автомобиль $3$ ч ехал со скоростью $50$ км/ч и $2$ ч — со скоростью $70$ км/ч. Найдите среднюю скорость.",
+          "answer": "$58$ км/ч",
+          "solution": "$(150 + 140) : 5 = 58$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$60$ км/ч",
+                "error_code": "7.1.1.average",
+                "hint": "Средняя скорость $= \\dfrac{\\text{весь путь}}{\\text{всё время}}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.1.1-05",
+          "difficulty": 3,
+          "skill_id": "7.1.1.s4",
+          "skill": "составлять уравнение по условию",
+          "statement": "Пешеход должен пройти $15$ км. Первые $2$ ч он шёл со скоростью $4$ км/ч, а остаток пути — со скоростью $3{,}5$ км/ч. Сколько времени занял весь путь?",
+          "answer": "$4$ ч",
+          "solution": "Прошёл $8$ км, осталось $7$ км: $7 : 3{,}5 = 2$ ч; всего $4$ ч.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$2$ ч",
+                "error_code": "7.1.1.stages",
+                "hint": "$2$ ч — только остаток; всего $2 + 2$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "7.1.2",
+      "title": "Встречное движение и движение вдогонку",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "7.1.2.s1",
+          "title": "работать со скоростью сближения"
+        },
+        {
+          "skill_id": "7.1.2.s2",
+          "title": "работать со скоростью удаления"
+        },
+        {
+          "skill_id": "7.1.2.s3",
+          "title": "составлять уравнение"
+        },
+        {
+          "skill_id": "7.1.2.s4",
+          "title": "интерпретировать ответ"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: работать со скоростью сближения; работать со скоростью удаления; составлять уравнение; интерпретировать ответ.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: closing, catch_up, head_start, meaning.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Скорости и времена — целые или конечные десятичные; минуты переводить в часы дробью.",
+          "Для движения по воде разделять собственную скорость и скорость течения; на difficulty 3 — уравнение с дробями и целым корнем."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "7.1.2.closing",
+          "description": "Скорость сближения найдена вычитанием (или удаления — сложением)."
+        },
+        {
+          "error_code": "7.1.2.catch_up",
+          "description": "Сложение скоростей при движении вдогонку."
+        },
+        {
+          "error_code": "7.1.2.head_start",
+          "description": "Не учтена фора первого."
+        },
+        {
+          "error_code": "7.1.2.meaning",
+          "description": "Ответ не соответствует вопросу."
+        }
+      ],
+      "prerequisites": [
+        "7.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-7.1.2-01",
+          "difficulty": 1,
+          "skill_id": "7.1.2.s1",
+          "skill": "работать со скоростью сближения",
+          "statement": "Из двух городов, расстояние между которыми $300$ км, одновременно навстречу друг другу выехали два автомобиля со скоростями $60$ и $40$ км/ч. Через сколько часов они встретятся?",
+          "answer": "$3$ ч",
+          "solution": "Скорость сближения $60 + 40 = 100$ км/ч; $300 : 100 = 3$ ч.",
+          "common_mistake": "Разделить расстояние на одну из скоростей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.1.2-02",
+          "difficulty": 1,
+          "skill_id": "7.1.2.s2",
+          "skill": "работать со скоростью удаления",
+          "statement": "Из одного пункта в противоположных направлениях выехали два велосипедиста со скоростями $12$ и $8$ км/ч. Какое расстояние будет между ними через $2$ ч?",
+          "answer": "$40$ км",
+          "solution": "Скорость удаления $20$ км/ч; $20 \\cdot 2 = 40$ км.",
+          "common_mistake": "Вычесть скорости вместо сложения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.1.2-03",
+          "difficulty": 2,
+          "skill_id": "7.1.2.s1",
+          "skill": "работать со скоростью сближения",
+          "statement": "Пешеход вышел из посёлка со скоростью $4$ км/ч. Через $2$ ч вслед за ним выехал велосипедист со скоростью $12$ км/ч. Через сколько часов велосипедист догонит пешехода?",
+          "answer": "$1$ ч",
+          "solution": "За $2$ ч пешеход прошёл $8$ км; скорость сближения $12 - 4 = 8$ км/ч; $8 : 8 = 1$ ч.",
+          "common_mistake": "Сложить скорости при движении вдогонку.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.1.2-04",
+          "difficulty": 2,
+          "skill_id": "7.1.2.s4",
+          "skill": "интерпретировать ответ",
+          "statement": "Два поезда движутся навстречу друг другу со скоростями $90$ и $60$ км/ч. Сейчас между ними $450$ км. Через сколько часов расстояние между ними станет $150$ км (до встречи)?",
+          "answer": "$2$ ч",
+          "solution": "Нужно «пройти» $450 - 150 = 300$ км при скорости сближения $150$ км/ч: $2$ ч.",
+          "common_mistake": "Разделить $450$ на $150$, не учитывая оставшиеся $150$ км.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.1.2-05",
+          "difficulty": 3,
+          "skill_id": "7.1.2.s3",
+          "skill": "составлять уравнение",
+          "statement": "Из пункта $A$ в пункт $B$, расстояние между которыми $180$ км, выехал автобус со скоростью $40$ км/ч. Одновременно из $B$ в $A$ выехал автомобиль. Они встретились через $1{,}5$ ч. Найдите скорость автомобиля.",
+          "answer": "$80$ км/ч",
+          "solution": "Пусть скорость автомобиля $x$: $(40 + x)\\cdot 1{,}5 = 180$, $40 + x = 120$, $x = 80$.",
+          "common_mistake": "Найти скорость сближения ($120$) и принять её за ответ.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-7.1.2-01",
+          "difficulty": 1,
+          "skill_id": "7.1.2.s1",
+          "skill": "работать со скоростью сближения",
+          "statement": "Расстояние между городами $210$ км. Навстречу друг другу выехали автомобиль ($70$ км/ч) и мотоциклист ($35$ км/ч). Через сколько часов они встретятся?",
+          "answer": "$2$ ч",
+          "solution": "$210 : (70 + 35) = 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$6$ ч",
+                "error_code": "7.1.2.closing",
+                "hint": "Навстречу — скорости складываются: $105$ км/ч."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.1.2-02",
+          "difficulty": 1,
+          "skill_id": "7.1.2.s2",
+          "skill": "работать со скоростью удаления",
+          "statement": "Два туриста вышли из одного лагеря в противоположных направлениях со скоростями $5$ и $4$ км/ч. Какое расстояние между ними через $3$ ч?",
+          "answer": "$27$ км",
+          "solution": "$(5 + 4) \\cdot 3 = 27$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$3$ км",
+                "error_code": "7.1.2.closing",
+                "hint": "В противоположных направлениях скорости складываются."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.1.2-03",
+          "difficulty": 2,
+          "skill_id": "7.1.2.s3",
+          "skill": "составлять уравнение",
+          "statement": "Велосипедист выехал со скоростью $15$ км/ч. Через $3$ ч вслед за ним выехал мотоциклист со скоростью $60$ км/ч. Через сколько часов он догонит велосипедиста?",
+          "answer": "$1$ ч",
+          "solution": "$15 \\cdot 3 = 45$ км; $45 : (60 - 15) = 1$ ч.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$0{,}6$ ч",
+                "error_code": "7.1.2.catch_up",
+                "hint": "Вдогонку — скорость сближения $60 - 15$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.1.2-04",
+          "difficulty": 2,
+          "skill_id": "7.1.2.s4",
+          "skill": "интерпретировать ответ",
+          "statement": "Два автомобиля движутся по шоссе в одном направлении; расстояние между ними $320$ км. Скорость заднего $50$ км/ч, переднего $30$ км/ч. Через сколько часов задний догонит передний?",
+          "answer": "$16$ ч",
+          "solution": "$320 : (50 - 30) = 16$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$4$ ч",
+                "error_code": "7.1.2.catch_up",
+                "hint": "Одно направление: $320 : (50 - 30)$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.1.2-05",
+          "difficulty": 3,
+          "skill_id": "7.1.2.s3",
+          "skill": "составлять уравнение",
+          "statement": "Расстояние между пунктами $300$ км. Из первого выехал автомобиль со скоростью $60$ км/ч, а через час из второго навстречу — автомобиль со скоростью $90$ км/ч. Через сколько часов после выезда второго автомобиля они встретятся?",
+          "answer": "$1{,}6$ ч",
+          "solution": "За первый час первый проехал $60$ км, осталось $240$ км; $240 : (60 + 90) = 1{,}6$ ч.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$2$ ч",
+                "error_code": "7.1.2.head_start",
+                "hint": "За первый час первый автомобиль проехал $60$ км."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "7.1.3",
+      "title": "Движение по воде",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "7.1.3.s1",
+          "title": "различать собственную скорость и скорость течения"
+        },
+        {
+          "skill_id": "7.1.3.s2",
+          "title": "находить скорость по и против течения"
+        },
+        {
+          "skill_id": "7.1.3.s3",
+          "title": "составлять уравнение"
+        },
+        {
+          "skill_id": "7.1.3.s4",
+          "title": "решать задачи ОГЭ"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: различать собственную скорость и скорость течения; находить скорость по и против течения; составлять уравнение; решать задачи ОГЭ.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: direction, own_speed, raft, equation.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Скорости и времена — целые или конечные десятичные; минуты переводить в часы дробью.",
+          "Для движения по воде разделять собственную скорость и скорость течения; на difficulty 3 — уравнение с дробями и целым корнем."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "7.1.3.direction",
+          "description": "Течение прибавлено/вычтено неверно."
+        },
+        {
+          "error_code": "7.1.3.own_speed",
+          "description": "Собственная скорость и течение из скоростей по/против найдены неверно."
+        },
+        {
+          "error_code": "7.1.3.raft",
+          "description": "Плоту приписана собственная скорость."
+        },
+        {
+          "error_code": "7.1.3.equation",
+          "description": "Ошибка при составлении уравнения с дробями."
+        }
+      ],
+      "prerequisites": [
+        "7.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-7.1.3-01",
+          "difficulty": 1,
+          "skill_id": "7.1.3.s2",
+          "skill": "находить скорость по и против течения",
+          "statement": "Собственная скорость лодки $15$ км/ч, скорость течения $3$ км/ч. Найдите скорость лодки по течению и против течения.",
+          "answer": "$18$ км/ч и $12$ км/ч",
+          "solution": "По течению: $15 + 3 = 18$; против: $15 - 3 = 12$.",
+          "common_mistake": "Вычесть течение при движении по течению.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-7.1.3-02",
+          "difficulty": 1,
+          "skill_id": "7.1.3.s1",
+          "skill": "различать собственную скорость и скорость течения",
+          "statement": "Скорость катера по течению $20$ км/ч, против течения $14$ км/ч. Найдите собственную скорость катера и скорость течения.",
+          "answer": "$17$ км/ч и $3$ км/ч",
+          "solution": "$v = \\dfrac{20 + 14}{2} = 17$; $v_{теч} = \\dfrac{20 - 14}{2} = 3$.",
+          "common_mistake": "Взять разность $20 - 14 = 6$ за скорость течения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-7.1.3-03",
+          "difficulty": 2,
+          "skill_id": "7.1.3.s2",
+          "skill": "находить скорость по и против течения",
+          "statement": "Плот проплыл $48$ км по реке. Скорость течения $4$ км/ч. Сколько времени плыл плот?",
+          "answer": "$12$ ч",
+          "solution": "Скорость плота равна скорости течения: $48 : 4 = 12$ ч.",
+          "common_mistake": "Считать, что у плота есть собственная скорость.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.1.3-04",
+          "difficulty": 2,
+          "skill_id": "7.1.3.s3",
+          "skill": "составлять уравнение",
+          "statement": "Лодка прошла $36$ км по течению за $3$ ч. Скорость течения $2$ км/ч. Найдите собственную скорость лодки.",
+          "answer": "$10$ км/ч",
+          "solution": "Скорость по течению $36 : 3 = 12$; собственная $12 - 2 = 10$.",
+          "common_mistake": "Прибавить течение вместо вычитания.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.1.3-05",
+          "difficulty": 3,
+          "skill_id": "7.1.3.s4",
+          "skill": "решать задачи ОГЭ",
+          "statement": "Собственная скорость катера $12$ км/ч, скорость течения $3$ км/ч. Катер прошёл $30$ км по течению и вернулся обратно. Сколько времени занял весь путь?",
+          "answer": "$5$ ч $20$ мин",
+          "solution": "$30 : 15 + 30 : 9 = 2 + 3\\frac13 = 5\\frac13$ ч $= 5$ ч $20$ мин.",
+          "common_mistake": "Взять время как $60 : 12 = 5$ ч (по собственной скорости).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-7.1.3-01",
+          "difficulty": 1,
+          "skill_id": "7.1.3.s2",
+          "skill": "находить скорость по и против течения",
+          "statement": "Собственная скорость катера $20$ км/ч, течение $2{,}5$ км/ч. Найдите скорости по течению и против течения.",
+          "answer": "$22{,}5$ км/ч и $17{,}5$ км/ч",
+          "solution": "$20 \\pm 2{,}5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.3.s2",
+            "distractors": [
+              {
+                "answer": "$17{,}5$ и $22{,}5$",
+                "error_code": "7.1.3.direction",
+                "hint": "По течению скорость больше."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-7.1.3-02",
+          "difficulty": 1,
+          "skill_id": "7.1.3.s1",
+          "skill": "различать собственную скорость и скорость течения",
+          "statement": "Скорость лодки по течению $25$ км/ч, против течения $19$ км/ч. Найдите собственную скорость и скорость течения.",
+          "answer": "$22$ км/ч и $3$ км/ч",
+          "solution": "$\\dfrac{25 + 19}{2} = 22$; $\\dfrac{25 - 19}{2} = 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.3.s1",
+            "distractors": [
+              {
+                "answer": "$44$ и $6$",
+                "error_code": "7.1.3.own_speed",
+                "hint": "Полусумма и полуразность: $22$ и $3$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-7.1.3-03",
+          "difficulty": 2,
+          "skill_id": "7.1.3.s3",
+          "skill": "составлять уравнение",
+          "statement": "Моторная лодка прошла $45$ км против течения за $5$ ч. Скорость течения $1$ км/ч. Найдите собственную скорость лодки.",
+          "answer": "$10$ км/ч",
+          "solution": "$45 : 5 = 9$ — скорость против течения; $9 + 1 = 10$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.3.s3",
+            "distractors": [
+              {
+                "answer": "$8$ км/ч",
+                "error_code": "7.1.3.direction",
+                "hint": "Против течения $9$; собственная $9 + 1$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.1.3-04",
+          "difficulty": 2,
+          "skill_id": "7.1.3.s2",
+          "skill": "находить скорость по и против течения",
+          "statement": "Теплоход прошёл $56$ км по течению за $4$ ч. Скорость течения $3$ км/ч. Сколько времени займёт обратный путь?",
+          "answer": "$7$ ч",
+          "solution": "По течению $14$ км/ч, собственная $11$, против $8$ км/ч; $56 : 8 = 7$ ч.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.3.s2",
+            "distractors": [
+              {
+                "answer": "$4$ ч",
+                "error_code": "7.1.3.direction",
+                "hint": "Обратно — против течения, скорость $8$ км/ч."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.1.3-05",
+          "difficulty": 3,
+          "skill_id": "7.1.3.s4",
+          "skill": "решать задачи ОГЭ",
+          "statement": "Катер прошёл $24$ км по течению и $24$ км обратно, затратив на весь путь $5$ ч. Скорость течения $2$ км/ч. Найдите собственную скорость катера.",
+          "answer": "$10$ км/ч",
+          "solution": "$\\dfrac{24}{v+2} + \\dfrac{24}{v-2} = 5 \\Rightarrow 48v = 5(v^2 - 4) \\Rightarrow 5v^2 - 48v - 20 = 0$, $D = 2704 = 52^2$, $v = 10$ (второй корень отрицателен).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.1.3.s4",
+            "distractors": [
+              {
+                "answer": "$-0{,}4$",
+                "error_code": "7.1.3.equation",
+                "hint": "Отрицательный корень не подходит; $v = 10$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

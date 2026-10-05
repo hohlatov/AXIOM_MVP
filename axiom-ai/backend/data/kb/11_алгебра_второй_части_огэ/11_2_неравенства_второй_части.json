@@ -1,0 +1,598 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "advanced",
+  "section_id": "11",
+  "section": "Алгебра второй части ОГЭ",
+  "topic_id": "11.2",
+  "topic": "Неравенства второй части",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "3.2",
+    "4.2"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "11.2.1",
+      "title": "Квадратные неравенства",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "11.2.1.s1",
+          "title": "находить нули квадратного трёхчлена"
+        },
+        {
+          "skill_id": "11.2.1.s2",
+          "title": "применять метод интервалов"
+        },
+        {
+          "skill_id": "11.2.1.s3",
+          "title": "учитывать знак старшего коэффициента"
+        },
+        {
+          "skill_id": "11.2.1.s4",
+          "title": "записывать ответ промежутками"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить нули квадратного трёхчлена; применять метод интервалов; учитывать знак старшего коэффициента; записывать ответ промежутками.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: zeros, leading, bracket, interval, no_roots.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Метод интервалов с указанием знаков на каждом промежутке; нули знаменателя всегда выколоты.",
+          "Не умножать на знаменатель, содержащий $x$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "11.2.1.zeros",
+          "description": "Ошибка при нахождении нулей трёхчлена."
+        },
+        {
+          "error_code": "11.2.1.leading",
+          "description": "Не учтён знак старшего коэффициента."
+        },
+        {
+          "error_code": "11.2.1.bracket",
+          "description": "Неверно выбраны круглые/квадратные скобки."
+        },
+        {
+          "error_code": "11.2.1.interval",
+          "description": "Выбран не тот промежуток (между/вне корней)."
+        },
+        {
+          "error_code": "11.2.1.no_roots",
+          "description": "Неверный вывод при $D < 0$ или $D = 0$."
+        }
+      ],
+      "prerequisites": [
+        "3.2.3",
+        "4.2.2"
+      ],
+      "examples": [
+        {
+          "id": "E-11.2.1-01",
+          "difficulty": 1,
+          "skill_id": "11.2.1.s1",
+          "skill": "находить нули квадратного трёхчлена",
+          "statement": "Найдите нули квадратного трёхчлена $x^2 - 7x + 10$.",
+          "answer": "$2;\\ 5$",
+          "solution": "По Виета.",
+          "common_mistake": "Ошибка в знаках.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-11.2.1-02",
+          "difficulty": 1,
+          "skill_id": "11.2.1.s2",
+          "skill": "применять метод интервалов",
+          "statement": "Решите неравенство $x^2 - 7x + 10 < 0$.",
+          "answer": "$(2;\\ 5)$",
+          "solution": "Ветви вверх, отрицателен между корнями.",
+          "common_mistake": "Взять внешние промежутки.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-11.2.1-03",
+          "difficulty": 2,
+          "skill_id": "11.2.1.s3",
+          "skill": "учитывать знак старшего коэффициента",
+          "statement": "Решите неравенство $-x^2 + 4x - 3 \\ge 0$.",
+          "answer": "$[1;\\ 3]$",
+          "solution": "Умножаем на $-1$: $x^2 - 4x + 3 \\le 0$; корни $1$ и $3$; между ними включительно.",
+          "common_mistake": "Не поменять знак при умножении на $-1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-11.2.1-04",
+          "difficulty": 2,
+          "skill_id": "11.2.1.s4",
+          "skill": "записывать ответ промежутками",
+          "statement": "Решите неравенство $2x^2 - 5x - 3 > 0$.",
+          "answer": "$(-\\infty;\\ -0{,}5) \\cup (3;\\ +\\infty)$",
+          "solution": "$D = 49$, корни $3$ и $-0{,}5$; ветви вверх, положителен вне корней.",
+          "common_mistake": "Включить границы.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-11.2.1-05",
+          "difficulty": 3,
+          "skill_id": "11.2.1.s4",
+          "skill": "записывать ответ промежутками",
+          "statement": "Решите неравенство $x^2 + 6x + 9 > 0$.",
+          "answer": "$(-\\infty;\\ -3) \\cup (-3;\\ +\\infty)$",
+          "solution": "$(x + 3)^2 > 0$ при всех $x \\ne -3$.",
+          "common_mistake": "Ответить «все $x$» или «$x > -3$».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-11.2.1-01",
+          "difficulty": 1,
+          "skill_id": "11.2.1.s1",
+          "skill": "находить нули квадратного трёхчлена",
+          "statement": "Найдите нули трёхчлена $x^2 + 3x - 10$.",
+          "answer": "$-5;\\ 2$",
+          "solution": "Произведение $-10$, сумма $-3$.",
+          "diagnostic": {
+            "isolates": "11.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$5;\\ -2$",
+                "error_code": "11.2.1.zeros",
+                "hint": "Сумма корней должна быть $-3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-11.2.1-02",
+          "difficulty": 1,
+          "skill_id": "11.2.1.s2",
+          "skill": "применять метод интервалов",
+          "statement": "Решите неравенство $x^2 + 3x - 10 \\le 0$.",
+          "answer": "$[-5;\\ 2]$",
+          "solution": "Между корнями включительно.",
+          "diagnostic": {
+            "isolates": "11.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$(-5;\\ 2)$",
+                "error_code": "11.2.1.bracket",
+                "hint": "Неравенство нестрогое — границы включаются."
+              },
+              {
+                "answer": "$(-\\infty;\\ -5] \\cup [2;\\ +\\infty)$",
+                "error_code": "11.2.1.interval",
+                "hint": "Ветви вверх: $\\le 0$ между корнями."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-11.2.1-03",
+          "difficulty": 2,
+          "skill_id": "11.2.1.s3",
+          "skill": "учитывать знак старшего коэффициента",
+          "statement": "Решите неравенство $-2x^2 + 8x > 0$.",
+          "answer": "$(0;\\ 4)$",
+          "solution": "$2x(4 - x) > 0$; корни $0$, $4$; ветви вниз — положителен между корнями.",
+          "diagnostic": {
+            "isolates": "11.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ 0) \\cup (4;\\ +\\infty)$",
+                "error_code": "11.2.1.leading",
+                "hint": "Старший коэффициент отрицателен: между корнями функция положительна."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-11.2.1-04",
+          "difficulty": 2,
+          "skill_id": "11.2.1.s4",
+          "skill": "записывать ответ промежутками",
+          "statement": "Решите неравенство $3x^2 - 10x + 3 \\ge 0$.",
+          "answer": "$\\left(-\\infty;\\ \\dfrac{1}{3}\\right] \\cup [3;\\ +\\infty)$",
+          "solution": "$D = 64$, корни $3$ и $\\dfrac13$; вне корней включительно.",
+          "diagnostic": {
+            "isolates": "11.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$\\left[\\dfrac{1}{3};\\ 3\\right]$",
+                "error_code": "11.2.1.interval",
+                "hint": "$\\ge 0$ при ветвях вверх — вне корней."
+              },
+              {
+                "answer": "$\\left(-\\infty;\\ \\dfrac13\\right) \\cup (3;\\ +\\infty)$",
+                "error_code": "11.2.1.bracket",
+                "hint": "Границы включаются."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-11.2.1-05",
+          "difficulty": 3,
+          "skill_id": "11.2.1.s4",
+          "skill": "записывать ответ промежутками",
+          "statement": "Решите неравенство $x^2 - 4x + 5 < 0$.",
+          "answer": "решений нет",
+          "solution": "$D = 16 - 20 < 0$, ветви вверх — трёхчлен всегда положителен.",
+          "diagnostic": {
+            "isolates": "11.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ +\\infty)$",
+                "error_code": "11.2.1.no_roots",
+                "hint": "При $D < 0$ и $a > 0$ трёхчлен положителен всюду — отрицательным не бывает."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "11.2.2",
+      "title": "Рациональные неравенства",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "11.2.2.s1",
+          "title": "находить критические точки"
+        },
+        {
+          "skill_id": "11.2.2.s2",
+          "title": "учитывать нули знаменателя"
+        },
+        {
+          "skill_id": "11.2.2.s3",
+          "title": "применять метод интервалов"
+        },
+        {
+          "skill_id": "11.2.2.s4",
+          "title": "записывать объединение промежутков"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить критические точки; учитывать нули знаменателя; применять метод интервалов; записывать объединение промежутков.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: multiply, denominator_zero, signs, union, critical.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Метод интервалов с указанием знаков на каждом промежутке; нули знаменателя всегда выколоты.",
+          "Не умножать на знаменатель, содержащий $x$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "11.2.2.multiply",
+          "description": "Умножение на знаменатель без учёта его знака."
+        },
+        {
+          "error_code": "11.2.2.denominator_zero",
+          "description": "Нуль знаменателя включён в ответ."
+        },
+        {
+          "error_code": "11.2.2.signs",
+          "description": "Ошибка в расстановке знаков на интервалах."
+        },
+        {
+          "error_code": "11.2.2.union",
+          "description": "Неверно записано объединение промежутков."
+        },
+        {
+          "error_code": "11.2.2.critical",
+          "description": "Пропущена критическая точка."
+        }
+      ],
+      "prerequisites": [
+        "11.2.1"
+      ],
+      "examples": [
+        {
+          "id": "E-11.2.2-01",
+          "difficulty": 1,
+          "skill_id": "11.2.2.s1",
+          "skill": "находить критические точки",
+          "statement": "Найдите критические точки неравенства $\\dfrac{x - 3}{x + 2} > 0$.",
+          "answer": "$-2;\\ 3$",
+          "solution": "Нуль числителя $3$, нуль знаменателя $-2$.",
+          "common_mistake": "Учесть только числитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-11.2.2-02",
+          "difficulty": 1,
+          "skill_id": "11.2.2.s3",
+          "skill": "применять метод интервалов",
+          "statement": "Решите неравенство $\\dfrac{x - 3}{x + 2} > 0$.",
+          "answer": "$(-\\infty;\\ -2) \\cup (3;\\ +\\infty)$",
+          "solution": "Знаки на интервалах: $+,\\ -,\\ +$.",
+          "common_mistake": "Умножить на $x + 2$ и получить $x > 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-11.2.2-03",
+          "difficulty": 2,
+          "skill_id": "11.2.2.s2",
+          "skill": "учитывать нули знаменателя",
+          "statement": "Решите неравенство $\\dfrac{x + 1}{x - 4} \\le 0$.",
+          "answer": "$[-1;\\ 4)$",
+          "solution": "Точка $-1$ включается (числитель может быть нулём), $4$ — нет (знаменатель).",
+          "common_mistake": "Записать $[-1;\\ 4]$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-11.2.2-04",
+          "difficulty": 2,
+          "skill_id": "11.2.2.s4",
+          "skill": "записывать объединение промежутков",
+          "statement": "Решите неравенство $\\dfrac{(x - 1)(x + 5)}{x} \\ge 0$.",
+          "answer": "$[-5;\\ 0) \\cup [1;\\ +\\infty)$",
+          "solution": "Критические точки $-5, 0, 1$; знаки $-,\\ +,\\ -,\\ +$.",
+          "common_mistake": "Пропустить точку $0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-11.2.2-05",
+          "difficulty": 3,
+          "skill_id": "11.2.2.s3",
+          "skill": "применять метод интервалов",
+          "statement": "Решите неравенство $\\dfrac{x}{x - 2} \\le 1$.",
+          "answer": "$(-\\infty;\\ 2)$",
+          "solution": "$\\dfrac{x}{x - 2} - 1 \\le 0 \\Rightarrow \\dfrac{2}{x - 2} \\le 0 \\Rightarrow x < 2$.",
+          "common_mistake": "Умножить на $x - 2$: $x \\le x - 2$ — «решений нет».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-11.2.2-01",
+          "difficulty": 1,
+          "skill_id": "11.2.2.s1",
+          "skill": "находить критические точки",
+          "statement": "Найдите критические точки неравенства $\\dfrac{x + 6}{x - 1} < 0$.",
+          "answer": "$-6;\\ 1$",
+          "solution": "Нули числителя и знаменателя.",
+          "diagnostic": {
+            "isolates": "11.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$-6$",
+                "error_code": "11.2.2.critical",
+                "hint": "Нуль знаменателя $1$ тоже меняет знак."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-11.2.2-02",
+          "difficulty": 1,
+          "skill_id": "11.2.2.s3",
+          "skill": "применять метод интервалов",
+          "statement": "Решите неравенство $\\dfrac{x + 6}{x - 1} < 0$.",
+          "answer": "$(-6;\\ 1)$",
+          "solution": "Знаки $+,\\ -,\\ +$; отрицательна между точками.",
+          "diagnostic": {
+            "isolates": "11.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$x < -6$",
+                "error_code": "11.2.2.multiply",
+                "hint": "Знаменатель может быть отрицательным — умножать нельзя."
+              },
+              {
+                "answer": "$[-6;\\ 1]$",
+                "error_code": "11.2.2.denominator_zero",
+                "hint": "Строгое неравенство и нуль знаменателя — границы не включаются."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-11.2.2-03",
+          "difficulty": 2,
+          "skill_id": "11.2.2.s2",
+          "skill": "учитывать нули знаменателя",
+          "statement": "Решите неравенство $\\dfrac{x - 5}{x + 3} \\ge 0$.",
+          "answer": "$(-\\infty;\\ -3) \\cup [5;\\ +\\infty)$",
+          "solution": "$-3$ не включается, $5$ включается.",
+          "diagnostic": {
+            "isolates": "11.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ -3] \\cup [5;\\ +\\infty)$",
+                "error_code": "11.2.2.denominator_zero",
+                "hint": "При $x = -3$ дробь не определена."
+              },
+              {
+                "answer": "$[-3;\\ 5]$",
+                "error_code": "11.2.2.signs",
+                "hint": "Между точками дробь отрицательна."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-11.2.2-04",
+          "difficulty": 2,
+          "skill_id": "11.2.2.s4",
+          "skill": "записывать объединение промежутков",
+          "statement": "Решите неравенство $\\dfrac{x^2 - 9}{x + 1} < 0$.",
+          "answer": "$(-\\infty;\\ -3) \\cup (-1;\\ 3)$",
+          "solution": "Точки $-3, -1, 3$; знаки $-,\\ +,\\ -,\\ +$.",
+          "diagnostic": {
+            "isolates": "11.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$(-3;\\ 3)$",
+                "error_code": "11.2.2.critical",
+                "hint": "Пропущена точка $-1$; на $(-3;-1)$ дробь положительна."
+              },
+              {
+                "answer": "$(-\\infty;\\ -3) \\cup (-1;\\ 3]$",
+                "error_code": "11.2.2.union",
+                "hint": "Неравенство строгое — $3$ не включается."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-11.2.2-05",
+          "difficulty": 3,
+          "skill_id": "11.2.2.s3",
+          "skill": "применять метод интервалов",
+          "statement": "Решите неравенство $\\dfrac{2x - 1}{x + 1} \\ge 1$.",
+          "answer": "$(-\\infty;\\ -1) \\cup [2;\\ +\\infty)$",
+          "solution": "$\\dfrac{2x - 1 - x - 1}{x + 1} \\ge 0 \\Rightarrow \\dfrac{x - 2}{x + 1} \\ge 0$.",
+          "diagnostic": {
+            "isolates": "11.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$[2;\\ +\\infty)$",
+                "error_code": "11.2.2.multiply",
+                "hint": "При $x < -1$ знаменатель отрицателен — дробь $\\dfrac{x - 2}{x + 1}$ там положительна."
+              },
+              {
+                "answer": "$[-1;\\ 2]$",
+                "error_code": "11.2.2.signs",
+                "hint": "Между $-1$ и $2$ дробь отрицательна."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

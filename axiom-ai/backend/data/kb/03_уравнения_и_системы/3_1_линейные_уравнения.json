@@ -1,0 +1,558 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "3",
+  "section": "Уравнения и системы",
+  "topic_id": "3.1",
+  "topic": "Линейные уравнения",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "2.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "3.1.1",
+      "title": "Линейные уравнения",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "3.1.1.s1",
+          "title": "решать ax+b=0"
+        },
+        {
+          "skill_id": "3.1.1.s2",
+          "title": "раскрывать скобки"
+        },
+        {
+          "skill_id": "3.1.1.s3",
+          "title": "переносить слагаемые"
+        },
+        {
+          "skill_id": "3.1.1.s4",
+          "title": "решать уравнения с дробными коэффициентами"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: решать ax+b=0; раскрывать скобки; переносить слагаемые; решать уравнения с дробными коэффициентами.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: sign_transfer, divide, parens, fractions.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Корни — целые или конечные десятичные дроби; на difficulty 2–3 присутствуют скобки или дробные коэффициенты.",
+          "Периодически генерировать уравнения без корней или с бесконечным множеством решений."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "3.1.1.sign_transfer",
+          "description": "Перенос слагаемого без смены знака."
+        },
+        {
+          "error_code": "3.1.1.divide",
+          "description": "Ошибка при делении на коэффициент."
+        },
+        {
+          "error_code": "3.1.1.parens",
+          "description": "Ошибка при раскрытии скобок."
+        },
+        {
+          "error_code": "3.1.1.fractions",
+          "description": "Умножен на общий знаменатель не каждый член."
+        }
+      ],
+      "prerequisites": [
+        "2.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-3.1.1-01",
+          "difficulty": 1,
+          "skill_id": "3.1.1.s1",
+          "skill": "решать ax+b=0",
+          "statement": "Решите уравнение $7x - 21 = 0$.",
+          "answer": "$3$",
+          "solution": "$7x = 21$, откуда $x = 21 : 7 = 3$.",
+          "common_mistake": "Получить $x=-3$, забыв, что при переносе $-21$ меняет знак.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-02",
+          "difficulty": 1,
+          "skill_id": "3.1.1.s3",
+          "skill": "переносить слагаемые",
+          "statement": "Решите уравнение $5x + 4 = 2x - 8$.",
+          "answer": "$-4$",
+          "solution": "Переносим: $5x - 2x = -8 - 4$, $3x = -12$, $x = -4$.",
+          "common_mistake": "Перенести слагаемое через знак равенства, не меняя его знак.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-03",
+          "difficulty": 2,
+          "skill_id": "3.1.1.s2",
+          "skill": "раскрывать скобки",
+          "statement": "Решите уравнение $3(x-2) - 2(x+1) = 4$.",
+          "answer": "$12$",
+          "solution": "Раскрываем скобки: $3x - 6 - 2x - 2 = 4$, $x - 8 = 4$, $x = 12$.",
+          "common_mistake": "При раскрытии $-2(x+1)$ получить $-2x+1$ вместо $-2x-2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-04",
+          "difficulty": 2,
+          "skill_id": "3.1.1.s4",
+          "skill": "решать уравнения с дробными коэффициентами",
+          "statement": "Решите уравнение $\\dfrac{x}{3} - \\dfrac{x}{4} = 2$.",
+          "answer": "$24$",
+          "solution": "Умножаем обе части на $12$: $4x - 3x = 24$, $x = 24$.",
+          "common_mistake": "Умножить на общий знаменатель только левую часть.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-05",
+          "difficulty": 3,
+          "skill_id": "3.1.1.s4",
+          "skill": "решать уравнения с дробными коэффициентами",
+          "statement": "Решите уравнение $\\dfrac{2x-1}{5} = \\dfrac{x+3}{2}$.",
+          "answer": "$-17$",
+          "solution": "Крест-накрест: $2(2x-1) = 5(x+3)$, $4x - 2 = 5x + 15$, $x = -17$. Проверка: $\\frac{-35}{5} = -7$, $\\frac{-14}{2} = -7$.",
+          "common_mistake": "Умножить числители на «свои» знаменатели вместо противоположных.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-3.1.1-01",
+          "difficulty": 1,
+          "skill_id": "3.1.1.s1",
+          "skill": "решать ax+b=0",
+          "statement": "Решите уравнение $-4x + 10 = 0$.",
+          "answer": "$2{,}5$",
+          "solution": "$-4x = -10$, $x = 2{,}5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$-2{,}5$",
+                "error_code": "3.1.1.divide",
+                "hint": "$-4x = -10 \\Rightarrow x = 2{,}5$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-3.1.1-02",
+          "difficulty": 1,
+          "skill_id": "3.1.1.s3",
+          "skill": "переносить слагаемые",
+          "statement": "Решите уравнение $9x - 7 = 4x + 13$.",
+          "answer": "$4$",
+          "solution": "$9x - 4x = 13 + 7$, $5x = 20$, $x = 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$1{,}2$",
+                "error_code": "3.1.1.sign_transfer",
+                "hint": "$9x - 4x = 13 + 7$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-3.1.1-03",
+          "difficulty": 2,
+          "skill_id": "3.1.1.s2",
+          "skill": "раскрывать скобки",
+          "statement": "Решите уравнение $2(3x + 1) = 5 - (x - 4)$.",
+          "answer": "$1$",
+          "solution": "$6x + 2 = 9 - x$, $7x = 7$, $x = 1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$-1$",
+                "error_code": "3.1.1.parens",
+                "hint": "$-(x - 4) = -x + 4$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-3.1.1-04",
+          "difficulty": 2,
+          "skill_id": "3.1.1.s4",
+          "skill": "решать уравнения с дробными коэффициентами",
+          "statement": "Решите уравнение $0{,}2x + 1{,}5 = 0{,}7x - 1$.",
+          "answer": "$5$",
+          "solution": "$1{,}5 + 1 = 0{,}7x - 0{,}2x$, $2{,}5 = 0{,}5x$, $x = 5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$-5$",
+                "error_code": "3.1.1.sign_transfer",
+                "hint": "$0{,}7x - 0{,}2x = 1{,}5 + 1$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-3.1.1-05",
+          "difficulty": 3,
+          "skill_id": "3.1.1.s4",
+          "skill": "решать уравнения с дробными коэффициентами",
+          "statement": "Решите уравнение $\\dfrac{x+2}{3} - \\dfrac{x-1}{6} = 1$.",
+          "answer": "$1$",
+          "solution": "Умножаем на $6$: $2(x+2) - (x-1) = 6$, $x + 5 = 6$, $x = 1$. Проверка: $1 - 0 = 1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "3.1.1.fractions",
+                "hint": "Правая часть тоже умножается на $6$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "3.1.2",
+      "title": "Уравнения, сводимые к линейным",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "3.1.2.s1",
+          "title": "упрощать обе части уравнения"
+        },
+        {
+          "skill_id": "3.1.2.s2",
+          "title": "решать уравнения с дробями"
+        },
+        {
+          "skill_id": "3.1.2.s3",
+          "title": "распознавать тождество и противоречие"
+        },
+        {
+          "skill_id": "3.1.2.s4",
+          "title": "проверять корень"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: упрощать обе части уравнения; решать уравнения с дробями; распознавать тождество и противоречие; проверять корень.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: simplify, check, identity, fractions.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Корни — целые или конечные десятичные дроби; на difficulty 2–3 присутствуют скобки или дробные коэффициенты.",
+          "Периодически генерировать уравнения без корней или с бесконечным множеством решений."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "3.1.2.simplify",
+          "description": "Части уравнения не упрощены перед переносом."
+        },
+        {
+          "error_code": "3.1.2.check",
+          "description": "Ошибка при проверке подстановкой."
+        },
+        {
+          "error_code": "3.1.2.identity",
+          "description": "Тождество/противоречие распознано неверно."
+        },
+        {
+          "error_code": "3.1.2.fractions",
+          "description": "Ошибка при избавлении от дробей."
+        }
+      ],
+      "prerequisites": [
+        "3.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-3.1.2-01",
+          "difficulty": 1,
+          "skill_id": "3.1.2.s1",
+          "skill": "упрощать обе части уравнения",
+          "statement": "Решите уравнение $4(x+1) - 3x = 2x + 7$.",
+          "answer": "$-3$",
+          "solution": "Левая часть: $4x + 4 - 3x = x + 4$. Тогда $x + 4 = 2x + 7$, $x = -3$.",
+          "common_mistake": "Не упростить левую часть перед переносом слагаемых.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.2-02",
+          "difficulty": 1,
+          "skill_id": "3.1.2.s3",
+          "skill": "распознавать тождество и противоречие",
+          "statement": "Решите уравнение $3(x-1) + 2 = 3x - 1$.",
+          "answer": "любое число",
+          "solution": "$3x - 3 + 2 = 3x - 1$, то есть $3x - 1 = 3x - 1$ — верно при любом $x$. Уравнение — тождество.",
+          "common_mistake": "Записать «нет корней», получив $0 = 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-3.1.2-03",
+          "difficulty": 2,
+          "skill_id": "3.1.2.s3",
+          "skill": "распознавать тождество и противоречие",
+          "statement": "Решите уравнение $5x - (2x + 4) = 3x + 1$.",
+          "answer": "корней нет",
+          "solution": "$3x - 4 = 3x + 1$, откуда $-4 = 1$ — неверно. Корней нет.",
+          "common_mistake": "Ответить «$x = 0$» или «любое число», получив ложное равенство.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-3.1.2-04",
+          "difficulty": 2,
+          "skill_id": "3.1.2.s2",
+          "skill": "решать уравнения с дробями",
+          "statement": "Решите уравнение $\\dfrac{x-1}{2} + \\dfrac{x+2}{3} = 3$.",
+          "answer": "$3{,}4$",
+          "solution": "Умножаем на $6$: $3(x-1) + 2(x+2) = 18$, $5x + 1 = 18$, $x = 3{,}4$.",
+          "common_mistake": "Забыть умножить правую часть на $6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.2-05",
+          "difficulty": 3,
+          "skill_id": "3.1.2.s4",
+          "skill": "проверять корень",
+          "statement": "Является ли число $1$ корнем уравнения $\\dfrac{3x-5}{4} = \\dfrac{x+1}{2} - 1$? Найдите корень уравнения.",
+          "answer": "нет; $x = 3$",
+          "solution": "При $x=1$: слева $-\\frac12$, справа $0$ — не корень. Решаем: $3x - 5 = 2(x+1) - 4$, $3x - 5 = 2x - 2$, $x = 3$.",
+          "common_mistake": "Подставить $1$ только в одну часть уравнения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-3.1.2-01",
+          "difficulty": 1,
+          "skill_id": "3.1.2.s1",
+          "skill": "упрощать обе части уравнения",
+          "statement": "Решите уравнение $2(x+3) + x = 4x - 2$.",
+          "answer": "$8$",
+          "solution": "$3x + 6 = 4x - 2$, $x = 8$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$4$",
+                "error_code": "3.1.2.simplify",
+                "hint": "Слева $3x + 6$; $3x + 6 = 4x - 2 \\Rightarrow x = 8$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-3.1.2-02",
+          "difficulty": 1,
+          "skill_id": "3.1.2.s4",
+          "skill": "проверять корень",
+          "statement": "Является ли число $-2$ корнем уравнения $5x + 12 = 2(x+3)$?",
+          "answer": "да",
+          "solution": "Слева: $-10 + 12 = 2$; справа: $2 \\cdot 1 = 2$. Равенство верно, $-2$ — корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.1.2.s4",
+            "distractors": [
+              {
+                "answer": "нет",
+                "error_code": "3.1.2.check",
+                "hint": "$5 \\cdot (-2) + 12 = 2$ и $2 \\cdot 1 = 2$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-3.1.2-03",
+          "difficulty": 2,
+          "skill_id": "3.1.2.s3",
+          "skill": "распознавать тождество и противоречие",
+          "statement": "Решите уравнение $2(4x - 1) = 8x - 2$.",
+          "answer": "любое число",
+          "solution": "$8x - 2 = 8x - 2$ — тождество, решение — любое число.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.1.2.s3",
+            "distractors": [
+              {
+                "answer": "корней нет",
+                "error_code": "3.1.2.identity",
+                "hint": "$8x - 2 = 8x - 2$ верно при любом $x$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-3.1.2-04",
+          "difficulty": 2,
+          "skill_id": "3.1.2.s2",
+          "skill": "решать уравнения с дробями",
+          "statement": "Решите уравнение $\\dfrac{x}{5} - \\dfrac{x-3}{2} = 1$.",
+          "answer": "$\\dfrac{5}{3}$",
+          "solution": "Умножаем на $10$: $2x - 5(x-3) = 10$, $-3x + 15 = 10$, $x = \\frac{5}{3}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$-\\dfrac{5}{3}$",
+                "error_code": "3.1.2.fractions",
+                "hint": "$2x - 5x + 15 = 10 \\Rightarrow -3x = -5$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-3.1.2-05",
+          "difficulty": 3,
+          "skill_id": "3.1.2.s3",
+          "skill": "распознавать тождество и противоречие",
+          "statement": "Решите уравнение $\\dfrac{x+1}{3} - \\dfrac{2x-3}{6} = \\dfrac{5}{6}$.",
+          "answer": "любое число",
+          "solution": "Умножаем на $6$: $2(x+1) - (2x-3) = 5$, $5 = 5$ — тождество.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.1.2.s3",
+            "distractors": [
+              {
+                "answer": "корней нет",
+                "error_code": "3.1.2.identity",
+                "hint": "После упрощения $5 = 5$ — тождество."
+              }
+            ]
+          },
+          "answer_type": "text"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

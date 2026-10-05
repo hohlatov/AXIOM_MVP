@@ -1,0 +1,300 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "9",
+  "section": "Статистика и вероятность",
+  "topic_id": "9.1",
+  "topic": "Представление данных",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.4"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 1,
+  "example_count": 5,
+  "assessment_task_count": 5,
+  "subtopics": [
+    {
+      "subtopic_id": "9.1.1",
+      "title": "Таблицы, диаграммы и графики",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "9.1.1.s1",
+          "title": "извлекать данные из таблиц"
+        },
+        {
+          "skill_id": "9.1.1.s2",
+          "title": "читать столбчатые и круговые диаграммы"
+        },
+        {
+          "skill_id": "9.1.1.s3",
+          "title": "сравнивать показатели"
+        },
+        {
+          "skill_id": "9.1.1.s4",
+          "title": "делать вычисления по данным"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: извлекать данные из таблиц; читать столбчатые и круговые диаграммы; сравнивать показатели; делать вычисления по данным.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: read, percent_sum, difference, degrees, weighted.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Данные таблицы или диаграммы приводить в тексте условия; для круговой диаграммы сумма долей 100%.",
+          "Взвешенные средние — с целыми весами."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "9.1.1.read",
+          "description": "Данные из таблицы/диаграммы считаны неверно."
+        },
+        {
+          "error_code": "9.1.1.percent_sum",
+          "description": "Не учтено, что сумма долей $100\\%$."
+        },
+        {
+          "error_code": "9.1.1.difference",
+          "description": "Найдено отношение вместо разности (или наоборот)."
+        },
+        {
+          "error_code": "9.1.1.degrees",
+          "description": "Ошибка перевода процентов в градусы."
+        },
+        {
+          "error_code": "9.1.1.weighted",
+          "description": "Среднее найдено без учёта весов."
+        }
+      ],
+      "prerequisites": [
+        "1.4.7"
+      ],
+      "examples": [
+        {
+          "id": "E-9.1.1-01",
+          "difficulty": 1,
+          "skill_id": "9.1.1.s1",
+          "skill": "извлекать данные из таблиц",
+          "statement": "В таблице указано число проданных билетов по дням недели: пн — $12$, вт — $15$, ср — $9$, чт — $18$, пт — $16$. Сколько билетов продано за пять дней?",
+          "answer": "$70$",
+          "solution": "$12 + 15 + 9 + 18 + 16 = 70$.",
+          "common_mistake": "Пропустить один из дней при сложении.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.1.1-02",
+          "difficulty": 1,
+          "skill_id": "9.1.1.s2",
+          "skill": "читать столбчатые и круговые диаграммы",
+          "statement": "На круговой диаграмме показана структура посевов: зерновые — $50\\%$, овощи — $25\\%$, фрукты — $15\\%$, остальное — прочие культуры. Какую долю занимают прочие культуры?",
+          "answer": "$10\\%$",
+          "solution": "$100 - (50 + 25 + 15) = 10\\%$.",
+          "common_mistake": "Забыть, что вся диаграмма — это $100\\%$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.1.1-03",
+          "difficulty": 2,
+          "skill_id": "9.1.1.s3",
+          "skill": "сравнивать показатели",
+          "statement": "На столбчатой диаграмме показана температура воздуха: пн — $3^\\circ$, вт — $5^\\circ$, ср — $2^\\circ$, чт — $7^\\circ$, пт — $4^\\circ$. На сколько градусов температура в четверг выше, чем в среду?",
+          "answer": "на $5^\\circ$",
+          "solution": "$7 - 2 = 5$.",
+          "common_mistake": "Найти, во сколько раз больше, вместо разности.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.1.1-04",
+          "difficulty": 2,
+          "skill_id": "9.1.1.s4",
+          "skill": "делать вычисления по данным",
+          "statement": "На круговой диаграмме сектор «спорт» составляет $90^\\circ$. Какой процент всех расходов приходится на спорт?",
+          "answer": "$25\\%$",
+          "solution": "$\\dfrac{90}{360} \\cdot 100\\% = 25\\%$.",
+          "common_mistake": "Разделить на $180$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.1.1-05",
+          "difficulty": 3,
+          "skill_id": "9.1.1.s4",
+          "skill": "делать вычисления по данным",
+          "statement": "В таблице цены (руб.) в трёх магазинах: хлеб — $40$, $38$, $42$; молоко — $70$, $75$, $68$ (магазины A, B, C соответственно). В каком магазине дешевле всего купить $2$ хлеба и $3$ молока? Укажите магазин и сумму.",
+          "answer": "магазин C, $288$ руб.",
+          "solution": "A: $80 + 210 = 290$; B: $76 + 225 = 301$; C: $84 + 204 = 288$.",
+          "common_mistake": "Выбрать магазин по цене только одного товара.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-9.1.1-01",
+          "difficulty": 1,
+          "skill_id": "9.1.1.s1",
+          "skill": "извлекать данные из таблиц",
+          "statement": "В таблице количество осадков (мм): январь — $30$, февраль — $25$, март — $40$, апрель — $45$. Сколько осадков выпало за четыре месяца?",
+          "answer": "$140$ мм",
+          "solution": "$30 + 25 + 40 + 45 = 140$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$130$ мм",
+                "error_code": "9.1.1.read",
+                "hint": "$30 + 25 + 40 + 45 = 140$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.1.1-02",
+          "difficulty": 1,
+          "skill_id": "9.1.1.s2",
+          "skill": "читать столбчатые и круговые диаграммы",
+          "statement": "На круговой диаграмме: $40\\%$ учеников добираются автобусом, $35\\%$ — на метро, остальные — пешком. Какой процент ходит пешком?",
+          "answer": "$25\\%$",
+          "solution": "$100 - 40 - 35 = 25$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$75\\%$",
+                "error_code": "9.1.1.percent_sum",
+                "hint": "Пешком — остаток до $100\\%$: $25\\%$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.1.1-03",
+          "difficulty": 2,
+          "skill_id": "9.1.1.s3",
+          "skill": "сравнивать показатели",
+          "statement": "Столбчатая диаграмма выручки (тыс. руб.): 2019 — $120$, 2020 — $90$, 2021 — $150$. В каком году выручка наибольшая и на сколько она больше выручки 2020 года?",
+          "answer": "2021; на $60$ тыс. руб.",
+          "solution": "$150 - 90 = 60$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.1.1.s3",
+            "distractors": [
+              {
+                "answer": "2021; на $30$",
+                "error_code": "9.1.1.difference",
+                "hint": "$150 - 90 = 60$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-9.1.1-04",
+          "difficulty": 2,
+          "skill_id": "9.1.1.s4",
+          "skill": "делать вычисления по данным",
+          "statement": "Сектор круговой диаграммы соответствует $20\\%$. Найдите его градусную меру.",
+          "answer": "$72^\\circ$",
+          "solution": "$360 \\cdot 0{,}2 = 72$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$20^\\circ$",
+                "error_code": "9.1.1.degrees",
+                "hint": "$20\\%$ от $360^\\circ$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.1.1-05",
+          "difficulty": 3,
+          "skill_id": "9.1.1.s4",
+          "skill": "делать вычисления по данным",
+          "statement": "В четырёх классах $25$, $28$, $22$ и $25$ учеников, средние баллы соответственно $4{,}0$; $3{,}5$; $4{,}5$; $4{,}0$. Найдите средний балл по всем четырём классам.",
+          "answer": "$3{,}97$",
+          "solution": "$\\dfrac{100 + 98 + 99 + 100}{100} = 3{,}97$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$4{,}0$",
+                "error_code": "9.1.1.weighted",
+                "hint": "Классы разного размера — нужно взвешенное среднее."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

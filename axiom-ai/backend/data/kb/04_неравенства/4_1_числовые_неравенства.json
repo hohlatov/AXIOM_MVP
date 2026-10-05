@@ -1,0 +1,296 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "4",
+  "section": "Неравенства",
+  "topic_id": "4.1",
+  "topic": "Числовые неравенства",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 1,
+  "example_count": 5,
+  "assessment_task_count": 5,
+  "subtopics": [
+    {
+      "subtopic_id": "4.1.1",
+      "title": "Свойства числовых неравенств",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "4.1.1.s1",
+          "title": "сравнивать выражения"
+        },
+        {
+          "skill_id": "4.1.1.s2",
+          "title": "использовать свойства неравенств"
+        },
+        {
+          "skill_id": "4.1.1.s3",
+          "title": "умножать неравенство на отрицательное число"
+        },
+        {
+          "skill_id": "4.1.1.s4",
+          "title": "оценивать сумму и произведение"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: сравнивать выражения; использовать свойства неравенств; умножать неравенство на отрицательное число; оценивать сумму и произведение.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: denominators, negative_mult, bounds, reciprocal.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Оценки величин в виде двойных неравенств; обязательно включать умножение на отрицательное число.",
+          "Границы — целые числа; проверять, что при перемножении/делении границы положительны, если это требуется."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "4.1.1.denominators",
+          "description": "Сравнение дробей по числителям/знаменателям."
+        },
+        {
+          "error_code": "4.1.1.negative_mult",
+          "description": "Знак не изменён при умножении на отрицательное."
+        },
+        {
+          "error_code": "4.1.1.bounds",
+          "description": "Границы сложены/умножены не попарно."
+        },
+        {
+          "error_code": "4.1.1.reciprocal",
+          "description": "Знак не изменён при переходе к обратным."
+        }
+      ],
+      "prerequisites": [
+        "1.1.14"
+      ],
+      "examples": [
+        {
+          "id": "E-4.1.1-01",
+          "difficulty": 1,
+          "skill_id": "4.1.1.s1",
+          "skill": "сравнивать выражения",
+          "statement": "Сравните числа $\\dfrac{7}{9}$ и $\\dfrac{5}{7}$.",
+          "answer": "$\\dfrac{7}{9} > \\dfrac{5}{7}$",
+          "solution": "Приводим к знаменателю $63$: $\\frac{49}{63}$ и $\\frac{45}{63}$; $49 > 45$.",
+          "common_mistake": "Сравнить только числители или только знаменатели.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-4.1.1-02",
+          "difficulty": 1,
+          "skill_id": "4.1.1.s2",
+          "skill": "использовать свойства неравенств",
+          "statement": "Известно, что $a < b$. Верно ли, что $a + 5 < b + 5$?",
+          "answer": "да",
+          "solution": "К обеим частям верного неравенства можно прибавить одно и то же число — знак сохраняется.",
+          "common_mistake": "Считать, что прибавление числа может изменить знак.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-4.1.1-03",
+          "difficulty": 2,
+          "skill_id": "4.1.1.s3",
+          "skill": "умножать неравенство на отрицательное число",
+          "statement": "Известно, что $a > b$. Сравните $-3a$ и $-3b$.",
+          "answer": "$-3a < -3b$",
+          "solution": "При умножении на отрицательное число знак неравенства меняется.",
+          "common_mistake": "Сохранить знак: $-3a > -3b$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-4.1.1-04",
+          "difficulty": 2,
+          "skill_id": "4.1.1.s4",
+          "skill": "оценивать сумму и произведение",
+          "statement": "Известно, что $2 < a < 5$ и $1 < b < 3$. Оцените $a + b$.",
+          "answer": "$3 < a + b < 8$",
+          "solution": "Неравенства одного знака складываются почленно: $2 + 1 < a + b < 5 + 3$.",
+          "common_mistake": "Складывать нижнюю границу с верхней.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-4.1.1-05",
+          "difficulty": 3,
+          "skill_id": "4.1.1.s4",
+          "skill": "оценивать сумму и произведение",
+          "statement": "Известно, что $3 < x < 6$ и $2 < y < 4$. Оцените $x - y$.",
+          "answer": "$-1 < x - y < 4$",
+          "solution": "$x - y = x + (-y)$, где $-4 < -y < -2$. Складываем: $3 - 4 < x - y < 6 - 2$.",
+          "common_mistake": "Вычитать границы «поэлементно»: $3 - 2 < x - y < 6 - 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-4.1.1-01",
+          "difficulty": 1,
+          "skill_id": "4.1.1.s1",
+          "skill": "сравнивать выражения",
+          "statement": "Сравните числа $\\dfrac{11}{12}$ и $\\dfrac{10}{11}$.",
+          "answer": "$\\dfrac{11}{12} > \\dfrac{10}{11}$",
+          "solution": "Знаменатель $132$: $\\frac{121}{132}$ и $\\frac{120}{132}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{11}{12} < \\dfrac{10}{11}$",
+                "error_code": "4.1.1.denominators",
+                "hint": "$\\dfrac{121}{132} > \\dfrac{120}{132}$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-4.1.1-02",
+          "difficulty": 1,
+          "skill_id": "4.1.1.s2",
+          "skill": "использовать свойства неравенств",
+          "statement": "Известно, что $a < b$ и $c > 0$. Верно ли, что $ac < bc$?",
+          "answer": "да",
+          "solution": "Умножение на положительное число сохраняет знак неравенства.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.1.1.s2",
+            "distractors": [
+              {
+                "answer": "нет",
+                "error_code": "4.1.1.negative_mult",
+                "hint": "При $c > 0$ знак сохраняется."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-4.1.1-03",
+          "difficulty": 2,
+          "skill_id": "4.1.1.s3",
+          "skill": "умножать неравенство на отрицательное число",
+          "statement": "Известно, что $x < y$. Расположите числа $-x$ и $-y$ в порядке возрастания.",
+          "answer": "$-y < -x$",
+          "solution": "Умножение на $-1$ меняет знак: $-x > -y$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$-x < -y$",
+                "error_code": "4.1.1.negative_mult",
+                "hint": "Умножение на $-1$ меняет знак."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-4.1.1-04",
+          "difficulty": 2,
+          "skill_id": "4.1.1.s4",
+          "skill": "оценивать сумму и произведение",
+          "statement": "Известно, что $4 < a < 7$ и $2 < b < 3$. Оцените $ab$.",
+          "answer": "$8 < ab < 21$",
+          "solution": "Для положительных чисел неравенства перемножаются почленно: $4 \\cdot 2 < ab < 7 \\cdot 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$6 < ab < 14$",
+                "error_code": "4.1.1.bounds",
+                "hint": "Перемножьте границы: $4 \\cdot 2$ и $7 \\cdot 3$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-4.1.1-05",
+          "difficulty": 3,
+          "skill_id": "4.1.1.s2",
+          "skill": "использовать свойства неравенств",
+          "statement": "Известно, что $1 < a < 2$. Оцените $\\dfrac{6}{a}$.",
+          "answer": "$3 < \\dfrac{6}{a} < 6$",
+          "solution": "При $a > 0$ из $1 < a < 2$ следует $\\frac12 < \\frac1a < 1$; умножаем на $6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$6 < \\dfrac6a < 12$",
+                "error_code": "4.1.1.reciprocal",
+                "hint": "Из $1 < a < 2$: $\\dfrac12 < \\dfrac1a < 1$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

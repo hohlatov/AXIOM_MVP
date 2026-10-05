@@ -1,0 +1,600 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "hard",
+  "section_id": "17",
+  "section": "Мост к ЕГЭ: функции",
+  "topic_id": "17.1",
+  "topic": "Преобразования графиков",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "5.3",
+    "5.4"
+  ],
+  "oge_kim_relevance": false,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 1,
+  "example_count": 5,
+  "assessment_task_count": 5,
+  "subtopics": [
+    {
+      "subtopic_id": "17.1.1",
+      "title": "Сдвиги, растяжения и отражения",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "17.1.1.s1",
+          "title": "строить y=f(x)+a"
+        },
+        {
+          "skill_id": "17.1.1.s2",
+          "title": "строить y=f(x-a)"
+        },
+        {
+          "skill_id": "17.1.1.s3",
+          "title": "работать с y=af(x)"
+        },
+        {
+          "skill_id": "17.1.1.s4",
+          "title": "строить y=f(|x|) и |f(x)|"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: строить y=f(x)+a; строить y=f(x-a); работать с y=af(x); строить y=f(|x|) и |f(x)|.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: vshift, hshift, stretch, abs.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Базовый график — ломаная с целыми вершинами или парабола/модуль; к каждой задаче graph_spec с исходным и преобразованным графиком.",
+          "Различать $f(x - a)$ (вправо) и $f(x + a)$ (влево) в distractors."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "17.1.1.vshift",
+          "description": "Сдвиг по $Oy$ выполнен не в ту сторону."
+        },
+        {
+          "error_code": "17.1.1.hshift",
+          "description": "Сдвиг по $Ox$ выполнен не в ту сторону ($f(x - a)$ — вправо)."
+        },
+        {
+          "error_code": "17.1.1.stretch",
+          "description": "Растяжение перепутано со сдвигом или со сжатием."
+        },
+        {
+          "error_code": "17.1.1.abs",
+          "description": "Неверное преобразование с модулем."
+        }
+      ],
+      "prerequisites": [
+        "5.3.2",
+        "5.4.2"
+      ],
+      "examples": [
+        {
+          "id": "E-17.1.1-01",
+          "difficulty": 1,
+          "skill_id": "17.1.1.s1",
+          "skill": "строить y=f(x)+a",
+          "statement": "На рисунке график $y = f(x)$. Постройте $y = f(x) + 2$. Куда переходит точка $(1;\\ -1)$?",
+          "answer": "в $(1;\\ 1)$",
+          "solution": "Сдвиг на $2$ вверх.",
+          "common_mistake": "Сдвинуть вниз.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -3,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -1,
+                    3
+                  ],
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "label": "y=f(x)"
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    3
+                  ],
+                  [
+                    -1,
+                    5
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "label": "y=f(x)+2"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-17.1.1-02",
+          "difficulty": 1,
+          "skill_id": "17.1.1.s2",
+          "skill": "строить y=f(x-a)",
+          "statement": "На рисунке график $y = f(x)$. Постройте $y = f(x - 2)$. Куда переходит точка $(-1;\\ 3)$?",
+          "answer": "в $(1;\\ 3)$",
+          "solution": "Сдвиг на $2$ вправо.",
+          "common_mistake": "Сдвинуть влево.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              6
+            ],
+            "y_range": [
+              -3,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -1,
+                    3
+                  ],
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "label": "y=f(x)"
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -1,
+                    1
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    3,
+                    -1
+                  ],
+                  [
+                    5,
+                    1
+                  ]
+                ],
+                "label": "y=f(x-2)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-17.1.1-03",
+          "difficulty": 2,
+          "skill_id": "17.1.1.s3",
+          "skill": "работать с y=af(x)",
+          "statement": "На рисунке график $y = f(x)$. Постройте $y = 2f(x)$. Куда переходит точка $(-1;\\ 3)$?",
+          "answer": "в $(-1;\\ 6)$",
+          "solution": "Растяжение вдоль $Oy$ в $2$ раза.",
+          "common_mistake": "Сдвинуть вверх на $2$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -3,
+              7
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -1,
+                    3
+                  ],
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "label": "y=f(x)"
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    2
+                  ],
+                  [
+                    -1,
+                    6
+                  ],
+                  [
+                    1,
+                    -2
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "label": "y=2f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-17.1.1-04",
+          "difficulty": 2,
+          "skill_id": "17.1.1.s4",
+          "skill": "строить y=f(|x|) и |f(x)|",
+          "statement": "Постройте график $y = |x^2 - 4|$ по графику $y = x^2 - 4$.",
+          "answer": "часть ниже $Ox$ отражена вверх",
+          "solution": "Отрицательные значения заменяются противоположными.",
+          "common_mistake": "Отразить весь график.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -4,
+              4
+            ],
+            "y_range": [
+              -1,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "abs(x**2-4)",
+                "label": "y=|x²-4|"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-17.1.1-05",
+          "difficulty": 3,
+          "skill_id": "17.1.1.s4",
+          "skill": "строить y=f(|x|) и |f(x)|",
+          "statement": "Постройте график $y = f(|x|)$ для $f(x) = x^2 - 4x$ и укажите его нули.",
+          "answer": "$-4;\\ 0;\\ 4$",
+          "solution": "Правая часть ($x \\ge 0$) отражается симметрично относительно $Oy$: $y = x^2 - 4|x|$.",
+          "common_mistake": "Оставить левую ветвь исходной.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -5,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x**2-4*abs(x)",
+                "label": "y=f(|x|)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-17.1.1-01",
+          "difficulty": 1,
+          "skill_id": "17.1.1.s1",
+          "skill": "строить y=f(x)+a",
+          "statement": "График $y = f(x)$ сдвинули на $3$ единицы вниз. Запишите формулу и укажите, куда перешла точка $(2;\\ 5)$.",
+          "answer": "$y = f(x) - 3$; $(2;\\ 2)$",
+          "solution": "Вычитание $3$ — сдвиг вниз.",
+          "diagnostic": {
+            "isolates": "17.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$y = f(x - 3)$; $(-1;\\ 5)$",
+                "error_code": "17.1.1.vshift",
+                "hint": "Сдвиг вниз — изменение $y$, формула $f(x) - 3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-17.1.1-02",
+          "difficulty": 1,
+          "skill_id": "17.1.1.s2",
+          "skill": "строить y=f(x-a)",
+          "statement": "Как получить график $y = (x + 3)^2$ из графика $y = x^2$?",
+          "answer": "сдвиг на $3$ влево",
+          "solution": "$f(x + 3)$ — влево.",
+          "diagnostic": {
+            "isolates": "17.1.1.s2",
+            "distractors": [
+              {
+                "answer": "сдвиг на $3$ вправо",
+                "error_code": "17.1.1.hshift",
+                "hint": "$f(x + 3)$ сдвигает влево: вершина в $x = -3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-17.1.1-03",
+          "difficulty": 2,
+          "skill_id": "17.1.1.s3",
+          "skill": "работать с y=af(x)",
+          "statement": "Как получить график $y = \\dfrac{1}{2}\\sqrt{x}$ из графика $y = \\sqrt{x}$?",
+          "answer": "сжатие вдоль $Oy$ в $2$ раза",
+          "solution": "Ординаты уменьшаются вдвое.",
+          "diagnostic": {
+            "isolates": "17.1.1.s3",
+            "distractors": [
+              {
+                "answer": "сдвиг вниз",
+                "error_code": "17.1.1.stretch",
+                "hint": "Умножение на $\\frac12$ — сжатие, ординаты делятся на $2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-17.1.1-04",
+          "difficulty": 2,
+          "skill_id": "17.1.1.s4",
+          "skill": "строить y=f(|x|) и |f(x)|",
+          "statement": "На рисунке график $y = f(x)$. Постройте $y = |f(x)|$ и укажите наименьшее значение новой функции.",
+          "answer": "$0$",
+          "solution": "Отрицательная часть отражается вверх; минимум $0$ в нулях функции.",
+          "diagnostic": {
+            "isolates": "17.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$-1$",
+                "error_code": "17.1.1.abs",
+                "hint": "$|f(x)| \\ge 0$; отрицательные значения отражены."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -3,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -1,
+                    3
+                  ],
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "label": "y=f(x)"
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -1,
+                    3
+                  ],
+                  [
+                    0.5,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "label": "y=|f(x)|"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-17.1.1-05",
+          "difficulty": 3,
+          "skill_id": "17.1.1.s4",
+          "skill": "строить y=f(|x|) и |f(x)|",
+          "statement": "Постройте график $y = |x| - 2$ по графику $y = x - 2$ и укажите его нули.",
+          "answer": "$-2;\\ 2$",
+          "solution": "$y = f(|x|)$: правая часть отражается влево.",
+          "diagnostic": {
+            "isolates": "17.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "17.1.1.abs",
+                "hint": "После отражения появляется нуль $x = -2$."
+              },
+              {
+                "answer": "$-2$",
+                "error_code": "17.1.1.hshift",
+                "hint": "Нули симметричны: $\\pm 2$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -3,
+              4
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "abs(x)-2",
+                "label": "y=|x|-2"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

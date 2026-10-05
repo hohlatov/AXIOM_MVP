@@ -1,0 +1,620 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "3",
+  "section": "Уравнения и системы",
+  "topic_id": "3.3",
+  "topic": "Системы уравнений",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "3.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "3.3.1",
+      "title": "Системы двух линейных уравнений",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "3.3.1.s1",
+          "title": "решать подстановкой"
+        },
+        {
+          "skill_id": "3.3.1.s2",
+          "title": "решать сложением"
+        },
+        {
+          "skill_id": "3.3.1.s3",
+          "title": "проверять решение"
+        },
+        {
+          "skill_id": "3.3.1.s4",
+          "title": "интерпретировать решение системы"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: решать подстановкой; решать сложением; проверять решение; интерпретировать решение системы.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: substitute, add, second_var, check.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Решение системы — пара целых чисел или простых дробей; проверка подстановкой в оба уравнения.",
+          "Для графического смысла использовать случаи «нет решений» и «бесконечно много» не реже чем в каждой третьей задаче."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "3.3.1.substitute",
+          "description": "Подстановка выполнена с ошибкой."
+        },
+        {
+          "error_code": "3.3.1.add",
+          "description": "Ошибка при сложении/вычитании уравнений."
+        },
+        {
+          "error_code": "3.3.1.second_var",
+          "description": "Найдена только одна переменная."
+        },
+        {
+          "error_code": "3.3.1.check",
+          "description": "Проверено только одно уравнение."
+        }
+      ],
+      "prerequisites": [
+        "3.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-3.3.1-01",
+          "difficulty": 1,
+          "skill_id": "3.3.1.s1",
+          "skill": "решать подстановкой",
+          "statement": "Решите систему $\\begin{cases} y = 2x - 1, \\\\ 3x + y = 9. \\end{cases}$",
+          "answer": "$(2;\\ 3)$",
+          "solution": "Подставляем $y$: $3x + 2x - 1 = 9$, $x = 2$, $y = 3$.",
+          "common_mistake": "Найти $x$ и забыть вычислить $y$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-3.3.1-02",
+          "difficulty": 1,
+          "skill_id": "3.3.1.s2",
+          "skill": "решать сложением",
+          "statement": "Решите систему $\\begin{cases} x + y = 7, \\\\ x - y = 3. \\end{cases}$",
+          "answer": "$(5;\\ 2)$",
+          "solution": "Складываем уравнения: $2x = 10$, $x = 5$, тогда $y = 2$.",
+          "common_mistake": "Вычесть уравнения и получить $2y = 4$ с неверным знаком.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-3.3.1-03",
+          "difficulty": 2,
+          "skill_id": "3.3.1.s2",
+          "skill": "решать сложением",
+          "statement": "Решите систему $\\begin{cases} 2x + 3y = 12, \\\\ 4x - 3y = 6. \\end{cases}$",
+          "answer": "$(3;\\ 2)$",
+          "solution": "Складываем: $6x = 18$, $x = 3$. Из первого: $6 + 3y = 12$, $y = 2$.",
+          "common_mistake": "Складывать, не заметив, что коэффициенты при $y$ противоположны.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-3.3.1-04",
+          "difficulty": 2,
+          "skill_id": "3.3.1.s3",
+          "skill": "проверять решение",
+          "statement": "Является ли пара $(-1;\\ 4)$ решением системы $\\begin{cases} 3x + y = 1, \\\\ x - 2y = -9? \\end{cases}$",
+          "answer": "да",
+          "solution": "$3\\cdot(-1) + 4 = 1$ — верно; $-1 - 8 = -9$ — верно. Пара — решение.",
+          "common_mistake": "Проверить только одно уравнение.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-3.3.1-05",
+          "difficulty": 3,
+          "skill_id": "3.3.1.s4",
+          "skill": "интерпретировать решение системы",
+          "statement": "Сумма двух чисел равна $20$, а их разность равна $6$. Найдите эти числа.",
+          "answer": "$13$ и $7$",
+          "solution": "$\\begin{cases} x + y = 20, \\\\ x - y = 6 \\end{cases}$; сложение даёт $2x = 26$, $x = 13$, $y = 7$.",
+          "common_mistake": "Получить дробные числа, разделив $20$ пополам и прибавив $6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-3.3.1-01",
+          "difficulty": 1,
+          "skill_id": "3.3.1.s1",
+          "skill": "решать подстановкой",
+          "statement": "Решите систему $\\begin{cases} x = 3y, \\\\ x + 2y = 15. \\end{cases}$",
+          "answer": "$(9;\\ 3)$",
+          "solution": "$3y + 2y = 15$, $y = 3$, $x = 9$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.3.1.s1",
+            "distractors": [
+              {
+                "answer": "$(3;\\ 9)$",
+                "error_code": "3.3.1.substitute",
+                "hint": "$x = 3y$: если $y = 3$, то $x = 9$."
+              }
+            ]
+          },
+          "answer_type": "point"
+        },
+        {
+          "id": "A-3.3.1-02",
+          "difficulty": 1,
+          "skill_id": "3.3.1.s2",
+          "skill": "решать сложением",
+          "statement": "Решите систему $\\begin{cases} x + y = 10, \\\\ x - y = 4. \\end{cases}$",
+          "answer": "$(7;\\ 3)$",
+          "solution": "$2x = 14$, $x = 7$, $y = 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$(3;\\ 7)$",
+                "error_code": "3.3.1.add",
+                "hint": "$2x = 14 \\Rightarrow x = 7$, значит $y = 3$."
+              }
+            ]
+          },
+          "answer_type": "point"
+        },
+        {
+          "id": "A-3.3.1-03",
+          "difficulty": 2,
+          "skill_id": "3.3.1.s2",
+          "skill": "решать сложением",
+          "statement": "Решите систему $\\begin{cases} 3x + 2y = 7, \\\\ 5x - 2y = 9. \\end{cases}$",
+          "answer": "$(2;\\ 0{,}5)$",
+          "solution": "$8x = 16$, $x = 2$; $6 + 2y = 7$, $y = 0{,}5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$(2;\\ 2)$",
+                "error_code": "3.3.1.second_var",
+                "hint": "$3 \\cdot 2 + 2y = 7 \\Rightarrow y = 0{,}5$."
+              }
+            ]
+          },
+          "answer_type": "point"
+        },
+        {
+          "id": "A-3.3.1-04",
+          "difficulty": 2,
+          "skill_id": "3.3.1.s3",
+          "skill": "проверять решение",
+          "statement": "Является ли пара $(2;\\ -3)$ решением системы $\\begin{cases} 4x + y = 5, \\\\ x - y = 5? \\end{cases}$",
+          "answer": "да",
+          "solution": "$8 - 3 = 5$ — верно; $2 + 3 = 5$ — верно.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.3.1.s3",
+            "distractors": [
+              {
+                "answer": "нет",
+                "error_code": "3.3.1.check",
+                "hint": "Оба равенства выполняются: $8 - 3 = 5$, $2 + 3 = 5$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-3.3.1-05",
+          "difficulty": 3,
+          "skill_id": "3.3.1.s4",
+          "skill": "интерпретировать решение системы",
+          "statement": "За $3$ тетради и $2$ ручки заплатили $240$ руб., а за $5$ тетрадей и $2$ ручки — $320$ руб. Сколько стоит одна тетрадь?",
+          "answer": "$40$ руб.",
+          "solution": "$\\begin{cases} 3t + 2p = 240, \\\\ 5t + 2p = 320 \\end{cases}$; вычитаем: $2t = 80$, $t = 40$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$60$",
+                "error_code": "3.3.1.second_var",
+                "hint": "$60$ — цена ручки; тетрадь $40$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "3.3.2",
+      "title": "Графический смысл системы",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "3.3.2.s1",
+          "title": "понимать точку пересечения графиков"
+        },
+        {
+          "skill_id": "3.3.2.s2",
+          "title": "определять число решений"
+        },
+        {
+          "skill_id": "3.3.2.s3",
+          "title": "связывать систему и графики"
+        },
+        {
+          "skill_id": "3.3.2.s4",
+          "title": "читать решение по графику"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: понимать точку пересечения графиков; определять число решений; связывать систему и графики; читать решение по графику.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: intersect, parallel, coincide, param.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Решение системы — пара целых чисел или простых дробей; проверка подстановкой в оба уравнения.",
+          "Для графического смысла использовать случаи «нет решений» и «бесконечно много» не реже чем в каждой третьей задаче."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "3.3.2.intersect",
+          "description": "Ошибка при нахождении точки пересечения."
+        },
+        {
+          "error_code": "3.3.2.parallel",
+          "description": "Неверный вывод о числе решений при равных $k$."
+        },
+        {
+          "error_code": "3.3.2.coincide",
+          "description": "Не распознаны совпадающие прямые."
+        },
+        {
+          "error_code": "3.3.2.param",
+          "description": "Неверное условие на параметр."
+        }
+      ],
+      "prerequisites": [
+        "3.3.1"
+      ],
+      "examples": [
+        {
+          "id": "E-3.3.2-01",
+          "difficulty": 1,
+          "skill_id": "3.3.2.s1",
+          "skill": "понимать точку пересечения графиков",
+          "statement": "Найдите координаты точки пересечения прямых $y = 2x - 3$ и $y = -x + 3$.",
+          "answer": "$(2;\\ 1)$",
+          "solution": "В точке пересечения $2x - 3 = -x + 3$, $x = 2$, $y = 1$.",
+          "common_mistake": "Найти только абсциссу.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "2*x-3",
+                "label": "y=2x-3"
+              },
+              {
+                "kind": "function",
+                "expr": "-x+3",
+                "label": "y=-x+3"
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 1,
+                "filled": true,
+                "label": "A"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-3.3.2-02",
+          "difficulty": 1,
+          "skill_id": "3.3.2.s2",
+          "skill": "определять число решений",
+          "statement": "Сколько решений имеет система $\\begin{cases} y = 3x + 1, \\\\ y = 3x - 4? \\end{cases}$",
+          "answer": "ни одного",
+          "solution": "Угловые коэффициенты равны ($3 = 3$), свободные члены различны — прямые параллельны, общих точек нет.",
+          "common_mistake": "Считать, что равные $k$ дают бесконечно много решений.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-3.3.2-03",
+          "difficulty": 2,
+          "skill_id": "3.3.2.s2",
+          "skill": "определять число решений",
+          "statement": "Сколько решений имеет система $\\begin{cases} 2x - y = 4, \\\\ 4x - 2y = 8? \\end{cases}$",
+          "answer": "бесконечно много",
+          "solution": "Второе уравнение — первое, умноженное на $2$; графики совпадают.",
+          "common_mistake": "Ответить «нет решений» из-за одинаковых коэффициентов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-3.3.2-04",
+          "difficulty": 2,
+          "skill_id": "3.3.2.s3",
+          "skill": "связывать систему и графики",
+          "statement": "При каком значении $k$ система $\\begin{cases} y = kx + 2, \\\\ y = -3x + 5 \\end{cases}$ не имеет решений?",
+          "answer": "$k = -3$",
+          "solution": "Нет решений $\\Leftrightarrow$ прямые параллельны: $k = -3$ (свободные члены $2 \\ne 5$).",
+          "common_mistake": "Потребовать также равенства свободных членов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-3.3.2-05",
+          "difficulty": 3,
+          "skill_id": "3.3.2.s4",
+          "skill": "читать решение по графику",
+          "statement": "Прямые $y = x + 1$ и $y = -2x + 7$ пересекаются в точке $A$. Найдите координаты $A$ и укажите, в какой координатной четверти она лежит.",
+          "answer": "$A(2;\\ 3)$, I четверть",
+          "solution": "$x + 1 = -2x + 7$, $x = 2$, $y = 3$; обе координаты положительны — I четверть.",
+          "common_mistake": "Перепутать нумерацию четвертей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-3.3.2-01",
+          "difficulty": 1,
+          "skill_id": "3.3.2.s1",
+          "skill": "понимать точку пересечения графиков",
+          "statement": "Найдите координаты точки пересечения прямых $y = x + 4$ и $y = 3x - 2$.",
+          "answer": "$(3;\\ 7)$",
+          "solution": "$x + 4 = 3x - 2$, $x = 3$, $y = 7$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              10
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x+4",
+                "label": "y=x+4"
+              },
+              {
+                "kind": "function",
+                "expr": "3*x-2",
+                "label": "y=3x-2"
+              },
+              {
+                "kind": "point",
+                "x": 3,
+                "y": 7,
+                "filled": true,
+                "label": "A"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.3.2.s1",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "3.3.2.intersect",
+                "hint": "Точка задаётся двумя координатами."
+              }
+            ]
+          },
+          "answer_type": "point"
+        },
+        {
+          "id": "A-3.3.2-02",
+          "difficulty": 1,
+          "skill_id": "3.3.2.s2",
+          "skill": "определять число решений",
+          "statement": "Сколько решений имеет система $\\begin{cases} y = -2x + 1, \\\\ y = -2x + 6? \\end{cases}$",
+          "answer": "ни одного",
+          "solution": "Прямые параллельны (одинаковые $k=-2$, разные $b$).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.3.2.s2",
+            "distractors": [
+              {
+                "answer": "бесконечно много",
+                "error_code": "3.3.2.parallel",
+                "hint": "$k$ равны, $b$ различны — прямые параллельны."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-3.3.2-03",
+          "difficulty": 2,
+          "skill_id": "3.3.2.s3",
+          "skill": "связывать систему и графики",
+          "statement": "При каком значении $b$ система $\\begin{cases} x + y = 5, \\\\ 3x + 3y = b \\end{cases}$ имеет бесконечно много решений?",
+          "answer": "$b = 15$",
+          "solution": "Второе уравнение должно быть первым, умноженным на $3$: $b = 15$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.3.2.s3",
+            "distractors": [
+              {
+                "answer": "$b = 5$",
+                "error_code": "3.3.2.param",
+                "hint": "Второе уравнение — первое, умноженное на $3$: $b = 15$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-3.3.2-04",
+          "difficulty": 2,
+          "skill_id": "3.3.2.s2",
+          "skill": "определять число решений",
+          "statement": "Сколько решений имеет система $\\begin{cases} x - 2y = 3, \\\\ 2x - 4y = 1? \\end{cases}$",
+          "answer": "ни одного",
+          "solution": "Умножив первое на $2$: $2x - 4y = 6 \\ne 1$ — прямые параллельны.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.3.2.s2",
+            "distractors": [
+              {
+                "answer": "одно",
+                "error_code": "3.3.2.parallel",
+                "hint": "$2x - 4y = 6 \\ne 1$ — параллельны."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-3.3.2-05",
+          "difficulty": 3,
+          "skill_id": "3.3.2.s4",
+          "skill": "читать решение по графику",
+          "statement": "Найдите точку пересечения графиков $y = 0{,}5x + 2$ и $y = -x + 8$. Лежит ли она на прямой $y = x$?",
+          "answer": "$(4;\\ 4)$; да",
+          "solution": "$0{,}5x + 2 = -x + 8$, $1{,}5x = 6$, $x = 4$, $y = 4$. Так как $x = y$, точка лежит на $y = x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.3.2.s4",
+            "distractors": [
+              {
+                "answer": "$(4;\\ 4)$; нет",
+                "error_code": "3.3.2.intersect",
+                "hint": "$x = y = 4$ — точка лежит на $y = x$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,646 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "4",
+  "section": "Неравенства",
+  "topic_id": "4.2",
+  "topic": "Линейные неравенства",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "3.1",
+    "4.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "4.2.1",
+      "title": "Линейные неравенства",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "4.2.1.s1",
+          "title": "решать линейные неравенства"
+        },
+        {
+          "skill_id": "4.2.1.s2",
+          "title": "менять знак при делении на отрицательное"
+        },
+        {
+          "skill_id": "4.2.1.s3",
+          "title": "записывать ответ промежутком"
+        },
+        {
+          "skill_id": "4.2.1.s4",
+          "title": "изображать решение на прямой"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: решать линейные неравенства; менять знак при делении на отрицательное; записывать ответ промежутком; изображать решение на прямой.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: sign, bracket, transfer, fractions.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответ — промежуток в интервальной записи с правильными скобками; на числовой прямой различать закрашенные и выколотые точки.",
+          "Для систем требовать пересечение промежутков; на difficulty 3 спрашивать целые решения или их количество."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "4.2.1.sign",
+          "description": "Знак не изменён при делении на отрицательное."
+        },
+        {
+          "error_code": "4.2.1.bracket",
+          "description": "Перепутаны круглая и квадратная скобки."
+        },
+        {
+          "error_code": "4.2.1.transfer",
+          "description": "Ошибка при переносе слагаемых."
+        },
+        {
+          "error_code": "4.2.1.fractions",
+          "description": "Ошибка при умножении на знаменатель."
+        }
+      ],
+      "prerequisites": [
+        "3.1.2",
+        "4.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-4.2.1-01",
+          "difficulty": 1,
+          "skill_id": "4.2.1.s1",
+          "skill": "решать линейные неравенства",
+          "statement": "Решите неравенство $3x - 5 > 7$.",
+          "answer": "$(4;\\ +\\infty)$",
+          "solution": "$3x > 12$, $x > 4$.",
+          "common_mistake": "Записать ответ $[4; +\\infty)$ с включённой границей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-4.2.1-02",
+          "difficulty": 1,
+          "skill_id": "4.2.1.s2",
+          "skill": "менять знак при делении на отрицательное",
+          "statement": "Решите неравенство $-2x \\ge 8$.",
+          "answer": "$(-\\infty;\\ -4]$",
+          "solution": "Делим на $-2$, меняя знак: $x \\le -4$.",
+          "common_mistake": "Не поменять знак при делении на отрицательное число.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-4.2.1-03",
+          "difficulty": 2,
+          "skill_id": "4.2.1.s3",
+          "skill": "записывать ответ промежутком",
+          "statement": "Решите неравенство $5 - 2x < 3x + 15$.",
+          "answer": "$(-2;\\ +\\infty)$",
+          "solution": "$-2x - 3x < 15 - 5$, $-5x < 10$, $x > -2$.",
+          "common_mistake": "Записать ответ в виде $x > -2$ без промежутка, когда требуется промежуток.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-4.2.1-04",
+          "difficulty": 2,
+          "skill_id": "4.2.1.s4",
+          "skill": "изображать решение на прямой",
+          "statement": "Решите неравенство $4(x - 1) \\le 2x + 6$ и изобразите множество решений на числовой прямой.",
+          "answer": "$(-\\infty;\\ 5]$; закрашенная точка $5$, штриховка влево",
+          "solution": "$4x - 4 \\le 2x + 6$, $2x \\le 10$, $x \\le 5$.",
+          "common_mistake": "Изобразить выколотую точку при нестрогом неравенстве.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -8,
+              8
+            ],
+            "points": [
+              {
+                "x": 5,
+                "filled": true,
+                "label": "5"
+              }
+            ],
+            "shading": [
+              {
+                "from": null,
+                "to": 5
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-4.2.1-05",
+          "difficulty": 3,
+          "skill_id": "4.2.1.s2",
+          "skill": "менять знак при делении на отрицательное",
+          "statement": "Решите неравенство $\\dfrac{3 - x}{2} > x + 3$.",
+          "answer": "$(-\\infty;\\ -1)$",
+          "solution": "$3 - x > 2x + 6$, $-3x > 3$, $x < -1$.",
+          "common_mistake": "Забыть умножить $x + 3$ на $2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-4.2.1-01",
+          "difficulty": 1,
+          "skill_id": "4.2.1.s1",
+          "skill": "решать линейные неравенства",
+          "statement": "Решите неравенство $2x + 9 \\le 1$.",
+          "answer": "$(-\\infty;\\ -4]$",
+          "solution": "$2x \\le -8$, $x \\le -4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ -4)$",
+                "error_code": "4.2.1.bracket",
+                "hint": "Неравенство нестрогое: граница включается."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-4.2.1-02",
+          "difficulty": 1,
+          "skill_id": "4.2.1.s2",
+          "skill": "менять знак при делении на отрицательное",
+          "statement": "Решите неравенство $-5x < 15$.",
+          "answer": "$(-3;\\ +\\infty)$",
+          "solution": "$x > -3$ (знак меняется при делении на $-5$).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ -3)$",
+                "error_code": "4.2.1.sign",
+                "hint": "Деление на $-5$ меняет знак."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-4.2.1-03",
+          "difficulty": 2,
+          "skill_id": "4.2.1.s3",
+          "skill": "записывать ответ промежутком",
+          "statement": "Решите неравенство $7x - 3 \\ge 4x + 9$.",
+          "answer": "$[4;\\ +\\infty)$",
+          "solution": "$3x \\ge 12$, $x \\ge 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ 4]$",
+                "error_code": "4.2.1.transfer",
+                "hint": "$3x \\ge 12 \\Rightarrow x \\ge 4$."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-4.2.1-04",
+          "difficulty": 2,
+          "skill_id": "4.2.1.s4",
+          "skill": "изображать решение на прямой",
+          "statement": "Решите неравенство $3(2 - x) > 2(x + 8)$ и опишите, как изобразить решение на числовой прямой.",
+          "answer": "$(-\\infty;\\ -2)$; выколотая точка $-2$, штриховка влево",
+          "solution": "$6 - 3x > 2x + 16$, $-5x > 10$, $x < -2$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -8,
+              8
+            ],
+            "points": [
+              {
+                "x": -2,
+                "filled": false,
+                "label": "-2"
+              }
+            ],
+            "shading": [
+              {
+                "from": null,
+                "to": -2
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$(-2;\\ +\\infty)$",
+                "error_code": "4.2.1.sign",
+                "hint": "$-5x > 10 \\Rightarrow x < -2$."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-4.2.1-05",
+          "difficulty": 3,
+          "skill_id": "4.2.1.s2",
+          "skill": "менять знак при делении на отрицательное",
+          "statement": "Решите неравенство $\\dfrac{x}{3} - \\dfrac{x - 2}{2} \\ge 1$.",
+          "answer": "$(-\\infty;\\ 0]$",
+          "solution": "Умножаем на $6$: $2x - 3(x-2) \\ge 6$, $-x + 6 \\ge 6$, $-x \\ge 0$, $x \\le 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$[0;\\ +\\infty)$",
+                "error_code": "4.2.1.sign",
+                "hint": "$-x \\ge 0 \\Rightarrow x \\le 0$."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "4.2.2",
+      "title": "Системы линейных неравенств",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "4.2.2.s1",
+          "title": "решать каждое неравенство"
+        },
+        {
+          "skill_id": "4.2.2.s2",
+          "title": "пересекать промежутки"
+        },
+        {
+          "skill_id": "4.2.2.s3",
+          "title": "записывать множество решений"
+        },
+        {
+          "skill_id": "4.2.2.s4",
+          "title": "находить целые решения"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: решать каждое неравенство; пересекать промежутки; записывать множество решений; находить целые решения.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: union, bracket, integers, single.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответ — промежуток в интервальной записи с правильными скобками; на числовой прямой различать закрашенные и выколотые точки.",
+          "Для систем требовать пересечение промежутков; на difficulty 3 спрашивать целые решения или их количество."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "4.2.2.union",
+          "description": "Взято объединение вместо пересечения."
+        },
+        {
+          "error_code": "4.2.2.bracket",
+          "description": "Ошибка с включением границ."
+        },
+        {
+          "error_code": "4.2.2.integers",
+          "description": "Пропущено или лишнее целое решение."
+        },
+        {
+          "error_code": "4.2.2.single",
+          "description": "Решено только одно неравенство."
+        }
+      ],
+      "prerequisites": [
+        "4.2.1"
+      ],
+      "examples": [
+        {
+          "id": "E-4.2.2-01",
+          "difficulty": 1,
+          "skill_id": "4.2.2.s1",
+          "skill": "решать каждое неравенство",
+          "statement": "Решите систему неравенств $\\begin{cases} x - 3 > 0, \\\\ x + 2 < 7. \\end{cases}$",
+          "answer": "$(3;\\ 5)$",
+          "solution": "$x > 3$ и $x < 5$; пересечение — $(3; 5)$.",
+          "common_mistake": "Объединить промежутки вместо пересечения.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -8,
+              8
+            ],
+            "points": [
+              {
+                "x": 3,
+                "filled": false
+              },
+              {
+                "x": 5,
+                "filled": false
+              }
+            ],
+            "shading": [
+              {
+                "from": 3,
+                "to": 5
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-4.2.2-02",
+          "difficulty": 1,
+          "skill_id": "4.2.2.s2",
+          "skill": "пересекать промежутки",
+          "statement": "Решите систему неравенств $\\begin{cases} 2x \\ge -6, \\\\ x < 1. \\end{cases}$",
+          "answer": "$[-3;\\ 1)$",
+          "solution": "$x \\ge -3$ и $x < 1$.",
+          "common_mistake": "Перепутать круглую и квадратную скобки.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -8,
+              8
+            ],
+            "points": [
+              {
+                "x": -3,
+                "filled": true
+              },
+              {
+                "x": 1,
+                "filled": false
+              }
+            ],
+            "shading": [
+              {
+                "from": -3,
+                "to": 1
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-4.2.2-03",
+          "difficulty": 2,
+          "skill_id": "4.2.2.s4",
+          "skill": "находить целые решения",
+          "statement": "Найдите все целые решения системы $\\begin{cases} 3x - 1 > 2, \\\\ x - 6 < -2. \\end{cases}$",
+          "answer": "$2;\\ 3$",
+          "solution": "$x > 1$ и $x < 4$, целые: $2$ и $3$.",
+          "common_mistake": "Включить границу $1$ или $4$ при строгих неравенствах.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-4.2.2-04",
+          "difficulty": 2,
+          "skill_id": "4.2.2.s3",
+          "skill": "записывать множество решений",
+          "statement": "Решите систему неравенств $\\begin{cases} 5 - x \\ge 2, \\\\ 3x + 4 > -5. \\end{cases}$",
+          "answer": "$(-3;\\ 3]$",
+          "solution": "$x \\le 3$ и $x > -3$.",
+          "common_mistake": "Не поменять знак при переходе от $-x \\ge -3$ к $x \\le 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-4.2.2-05",
+          "difficulty": 3,
+          "skill_id": "4.2.2.s4",
+          "skill": "находить целые решения",
+          "statement": "Сколько целых решений имеет система $\\begin{cases} 2(x + 1) \\le 10, \\\\ 4 - 3x < 13? \\end{cases}$",
+          "answer": "$7$",
+          "solution": "$x \\le 4$ и $x > -3$: целые $-2, -1, 0, 1, 2, 3, 4$ — семь чисел.",
+          "common_mistake": "Пропустить $0$ при подсчёте.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-4.2.2-01",
+          "difficulty": 1,
+          "skill_id": "4.2.2.s1",
+          "skill": "решать каждое неравенство",
+          "statement": "Решите систему неравенств $\\begin{cases} x + 4 > 1, \\\\ x - 1 \\le 3. \\end{cases}$",
+          "answer": "$(-3;\\ 4]$",
+          "solution": "$x > -3$ и $x \\le 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$(-3;\\ 4)$",
+                "error_code": "4.2.2.bracket",
+                "hint": "$x \\le 4$ — граница $4$ включается."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-4.2.2-02",
+          "difficulty": 1,
+          "skill_id": "4.2.2.s2",
+          "skill": "пересекать промежутки",
+          "statement": "Решите систему неравенств $\\begin{cases} x \\ge 2, \\\\ x > 5. \\end{cases}$",
+          "answer": "$(5;\\ +\\infty)$",
+          "solution": "Пересечение лучей $[2;+\\infty)$ и $(5;+\\infty)$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$[2;\\ +\\infty)$",
+                "error_code": "4.2.2.union",
+                "hint": "Нужно пересечение: $x > 5$."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-4.2.2-03",
+          "difficulty": 2,
+          "skill_id": "4.2.2.s4",
+          "skill": "находить целые решения",
+          "statement": "Найдите все целые решения системы $\\begin{cases} x - 2 \\le 1, \\\\ 2x + 5 > 3. \\end{cases}$",
+          "answer": "$0;\\ 1;\\ 2;\\ 3$",
+          "solution": "$x \\le 3$ и $x > -1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$1;\\ 2;\\ 3$",
+                "error_code": "4.2.2.integers",
+                "hint": "$0 > -1$ — тоже решение."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-4.2.2-04",
+          "difficulty": 2,
+          "skill_id": "4.2.2.s3",
+          "skill": "записывать множество решений",
+          "statement": "Решите систему неравенств $\\begin{cases} 4x - 3 < 9, \\\\ 1 - x < 4. \\end{cases}$",
+          "answer": "$(-3;\\ 3)$",
+          "solution": "$x < 3$ и $x > -3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ 3)$",
+                "error_code": "4.2.2.single",
+                "hint": "Второе неравенство даёт $x > -3$."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-4.2.2-05",
+          "difficulty": 3,
+          "skill_id": "4.2.2.s4",
+          "skill": "находить целые решения",
+          "statement": "Найдите наибольшее целое решение системы $\\begin{cases} 3 - 2x \\ge -7, \\\\ \\dfrac{x}{2} + 1 > 0. \\end{cases}$",
+          "answer": "$5$",
+          "solution": "$-2x \\ge -10 \\Rightarrow x \\le 5$; $x > -2$. Наибольшее целое — $5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "4.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$4$",
+                "error_code": "4.2.2.bracket",
+                "hint": "$x \\le 5$ — само $5$ подходит."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,696 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "5",
+  "section": "Функции и графики",
+  "topic_id": "5.3",
+  "topic": "Квадратичная функция",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "3.2",
+    "5.2"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "5.3.1",
+      "title": "Парабола y=ax²",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "5.3.1.s1",
+          "title": "определять направление ветвей"
+        },
+        {
+          "skill_id": "5.3.1.s2",
+          "title": "находить значения"
+        },
+        {
+          "skill_id": "5.3.1.s3",
+          "title": "распознавать график"
+        },
+        {
+          "skill_id": "5.3.1.s4",
+          "title": "использовать симметрию"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: определять направление ветвей; находить значения; распознавать график; использовать симметрию.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: branches, sign, match, symmetry.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Вершина параболы — точка с целыми координатами; нули — целые или простые дроби.",
+          "При сопоставлении формулы и графика предлагать три формулы, различающиеся знаком $a$ и положением вершины."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "5.3.1.branches",
+          "description": "Направление ветвей определено неверно."
+        },
+        {
+          "error_code": "5.3.1.sign",
+          "description": "Ошибка знака при вычислении $ax^2$."
+        },
+        {
+          "error_code": "5.3.1.match",
+          "description": "Формула сопоставлена с графиком неверно."
+        },
+        {
+          "error_code": "5.3.1.symmetry",
+          "description": "Не использована симметрия."
+        }
+      ],
+      "prerequisites": [
+        "3.2.3",
+        "5.2.2"
+      ],
+      "examples": [
+        {
+          "id": "E-5.3.1-01",
+          "difficulty": 1,
+          "skill_id": "5.3.1.s1",
+          "skill": "определять направление ветвей",
+          "statement": "Куда направлены ветви параболы $y = -3x^2$?",
+          "answer": "вниз",
+          "solution": "При $a < 0$ ветви направлены вниз.",
+          "common_mistake": "Ориентироваться на знак $x^2$, а не на коэффициент.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-5.3.1-02",
+          "difficulty": 1,
+          "skill_id": "5.3.1.s2",
+          "skill": "находить значения",
+          "statement": "Найдите значение функции $y = 2x^2$ при $x = -3$.",
+          "answer": "$18$",
+          "solution": "$2 \\cdot (-3)^2 = 2 \\cdot 9 = 18$.",
+          "common_mistake": "Получить $-18$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-5.3.1-03",
+          "difficulty": 2,
+          "skill_id": "5.3.1.s3",
+          "skill": "распознавать график",
+          "statement": "На рисунке изображён график функции $y = ax^2$. Найдите $a$.",
+          "answer": "$0{,}5$",
+          "solution": "Парабола проходит через $(2;2)$: $2 = a \\cdot 4$, $a = 0{,}5$.",
+          "common_mistake": "Взять $a$ равным ординате точки при $x = 1$ без проверки.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -2,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "0.5*x**2",
+                "label": "y=ax²"
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 2,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -2,
+                "y": 2,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-5.3.1-04",
+          "difficulty": 2,
+          "skill_id": "5.3.1.s4",
+          "skill": "использовать симметрию",
+          "statement": "График $y = ax^2$ проходит через точку $(3;\\ -6)$. Найдите значение функции при $x = -3$.",
+          "answer": "$-6$",
+          "solution": "Парабола симметрична относительно оси $Oy$: $y(-3) = y(3) = -6$.",
+          "common_mistake": "Вычислять $a$, хотя достаточно симметрии.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-5.3.1-05",
+          "difficulty": 3,
+          "skill_id": "5.3.1.s2",
+          "skill": "находить значения",
+          "statement": "График функции $y = ax^2$ проходит через точку $(2;\\ -12)$. Найдите $a$ и значение функции при $x = 0{,}5$.",
+          "answer": "$a = -3$; $y(0{,}5) = -0{,}75$",
+          "solution": "$-12 = 4a$, $a = -3$; $y(0{,}5) = -3 \\cdot 0{,}25 = -0{,}75$.",
+          "common_mistake": "Найти $a$ и не завершить вычисление.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-5.3.1-01",
+          "difficulty": 1,
+          "skill_id": "5.3.1.s1",
+          "skill": "определять направление ветвей",
+          "statement": "Куда направлены ветви параболы $y = 0{,}25x^2$?",
+          "answer": "вверх",
+          "solution": "$a = 0{,}25 > 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.3.1.s1",
+            "distractors": [
+              {
+                "answer": "вниз",
+                "error_code": "5.3.1.branches",
+                "hint": "$a = 0{,}25 > 0$ — ветви вверх."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-5.3.1-02",
+          "difficulty": 1,
+          "skill_id": "5.3.1.s2",
+          "skill": "находить значения",
+          "statement": "Найдите значение функции $y = -x^2$ при $x = 4$.",
+          "answer": "$-16$",
+          "solution": "$-(4^2) = -16$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$16$",
+                "error_code": "5.3.1.sign",
+                "hint": "$-x^2 = -(x^2)$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-5.3.1-03",
+          "difficulty": 2,
+          "skill_id": "5.3.1.s3",
+          "skill": "распознавать график",
+          "statement": "На рисунке изображён график одной из функций: $y = 2x^2$, $y = -2x^2$, $y = -0{,}5x^2$. Какой именно?",
+          "answer": "$y = -2x^2$",
+          "solution": "Ветви вниз ($a<0$), точка $(1;-2)$ на графике: $a = -2$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -4,
+              4
+            ],
+            "y_range": [
+              -9,
+              2
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "-2*x**2",
+                "label": "y=ax²"
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": -2,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -1,
+                "y": -2,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.3.1.s3",
+            "distractors": [
+              {
+                "answer": "$y = -0{,}5x^2$",
+                "error_code": "5.3.1.match",
+                "hint": "При $x = 1$ график даёт $y = -2$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-5.3.1-04",
+          "difficulty": 2,
+          "skill_id": "5.3.1.s4",
+          "skill": "использовать симметрию",
+          "statement": "Для функции $y = ax^2$ известно, что $y(-4) = 8$. Найдите $y(4)$.",
+          "answer": "$8$",
+          "solution": "Симметрия параболы относительно оси $Oy$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$-8$",
+                "error_code": "5.3.1.symmetry",
+                "hint": "$y(4) = y(-4)$ — парабола $y = ax^2$ симметрична."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-5.3.1-05",
+          "difficulty": 3,
+          "skill_id": "5.3.1.s2",
+          "skill": "находить значения",
+          "statement": "График $y = ax^2$ проходит через точку $(-2;\\ 2)$. Найдите $a$ и все значения $x$, при которых $y = 8$.",
+          "answer": "$a = 0{,}5$; $x = \\pm 4$",
+          "solution": "$2 = 4a$, $a = 0{,}5$; $0{,}5x^2 = 8$, $x^2 = 16$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$a = 0{,}5$; $x = 4$",
+                "error_code": "5.3.1.symmetry",
+                "hint": "$x^2 = 16$ даёт и $x = -4$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "5.3.2",
+      "title": "График y=ax²+bx+c",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "5.3.2.s1",
+          "title": "находить нули функции"
+        },
+        {
+          "skill_id": "5.3.2.s2",
+          "title": "определять вершину"
+        },
+        {
+          "skill_id": "5.3.2.s3",
+          "title": "читать промежутки знакопостоянства"
+        },
+        {
+          "skill_id": "5.3.2.s4",
+          "title": "сопоставлять формулу и график"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить нули функции; определять вершину; читать промежутки знакопостоянства; сопоставлять формулу и график.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: zeros, vertex, sign_intervals, extremum.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Вершина параболы — точка с целыми координатами; нули — целые или простые дроби.",
+          "При сопоставлении формулы и графика предлагать три формулы, различающиеся знаком $a$ и положением вершины."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "5.3.2.zeros",
+          "description": "Ошибка при нахождении нулей."
+        },
+        {
+          "error_code": "5.3.2.vertex",
+          "description": "Ошибка в формуле вершины."
+        },
+        {
+          "error_code": "5.3.2.sign_intervals",
+          "description": "Промежутки знакопостоянства определены неверно."
+        },
+        {
+          "error_code": "5.3.2.extremum",
+          "description": "Найдена абсцисса вершины вместо значения."
+        }
+      ],
+      "prerequisites": [
+        "5.3.1"
+      ],
+      "examples": [
+        {
+          "id": "E-5.3.2-01",
+          "difficulty": 1,
+          "skill_id": "5.3.2.s1",
+          "skill": "находить нули функции",
+          "statement": "Найдите нули функции $y = x^2 - 5x + 4$.",
+          "answer": "$1;\\ 4$",
+          "solution": "$x^2 - 5x + 4 = 0$, по Виета корни $1$ и $4$.",
+          "common_mistake": "Найти вершину вместо нулей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-5.3.2-02",
+          "difficulty": 1,
+          "skill_id": "5.3.2.s2",
+          "skill": "определять вершину",
+          "statement": "Найдите координаты вершины параболы $y = x^2 - 6x + 5$.",
+          "answer": "$(3;\\ -4)$",
+          "solution": "$x_0 = -\\dfrac{b}{2a} = 3$; $y_0 = 9 - 18 + 5 = -4$.",
+          "common_mistake": "Взять $x_0 = \\dfrac{b}{2a} = -3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-5.3.2-03",
+          "difficulty": 2,
+          "skill_id": "5.3.2.s3",
+          "skill": "читать промежутки знакопостоянства",
+          "statement": "При каких значениях $x$ функция $y = x^2 - 2x - 3$ принимает отрицательные значения?",
+          "answer": "$(-1;\\ 3)$",
+          "solution": "Нули $-1$ и $3$; ветви вверх, значит $y < 0$ между нулями.",
+          "common_mistake": "Записать объединение внешних промежутков.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-5.3.2-04",
+          "difficulty": 2,
+          "skill_id": "5.3.2.s4",
+          "skill": "сопоставлять формулу и график",
+          "statement": "На рисунке изображён график одной из функций: $y = x^2 - 4x + 3$, $y = -x^2 + 4x - 3$, $y = -x^2 - 4x + 3$. Какой именно?",
+          "answer": "$y = -x^2 + 4x - 3$",
+          "solution": "Ветви вниз ($a<0$), нули $1$ и $3$, вершина $(2;1)$ — подходит вторая формула.",
+          "common_mistake": "Ориентироваться только на направление ветвей.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -2,
+              6
+            ],
+            "y_range": [
+              -6,
+              3
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "-x**2+4*x-3",
+                "label": "y=f(x)"
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 3,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 1,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-5.3.2-05",
+          "difficulty": 3,
+          "skill_id": "5.3.2.s2",
+          "skill": "определять вершину",
+          "statement": "Найдите наименьшее значение функции $y = 2x^2 - 8x + 3$.",
+          "answer": "$-5$",
+          "solution": "Ветви вверх, минимум в вершине: $x_0 = 2$, $y_0 = 8 - 16 + 3 = -5$.",
+          "common_mistake": "Ответить $x_0 = 2$ вместо $y_0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-5.3.2-01",
+          "difficulty": 1,
+          "skill_id": "5.3.2.s1",
+          "skill": "находить нули функции",
+          "statement": "Найдите нули функции $y = x^2 + 2x - 8$.",
+          "answer": "$-4;\\ 2$",
+          "solution": "По Виета: произведение $-8$, сумма $-2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.3.2.s1",
+            "distractors": [
+              {
+                "answer": "$4;\\ -2$",
+                "error_code": "5.3.2.zeros",
+                "hint": "Сумма корней $-2$: $-4$ и $2$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-5.3.2-02",
+          "difficulty": 1,
+          "skill_id": "5.3.2.s2",
+          "skill": "определять вершину",
+          "statement": "Найдите вершину параболы $y = -x^2 + 4x + 1$.",
+          "answer": "$(2;\\ 5)$",
+          "solution": "$x_0 = 2$, $y_0 = -4 + 8 + 1 = 5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.3.2.s2",
+            "distractors": [
+              {
+                "answer": "$(-2;\\ -11)$",
+                "error_code": "5.3.2.vertex",
+                "hint": "$x_0 = -\\dfrac{b}{2a} = -\\dfrac{4}{-2} = 2$."
+              }
+            ]
+          },
+          "answer_type": "point"
+        },
+        {
+          "id": "A-5.3.2-03",
+          "difficulty": 2,
+          "skill_id": "5.3.2.s3",
+          "skill": "читать промежутки знакопостоянства",
+          "statement": "Решите неравенство $x^2 - 9 > 0$, используя график функции $y = x^2 - 9$.",
+          "answer": "$(-\\infty;\\ -3) \\cup (3;\\ +\\infty)$",
+          "solution": "Нули $\\pm 3$, ветви вверх — положительна вне отрезка $[-3;3]$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.3.2.s3",
+            "distractors": [
+              {
+                "answer": "$(-3;\\ 3)$",
+                "error_code": "5.3.2.sign_intervals",
+                "hint": "Ветви вверх: положительна вне нулей."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-5.3.2-04",
+          "difficulty": 2,
+          "skill_id": "5.3.2.s4",
+          "skill": "сопоставлять формулу и график",
+          "statement": "На рисунке изображён график функции $y = x^2 - 2x - 3$. По графику найдите нули функции и координаты вершины.",
+          "answer": "нули $-1;\\ 3$; вершина $(1;\\ -4)$",
+          "solution": "Точки пересечения с $Ox$: $-1$ и $3$; низшая точка $(1;-4)$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -4,
+              6
+            ],
+            "y_range": [
+              -5,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x**2-2*x-3",
+                "label": "y=x²-2x-3"
+              },
+              {
+                "kind": "point",
+                "x": -1,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 3,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": -4,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.3.2.s4",
+            "distractors": [
+              {
+                "answer": "нули $1;\\ -3$; вершина $(1;\\ -4)$",
+                "error_code": "5.3.2.zeros",
+                "hint": "Нули — точки пересечения с $Ox$: $-1$ и $3$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-5.3.2-05",
+          "difficulty": 3,
+          "skill_id": "5.3.2.s2",
+          "skill": "определять вершину",
+          "statement": "Найдите наибольшее значение функции $y = -3x^2 + 6x + 7$.",
+          "answer": "$10$",
+          "solution": "$x_0 = 1$, $y_0 = -3 + 6 + 7 = 10$; ветви вниз — это максимум.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.3.2.s2",
+            "distractors": [
+              {
+                "answer": "$1$",
+                "error_code": "5.3.2.extremum",
+                "hint": "$1$ — абсцисса вершины; значение $y(1) = 10$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

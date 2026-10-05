@@ -1,0 +1,1881 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "1",
+  "section": "Числа и вычисления",
+  "topic_id": "1.3",
+  "topic": "Десятичные дроби",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.2"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 7,
+  "example_count": 35,
+  "assessment_task_count": 35,
+  "subtopics": [
+    {
+      "subtopic_id": "1.3.1",
+      "title": "Десятичная запись и сравнение десятичных дробей",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "1.3.1.s1",
+          "title": "читать и записывать десятичные дроби"
+        },
+        {
+          "skill_id": "1.3.1.s2",
+          "title": "сравнивать десятичные дроби"
+        },
+        {
+          "skill_id": "1.3.1.s3",
+          "title": "упорядочивать десятичные числа"
+        },
+        {
+          "skill_id": "1.3.1.s4",
+          "title": "находить число между двумя десятичными числами"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: читать и записывать десятичные дроби; сравнивать десятичные дроби; упорядочивать десятичные числа; находить число между двумя десятичными числами.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: place, digits_count, order, boundary, negative.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Десятичная запятая в LaTeX записывается как 2{,}5; числа с не более чем тремя знаками после запятой.",
+          "Задачи на округление должны допускать единственный ответ; при переводе в обыкновенную дробь проверять сократимость."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.3.1.place",
+          "description": "Неверно определить разряд при записи/чтении."
+        },
+        {
+          "error_code": "1.3.1.digits_count",
+          "description": "Сравнивать по количеству знаков после запятой."
+        },
+        {
+          "error_code": "1.3.1.order",
+          "description": "Ошибка в порядке при поразрядном сравнении."
+        },
+        {
+          "error_code": "1.3.1.boundary",
+          "description": "Включить границу промежутка."
+        },
+        {
+          "error_code": "1.3.1.negative",
+          "description": "Ошибка в сравнении отрицательных десятичных дробей."
+        }
+      ],
+      "prerequisites": [
+        "1.2.6"
+      ],
+      "examples": [
+        {
+          "id": "E-1.3.1-01",
+          "difficulty": 1,
+          "skill_id": "1.3.1.s1",
+          "skill": "читать и записывать десятичные дроби",
+          "statement": "Запишите десятичной дробью число «три целых сорок пять тысячных».",
+          "answer": "$3{,}045$",
+          "solution": "Тысячные — третий разряд после запятой: $3{,}045$.",
+          "common_mistake": "Записать $3{,}45$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.1-02",
+          "difficulty": 1,
+          "skill_id": "1.3.1.s2",
+          "skill": "сравнивать десятичные дроби",
+          "statement": "Сравните $0{,}7$ и $0{,}68$.",
+          "answer": "$0{,}7 > 0{,}68$",
+          "solution": "$0{,}7 = 0{,}70$; $70 > 68$.",
+          "common_mistake": "Считать, что число с большим числом знаков больше.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.3.1-03",
+          "difficulty": 2,
+          "skill_id": "1.3.1.s3",
+          "skill": "упорядочивать десятичные числа",
+          "statement": "Расположите числа $2{,}3;\\ 2{,}09;\\ 2{,}31;\\ 2{,}299$ в порядке возрастания.",
+          "answer": "$2{,}09;\\ 2{,}299;\\ 2{,}3;\\ 2{,}31$",
+          "solution": "Сравниваем поразрядно: $2{,}090 < 2{,}299 < 2{,}300 < 2{,}310$.",
+          "common_mistake": "Поставить $2{,}299$ после $2{,}3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-1.3.1-04",
+          "difficulty": 2,
+          "skill_id": "1.3.1.s4",
+          "skill": "находить число между двумя десятичными числами",
+          "statement": "Укажите какое-нибудь число, расположенное между $4{,}6$ и $4{,}7$.",
+          "answer": "например, $4{,}65$",
+          "solution": "$4{,}60 < 4{,}65 < 4{,}70$.",
+          "common_mistake": "Утверждать, что таких чисел нет.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.1-05",
+          "difficulty": 3,
+          "skill_id": "1.3.1.s4",
+          "skill": "находить число между двумя десятичными числами",
+          "statement": "Сколько чисел с двумя знаками после запятой заключено строго между $0{,}3$ и $0{,}4$?",
+          "answer": "$9$",
+          "solution": "$0{,}31;\\ 0{,}32;\\ \\dots;\\ 0{,}39$ — девять чисел.",
+          "common_mistake": "Посчитать $10$, включив границу.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.3.1-01",
+          "difficulty": 1,
+          "skill_id": "1.3.1.s1",
+          "skill": "читать и записывать десятичные дроби",
+          "statement": "Запишите десятичной дробью «двенадцать целых семь сотых».",
+          "answer": "$12{,}07$",
+          "solution": "Сотые — второй разряд: $12{,}07$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.1.s1",
+            "distractors": [
+              {
+                "answer": "$12{,}7$",
+                "error_code": "1.3.1.place",
+                "hint": "Сотые — второй знак после запятой: $12{,}07$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.1-02",
+          "difficulty": 1,
+          "skill_id": "1.3.1.s2",
+          "skill": "сравнивать десятичные дроби",
+          "statement": "Сравните $5{,}42$ и $5{,}419$.",
+          "answer": "$5{,}42 > 5{,}419$",
+          "solution": "$5{,}420 > 5{,}419$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$5{,}42 < 5{,}419$",
+                "error_code": "1.3.1.digits_count",
+                "hint": "Сравнивайте поразрядно: $5{,}420$ и $5{,}419$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-1.3.1-03",
+          "difficulty": 2,
+          "skill_id": "1.3.1.s3",
+          "skill": "упорядочивать десятичные числа",
+          "statement": "Расположите в порядке убывания: $0{,}5;\\ 0{,}505;\\ 0{,}55;\\ 0{,}055$.",
+          "answer": "$0{,}55;\\ 0{,}505;\\ 0{,}5;\\ 0{,}055$",
+          "solution": "$0{,}550 > 0{,}505 > 0{,}500 > 0{,}055$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.1.s3",
+            "distractors": [
+              {
+                "answer": "$0{,}505;\\ 0{,}55;\\ 0{,}5;\\ 0{,}055$",
+                "error_code": "1.3.1.order",
+                "hint": "$0{,}55 = 0{,}550 > 0{,}505$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-1.3.1-04",
+          "difficulty": 2,
+          "skill_id": "1.3.1.s4",
+          "skill": "находить число между двумя десятичными числами",
+          "statement": "Назовите число с одним знаком после запятой, лежащее между $7{,}25$ и $7{,}65$.",
+          "answer": "$7{,}3$ (или $7{,}4$, $7{,}5$, $7{,}6$)",
+          "solution": "Любое из $7{,}3;\\ 7{,}4;\\ 7{,}5;\\ 7{,}6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$7{,}2$",
+                "error_code": "1.3.1.boundary",
+                "hint": "$7{,}2 < 7{,}25$ — не лежит между данными числами."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-1.3.1-05",
+          "difficulty": 3,
+          "skill_id": "1.3.1.s2",
+          "skill": "сравнивать десятичные дроби",
+          "statement": "Между какими соседними целыми числами расположено число $-2{,}35$?",
+          "answer": "между $-3$ и $-2$",
+          "solution": "$-3 < -2{,}35 < -2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.1.s2",
+            "distractors": [
+              {
+                "answer": "между $-2$ и $-1$",
+                "error_code": "1.3.1.negative",
+                "hint": "$-2{,}35$ меньше $-2$, значит лежит левее: между $-3$ и $-2$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.3.2",
+      "title": "Округление десятичных дробей",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "1.3.2.s1",
+          "title": "округлять до целых"
+        },
+        {
+          "skill_id": "1.3.2.s2",
+          "title": "округлять до десятых и сотых"
+        },
+        {
+          "skill_id": "1.3.2.s3",
+          "title": "определять разряд округления"
+        },
+        {
+          "skill_id": "1.3.2.s4",
+          "title": "оценивать погрешность округления"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: округлять до целых; округлять до десятых и сотых; определять разряд округления; оценивать погрешность округления.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: round_dir, chain, digit_place, error_abs, interval.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Десятичная запятая в LaTeX записывается как 2{,}5; числа с не более чем тремя знаками после запятой.",
+          "Задачи на округление должны допускать единственный ответ; при переводе в обыкновенную дробь проверять сократимость."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.3.2.round_dir",
+          "description": "Округлить не в ту сторону при цифре $\\ge 5$."
+        },
+        {
+          "error_code": "1.3.2.chain",
+          "description": "Округлять последовательно по разрядам."
+        },
+        {
+          "error_code": "1.3.2.digit_place",
+          "description": "Неверно назвать разряд по числу знаков."
+        },
+        {
+          "error_code": "1.3.2.error_abs",
+          "description": "Неверно вычислить погрешность."
+        },
+        {
+          "error_code": "1.3.2.interval",
+          "description": "Неверные границы чисел, дающих данное округление."
+        }
+      ],
+      "prerequisites": [
+        "1.3.1"
+      ],
+      "examples": [
+        {
+          "id": "E-1.3.2-01",
+          "difficulty": 1,
+          "skill_id": "1.3.2.s1",
+          "skill": "округлять до целых",
+          "statement": "Округлите $17{,}62$ до целых.",
+          "answer": "$18$",
+          "solution": "Первая отбрасываемая цифра $6 \\ge 5$ — увеличиваем: $18$.",
+          "common_mistake": "Округлить вниз до $17$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.2-02",
+          "difficulty": 1,
+          "skill_id": "1.3.2.s2",
+          "skill": "округлять до десятых и сотых",
+          "statement": "Округлите $3{,}4749$ до сотых.",
+          "answer": "$3{,}47$",
+          "solution": "Цифра тысячных $4 < 5$ — сохраняем $3{,}47$.",
+          "common_mistake": "Округлять последовательно: $3{,}475 \\to 3{,}48$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.2-03",
+          "difficulty": 2,
+          "skill_id": "1.3.2.s3",
+          "skill": "определять разряд округления",
+          "statement": "Число $0{,}0538$ округлили и получили $0{,}054$. До какого разряда округляли?",
+          "answer": "до тысячных",
+          "solution": "В результате три знака после запятой.",
+          "common_mistake": "Ответить «до сотых».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-1.3.2-04",
+          "difficulty": 2,
+          "skill_id": "1.3.2.s4",
+          "skill": "оценивать погрешность округления",
+          "statement": "Число $12{,}48$ округлили до десятых. Найдите погрешность округления (модуль разности).",
+          "answer": "$0{,}02$",
+          "solution": "$12{,}48 \\approx 12{,}5$; $|12{,}5 - 12{,}48| = 0{,}02$.",
+          "common_mistake": "Взять $0{,}08$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.2-05",
+          "difficulty": 3,
+          "skill_id": "1.3.2.s4",
+          "skill": "оценивать погрешность округления",
+          "statement": "Число $a$ округлили до целых и получили $9$. В каких границах могло лежать $a$?",
+          "answer": "$8{,}5 \\le a < 9{,}5$",
+          "solution": "При округлении до целых к $9$ приводят числа от $8{,}5$ включительно до $9{,}5$ не включая.",
+          "common_mistake": "Записать $8{,}5 < a < 9{,}5$ или закрыть правую границу.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.3.2-01",
+          "difficulty": 1,
+          "skill_id": "1.3.2.s1",
+          "skill": "округлять до целых",
+          "statement": "Округлите $249{,}5$ до целых.",
+          "answer": "$250$",
+          "solution": "Цифра десятых $5$ — округляем вверх.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.2.s1",
+            "distractors": [
+              {
+                "answer": "$249$",
+                "error_code": "1.3.2.round_dir",
+                "hint": "Цифра десятых $5$ — округляем вверх."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.2-02",
+          "difficulty": 1,
+          "skill_id": "1.3.2.s2",
+          "skill": "округлять до десятых и сотых",
+          "statement": "Округлите $0{,}9651$ до десятых.",
+          "answer": "$1{,}0$",
+          "solution": "Сотые $6 \\ge 5$: $0{,}9 \\to 1{,}0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.2.s2",
+            "distractors": [
+              {
+                "answer": "$0{,}9$",
+                "error_code": "1.3.2.round_dir",
+                "hint": "Сотые $6 \\ge 5$: увеличиваем десятые, $0{,}9 \\to 1{,}0$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.2-03",
+          "difficulty": 2,
+          "skill_id": "1.3.2.s3",
+          "skill": "определять разряд округления",
+          "statement": "Число $5{,}8163$ округлили до $5{,}82$. До какого разряда?",
+          "answer": "до сотых",
+          "solution": "Два знака после запятой.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.2.s3",
+            "distractors": [
+              {
+                "answer": "до десятых",
+                "error_code": "1.3.2.digit_place",
+                "hint": "В $5{,}82$ два знака после запятой — сотые."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-1.3.2-04",
+          "difficulty": 2,
+          "skill_id": "1.3.2.s4",
+          "skill": "оценивать погрешность округления",
+          "statement": "Число $7{,}349$ округлили до десятых. Найдите погрешность.",
+          "answer": "$0{,}049$",
+          "solution": "$7{,}349 \\approx 7{,}3$; разность $0{,}049$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.2.s4",
+            "distractors": [
+              {
+                "answer": "$0{,}05$",
+                "error_code": "1.3.2.error_abs",
+                "hint": "Погрешность — точная разность $7{,}349 - 7{,}3 = 0{,}049$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.2-05",
+          "difficulty": 3,
+          "skill_id": "1.3.2.s4",
+          "skill": "оценивать погрешность округления",
+          "statement": "Число $b$ округлили до десятых и получили $2{,}4$. Укажите наименьшее возможное $b$.",
+          "answer": "$2{,}35$",
+          "solution": "$2{,}35 \\le b < 2{,}45$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.2.s4",
+            "distractors": [
+              {
+                "answer": "$2{,}4$",
+                "error_code": "1.3.2.interval",
+                "hint": "Округление даёт $2{,}4$ уже начиная с $2{,}35$."
+              },
+              {
+                "answer": "$2{,}3$",
+                "error_code": "1.3.2.interval",
+                "hint": "$2{,}3$ округляется до $2{,}3$, а не $2{,}4$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.3.3",
+      "title": "Сложение и вычитание десятичных дробей",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "1.3.3.s1",
+          "title": "складывать десятичные дроби"
+        },
+        {
+          "skill_id": "1.3.3.s2",
+          "title": "вычитать десятичные дроби"
+        },
+        {
+          "skill_id": "1.3.3.s3",
+          "title": "вычислять выражения со скобками"
+        },
+        {
+          "skill_id": "1.3.3.s4",
+          "title": "решать простые уравнения"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: складывать десятичные дроби; вычитать десятичные дроби; вычислять выражения со скобками; решать простые уравнения.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: align, borrow, parens, equation_op.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Десятичная запятая в LaTeX записывается как 2{,}5; числа с не более чем тремя знаками после запятой.",
+          "Задачи на округление должны допускать единственный ответ; при переводе в обыкновенную дробь проверять сократимость."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.3.3.align",
+          "description": "Складывать/вычитать без выравнивания запятых."
+        },
+        {
+          "error_code": "1.3.3.borrow",
+          "description": "Ошибка заёма при вычитании."
+        },
+        {
+          "error_code": "1.3.3.parens",
+          "description": "Неверно раскрыть скобки со знаком минус."
+        },
+        {
+          "error_code": "1.3.3.equation_op",
+          "description": "Выбрать обратное действие при решении уравнения."
+        }
+      ],
+      "prerequisites": [
+        "1.3.2"
+      ],
+      "examples": [
+        {
+          "id": "E-1.3.3-01",
+          "difficulty": 1,
+          "skill_id": "1.3.3.s1",
+          "skill": "складывать десятичные дроби",
+          "statement": "Вычислите $3{,}75 + 12{,}8$.",
+          "answer": "$16{,}55$",
+          "solution": "Записываем запятую под запятой: $3{,}75 + 12{,}80 = 16{,}55$.",
+          "common_mistake": "Складывать «по правому краю»: $3{,}75 + 12{,}8 = 15{,}83$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.3-02",
+          "difficulty": 1,
+          "skill_id": "1.3.3.s2",
+          "skill": "вычитать десятичные дроби",
+          "statement": "Вычислите $20 - 4{,}35$.",
+          "answer": "$15{,}65$",
+          "solution": "$20{,}00 - 4{,}35 = 15{,}65$.",
+          "common_mistake": "Получить $16{,}65$ при заёме.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.3-03",
+          "difficulty": 2,
+          "skill_id": "1.3.3.s3",
+          "skill": "вычислять выражения со скобками",
+          "statement": "Вычислите $7{,}2 - (3{,}45 + 1{,}8)$.",
+          "answer": "$1{,}95$",
+          "solution": "В скобках $5{,}25$; $7{,}2 - 5{,}25 = 1{,}95$.",
+          "common_mistake": "Вычесть только первое слагаемое из скобок.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.3-04",
+          "difficulty": 2,
+          "skill_id": "1.3.3.s4",
+          "skill": "решать простые уравнения",
+          "statement": "Решите уравнение $x - 2{,}6 = 4{,}15$.",
+          "answer": "$6{,}75$",
+          "solution": "$x = 4{,}15 + 2{,}6 = 6{,}75$.",
+          "common_mistake": "Вычесть вместо сложения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.3-05",
+          "difficulty": 3,
+          "skill_id": "1.3.3.s4",
+          "skill": "решать простые уравнения",
+          "statement": "Решите уравнение $9{,}3 - (x + 1{,}45) = 2{,}7$.",
+          "answer": "$5{,}15$",
+          "solution": "$x + 1{,}45 = 9{,}3 - 2{,}7 = 6{,}6$; $x = 5{,}15$.",
+          "common_mistake": "Раскрыть скобку без смены знака: $9{,}3 - x + 1{,}45$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.3.3-01",
+          "difficulty": 1,
+          "skill_id": "1.3.3.s1",
+          "skill": "складывать десятичные дроби",
+          "statement": "Вычислите $0{,}84 + 5{,}9$.",
+          "answer": "$6{,}74$",
+          "solution": "$0{,}84 + 5{,}90 = 6{,}74$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.3.s1",
+            "distractors": [
+              {
+                "answer": "$5{,}98$",
+                "error_code": "1.3.3.align",
+                "hint": "Выровняйте запятые: $0{,}84 + 5{,}90$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.3-02",
+          "difficulty": 1,
+          "skill_id": "1.3.3.s2",
+          "skill": "вычитать десятичные дроби",
+          "statement": "Вычислите $13{,}4 - 6{,}75$.",
+          "answer": "$6{,}65$",
+          "solution": "$13{,}40 - 6{,}75 = 6{,}65$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.3.s2",
+            "distractors": [
+              {
+                "answer": "$7{,}65$",
+                "error_code": "1.3.3.borrow",
+                "hint": "$13{,}40 - 6{,}75$: занимаем из десятых."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.3-03",
+          "difficulty": 2,
+          "skill_id": "1.3.3.s3",
+          "skill": "вычислять выражения со скобками",
+          "statement": "Вычислите $(10{,}5 - 2{,}85) - (3{,}6 + 0{,}05)$.",
+          "answer": "$4$",
+          "solution": "$7{,}65 - 3{,}65 = 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.3.s3",
+            "distractors": [
+              {
+                "answer": "$4{,}1$",
+                "error_code": "1.3.3.parens",
+                "hint": "Вторая скобка равна $3{,}65$, и она вычитается целиком."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.3-04",
+          "difficulty": 2,
+          "skill_id": "1.3.3.s4",
+          "skill": "решать простые уравнения",
+          "statement": "Решите уравнение $3{,}8 + x = 11{,}25$.",
+          "answer": "$7{,}45$",
+          "solution": "$x = 11{,}25 - 3{,}8$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.3.s4",
+            "distractors": [
+              {
+                "answer": "$15{,}05$",
+                "error_code": "1.3.3.equation_op",
+                "hint": "Слагаемое находят вычитанием: $11{,}25 - 3{,}8$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.3-05",
+          "difficulty": 3,
+          "skill_id": "1.3.3.s4",
+          "skill": "решать простые уравнения",
+          "statement": "Решите уравнение $(x - 0{,}75) - 2{,}4 = 1{,}05$.",
+          "answer": "$4{,}2$",
+          "solution": "$x - 0{,}75 = 3{,}45$; $x = 4{,}2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.3.s4",
+            "distractors": [
+              {
+                "answer": "$2{,}7$",
+                "error_code": "1.3.3.parens",
+                "hint": "$x - 0{,}75 = 1{,}05 + 2{,}4 = 3{,}45$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.3.4",
+      "title": "Умножение и деление десятичных дробей",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "1.3.4.s1",
+          "title": "умножать десятичные дроби"
+        },
+        {
+          "skill_id": "1.3.4.s2",
+          "title": "делить десятичные дроби"
+        },
+        {
+          "skill_id": "1.3.4.s3",
+          "title": "умножать и делить на степени 10"
+        },
+        {
+          "skill_id": "1.3.4.s4",
+          "title": "выполнять несколько действий"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: умножать десятичные дроби; делить десятичные дроби; умножать и делить на степени 10; выполнять несколько действий.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: decimal_count, shift, pow10, order.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Десятичная запятая в LaTeX записывается как 2{,}5; числа с не более чем тремя знаками после запятой.",
+          "Задачи на округление должны допускать единственный ответ; при переводе в обыкновенную дробь проверять сократимость."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.3.4.decimal_count",
+          "description": "Неверное число знаков после запятой в произведении."
+        },
+        {
+          "error_code": "1.3.4.shift",
+          "description": "Не сдвинуть запятую в делимом при делении на десятичную дробь."
+        },
+        {
+          "error_code": "1.3.4.pow10",
+          "description": "Сдвиг запятой не в ту сторону или не на то число разрядов."
+        },
+        {
+          "error_code": "1.3.4.order",
+          "description": "Нарушен порядок действий."
+        }
+      ],
+      "prerequisites": [
+        "1.3.3"
+      ],
+      "examples": [
+        {
+          "id": "E-1.3.4-01",
+          "difficulty": 1,
+          "skill_id": "1.3.4.s1",
+          "skill": "умножать десятичные дроби",
+          "statement": "Вычислите $2{,}4 \\cdot 0{,}35$.",
+          "answer": "$0{,}84$",
+          "solution": "$24 \\cdot 35 = 840$; в множителях $1 + 2 = 3$ знака после запятой: $0{,}840 = 0{,}84$.",
+          "common_mistake": "Отделить два знака и получить $8{,}4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.4-02",
+          "difficulty": 1,
+          "skill_id": "1.3.4.s2",
+          "skill": "делить десятичные дроби",
+          "statement": "Вычислите $7{,}56 : 1{,}2$.",
+          "answer": "$6{,}3$",
+          "solution": "Переносим запятую: $75{,}6 : 12 = 6{,}3$.",
+          "common_mistake": "Не сдвинуть запятую в делимом.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.4-03",
+          "difficulty": 2,
+          "skill_id": "1.3.4.s3",
+          "skill": "умножать и делить на степени 10",
+          "statement": "Вычислите $0{,}0047 \\cdot 1000$ и $52{,}3 : 100$.",
+          "answer": "$4{,}7$ и $0{,}523$",
+          "solution": "Умножение на $1000$ — запятая на $3$ вправо; деление на $100$ — на $2$ влево.",
+          "common_mistake": "Сдвинуть запятую не в ту сторону.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-1.3.4-04",
+          "difficulty": 2,
+          "skill_id": "1.3.4.s4",
+          "skill": "выполнять несколько действий",
+          "statement": "Вычислите $1{,}5 \\cdot 0{,}8 - 0{,}36 : 0{,}9$.",
+          "answer": "$0{,}8$",
+          "solution": "$1{,}2 - 0{,}4 = 0{,}8$.",
+          "common_mistake": "Выполнить действия слева направо.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.4-05",
+          "difficulty": 3,
+          "skill_id": "1.3.4.s4",
+          "skill": "выполнять несколько действий",
+          "statement": "Вычислите $(3{,}6 : 0{,}12 - 25) \\cdot 0{,}4$.",
+          "answer": "$2$",
+          "solution": "$3{,}6 : 0{,}12 = 30$; $30 - 25 = 5$; $5 \\cdot 0{,}4 = 2$.",
+          "common_mistake": "Получить $3{,}6 : 0{,}12 = 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.3.4-01",
+          "difficulty": 1,
+          "skill_id": "1.3.4.s1",
+          "skill": "умножать десятичные дроби",
+          "statement": "Вычислите $0{,}25 \\cdot 3{,}6$.",
+          "answer": "$0{,}9$",
+          "solution": "$25 \\cdot 36 = 900$; три знака: $0{,}900$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.4.s1",
+            "distractors": [
+              {
+                "answer": "$9$",
+                "error_code": "1.3.4.decimal_count",
+                "hint": "В множителях $2 + 1 = 3$ знака после запятой: $0{,}900$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.4-02",
+          "difficulty": 1,
+          "skill_id": "1.3.4.s2",
+          "skill": "делить десятичные дроби",
+          "statement": "Вычислите $9{,}45 : 0{,}7$.",
+          "answer": "$13{,}5$",
+          "solution": "$94{,}5 : 7 = 13{,}5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.4.s2",
+            "distractors": [
+              {
+                "answer": "$1{,}35$",
+                "error_code": "1.3.4.shift",
+                "hint": "Сдвиньте запятую в обоих числах: $94{,}5 : 7$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.4-03",
+          "difficulty": 2,
+          "skill_id": "1.3.4.s3",
+          "skill": "умножать и делить на степени 10",
+          "statement": "Вычислите $0{,}56 \\cdot 100$ и $3{,}9 : 1000$.",
+          "answer": "$56$ и $0{,}0039$",
+          "solution": "Сдвиг запятой на $2$ вправо и на $3$ влево.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.4.s3",
+            "distractors": [
+              {
+                "answer": "$0{,}0056$ и $3900$",
+                "error_code": "1.3.4.pow10",
+                "hint": "Умножение сдвигает запятую вправо, деление — влево."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-1.3.4-04",
+          "difficulty": 2,
+          "skill_id": "1.3.4.s4",
+          "skill": "выполнять несколько действий",
+          "statement": "Вычислите $6{,}3 : 0{,}9 + 2{,}5 \\cdot 0{,}4$.",
+          "answer": "$8$",
+          "solution": "$7 + 1 = 8$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.4.s4",
+            "distractors": [
+              {
+                "answer": "$3{,}2$",
+                "error_code": "1.3.4.order",
+                "hint": "Сначала деление и умножение, потом сложение."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.4-05",
+          "difficulty": 3,
+          "skill_id": "1.3.4.s4",
+          "skill": "выполнять несколько действий",
+          "statement": "Вычислите $(2{,}8 \\cdot 1{,}5 - 1{,}2) : 0{,}6$.",
+          "answer": "$5$",
+          "solution": "$4{,}2 - 1{,}2 = 3$; $3 : 0{,}6 = 5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.4.s4",
+            "distractors": [
+              {
+                "answer": "$0{,}18$",
+                "error_code": "1.3.4.order",
+                "hint": "Скобка вычисляется первой: $4{,}2 - 1{,}2 = 3$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.3.5",
+      "title": "Перевод обыкновенных дробей в десятичные и обратно",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "1.3.5.s1",
+          "title": "переводить конечную десятичную дробь в обыкновенную"
+        },
+        {
+          "skill_id": "1.3.5.s2",
+          "title": "получать десятичную запись обыкновенной дроби"
+        },
+        {
+          "skill_id": "1.3.5.s3",
+          "title": "определять возможность конечной десятичной записи"
+        },
+        {
+          "skill_id": "1.3.5.s4",
+          "title": "сравнивать числа в разных формах"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: переводить конечную десятичную дробь в обыкновенную; получать десятичную запись обыкновенной дроби; определять возможность конечной десятичной записи; сравнивать числа в разных формах.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: reduce, divide_dir, denom_factors, compare_forms.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Десятичная запятая в LaTeX записывается как 2{,}5; числа с не более чем тремя знаками после запятой.",
+          "Задачи на округление должны допускать единственный ответ; при переводе в обыкновенную дробь проверять сократимость."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.3.5.reduce",
+          "description": "Не сократить обыкновенную дробь."
+        },
+        {
+          "error_code": "1.3.5.divide_dir",
+          "description": "Разделить знаменатель на числитель."
+        },
+        {
+          "error_code": "1.3.5.denom_factors",
+          "description": "Неверно проверить знаменатель на множители $2$ и $5$."
+        },
+        {
+          "error_code": "1.3.5.compare_forms",
+          "description": "Сравнивать числа в разных формах без приведения."
+        }
+      ],
+      "prerequisites": [
+        "1.3.4"
+      ],
+      "examples": [
+        {
+          "id": "E-1.3.5-01",
+          "difficulty": 1,
+          "skill_id": "1.3.5.s1",
+          "skill": "переводить конечную десятичную дробь в обыкновенную",
+          "statement": "Запишите $0{,}375$ в виде обыкновенной несократимой дроби.",
+          "answer": "$\\dfrac{3}{8}$",
+          "solution": "$0{,}375 = \\dfrac{375}{1000} = \\dfrac{3}{8}$.",
+          "common_mistake": "Не сократить дробь.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.5-02",
+          "difficulty": 1,
+          "skill_id": "1.3.5.s2",
+          "skill": "получать десятичную запись обыкновенной дроби",
+          "statement": "Запишите $\\dfrac{7}{20}$ десятичной дробью.",
+          "answer": "$0{,}35$",
+          "solution": "$\\dfrac{7}{20} = \\dfrac{35}{100} = 0{,}35$.",
+          "common_mistake": "Разделить $20$ на $7$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.5-03",
+          "difficulty": 2,
+          "skill_id": "1.3.5.s3",
+          "skill": "определять возможность конечной десятичной записи",
+          "statement": "Какие из дробей $\\dfrac{3}{16},\\ \\dfrac{5}{12},\\ \\dfrac{9}{25}$ представимы конечной десятичной дробью?",
+          "answer": "$\\dfrac{3}{16}$ и $\\dfrac{9}{25}$",
+          "solution": "Знаменатель несократимой дроби должен содержать только простые множители $2$ и $5$: $16 = 2^4$, $25 = 5^2$; $12 = 2^2 \\cdot 3$ — нет.",
+          "common_mistake": "Проверять делимость знаменателя на $10$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-1.3.5-04",
+          "difficulty": 2,
+          "skill_id": "1.3.5.s4",
+          "skill": "сравнивать числа в разных формах",
+          "statement": "Сравните $\\dfrac{5}{8}$ и $0{,}62$.",
+          "answer": "$\\dfrac{5}{8} > 0{,}62$",
+          "solution": "$\\dfrac58 = 0{,}625 > 0{,}62$.",
+          "common_mistake": "Сравнить $5$ и $62$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.3.5-05",
+          "difficulty": 3,
+          "skill_id": "1.3.5.s4",
+          "skill": "сравнивать числа в разных формах",
+          "statement": "Расположите в порядке возрастания: $\\dfrac{2}{5};\\ 0{,}39;\\ \\dfrac{3}{8};\\ 0{,}4$.",
+          "answer": "$\\dfrac{3}{8};\\ 0{,}39;\\ \\dfrac{2}{5} = 0{,}4$",
+          "solution": "$\\dfrac38 = 0{,}375$, $\\dfrac25 = 0{,}4$; порядок $0{,}375 < 0{,}39 < 0{,}4 = 0{,}4$.",
+          "common_mistake": "Не заметить, что $\\dfrac25$ и $0{,}4$ равны.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.3.5-01",
+          "difficulty": 1,
+          "skill_id": "1.3.5.s1",
+          "skill": "переводить конечную десятичную дробь в обыкновенную",
+          "statement": "Запишите $0{,}048$ обыкновенной несократимой дробью.",
+          "answer": "$\\dfrac{6}{125}$",
+          "solution": "$\\dfrac{48}{1000} = \\dfrac{6}{125}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.5.s1",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{48}{1000}$",
+                "error_code": "1.3.5.reduce",
+                "hint": "Сократите на $8$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.5-02",
+          "difficulty": 1,
+          "skill_id": "1.3.5.s2",
+          "skill": "получать десятичную запись обыкновенной дроби",
+          "statement": "Запишите $\\dfrac{13}{40}$ десятичной дробью.",
+          "answer": "$0{,}325$",
+          "solution": "$\\dfrac{13 \\cdot 25}{1000} = 0{,}325$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.5.s2",
+            "distractors": [
+              {
+                "answer": "$3{,}08$",
+                "error_code": "1.3.5.divide_dir",
+                "hint": "Нужно $13 : 40$, а не $40 : 13$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.5-03",
+          "difficulty": 2,
+          "skill_id": "1.3.5.s3",
+          "skill": "определять возможность конечной десятичной записи",
+          "statement": "Можно ли записать $\\dfrac{11}{30}$ конечной десятичной дробью? Почему?",
+          "answer": "нет",
+          "solution": "$30 = 2 \\cdot 3 \\cdot 5$, есть множитель $3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.5.s3",
+            "distractors": [
+              {
+                "answer": "да",
+                "error_code": "1.3.5.denom_factors",
+                "hint": "$30 = 2 \\cdot 3 \\cdot 5$; множитель $3$ мешает."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-1.3.5-04",
+          "difficulty": 2,
+          "skill_id": "1.3.5.s4",
+          "skill": "сравнивать числа в разных формах",
+          "statement": "Сравните $\\dfrac{7}{25}$ и $0{,}3$.",
+          "answer": "$\\dfrac{7}{25} < 0{,}3$",
+          "solution": "$\\dfrac{7}{25} = 0{,}28$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.5.s4",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{7}{25} > 0{,}3$",
+                "error_code": "1.3.5.compare_forms",
+                "hint": "$\\dfrac{7}{25} = 0{,}28 < 0{,}30$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-1.3.5-05",
+          "difficulty": 3,
+          "skill_id": "1.3.5.s4",
+          "skill": "сравнивать числа в разных формах",
+          "statement": "Расположите в порядке убывания: $0{,}55;\\ \\dfrac{11}{20};\\ \\dfrac{5}{9};\\ 0{,}5$.",
+          "answer": "$\\dfrac{5}{9};\\ 0{,}55 = \\dfrac{11}{20};\\ 0{,}5$",
+          "solution": "$\\dfrac{11}{20} = 0{,}55$; $\\dfrac59 = 0{,}55\\ldots > 0{,}55$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.5.s4",
+            "distractors": [
+              {
+                "answer": "$0{,}55;\\ \\dfrac{11}{20};\\ \\dfrac{5}{9};\\ 0{,}5$",
+                "error_code": "1.3.5.compare_forms",
+                "hint": "$\\dfrac59 = 0{,}555\\ldots$ — это больше $0{,}55$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.3.6",
+      "title": "Числовые выражения с десятичными дробями",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "1.3.6.s1",
+          "title": "соблюдать порядок действий"
+        },
+        {
+          "skill_id": "1.3.6.s2",
+          "title": "работать со скобками"
+        },
+        {
+          "skill_id": "1.3.6.s3",
+          "title": "комбинировать четыре арифметических действия"
+        },
+        {
+          "skill_id": "1.3.6.s4",
+          "title": "оценивать разумность результата"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: соблюдать порядок действий; работать со скобками; комбинировать четыре арифметических действия; оценивать разумность результата.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: order, parens, estimate, fraction_bar.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Десятичная запятая в LaTeX записывается как 2{,}5; числа с не более чем тремя знаками после запятой.",
+          "Задачи на округление должны допускать единственный ответ; при переводе в обыкновенную дробь проверять сократимость."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.3.6.order",
+          "description": "Действия выполнены слева направо без учёта приоритета."
+        },
+        {
+          "error_code": "1.3.6.parens",
+          "description": "Скобки проигнорированы."
+        },
+        {
+          "error_code": "1.3.6.estimate",
+          "description": "Неверная оценка результата."
+        },
+        {
+          "error_code": "1.3.6.fraction_bar",
+          "description": "Дробная черта не воспринята как скобки."
+        }
+      ],
+      "prerequisites": [
+        "1.3.5"
+      ],
+      "examples": [
+        {
+          "id": "E-1.3.6-01",
+          "difficulty": 1,
+          "skill_id": "1.3.6.s1",
+          "skill": "соблюдать порядок действий",
+          "statement": "Вычислите $4{,}5 - 1{,}2 \\cdot 3$.",
+          "answer": "$0{,}9$",
+          "solution": "Сначала умножение: $3{,}6$; затем $4{,}5 - 3{,}6 = 0{,}9$.",
+          "common_mistake": "Выполнить вычитание первым.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.6-02",
+          "difficulty": 1,
+          "skill_id": "1.3.6.s2",
+          "skill": "работать со скобками",
+          "statement": "Вычислите $(4{,}5 - 1{,}2) \\cdot 3$.",
+          "answer": "$9{,}9$",
+          "solution": "$3{,}3 \\cdot 3 = 9{,}9$.",
+          "common_mistake": "Проигнорировать скобки.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.6-03",
+          "difficulty": 2,
+          "skill_id": "1.3.6.s3",
+          "skill": "комбинировать четыре арифметических действия",
+          "statement": "Вычислите $2{,}4 : 0{,}6 + 1{,}5 \\cdot 2 - 0{,}75$.",
+          "answer": "$6{,}25$",
+          "solution": "$4 + 3 - 0{,}75 = 6{,}25$.",
+          "common_mistake": "Сложить $0{,}6$ и $1{,}5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.6-04",
+          "difficulty": 2,
+          "skill_id": "1.3.6.s4",
+          "skill": "оценивать разумность результата",
+          "statement": "Не вычисляя точно, определите, что больше: $9{,}98 \\cdot 5{,}02$ или $50$.",
+          "answer": "$9{,}98 \\cdot 5{,}02 > 50$",
+          "solution": "$9{,}98 \\cdot 5{,}02 = (10 - 0{,}02)(5 + 0{,}02) = 50 + 0{,}2 - 0{,}1 - 0{,}0004 = 50{,}0996$.",
+          "common_mistake": "Считать, что произведение меньше $10 \\cdot 5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.3.6-05",
+          "difficulty": 3,
+          "skill_id": "1.3.6.s3",
+          "skill": "комбинировать четыре арифметических действия",
+          "statement": "Вычислите $\\dfrac{3{,}2 \\cdot 0{,}5 - 0{,}4}{0{,}8} + 1{,}25 \\cdot 4$.",
+          "answer": "$6{,}5$",
+          "solution": "Числитель $1{,}6 - 0{,}4 = 1{,}2$; $1{,}2 : 0{,}8 = 1{,}5$; $1{,}5 + 5 = 6{,}5$.",
+          "common_mistake": "Разделить на $0{,}8$ только $0{,}4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.3.6-01",
+          "difficulty": 1,
+          "skill_id": "1.3.6.s1",
+          "skill": "соблюдать порядок действий",
+          "statement": "Вычислите $10 - 2{,}5 \\cdot 1{,}6$.",
+          "answer": "$6$",
+          "solution": "$2{,}5 \\cdot 1{,}6 = 4$; $10 - 4 = 6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.6.s1",
+            "distractors": [
+              {
+                "answer": "$12$",
+                "error_code": "1.3.6.order",
+                "hint": "Сначала умножение: $2{,}5 \\cdot 1{,}6 = 4$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.6-02",
+          "difficulty": 1,
+          "skill_id": "1.3.6.s2",
+          "skill": "работать со скобками",
+          "statement": "Вычислите $(10 - 2{,}5) \\cdot 1{,}6$.",
+          "answer": "$12$",
+          "solution": "$7{,}5 \\cdot 1{,}6 = 12$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.6.s2",
+            "distractors": [
+              {
+                "answer": "$6$",
+                "error_code": "1.3.6.parens",
+                "hint": "Скобка вычисляется первой: $7{,}5 \\cdot 1{,}6$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.6-03",
+          "difficulty": 2,
+          "skill_id": "1.3.6.s3",
+          "skill": "комбинировать четыре арифметических действия",
+          "statement": "Вычислите $0{,}9 \\cdot 0{,}4 + 1{,}8 : 0{,}3 - 2{,}36$.",
+          "answer": "$4$",
+          "solution": "$0{,}36 + 6 - 2{,}36 = 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.6.s3",
+            "distractors": [
+              {
+                "answer": "$0{,}64$",
+                "error_code": "1.3.6.order",
+                "hint": "$1{,}8 : 0{,}3 = 6$, а не $0{,}06$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.6-04",
+          "difficulty": 2,
+          "skill_id": "1.3.6.s4",
+          "skill": "оценивать разумность результата",
+          "statement": "Оцените, не вычисляя точно: $4{,}98 \\cdot 3{,}01$ больше или меньше $15$?",
+          "answer": "меньше",
+          "solution": "$(5 - 0{,}02)(3 + 0{,}01) = 15 + 0{,}05 - 0{,}06 - 0{,}0002 = 14{,}9898 < 15$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.6.s4",
+            "distractors": [
+              {
+                "answer": "больше",
+                "error_code": "1.3.6.estimate",
+                "hint": "$4{,}98 < 5$ уменьшает произведение сильнее, чем $3{,}01 > 3$ увеличивает."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-1.3.6-05",
+          "difficulty": 3,
+          "skill_id": "1.3.6.s3",
+          "skill": "комбинировать четыре арифметических действия",
+          "statement": "Вычислите $\\dfrac{1{,}8 + 0{,}45 \\cdot 4}{0{,}9} - 2{,}5 : 0{,}5$.",
+          "answer": "$-1$",
+          "solution": "Числитель $1{,}8 + 1{,}8 = 3{,}6$; $3{,}6 : 0{,}9 = 4$; $4 - 5 = -1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.6.s3",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "1.3.6.fraction_bar",
+                "hint": "Весь числитель $3{,}6$ делится на $0{,}9$, затем вычитается $5$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.3.7",
+      "title": "Бесконечные периодические дроби",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "1.3.7.s1",
+          "title": "распознавать период"
+        },
+        {
+          "skill_id": "1.3.7.s2",
+          "title": "записывать периодическую дробь"
+        },
+        {
+          "skill_id": "1.3.7.s3",
+          "title": "переводить простые периодические дроби в обыкновенные"
+        },
+        {
+          "skill_id": "1.3.7.s4",
+          "title": "сравнивать периодические дроби"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: распознавать период; записывать периодическую дробь; переводить простые периодические дроби в обыкновенные; сравнивать периодические дроби.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: period, finite, formula, mixed.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Десятичная запятая в LaTeX записывается как 2{,}5; числа с не более чем тремя знаками после запятой.",
+          "Задачи на округление должны допускать единственный ответ; при переводе в обыкновенную дробь проверять сократимость."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.3.7.period",
+          "description": "Неверно выделить период."
+        },
+        {
+          "error_code": "1.3.7.finite",
+          "description": "Записать периодическую дробь как конечную."
+        },
+        {
+          "error_code": "1.3.7.formula",
+          "description": "Неверная формула перевода периодической дроби."
+        },
+        {
+          "error_code": "1.3.7.mixed",
+          "description": "Ошибка при смешанном (непериодическая часть + период) переводе."
+        }
+      ],
+      "prerequisites": [
+        "1.3.6"
+      ],
+      "examples": [
+        {
+          "id": "E-1.3.7-01",
+          "difficulty": 1,
+          "skill_id": "1.3.7.s1",
+          "skill": "распознавать период",
+          "statement": "Укажите период дроби $0{,}272727\\ldots$",
+          "answer": "$27$",
+          "solution": "Повторяется группа цифр $27$.",
+          "common_mistake": "Назвать период $272$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.7-02",
+          "difficulty": 1,
+          "skill_id": "1.3.7.s2",
+          "skill": "записывать периодическую дробь",
+          "statement": "Запишите $\\dfrac{2}{3}$ в виде периодической дроби.",
+          "answer": "$0{,}(6)$",
+          "solution": "$2 : 3 = 0{,}666\\ldots$",
+          "common_mistake": "Записать $0{,}6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.3.7-03",
+          "difficulty": 2,
+          "skill_id": "1.3.7.s3",
+          "skill": "переводить простые периодические дроби в обыкновенные",
+          "statement": "Переведите $0{,}(5)$ в обыкновенную дробь.",
+          "answer": "$\\dfrac{5}{9}$",
+          "solution": "Пусть $x = 0{,}(5)$; $10x = 5{,}(5)$; $10x - x = 5$; $x = \\dfrac59$.",
+          "common_mistake": "Записать $\\dfrac{5}{10}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.3.7-04",
+          "difficulty": 2,
+          "skill_id": "1.3.7.s4",
+          "skill": "сравнивать периодические дроби",
+          "statement": "Сравните $0{,}(3)$ и $0{,}33$.",
+          "answer": "$0{,}(3) > 0{,}33$",
+          "solution": "$0{,}(3) = 0{,}333\\ldots > 0{,}330$.",
+          "common_mistake": "Считать их равными.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.3.7-05",
+          "difficulty": 3,
+          "skill_id": "1.3.7.s3",
+          "skill": "переводить простые периодические дроби в обыкновенные",
+          "statement": "Переведите $0{,}2(7)$ в обыкновенную дробь.",
+          "answer": "$\\dfrac{5}{18}$",
+          "solution": "$x = 0{,}2777\\ldots$; $10x = 2{,}(7)$, $100x = 27{,}(7)$; $90x = 25$; $x = \\dfrac{25}{90} = \\dfrac{5}{18}$.",
+          "common_mistake": "Использовать формулу для чистого периода.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.3.7-01",
+          "difficulty": 1,
+          "skill_id": "1.3.7.s1",
+          "skill": "распознавать период",
+          "statement": "Укажите период дроби $3{,}1454545\\ldots$ и запишите её в краткой форме.",
+          "answer": "$45$; $3{,}1(45)$",
+          "solution": "Повторяется $45$ после цифры $1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.7.s1",
+            "distractors": [
+              {
+                "answer": "$145$; $3{,}(145)$",
+                "error_code": "1.3.7.period",
+                "hint": "Повторяется $45$, а $1$ — предпериод."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-1.3.7-02",
+          "difficulty": 1,
+          "skill_id": "1.3.7.s2",
+          "skill": "записывать периодическую дробь",
+          "statement": "Запишите $\\dfrac{5}{11}$ периодической дробью.",
+          "answer": "$0{,}(45)$",
+          "solution": "$5 : 11 = 0{,}4545\\ldots$",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.7.s2",
+            "distractors": [
+              {
+                "answer": "$0{,}45$",
+                "error_code": "1.3.7.finite",
+                "hint": "$5 : 11$ не заканчивается: $0{,}4545\\ldots$"
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-1.3.7-03",
+          "difficulty": 2,
+          "skill_id": "1.3.7.s3",
+          "skill": "переводить простые периодические дроби в обыкновенные",
+          "statement": "Переведите $0{,}(12)$ в обыкновенную дробь.",
+          "answer": "$\\dfrac{4}{33}$",
+          "solution": "$x = 0{,}(12)$, $100x - x = 12$, $x = \\dfrac{12}{99} = \\dfrac{4}{33}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.7.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{12}{100}$",
+                "error_code": "1.3.7.formula",
+                "hint": "Для чистого периода из двух цифр знаменатель $99$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.3.7-04",
+          "difficulty": 2,
+          "skill_id": "1.3.7.s4",
+          "skill": "сравнивать периодические дроби",
+          "statement": "Сравните $0{,}(8)$ и $\\dfrac{8}{9}$.",
+          "answer": "равны",
+          "solution": "$\\dfrac89 = 0{,}(8)$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.7.s4",
+            "distractors": [
+              {
+                "answer": "$0{,}(8) < \\dfrac{8}{9}$",
+                "error_code": "1.3.7.formula",
+                "hint": "$\\dfrac89 = 0{,}(8)$ — это одно и то же число."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-1.3.7-05",
+          "difficulty": 3,
+          "skill_id": "1.3.7.s3",
+          "skill": "переводить простые периодические дроби в обыкновенные",
+          "statement": "Переведите $1{,}3(6)$ в обыкновенную дробь.",
+          "answer": "$1\\dfrac{11}{30}$",
+          "solution": "$x = 0{,}3(6)$: $100x - 10x = 33$, $x = \\dfrac{33}{90} = \\dfrac{11}{30}$; итого $1\\dfrac{11}{30}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "1.3.7.s3",
+            "distractors": [
+              {
+                "answer": "$1\\dfrac{36}{99}$",
+                "error_code": "1.3.7.mixed",
+                "hint": "Период здесь только $6$, а $3$ — предпериод: $\\dfrac{36 - 3}{90}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

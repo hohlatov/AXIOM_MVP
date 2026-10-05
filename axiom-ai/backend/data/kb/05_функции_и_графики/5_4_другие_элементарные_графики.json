@@ -1,0 +1,1130 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "5",
+  "section": "Функции и графики",
+  "topic_id": "5.4",
+  "topic": "Другие элементарные графики",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "5.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "5.4.1",
+      "title": "Обратная пропорциональность y=k/x",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "5.4.1.s1",
+          "title": "распознавать гиперболу"
+        },
+        {
+          "skill_id": "5.4.1.s2",
+          "title": "определять знак k"
+        },
+        {
+          "skill_id": "5.4.1.s3",
+          "title": "находить значения"
+        },
+        {
+          "skill_id": "5.4.1.s4",
+          "title": "сопоставлять график и формулу"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: распознавать гиперболу; определять знак k; находить значения; сопоставлять график и формулу.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: sign, type, quadrants, k.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Гипербола $y = k/x$ с $|k| \\le 12$; точки на графике с целыми координатами.",
+          "Графики для чтения — ломаные с вершинами в целых точках; нули и экстремумы — в целых точках."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "5.4.1.sign",
+          "description": "Ошибка знака при вычислении $k/x$."
+        },
+        {
+          "error_code": "5.4.1.type",
+          "description": "Не распознан вид функции."
+        },
+        {
+          "error_code": "5.4.1.quadrants",
+          "description": "Знак $k$ определён по четвертям неверно."
+        },
+        {
+          "error_code": "5.4.1.k",
+          "description": "Ошибка при нахождении $k$ по точке."
+        }
+      ],
+      "prerequisites": [
+        "5.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-5.4.1-01",
+          "difficulty": 1,
+          "skill_id": "5.4.1.s3",
+          "skill": "находить значения",
+          "statement": "Найдите значение функции $y = \\dfrac{12}{x}$ при $x = -4$.",
+          "answer": "$-3$",
+          "solution": "$12 : (-4) = -3$.",
+          "common_mistake": "Потерять знак.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-5.4.1-02",
+          "difficulty": 1,
+          "skill_id": "5.4.1.s1",
+          "skill": "распознавать гиперболу",
+          "statement": "График какой из функций является гиперболой: $y = x^2$, $y = \\dfrac{6}{x}$, $y = 6x$?",
+          "answer": "$y = \\dfrac{6}{x}$",
+          "solution": "Гипербола — график обратной пропорциональности $y = \\dfrac{k}{x}$.",
+          "common_mistake": "Назвать $y = 6x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-5.4.1-03",
+          "difficulty": 2,
+          "skill_id": "5.4.1.s2",
+          "skill": "определять знак k",
+          "statement": "На рисунке изображён график функции $y = \\dfrac{k}{x}$. Определите знак $k$.",
+          "answer": "$k < 0$",
+          "solution": "Ветви расположены во II и IV четвертях — это признак $k < 0$.",
+          "common_mistake": "Определять знак по одной точке без учёта четверти.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "-4/x",
+                "label": "y=k/x"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-5.4.1-04",
+          "difficulty": 2,
+          "skill_id": "5.4.1.s4",
+          "skill": "сопоставлять график и формулу",
+          "statement": "На рисунке изображён график функции $y = \\dfrac{k}{x}$, проходящий через точку $(2;\\ 3)$. Запишите формулу функции.",
+          "answer": "$y = \\dfrac{6}{x}$",
+          "solution": "$3 = \\dfrac{k}{2}$, $k = 6$.",
+          "common_mistake": "Записать $k = 3 : 2$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -8,
+              8
+            ],
+            "y_range": [
+              -8,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "6/x",
+                "label": "y=k/x"
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 3,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-5.4.1-05",
+          "difficulty": 3,
+          "skill_id": "5.4.1.s3",
+          "skill": "находить значения",
+          "statement": "График функции $y = \\dfrac{k}{x}$ проходит через точку $(-3;\\ 5)$. Найдите $k$ и значение функции при $x = 0{,}5$.",
+          "answer": "$k = -15$; $y(0{,}5) = -30$",
+          "solution": "$5 = \\dfrac{k}{-3}$, $k = -15$; $y(0{,}5) = -15 : 0{,}5 = -30$.",
+          "common_mistake": "Разделить $0{,}5$ на $-15$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-5.4.1-01",
+          "difficulty": 1,
+          "skill_id": "5.4.1.s3",
+          "skill": "находить значения",
+          "statement": "Найдите значение функции $y = -\\dfrac{8}{x}$ при $x = 2$.",
+          "answer": "$-4$",
+          "solution": "$-8 : 2 = -4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.4.1.s3",
+            "distractors": [
+              {
+                "answer": "$4$",
+                "error_code": "5.4.1.sign",
+                "hint": "$-8 : 2 = -4$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-5.4.1-02",
+          "difficulty": 1,
+          "skill_id": "5.4.1.s1",
+          "skill": "распознавать гиперболу",
+          "statement": "Какая из функций задаёт обратную пропорциональность: $y = \\dfrac{x}{5}$, $y = \\dfrac{5}{x}$, $y = 5x - 1$?",
+          "answer": "$y = \\dfrac{5}{x}$",
+          "solution": "Вид $y = \\dfrac{k}{x}$ при $k = 5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.4.1.s1",
+            "distractors": [
+              {
+                "answer": "$y = \\dfrac{x}{5}$",
+                "error_code": "5.4.1.type",
+                "hint": "$\\dfrac{x}{5} = 0{,}2x$ — прямая пропорциональность."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-5.4.1-03",
+          "difficulty": 2,
+          "skill_id": "5.4.1.s2",
+          "skill": "определять знак k",
+          "statement": "На рисунке изображён график функции $y = \\dfrac{k}{x}$. Определите знак $k$.",
+          "answer": "$k > 0$",
+          "solution": "Ветви в I и III четвертях.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "3/x",
+                "label": "y=k/x"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.4.1.s2",
+            "distractors": [
+              {
+                "answer": "$k < 0$",
+                "error_code": "5.4.1.quadrants",
+                "hint": "Ветви в I и III четвертях — $k > 0$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-5.4.1-04",
+          "difficulty": 2,
+          "skill_id": "5.4.1.s4",
+          "skill": "сопоставлять график и формулу",
+          "statement": "Гипербола $y = \\dfrac{k}{x}$ проходит через точку $(-1;\\ 4)$ (см. рисунок). Запишите формулу функции.",
+          "answer": "$y = -\\dfrac{4}{x}$",
+          "solution": "$4 = \\dfrac{k}{-1}$, $k = -4$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "-4/x",
+                "label": "y=k/x"
+              },
+              {
+                "kind": "point",
+                "x": -1,
+                "y": 4,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.4.1.s4",
+            "distractors": [
+              {
+                "answer": "$y = \\dfrac{4}{x}$",
+                "error_code": "5.4.1.k",
+                "hint": "$k = x \\cdot y = -1 \\cdot 4 = -4$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-5.4.1-05",
+          "difficulty": 3,
+          "skill_id": "5.4.1.s3",
+          "skill": "находить значения",
+          "statement": "Для функции $y = \\dfrac{k}{x}$ известно, что $y(4) = -1{,}5$. Найдите $k$ и значение $x$, при котором $y = 12$.",
+          "answer": "$k = -6$; $x = -0{,}5$",
+          "solution": "$k = 4 \\cdot (-1{,}5) = -6$; $\\dfrac{-6}{x} = 12$, $x = -0{,}5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.4.1.s3",
+            "distractors": [
+              {
+                "answer": "$k = -6$; $x = -2$",
+                "error_code": "5.4.1.k",
+                "hint": "$\\dfrac{-6}{x} = 12 \\Rightarrow x = -0{,}5$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "5.4.2",
+      "title": "Графическое чтение и анализ",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "5.4.2.s1",
+          "title": "читать координаты точек"
+        },
+        {
+          "skill_id": "5.4.2.s2",
+          "title": "находить промежутки возрастания и убывания"
+        },
+        {
+          "skill_id": "5.4.2.s3",
+          "title": "находить нули функции"
+        },
+        {
+          "skill_id": "5.4.2.s4",
+          "title": "сравнивать значения по графику"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: читать координаты точек; находить промежутки возрастания и убывания; находить нули функции; сравнивать значения по графику.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: coords, zeros, monotone, compare, max.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Гипербола $y = k/x$ с $|k| \\le 12$; точки на графике с целыми координатами.",
+          "Графики для чтения — ломаные с вершинами в целых точках; нули и экстремумы — в целых точках."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "5.4.2.coords",
+          "description": "Перепутаны абсцисса и ордината."
+        },
+        {
+          "error_code": "5.4.2.zeros",
+          "description": "Нули функции перепутаны с пересечением $Oy$."
+        },
+        {
+          "error_code": "5.4.2.monotone",
+          "description": "Промежутки монотонности заданы по оси $y$ или наоборот."
+        },
+        {
+          "error_code": "5.4.2.compare",
+          "description": "Сравнение по абсциссам вместо ординат."
+        },
+        {
+          "error_code": "5.4.2.max",
+          "description": "Не учтены значения на концах отрезка."
+        }
+      ],
+      "prerequisites": [
+        "5.4.1"
+      ],
+      "examples": [
+        {
+          "id": "E-5.4.2-01",
+          "difficulty": 1,
+          "skill_id": "5.4.2.s1",
+          "skill": "читать координаты точек",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Найдите координаты самой верхней точки графика.",
+          "answer": "$(-1;\\ 4)$",
+          "solution": "Наибольшая ордината $4$ достигается при $x = -1$.",
+          "common_mistake": "Указать только ординату.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -3,
+                    0
+                  ],
+                  [
+                    -1,
+                    4
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    -2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-5.4.2-02",
+          "difficulty": 1,
+          "skill_id": "5.4.2.s3",
+          "skill": "находить нули функции",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Найдите нули функции.",
+          "answer": "$-3;\\ 1;\\ 3$",
+          "solution": "Абсциссы точек пересечения графика с осью $Ox$.",
+          "common_mistake": "Указать точки пересечения с осью $Oy$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -3,
+                    0
+                  ],
+                  [
+                    -1,
+                    4
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    -2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-5.4.2-03",
+          "difficulty": 2,
+          "skill_id": "5.4.2.s2",
+          "skill": "находить промежутки возрастания и убывания",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Укажите промежутки возрастания функции.",
+          "answer": "$[-4;\\ -1]$ и $[2;\\ 4]$",
+          "solution": "График идёт вверх (слева направо) на этих участках.",
+          "common_mistake": "Записать промежутки по оси $Oy$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -3,
+                    0
+                  ],
+                  [
+                    -1,
+                    4
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    -2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-5.4.2-04",
+          "difficulty": 2,
+          "skill_id": "5.4.2.s4",
+          "skill": "сравнивать значения по графику",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Сравните $f(-2)$ и $f(2)$.",
+          "answer": "$f(-2) > f(2)$",
+          "solution": "$f(-2) = 2$, $f(2) = -2$.",
+          "common_mistake": "Сравнить абсциссы вместо ординат.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -3,
+                    0
+                  ],
+                  [
+                    -1,
+                    4
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    -2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-5.4.2-05",
+          "difficulty": 3,
+          "skill_id": "5.4.2.s2",
+          "skill": "находить промежутки возрастания и убывания",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Найдите промежуток убывания функции и её наименьшее значение на этом промежутке.",
+          "answer": "$[-1;\\ 2]$; $-2$",
+          "solution": "Функция убывает от $x = -1$ до $x = 2$; наименьшее значение $f(2) = -2$.",
+          "common_mistake": "Указать наименьшее значение как $2$ (абсциссу).",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    -3,
+                    0
+                  ],
+                  [
+                    -1,
+                    4
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    -2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-5.4.2-01",
+          "difficulty": 1,
+          "skill_id": "5.4.2.s1",
+          "skill": "читать координаты точек",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Найдите координаты точки графика с наименьшей ординатой.",
+          "answer": "$(-3;\\ -3)$",
+          "solution": "Низшая точка графика.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              4
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -5,
+                    3
+                  ],
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    -2
+                  ],
+                  [
+                    5,
+                    2
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.4.2.s1",
+            "distractors": [
+              {
+                "answer": "$-3$",
+                "error_code": "5.4.2.coords",
+                "hint": "Нужны обе координаты."
+              }
+            ]
+          },
+          "answer_type": "point"
+        },
+        {
+          "id": "A-5.4.2-02",
+          "difficulty": 1,
+          "skill_id": "5.4.2.s3",
+          "skill": "находить нули функции",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Найдите нули функции.",
+          "answer": "$-4;\\ -1;\\ 2;\\ 4$",
+          "solution": "Точки пересечения с осью $Ox$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              4
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -5,
+                    3
+                  ],
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    -2
+                  ],
+                  [
+                    5,
+                    2
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.4.2.s3",
+            "distractors": [
+              {
+                "answer": "$-4;\\ 2$",
+                "error_code": "5.4.2.zeros",
+                "hint": "Есть ещё $-1$ и $4$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-5.4.2-03",
+          "difficulty": 2,
+          "skill_id": "5.4.2.s2",
+          "skill": "находить промежутки возрастания и убывания",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Укажите промежутки убывания.",
+          "answer": "$[-5;\\ -3]$ и $[0;\\ 3]$",
+          "solution": "График идёт вниз на этих участках.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              4
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -5,
+                    3
+                  ],
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    -2
+                  ],
+                  [
+                    5,
+                    2
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.4.2.s2",
+            "distractors": [
+              {
+                "answer": "$[-3;\\ 0]$ и $[3;\\ 5]$",
+                "error_code": "5.4.2.monotone",
+                "hint": "Это промежутки возрастания."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-5.4.2-04",
+          "difficulty": 2,
+          "skill_id": "5.4.2.s4",
+          "skill": "сравнивать значения по графику",
+          "statement": "На рисунке изображён график функции $y = f(x)$. Сравните $f(-2)$ и $f(1)$.",
+          "answer": "$f(1) > f(-2)$",
+          "solution": "$f(-2) = -1{,}5$, $f(1) = 1$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              4
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -5,
+                    3
+                  ],
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    -2
+                  ],
+                  [
+                    5,
+                    2
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.4.2.s4",
+            "distractors": [
+              {
+                "answer": "$f(-2) > f(1)$",
+                "error_code": "5.4.2.compare",
+                "hint": "$f(-2) = -1{,}5 < 1 = f(1)$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-5.4.2-05",
+          "difficulty": 3,
+          "skill_id": "5.4.2.s4",
+          "skill": "сравнивать значения по графику",
+          "statement": "На рисунке изображён график функции $y = f(x)$ на отрезке $[-5;\\ 5]$. Найдите наибольшее значение функции и значение $x$, при котором оно достигается.",
+          "answer": "$3$ при $x = -5$",
+          "solution": "Локальный максимум $f(0) = 2$ меньше значения на левом конце $f(-5) = 3$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              4
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -5,
+                    3
+                  ],
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    -2
+                  ],
+                  [
+                    5,
+                    2
+                  ]
+                ],
+                "label": "y=f(x)"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "5.4.2.s4",
+            "distractors": [
+              {
+                "answer": "$2$ при $x = 0$",
+                "error_code": "5.4.2.max",
+                "hint": "На левом конце $f(-5) = 3 > 2$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

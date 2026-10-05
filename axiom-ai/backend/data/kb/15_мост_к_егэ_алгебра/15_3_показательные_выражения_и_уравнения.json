@@ -1,0 +1,835 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "hard",
+  "section_id": "15",
+  "section": "Мост к ЕГЭ: алгебра",
+  "topic_id": "15.3",
+  "topic": "Показательные выражения и уравнения",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "15.1"
+  ],
+  "oge_kim_relevance": false,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 3,
+  "example_count": 15,
+  "assessment_task_count": 15,
+  "subtopics": [
+    {
+      "subtopic_id": "15.3.1",
+      "title": "Показательные преобразования",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "15.3.1.s1",
+          "title": "приводить к общему основанию"
+        },
+        {
+          "skill_id": "15.3.1.s2",
+          "title": "применять свойства степеней"
+        },
+        {
+          "skill_id": "15.3.1.s3",
+          "title": "выносить общий множитель"
+        },
+        {
+          "skill_id": "15.3.1.s4",
+          "title": "сравнивать показательные выражения"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: приводить к общему основанию; применять свойства степеней; выносить общий множитель; сравнивать показательные выражения.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: base, exp_rules, factor, compare.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Основания 2, 3, 5, 10 и их обратные; замена $t = a^x > 0$ с отбрасыванием $t \\le 0$.",
+          "В неравенствах фиксировать основание $< 1$ и смену знака."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "15.3.1.base",
+          "description": "Неверно представлено число как степень общего основания."
+        },
+        {
+          "error_code": "15.3.1.exp_rules",
+          "description": "Ошибка в свойствах степеней (сложение вместо умножения показателей и т.п.)."
+        },
+        {
+          "error_code": "15.3.1.factor",
+          "description": "Вынесен неверный общий множитель."
+        },
+        {
+          "error_code": "15.3.1.compare",
+          "description": "Сравнение показателей без учёта основания $< 1$."
+        }
+      ],
+      "prerequisites": [
+        "15.1.3"
+      ],
+      "examples": [
+        {
+          "id": "E-15.3.1-01",
+          "difficulty": 1,
+          "skill_id": "15.3.1.s1",
+          "skill": "приводить к общему основанию",
+          "statement": "Представьте $\\dfrac{1}{8}$ и $\\sqrt{2}$ в виде степеней числа $2$.",
+          "answer": "$2^{-3}$ и $2^{1/2}$",
+          "solution": "$8 = 2^3$; $\\sqrt2 = 2^{1/2}$.",
+          "common_mistake": "Записать $\\dfrac18 = 2^{-2}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-15.3.1-02",
+          "difficulty": 1,
+          "skill_id": "15.3.1.s2",
+          "skill": "применять свойства степеней",
+          "statement": "Упростите $\\dfrac{3^{x+2}}{3^{x}}$.",
+          "answer": "$9$",
+          "solution": "$3^{x + 2 - x} = 3^2$.",
+          "common_mistake": "Сократить $3$ и получить $x + 2 - x = 2$, но записать $2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.3.1-03",
+          "difficulty": 2,
+          "skill_id": "15.3.1.s3",
+          "skill": "выносить общий множитель",
+          "statement": "Упростите $2^{x+3} - 2^{x+1}$.",
+          "answer": "$6 \\cdot 2^x$",
+          "solution": "$2^x(8 - 2)$.",
+          "common_mistake": "Вычесть показатели.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-15.3.1-04",
+          "difficulty": 2,
+          "skill_id": "15.3.1.s4",
+          "skill": "сравнивать показательные выражения",
+          "statement": "Сравните $\\left(\\dfrac{1}{3}\\right)^{2}$ и $\\left(\\dfrac{1}{3}\\right)^{3}$.",
+          "answer": "$\\left(\\dfrac13\\right)^2 > \\left(\\dfrac13\\right)^3$",
+          "solution": "При основании $0 < a < 1$ функция убывает.",
+          "common_mistake": "Считать, что больший показатель даёт большее число.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-15.3.1-05",
+          "difficulty": 3,
+          "skill_id": "15.3.1.s3",
+          "skill": "выносить общий множитель",
+          "statement": "Упростите $\\dfrac{5^{2x} - 25}{5^{x} - 5}$ при $5^x \\ne 5$.",
+          "answer": "$5^x + 5$",
+          "solution": "Разность квадратов: $\\dfrac{(5^x - 5)(5^x + 5)}{5^x - 5}$.",
+          "common_mistake": "Сократить «$5^{2x}$ на $5^x$».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-15.3.1-01",
+          "difficulty": 1,
+          "skill_id": "15.3.1.s1",
+          "skill": "приводить к общему основанию",
+          "statement": "Представьте $27$ и $\\dfrac{1}{\\sqrt{3}}$ в виде степеней числа $3$.",
+          "answer": "$3^3$ и $3^{-1/2}$",
+          "solution": "$27 = 3^3$; $\\dfrac{1}{\\sqrt3} = 3^{-1/2}$.",
+          "diagnostic": {
+            "isolates": "15.3.1.s1",
+            "distractors": [
+              {
+                "answer": "$3^3$ и $3^{-2}$",
+                "error_code": "15.3.1.base",
+                "hint": "$\\sqrt3 = 3^{1/2}$, обратная величина — $3^{-1/2}$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-15.3.1-02",
+          "difficulty": 1,
+          "skill_id": "15.3.1.s2",
+          "skill": "применять свойства степеней",
+          "statement": "Упростите $4^{x} \\cdot 4^{2 - x}$.",
+          "answer": "$16$",
+          "solution": "$4^{x + 2 - x} = 4^2$.",
+          "diagnostic": {
+            "isolates": "15.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$4^{2x - x^2}$",
+                "error_code": "15.3.1.exp_rules",
+                "hint": "При умножении показатели складываются, а не перемножаются."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-15.3.1-03",
+          "difficulty": 2,
+          "skill_id": "15.3.1.s3",
+          "skill": "выносить общий множитель",
+          "statement": "Упростите $3^{x+1} + 3^{x} - 3^{x-1}$.",
+          "answer": "$\\dfrac{11}{3} \\cdot 3^{x}$",
+          "solution": "$3^{x-1}(9 + 3 - 1) = 11 \\cdot 3^{x-1}$.",
+          "diagnostic": {
+            "isolates": "15.3.1.s3",
+            "distractors": [
+              {
+                "answer": "$3^{x}$",
+                "error_code": "15.3.1.factor",
+                "hint": "Показатели не вычитаются: вынесите $3^{x-1}$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-15.3.1-04",
+          "difficulty": 2,
+          "skill_id": "15.3.1.s4",
+          "skill": "сравнивать показательные выражения",
+          "statement": "Сравните $0{,}5^{4}$ и $0{,}5^{6}$.",
+          "answer": "$0{,}5^4 > 0{,}5^6$",
+          "solution": "Основание меньше $1$.",
+          "diagnostic": {
+            "isolates": "15.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$0{,}5^4 < 0{,}5^6$",
+                "error_code": "15.3.1.compare",
+                "hint": "При $0 < a < 1$ большему показателю соответствует меньшее значение."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-15.3.1-05",
+          "difficulty": 3,
+          "skill_id": "15.3.1.s3",
+          "skill": "выносить общий множитель",
+          "statement": "Упростите $\\dfrac{4^{x} - 9}{2^{x} + 3}$.",
+          "answer": "$2^x - 3$",
+          "solution": "$4^x = (2^x)^2$; разность квадратов: $\\dfrac{(2^x - 3)(2^x + 3)}{2^x + 3}$.",
+          "diagnostic": {
+            "isolates": "15.3.1.s3",
+            "distractors": [
+              {
+                "answer": "$2^x - 9$",
+                "error_code": "15.3.1.exp_rules",
+                "hint": "$4^x - 9 = (2^x)^2 - 3^2 = (2^x - 3)(2^x + 3)$."
+              },
+              {
+                "answer": "$2^{x} - 3^{x}$",
+                "error_code": "15.3.1.base",
+                "hint": "$9$ — это $3^2$, а не $3^x$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "15.3.2",
+      "title": "Показательные уравнения",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "15.3.2.s1",
+          "title": "приводить к одному основанию"
+        },
+        {
+          "skill_id": "15.3.2.s2",
+          "title": "использовать замену переменной"
+        },
+        {
+          "skill_id": "15.3.2.s3",
+          "title": "решать однородные конструкции"
+        },
+        {
+          "skill_id": "15.3.2.s4",
+          "title": "проверять ограничения"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: приводить к одному основанию; использовать замену переменной; решать однородные конструкции; проверять ограничения.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: base, substitution, negative_t, homogeneous.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Основания 2, 3, 5, 10 и их обратные; замена $t = a^x > 0$ с отбрасыванием $t \\le 0$.",
+          "В неравенствах фиксировать основание $< 1$ и смену знака."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "15.3.2.base",
+          "description": "Не приведено к одному основанию."
+        },
+        {
+          "error_code": "15.3.2.substitution",
+          "description": "После замены не выполнен обратный переход."
+        },
+        {
+          "error_code": "15.3.2.negative_t",
+          "description": "Не отброшено отрицательное значение $t = a^x$."
+        },
+        {
+          "error_code": "15.3.2.homogeneous",
+          "description": "Однородное уравнение решено делением с потерей случая."
+        }
+      ],
+      "prerequisites": [
+        "15.3.1"
+      ],
+      "examples": [
+        {
+          "id": "E-15.3.2-01",
+          "difficulty": 1,
+          "skill_id": "15.3.2.s1",
+          "skill": "приводить к одному основанию",
+          "statement": "Решите уравнение $2^{x} = 32$.",
+          "answer": "$5$",
+          "solution": "$32 = 2^5$.",
+          "common_mistake": "Разделить $32$ на $2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.3.2-02",
+          "difficulty": 1,
+          "skill_id": "15.3.2.s1",
+          "skill": "приводить к одному основанию",
+          "statement": "Решите уравнение $3^{x - 1} = \\dfrac{1}{27}$.",
+          "answer": "$-2$",
+          "solution": "$x - 1 = -3$.",
+          "common_mistake": "Получить $x - 1 = 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.3.2-03",
+          "difficulty": 2,
+          "skill_id": "15.3.2.s2",
+          "skill": "использовать замену переменной",
+          "statement": "Решите уравнение $4^{x} - 3 \\cdot 2^{x} - 4 = 0$.",
+          "answer": "$2$",
+          "solution": "$t = 2^x > 0$: $t^2 - 3t - 4 = 0$, $t = 4$ ($t = -1$ не подходит); $2^x = 4$.",
+          "common_mistake": "Записать ответ $4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.3.2-04",
+          "difficulty": 2,
+          "skill_id": "15.3.2.s4",
+          "skill": "проверять ограничения",
+          "statement": "Решите уравнение $5^{2x} = 5^{x} \\cdot 25$.",
+          "answer": "$2$",
+          "solution": "$5^{2x} = 5^{x + 2} \\Rightarrow 2x = x + 2$.",
+          "common_mistake": "Приравнять $2x = x \\cdot 25$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.3.2-05",
+          "difficulty": 3,
+          "skill_id": "15.3.2.s3",
+          "skill": "решать однородные конструкции",
+          "statement": "Решите уравнение $4^{x} + 6^{x} = 2 \\cdot 9^{x}$.",
+          "answer": "$0$",
+          "solution": "Однородное уравнение; делим на $9^x > 0$: $\\left(\\dfrac23\\right)^{2x} + \\left(\\dfrac23\\right)^{x} - 2 = 0$. Замена $t = \\left(\\dfrac23\\right)^x > 0$: $t^2 + t - 2 = 0$, $t = 1$ ($t = -2$ не подходит); $\\left(\\dfrac23\\right)^x = 1 \\Rightarrow x = 0$.",
+          "common_mistake": "Не заметить однородность и пытаться привести к одному основанию.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-15.3.2-01",
+          "difficulty": 1,
+          "skill_id": "15.3.2.s1",
+          "skill": "приводить к одному основанию",
+          "statement": "Решите уравнение $5^{x} = 125$.",
+          "answer": "$3$",
+          "solution": "$125 = 5^3$.",
+          "diagnostic": {
+            "isolates": "15.3.2.s1",
+            "distractors": [
+              {
+                "answer": "$25$",
+                "error_code": "15.3.2.base",
+                "hint": "$5^x = 5^3 \\Rightarrow x = 3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-15.3.2-02",
+          "difficulty": 1,
+          "skill_id": "15.3.2.s1",
+          "skill": "приводить к одному основанию",
+          "statement": "Решите уравнение $2^{x + 3} = \\dfrac{1}{4}$.",
+          "answer": "$-5$",
+          "solution": "$x + 3 = -2$.",
+          "diagnostic": {
+            "isolates": "15.3.2.s1",
+            "distractors": [
+              {
+                "answer": "$-1$",
+                "error_code": "15.3.2.base",
+                "hint": "$\\dfrac14 = 2^{-2}$, значит $x + 3 = -2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-15.3.2-03",
+          "difficulty": 2,
+          "skill_id": "15.3.2.s2",
+          "skill": "использовать замену переменной",
+          "statement": "Решите уравнение $9^{x} - 4 \\cdot 3^{x} + 3 = 0$.",
+          "answer": "$0;\\ 1$",
+          "solution": "$t = 3^x$: $t^2 - 4t + 3 = 0$, $t = 1$ или $t = 3$.",
+          "diagnostic": {
+            "isolates": "15.3.2.s2",
+            "distractors": [
+              {
+                "answer": "$1;\\ 3$",
+                "error_code": "15.3.2.substitution",
+                "hint": "Это значения $t = 3^x$; $x = 0$ и $x = 1$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-15.3.2-04",
+          "difficulty": 2,
+          "skill_id": "15.3.2.s4",
+          "skill": "проверять ограничения",
+          "statement": "Решите уравнение $7^{x} + 7^{x + 1} = 56$.",
+          "answer": "$1$",
+          "solution": "$7^x(1 + 7) = 56 \\Rightarrow 7^x = 7$.",
+          "diagnostic": {
+            "isolates": "15.3.2.s4",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "15.3.2.base",
+                "hint": "$7^x \\cdot 8 = 56 \\Rightarrow 7^x = 7$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-15.3.2-05",
+          "difficulty": 3,
+          "skill_id": "15.3.2.s3",
+          "skill": "решать однородные конструкции",
+          "statement": "Решите уравнение $2 \\cdot 4^{x} - 5 \\cdot 2^{x} + 2 = 0$.",
+          "answer": "$-1;\\ 1$",
+          "solution": "$t = 2^x$: $2t^2 - 5t + 2 = 0$, $t = 2$ или $t = \\dfrac12$.",
+          "diagnostic": {
+            "isolates": "15.3.2.s3",
+            "distractors": [
+              {
+                "answer": "$1$",
+                "error_code": "15.3.2.substitution",
+                "hint": "$t = \\dfrac12$ даёт $x = -1$."
+              },
+              {
+                "answer": "$2;\\ \\dfrac{1}{2}$",
+                "error_code": "15.3.2.substitution",
+                "hint": "Вернитесь к $x$: $2^x = 2$, $2^x = 2^{-1}$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "15.3.3",
+      "title": "Показательные неравенства",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "15.3.3.s1",
+          "title": "учитывать монотонность показательной функции"
+        },
+        {
+          "skill_id": "15.3.3.s2",
+          "title": "приводить к одному основанию"
+        },
+        {
+          "skill_id": "15.3.3.s3",
+          "title": "использовать замену"
+        },
+        {
+          "skill_id": "15.3.3.s4",
+          "title": "решать комбинированные неравенства"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: учитывать монотонность показательной функции; приводить к одному основанию; использовать замену; решать комбинированные неравенства.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: monotone, base, substitution, positivity.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Основания 2, 3, 5, 10 и их обратные; замена $t = a^x > 0$ с отбрасыванием $t \\le 0$.",
+          "В неравенствах фиксировать основание $< 1$ и смену знака."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "15.3.3.monotone",
+          "description": "Знак не изменён при основании $0 < a < 1$."
+        },
+        {
+          "error_code": "15.3.3.base",
+          "description": "Не приведено к одному основанию."
+        },
+        {
+          "error_code": "15.3.3.substitution",
+          "description": "Ошибка при возврате от $t$ к $x$ в неравенстве."
+        },
+        {
+          "error_code": "15.3.3.positivity",
+          "description": "Не учтено, что $a^x > 0$ при отборе $t$."
+        }
+      ],
+      "prerequisites": [
+        "15.3.2"
+      ],
+      "examples": [
+        {
+          "id": "E-15.3.3-01",
+          "difficulty": 1,
+          "skill_id": "15.3.3.s1",
+          "skill": "учитывать монотонность показательной функции",
+          "statement": "Решите неравенство $2^{x} > 8$.",
+          "answer": "$(3;\\ +\\infty)$",
+          "solution": "Основание $> 1$: $x > 3$.",
+          "common_mistake": "Ответить $x < 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.3.3-02",
+          "difficulty": 1,
+          "skill_id": "15.3.3.s1",
+          "skill": "учитывать монотонность показательной функции",
+          "statement": "Решите неравенство $\\left(\\dfrac{1}{3}\\right)^{x} \\ge \\dfrac{1}{9}$.",
+          "answer": "$(-\\infty;\\ 2]$",
+          "solution": "Основание $< 1$, знак меняется: $x \\le 2$.",
+          "common_mistake": "Записать $x \\ge 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.3.3-03",
+          "difficulty": 2,
+          "skill_id": "15.3.3.s2",
+          "skill": "приводить к одному основанию",
+          "statement": "Решите неравенство $4^{x - 1} < 8$.",
+          "answer": "$(-\\infty;\\ 2{,}5)$",
+          "solution": "$2^{2x - 2} < 2^3 \\Rightarrow 2x - 2 < 3$.",
+          "common_mistake": "Сравнивать $x - 1 < 8$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.3.3-04",
+          "difficulty": 2,
+          "skill_id": "15.3.3.s3",
+          "skill": "использовать замену",
+          "statement": "Решите неравенство $9^{x} - 10 \\cdot 3^{x} + 9 \\le 0$.",
+          "answer": "$[0;\\ 2]$",
+          "solution": "$t = 3^x$: $t^2 - 10t + 9 \\le 0 \\Rightarrow 1 \\le t \\le 9 \\Rightarrow 0 \\le x \\le 2$.",
+          "common_mistake": "Записать $[1;\\ 9]$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.3.3-05",
+          "difficulty": 3,
+          "skill_id": "15.3.3.s4",
+          "skill": "решать комбинированные неравенства",
+          "statement": "Решите неравенство $2^{x} + 2^{x+1} + 2^{x+2} < 56$.",
+          "answer": "$(-\\infty;\\ 3)$",
+          "solution": "$2^x(1 + 2 + 4) < 56 \\Rightarrow 2^x < 8$.",
+          "common_mistake": "Сложить показатели.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-15.3.3-01",
+          "difficulty": 1,
+          "skill_id": "15.3.3.s1",
+          "skill": "учитывать монотонность показательной функции",
+          "statement": "Решите неравенство $5^{x} \\le 25$.",
+          "answer": "$(-\\infty;\\ 2]$",
+          "solution": "$x \\le 2$.",
+          "diagnostic": {
+            "isolates": "15.3.3.s1",
+            "distractors": [
+              {
+                "answer": "$[2;\\ +\\infty)$",
+                "error_code": "15.3.3.monotone",
+                "hint": "При основании $5 > 1$ знак сохраняется."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.3.3-02",
+          "difficulty": 1,
+          "skill_id": "15.3.3.s1",
+          "skill": "учитывать монотонность показательной функции",
+          "statement": "Решите неравенство $0{,}5^{x} < 4$.",
+          "answer": "$(-2;\\ +\\infty)$",
+          "solution": "$0{,}5^x < 0{,}5^{-2}$, основание $< 1$: $x > -2$.",
+          "diagnostic": {
+            "isolates": "15.3.3.s1",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ -2)$",
+                "error_code": "15.3.3.monotone",
+                "hint": "Основание $0{,}5 < 1$ — знак меняется."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.3.3-03",
+          "difficulty": 2,
+          "skill_id": "15.3.3.s2",
+          "skill": "приводить к одному основанию",
+          "statement": "Решите неравенство $27^{x} \\ge 3^{x + 4}$.",
+          "answer": "$[2;\\ +\\infty)$",
+          "solution": "$3^{3x} \\ge 3^{x + 4} \\Rightarrow 3x \\ge x + 4$.",
+          "diagnostic": {
+            "isolates": "15.3.3.s2",
+            "distractors": [
+              {
+                "answer": "$[4;\\ +\\infty)$",
+                "error_code": "15.3.3.base",
+                "hint": "$27^x = 3^{3x}$; сравниваем $3x$ и $x + 4$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.3.3-04",
+          "difficulty": 2,
+          "skill_id": "15.3.3.s3",
+          "skill": "использовать замену",
+          "statement": "Решите неравенство $4^{x} - 6 \\cdot 2^{x} + 8 > 0$.",
+          "answer": "$(-\\infty;\\ 1) \\cup (2;\\ +\\infty)$",
+          "solution": "$t = 2^x$: $(t - 2)(t - 4) > 0 \\Rightarrow t < 2$ или $t > 4$.",
+          "diagnostic": {
+            "isolates": "15.3.3.s3",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ 2) \\cup (4;\\ +\\infty)$",
+                "error_code": "15.3.3.substitution",
+                "hint": "$2^x < 2 \\Rightarrow x < 1$; $2^x > 4 \\Rightarrow x > 2$."
+              },
+              {
+                "answer": "$(1;\\ 2)$",
+                "error_code": "15.3.3.substitution",
+                "hint": "$(t-2)(t-4) > 0$ — вне корней."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.3.3-05",
+          "difficulty": 3,
+          "skill_id": "15.3.3.s4",
+          "skill": "решать комбинированные неравенства",
+          "statement": "Решите неравенство $3^{x+1} - 3^{x - 1} \\ge 24$.",
+          "answer": "$[2;\\ +\\infty)$",
+          "solution": "$3^{x-1}(9 - 1) \\ge 24 \\Rightarrow 3^{x-1} \\ge 3 \\Rightarrow x \\ge 2$.",
+          "diagnostic": {
+            "isolates": "15.3.3.s4",
+            "distractors": [
+              {
+                "answer": "$[1;\\ +\\infty)$",
+                "error_code": "15.3.3.base",
+                "hint": "$3^{x-1} \\ge 3^1 \\Rightarrow x - 1 \\ge 1$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

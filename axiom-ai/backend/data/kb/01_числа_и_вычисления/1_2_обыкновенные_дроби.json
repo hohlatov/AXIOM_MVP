@@ -1,0 +1,1968 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "1",
+  "section": "Числа и вычисления",
+  "topic_id": "1.2",
+  "topic": "Обыкновенные дроби",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "legacy_ok",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 6,
+  "example_count": 30,
+  "assessment_task_count": 42,
+  "subtopics": [
+    {
+      "subtopic_id": "1.2.1",
+      "title": "Понятие обыкновенной дроби. Правильные, неправильные дроби и смешанные числа",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "fraction_meaning",
+          "title": "Интерпретировать обыкновенную дробь как часть целого и результат деления"
+        },
+        {
+          "skill_id": "proper_improper",
+          "title": "Различать правильные и неправильные дроби"
+        },
+        {
+          "skill_id": "relative_to_one",
+          "title": "Определять положение дроби относительно 1"
+        },
+        {
+          "skill_id": "mixed_conversion",
+          "title": "Переводить неправильную дробь в смешанное число и обратно"
+        },
+        {
+          "skill_id": "fraction_parameter",
+          "title": "Работать с неизвестным числителем или знаменателем по условию"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Распознавание и одно прямое преобразование без громоздких вычислений",
+        "2": "Преобразование дробей и условия с неизвестным числителем или знаменателем",
+        "3": "Ограничения на натуральный параметр, интервалы и несколько связанных условий"
+      },
+      "generation_rules": {
+        "answer_types": [
+          "integer",
+          "fraction",
+          "mixed_number",
+          "list_of_integers"
+        ],
+        "require_reduced_answer": true,
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "allow_parameter_tasks": true,
+        "constraints": [
+          "Не генерировать задания уровня начальной школы вроде простого называния числителя и знаменателя",
+          "Если требуется список значений, границы должны быть однозначно заданы",
+          "Для mixed_number дробная часть должна быть правильной и несократимой",
+          "Каждое задание проверяет ровно один навык подтемы: Интерпретировать обыкновенную дробь как часть целого и результат деления; Различать правильные и неправильные дроби; Определять положение дроби относительно 1; Переводить неправильную дробь в смешанное число и обратно; Работать с неизвестным числителем или знаменателем по условию.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: proper, mixed, bounds, meaning.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
+          "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.2.1.proper",
+          "description": "Перепутаны правильная и неправильная дроби."
+        },
+        {
+          "error_code": "1.2.1.mixed",
+          "description": "Ошибка перевода смешанного числа."
+        },
+        {
+          "error_code": "1.2.1.bounds",
+          "description": "Неверные границы при переборе значений."
+        },
+        {
+          "error_code": "1.2.1.meaning",
+          "description": "Дробь истолкована неверно (часть и целое)."
+        }
+      ],
+      "prerequisites": [
+        "1.1.1",
+        "1.1.14"
+      ],
+      "examples": [
+        {
+          "id": "B-1.2.1-001",
+          "difficulty": 1,
+          "statement": "Знаменатель дроби равен 17, а числитель на 8 меньше знаменателя. Запиши эту дробь.",
+          "answer": "$\\frac{9}{17}$",
+          "solution": "Числитель равен $17 - 8 = 9$. Получаем дробь $\\frac{9}{17}$.",
+          "common_mistake": "Перепутать числитель и знаменатель.",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_parameter",
+          "skill": "Работать с неизвестным числителем или знаменателем по условию",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.1-005",
+          "difficulty": 1,
+          "statement": "Запиши число $2\\frac{3}{7}$ в виде неправильной дроби.",
+          "answer": "$\\frac{17}{7}$",
+          "solution": "$2\\frac{3}{7} = (2 \\cdot 7 + 3)/7 = \\frac{17}{7}$.",
+          "common_mistake": "При переводе смешанного числа забыть прибавить числитель.",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_conversion",
+          "skill": "Переводить неправильную дробь в смешанное число и обратно",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.1-010",
+          "difficulty": 2,
+          "statement": "Между какими соседними целыми числами находится дробь $\\frac{41}{9}$?",
+          "answer": "4 и 5",
+          "solution": "$\\frac{41}{9} = 4\\frac{5}{9}$, поэтому $4 < \\frac{41}{9} < 5$.",
+          "common_mistake": "Неверно определить целую часть дроби.",
+          "status": "legacy_latexified",
+          "skill_id": "relative_to_one",
+          "skill": "Определять положение дроби относительно 1",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "B-1.2.1-015",
+          "difficulty": 2,
+          "statement": "Запиши наименьшую неправильную дробь со знаменателем 13, которая больше 1.",
+          "answer": "$\\frac{14}{13}$",
+          "solution": "Чтобы дробь была больше 1, числитель должен быть больше 13. Наименьший подходящий числитель — 14.",
+          "common_mistake": "Выбрать $\\frac{13}{13}$, хотя эта дробь равна 1.",
+          "status": "legacy_latexified",
+          "skill_id": "proper_improper",
+          "skill": "Различать правильные и неправильные дроби",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.1-020",
+          "difficulty": 3,
+          "statement": "Дробь $\\frac{n}{12}$ является неправильной, но её целая часть при выделении смешанного числа равна 2. Какие натуральные значения может принимать n?",
+          "answer": "24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35",
+          "solution": "Целая часть равна 2, когда $2 \\le \\frac{n}{12} < 3$. Значит, $24 \\le n < 36$. Получаем n от 24 до 35.",
+          "common_mistake": "Включить $n = 36$, хотя $\\frac{36}{12} = 3$ и целая часть уже равна 3.",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_parameter",
+          "skill": "Работать с неизвестным числителем или знаменателем по условию",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.2.1-004",
+          "difficulty": 1,
+          "statement": "Какие из дробей $\\frac{3}{7}$, $\\frac{8}{5}$, $\\frac{9}{9}$, $\\frac{14}{11}$ меньше 1? Запиши их.",
+          "answer": "$\\frac{3}{7}$",
+          "solution": "Дробь меньше 1, если её числитель меньше знаменателя. Из списка это только $\\frac{3}{7}$.",
+          "skill": "Определять положение дроби относительно 1",
+          "status": "legacy_latexified",
+          "skill_id": "relative_to_one",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "relative_to_one",
+            "distractors": [
+              {
+                "answer": "$\\frac{3}{7}$; $\\frac{9}{9}$",
+                "error_code": "1.2.1.proper",
+                "hint": "$\\frac99 = 1$, не меньше $1$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.1-008",
+          "difficulty": 1,
+          "statement": "Запиши смешанное число $6\\frac{5}{9}$ в виде неправильной дроби.",
+          "answer": "$\\frac{59}{9}$",
+          "solution": "$6 \\cdot 9 + 5 = 59$, знаменатель остаётся 9.",
+          "skill": "Переводить неправильную дробь в смешанное число и обратно",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_conversion",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "mixed_conversion",
+            "distractors": [
+              {
+                "answer": "$\\frac{30}{9}$",
+                "error_code": "1.2.1.mixed",
+                "hint": "$6 \\cdot 9 + 5 = 59$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.1-012",
+          "difficulty": 2,
+          "statement": "При каких натуральных значениях n дробь $\\frac{n}{6}$ является правильной? Запиши все значения n.",
+          "answer": "1, 2, 3, 4, 5",
+          "solution": "Правильная дробь имеет числитель меньше знаменателя: $n < 6$. Для натурального n получаем 1, 2, 3, 4, 5.",
+          "skill": "Различать правильные и неправильные дроби",
+          "status": "legacy_latexified",
+          "skill_id": "proper_improper",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "proper_improper",
+            "distractors": [
+              {
+                "answer": "$1, 2, 3, 4, 5, 6$",
+                "error_code": "1.2.1.proper",
+                "hint": "$\\frac66 = 1$ — не правильная дробь."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-1.2.1-016",
+          "difficulty": 2,
+          "statement": "Запиши наибольшую правильную дробь со знаменателем 20.",
+          "answer": "$\\frac{19}{20}$",
+          "solution": "У правильной дроби числитель меньше знаменателя. Наибольший натуральный числитель меньше 20 — это 19.",
+          "skill": "Различать правильные и неправильные дроби",
+          "status": "legacy_latexified",
+          "skill_id": "proper_improper",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "proper_improper",
+            "distractors": [
+              {
+                "answer": "$\\frac{20}{20}$",
+                "error_code": "1.2.1.proper",
+                "hint": "Правильная дробь меньше $1$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.1-019",
+          "difficulty": 3,
+          "statement": "Найди натуральное n, если $3 < \\frac{n}{5} < 4$.",
+          "answer": "16, 17, 18, 19",
+          "solution": "Умножаем все части неравенства на 5: $15 < n < 20$. Натуральные значения: 16, 17, 18, 19.",
+          "skill": "Работать с неизвестным числителем или знаменателем по условию",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_parameter",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "fraction_parameter",
+            "distractors": [
+              {
+                "answer": "$15, 16, \\dots, 20$",
+                "error_code": "1.2.1.bounds",
+                "hint": "Неравенства строгие: $15$ и $20$ не подходят."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-1.2.1-X01",
+          "difficulty": 1,
+          "skill_id": "fraction_meaning",
+          "skill": "Интерпретировать обыкновенную дробь как часть целого и результат деления",
+          "statement": "Пирог разрезали на $8$ равных кусков и съели $3$. Какая часть пирога съедена?",
+          "answer": "$\\dfrac{3}{8}$",
+          "solution": "Три части из восьми.",
+          "diagnostic": {
+            "isolates": "fraction_meaning",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{8}{3}$",
+                "error_code": "1.2.1.meaning",
+                "hint": "Числитель — взятые части, знаменатель — все части."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "legacy_ok",
+      "skill_coverage": {
+        "covered": 5,
+        "total": 5,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.2.2",
+      "title": "Основное свойство дроби. Сокращение и сравнение дробей",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "equivalent_fractions",
+          "title": "Использовать основное свойство дроби"
+        },
+        {
+          "skill_id": "fraction_reduction",
+          "title": "Сокращать дроби до несократимого вида"
+        },
+        {
+          "skill_id": "common_denominator",
+          "title": "Приводить дроби к общему или заданному знаменателю"
+        },
+        {
+          "skill_id": "fraction_comparison",
+          "title": "Сравнивать и упорядочивать обыкновенные дроби"
+        },
+        {
+          "skill_id": "missing_component",
+          "title": "Находить неизвестный числитель или знаменатель в равных дробях"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое сокращение или эквивалентное преобразование",
+        "2": "Сравнение разных дробей, НОД/НОК и поиск неизвестного компонента",
+        "3": "Параметры, восстановление преобразования и сравнение нескольких дробей"
+      },
+      "generation_rules": {
+        "answer_types": [
+          "integer",
+          "fraction",
+          "comparison_sign",
+          "ordered_fractions"
+        ],
+        "require_reduced_answer": true,
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "constraints": [
+          "Не использовать только дроби с одинаковыми знаменателями на difficulty 2–3",
+          "На difficulty 2–3 требовать осмысленного применения НОД, НОК или основного свойства дроби",
+          "Не создавать чрезмерно большие числа, если они не проверяют отдельный навык",
+          "Каждое задание проверяет ровно один навык подтемы: Использовать основное свойство дроби; Сокращать дроби до несократимого вида; Приводить дроби к общему или заданному знаменателю; Сравнивать и упорядочивать обыкновенные дроби; Находить неизвестный числитель или знаменатель в равных дробях.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: reduce, denominator, compare, proportion.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
+          "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.2.2.reduce",
+          "description": "Дробь сокращена не до конца или неверно."
+        },
+        {
+          "error_code": "1.2.2.denominator",
+          "description": "Ошибка при приведении к знаменателю (множитель применён не к обоим членам)."
+        },
+        {
+          "error_code": "1.2.2.compare",
+          "description": "Сравнение без общего знаменателя."
+        },
+        {
+          "error_code": "1.2.2.proportion",
+          "description": "Неверно найден член равных дробей."
+        }
+      ],
+      "prerequisites": [
+        "1.2.1",
+        "1.1.12",
+        "1.1.13"
+      ],
+      "examples": [
+        {
+          "id": "B-1.2.2-001",
+          "difficulty": 1,
+          "statement": "Сократи дробь $\\frac{42}{56}$ до несократимого вида.",
+          "answer": "$\\frac{3}{4}$",
+          "solution": "НОД(42,56)=14. Делим числитель и знаменатель на 14: $\\frac{42}{56}=\\frac{3}{4}$.",
+          "common_mistake": "Нарушить основное свойство дроби или неверно привести дроби к общему знаменателю.",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_reduction",
+          "skill": "Сокращать дроби до несократимого вида",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.2-005",
+          "difficulty": 2,
+          "statement": "Приведи дробь $\\frac{14}{21}$ к числителю 10.",
+          "answer": "$\\frac{10}{15}$",
+          "solution": "$\\frac{14}{21}=\\frac{2}{3}$. Чтобы получить числитель 10, умножаем $\\frac{2}{3}$ на $\\frac{5}{5}$ и получаем $\\frac{10}{15}$.",
+          "common_mistake": "Нарушить основное свойство дроби или неверно привести дроби к общему знаменателю.",
+          "status": "legacy_latexified",
+          "skill_id": "equivalent_fractions",
+          "skill": "Использовать основное свойство дроби",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.2-010",
+          "difficulty": 2,
+          "statement": "Дробь $\\frac{36}{48}$ сократили до вида $\\frac{3}{n}$. Найди n.",
+          "answer": "4",
+          "solution": "$\\frac{36}{48}$ сокращается на 12: $\\frac{36}{48}=\\frac{3}{4}$. Значит, $n=4$.",
+          "common_mistake": "Нарушить основное свойство дроби или неверно привести дроби к общему знаменателю.",
+          "status": "legacy_latexified",
+          "skill_id": "missing_component",
+          "skill": "Находить неизвестный числитель или знаменатель в равных дробях",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.2-015",
+          "difficulty": 2,
+          "statement": "Между какими соседними целыми числами находится дробь $\\frac{17}{5}$?",
+          "answer": "3 и 4",
+          "solution": "$\\frac{17}{5}=3\\frac{2}{5}$, поэтому $3<\\frac{17}{5}<4$.",
+          "common_mistake": "Нарушить основное свойство дроби или неверно привести дроби к общему знаменателю.",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_comparison",
+          "skill": "Сравнивать и упорядочивать обыкновенные дроби",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "B-1.2.2-020",
+          "difficulty": 3,
+          "statement": "Найди сумму числителя и знаменателя несократимой дроби, равной $\\frac{168}{252}$.",
+          "answer": "5",
+          "solution": "НОД(168,252)=84. Получаем $\\frac{168}{252}=\\frac{2}{3}$. Сумма числителя и знаменателя: $2+3=5$.",
+          "common_mistake": "Нарушить основное свойство дроби или неверно привести дроби к общему знаменателю.",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_reduction",
+          "skill": "Сокращать дроби до несократимого вида",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.2.2-004",
+          "difficulty": 1,
+          "statement": "Приведи дробь $\\frac{11}{15}$ к знаменателю 90.",
+          "answer": "$\\frac{66}{90}$",
+          "solution": "$15 \\cdot 6=90$, поэтому числитель также умножаем на 6: $11 \\cdot 6=66$.",
+          "skill": "Приводить дроби к общему или заданному знаменателю",
+          "status": "legacy_latexified",
+          "skill_id": "common_denominator",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "common_denominator",
+            "distractors": [
+              {
+                "answer": "$\\frac{11}{90}$",
+                "error_code": "1.2.2.denominator",
+                "hint": "Числитель тоже умножается на $6$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.2-008",
+          "difficulty": 2,
+          "statement": "Найди x, если $\\frac{x}{28} = \\frac{15}{21}$.",
+          "answer": "20",
+          "solution": "$\\frac{15}{21}=\\frac{5}{7}$. Тогда $\\frac{x}{28}=\\frac{5}{7}$. Поскольку $7 \\cdot 4=28$, $x=5 \\cdot 4=20$.",
+          "skill": "Находить неизвестный числитель или знаменатель в равных дробях",
+          "status": "legacy_latexified",
+          "skill_id": "missing_component",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "missing_component",
+            "distractors": [
+              {
+                "answer": "$28$",
+                "error_code": "1.2.2.proportion",
+                "hint": "$\\frac{15}{21} = \\frac57$, значит $x = 5 \\cdot 4 = 20$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.2-012",
+          "difficulty": 2,
+          "statement": "Расположи дроби $\\frac{5}{6}$, $\\frac{7}{9}$ и $\\frac{3}{4}$ в порядке возрастания.",
+          "answer": "$\\frac{3}{4}$; $\\frac{7}{9}$; $\\frac{5}{6}$",
+          "solution": "Общий знаменатель 36: $\\frac{3}{4}=\\frac{27}{36}$, $\\frac{7}{9}=\\frac{28}{36}$, $\\frac{5}{6}=\\frac{30}{36}$.",
+          "skill": "Сравнивать и упорядочивать обыкновенные дроби",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_comparison",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "fraction_comparison",
+            "distractors": [
+              {
+                "answer": "$\\frac{7}{9}; \\frac{3}{4}; \\frac{5}{6}$",
+                "error_code": "1.2.2.compare",
+                "hint": "Приведите к $36$: $\\frac{27}{36} < \\frac{28}{36} < \\frac{30}{36}$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-1.2.2-016",
+          "difficulty": 3,
+          "statement": "Найди натуральное число n, если $\\frac{3}{5} < \\frac{n}{10} < \\frac{4}{5}$.",
+          "answer": "7",
+          "solution": "Приведём крайние дроби к знаменателю 10: $\\frac{6}{10}<\\frac{n}{10}<\\frac{8}{10}$. Единственное натуральное n — 7.",
+          "skill": "Сравнивать и упорядочивать обыкновенные дроби",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_comparison",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "fraction_comparison",
+            "distractors": [
+              {
+                "answer": "$6$",
+                "error_code": "1.2.2.compare",
+                "hint": "$\\frac{6}{10} = \\frac35$ — не строго больше."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.2-019",
+          "difficulty": 3,
+          "statement": "Дробь $\\frac{84}{n}$ после сокращения на 12 стала равна $\\frac{7}{5}$. Найди n.",
+          "answer": "60",
+          "solution": "$84:12=7$. Значит, $n:12=5$, откуда $n=60$.",
+          "skill": "Использовать основное свойство дроби",
+          "status": "legacy_latexified",
+          "skill_id": "equivalent_fractions",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "equivalent_fractions",
+            "distractors": [
+              {
+                "answer": "$5$",
+                "error_code": "1.2.2.reduce",
+                "hint": "$n = 5 \\cdot 12 = 60$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.2-X01",
+          "difficulty": 1,
+          "skill_id": "fraction_reduction",
+          "skill": "Сокращать дроби до несократимого вида",
+          "statement": "Сократите дробь $\\dfrac{45}{60}$.",
+          "answer": "$\\dfrac{3}{4}$",
+          "solution": "Делим на НОД $15$.",
+          "diagnostic": {
+            "isolates": "fraction_reduction",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{9}{12}$",
+                "error_code": "1.2.2.reduce",
+                "hint": "Сокращено не до конца: ещё на $3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "legacy_ok",
+      "skill_coverage": {
+        "covered": 5,
+        "total": 5,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.2.3",
+      "title": "Сложение и вычитание обыкновенных дробей",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "same_denominator",
+          "title": "Складывать и вычитать дроби с одинаковыми знаменателями"
+        },
+        {
+          "skill_id": "different_denominators",
+          "title": "Складывать и вычитать дроби с разными знаменателями"
+        },
+        {
+          "skill_id": "three_terms",
+          "title": "Вычислять суммы и разности из трёх и более дробей"
+        },
+        {
+          "skill_id": "parentheses",
+          "title": "Выполнять сложение и вычитание дробей со скобками"
+        },
+        {
+          "skill_id": "fraction_equations",
+          "title": "Решать простые уравнения со сложением и вычитанием дробей"
+        },
+        {
+          "skill_id": "fraction_remainder",
+          "title": "Находить оставшуюся часть целого"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Одно действие, одинаковые или кратные знаменатели",
+        "2": "Разные знаменатели, сокращение результата, скобки или простое уравнение",
+        "3": "Несколько действий, несколько знаменателей и ОГЭ-подобное составное выражение"
+      },
+      "generation_rules": {
+        "answer_types": [
+          "fraction",
+          "mixed_number"
+        ],
+        "require_reduced_answer": true,
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "constraints": [
+          "Соблюдать порядок действий и корректно раскрывать смысл скобок",
+          "На difficulty 2–3 использовать разные знаменатели",
+          "Итоговый ответ приводить к несократимому виду",
+          "Каждое задание проверяет ровно один навык подтемы: Складывать и вычитать дроби с одинаковыми знаменателями; Складывать и вычитать дроби с разными знаменателями; Вычислять суммы и разности из трёх и более дробей; Выполнять сложение и вычитание дробей со скобками; Решать простые уравнения со сложением и вычитанием дробей; Находить оставшуюся часть целого.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: denominators, common, parentheses, reduce, remainder.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
+          "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.2.3.denominators",
+          "description": "Сложены/вычтены знаменатели."
+        },
+        {
+          "error_code": "1.2.3.common",
+          "description": "Неверный общий знаменатель."
+        },
+        {
+          "error_code": "1.2.3.parentheses",
+          "description": "Ошибка при раскрытии скобок с минусом."
+        },
+        {
+          "error_code": "1.2.3.reduce",
+          "description": "Ответ не сокращён."
+        },
+        {
+          "error_code": "1.2.3.remainder",
+          "description": "Не найдена оставшаяся часть целого."
+        }
+      ],
+      "prerequisites": [
+        "1.2.1",
+        "1.2.2"
+      ],
+      "examples": [
+        {
+          "id": "B-1.2.3-001",
+          "difficulty": 1,
+          "statement": "Вычисли $\\frac{5}{13} + \\frac{3}{13}$.",
+          "answer": "$\\frac{8}{13}$",
+          "solution": "Знаменатели одинаковые, поэтому складываем числители: $(5 + 3)/13 = \\frac{8}{13}$.",
+          "common_mistake": "Сложить знаменатели вместе с числителями.",
+          "status": "legacy_latexified",
+          "skill_id": "same_denominator",
+          "skill": "Складывать и вычитать дроби с одинаковыми знаменателями",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.3-005",
+          "difficulty": 2,
+          "statement": "Вычисли $\\frac{5}{6} + \\frac{7}{15}$.",
+          "answer": "$\\frac{13}{10}$",
+          "solution": "НОК(6,15)=30. $\\frac{5}{6}=\\frac{25}{30}$, $\\frac{7}{15}=\\frac{14}{30}$. Сумма равна $\\frac{39}{30}=\\frac{13}{10}$.",
+          "common_mistake": "В качестве общего знаменателя неверно выбрать сумму знаменателей.",
+          "status": "legacy_latexified",
+          "skill_id": "different_denominators",
+          "skill": "Складывать и вычитать дроби с разными знаменателями",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.3-010",
+          "difficulty": 2,
+          "statement": "Вычисли $\\frac{7}{8} - \\frac{1}{6} + \\frac{1}{12}$.",
+          "answer": "$\\frac{19}{24}$",
+          "solution": "Общий знаменатель 24: $\\frac{7}{8}=\\frac{21}{24}$, $\\frac{1}{6}=\\frac{4}{24}$, $\\frac{1}{12}=\\frac{2}{24}$. Получаем $\\frac{21}{24}\\frac{-4}{24}+\\frac{2}{24}=\\frac{19}{24}$.",
+          "common_mistake": "Потерять знак одного из слагаемых при приведении к общему знаменателю.",
+          "status": "legacy_latexified",
+          "skill_id": "three_terms",
+          "skill": "Вычислять суммы и разности из трёх и более дробей",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.3-015",
+          "difficulty": 2,
+          "statement": "Отрезок разделили на три части. Первая составляет $\\frac{1}{4}$ всего отрезка, вторая — $\\frac{2}{5}$. Какую часть всего отрезка составляет третья часть?",
+          "answer": "$\\frac{7}{20}$",
+          "solution": "Весь отрезок — 1. Первые две части составляют $\\frac{1}{4}+\\frac{2}{5}=\\frac{5}{20}+\\frac{8}{20}=\\frac{13}{20}$. Третья часть: $1\\frac{-13}{20}=\\frac{7}{20}$.",
+          "common_mistake": "Найти сумму известных частей вместо оставшейся части.",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_remainder",
+          "skill": "Находить оставшуюся часть целого",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.3-020",
+          "difficulty": 3,
+          "statement": "Вычисли $\\frac{5}{6} - (\\frac{7}{15} - \\frac{1}{4}) + \\frac{1}{10}$.",
+          "answer": "$\\frac{43}{60}$",
+          "solution": "В скобках: $\\frac{7}{15}\\frac{-1}{4}=\\frac{28}{60}\\frac{-15}{60}=\\frac{13}{60}$. $\\frac{5}{6}=\\frac{50}{60}$, $\\frac{1}{10}=\\frac{6}{60}$. Получаем $\\frac{50}{60}\\frac{-13}{60}+\\frac{6}{60}=\\frac{43}{60}$.",
+          "common_mistake": "Ошибиться со знаком перед скобками или не привести все дроби к общему знаменателю.",
+          "status": "legacy_latexified",
+          "skill_id": "parentheses",
+          "skill": "Выполнять сложение и вычитание дробей со скобками",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.2.3-004",
+          "difficulty": 1,
+          "statement": "Вычисли $\\frac{7}{10} - \\frac{1}{5}$.",
+          "answer": "$\\frac{1}{2}$",
+          "solution": "$\\frac{1}{5} = \\frac{2}{10}$. Тогда $\\frac{7}{10} - \\frac{2}{10} = \\frac{5}{10} = \\frac{1}{2}$.",
+          "skill": "Складывать и вычитать дроби с разными знаменателями",
+          "status": "legacy_latexified",
+          "skill_id": "different_denominators",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "different_denominators",
+            "distractors": [
+              {
+                "answer": "$\\frac{6}{5}$",
+                "error_code": "1.2.3.denominators",
+                "hint": "Приведите к знаменателю $10$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.3-008",
+          "difficulty": 2,
+          "statement": "Вычисли $\\frac{13}{14} - \\frac{3}{8}$.",
+          "answer": "$\\frac{31}{56}$",
+          "solution": "НОК(14,8)=56. $\\frac{13}{14}=\\frac{52}{56}$, $\\frac{3}{8}=\\frac{21}{56}$. Получаем $\\frac{31}{56}$.",
+          "skill": "Складывать и вычитать дроби с разными знаменателями",
+          "status": "legacy_latexified",
+          "skill_id": "different_denominators",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "different_denominators",
+            "distractors": [
+              {
+                "answer": "$\\frac{10}{6}$",
+                "error_code": "1.2.3.denominators",
+                "hint": "Общий знаменатель $56$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.3-012",
+          "difficulty": 2,
+          "statement": "Найди значение выражения $\\frac{3}{5} + (\\frac{7}{10} - \\frac{1}{4})$.",
+          "answer": "$\\frac{21}{20}$",
+          "solution": "В скобках: $\\frac{7}{10}\\frac{-1}{4}=\\frac{14}{20}\\frac{-5}{20}=\\frac{9}{20}$. $\\frac{3}{5}=\\frac{12}{20}$. Сумма равна $\\frac{21}{20}$.",
+          "skill": "Выполнять сложение и вычитание дробей со скобками",
+          "status": "legacy_latexified",
+          "skill_id": "parentheses",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "parentheses",
+            "distractors": [
+              {
+                "answer": "$\\frac{1}{20}$",
+                "error_code": "1.2.3.parentheses",
+                "hint": "В скобках $\\frac{9}{20}$; прибавляем $\\frac{12}{20}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.3-016",
+          "difficulty": 2,
+          "statement": "В первый день выполнили $\\frac{3}{10}$ всей работы, а во второй — $\\frac{5}{12}$ всей работы. Какую часть работы выполнили за два дня?",
+          "answer": "$\\frac{43}{60}$",
+          "solution": "$\\frac{3}{10}+\\frac{5}{12}=\\frac{18}{60}+\\frac{25}{60}=\\frac{43}{60}$.",
+          "skill": "Вычислять суммы и разности из трёх и более дробей",
+          "status": "legacy_latexified",
+          "skill_id": "three_terms",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "three_terms",
+            "distractors": [
+              {
+                "answer": "$\\frac{8}{22}$",
+                "error_code": "1.2.3.denominators",
+                "hint": "Общий знаменатель $60$: $\\frac{18}{60} + \\frac{25}{60}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.3-019",
+          "difficulty": 3,
+          "statement": "Найди значение выражения $(\\frac{7}{9} - \\frac{5}{12}) + (\\frac{3}{8} - \\frac{1}{6})$.",
+          "answer": "$\\frac{41}{72}$",
+          "solution": "$\\frac{7}{9}\\frac{-5}{12}=\\frac{28}{36}\\frac{-15}{36}=\\frac{13}{36}$. $\\frac{3}{8}\\frac{-1}{6}=\\frac{9}{24}\\frac{-4}{24}=\\frac{5}{24}$. Общий знаменатель 72: $\\frac{26}{72}+\\frac{15}{72}=\\frac{41}{72}$.",
+          "skill": "Выполнять сложение и вычитание дробей со скобками",
+          "status": "legacy_latexified",
+          "skill_id": "parentheses",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "parentheses",
+            "distractors": [
+              {
+                "answer": "$\\frac{2}{3}$",
+                "error_code": "1.2.3.common",
+                "hint": "Первая скобка $\\frac{13}{36}$, вторая $\\frac{5}{24}$; сумма $\\frac{41}{72}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.3-X01",
+          "difficulty": 1,
+          "skill_id": "same_denominator",
+          "skill": "Складывать и вычитать дроби с одинаковыми знаменателями",
+          "statement": "Вычислите $\\dfrac{11}{15} - \\dfrac{4}{15}$.",
+          "answer": "$\\dfrac{7}{15}$",
+          "solution": "Одинаковые знаменатели.",
+          "diagnostic": {
+            "isolates": "same_denominator",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{7}{0}$",
+                "error_code": "1.2.3.denominators",
+                "hint": "Знаменатель сохраняется."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.3-X02",
+          "difficulty": 2,
+          "skill_id": "fraction_equations",
+          "skill": "Решать простые уравнения со сложением и вычитанием дробей",
+          "statement": "Решите уравнение $x + \\dfrac{3}{8} = \\dfrac{5}{6}$.",
+          "answer": "$\\dfrac{11}{24}$",
+          "solution": "$\\frac{20}{24} - \\frac{9}{24}$.",
+          "diagnostic": {
+            "isolates": "fraction_equations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2}{2}$",
+                "error_code": "1.2.3.denominators",
+                "hint": "Приведите к знаменателю $24$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.3-X03",
+          "difficulty": 2,
+          "skill_id": "fraction_remainder",
+          "skill": "Находить оставшуюся часть целого",
+          "statement": "Из бака израсходовали $\\dfrac{5}{12}$ воды. Какая часть воды осталась?",
+          "answer": "$\\dfrac{7}{12}$",
+          "solution": "$1 - \\frac{5}{12}$.",
+          "diagnostic": {
+            "isolates": "fraction_remainder",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{5}{12}$",
+                "error_code": "1.2.3.remainder",
+                "hint": "Осталось — дополнение до целого."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "legacy_ok",
+      "skill_coverage": {
+        "covered": 6,
+        "total": 6,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.2.4",
+      "title": "Умножение и деление обыкновенных дробей",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "fraction_multiplication",
+          "title": "Умножать обыкновенные дроби"
+        },
+        {
+          "skill_id": "cross_cancellation",
+          "title": "Сокращать множители до умножения"
+        },
+        {
+          "skill_id": "fraction_division",
+          "title": "Делить дроби с использованием обратной дроби"
+        },
+        {
+          "skill_id": "integer_operations",
+          "title": "Умножать и делить дроби и целые числа"
+        },
+        {
+          "skill_id": "fraction_of_number",
+          "title": "Находить дробь от числа"
+        },
+        {
+          "skill_id": "number_by_fraction",
+          "title": "Находить число по известной его дроби"
+        },
+        {
+          "skill_id": "mul_div_equations",
+          "title": "Решать простые уравнения с умножением и делением дробей"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Одно умножение или деление с небольшими числами",
+        "2": "Предварительное сокращение, целые числа, уравнения и прикладные задачи",
+        "3": "Несколько операций, дробь от дроби и составные выражения"
+      },
+      "generation_rules": {
+        "answer_types": [
+          "integer",
+          "fraction",
+          "mixed_number"
+        ],
+        "require_reduced_answer": true,
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "constraints": [
+          "При делении явно проверять использование обратной второй дроби",
+          "Предпочитать числа, позволяющие разумное сокращение",
+          "Не допускать деления на ноль",
+          "Каждое задание проверяет ровно один навык подтемы: Умножать обыкновенные дроби; Сокращать множители до умножения; Делить дроби с использованием обратной дроби; Умножать и делить дроби и целые числа; Находить дробь от числа; Находить число по известной его дроби; Решать простые уравнения с умножением и делением дробей.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: invert, cancel, of_number, integer.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
+          "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.2.4.invert",
+          "description": "Деление без переворота второй дроби."
+        },
+        {
+          "error_code": "1.2.4.cancel",
+          "description": "Ошибка при сокращении."
+        },
+        {
+          "error_code": "1.2.4.of_number",
+          "description": "«Дробь от числа» и «число по дроби» перепутаны."
+        },
+        {
+          "error_code": "1.2.4.integer",
+          "description": "Целое число не представлено как дробь."
+        }
+      ],
+      "prerequisites": [
+        "1.2.1",
+        "1.2.2"
+      ],
+      "examples": [
+        {
+          "id": "B-1.2.4-001",
+          "difficulty": 1,
+          "statement": "Вычисли $\\frac{3}{7} \\cdot \\frac{5}{8}$.",
+          "answer": "$\\frac{15}{56}$",
+          "solution": "Перемножаем числители и знаменатели: $3 \\cdot 5/(7 \\cdot 8)=\\frac{15}{56}$.",
+          "common_mistake": "Сложить числители или знаменатели вместо умножения.",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_multiplication",
+          "skill": "Умножать обыкновенные дроби",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.4-005",
+          "difficulty": 1,
+          "statement": "Вычисли $\\frac{7}{15} : \\frac{14}{25}$.",
+          "answer": "$\\frac{5}{6}$",
+          "solution": "$\\frac{7}{15} \\cdot \\frac{25}{14}$. Сокращаем 7 и 14, 25 и 15: получаем $\\frac{1}{3} \\cdot \\frac{5}{2}=\\frac{5}{6}$.",
+          "common_mistake": "Перевернуть первую дробь вместо второй.",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_division",
+          "skill": "Делить дроби с использованием обратной дроби",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.4-010",
+          "difficulty": 2,
+          "statement": "Вычисли $\\frac{9}{10} : \\frac{3}{5} \\cdot \\frac{4}{7}$.",
+          "answer": "$\\frac{6}{7}$",
+          "solution": "Действия умножения и деления выполняем слева направо: $\\frac{9}{10}:\\frac{3}{5}=\\frac{9}{10} \\cdot \\frac{5}{3}=\\frac{3}{2}$. Затем $\\frac{3}{2} \\cdot \\frac{4}{7}=\\frac{6}{7}$.",
+          "common_mistake": "Выполнить умножение раньше деления, нарушив порядок действий.",
+          "status": "legacy_latexified",
+          "skill_id": "cross_cancellation",
+          "skill": "Сокращать множители до умножения",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.4-015",
+          "difficulty": 2,
+          "statement": "Найди $\\frac{7}{12}$ от числа 48.",
+          "answer": "28",
+          "solution": "Чтобы найти $\\frac{7}{12}$ от 48, умножаем 48 на $\\frac{7}{12}$: $48 \\cdot \\frac{7}{12}=4 \\cdot 7=28$.",
+          "common_mistake": "Разделить 48 на 7 и умножить на 12.",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_of_number",
+          "skill": "Находить дробь от числа",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.4-020",
+          "difficulty": 3,
+          "statement": "Вычисли $(\\frac{7}{12} \\cdot \\frac{18}{35}) : (\\frac{9}{14} \\cdot \\frac{4}{15})$.",
+          "answer": "$\\frac{7}{4}$",
+          "solution": "Первая скобка: $\\frac{7}{12} \\cdot \\frac{18}{35}=\\frac{3}{10}$. Вторая: $\\frac{9}{14} \\cdot \\frac{4}{15}=\\frac{6}{35}$. Затем $\\frac{3}{10}:\\frac{6}{35}=\\frac{3}{10} \\cdot \\frac{35}{6}=\\frac{7}{4}$.",
+          "common_mistake": "Неверно сократить множители или перевернуть не ту дробь при финальном делении.",
+          "status": "legacy_latexified",
+          "skill_id": "cross_cancellation",
+          "skill": "Сокращать множители до умножения",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.2.4-004",
+          "difficulty": 1,
+          "statement": "Вычисли $\\frac{5}{6} : \\frac{2}{9}$.",
+          "answer": "$\\frac{15}{4}$",
+          "solution": "Деление на дробь заменяем умножением на обратную: $\\frac{5}{6} \\cdot \\frac{9}{2}=\\frac{45}{12}=\\frac{15}{4}$.",
+          "skill": "Делить дроби с использованием обратной дроби",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_division",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "fraction_division",
+            "distractors": [
+              {
+                "answer": "$\\frac{5}{27}$",
+                "error_code": "1.2.4.invert",
+                "hint": "Умножьте на перевёрнутую дробь $\\frac92$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.4-008",
+          "difficulty": 2,
+          "statement": "Вычисли $12 : \\frac{8}{15}$.",
+          "answer": "$\\frac{45}{2}$",
+          "solution": "$12:\\frac{8}{15}=12 \\cdot \\frac{15}{8}$. Сокращаем 12 и 8 на 4: $3 \\cdot \\frac{15}{2}=\\frac{45}{2}$.",
+          "skill": "Умножать и делить дроби и целые числа",
+          "status": "legacy_latexified",
+          "skill_id": "integer_operations",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "integer_operations",
+            "distractors": [
+              {
+                "answer": "$\\frac{32}{5}$",
+                "error_code": "1.2.4.invert",
+                "hint": "$12 \\cdot \\frac{15}{8}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.4-012",
+          "difficulty": 2,
+          "statement": "Найди значение выражения $\\frac{7}{8} : (\\frac{14}{15} \\cdot \\frac{5}{6})$.",
+          "answer": "$\\frac{9}{8}$",
+          "solution": "В скобках: $\\frac{14}{15} \\cdot \\frac{5}{6}=\\frac{7}{9}$. Тогда $\\frac{7}{8}:\\frac{7}{9}=\\frac{7}{8} \\cdot \\frac{9}{7}=\\frac{9}{8}$.",
+          "skill": "Сокращать множители до умножения",
+          "status": "legacy_latexified",
+          "skill_id": "cross_cancellation",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "cross_cancellation",
+            "distractors": [
+              {
+                "answer": "$\\frac{49}{72}$",
+                "error_code": "1.2.4.invert",
+                "hint": "В скобках $\\frac79$; $\\frac78 : \\frac79 = \\frac98$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.4-016",
+          "difficulty": 2,
+          "statement": "В баке было 36 л воды. Израсходовали $\\frac{5}{9}$ всей воды. Сколько литров воды израсходовали?",
+          "answer": "20",
+          "solution": "Находим $\\frac{5}{9}$ от 36: $36 \\cdot \\frac{5}{9}=4 \\cdot 5=20$ л.",
+          "skill": "Находить дробь от числа",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_of_number",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "fraction_of_number",
+            "distractors": [
+              {
+                "answer": "$64{,}8$",
+                "error_code": "1.2.4.of_number",
+                "hint": "Дробь от числа — умножение: $36 \\cdot \\frac59$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.4-019",
+          "difficulty": 3,
+          "statement": "Найди значение выражения $(\\frac{4}{9} : \\frac{2}{3}) \\cdot (\\frac{15}{16} : \\frac{5}{8})$.",
+          "answer": "1",
+          "solution": "$\\frac{4}{9}:\\frac{2}{3}=\\frac{4}{9} \\cdot \\frac{3}{2}=\\frac{2}{3}$. $\\frac{15}{16}:\\frac{5}{8}=\\frac{15}{16} \\cdot \\frac{8}{5}=\\frac{3}{2}$. Произведение $\\frac{2}{3} \\cdot \\frac{3}{2}=1$.",
+          "skill": "Сокращать множители до умножения",
+          "status": "legacy_latexified",
+          "skill_id": "cross_cancellation",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "cross_cancellation",
+            "distractors": [
+              {
+                "answer": "$\\frac{4}{9}$",
+                "error_code": "1.2.4.cancel",
+                "hint": "$\\frac23 \\cdot \\frac32 = 1$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.4-X01",
+          "difficulty": 1,
+          "skill_id": "fraction_multiplication",
+          "skill": "Умножать обыкновенные дроби",
+          "statement": "Вычислите $\\dfrac{2}{5} \\cdot \\dfrac{3}{7}$.",
+          "answer": "$\\dfrac{6}{35}$",
+          "solution": "Числители и знаменатели перемножаются.",
+          "diagnostic": {
+            "isolates": "fraction_multiplication",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{5}{12}$",
+                "error_code": "1.2.4.invert",
+                "hint": "При умножении дроби не переворачивают."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.4-X02",
+          "difficulty": 2,
+          "skill_id": "number_by_fraction",
+          "skill": "Находить число по известной его дроби",
+          "statement": "$\\dfrac{3}{4}$ числа равны $27$. Найдите число.",
+          "answer": "$36$",
+          "solution": "$27 : \\frac34$.",
+          "diagnostic": {
+            "isolates": "number_by_fraction",
+            "distractors": [
+              {
+                "answer": "$20{,}25$",
+                "error_code": "1.2.4.of_number",
+                "hint": "Число по его дроби — деление, а не умножение."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.4-X03",
+          "difficulty": 2,
+          "skill_id": "mul_div_equations",
+          "skill": "Решать простые уравнения с умножением и делением дробей",
+          "statement": "Решите уравнение $\\dfrac{2}{3} x = \\dfrac{8}{9}$.",
+          "answer": "$\\dfrac{4}{3}$",
+          "solution": "$x = \\frac89 : \\frac23$.",
+          "diagnostic": {
+            "isolates": "mul_div_equations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{16}{27}$",
+                "error_code": "1.2.4.invert",
+                "hint": "Множитель находят делением."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "legacy_ok",
+      "skill_coverage": {
+        "covered": 7,
+        "total": 7,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.2.5",
+      "title": "Смешанные числа и действия с ними",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "mixed_addition",
+          "title": "Складывать смешанные числа"
+        },
+        {
+          "skill_id": "mixed_subtraction",
+          "title": "Вычитать смешанные числа, включая занятие единицы"
+        },
+        {
+          "skill_id": "mixed_multiplication",
+          "title": "Умножать смешанные числа через неправильные дроби"
+        },
+        {
+          "skill_id": "mixed_division",
+          "title": "Делить смешанные числа через неправильные дроби"
+        },
+        {
+          "skill_id": "mixed_equations",
+          "title": "Решать уравнения со смешанными числами"
+        },
+        {
+          "skill_id": "mixed_word_problems",
+          "title": "Применять действия со смешанными числами в текстовых задачах"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Сложение или вычитание без сложной перегруппировки",
+        "2": "Занятие единицы, перенос целой части, умножение/деление и простые уравнения",
+        "3": "Несколько действий и переходы между смешанными и неправильными дробями"
+      },
+      "generation_rules": {
+        "answer_types": [
+          "integer",
+          "fraction",
+          "mixed_number"
+        ],
+        "require_reduced_answer": true,
+        "prefer_mixed_answer_if_greater_than_one": true,
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "constraints": [
+          "Для вычитания периодически генерировать случаи, где требуется занять единицу",
+          "Для умножения и деления требовать перевод смешанных чисел в неправильные дроби",
+          "Не генерировать отрицательный результат на базовом уровне без отдельной цели",
+          "Каждое задание проверяет ровно один навык подтемы: Складывать смешанные числа; Вычитать смешанные числа, включая занятие единицы; Умножать смешанные числа через неправильные дроби; Делить смешанные числа через неправильные дроби; Решать уравнения со смешанными числами; Применять действия со смешанными числами в текстовых задачах.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: borrow, improper, parts, denominator.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
+          "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.2.5.borrow",
+          "description": "Ошибка при занятии единицы."
+        },
+        {
+          "error_code": "1.2.5.improper",
+          "description": "Умножение/деление смешанных чисел без перевода в неправильную дробь."
+        },
+        {
+          "error_code": "1.2.5.parts",
+          "description": "Целая и дробная части обработаны раздельно при умножении."
+        },
+        {
+          "error_code": "1.2.5.denominator",
+          "description": "Ошибка общего знаменателя дробных частей."
+        }
+      ],
+      "prerequisites": [
+        "1.2.1",
+        "1.2.3",
+        "1.2.4"
+      ],
+      "examples": [
+        {
+          "id": "B-1.2.5-001",
+          "difficulty": 1,
+          "statement": "Вычисли $2\\frac{1}{3} + 1\\frac{1}{3}$.",
+          "answer": "$3\\frac{2}{3}$",
+          "solution": "Складываем целые и дробные части: $2 + 1 = 3$, $\\frac{1}{3} + \\frac{1}{3} = \\frac{2}{3}$. Получаем $3\\frac{2}{3}$.",
+          "common_mistake": "Сложить знаменатели дробных частей.",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_addition",
+          "skill": "Складывать смешанные числа",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.5-005",
+          "difficulty": 2,
+          "statement": "Вычисли $4\\frac{1}{5} + 2\\frac{7}{10}$.",
+          "answer": "$6\\frac{9}{10}$",
+          "solution": "$\\frac{1}{5} = \\frac{2}{10}$. Тогда $\\frac{1}{5} + \\frac{7}{10} = \\frac{9}{10}$, а $4 + 2 = 6$.",
+          "common_mistake": "Неверно преобразовать $\\frac{1}{5}$ в дробь со знаменателем 10.",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_addition",
+          "skill": "Складывать смешанные числа",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.5-010",
+          "difficulty": 2,
+          "statement": "Вычисли $3\\frac{3}{5} : 1\\frac{1}{5}$.",
+          "answer": "3",
+          "solution": "$3\\frac{3}{5} = \\frac{18}{5}$, $1\\frac{1}{5} = \\frac{6}{5}$. Тогда $\\frac{18}{5} : \\frac{6}{5} = \\frac{18}{5} \\cdot \\frac{5}{6} = 3$.",
+          "common_mistake": "Делить отдельно целые и дробные части смешанных чисел.",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_division",
+          "skill": "Делить смешанные числа через неправильные дроби",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.5-015",
+          "difficulty": 2,
+          "statement": "Найди x, если $x + 2\\frac{3}{8} = 5\\frac{1}{6}$.",
+          "answer": "$2\\frac{19}{24}$",
+          "solution": "$x = 5\\frac{1}{6} - 2\\frac{3}{8}$. Получаем $\\frac{31}{6} - \\frac{19}{8} = \\frac{124}{24} - \\frac{57}{24} = \\frac{67}{24} = 2\\frac{19}{24}$.",
+          "common_mistake": "Неверно вычесть смешанные числа с разными знаменателями.",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_equations",
+          "skill": "Решать уравнения со смешанными числами",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.5-020",
+          "difficulty": 3,
+          "statement": "Вычисли $(2\\frac{5}{6} + 1\\frac{7}{12}) \\cdot \\frac{4}{9} - 1\\frac{1}{3}$.",
+          "answer": "$\\frac{17}{27}$",
+          "solution": "$2\\frac{5}{6} = \\frac{34}{12}$, поэтому в скобках $\\frac{34}{12} + \\frac{19}{12} = \\frac{53}{12}$. Затем $\\frac{53}{12} \\cdot \\frac{4}{9} = \\frac{53}{27}$. Вычитаем $1\\frac{1}{3} = \\frac{4}{3} = \\frac{36}{27}$: $\\frac{53}{27} - \\frac{36}{27} = \\frac{17}{27}$.",
+          "common_mistake": "Ошибиться при переходе между смешанными и неправильными дробями или нарушить порядок действий.",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_word_problems",
+          "skill": "Применять действия со смешанными числами в текстовых задачах",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.2.5-004",
+          "difficulty": 1,
+          "statement": "Вычисли $6\\frac{5}{6} - 3\\frac{1}{4}$.",
+          "answer": "$3\\frac{7}{12}$",
+          "solution": "$\\frac{5}{6} - \\frac{1}{4} = \\frac{10}{12} - \\frac{3}{12} = \\frac{7}{12}$. Целые части: $6 - 3 = 3$.",
+          "skill": "Вычитать смешанные числа, включая занятие единицы",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_subtraction",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "mixed_subtraction",
+            "distractors": [
+              {
+                "answer": "$3\\frac{4}{2}$",
+                "error_code": "1.2.5.denominator",
+                "hint": "Дробные части приводят к $12$: $\\frac{10}{12} - \\frac{3}{12}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.5-008",
+          "difficulty": 2,
+          "statement": "Вычисли $2\\frac{5}{6} + 3\\frac{3}{4}$.",
+          "answer": "$6\\frac{7}{12}$",
+          "solution": "$\\frac{5}{6} + \\frac{3}{4} = \\frac{10}{12} + \\frac{9}{12} = \\frac{19}{12} = 1\\frac{7}{12}$. Добавляем единицу к целой части: $2 + 3 + 1 = 6$.",
+          "skill": "Складывать смешанные числа",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_addition",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "mixed_addition",
+            "distractors": [
+              {
+                "answer": "$5\\frac{19}{12}$",
+                "error_code": "1.2.5.borrow",
+                "hint": "$\\frac{19}{12} = 1\\frac{7}{12}$ — перенесите единицу."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.5-012",
+          "difficulty": 2,
+          "statement": "Вычисли $5\\frac{1}{4} : 2\\frac{1}{10}$.",
+          "answer": "$2\\frac{1}{2}$",
+          "solution": "$5\\frac{1}{4} = \\frac{21}{4}$, $2\\frac{1}{10} = \\frac{21}{10}$. Тогда $\\frac{21}{4} : \\frac{21}{10} = \\frac{21}{4} \\cdot \\frac{10}{21} = \\frac{10}{4} = \\frac{5}{2} = 2\\frac{1}{2}$.",
+          "skill": "Делить смешанные числа через неправильные дроби",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_division",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "mixed_division",
+            "distractors": [
+              {
+                "answer": "$2\\frac{1}{4}$",
+                "error_code": "1.2.5.improper",
+                "hint": "$\\frac{21}{4} : \\frac{21}{10} = \\frac{10}{4}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.5-016",
+          "difficulty": 2,
+          "statement": "Найди x, если $4\\frac{1}{2} \\cdot x = 3\\frac{3}{5}$.",
+          "answer": "$\\frac{4}{5}$",
+          "solution": "$4\\frac{1}{2} = \\frac{9}{2}$, $3\\frac{3}{5} = \\frac{18}{5}$. Тогда $x = \\frac{18}{5} : \\frac{9}{2} = \\frac{18}{5} \\cdot \\frac{2}{9} = \\frac{4}{5}$.",
+          "skill": "Решать уравнения со смешанными числами",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_equations",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "mixed_equations",
+            "distractors": [
+              {
+                "answer": "$16\\frac{1}{5}$",
+                "error_code": "1.2.5.improper",
+                "hint": "Множитель находят делением: $\\frac{18}{5} : \\frac92$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.5-019",
+          "difficulty": 3,
+          "statement": "Вычисли $(3\\frac{1}{2} - 1\\frac{3}{4}) : 2\\frac{1}{3}$.",
+          "answer": "$\\frac{3}{4}$",
+          "solution": "В скобках: $3\\frac{1}{2} - 1\\frac{3}{4} = 1\\frac{3}{4} = \\frac{7}{4}$. Делитель $2\\frac{1}{3} = \\frac{7}{3}$. Тогда $\\frac{7}{4} : \\frac{7}{3} = \\frac{7}{4} \\cdot \\frac{3}{7} = \\frac{3}{4}$.",
+          "skill": "Вычитать смешанные числа, включая занятие единицы",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_subtraction",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "mixed_subtraction",
+            "distractors": [
+              {
+                "answer": "$2\\frac{1}{4}$",
+                "error_code": "1.2.5.parts",
+                "hint": "Сначала скобка: $\\frac74$; затем $\\frac74 : \\frac73 = \\frac34$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.5-X01",
+          "difficulty": 2,
+          "skill_id": "mixed_multiplication",
+          "skill": "Умножать смешанные числа через неправильные дроби",
+          "statement": "Вычислите $1\\dfrac{2}{3} \\cdot 2\\dfrac{1}{4}$.",
+          "answer": "$3\\dfrac{3}{4}$",
+          "solution": "$\\frac53 \\cdot \\frac94 = \\frac{15}{4}$.",
+          "diagnostic": {
+            "isolates": "mixed_multiplication",
+            "distractors": [
+              {
+                "answer": "$2\\dfrac{2}{12}$",
+                "error_code": "1.2.5.parts",
+                "hint": "Переведите в неправильные дроби."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.5-X02",
+          "difficulty": 2,
+          "skill_id": "mixed_word_problems",
+          "skill": "Применять действия со смешанными числами в текстовых задачах",
+          "statement": "Из $5\\dfrac{1}{2}$ м ткани отрезали $2\\dfrac{3}{4}$ м. Сколько ткани осталось?",
+          "answer": "$2\\dfrac{3}{4}$ м",
+          "solution": "$5\\frac24 - 2\\frac34 = 4\\frac64 - 2\\frac34$.",
+          "diagnostic": {
+            "isolates": "mixed_word_problems",
+            "distractors": [
+              {
+                "answer": "$3\\dfrac{1}{4}$ м",
+                "error_code": "1.2.5.borrow",
+                "hint": "Нужно занять единицу: $\\frac24 < \\frac34$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "legacy_ok",
+      "skill_coverage": {
+        "covered": 6,
+        "total": 6,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "1.2.6",
+      "title": "Числовые выражения с обыкновенными дробями",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "order_of_operations",
+          "title": "Соблюдать порядок действий в выражениях с дробями"
+        },
+        {
+          "skill_id": "fraction_expression_parentheses",
+          "title": "Вычислять выражения со скобками"
+        },
+        {
+          "skill_id": "mixed_operations",
+          "title": "Комбинировать сложение, вычитание, умножение и деление"
+        },
+        {
+          "skill_id": "structure_recognition",
+          "title": "Замечать сокращения и упрощающие структуру выражения"
+        },
+        {
+          "skill_id": "complex_fraction_expression",
+          "title": "Вычислять многошаговые ОГЭ-подобные выражения"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Два действия или одна пара скобок с очевидным порядком",
+        "2": "Три–четыре действия, разные знаменатели и сокращения",
+        "3": "Многошаговые выражения с несколькими скобками и сочетанием всех действий"
+      },
+      "generation_rules": {
+        "answer_types": [
+          "integer",
+          "fraction",
+          "mixed_number"
+        ],
+        "require_reduced_answer": true,
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "constraints": [
+          "Выражение должно проверять порядок действий, а не только объём арифметики",
+          "На difficulty 3 использовать минимум три разных арифметических действия или вложенную структуру",
+          "Не создавать искусственно громоздкие числа",
+          "Ответ и решение должны быть автоматически перепроверены перед показом ученику",
+          "Каждое задание проверяет ровно один навык подтемы: Соблюдать порядок действий в выражениях с дробями; Вычислять выражения со скобками; Комбинировать сложение, вычитание, умножение и деление; Замечать сокращения и упрощающие структуру выражения; Вычислять многошаговые ОГЭ-подобные выражения.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: order, parentheses, invert, structure.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
+          "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "1.2.6.order",
+          "description": "Нарушен порядок действий."
+        },
+        {
+          "error_code": "1.2.6.parentheses",
+          "description": "Скобки проигнорированы."
+        },
+        {
+          "error_code": "1.2.6.invert",
+          "description": "Деление без переворота."
+        },
+        {
+          "error_code": "1.2.6.structure",
+          "description": "Не замечено сокращение/упрощение."
+        }
+      ],
+      "prerequisites": [
+        "1.2.3",
+        "1.2.4",
+        "1.2.5"
+      ],
+      "examples": [
+        {
+          "id": "B-1.2.6-001",
+          "difficulty": 1,
+          "statement": "Вычисли $\\frac{3}{4} + \\frac{5}{6} \\cdot \\frac{2}{5}$.",
+          "answer": "$\\frac{13}{12}$",
+          "solution": "Сначала умножение: $\\frac{5}{6} \\cdot \\frac{2}{5} = \\frac{1}{3}$. Затем $\\frac{3}{4} + \\frac{1}{3} = \\frac{9}{12} + \\frac{4}{12} = \\frac{13}{12}$.",
+          "common_mistake": "Сначала выполнить сложение, хотя умножение имеет более высокий приоритет.",
+          "status": "legacy_latexified",
+          "skill_id": "order_of_operations",
+          "skill": "Соблюдать порядок действий в выражениях с дробями",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.6-005",
+          "difficulty": 2,
+          "statement": "Вычисли $\\frac{1}{2} + \\frac{3}{4} \\cdot \\frac{2}{9} - \\frac{1}{6}$.",
+          "answer": "$\\frac{1}{2}$",
+          "solution": "$\\frac{3}{4} \\cdot \\frac{2}{9} = \\frac{1}{6}$. Тогда $\\frac{1}{2} + \\frac{1}{6} - \\frac{1}{6} = \\frac{1}{2}$.",
+          "common_mistake": "Нарушить порядок действий или не заметить взаимное уничтожение слагаемых.",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_operations",
+          "skill": "Комбинировать сложение, вычитание, умножение и деление",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.6-010",
+          "difficulty": 2,
+          "statement": "Вычисли $(1 - \\frac{5}{12}) : \\frac{7}{9}$.",
+          "answer": "$\\frac{3}{4}$",
+          "solution": "$1 - \\frac{5}{12} = \\frac{7}{12}$. Затем $\\frac{7}{12} : \\frac{7}{9} = \\frac{7}{12} \\cdot \\frac{9}{7} = \\frac{3}{4}$.",
+          "common_mistake": "Неверно представить 1 как дробь со знаменателем 12.",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_expression_parentheses",
+          "skill": "Вычислять выражения со скобками",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.6-015",
+          "difficulty": 2,
+          "statement": "Найди значение выражения $1 - (\\frac{2}{3} - \\frac{1}{4}) : \\frac{5}{6}$.",
+          "answer": "$\\frac{1}{2}$",
+          "solution": "$\\frac{2}{3} - \\frac{1}{4} = \\frac{8}{12} - \\frac{3}{12} = \\frac{5}{12}$. Затем $\\frac{5}{12} : \\frac{5}{6} = \\frac{1}{2}$. Получаем $1 - \\frac{1}{2} = \\frac{1}{2}$.",
+          "common_mistake": "Вычесть результат из 1 до выполнения деления.",
+          "status": "legacy_latexified",
+          "skill_id": "complex_fraction_expression",
+          "skill": "Вычислять многошаговые ОГЭ-подобные выражения",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "B-1.2.6-020",
+          "difficulty": 3,
+          "statement": "Вычисли $(\\frac{3}{4} + \\frac{5}{8} : \\frac{15}{16}) \\cdot (\\frac{7}{9} - \\frac{1}{3})$.",
+          "answer": "$\\frac{17}{27}$",
+          "solution": "$\\frac{5}{8} : \\frac{15}{16} = \\frac{5}{8} \\cdot \\frac{16}{15} = \\frac{2}{3}$. Первая скобка: $\\frac{3}{4} + \\frac{2}{3} = \\frac{17}{12}$. Вторая: $\\frac{7}{9} - \\frac{1}{3} = \\frac{4}{9}$. Произведение $\\frac{17}{12} \\cdot \\frac{4}{9} = \\frac{17}{27}$.",
+          "common_mistake": "Нарушить приоритет деления внутри первой скобки.",
+          "status": "legacy_latexified",
+          "skill_id": "complex_fraction_expression",
+          "skill": "Вычислять многошаговые ОГЭ-подобные выражения",
+          "requires_graph": false,
+          "notation": "latex",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-1.2.6-004",
+          "difficulty": 1,
+          "statement": "Вычисли $\\frac{5}{6} : (\\frac{7}{9} - \\frac{1}{3})$.",
+          "answer": "$\\frac{15}{8}$",
+          "solution": "В скобках: $\\frac{7}{9} - \\frac{1}{3} = \\frac{7}{9} - \\frac{3}{9} = \\frac{4}{9}$. Затем $\\frac{5}{6} : \\frac{4}{9} = \\frac{5}{6} \\cdot \\frac{9}{4} = \\frac{15}{8}$.",
+          "skill": "Вычислять выражения со скобками",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_expression_parentheses",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "parentheses",
+            "distractors": [
+              {
+                "answer": "$\\frac{5}{6} : \\frac{7}{9} - \\frac{1}{3}$",
+                "error_code": "1.2.6.parentheses",
+                "hint": "Сначала скобка: $\\frac49$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.6-008",
+          "difficulty": 2,
+          "statement": "Вычисли $(\\frac{5}{8} - \\frac{1}{4}) \\cdot \\frac{16}{9}$.",
+          "answer": "$\\frac{2}{3}$",
+          "solution": "$\\frac{5}{8} - \\frac{1}{4} = \\frac{3}{8}$. Затем $\\frac{3}{8} \\cdot \\frac{16}{9} = \\frac{2}{3}$.",
+          "skill": "Вычислять выражения со скобками",
+          "status": "legacy_latexified",
+          "skill_id": "fraction_expression_parentheses",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "parentheses",
+            "distractors": [
+              {
+                "answer": "$\\frac{5}{8} - \\frac{4}{9}$",
+                "error_code": "1.2.6.parentheses",
+                "hint": "Скобка $\\frac38$; умножаем на $\\frac{16}{9}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.6-012",
+          "difficulty": 2,
+          "statement": "Найди значение выражения $(\\frac{5}{6} - \\frac{1}{2}) : (\\frac{7}{8} - \\frac{5}{8})$.",
+          "answer": "$\\frac{4}{3}$",
+          "solution": "$\\frac{5}{6} - \\frac{1}{2} = \\frac{1}{3}$. $\\frac{7}{8} - \\frac{5}{8} = \\frac{1}{4}$. Тогда $\\frac{1}{3} : \\frac{1}{4} = \\frac{4}{3}$.",
+          "skill": "Комбинировать сложение, вычитание, умножение и деление",
+          "status": "legacy_latexified",
+          "skill_id": "mixed_operations",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "mixed_operations",
+            "distractors": [
+              {
+                "answer": "$\\frac{1}{12}$",
+                "error_code": "1.2.6.invert",
+                "hint": "$\\frac13 : \\frac14 = \\frac43$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.6-016",
+          "difficulty": 3,
+          "statement": "Вычисли $(\\frac{7}{10} : \\frac{14}{15} + \\frac{1}{8}) \\cdot \\frac{8}{7}$.",
+          "answer": "1",
+          "solution": "$\\frac{7}{10} : \\frac{14}{15} = \\frac{7}{10} \\cdot \\frac{15}{14} = \\frac{3}{4}$. Затем $\\frac{3}{4} + \\frac{1}{8} = \\frac{7}{8}$. Умножаем: $\\frac{7}{8} \\cdot \\frac{8}{7} = 1$.",
+          "skill": "Вычислять многошаговые ОГЭ-подобные выражения",
+          "status": "legacy_latexified",
+          "skill_id": "complex_fraction_expression",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "complex_fraction_expression",
+            "distractors": [
+              {
+                "answer": "$\\frac{5}{7}$",
+                "error_code": "1.2.6.order",
+                "hint": "Сначала деление в скобках: $\\frac34$, затем $+\\frac18 = \\frac78$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.6-019",
+          "difficulty": 3,
+          "statement": "Вычисли $((\\frac{2}{3} + \\frac{1}{2}) \\cdot \\frac{6}{7} - \\frac{3}{7}) : \\frac{4}{5}$.",
+          "answer": "$\\frac{5}{7}$",
+          "solution": "$\\frac{2}{3} + \\frac{1}{2} = \\frac{7}{6}$. Затем $\\frac{7}{6} \\cdot \\frac{6}{7} = 1$. Далее $1 - \\frac{3}{7} = \\frac{4}{7}$. Делим $\\frac{4}{7}$ на $\\frac{4}{5}$: $\\frac{4}{7} \\cdot \\frac{5}{4} = \\frac{5}{7}$.",
+          "skill": "Вычислять многошаговые ОГЭ-подобные выражения",
+          "status": "legacy_latexified",
+          "skill_id": "complex_fraction_expression",
+          "requires_graph": false,
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "complex_fraction_expression",
+            "distractors": [
+              {
+                "answer": "$\\frac{4}{7}$",
+                "error_code": "1.2.6.order",
+                "hint": "$\\frac76 \\cdot \\frac67 = 1$; $1 - \\frac37 = \\frac47$; $\\frac47 : \\frac45 = \\frac57$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.6-X01",
+          "difficulty": 1,
+          "skill_id": "order_of_operations",
+          "skill": "Соблюдать порядок действий в выражениях с дробями",
+          "statement": "Вычислите $\\dfrac{1}{2} - \\dfrac{1}{3} \\cdot \\dfrac{3}{4}$.",
+          "answer": "$\\dfrac{1}{4}$",
+          "solution": "Сначала умножение: $\\frac14$.",
+          "diagnostic": {
+            "isolates": "order_of_operations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{1}{8}$",
+                "error_code": "1.2.6.order",
+                "hint": "Умножение раньше вычитания."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.6-X02",
+          "difficulty": 2,
+          "skill_id": "structure_recognition",
+          "skill": "Замечать сокращения и упрощающие структуру выражения",
+          "statement": "Вычислите $\\dfrac{7}{9} \\cdot \\dfrac{3}{14} \\cdot 6$.",
+          "answer": "$1$",
+          "solution": "$\\frac{7 \\cdot 3 \\cdot 6}{9 \\cdot 14} = 1$ после сокращений.",
+          "diagnostic": {
+            "isolates": "structure_recognition",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{126}{126}$ не сокращено",
+                "error_code": "1.2.6.structure",
+                "hint": "Сократите до $1$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "legacy_ok",
+      "skill_coverage": {
+        "covered": 5,
+        "total": 5,
+        "missing": []
+      }
+    }
+  ]
+}

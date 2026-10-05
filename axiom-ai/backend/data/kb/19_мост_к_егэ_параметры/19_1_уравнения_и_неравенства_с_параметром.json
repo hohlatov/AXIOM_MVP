@@ -1,0 +1,613 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "hard",
+  "section_id": "19",
+  "section": "Мост к ЕГЭ: параметры",
+  "topic_id": "19.1",
+  "topic": "Уравнения и неравенства с параметром",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "11.1",
+    "13.1"
+  ],
+  "oge_kim_relevance": false,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "19.1.1",
+      "title": "Линейные и квадратные задачи с параметром",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "19.1.1.s1",
+          "title": "исследовать число корней"
+        },
+        {
+          "skill_id": "19.1.1.s2",
+          "title": "использовать дискриминант"
+        },
+        {
+          "skill_id": "19.1.1.s3",
+          "title": "учитывать вырожденные случаи"
+        },
+        {
+          "skill_id": "19.1.1.s4",
+          "title": "строить условия на параметр"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: исследовать число корней; использовать дискриминант; учитывать вырожденные случаи; строить условия на параметр.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: degenerate, discriminant, inequality, roots_sign.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Явно рассматривать вырожденный случай (старший коэффициент 0); условия на параметр — через $D$ и теорему Виета.",
+          "Графический метод — с graph_spec и перебором граничных положений (касание, вершина, излом)."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "19.1.1.degenerate",
+          "description": "Не рассмотрен случай, когда старший коэффициент равен нулю."
+        },
+        {
+          "error_code": "19.1.1.discriminant",
+          "description": "Ошибка в дискриминанте с параметром."
+        },
+        {
+          "error_code": "19.1.1.inequality",
+          "description": "Ошибка при решении неравенства относительно параметра."
+        },
+        {
+          "error_code": "19.1.1.roots_sign",
+          "description": "Не наложены условия на знаки корней (сумма и произведение по Виета)."
+        }
+      ],
+      "prerequisites": [
+        "11.1.4",
+        "13.1.3"
+      ],
+      "examples": [
+        {
+          "id": "E-19.1.1-01",
+          "difficulty": 1,
+          "skill_id": "19.1.1.s1",
+          "skill": "исследовать число корней",
+          "statement": "При каких $a$ уравнение $ax = 6$ имеет единственный корень?",
+          "answer": "$a \\ne 0$",
+          "solution": "При $a = 0$ корней нет.",
+          "common_mistake": "Ответить «при любых $a$».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-19.1.1-02",
+          "difficulty": 1,
+          "skill_id": "19.1.1.s2",
+          "skill": "использовать дискриминант",
+          "statement": "При каких $a$ уравнение $x^2 - 4x + a = 0$ имеет два различных корня?",
+          "answer": "$a < 4$",
+          "solution": "$D = 16 - 4a > 0$.",
+          "common_mistake": "Записать $a > 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-19.1.1-03",
+          "difficulty": 2,
+          "skill_id": "19.1.1.s2",
+          "skill": "использовать дискриминант",
+          "statement": "При каком $a$ уравнение $x^2 + ax + 9 = 0$ имеет ровно один корень?",
+          "answer": "$a = \\pm 6$",
+          "solution": "$D = a^2 - 36 = 0$.",
+          "common_mistake": "Найти только $a = 6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-19.1.1-04",
+          "difficulty": 2,
+          "skill_id": "19.1.1.s3",
+          "skill": "учитывать вырожденные случаи",
+          "statement": "При каких $a$ уравнение $(a - 1)x^2 + 2x + 1 = 0$ имеет ровно один корень?",
+          "answer": "$a = 1$ или $a = 2$",
+          "solution": "При $a = 1$ уравнение линейное: $2x + 1 = 0$ — один корень. При $a \\ne 1$ квадратное: $D/4 = 1 - (a - 1) = 2 - a = 0 \\Rightarrow a = 2$.",
+          "common_mistake": "Забыть случай $a = 1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-19.1.1-05",
+          "difficulty": 3,
+          "skill_id": "19.1.1.s4",
+          "skill": "строить условия на параметр",
+          "statement": "При каких $a$ уравнение $x^2 - 2ax + a + 2 = 0$ имеет два положительных корня?",
+          "answer": "$a > 2$",
+          "solution": "$D/4 = a^2 - a - 2 > 0 \\Rightarrow a < -1$ или $a > 2$; по Виета $x_1 + x_2 = 2a > 0$, $x_1 x_2 = a + 2 > 0$. Пересечение: $a > 2$.",
+          "common_mistake": "Ограничиться условием $D > 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-19.1.1-01",
+          "difficulty": 1,
+          "skill_id": "19.1.1.s1",
+          "skill": "исследовать число корней",
+          "statement": "При каких $a$ уравнение $(a + 3)x = 5$ не имеет корней?",
+          "answer": "$a = -3$",
+          "solution": "$0 \\cdot x = 5$.",
+          "diagnostic": {
+            "isolates": "19.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$a = 3$",
+                "error_code": "19.1.1.degenerate",
+                "hint": "Коэффициент $a + 3$ обращается в нуль при $a = -3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-19.1.1-02",
+          "difficulty": 1,
+          "skill_id": "19.1.1.s2",
+          "skill": "использовать дискриминант",
+          "statement": "При каких $a$ уравнение $x^2 + 6x + a = 0$ не имеет корней?",
+          "answer": "$a > 9$",
+          "solution": "$D = 36 - 4a < 0$.",
+          "diagnostic": {
+            "isolates": "19.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$a < 9$",
+                "error_code": "19.1.1.inequality",
+                "hint": "$36 - 4a < 0 \\Rightarrow a > 9$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-19.1.1-03",
+          "difficulty": 2,
+          "skill_id": "19.1.1.s2",
+          "skill": "использовать дискриминант",
+          "statement": "При каких $a$ уравнение $2x^2 + ax + 8 = 0$ имеет ровно один корень?",
+          "answer": "$a = \\pm 8$",
+          "solution": "$D = a^2 - 64 = 0$.",
+          "diagnostic": {
+            "isolates": "19.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$a = 8$",
+                "error_code": "19.1.1.discriminant",
+                "hint": "$a^2 = 64$ даёт и $a = -8$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-19.1.1-04",
+          "difficulty": 2,
+          "skill_id": "19.1.1.s3",
+          "skill": "учитывать вырожденные случаи",
+          "statement": "При каких $a$ уравнение $ax^2 - 4x + 2 = 0$ имеет ровно один корень?",
+          "answer": "$a = 0$ или $a = 2$",
+          "solution": "$a = 0$: $-4x + 2 = 0$; $a \\ne 0$: $D/4 = 4 - 2a = 0$.",
+          "diagnostic": {
+            "isolates": "19.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$a = 2$",
+                "error_code": "19.1.1.degenerate",
+                "hint": "При $a = 0$ уравнение линейное и имеет один корень."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-19.1.1-05",
+          "difficulty": 3,
+          "skill_id": "19.1.1.s4",
+          "skill": "строить условия на параметр",
+          "statement": "При каких $a$ уравнение $x^2 + 2ax + a + 6 = 0$ имеет два отрицательных корня?",
+          "answer": "$a > 3$",
+          "solution": "$D/4 = a^2 - a - 6 > 0 \\Rightarrow a < -2$ или $a > 3$; $x_1 + x_2 = -2a < 0 \\Rightarrow a > 0$; $x_1 x_2 = a + 6 > 0$. Итого $a > 3$.",
+          "diagnostic": {
+            "isolates": "19.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$a < -2$ или $a > 3$",
+                "error_code": "19.1.1.roots_sign",
+                "hint": "Нужно ещё условие на знаки корней: сумма $-2a < 0$."
+              },
+              {
+                "answer": "$a > 0$",
+                "error_code": "19.1.1.discriminant",
+                "hint": "При $0 < a \\le 3$ дискриминант неположителен."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "19.1.2",
+      "title": "Графический метод параметров",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "19.1.2.s1",
+          "title": "рассматривать семейство графиков"
+        },
+        {
+          "skill_id": "19.1.2.s2",
+          "title": "определять число пересечений"
+        },
+        {
+          "skill_id": "19.1.2.s3",
+          "title": "находить критические положения"
+        },
+        {
+          "skill_id": "19.1.2.s4",
+          "title": "формулировать интервалы параметра"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: рассматривать семейство графиков; определять число пересечений; находить критические положения; формулировать интервалы параметра.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: family, count, boundary, interval.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Явно рассматривать вырожденный случай (старший коэффициент 0); условия на параметр — через $D$ и теорему Виета.",
+          "Графический метод — с graph_spec и перебором граничных положений (касание, вершина, излом)."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "19.1.2.family",
+          "description": "Неверно понято, как параметр меняет график."
+        },
+        {
+          "error_code": "19.1.2.count",
+          "description": "Ошибка при подсчёте пересечений."
+        },
+        {
+          "error_code": "19.1.2.boundary",
+          "description": "Пропущено граничное положение (касание, вершина)."
+        },
+        {
+          "error_code": "19.1.2.interval",
+          "description": "Неверно записан промежуток параметра."
+        }
+      ],
+      "prerequisites": [
+        "19.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-19.1.2-01",
+          "difficulty": 1,
+          "skill_id": "19.1.2.s1",
+          "skill": "рассматривать семейство графиков",
+          "statement": "Как расположены графики $y = x + a$ при разных $a$?",
+          "answer": "параллельные прямые с $k = 1$",
+          "solution": "Параметр $a$ — сдвиг по $Oy$.",
+          "common_mistake": "Считать, что меняется наклон.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-19.1.2-02",
+          "difficulty": 1,
+          "skill_id": "19.1.2.s2",
+          "skill": "определять число пересечений",
+          "statement": "При каких $a$ прямая $y = a$ пересекает график $y = x^2 - 1$ в двух точках?",
+          "answer": "$a > -1$",
+          "solution": "Прямая выше вершины.",
+          "common_mistake": "Записать $a > 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-19.1.2-03",
+          "difficulty": 2,
+          "skill_id": "19.1.2.s3",
+          "skill": "находить критические положения",
+          "statement": "При каком $a$ прямая $y = a$ касается графика $y = |x - 2|$?",
+          "answer": "$a = 0$",
+          "solution": "Вершина «галочки» — $(2;0)$.",
+          "common_mistake": "Ответить $a = 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-19.1.2-04",
+          "difficulty": 2,
+          "skill_id": "19.1.2.s4",
+          "skill": "формулировать интервалы параметра",
+          "statement": "При каких $a$ уравнение $|x| = a$ имеет ровно два корня?",
+          "answer": "$a > 0$",
+          "solution": "График $y = |x|$ и горизонтальная прямая: две точки при $a > 0$, одна при $a = 0$.",
+          "common_mistake": "Включить $a = 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-19.1.2-05",
+          "difficulty": 3,
+          "skill_id": "19.1.2.s4",
+          "skill": "формулировать интервалы параметра",
+          "statement": "При каких $a$ уравнение $|x^2 - 4| = a$ имеет ровно три корня?",
+          "answer": "$a = 4$",
+          "solution": "Локальный максимум графика $y = |x^2 - 4|$ равен $4$ (при $x = 0$); при $a = 4$ три точки.",
+          "common_mistake": "Ответить $0 < a < 4$ (четыре корня).",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -1,
+              7
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "abs(x**2-4)",
+                "label": "y=|x²-4|"
+              },
+              {
+                "kind": "function",
+                "expr": "4+0*x",
+                "label": "y=4"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-19.1.2-01",
+          "difficulty": 1,
+          "skill_id": "19.1.2.s1",
+          "skill": "рассматривать семейство графиков",
+          "statement": "Как расположены графики $y = ax$ при разных $a$?",
+          "answer": "прямые через начало координат с разным наклоном",
+          "solution": "$a$ — угловой коэффициент.",
+          "diagnostic": {
+            "isolates": "19.1.2.s1",
+            "distractors": [
+              {
+                "answer": "параллельные прямые",
+                "error_code": "19.1.2.family",
+                "hint": "Меняется угловой коэффициент, а не сдвиг."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-19.1.2-02",
+          "difficulty": 1,
+          "skill_id": "19.1.2.s2",
+          "skill": "определять число пересечений",
+          "statement": "При каких $a$ прямая $y = a$ не пересекает график $y = x^2 + 2$?",
+          "answer": "$a < 2$",
+          "solution": "Прямая ниже вершины.",
+          "diagnostic": {
+            "isolates": "19.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$a > 2$",
+                "error_code": "19.1.2.count",
+                "hint": "Выше вершины — две точки пересечения."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-19.1.2-03",
+          "difficulty": 2,
+          "skill_id": "19.1.2.s3",
+          "skill": "находить критические положения",
+          "statement": "При каком $a$ прямая $y = a$ имеет с графиком $y = -x^2 + 4x$ ровно одну общую точку?",
+          "answer": "$a = 4$",
+          "solution": "Вершина $(2;4)$.",
+          "diagnostic": {
+            "isolates": "19.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$a = 2$",
+                "error_code": "19.1.2.boundary",
+                "hint": "$2$ — абсцисса вершины; нужна ордината $4$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-19.1.2-04",
+          "difficulty": 2,
+          "skill_id": "19.1.2.s4",
+          "skill": "формулировать интервалы параметра",
+          "statement": "При каких $a$ уравнение $|x - 1| = a$ имеет ровно один корень?",
+          "answer": "$a = 0$",
+          "solution": "Только при касании в вершине.",
+          "diagnostic": {
+            "isolates": "19.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$a \\ge 0$",
+                "error_code": "19.1.2.count",
+                "hint": "При $a > 0$ два корня."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-19.1.2-05",
+          "difficulty": 3,
+          "skill_id": "19.1.2.s4",
+          "skill": "формулировать интервалы параметра",
+          "statement": "При каких $a$ уравнение $x^2 - 4|x| + 3 = a$ имеет ровно четыре корня?",
+          "answer": "$-1 < a < 3$",
+          "solution": "График W-образный: минимумы $-1$, локальный максимум $3$; четыре точки при $-1 < a < 3$.",
+          "diagnostic": {
+            "isolates": "19.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$-1 \\le a \\le 3$",
+                "error_code": "19.1.2.boundary",
+                "hint": "При $a = -1$ два корня, при $a = 3$ три."
+              },
+              {
+                "answer": "$a > -1$",
+                "error_code": "19.1.2.count",
+                "hint": "При $a > 3$ только два корня."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -3,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x**2-4*abs(x)+3",
+                "label": "y=x²-4|x|+3"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

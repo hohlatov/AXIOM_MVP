@@ -1,0 +1,558 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "2",
+  "section": "Алгебраические выражения",
+  "topic_id": "2.1",
+  "topic": "Буквенные и числовые выражения",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.3"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "2.1.1",
+      "title": "Значение алгебраического выражения",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "2.1.1.s1",
+          "title": "подставлять значения переменных"
+        },
+        {
+          "skill_id": "2.1.1.s2",
+          "title": "соблюдать порядок действий"
+        },
+        {
+          "skill_id": "2.1.1.s3",
+          "title": "работать с отрицательными значениями"
+        },
+        {
+          "skill_id": "2.1.1.s4",
+          "title": "вычислять выражения с дробями"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: подставлять значения переменных; соблюдать порядок действий; работать с отрицательными значениями; вычислять выражения с дробями.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: substitution, order, negative, fraction.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Значения переменных — целые или простые дроби; хотя бы одно отрицательное значение на difficulty 2–3.",
+          "В задачах на ОДЗ знаменатели — линейные или разложимые квадратичные выражения."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "2.1.1.substitution",
+          "description": "Значения переменных подставлены не в те буквы."
+        },
+        {
+          "error_code": "2.1.1.order",
+          "description": "Нарушен порядок действий."
+        },
+        {
+          "error_code": "2.1.1.negative",
+          "description": "Ошибка знака при подстановке отрицательного числа."
+        },
+        {
+          "error_code": "2.1.1.fraction",
+          "description": "Ошибка при действиях с дробями."
+        }
+      ],
+      "prerequisites": [
+        "1.3.7"
+      ],
+      "examples": [
+        {
+          "id": "E-2.1.1-01",
+          "difficulty": 1,
+          "skill_id": "2.1.1.s1",
+          "skill": "подставлять значения переменных",
+          "statement": "Найдите значение выражения $3a - 2b$ при $a = 4$, $b = 5$.",
+          "answer": "$2$",
+          "solution": "$12 - 10 = 2$.",
+          "common_mistake": "Подставить значения наоборот.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-02",
+          "difficulty": 1,
+          "skill_id": "2.1.1.s2",
+          "skill": "соблюдать порядок действий",
+          "statement": "Найдите значение выражения $2x^2 - 3x$ при $x = 3$.",
+          "answer": "$9$",
+          "solution": "$2 \\cdot 9 - 9 = 9$.",
+          "common_mistake": "Вычислить $(2x)^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-03",
+          "difficulty": 2,
+          "skill_id": "2.1.1.s3",
+          "skill": "работать с отрицательными значениями",
+          "statement": "Найдите значение выражения $x^2 - 4x$ при $x = -2$.",
+          "answer": "$12$",
+          "solution": "$4 - (-8) = 12$.",
+          "common_mistake": "Получить $-4 - 8 = -12$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-04",
+          "difficulty": 2,
+          "skill_id": "2.1.1.s4",
+          "skill": "вычислять выражения с дробями",
+          "statement": "Найдите значение выражения $\\dfrac{a + b}{a - b}$ при $a = \\dfrac12$, $b = \\dfrac13$.",
+          "answer": "$5$",
+          "solution": "$\\dfrac{5/6}{1/6} = 5$.",
+          "common_mistake": "Ошибиться в приведении к общему знаменателю.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-05",
+          "difficulty": 3,
+          "skill_id": "2.1.1.s3",
+          "skill": "работать с отрицательными значениями",
+          "statement": "Найдите значение выражения $-a^2 + (a - b)^2$ при $a = -3$, $b = 1$.",
+          "answer": "$7$",
+          "solution": "$-9 + (-4)^2 = -9 + 16 = 7$.",
+          "common_mistake": "Взять $-a^2 = 9$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-2.1.1-01",
+          "difficulty": 1,
+          "skill_id": "2.1.1.s1",
+          "skill": "подставлять значения переменных",
+          "statement": "Найдите значение выражения $5m + 2n$ при $m = 3$, $n = -4$.",
+          "answer": "$7$",
+          "solution": "$15 - 8$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$23$",
+                "error_code": "2.1.1.negative",
+                "hint": "$2 \\cdot (-4) = -8$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-2.1.1-02",
+          "difficulty": 1,
+          "skill_id": "2.1.1.s2",
+          "skill": "соблюдать порядок действий",
+          "statement": "Найдите значение $4x - x^2$ при $x = 5$.",
+          "answer": "$-5$",
+          "solution": "$20 - 25$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$5$",
+                "error_code": "2.1.1.order",
+                "hint": "$x^2 = 25$, $20 - 25 = -5$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-2.1.1-03",
+          "difficulty": 2,
+          "skill_id": "2.1.1.s3",
+          "skill": "работать с отрицательными значениями",
+          "statement": "Найдите значение $a^3 - a$ при $a = -2$.",
+          "answer": "$-6$",
+          "solution": "$-8 + 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$-10$",
+                "error_code": "2.1.1.negative",
+                "hint": "$a^3 - a = -8 - (-2) = -6$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-2.1.1-04",
+          "difficulty": 2,
+          "skill_id": "2.1.1.s4",
+          "skill": "вычислять выражения с дробями",
+          "statement": "Найдите значение $\\dfrac{2a - b}{3}$ при $a = 0{,}6$, $b = -1{,}8$.",
+          "answer": "$1$",
+          "solution": "$\\dfrac{1{,}2 + 1{,}8}{3}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$-0{,}2$",
+                "error_code": "2.1.1.negative",
+                "hint": "$2a - b = 1{,}2 - (-1{,}8) = 3$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-2.1.1-05",
+          "difficulty": 3,
+          "skill_id": "2.1.1.s3",
+          "skill": "работать с отрицательными значениями",
+          "statement": "Найдите значение $(x - y)^2 - x^2$ при $x = -1$, $y = 4$.",
+          "answer": "$24$",
+          "solution": "$(-5)^2 - 1 = 24$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$-26$",
+                "error_code": "2.1.1.negative",
+                "hint": "$x^2 = (-1)^2 = 1$, вычитается $1$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "2.1.2",
+      "title": "Допустимые значения выражений",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "2.1.2.s1",
+          "title": "находить ограничения знаменателя"
+        },
+        {
+          "skill_id": "2.1.2.s2",
+          "title": "определять область допустимых значений"
+        },
+        {
+          "skill_id": "2.1.2.s3",
+          "title": "проверять допустимость значения"
+        },
+        {
+          "skill_id": "2.1.2.s4",
+          "title": "учитывать несколько ограничений"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить ограничения знаменателя; определять область допустимых значений; проверять допустимость значения; учитывать несколько ограничений.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: numerator, sign, partial, strict.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Значения переменных — целые или простые дроби; хотя бы одно отрицательное значение на difficulty 2–3.",
+          "В задачах на ОДЗ знаменатели — линейные или разложимые квадратичные выражения."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "2.1.2.numerator",
+          "description": "Приравнять к нулю числитель."
+        },
+        {
+          "error_code": "2.1.2.sign",
+          "description": "Знаковая ошибка при решении $ax + b = 0$."
+        },
+        {
+          "error_code": "2.1.2.partial",
+          "description": "Учтено не все ограничения."
+        },
+        {
+          "error_code": "2.1.2.strict",
+          "description": "Перепутать строгое и нестрогое ограничение под корнем."
+        }
+      ],
+      "prerequisites": [
+        "2.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-2.1.2-01",
+          "difficulty": 1,
+          "skill_id": "2.1.2.s1",
+          "skill": "находить ограничения знаменателя",
+          "statement": "При каком значении $x$ не имеет смысла выражение $\\dfrac{7}{x - 5}$?",
+          "answer": "$5$",
+          "solution": "Знаменатель равен нулю при $x = 5$.",
+          "common_mistake": "Ответить $-5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.2-02",
+          "difficulty": 1,
+          "skill_id": "2.1.2.s2",
+          "skill": "определять область допустимых значений",
+          "statement": "Найдите область допустимых значений выражения $\\dfrac{x + 1}{2x + 6}$.",
+          "answer": "$x \\ne -3$",
+          "solution": "$2x + 6 \\ne 0$.",
+          "common_mistake": "Приравнять числитель к нулю.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-2.1.2-03",
+          "difficulty": 2,
+          "skill_id": "2.1.2.s3",
+          "skill": "проверять допустимость значения",
+          "statement": "Является ли $x = 2$ допустимым значением для выражения $\\dfrac{x}{x^2 - 4}$?",
+          "answer": "нет",
+          "solution": "При $x = 2$ знаменатель $4 - 4 = 0$.",
+          "common_mistake": "Проверять только числитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-2.1.2-04",
+          "difficulty": 2,
+          "skill_id": "2.1.2.s4",
+          "skill": "учитывать несколько ограничений",
+          "statement": "Найдите ОДЗ выражения $\\dfrac{1}{x} + \\dfrac{3}{x - 2}$.",
+          "answer": "$x \\ne 0,\\ x \\ne 2$",
+          "solution": "Оба знаменателя должны быть ненулевыми.",
+          "common_mistake": "Учесть только одно ограничение.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-2.1.2-05",
+          "difficulty": 3,
+          "skill_id": "2.1.2.s4",
+          "skill": "учитывать несколько ограничений",
+          "statement": "Найдите ОДЗ выражения $\\dfrac{\\sqrt{x + 4}}{x^2 - 9}$.",
+          "answer": "$[-4;\\ -3) \\cup (-3;\\ 3) \\cup (3;\\ +\\infty)$",
+          "solution": "$x + 4 \\ge 0$ и $x \\ne \\pm 3$.",
+          "common_mistake": "Забыть об одном из корней знаменателя.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-2.1.2-01",
+          "difficulty": 1,
+          "skill_id": "2.1.2.s1",
+          "skill": "находить ограничения знаменателя",
+          "statement": "При каком $x$ не имеет смысла выражение $\\dfrac{4}{x + 9}$?",
+          "answer": "$-9$",
+          "solution": "$x + 9 = 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$9$",
+                "error_code": "2.1.2.sign",
+                "hint": "$x + 9 = 0 \\Rightarrow x = -9$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-2.1.2-02",
+          "difficulty": 1,
+          "skill_id": "2.1.2.s2",
+          "skill": "определять область допустимых значений",
+          "statement": "Найдите ОДЗ выражения $\\dfrac{5}{3x - 12}$.",
+          "answer": "$x \\ne 4$",
+          "solution": "$3x - 12 \\ne 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$x \\ne 0$",
+                "error_code": "2.1.2.numerator",
+                "hint": "Нулю не должен равняться знаменатель $3x - 12$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.1.2-03",
+          "difficulty": 2,
+          "skill_id": "2.1.2.s3",
+          "skill": "проверять допустимость значения",
+          "statement": "Допустимо ли значение $x = -1$ для выражения $\\dfrac{x + 1}{x^2 + 1}$?",
+          "answer": "да",
+          "solution": "$x^2 + 1 = 2 \\ne 0$; числитель может быть нулём.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.1.2.s3",
+            "distractors": [
+              {
+                "answer": "нет",
+                "error_code": "2.1.2.numerator",
+                "hint": "Ноль в числителе допустим; знаменатель $x^2 + 1 \\ne 0$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-2.1.2-04",
+          "difficulty": 2,
+          "skill_id": "2.1.2.s4",
+          "skill": "учитывать несколько ограничений",
+          "statement": "Найдите ОДЗ выражения $\\dfrac{2}{x + 1} - \\dfrac{x}{x - 5}$.",
+          "answer": "$x \\ne -1,\\ x \\ne 5$",
+          "solution": "Два ограничения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$x \\ne -1$",
+                "error_code": "2.1.2.partial",
+                "hint": "Второй знаменатель даёт $x \\ne 5$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.1.2-05",
+          "difficulty": 3,
+          "skill_id": "2.1.2.s4",
+          "skill": "учитывать несколько ограничений",
+          "statement": "Найдите ОДЗ выражения $\\dfrac{x}{\\sqrt{6 - x}}$.",
+          "answer": "$(-\\infty;\\ 6)$",
+          "solution": "$6 - x > 0$ (строго — корень в знаменателе).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ 6]$",
+                "error_code": "2.1.2.strict",
+                "hint": "Корень в знаменателе: $6 - x > 0$ строго."
+              }
+            ]
+          },
+          "answer_type": "interval"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

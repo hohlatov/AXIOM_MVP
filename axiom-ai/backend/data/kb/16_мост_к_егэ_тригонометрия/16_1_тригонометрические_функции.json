@@ -1,0 +1,845 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "hard",
+  "section_id": "16",
+  "section": "Мост к ЕГЭ: тригонометрия",
+  "topic_id": "16.1",
+  "topic": "Тригонометрические функции",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "10.2"
+  ],
+  "oge_kim_relevance": false,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 3,
+  "example_count": 15,
+  "assessment_task_count": 15,
+  "subtopics": [
+    {
+      "subtopic_id": "16.1.1",
+      "title": "Синус, косинус и тангенс",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "16.1.1.s1",
+          "title": "работать с единичной окружностью"
+        },
+        {
+          "skill_id": "16.1.1.s2",
+          "title": "определять знаки функций"
+        },
+        {
+          "skill_id": "16.1.1.s3",
+          "title": "знать табличные значения"
+        },
+        {
+          "skill_id": "16.1.1.s4",
+          "title": "использовать основные соотношения"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: работать с единичной окружностью; определять знаки функций; знать табличные значения; использовать основные соотношения.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: quadrant, sign, table, identity.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Углы — табличные ($\\pi/6$, $\\pi/4$, $\\pi/3$ и приведённые к ним); ответы точные ($\\sqrt{2}/2$, а не 0,71).",
+          "Общее решение уравнений с $n \\in \\mathbb{Z}$; отбор корней — на отрезке длиной не более $2\\pi$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "16.1.1.quadrant",
+          "description": "Неверно определена четверть угла."
+        },
+        {
+          "error_code": "16.1.1.sign",
+          "description": "Неверный знак функции в четверти."
+        },
+        {
+          "error_code": "16.1.1.table",
+          "description": "Ошибка в табличном значении."
+        },
+        {
+          "error_code": "16.1.1.identity",
+          "description": "Ошибка в основном тождестве или определении $\\operatorname{tg}$."
+        }
+      ],
+      "prerequisites": [
+        "10.2.5"
+      ],
+      "examples": [
+        {
+          "id": "E-16.1.1-01",
+          "difficulty": 1,
+          "skill_id": "16.1.1.s3",
+          "skill": "знать табличные значения",
+          "statement": "Вычислите $\\sin 30^\\circ + \\cos 60^\\circ$.",
+          "answer": "$1$",
+          "solution": "$\\dfrac12 + \\dfrac12$.",
+          "common_mistake": "Взять $\\cos 60^\\circ = \\dfrac{\\sqrt3}{2}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-16.1.1-02",
+          "difficulty": 1,
+          "skill_id": "16.1.1.s1",
+          "skill": "работать с единичной окружностью",
+          "statement": "В какой четверти находится угол $\\dfrac{5\\pi}{6}$?",
+          "answer": "во II",
+          "solution": "$\\dfrac{\\pi}{2} < \\dfrac{5\\pi}{6} < \\pi$.",
+          "common_mistake": "Ответить «в I».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-16.1.1-03",
+          "difficulty": 2,
+          "skill_id": "16.1.1.s2",
+          "skill": "определять знаки функций",
+          "statement": "Определите знаки $\\sin \\alpha$ и $\\cos \\alpha$, если $\\alpha = \\dfrac{4\\pi}{3}$.",
+          "answer": "$\\sin < 0$, $\\cos < 0$",
+          "solution": "III четверть.",
+          "common_mistake": "Считать $\\cos > 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-16.1.1-04",
+          "difficulty": 2,
+          "skill_id": "16.1.1.s4",
+          "skill": "использовать основные соотношения",
+          "statement": "Известно, что $\\sin \\alpha = 0{,}6$ и $\\dfrac{\\pi}{2} < \\alpha < \\pi$. Найдите $\\cos \\alpha$.",
+          "answer": "$-0{,}8$",
+          "solution": "$\\cos^2 \\alpha = 1 - 0{,}36 = 0{,}64$; во II четверти косинус отрицателен.",
+          "common_mistake": "Ответить $0{,}8$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-16.1.1-05",
+          "difficulty": 3,
+          "skill_id": "16.1.1.s4",
+          "skill": "использовать основные соотношения",
+          "statement": "Известно, что $\\cos \\alpha = -\\dfrac{5}{13}$ и $\\pi < \\alpha < \\dfrac{3\\pi}{2}$. Найдите $\\operatorname{tg} \\alpha$.",
+          "answer": "$\\dfrac{12}{5}$",
+          "solution": "$\\sin \\alpha = -\\dfrac{12}{13}$ (III четверть); $\\operatorname{tg} \\alpha = \\dfrac{\\sin}{\\cos} = \\dfrac{12}{5}$.",
+          "common_mistake": "Получить отрицательный тангенс.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-16.1.1-01",
+          "difficulty": 1,
+          "skill_id": "16.1.1.s3",
+          "skill": "знать табличные значения",
+          "statement": "Вычислите $\\cos 45^\\circ \\cdot \\sin 45^\\circ$.",
+          "answer": "$0{,}5$",
+          "solution": "$\\dfrac{\\sqrt2}{2} \\cdot \\dfrac{\\sqrt2}{2}$.",
+          "diagnostic": {
+            "isolates": "16.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{\\sqrt{2}}{2}$",
+                "error_code": "16.1.1.table",
+                "hint": "$\\left(\\dfrac{\\sqrt2}{2}\\right)^2 = \\dfrac12$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-16.1.1-02",
+          "difficulty": 1,
+          "skill_id": "16.1.1.s1",
+          "skill": "работать с единичной окружностью",
+          "statement": "В какой четверти находится угол $\\dfrac{7\\pi}{4}$?",
+          "answer": "в IV",
+          "solution": "$\\dfrac{3\\pi}{2} < \\dfrac{7\\pi}{4} < 2\\pi$.",
+          "diagnostic": {
+            "isolates": "16.1.1.s1",
+            "distractors": [
+              {
+                "answer": "в III",
+                "error_code": "16.1.1.quadrant",
+                "hint": "$\\dfrac{7\\pi}{4} = 315^\\circ$ — IV четверть."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-16.1.1-03",
+          "difficulty": 2,
+          "skill_id": "16.1.1.s2",
+          "skill": "определять знаки функций",
+          "statement": "Определите знак произведения $\\sin 200^\\circ \\cdot \\cos 200^\\circ$.",
+          "answer": "положительный",
+          "solution": "III четверть: оба отрицательны.",
+          "diagnostic": {
+            "isolates": "16.1.1.s2",
+            "distractors": [
+              {
+                "answer": "отрицательный",
+                "error_code": "16.1.1.sign",
+                "hint": "В III четверти и синус, и косинус отрицательны."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-16.1.1-04",
+          "difficulty": 2,
+          "skill_id": "16.1.1.s4",
+          "skill": "использовать основные соотношения",
+          "statement": "$\\cos \\alpha = 0{,}8$, $\\dfrac{3\\pi}{2} < \\alpha < 2\\pi$. Найдите $\\sin \\alpha$.",
+          "answer": "$-0{,}6$",
+          "solution": "IV четверть: синус отрицателен.",
+          "diagnostic": {
+            "isolates": "16.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$0{,}6$",
+                "error_code": "16.1.1.sign",
+                "hint": "В IV четверти синус отрицателен."
+              },
+              {
+                "answer": "$0{,}2$",
+                "error_code": "16.1.1.identity",
+                "hint": "$\\sin^2 \\alpha = 1 - \\cos^2 \\alpha$, а не $1 - \\cos \\alpha$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-16.1.1-05",
+          "difficulty": 3,
+          "skill_id": "16.1.1.s4",
+          "skill": "использовать основные соотношения",
+          "statement": "$\\operatorname{tg} \\alpha = -\\dfrac{3}{4}$, $\\dfrac{\\pi}{2} < \\alpha < \\pi$. Найдите $\\sin \\alpha$.",
+          "answer": "$0{,}6$",
+          "solution": "$1 + \\operatorname{tg}^2 = \\dfrac{1}{\\cos^2} \\Rightarrow \\cos^2 = 0{,}64$, $\\cos = -0{,}8$; $\\sin = \\operatorname{tg} \\cdot \\cos = 0{,}6$.",
+          "diagnostic": {
+            "isolates": "16.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$-0{,}6$",
+                "error_code": "16.1.1.sign",
+                "hint": "Во II четверти синус положителен."
+              },
+              {
+                "answer": "$0{,}8$",
+                "error_code": "16.1.1.identity",
+                "hint": "$0{,}8$ — модуль косинуса."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "16.1.2",
+      "title": "Тригонометрические формулы",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "16.1.2.s1",
+          "title": "применять основное тождество"
+        },
+        {
+          "skill_id": "16.1.2.s2",
+          "title": "использовать формулы приведения"
+        },
+        {
+          "skill_id": "16.1.2.s3",
+          "title": "использовать формулы двойного угла"
+        },
+        {
+          "skill_id": "16.1.2.s4",
+          "title": "упрощать выражения"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: применять основное тождество; использовать формулы приведения; использовать формулы двойного угла; упрощать выражения.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: reduction, double, identity, simplify.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Углы — табличные ($\\pi/6$, $\\pi/4$, $\\pi/3$ и приведённые к ним); ответы точные ($\\sqrt{2}/2$, а не 0,71).",
+          "Общее решение уравнений с $n \\in \\mathbb{Z}$; отбор корней — на отрезке длиной не более $2\\pi$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "16.1.2.reduction",
+          "description": "Ошибка в формуле приведения (знак или смена функции)."
+        },
+        {
+          "error_code": "16.1.2.double",
+          "description": "Ошибка в формуле двойного угла."
+        },
+        {
+          "error_code": "16.1.2.identity",
+          "description": "Основное тождество применено неверно."
+        },
+        {
+          "error_code": "16.1.2.simplify",
+          "description": "Ошибка при упрощении."
+        }
+      ],
+      "prerequisites": [
+        "16.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-16.1.2-01",
+          "difficulty": 1,
+          "skill_id": "16.1.2.s1",
+          "skill": "применять основное тождество",
+          "statement": "Упростите $\\sin^2 \\alpha + \\cos^2 \\alpha + 1$.",
+          "answer": "$2$",
+          "solution": "Основное тождество.",
+          "common_mistake": "Получить $1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-16.1.2-02",
+          "difficulty": 1,
+          "skill_id": "16.1.2.s2",
+          "skill": "использовать формулы приведения",
+          "statement": "Вычислите $\\cos 150^\\circ$.",
+          "answer": "$-\\dfrac{\\sqrt{3}}{2}$",
+          "solution": "$\\cos (180^\\circ - 30^\\circ) = -\\cos 30^\\circ$.",
+          "common_mistake": "Оставить положительный знак.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-16.1.2-03",
+          "difficulty": 2,
+          "skill_id": "16.1.2.s3",
+          "skill": "использовать формулы двойного угла",
+          "statement": "Найдите $\\sin 2\\alpha$, если $\\sin \\alpha = 0{,}6$, $\\cos \\alpha = 0{,}8$.",
+          "answer": "$0{,}96$",
+          "solution": "$2 \\sin \\alpha \\cos \\alpha$.",
+          "common_mistake": "Взять $2\\sin \\alpha = 1{,}2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-16.1.2-04",
+          "difficulty": 2,
+          "skill_id": "16.1.2.s2",
+          "skill": "использовать формулы приведения",
+          "statement": "Упростите $\\sin\\left(\\dfrac{\\pi}{2} - \\alpha\\right) + \\cos(\\pi - \\alpha)$.",
+          "answer": "$0$",
+          "solution": "$\\cos \\alpha - \\cos \\alpha$.",
+          "common_mistake": "Получить $2\\cos \\alpha$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-16.1.2-05",
+          "difficulty": 3,
+          "skill_id": "16.1.2.s4",
+          "skill": "упрощать выражения",
+          "statement": "Упростите $\\dfrac{1 - \\cos 2\\alpha}{\\sin 2\\alpha}$.",
+          "answer": "$\\operatorname{tg} \\alpha$",
+          "solution": "$\\dfrac{2\\sin^2 \\alpha}{2 \\sin \\alpha \\cos \\alpha}$.",
+          "common_mistake": "Сократить $\\cos 2\\alpha$ с $\\sin 2\\alpha$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-16.1.2-01",
+          "difficulty": 1,
+          "skill_id": "16.1.2.s1",
+          "skill": "применять основное тождество",
+          "statement": "Упростите $1 - \\sin^2 \\alpha$.",
+          "answer": "$\\cos^2 \\alpha$",
+          "solution": "Из основного тождества.",
+          "diagnostic": {
+            "isolates": "16.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$\\cos \\alpha$",
+                "error_code": "16.1.2.identity",
+                "hint": "$1 - \\sin^2 \\alpha = \\cos^2 \\alpha$, без извлечения корня."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-16.1.2-02",
+          "difficulty": 1,
+          "skill_id": "16.1.2.s2",
+          "skill": "использовать формулы приведения",
+          "statement": "Вычислите $\\sin 210^\\circ$.",
+          "answer": "$-\\dfrac{1}{2}$",
+          "solution": "$\\sin(180^\\circ + 30^\\circ) = -\\sin 30^\\circ$.",
+          "diagnostic": {
+            "isolates": "16.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{1}{2}$",
+                "error_code": "16.1.2.reduction",
+                "hint": "$210^\\circ$ в III четверти — синус отрицателен."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-16.1.2-03",
+          "difficulty": 2,
+          "skill_id": "16.1.2.s3",
+          "skill": "использовать формулы двойного угла",
+          "statement": "Найдите $\\cos 2\\alpha$, если $\\cos \\alpha = 0{,}6$.",
+          "answer": "$-0{,}28$",
+          "solution": "$2\\cos^2 \\alpha - 1 = 0{,}72 - 1$.",
+          "diagnostic": {
+            "isolates": "16.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$0{,}72$",
+                "error_code": "16.1.2.double",
+                "hint": "$\\cos 2\\alpha = 2\\cos^2 \\alpha - 1$."
+              },
+              {
+                "answer": "$1{,}2$",
+                "error_code": "16.1.2.double",
+                "hint": "Не $2\\cos \\alpha$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-16.1.2-04",
+          "difficulty": 2,
+          "skill_id": "16.1.2.s2",
+          "skill": "использовать формулы приведения",
+          "statement": "Упростите $\\cos\\left(\\dfrac{\\pi}{2} + \\alpha\\right) + \\sin(\\pi + \\alpha)$.",
+          "answer": "$-2\\sin \\alpha$",
+          "solution": "$-\\sin \\alpha - \\sin \\alpha$.",
+          "diagnostic": {
+            "isolates": "16.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$0$",
+                "error_code": "16.1.2.reduction",
+                "hint": "$\\cos\\left(\\frac{\\pi}{2} + \\alpha\\right) = -\\sin \\alpha$, и $\\sin(\\pi + \\alpha) = -\\sin \\alpha$ — оба со знаком минус."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-16.1.2-05",
+          "difficulty": 3,
+          "skill_id": "16.1.2.s4",
+          "skill": "упрощать выражения",
+          "statement": "Упростите $\\dfrac{\\sin 2\\alpha}{1 + \\cos 2\\alpha}$.",
+          "answer": "$\\operatorname{tg} \\alpha$",
+          "solution": "$\\dfrac{2\\sin\\alpha\\cos\\alpha}{2\\cos^2 \\alpha}$.",
+          "diagnostic": {
+            "isolates": "16.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$\\operatorname{ctg} \\alpha$",
+                "error_code": "16.1.2.double",
+                "hint": "$1 + \\cos 2\\alpha = 2\\cos^2 \\alpha$, в знаменателе остаётся $\\cos \\alpha$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "16.1.3",
+      "title": "Простейшие тригонометрические уравнения",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "16.1.3.s1",
+          "title": "решать sin x=a"
+        },
+        {
+          "skill_id": "16.1.3.s2",
+          "title": "решать cos x=a"
+        },
+        {
+          "skill_id": "16.1.3.s3",
+          "title": "решать tg x=a"
+        },
+        {
+          "skill_id": "16.1.3.s4",
+          "title": "отбирать корни на промежутке"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: решать sin x=a; решать cos x=a; решать tg x=a; отбирать корни на промежутке.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: series, table, tg_period, select.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Углы — табличные ($\\pi/6$, $\\pi/4$, $\\pi/3$ и приведённые к ним); ответы точные ($\\sqrt{2}/2$, а не 0,71).",
+          "Общее решение уравнений с $n \\in \\mathbb{Z}$; отбор корней — на отрезке длиной не более $2\\pi$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "16.1.3.series",
+          "description": "Потеряна одна из серий корней или период."
+        },
+        {
+          "error_code": "16.1.3.table",
+          "description": "Ошибка в табличном значении арксинуса/арккосинуса."
+        },
+        {
+          "error_code": "16.1.3.tg_period",
+          "description": "Для тангенса взят период $2\\pi$."
+        },
+        {
+          "error_code": "16.1.3.select",
+          "description": "Ошибка при отборе корней на промежутке."
+        }
+      ],
+      "prerequisites": [
+        "16.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-16.1.3-01",
+          "difficulty": 1,
+          "skill_id": "16.1.3.s1",
+          "skill": "решать sin x=a",
+          "statement": "Решите уравнение $\\sin x = \\dfrac{1}{2}$.",
+          "answer": "$x = (-1)^n \\dfrac{\\pi}{6} + \\pi n$, $n \\in \\mathbb{Z}$",
+          "solution": "Табличное значение $\\arcsin \\dfrac12 = \\dfrac{\\pi}{6}$.",
+          "common_mistake": "Записать только $\\dfrac{\\pi}{6} + 2\\pi n$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-16.1.3-02",
+          "difficulty": 1,
+          "skill_id": "16.1.3.s2",
+          "skill": "решать cos x=a",
+          "statement": "Решите уравнение $\\cos x = 0$.",
+          "answer": "$x = \\dfrac{\\pi}{2} + \\pi n$, $n \\in \\mathbb{Z}$",
+          "solution": "Частный случай.",
+          "common_mistake": "Записать $2\\pi n$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-16.1.3-03",
+          "difficulty": 2,
+          "skill_id": "16.1.3.s3",
+          "skill": "решать tg x=a",
+          "statement": "Решите уравнение $\\operatorname{tg} x = \\sqrt{3}$.",
+          "answer": "$x = \\dfrac{\\pi}{3} + \\pi n$, $n \\in \\mathbb{Z}$",
+          "solution": "Период тангенса $\\pi$.",
+          "common_mistake": "Взять период $2\\pi$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-16.1.3-04",
+          "difficulty": 2,
+          "skill_id": "16.1.3.s2",
+          "skill": "решать cos x=a",
+          "statement": "Решите уравнение $\\cos x = -\\dfrac{\\sqrt{2}}{2}$.",
+          "answer": "$x = \\pm \\dfrac{3\\pi}{4} + 2\\pi n$, $n \\in \\mathbb{Z}$",
+          "solution": "$\\arccos\\left(-\\dfrac{\\sqrt2}{2}\\right) = \\dfrac{3\\pi}{4}$.",
+          "common_mistake": "Взять $\\dfrac{\\pi}{4}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-16.1.3-05",
+          "difficulty": 3,
+          "skill_id": "16.1.3.s4",
+          "skill": "отбирать корни на промежутке",
+          "statement": "Найдите корни уравнения $\\sin x = -\\dfrac{\\sqrt{3}}{2}$, принадлежащие отрезку $[0;\\ 2\\pi]$.",
+          "answer": "$\\dfrac{4\\pi}{3};\\ \\dfrac{5\\pi}{3}$",
+          "solution": "Общее решение $x = (-1)^{n+1}\\dfrac{\\pi}{3} + \\pi n$; на $[0; 2\\pi]$: $\\dfrac{4\\pi}{3}$ и $\\dfrac{5\\pi}{3}$.",
+          "common_mistake": "Включить $-\\dfrac{\\pi}{3}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-16.1.3-01",
+          "difficulty": 1,
+          "skill_id": "16.1.3.s1",
+          "skill": "решать sin x=a",
+          "statement": "Решите уравнение $\\sin x = 1$.",
+          "answer": "$x = \\dfrac{\\pi}{2} + 2\\pi n$, $n \\in \\mathbb{Z}$",
+          "solution": "Частный случай.",
+          "diagnostic": {
+            "isolates": "16.1.3.s1",
+            "distractors": [
+              {
+                "answer": "$x = \\dfrac{\\pi}{2} + \\pi n$",
+                "error_code": "16.1.3.series",
+                "hint": "При $x = \\dfrac{3\\pi}{2}$ синус равен $-1$; период $2\\pi$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-16.1.3-02",
+          "difficulty": 1,
+          "skill_id": "16.1.3.s2",
+          "skill": "решать cos x=a",
+          "statement": "Решите уравнение $\\cos x = \\dfrac{1}{2}$.",
+          "answer": "$x = \\pm \\dfrac{\\pi}{3} + 2\\pi n$, $n \\in \\mathbb{Z}$",
+          "solution": "$\\arccos \\dfrac12 = \\dfrac{\\pi}{3}$.",
+          "diagnostic": {
+            "isolates": "16.1.3.s2",
+            "distractors": [
+              {
+                "answer": "$x = \\pm \\dfrac{\\pi}{6} + 2\\pi n$",
+                "error_code": "16.1.3.table",
+                "hint": "$\\cos \\dfrac{\\pi}{3} = \\dfrac12$."
+              },
+              {
+                "answer": "$x = \\dfrac{\\pi}{3} + 2\\pi n$",
+                "error_code": "16.1.3.series",
+                "hint": "Потеряна серия $-\\dfrac{\\pi}{3} + 2\\pi n$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-16.1.3-03",
+          "difficulty": 2,
+          "skill_id": "16.1.3.s3",
+          "skill": "решать tg x=a",
+          "statement": "Решите уравнение $\\operatorname{tg} x = -1$.",
+          "answer": "$x = -\\dfrac{\\pi}{4} + \\pi n$, $n \\in \\mathbb{Z}$",
+          "solution": "$\\operatorname{arctg}(-1) = -\\dfrac{\\pi}{4}$.",
+          "diagnostic": {
+            "isolates": "16.1.3.s3",
+            "distractors": [
+              {
+                "answer": "$x = -\\dfrac{\\pi}{4} + 2\\pi n$",
+                "error_code": "16.1.3.tg_period",
+                "hint": "Период тангенса равен $\\pi$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-16.1.3-04",
+          "difficulty": 2,
+          "skill_id": "16.1.3.s1",
+          "skill": "решать sin x=a",
+          "statement": "Решите уравнение $2\\sin x + 1 = 0$.",
+          "answer": "$x = (-1)^{n+1} \\dfrac{\\pi}{6} + \\pi n$, $n \\in \\mathbb{Z}$",
+          "solution": "$\\sin x = -\\dfrac12$.",
+          "diagnostic": {
+            "isolates": "16.1.3.s1",
+            "distractors": [
+              {
+                "answer": "$x = (-1)^n \\dfrac{\\pi}{6} + \\pi n$",
+                "error_code": "16.1.3.series",
+                "hint": "$\\arcsin\\left(-\\dfrac12\\right) = -\\dfrac{\\pi}{6}$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-16.1.3-05",
+          "difficulty": 3,
+          "skill_id": "16.1.3.s4",
+          "skill": "отбирать корни на промежутке",
+          "statement": "Найдите корни уравнения $\\cos x = -\\dfrac{1}{2}$ на отрезке $[-\\pi;\\ \\pi]$.",
+          "answer": "$-\\dfrac{2\\pi}{3};\\ \\dfrac{2\\pi}{3}$",
+          "solution": "$x = \\pm \\dfrac{2\\pi}{3} + 2\\pi n$; на отрезке — при $n = 0$.",
+          "diagnostic": {
+            "isolates": "16.1.3.s4",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2\\pi}{3}$",
+                "error_code": "16.1.3.select",
+                "hint": "Есть и $-\\dfrac{2\\pi}{3}$."
+              },
+              {
+                "answer": "$\\pm \\dfrac{\\pi}{3}$",
+                "error_code": "16.1.3.table",
+                "hint": "$\\cos \\dfrac{\\pi}{3} = \\dfrac12$, нужен $-\\dfrac12$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

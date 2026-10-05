@@ -1,0 +1,132 @@
+
+from __future__ import annotations
+from typing import Any, Literal
+from pydantic import BaseModel, Field
+
+
+
+class PublicTask(BaseModel):
+    id: str
+    task_number: int
+    task_number_in_subtopic: int | None = None
+    topic: str | None = None
+    subtopic: str | None = None
+    difficulty: str | None = None
+    context: str | None = None
+    condition: str
+    grading_focus: dict[str, Any] = Field(default_factory=dict)
+    visualization: dict[str, Any] | None = None
+
+class SolutionStep(BaseModel):
+    id: str
+    latex: str
+
+
+class StudentSolution(BaseModel):
+    steps: list[SolutionStep] = Field(default_factory=list)
+
+
+class ShortAnswerRequest(BaseModel):
+    task_id: str
+    answer: str
+
+
+class ShortAnswerResponse(BaseModel):
+    correct: bool
+    task_number: int
+    attempt_feedback: str
+
+
+class GradeRequest(BaseModel):
+    task_id: str
+    solution: StudentSolution
+    graph: dict[str, Any] | None = None
+    geometry: dict[str, Any] | None = None
+
+
+class StructuralCheck(BaseModel):
+    status: Literal["ok","warning","not_applicable","correct","partial","incorrect"] = "not_applicable"
+    findings: list[str] = Field(default_factory=list)
+    graph_similarity: float | None = None
+    family_match: bool | None = None
+    branch_count_match: bool | None = None
+    domain_match: bool | None = None
+    key_points_match: bool | None = None
+    geometry_coverage: float | None = None
+    geometry_matched: list[str] = Field(default_factory=list)
+    geometry_missing: list[str] = Field(default_factory=list)
+
+
+class GradeResponse(BaseModel):
+    score: int | None
+    max_score: int
+    is_preliminary: bool = True
+    ai_used: bool
+    verdict: str
+    strengths: list[str] = Field(default_factory=list)
+    issues: list[str] = Field(default_factory=list)
+    next_step: str
+    structural_check: StructuralCheck
+
+
+class TutorAttempt(BaseModel):
+    answer: str
+    correct: bool = False
+
+
+class TutorRequest(BaseModel):
+    task_id: str
+    attempts: list[TutorAttempt] = Field(default_factory=list)
+    questions: list[str] = Field(default_factory=list)
+    question: str | None = None
+
+
+class TutorResponse(BaseModel):
+    hint: str
+    level: int
+    mistakes: int
+    ai_used: bool
+
+
+class SkillGenerateRequest(BaseModel):
+    subtopic_id: str
+    skill_id: str
+    difficulty: int = Field(ge=1, le=3)
+    previous_statements: list[str] = Field(default_factory=list, max_length=6)
+    generation_index: int = Field(default=0, ge=0)
+    lesson_phase: Literal["practice", "bridge"] = "practice"
+    secondary_topic: str | None = None
+
+
+class SkillTheoryRequest(BaseModel):
+    subtopic_id: str
+    skill_id: str
+
+
+class SkillCheckRequest(BaseModel):
+    task_id: str
+    answer: str = ""
+    solution: str = ""
+
+
+class AITutorMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=6000)
+
+
+class AITutorRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=6000)
+    history: list[AITutorMessage] = Field(default_factory=list, max_length=20)
+    subtopic_id: str | None = None
+
+
+class AITutorSource(BaseModel):
+    kind: Literal["knowledge", "pedagogy"]
+    title: str
+
+
+class AITutorResponse(BaseModel):
+    answer: str
+    sources: list[AITutorSource] = Field(default_factory=list)
+    ai_used: bool
+    visual_spec: dict[str, Any] | None = None

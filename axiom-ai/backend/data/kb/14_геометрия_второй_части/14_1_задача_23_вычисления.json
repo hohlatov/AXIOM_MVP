@@ -1,0 +1,443 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "advanced",
+  "section_id": "14",
+  "section": "Геометрия второй части",
+  "topic_id": "14.1",
+  "topic": "Задача 23 — вычисления",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "10.3",
+    "10.4"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 1,
+  "example_count": 5,
+  "assessment_task_count": 5,
+  "subtopics": [
+    {
+      "subtopic_id": "14.1.1",
+      "title": "Вычислительная планиметрия",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "14.1.1.s1",
+          "title": "строить цепочку геометрических фактов"
+        },
+        {
+          "skill_id": "14.1.1.s2",
+          "title": "использовать подобие"
+        },
+        {
+          "skill_id": "14.1.1.s3",
+          "title": "применять теорему Пифагора"
+        },
+        {
+          "skill_id": "14.1.1.s4",
+          "title": "вычислять длины, углы и площади"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: строить цепочку геометрических фактов; использовать подобие; применять теорему Пифагора; вычислять длины, углы и площади.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: bisector, similar, pythagoras, area, chain.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Многошаговое решение с цепочкой фактов; целые стороны, площади через Герона с целым результатом.",
+          "К задачам с «на рисунке» — graph_spec type figure."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "14.1.1.bisector",
+          "description": "Свойство биссектрисы применено к неверным отрезкам."
+        },
+        {
+          "error_code": "14.1.1.similar",
+          "description": "Неверно составлена пропорция подобия."
+        },
+        {
+          "error_code": "14.1.1.pythagoras",
+          "description": "Ошибка при применении теоремы Пифагора."
+        },
+        {
+          "error_code": "14.1.1.area",
+          "description": "Ошибка в формуле площади (Герон, через высоту, $S = pr$)."
+        },
+        {
+          "error_code": "14.1.1.chain",
+          "description": "Пропущено звено рассуждения (например, не найдена высота)."
+        }
+      ],
+      "prerequisites": [
+        "10.3.3",
+        "10.4.3"
+      ],
+      "examples": [
+        {
+          "id": "E-14.1.1-01",
+          "difficulty": 1,
+          "skill_id": "14.1.1.s3",
+          "skill": "применять теорему Пифагора",
+          "statement": "В равнобедренном треугольнике боковая сторона $13$, основание $10$. Найдите высоту, проведённую к основанию.",
+          "answer": "$12$",
+          "solution": "$\\sqrt{169 - 25}$.",
+          "common_mistake": "Не разделить основание пополам.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-14.1.1-02",
+          "difficulty": 1,
+          "skill_id": "14.1.1.s1",
+          "skill": "строить цепочку геометрических фактов",
+          "statement": "Биссектриса угла $A$ треугольника $ABC$ делит сторону $BC$ на отрезки $4$ и $6$ (считая от $B$), $AB = 6$. Найдите $AC$.",
+          "answer": "$9$",
+          "solution": "$\\dfrac{AB}{AC} = \\dfrac{BK}{KC} \\Rightarrow AC = 6 \\cdot \\dfrac64$.",
+          "common_mistake": "Записать $\\dfrac{AB}{AC} = \\dfrac{KC}{BK}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-14.1.1-03",
+          "difficulty": 2,
+          "skill_id": "14.1.1.s2",
+          "skill": "использовать подобие",
+          "statement": "Прямая, параллельная стороне $AC$ треугольника $ABC$, пересекает $AB$ в точке $D$ и $BC$ в точке $E$; $BD = 3$, $DA = 6$, $DE = 4$. Найдите $AC$.",
+          "answer": "$12$",
+          "solution": "$\\triangle BDE \\sim \\triangle BAC$ с $k = \\dfrac{BA}{BD} = 3$.",
+          "common_mistake": "Взять $k = \\dfrac{DA}{BD} = 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-14.1.1-04",
+          "difficulty": 2,
+          "skill_id": "14.1.1.s4",
+          "skill": "вычислять длины, углы и площади",
+          "statement": "Найдите площадь треугольника со сторонами $13$, $14$, $15$.",
+          "answer": "$84$",
+          "solution": "$p = 21$; $S = \\sqrt{21 \\cdot 8 \\cdot 7 \\cdot 6} = 84$.",
+          "common_mistake": "Ошибка в формуле Герона.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-14.1.1-05",
+          "difficulty": 3,
+          "skill_id": "14.1.1.s1",
+          "skill": "строить цепочку геометрических фактов",
+          "statement": "В треугольнике $ABC$ $AB = 15$, $BC = 13$, $AC = 14$, $BH$ — высота. Найдите $AH$.",
+          "answer": "$9$",
+          "solution": "$S = 84$ (Герон), $BH = \\dfrac{2 \\cdot 84}{14} = 12$; $AH = \\sqrt{15^2 - 12^2} = 9$.",
+          "common_mistake": "Считать $H$ серединой $AC$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                14,
+                0
+              ],
+              "B": [
+                9,
+                12
+              ],
+              "H": [
+                9,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "H",
+                "style": "dashed"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "H",
+                "from": "B",
+                "to": "C",
+                "right": true
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "A",
+                  "B"
+                ],
+                "text": "15",
+                "side": 1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "B",
+                  "C"
+                ],
+                "text": "13",
+                "side": 1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "A",
+                  "C"
+                ],
+                "text": "14",
+                "side": -1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-14.1.1-01",
+          "difficulty": 1,
+          "skill_id": "14.1.1.s3",
+          "skill": "применять теорему Пифагора",
+          "statement": "Катеты прямоугольного треугольника $8$ и $15$. Найдите высоту, проведённую к гипотенузе.",
+          "answer": "$\\dfrac{120}{17}$",
+          "solution": "Гипотенуза $17$; $h = \\dfrac{ab}{c}$.",
+          "diagnostic": {
+            "isolates": "14.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{17}{2}$",
+                "error_code": "14.1.1.area",
+                "hint": "Медиана к гипотенузе равна её половине, а высота — $\\dfrac{ab}{c}$."
+              },
+              {
+                "answer": "$60$",
+                "error_code": "14.1.1.chain",
+                "hint": "$60$ — площадь; разделите $2S$ на гипотенузу."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-14.1.1-02",
+          "difficulty": 1,
+          "skill_id": "14.1.1.s1",
+          "skill": "строить цепочку геометрических фактов",
+          "statement": "Биссектриса $BD$ треугольника $ABC$ делит $AC$ на $AD = 5$ и $DC = 7$, $BC = 14$. Найдите $AB$.",
+          "answer": "$10$",
+          "solution": "$\\dfrac{AB}{BC} = \\dfrac{AD}{DC} \\Rightarrow AB = 14 \\cdot \\dfrac57$.",
+          "diagnostic": {
+            "isolates": "14.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$19{,}6$",
+                "error_code": "14.1.1.bisector",
+                "hint": "$AB$ относится к $BC$ как $AD$ к $DC$, то есть $5 : 7$, значит $AB < BC$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-14.1.1-03",
+          "difficulty": 2,
+          "skill_id": "14.1.1.s2",
+          "skill": "использовать подобие",
+          "statement": "Диагонали трапеции $ABCD$ ($AD \\parallel BC$) пересекаются в точке $O$, $AD = 12$, $BC = 4$, $BO = 3$. Найдите $OD$.",
+          "answer": "$9$",
+          "solution": "$\\triangle BOC \\sim \\triangle DOA$, $k = 3$.",
+          "diagnostic": {
+            "isolates": "14.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$1$",
+                "error_code": "14.1.1.similar",
+                "hint": "Отрезок $OD$ лежит у большего основания — он больше $BO$."
+              },
+              {
+                "answer": "$3$",
+                "error_code": "14.1.1.similar",
+                "hint": "Диагонали трапеции не делятся пополам."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-14.1.1-04",
+          "difficulty": 2,
+          "skill_id": "14.1.1.s4",
+          "skill": "вычислять длины, углы и площади",
+          "statement": "Стороны треугольника $10$, $10$, $12$. Найдите площадь.",
+          "answer": "$48$",
+          "solution": "Высота к основанию $\\sqrt{100 - 36} = 8$; $S = \\dfrac12 \\cdot 12 \\cdot 8$.",
+          "diagnostic": {
+            "isolates": "14.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$96$",
+                "error_code": "14.1.1.area",
+                "hint": "Забыт множитель $\\frac12$."
+              },
+              {
+                "answer": "$60$",
+                "error_code": "14.1.1.pythagoras",
+                "hint": "Высота $8$, а не $10$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-14.1.1-05",
+          "difficulty": 3,
+          "skill_id": "14.1.1.s4",
+          "skill": "вычислять длины, углы и площади",
+          "statement": "В треугольнике $ABC$ $AB = BC = 10$, $AC = 12$. Найдите радиус вписанной окружности.",
+          "answer": "$3$",
+          "solution": "$S = 48$, $p = 16$; $r = \\dfrac{S}{p} = 3$.",
+          "diagnostic": {
+            "isolates": "14.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$1{,}5$",
+                "error_code": "14.1.1.area",
+                "hint": "$r = \\dfrac{S}{p}$, где $p$ — полупериметр $16$, а не периметр."
+              },
+              {
+                "answer": "$8$",
+                "error_code": "14.1.1.chain",
+                "hint": "$8$ — высота, не радиус."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                12,
+                0
+              ],
+              "B": [
+                6,
+                8
+              ],
+              "O": [
+                6,
+                3
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "kind": "circle",
+                "center": "O",
+                "radius": 3
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "O",
+                "style": "dashed"
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "A",
+                "style": "dashed"
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

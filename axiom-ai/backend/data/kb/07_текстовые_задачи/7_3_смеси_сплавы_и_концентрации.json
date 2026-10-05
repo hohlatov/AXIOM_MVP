@@ -1,0 +1,296 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "7",
+  "section": "Текстовые задачи",
+  "topic_id": "7.3",
+  "topic": "Смеси, сплавы и концентрации",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.4"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 1,
+  "example_count": 5,
+  "assessment_task_count": 5,
+  "subtopics": [
+    {
+      "subtopic_id": "7.3.1",
+      "title": "Концентрации и смеси",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "7.3.1.s1",
+          "title": "находить массу вещества"
+        },
+        {
+          "skill_id": "7.3.1.s2",
+          "title": "находить концентрацию"
+        },
+        {
+          "skill_id": "7.3.1.s3",
+          "title": "составлять баланс вещества"
+        },
+        {
+          "skill_id": "7.3.1.s4",
+          "title": "решать задачи на смешивание"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить массу вещества; находить концентрацию; составлять баланс вещества; решать задачи на смешивание.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: percent, base, mass_change, balance.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Массы и концентрации — целые проценты; вещество считать по балансу, воду — без вещества.",
+          "На difficulty 3 — смешивание двух растворов с неизвестной массой одного из них."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "7.3.1.percent",
+          "description": "Ошибка перевода процентов."
+        },
+        {
+          "error_code": "7.3.1.base",
+          "description": "Концентрация от массы воды, а не раствора."
+        },
+        {
+          "error_code": "7.3.1.mass_change",
+          "description": "Не изменена масса раствора после добавления."
+        },
+        {
+          "error_code": "7.3.1.balance",
+          "description": "Ошибка в уравнении баланса вещества."
+        }
+      ],
+      "prerequisites": [
+        "1.4.7"
+      ],
+      "examples": [
+        {
+          "id": "E-7.3.1-01",
+          "difficulty": 1,
+          "skill_id": "7.3.1.s1",
+          "skill": "находить массу вещества",
+          "statement": "Сколько граммов соли содержится в $400$ г $15\\%$-го раствора?",
+          "answer": "$60$ г",
+          "solution": "$400 \\cdot 0{,}15 = 60$ г.",
+          "common_mistake": "Разделить на $15$ вместо умножения на $0{,}15$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.3.1-02",
+          "difficulty": 1,
+          "skill_id": "7.3.1.s2",
+          "skill": "находить концентрацию",
+          "statement": "В $150$ г раствора содержится $30$ г соли. Найдите концентрацию раствора.",
+          "answer": "$20\\%$",
+          "solution": "$\\dfrac{30}{150} \\cdot 100\\% = 20\\%$.",
+          "common_mistake": "Разделить массу соли на массу воды ($120$ г).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.3.1-03",
+          "difficulty": 2,
+          "skill_id": "7.3.1.s3",
+          "skill": "составлять баланс вещества",
+          "statement": "К $200$ г $10\\%$-го раствора добавили $50$ г воды. Какой стала концентрация?",
+          "answer": "$8\\%$",
+          "solution": "Соли $20$ г, масса раствора $250$ г; $\\dfrac{20}{250} = 0{,}08$.",
+          "common_mistake": "Не изменить массу раствора после добавления воды.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.3.1-04",
+          "difficulty": 2,
+          "skill_id": "7.3.1.s4",
+          "skill": "решать задачи на смешивание",
+          "statement": "Смешали $300$ г $20\\%$-го и $200$ г $10\\%$-го растворов. Найдите концентрацию смеси.",
+          "answer": "$16\\%$",
+          "solution": "Вещества $60 + 20 = 80$ г в $500$ г: $16\\%$.",
+          "common_mistake": "Взять среднее арифметическое процентов ($15\\%$).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.3.1-05",
+          "difficulty": 3,
+          "skill_id": "7.3.1.s4",
+          "skill": "решать задачи на смешивание",
+          "statement": "Сколько граммов воды нужно добавить к $500$ г $12\\%$-го раствора, чтобы получить $10\\%$-й раствор?",
+          "answer": "$100$ г",
+          "solution": "Соли $60$ г: $\\dfrac{60}{500 + x} = 0{,}1$, $500 + x = 600$, $x = 100$.",
+          "common_mistake": "Составить уравнение с изменением массы соли.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-7.3.1-01",
+          "difficulty": 1,
+          "skill_id": "7.3.1.s1",
+          "skill": "находить массу вещества",
+          "statement": "Найдите массу кислоты в $250$ г $8\\%$-го раствора.",
+          "answer": "$20$ г",
+          "solution": "$250 \\cdot 0{,}08 = 20$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.3.1.s1",
+            "distractors": [
+              {
+                "answer": "$31{,}25$ г",
+                "error_code": "7.3.1.percent",
+                "hint": "$250 \\cdot 0{,}08$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.3.1-02",
+          "difficulty": 1,
+          "skill_id": "7.3.1.s2",
+          "skill": "находить концентрацию",
+          "statement": "В $300$ г раствора $45$ г сахара. Найдите концентрацию.",
+          "answer": "$15\\%$",
+          "solution": "$45 : 300 = 0{,}15$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$17{,}6\\%$",
+                "error_code": "7.3.1.base",
+                "hint": "Делите на массу раствора $300$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.3.1-03",
+          "difficulty": 2,
+          "skill_id": "7.3.1.s3",
+          "skill": "составлять баланс вещества",
+          "statement": "В $180$ г $5\\%$-го раствора соли добавили ещё $20$ г соли. Найдите концентрацию нового раствора.",
+          "answer": "$14{,}5\\%$",
+          "solution": "Соли $9 + 20 = 29$ г, раствора $200$ г; $29 : 200 = 0{,}145$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.3.1.s3",
+            "distractors": [
+              {
+                "answer": "$16{,}1\\%$",
+                "error_code": "7.3.1.mass_change",
+                "hint": "Масса раствора стала $200$ г."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.3.1-04",
+          "difficulty": 2,
+          "skill_id": "7.3.1.s4",
+          "skill": "решать задачи на смешивание",
+          "statement": "Смешали $100$ г $30\\%$-го и $300$ г $10\\%$-го растворов. Найдите концентрацию.",
+          "answer": "$15\\%$",
+          "solution": "$(30 + 30) : 400 = 0{,}15$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$20\\%$",
+                "error_code": "7.3.1.balance",
+                "hint": "$(30 + 30) : 400 = 0{,}15$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.3.1-05",
+          "difficulty": 3,
+          "skill_id": "7.3.1.s4",
+          "skill": "решать задачи на смешивание",
+          "statement": "Сколько граммов $40\\%$-го раствора нужно добавить к $300$ г $10\\%$-го раствора, чтобы получить $20\\%$-й раствор?",
+          "answer": "$150$ г",
+          "solution": "$30 + 0{,}4x = 0{,}2(300 + x)$, $0{,}2x = 30$, $x = 150$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$100$ г",
+                "error_code": "7.3.1.balance",
+                "hint": "$30 + 0{,}4x = 0{,}2(300 + x) \\Rightarrow x = 150$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

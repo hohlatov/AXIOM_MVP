@@ -1,0 +1,558 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "9",
+  "section": "Статистика и вероятность",
+  "topic_id": "9.2",
+  "topic": "Статистические характеристики",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "9.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "9.2.1",
+      "title": "Среднее арифметическое",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "9.2.1.s1",
+          "title": "вычислять среднее"
+        },
+        {
+          "skill_id": "9.2.1.s2",
+          "title": "восстанавливать сумму по среднему"
+        },
+        {
+          "skill_id": "9.2.1.s3",
+          "title": "находить неизвестное значение"
+        },
+        {
+          "skill_id": "9.2.1.s4",
+          "title": "решать прикладные задачи"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: вычислять среднее; восстанавливать сумму по среднему; находить неизвестное значение; решать прикладные задачи.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: count, sum_mean, unknown, weighted.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Наборы из 5–8 чисел; медиана для чётного числа элементов — полусумма средних.",
+          "Включать выброс на difficulty 3, чтобы противопоставить среднее и медиану."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "9.2.1.count",
+          "description": "Деление на неверное количество."
+        },
+        {
+          "error_code": "9.2.1.sum_mean",
+          "description": "Перепутаны сумма и среднее."
+        },
+        {
+          "error_code": "9.2.1.unknown",
+          "description": "Ошибка при нахождении неизвестного по среднему."
+        },
+        {
+          "error_code": "9.2.1.weighted",
+          "description": "Не учтены повторения значений."
+        }
+      ],
+      "prerequisites": [
+        "9.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-9.2.1-01",
+          "difficulty": 1,
+          "skill_id": "9.2.1.s1",
+          "skill": "вычислять среднее",
+          "statement": "Найдите среднее арифметическое чисел $12,\\ 15,\\ 9,\\ 20,\\ 14$.",
+          "answer": "$14$",
+          "solution": "$\\dfrac{12 + 15 + 9 + 20 + 14}{5} = \\dfrac{70}{5} = 14$.",
+          "common_mistake": "Разделить на $4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.2.1-02",
+          "difficulty": 1,
+          "skill_id": "9.2.1.s2",
+          "skill": "восстанавливать сумму по среднему",
+          "statement": "Среднее арифметическое шести чисел равно $4{,}5$. Найдите сумму этих чисел.",
+          "answer": "$27$",
+          "solution": "Сумма $= 4{,}5 \\cdot 6 = 27$.",
+          "common_mistake": "Разделить среднее на количество.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.2.1-03",
+          "difficulty": 2,
+          "skill_id": "9.2.1.s3",
+          "skill": "находить неизвестное значение",
+          "statement": "Оценки ученика: $4,\\ 5,\\ 3,\\ x$. Среднее арифметическое равно $4$. Найдите $x$.",
+          "answer": "$4$",
+          "solution": "Сумма $= 16$; $x = 16 - 12 = 4$.",
+          "common_mistake": "Приравнять сумму трёх известных к $16$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.2.1-04",
+          "difficulty": 2,
+          "skill_id": "9.2.1.s4",
+          "skill": "решать прикладные задачи",
+          "statement": "За четыре дня турист прошёл $15$, $18$, $12$ и $19$ км. Сколько километров в среднем он проходил за день?",
+          "answer": "$16$ км",
+          "solution": "$\\dfrac{64}{4} = 16$.",
+          "common_mistake": "Разделить на $3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.2.1-05",
+          "difficulty": 3,
+          "skill_id": "9.2.1.s3",
+          "skill": "находить неизвестное значение",
+          "statement": "Среднее арифметическое пяти чисел равно $12$. К ним добавили ещё одно число, и среднее стало равно $14$. Найдите добавленное число.",
+          "answer": "$24$",
+          "solution": "Сумма пяти чисел $60$, шести — $84$; добавлено $84 - 60 = 24$.",
+          "common_mistake": "Ответить $14$ — новым средним.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-9.2.1-01",
+          "difficulty": 1,
+          "skill_id": "9.2.1.s1",
+          "skill": "вычислять среднее",
+          "statement": "Найдите среднее арифметическое чисел $7,\\ 3,\\ 8,\\ 10,\\ 2,\\ 6$.",
+          "answer": "$6$",
+          "solution": "$36 : 6 = 6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$7{,}2$",
+                "error_code": "9.2.1.count",
+                "hint": "Чисел шесть: $36 : 6$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.2.1-02",
+          "difficulty": 1,
+          "skill_id": "9.2.1.s2",
+          "skill": "восстанавливать сумму по среднему",
+          "statement": "Среднее арифметическое восьми чисел равно $12{,}5$. Найдите их сумму.",
+          "answer": "$100$",
+          "solution": "$12{,}5 \\cdot 8 = 100$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$1{,}5625$",
+                "error_code": "9.2.1.sum_mean",
+                "hint": "Сумма $= $ среднее $\\cdot$ количество."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.2.1-03",
+          "difficulty": 2,
+          "skill_id": "9.2.1.s3",
+          "skill": "находить неизвестное значение",
+          "statement": "Числа $6,\\ 9,\\ 11,\\ x$ имеют среднее арифметическое $8$. Найдите $x$.",
+          "answer": "$6$",
+          "solution": "$32 - 26 = 6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$8$",
+                "error_code": "9.2.1.unknown",
+                "hint": "$x = 32 - 26 = 6$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.2.1-04",
+          "difficulty": 2,
+          "skill_id": "9.2.1.s4",
+          "skill": "решать прикладные задачи",
+          "statement": "Три дня товар стоил $50$ руб., два дня — $60$ руб., один день — $42$ руб. Найдите среднюю цену за шесть дней.",
+          "answer": "$52$ руб.",
+          "solution": "$(150 + 120 + 42) : 6 = 52$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$50{,}67$",
+                "error_code": "9.2.1.weighted",
+                "hint": "Цены повторяются: $(3 \\cdot 50 + 2 \\cdot 60 + 42) : 6$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.2.1-05",
+          "difficulty": 3,
+          "skill_id": "9.2.1.s3",
+          "skill": "находить неизвестное значение",
+          "statement": "Среднее арифметическое четырёх чисел равно $10$. Одно число убрали, и среднее оставшихся стало равно $9$. Какое число убрали?",
+          "answer": "$13$",
+          "solution": "$40 - 27 = 13$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$1$",
+                "error_code": "9.2.1.unknown",
+                "hint": "Сумма $40$, осталось $27$; убрали $13$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "9.2.2",
+      "title": "Медиана и размах",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "9.2.2.s1",
+          "title": "упорядочивать данные"
+        },
+        {
+          "skill_id": "9.2.2.s2",
+          "title": "находить медиану"
+        },
+        {
+          "skill_id": "9.2.2.s3",
+          "title": "находить размах"
+        },
+        {
+          "skill_id": "9.2.2.s4",
+          "title": "сравнивать наборы данных"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: упорядочивать данные; находить медиану; находить размах; сравнивать наборы данных.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: unsorted, even, range, interpret.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Наборы из 5–8 чисел; медиана для чётного числа элементов — полусумма средних.",
+          "Включать выброс на difficulty 3, чтобы противопоставить среднее и медиану."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "9.2.2.unsorted",
+          "description": "Медиана взята без упорядочивания."
+        },
+        {
+          "error_code": "9.2.2.even",
+          "description": "Для чётного числа элементов взят один средний."
+        },
+        {
+          "error_code": "9.2.2.range",
+          "description": "Размах как разность крайних в исходном порядке."
+        },
+        {
+          "error_code": "9.2.2.interpret",
+          "description": "Неверный выбор характеристики."
+        }
+      ],
+      "prerequisites": [
+        "9.2.1"
+      ],
+      "examples": [
+        {
+          "id": "E-9.2.2-01",
+          "difficulty": 1,
+          "skill_id": "9.2.2.s1",
+          "skill": "упорядочивать данные",
+          "statement": "Расположите числа $7,\\ 2,\\ 9,\\ 4,\\ 5$ в порядке возрастания.",
+          "answer": "$2,\\ 4,\\ 5,\\ 7,\\ 9$",
+          "solution": "Сравниваем попарно и выстраиваем от меньшего к большему.",
+          "common_mistake": "Расположить по убыванию.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-9.2.2-02",
+          "difficulty": 1,
+          "skill_id": "9.2.2.s2",
+          "skill": "находить медиану",
+          "statement": "Найдите медиану набора $3,\\ 8,\\ 1,\\ 6,\\ 4$.",
+          "answer": "$4$",
+          "solution": "Упорядочим: $1, 3, 4, 6, 8$; средний (третий) элемент — $4$.",
+          "common_mistake": "Взять средний элемент неупорядоченного набора ($1$).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.2.2-03",
+          "difficulty": 2,
+          "skill_id": "9.2.2.s3",
+          "skill": "находить размах",
+          "statement": "Найдите размах набора $15,\\ 8,\\ 22,\\ 11,\\ 8$.",
+          "answer": "$14$",
+          "solution": "$22 - 8 = 14$.",
+          "common_mistake": "Взять разность первого и последнего чисел.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.2.2-04",
+          "difficulty": 2,
+          "skill_id": "9.2.2.s2",
+          "skill": "находить медиану",
+          "statement": "Найдите медиану набора $10,\\ 4,\\ 7,\\ 12$.",
+          "answer": "$8{,}5$",
+          "solution": "Упорядочим: $4, 7, 10, 12$; медиана $\\dfrac{7 + 10}{2} = 8{,}5$.",
+          "common_mistake": "Для чётного числа элементов взять один из средних.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.2.2-05",
+          "difficulty": 3,
+          "skill_id": "9.2.2.s4",
+          "skill": "сравнивать наборы данных",
+          "statement": "Даны два набора: A: $3,\\ 5,\\ 5,\\ 6,\\ 11$ и B: $4,\\ 4,\\ 6,\\ 8,\\ 8$. Сравните их средние арифметические и медианы.",
+          "answer": "средние равны ($6$); медиана B ($6$) больше медианы A ($5$)",
+          "solution": "A: среднее $30 : 5 = 6$, медиана $5$. B: среднее $30 : 5 = 6$, медиана $6$.",
+          "common_mistake": "Считать, что при равных средних медианы тоже равны.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-9.2.2-01",
+          "difficulty": 1,
+          "skill_id": "9.2.2.s1",
+          "skill": "упорядочивать данные",
+          "statement": "Расположите числа $12,\\ 3,\\ 8,\\ 15,\\ 1$ в порядке убывания.",
+          "answer": "$15,\\ 12,\\ 8,\\ 3,\\ 1$",
+          "solution": "От большего к меньшему.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$1,\\ 3,\\ 8,\\ 12,\\ 15$",
+                "error_code": "9.2.2.unsorted",
+                "hint": "Просили по убыванию."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-9.2.2-02",
+          "difficulty": 1,
+          "skill_id": "9.2.2.s2",
+          "skill": "находить медиану",
+          "statement": "Найдите медиану набора $5,\\ 9,\\ 2,\\ 7,\\ 11,\\ 3,\\ 8$.",
+          "answer": "$7$",
+          "solution": "Упорядочим: $2, 3, 5, 7, 8, 9, 11$; четвёртый элемент — $7$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$11$",
+                "error_code": "9.2.2.unsorted",
+                "hint": "Сначала упорядочьте набор."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.2.2-03",
+          "difficulty": 2,
+          "skill_id": "9.2.2.s3",
+          "skill": "находить размах",
+          "statement": "Найдите размах набора $4{,}2;\\ 3{,}8;\\ 5{,}1;\\ 2{,}9$.",
+          "answer": "$2{,}2$",
+          "solution": "$5{,}1 - 2{,}9 = 2{,}2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$1{,}3$",
+                "error_code": "9.2.2.range",
+                "hint": "Размах $= $ max $-$ min $= 5{,}1 - 2{,}9$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.2.2-04",
+          "difficulty": 2,
+          "skill_id": "9.2.2.s2",
+          "skill": "находить медиану",
+          "statement": "Найдите медиану набора $14,\\ 6,\\ 9,\\ 20,\\ 11,\\ 8$.",
+          "answer": "$10$",
+          "solution": "Упорядочим: $6, 8, 9, 11, 14, 20$; $\\dfrac{9 + 11}{2} = 10$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$9$",
+                "error_code": "9.2.2.even",
+                "hint": "Два средних: $\\dfrac{9 + 11}{2}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.2.2-05",
+          "difficulty": 3,
+          "skill_id": "9.2.2.s4",
+          "skill": "сравнивать наборы данных",
+          "statement": "Дан набор $2,\\ 4,\\ 6,\\ 8,\\ 10,\\ 30$. Найдите его среднее арифметическое и медиану. Какая из характеристик лучше описывает «типичное» значение набора?",
+          "answer": "среднее $10$, медиана $7$; медиана",
+          "solution": "Сумма $60$, среднее $10$; медиана $\\dfrac{6 + 8}{2} = 7$. Выброс $30$ сильно сдвигает среднее, медиана устойчива.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.2.2.s4",
+            "distractors": [
+              {
+                "answer": "среднее $10$, медиана $7$; среднее",
+                "error_code": "9.2.2.interpret",
+                "hint": "Выброс $30$ искажает среднее; медиана устойчивее."
+              }
+            ]
+          },
+          "answer_type": "text"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

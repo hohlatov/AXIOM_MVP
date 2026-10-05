@@ -1,0 +1,296 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "7",
+  "section": "Текстовые задачи",
+  "topic_id": "7.2",
+  "topic": "Работа и производительность",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "7.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 1,
+  "example_count": 5,
+  "assessment_task_count": 5,
+  "subtopics": [
+    {
+      "subtopic_id": "7.2.1",
+      "title": "Совместная работа",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "7.2.1.s1",
+          "title": "связывать работу, время и производительность"
+        },
+        {
+          "skill_id": "7.2.1.s2",
+          "title": "складывать производительности"
+        },
+        {
+          "skill_id": "7.2.1.s3",
+          "title": "составлять уравнение"
+        },
+        {
+          "skill_id": "7.2.1.s4",
+          "title": "проверять физический смысл ответа"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: связывать работу, время и производительность; складывать производительности; составлять уравнение; проверять физический смысл ответа.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: time_add, productivity, subtract, remaining.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Работа принимается за 1; времена подбирать так, чтобы сумма производительностей давала «красивую» дробь.",
+          "Квадратные уравнения — с полным квадратом дискриминанта; отрицательный корень отбрасывать явно."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "7.2.1.time_add",
+          "description": "Времена складываются вместо производительностей."
+        },
+        {
+          "error_code": "7.2.1.productivity",
+          "description": "Производительность найдена делением времени на работу."
+        },
+        {
+          "error_code": "7.2.1.subtract",
+          "description": "Вычитаются времена вместо производительностей."
+        },
+        {
+          "error_code": "7.2.1.remaining",
+          "description": "Не учтена уже выполненная часть работы."
+        }
+      ],
+      "prerequisites": [
+        "7.1.3"
+      ],
+      "examples": [
+        {
+          "id": "E-7.2.1-01",
+          "difficulty": 1,
+          "skill_id": "7.2.1.s1",
+          "skill": "связывать работу, время и производительность",
+          "statement": "Мастер изготавливает $40$ деталей за $8$ ч. Найдите его производительность.",
+          "answer": "$5$ деталей в час",
+          "solution": "$p = \\dfrac{A}{t} = 40 : 8 = 5$.",
+          "common_mistake": "Разделить время на работу.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.2.1-02",
+          "difficulty": 1,
+          "skill_id": "7.2.1.s2",
+          "skill": "складывать производительности",
+          "statement": "Первая труба наполняет бассейн за $6$ ч, вторая — за $3$ ч. За сколько часов наполнят бассейн обе трубы вместе?",
+          "answer": "$2$ ч",
+          "solution": "Производительности $\\frac16$ и $\\frac13$; вместе $\\frac16 + \\frac13 = \\frac12$; время $2$ ч.",
+          "common_mistake": "Взять среднее арифметическое времени ($4{,}5$ ч).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.2.1-03",
+          "difficulty": 2,
+          "skill_id": "7.2.1.s2",
+          "skill": "складывать производительности",
+          "statement": "Первый рабочий выполняет заказ за $10$ ч, второй — за $15$ ч. За сколько часов они выполнят заказ вместе?",
+          "answer": "$6$ ч",
+          "solution": "$\\frac{1}{10} + \\frac{1}{15} = \\frac{1}{6}$; время $6$ ч.",
+          "common_mistake": "Сложить времена ($25$ ч).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.2.1-04",
+          "difficulty": 2,
+          "skill_id": "7.2.1.s3",
+          "skill": "составлять уравнение",
+          "statement": "Два маляра вместе красят забор за $4$ ч. Первый один справился бы за $6$ ч. За сколько часов справится второй, работая один?",
+          "answer": "$12$ ч",
+          "solution": "$\\frac14 - \\frac16 = \\frac{1}{12}$; второй — за $12$ ч.",
+          "common_mistake": "Вычесть времена: $6 - 4 = 2$ ч.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-7.2.1-05",
+          "difficulty": 3,
+          "skill_id": "7.2.1.s4",
+          "skill": "проверять физический смысл ответа",
+          "statement": "Два насоса вместе откачивают воду за $6$ ч. Первый насос один справляется на $5$ ч быстрее второго. За сколько часов откачает воду первый насос?",
+          "answer": "$10$ ч",
+          "solution": "$\\frac1x + \\frac{1}{x+5} = \\frac16 \\Rightarrow 6(2x+5) = x^2 + 5x \\Rightarrow x^2 - 7x - 30 = 0$, $x = 10$ ($x = -3$ не подходит по смыслу).",
+          "common_mistake": "Оставить в ответе отрицательный корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-7.2.1-01",
+          "difficulty": 1,
+          "skill_id": "7.2.1.s1",
+          "skill": "связывать работу, время и производительность",
+          "statement": "За $3$ ч станок производит $45$ деталей. Найдите производительность станка.",
+          "answer": "$15$ деталей в час",
+          "solution": "$45 : 3 = 15$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$0{,}0\\overline{6}$",
+                "error_code": "7.2.1.productivity",
+                "hint": "$45 : 3$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.2.1-02",
+          "difficulty": 1,
+          "skill_id": "7.2.1.s2",
+          "skill": "складывать производительности",
+          "statement": "Один кран наполняет ванну за $12$ мин, другой — за $6$ мин. За сколько минут наполнят ванну оба крана?",
+          "answer": "$4$ мин",
+          "solution": "$\\frac{1}{12} + \\frac16 = \\frac14$; $4$ мин.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$18$ мин",
+                "error_code": "7.2.1.time_add",
+                "hint": "Складываются производительности: $\\frac{1}{12} + \\frac16$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.2.1-03",
+          "difficulty": 2,
+          "skill_id": "7.2.1.s2",
+          "skill": "складывать производительности",
+          "statement": "Первый принтер печатает тираж за $20$ мин, второй — за $30$ мин. За сколько минут они напечатают тираж вместе?",
+          "answer": "$12$ мин",
+          "solution": "$\\frac{1}{20} + \\frac{1}{30} = \\frac{1}{12}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$50$ мин",
+                "error_code": "7.2.1.time_add",
+                "hint": "$\\frac{1}{20} + \\frac{1}{30} = \\frac{1}{12}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.2.1-04",
+          "difficulty": 2,
+          "skill_id": "7.2.1.s3",
+          "skill": "составлять уравнение",
+          "statement": "Две бригады вместе выполняют работу за $3$ ч; вторая одна — за $12$ ч. За сколько часов выполнит работу первая бригада одна?",
+          "answer": "$4$ ч",
+          "solution": "$\\frac13 - \\frac{1}{12} = \\frac14$; $4$ ч.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$9$ ч",
+                "error_code": "7.2.1.subtract",
+                "hint": "$\\frac13 - \\frac{1}{12} = \\frac14$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-7.2.1-05",
+          "difficulty": 3,
+          "skill_id": "7.2.1.s4",
+          "skill": "проверять физический смысл ответа",
+          "statement": "Первая бригада выполняет заказ за $12$ дней, вторая — за $24$ дня. Первая работала одна $3$ дня, затем к ней присоединилась вторая. Сколько ещё дней потребуется для завершения заказа?",
+          "answer": "$6$ дней",
+          "solution": "За $3$ дня сделано $\\frac{3}{12} = \\frac14$, осталось $\\frac34$; совместная производительность $\\frac{1}{12} + \\frac{1}{24} = \\frac18$; $\\frac34 : \\frac18 = 6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "7.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$8$ дней",
+                "error_code": "7.2.1.remaining",
+                "hint": "Осталось $\\frac34$ работы, а не вся."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

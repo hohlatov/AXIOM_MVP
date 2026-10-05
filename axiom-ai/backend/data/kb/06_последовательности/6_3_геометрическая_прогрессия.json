@@ -1,0 +1,560 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "6",
+  "section": "Последовательности",
+  "topic_id": "6.3",
+  "topic": "Геометрическая прогрессия",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.5",
+    "6.2"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "6.3.1",
+      "title": "n-й член геометрической прогрессии",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "6.3.1.s1",
+          "title": "находить знаменатель прогрессии"
+        },
+        {
+          "skill_id": "6.3.1.s2",
+          "title": "находить n-й член"
+        },
+        {
+          "skill_id": "6.3.1.s3",
+          "title": "восстанавливать первый член"
+        },
+        {
+          "skill_id": "6.3.1.s4",
+          "title": "решать простые задачи"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить знаменатель прогрессии; находить n-й член; восстанавливать первый член; решать простые задачи.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: q_diff, q_power, sign_q, back.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Знаменатель — целый, $\\pm\\frac12$, $\\pm\\frac13$; включать отрицательный знаменатель не реже чем в каждой третьей задаче.",
+          "При восстановлении по двум членам явно задавать знак $q$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "6.3.1.q_diff",
+          "description": "Знаменатель найден вычитанием."
+        },
+        {
+          "error_code": "6.3.1.q_power",
+          "description": "Показатель степени $n$ вместо $n - 1$."
+        },
+        {
+          "error_code": "6.3.1.sign_q",
+          "description": "Потерян знак $q$."
+        },
+        {
+          "error_code": "6.3.1.back",
+          "description": "Ошибка при восстановлении $b_1$."
+        }
+      ],
+      "prerequisites": [
+        "1.5.4",
+        "6.2.2"
+      ],
+      "examples": [
+        {
+          "id": "E-6.3.1-01",
+          "difficulty": 1,
+          "skill_id": "6.3.1.s1",
+          "skill": "находить знаменатель прогрессии",
+          "statement": "Найдите знаменатель геометрической прогрессии $3,\\ 6,\\ 12,\\ 24,\\ \\dots$",
+          "answer": "$2$",
+          "solution": "$q = \\dfrac{b_2}{b_1} = \\dfrac{6}{3} = 2$.",
+          "common_mistake": "Вычесть члены, как в арифметической прогрессии.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.3.1-02",
+          "difficulty": 1,
+          "skill_id": "6.3.1.s2",
+          "skill": "находить n-й член",
+          "statement": "В геометрической прогрессии $b_1 = 5$, $q = 3$. Найдите $b_4$.",
+          "answer": "$135$",
+          "solution": "$b_4 = b_1 q^3 = 5 \\cdot 27 = 135$.",
+          "common_mistake": "Возвести $q$ в четвёртую степень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.3.1-03",
+          "difficulty": 2,
+          "skill_id": "6.3.1.s3",
+          "skill": "восстанавливать первый член",
+          "statement": "В геометрической прогрессии $b_5 = 48$, $q = 2$. Найдите $b_1$.",
+          "answer": "$3$",
+          "solution": "$b_5 = b_1 q^4$, $b_1 = 48 : 16 = 3$.",
+          "common_mistake": "Разделить на $q^5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.3.1-04",
+          "difficulty": 2,
+          "skill_id": "6.3.1.s1",
+          "skill": "находить знаменатель прогрессии",
+          "statement": "Дана геометрическая прогрессия $81,\\ -27,\\ 9,\\ \\dots$ Найдите её знаменатель и четвёртый член.",
+          "answer": "$q = -\\dfrac{1}{3}$; $b_4 = -3$",
+          "solution": "$q = \\dfrac{-27}{81} = -\\dfrac13$; $b_4 = 9 \\cdot \\left(-\\dfrac13\\right) = -3$.",
+          "common_mistake": "Потерять знак минус у знаменателя.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-6.3.1-05",
+          "difficulty": 3,
+          "skill_id": "6.3.1.s4",
+          "skill": "решать простые задачи",
+          "statement": "В геометрической прогрессии $b_2 = 6$, $b_4 = 54$, $q > 0$. Найдите $b_6$.",
+          "answer": "$486$",
+          "solution": "$b_4 = b_2 q^2$, $q^2 = 9$, $q = 3$; $b_6 = b_4 q^2 = 54 \\cdot 9 = 486$.",
+          "common_mistake": "Взять $q = -3$, не учитывая условие $q > 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-6.3.1-01",
+          "difficulty": 1,
+          "skill_id": "6.3.1.s1",
+          "skill": "находить знаменатель прогрессии",
+          "statement": "Найдите знаменатель геометрической прогрессии $2,\\ -10,\\ 50,\\ \\dots$",
+          "answer": "$-5$",
+          "solution": "$q = -10 : 2 = -5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.3.1.s1",
+            "distractors": [
+              {
+                "answer": "$-12$",
+                "error_code": "6.3.1.q_diff",
+                "hint": "$q = b_2 : b_1$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.3.1-02",
+          "difficulty": 1,
+          "skill_id": "6.3.1.s2",
+          "skill": "находить n-й член",
+          "statement": "В геометрической прогрессии $b_1 = -2$, $q = -3$. Найдите $b_5$.",
+          "answer": "$-162$",
+          "solution": "$b_5 = -2 \\cdot (-3)^4 = -2 \\cdot 81 = -162$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$162$",
+                "error_code": "6.3.1.sign_q",
+                "hint": "$-2 \\cdot 81 = -162$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.3.1-03",
+          "difficulty": 2,
+          "skill_id": "6.3.1.s3",
+          "skill": "восстанавливать первый член",
+          "statement": "В геометрической прогрессии $b_4 = 250$, $q = 5$. Найдите $b_1$.",
+          "answer": "$2$",
+          "solution": "$b_1 = 250 : 5^3 = 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.3.1.s3",
+            "distractors": [
+              {
+                "answer": "$0{,}4$",
+                "error_code": "6.3.1.back",
+                "hint": "$b_1 = b_4 : q^3 = 250 : 125$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.3.1-04",
+          "difficulty": 2,
+          "skill_id": "6.3.1.s2",
+          "skill": "находить n-й член",
+          "statement": "В геометрической прогрессии $b_1 = 64$, $q = \\dfrac12$. Найдите $b_7$.",
+          "answer": "$1$",
+          "solution": "$b_7 = 64 \\cdot \\left(\\dfrac12\\right)^6 = 64 : 64 = 1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$0{,}5$",
+                "error_code": "6.3.1.q_power",
+                "hint": "$b_7 = 64 \\cdot \\left(\\frac12\\right)^6$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.3.1-05",
+          "difficulty": 3,
+          "skill_id": "6.3.1.s4",
+          "skill": "решать простые задачи",
+          "statement": "В геометрической прогрессии $b_3 = 12$, $b_5 = 48$, $q < 0$. Найдите $b_4$.",
+          "answer": "$-24$",
+          "solution": "$q^2 = 48 : 12 = 4$, $q = -2$; $b_4 = b_3 q = -24$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$24$",
+                "error_code": "6.3.1.sign_q",
+                "hint": "$q = -2$, поэтому $b_4 = 12 \\cdot (-2) = -24$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "6.3.2",
+      "title": "Сумма первых n членов",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "6.3.2.s1",
+          "title": "применять формулу суммы"
+        },
+        {
+          "skill_id": "6.3.2.s2",
+          "title": "вычислять сумму"
+        },
+        {
+          "skill_id": "6.3.2.s3",
+          "title": "находить неизвестный параметр"
+        },
+        {
+          "skill_id": "6.3.2.s4",
+          "title": "решать прикладные задачи"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: применять формулу суммы; вычислять сумму; находить неизвестный параметр; решать прикладные задачи.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: formula, n_power, count, applied.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Знаменатель — целый, $\\pm\\frac12$, $\\pm\\frac13$; включать отрицательный знаменатель не реже чем в каждой третьей задаче.",
+          "При восстановлении по двум членам явно задавать знак $q$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "6.3.2.formula",
+          "description": "Ошибка в формуле суммы."
+        },
+        {
+          "error_code": "6.3.2.n_power",
+          "description": "Показатель $n - 1$ вместо $n$ в формуле суммы."
+        },
+        {
+          "error_code": "6.3.2.count",
+          "description": "Неверное число членов."
+        },
+        {
+          "error_code": "6.3.2.applied",
+          "description": "В прикладной задаче найден член вместо суммы."
+        }
+      ],
+      "prerequisites": [
+        "6.3.1"
+      ],
+      "examples": [
+        {
+          "id": "E-6.3.2-01",
+          "difficulty": 1,
+          "skill_id": "6.3.2.s1",
+          "skill": "применять формулу суммы",
+          "statement": "В геометрической прогрессии $b_1 = 2$, $q = 3$. Найдите сумму первых пяти членов.",
+          "answer": "$242$",
+          "solution": "$S_5 = \\dfrac{b_1(q^5 - 1)}{q - 1} = \\dfrac{2 \\cdot 242}{2} = 242$.",
+          "common_mistake": "Использовать $q^4$ вместо $q^5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.3.2-02",
+          "difficulty": 1,
+          "skill_id": "6.3.2.s2",
+          "skill": "вычислять сумму",
+          "statement": "Вычислите сумму $1 + 2 + 4 + \\dots + 128$.",
+          "answer": "$255$",
+          "solution": "Это $8$ членов прогрессии с $b_1 = 1$, $q = 2$: $S_8 = 2^8 - 1 = 255$.",
+          "common_mistake": "Неверно посчитать число членов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.3.2-03",
+          "difficulty": 2,
+          "skill_id": "6.3.2.s3",
+          "skill": "находить неизвестный параметр",
+          "statement": "В геометрической прогрессии $b_1 = 3$, $q = 2$. Найдите $n$, если $S_n = 93$.",
+          "answer": "$5$",
+          "solution": "$3(2^n - 1) = 93$, $2^n = 32$, $n = 5$.",
+          "common_mistake": "Получить $2^n = 31$, забыв про $-1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.3.2-04",
+          "difficulty": 2,
+          "skill_id": "6.3.2.s2",
+          "skill": "вычислять сумму",
+          "statement": "Найдите сумму первых шести членов геометрической прогрессии $96,\\ 48,\\ 24,\\ \\dots$",
+          "answer": "$189$",
+          "solution": "$q = \\dfrac12$; $S_6 = \\dfrac{96\\left(1 - \\frac{1}{64}\\right)}{1 - \\frac12} = 192 \\cdot \\dfrac{63}{64} = 189$.",
+          "common_mistake": "Ошибиться при делении на $\\frac12$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.3.2-05",
+          "difficulty": 3,
+          "skill_id": "6.3.2.s4",
+          "skill": "решать прикладные задачи",
+          "statement": "В первый день ученик решил $3$ задачи, а в каждый следующий день — вдвое больше, чем в предыдущий. Сколько задач он решил за $6$ дней?",
+          "answer": "$189$",
+          "solution": "$b_1 = 3$, $q = 2$: $S_6 = 3(2^6 - 1) = 3 \\cdot 63 = 189$.",
+          "common_mistake": "Найти число задач только в шестой день ($96$).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-6.3.2-01",
+          "difficulty": 1,
+          "skill_id": "6.3.2.s1",
+          "skill": "применять формулу суммы",
+          "statement": "В геометрической прогрессии $b_1 = 5$, $q = 2$. Найдите $S_4$.",
+          "answer": "$75$",
+          "solution": "$S_4 = 5(2^4 - 1) = 75$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.3.2.s1",
+            "distractors": [
+              {
+                "answer": "$35$",
+                "error_code": "6.3.2.n_power",
+                "hint": "$S_4 = \\dfrac{5(2^4 - 1)}{2 - 1}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.3.2-02",
+          "difficulty": 1,
+          "skill_id": "6.3.2.s2",
+          "skill": "вычислять сумму",
+          "statement": "Вычислите $1 + 3 + 9 + 27 + 81$.",
+          "answer": "$121$",
+          "solution": "$S_5 = \\dfrac{3^5 - 1}{2} = 121$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.3.2.s2",
+            "distractors": [
+              {
+                "answer": "$120$",
+                "error_code": "6.3.2.formula",
+                "hint": "$\\dfrac{3^5 - 1}{2} = 121$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.3.2-03",
+          "difficulty": 2,
+          "skill_id": "6.3.2.s3",
+          "skill": "находить неизвестный параметр",
+          "statement": "В геометрической прогрессии $b_1 = 1$, $q = 3$. Найдите $n$, если $S_n = 40$.",
+          "answer": "$4$",
+          "solution": "$\\dfrac{3^n - 1}{2} = 40$, $3^n = 81$, $n = 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.3.2.s3",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "6.3.2.formula",
+                "hint": "$3^n = 81 \\Rightarrow n = 4$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.3.2-04",
+          "difficulty": 2,
+          "skill_id": "6.3.2.s2",
+          "skill": "вычислять сумму",
+          "statement": "В геометрической прогрессии $b_1 = -4$, $q = -2$. Найдите $S_5$.",
+          "answer": "$-44$",
+          "solution": "$S_5 = \\dfrac{-4((-2)^5 - 1)}{-2 - 1} = \\dfrac{-4 \\cdot (-33)}{-3} = -44$. Проверка: $-4 + 8 - 16 + 32 - 64 = -44$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.3.2.s2",
+            "distractors": [
+              {
+                "answer": "$44$",
+                "error_code": "6.3.2.formula",
+                "hint": "Проверьте прямым сложением: $-4 + 8 - 16 + 32 - 64$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.3.2-05",
+          "difficulty": 3,
+          "skill_id": "6.3.2.s4",
+          "skill": "решать прикладные задачи",
+          "statement": "В первую неделю магазин продал $100$ единиц товара, а каждую следующую неделю — втрое больше, чем в предыдущую. Сколько единиц продано за три недели?",
+          "answer": "$1300$",
+          "solution": "$S_3 = \\dfrac{100(3^3 - 1)}{2} = 1300$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.3.2.s4",
+            "distractors": [
+              {
+                "answer": "$900$",
+                "error_code": "6.3.2.applied",
+                "hint": "$900$ — продажи только в третью неделю; нужна сумма $100 + 300 + 900$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

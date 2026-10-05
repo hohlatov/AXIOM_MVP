@@ -1,0 +1,1277 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "10",
+  "section": "Геометрия",
+  "topic_id": "10.4",
+  "topic": "Окружность и круг",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "10.2"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 3,
+  "example_count": 15,
+  "assessment_task_count": 15,
+  "subtopics": [
+    {
+      "subtopic_id": "10.4.1",
+      "title": "Окружность, хорда, диаметр и дуга",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.4.1.s1",
+          "title": "использовать радиус и диаметр"
+        },
+        {
+          "skill_id": "10.4.1.s2",
+          "title": "работать с хордами"
+        },
+        {
+          "skill_id": "10.4.1.s3",
+          "title": "находить длину окружности"
+        },
+        {
+          "skill_id": "10.4.1.s4",
+          "title": "находить площадь круга"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать радиус и диаметр; работать с хордами; находить длину окружности; находить площадь круга.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: r_d, length_area, chord_half, pi.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответы с $\\pi$ оставлять в виде $k\\pi$; дуги и углы — целые градусы, вписанный угол — половина дуги.",
+          "Касательные: обязательно использовать перпендикулярность радиуса и равенство отрезков касательных."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.4.1.r_d",
+          "description": "Перепутать радиус и диаметр."
+        },
+        {
+          "error_code": "10.4.1.length_area",
+          "description": "Перепутать формулы длины окружности и площади круга."
+        },
+        {
+          "error_code": "10.4.1.chord_half",
+          "description": "Забыть, что перпендикуляр из центра делит хорду пополам."
+        },
+        {
+          "error_code": "10.4.1.pi",
+          "description": "Ошибка при работе с $\\pi$ (потеря или лишнее умножение)."
+        }
+      ],
+      "prerequisites": [
+        "10.2.5"
+      ],
+      "examples": [
+        {
+          "id": "E-10.4.1-01",
+          "difficulty": 1,
+          "skill_id": "10.4.1.s1",
+          "skill": "использовать радиус и диаметр",
+          "statement": "Диаметр окружности $15$. Найдите радиус.",
+          "answer": "$7{,}5$",
+          "solution": "$r = d : 2$.",
+          "common_mistake": "Умножить на $2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.1-02",
+          "difficulty": 1,
+          "skill_id": "10.4.1.s3",
+          "skill": "находить длину окружности",
+          "statement": "Радиус окружности $4$. Найдите длину окружности.",
+          "answer": "$8\\pi$",
+          "solution": "$C = 2\\pi r$.",
+          "common_mistake": "Дать $16\\pi$ (площадь).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.1-03",
+          "difficulty": 2,
+          "skill_id": "10.4.1.s4",
+          "skill": "находить площадь круга",
+          "statement": "Диаметр круга $10$. Найдите площадь.",
+          "answer": "$25\\pi$",
+          "solution": "$r = 5$; $S = \\pi r^2$.",
+          "common_mistake": "Подставить $d$ в формулу площади.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.1-04",
+          "difficulty": 2,
+          "skill_id": "10.4.1.s2",
+          "skill": "работать с хордами",
+          "statement": "На рисунке $OH \\perp AB$, $AB$ — хорда, $OA = 13$, $OH = 5$. Найдите $AB$.",
+          "answer": "$24$",
+          "solution": "$AH = \\sqrt{169 - 25} = 12$; $AB = 2 \\cdot AH$.",
+          "common_mistake": "Ответить $12$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "O": [
+                0,
+                0
+              ],
+              "A": [
+                -12,
+                5
+              ],
+              "B": [
+                12,
+                5
+              ],
+              "H": [
+                0,
+                5
+              ]
+            },
+            "elements": [
+              {
+                "kind": "circle",
+                "center": "O",
+                "radius": 13
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "H",
+                "style": "dashed"
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "A",
+                "style": "dashed"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "H",
+                "from": "O",
+                "to": "B",
+                "right": true
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "O",
+                  "A"
+                ],
+                "text": "13",
+                "side": 1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "O",
+                  "H"
+                ],
+                "text": "5",
+                "side": -1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.1-05",
+          "difficulty": 3,
+          "skill_id": "10.4.1.s3",
+          "skill": "находить длину окружности",
+          "statement": "Длина окружности $18\\pi$. Найдите площадь круга, ограниченного этой окружностью.",
+          "answer": "$81\\pi$",
+          "solution": "$2\\pi r = 18\\pi \\Rightarrow r = 9$; $S = 81\\pi$.",
+          "common_mistake": "Взять $r = 18$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.4.1-01",
+          "difficulty": 1,
+          "skill_id": "10.4.1.s1",
+          "skill": "использовать радиус и диаметр",
+          "statement": "Радиус окружности $6{,}5$. Найдите диаметр.",
+          "answer": "$13$",
+          "solution": "$d = 2r$.",
+          "diagnostic": {
+            "isolates": "10.4.1.s1",
+            "distractors": [
+              {
+                "answer": "$3{,}25$",
+                "error_code": "10.4.1.r_d",
+                "hint": "Диаметр вдвое больше радиуса."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.1-02",
+          "difficulty": 1,
+          "skill_id": "10.4.1.s3",
+          "skill": "находить длину окружности",
+          "statement": "Диаметр окружности $12$. Найдите длину окружности.",
+          "answer": "$12\\pi$",
+          "solution": "$C = \\pi d$.",
+          "diagnostic": {
+            "isolates": "10.4.1.s3",
+            "distractors": [
+              {
+                "answer": "$24\\pi$",
+                "error_code": "10.4.1.r_d",
+                "hint": "$C = \\pi d = 2\\pi r$; здесь дан диаметр."
+              },
+              {
+                "answer": "$36\\pi$",
+                "error_code": "10.4.1.length_area",
+                "hint": "Это площадь круга, а спрашивают длину окружности."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.1-03",
+          "difficulty": 2,
+          "skill_id": "10.4.1.s4",
+          "skill": "находить площадь круга",
+          "statement": "Радиус круга $3$. Найдите площадь.",
+          "answer": "$9\\pi$",
+          "solution": "$\\pi r^2$.",
+          "diagnostic": {
+            "isolates": "10.4.1.s4",
+            "distractors": [
+              {
+                "answer": "$6\\pi$",
+                "error_code": "10.4.1.length_area",
+                "hint": "$6\\pi$ — длина окружности."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.1-04",
+          "difficulty": 2,
+          "skill_id": "10.4.1.s2",
+          "skill": "работать с хордами",
+          "statement": "Хорда $AB = 16$, расстояние от центра до хорды $6$. Найдите радиус.",
+          "answer": "$10$",
+          "solution": "$\\sqrt{8^2 + 6^2}$.",
+          "diagnostic": {
+            "isolates": "10.4.1.s2",
+            "distractors": [
+              {
+                "answer": "$\\sqrt{292}$",
+                "error_code": "10.4.1.chord_half",
+                "hint": "Перпендикуляр из центра делит хорду пополам: катет $8$, а не $16$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.1-05",
+          "difficulty": 3,
+          "skill_id": "10.4.1.s3",
+          "skill": "находить длину окружности",
+          "statement": "Площадь круга $49\\pi$. Найдите длину окружности.",
+          "answer": "$14\\pi$",
+          "solution": "$r = 7$; $C = 2\\pi r$.",
+          "diagnostic": {
+            "isolates": "10.4.1.s3",
+            "distractors": [
+              {
+                "answer": "$98\\pi$",
+                "error_code": "10.4.1.pi",
+                "hint": "$r^2 = 49$, значит $r = 7$, а не $49$."
+              },
+              {
+                "answer": "$7\\pi$",
+                "error_code": "10.4.1.r_d",
+                "hint": "$C = 2\\pi r$, не $\\pi r$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "10.4.2",
+      "title": "Углы в окружности",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.4.2.s1",
+          "title": "работать с центральным углом"
+        },
+        {
+          "skill_id": "10.4.2.s2",
+          "title": "работать с вписанным углом"
+        },
+        {
+          "skill_id": "10.4.2.s3",
+          "title": "использовать связь угла и дуги"
+        },
+        {
+          "skill_id": "10.4.2.s4",
+          "title": "находить неизвестные углы"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: работать с центральным углом; работать с вписанным углом; использовать связь угла и дуги; находить неизвестные углы.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: inscribed_central, arc_angle, diameter90, same_arc.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответы с $\\pi$ оставлять в виде $k\\pi$; дуги и углы — целые градусы, вписанный угол — половина дуги.",
+          "Касательные: обязательно использовать перпендикулярность радиуса и равенство отрезков касательных."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.4.2.inscribed_central",
+          "description": "Считать вписанный угол равным центральному (а не половине)."
+        },
+        {
+          "error_code": "10.4.2.arc_angle",
+          "description": "Перепутать градусную меру дуги и вписанного угла."
+        },
+        {
+          "error_code": "10.4.2.diameter90",
+          "description": "Не использовать, что вписанный угол, опирающийся на диаметр, прямой."
+        },
+        {
+          "error_code": "10.4.2.same_arc",
+          "description": "Не заметить, что углы опираются на одну дугу."
+        }
+      ],
+      "prerequisites": [
+        "10.4.1"
+      ],
+      "examples": [
+        {
+          "id": "E-10.4.2-01",
+          "difficulty": 1,
+          "skill_id": "10.4.2.s1",
+          "skill": "работать с центральным углом",
+          "statement": "Центральный угол опирается на дугу $80^\\circ$. Найдите центральный угол.",
+          "answer": "$80^\\circ$",
+          "solution": "Центральный угол равен дуге, на которую опирается.",
+          "common_mistake": "Разделить пополам.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.2-02",
+          "difficulty": 1,
+          "skill_id": "10.4.2.s2",
+          "skill": "работать с вписанным углом",
+          "statement": "Вписанный угол опирается на дугу $80^\\circ$. Найдите его.",
+          "answer": "$40^\\circ$",
+          "solution": "Вписанный угол равен половине дуги.",
+          "common_mistake": "Ответить $80^\\circ$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.2-03",
+          "difficulty": 2,
+          "skill_id": "10.4.2.s3",
+          "skill": "использовать связь угла и дуги",
+          "statement": "На рисунке $\\angle AOB = 110^\\circ$ — центральный, $\\angle ACB$ — вписанный, опирающийся на ту же дугу. Найдите $\\angle ACB$.",
+          "answer": "$55^\\circ$",
+          "solution": "Вписанный угол равен половине центрального с той же дугой.",
+          "common_mistake": "Ответить $110^\\circ$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "O": [
+                0,
+                0
+              ],
+              "A": [
+                -2.46,
+                -1.72
+              ],
+              "B": [
+                2.46,
+                -1.72
+              ],
+              "C": [
+                0,
+                3
+              ]
+            },
+            "elements": [
+              {
+                "kind": "circle",
+                "center": "O",
+                "radius": 3
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "A"
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "A"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "B"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "O",
+                "from": "A",
+                "to": "B",
+                "label": "110°"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "C",
+                "from": "A",
+                "to": "B"
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.2-04",
+          "difficulty": 2,
+          "skill_id": "10.4.2.s4",
+          "skill": "находить неизвестные углы",
+          "statement": "$AB$ — диаметр окружности, $C$ — точка на окружности, $\\angle CAB = 35^\\circ$. Найдите $\\angle CBA$.",
+          "answer": "$55^\\circ$",
+          "solution": "$\\angle ACB = 90^\\circ$ (опирается на диаметр); $\\angle CBA = 90 - 35$.",
+          "common_mistake": "Забыть, что $\\angle C = 90^\\circ$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.2-05",
+          "difficulty": 3,
+          "skill_id": "10.4.2.s4",
+          "skill": "находить неизвестные углы",
+          "statement": "На рисунке хорды $AB$ и $CD$ пересекаются в точке $E$, $\\angle ACD = 40^\\circ$, $\\angle BAC = 25^\\circ$. Найдите $\\angle AEC$.",
+          "answer": "$115^\\circ$",
+          "solution": "В $\\triangle AEC$: $\\angle AEC = 180 - 40 - 25$.",
+          "common_mistake": "Применять теорему о вписанном угле там, где угол не вписанный.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "O": [
+                0,
+                0
+              ],
+              "A": [
+                -0.52,
+                2.95
+              ],
+              "B": [
+                0.52,
+                -2.95
+              ],
+              "C": [
+                -1.93,
+                -2.3
+              ],
+              "D": [
+                2.82,
+                1.03
+              ],
+              "E": [
+                0.15,
+                -0.84
+              ]
+            },
+            "elements": [
+              {
+                "kind": "circle",
+                "center": "O",
+                "radius": 3
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "C"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "C",
+                "from": "A",
+                "to": "D",
+                "label": "40°"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "B",
+                "to": "C",
+                "label": "25°"
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.4.2-01",
+          "difficulty": 1,
+          "skill_id": "10.4.2.s1",
+          "skill": "работать с центральным углом",
+          "statement": "Дуга окружности $130^\\circ$. Найдите центральный угол, опирающийся на неё.",
+          "answer": "$130^\\circ$",
+          "solution": "Равен дуге.",
+          "diagnostic": {
+            "isolates": "10.4.2.s1",
+            "distractors": [
+              {
+                "answer": "$65^\\circ$",
+                "error_code": "10.4.2.inscribed_central",
+                "hint": "Половине дуги равен вписанный угол, а центральный равен дуге."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.2-02",
+          "difficulty": 1,
+          "skill_id": "10.4.2.s2",
+          "skill": "работать с вписанным углом",
+          "statement": "Вписанный угол равен $36^\\circ$. Найдите дугу, на которую он опирается.",
+          "answer": "$72^\\circ$",
+          "solution": "Дуга вдвое больше вписанного угла.",
+          "diagnostic": {
+            "isolates": "10.4.2.s2",
+            "distractors": [
+              {
+                "answer": "$18^\\circ$",
+                "error_code": "10.4.2.arc_angle",
+                "hint": "Дуга больше вписанного угла в два раза, а не меньше."
+              },
+              {
+                "answer": "$36^\\circ$",
+                "error_code": "10.4.2.arc_angle",
+                "hint": "Вписанный угол — половина дуги."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.2-03",
+          "difficulty": 2,
+          "skill_id": "10.4.2.s3",
+          "skill": "использовать связь угла и дуги",
+          "statement": "Центральный угол $\\angle AOB = 84^\\circ$. Найдите вписанный угол $\\angle ACB$, опирающийся на ту же дугу.",
+          "answer": "$42^\\circ$",
+          "solution": "Половина центрального.",
+          "diagnostic": {
+            "isolates": "10.4.2.s3",
+            "distractors": [
+              {
+                "answer": "$84^\\circ$",
+                "error_code": "10.4.2.inscribed_central",
+                "hint": "Вписанный угол вдвое меньше центрального."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.2-04",
+          "difficulty": 2,
+          "skill_id": "10.4.2.s4",
+          "skill": "находить неизвестные углы",
+          "statement": "$AB$ — диаметр, точка $C$ на окружности, $\\angle ABC = 62^\\circ$. Найдите $\\angle BAC$.",
+          "answer": "$28^\\circ$",
+          "solution": "$\\angle C = 90^\\circ$.",
+          "diagnostic": {
+            "isolates": "10.4.2.s4",
+            "distractors": [
+              {
+                "answer": "$118^\\circ$",
+                "error_code": "10.4.2.diameter90",
+                "hint": "Угол $C$, опирающийся на диаметр, прямой; $\\angle A = 90^\\circ - 62^\\circ$."
+              },
+              {
+                "answer": "$31^\\circ$",
+                "error_code": "10.4.2.diameter90",
+                "hint": "Половину брать не нужно — используйте прямой угол $C$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.2-05",
+          "difficulty": 3,
+          "skill_id": "10.4.2.s4",
+          "skill": "находить неизвестные углы",
+          "statement": "На рисунке точки $A, B, C, D$ лежат на окружности, $\\angle ADB = 50^\\circ$, $\\angle DAC = 30^\\circ$. Найдите $\\angle ACB$ и угол между хордами $AC$ и $BD$ (угол $AEB$).",
+          "answer": "$\\angle ACB = 50^\\circ$; $\\angle AEB = 80^\\circ$",
+          "solution": "$\\angle ACB = \\angle ADB$ (одна дуга $AB$); в $\\triangle AED$: $\\angle AED = 100^\\circ$, значит $\\angle AEB = 80^\\circ$.",
+          "diagnostic": {
+            "isolates": "10.4.2.s4",
+            "distractors": [
+              {
+                "answer": "$25^\\circ$; $80^\\circ$",
+                "error_code": "10.4.2.same_arc",
+                "hint": "Углы $ACB$ и $ADB$ опираются на одну дугу и равны."
+              },
+              {
+                "answer": "$50^\\circ$; $100^\\circ$",
+                "error_code": "10.4.2.arc_angle",
+                "hint": "$100^\\circ$ — угол $AED$; угол $AEB$ смежен с ним."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "O": [
+                0,
+                0
+              ],
+              "A": [
+                -1.93,
+                2.3
+              ],
+              "B": [
+                2.6,
+                1.5
+              ],
+              "C": [
+                -0.52,
+                -2.95
+              ],
+              "D": [
+                -2.82,
+                -1.03
+              ],
+              "E": [
+                -1.23,
+                -0.29
+              ]
+            },
+            "elements": [
+              {
+                "kind": "circle",
+                "center": "O",
+                "radius": 3
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "C"
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "D",
+                "from": "A",
+                "to": "B",
+                "label": "50°"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "D",
+                "to": "C",
+                "label": "30°"
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "10.4.3",
+      "title": "Касательная к окружности",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.4.3.s1",
+          "title": "использовать перпендикулярность радиуса касательной"
+        },
+        {
+          "skill_id": "10.4.3.s2",
+          "title": "использовать равенство касательных"
+        },
+        {
+          "skill_id": "10.4.3.s3",
+          "title": "решать задачи на длины"
+        },
+        {
+          "skill_id": "10.4.3.s4",
+          "title": "решать задачи на углы"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать перпендикулярность радиуса касательной; использовать равенство касательных; решать задачи на длины; решать задачи на углы.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: perp, tangent_eq, hyp, angle.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Ответы с $\\pi$ оставлять в виде $k\\pi$; дуги и углы — целые градусы, вписанный угол — половина дуги.",
+          "Касательные: обязательно использовать перпендикулярность радиуса и равенство отрезков касательных."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.4.3.perp",
+          "description": "Не использовать перпендикулярность радиуса и касательной."
+        },
+        {
+          "error_code": "10.4.3.tangent_eq",
+          "description": "Считать касательные из одной точки разными по длине."
+        },
+        {
+          "error_code": "10.4.3.hyp",
+          "description": "Принять касательную или радиус за гипотенузу."
+        },
+        {
+          "error_code": "10.4.3.angle",
+          "description": "Ошибка при нахождении угла между касательной и радиусом/хордой."
+        }
+      ],
+      "prerequisites": [
+        "10.4.2"
+      ],
+      "examples": [
+        {
+          "id": "E-10.4.3-01",
+          "difficulty": 1,
+          "skill_id": "10.4.3.s1",
+          "skill": "использовать перпендикулярность радиуса касательной",
+          "statement": "Прямая касается окружности в точке $A$, $O$ — центр. Чему равен угол между $OA$ и касательной?",
+          "answer": "$90^\\circ$",
+          "solution": "Радиус, проведённый в точку касания, перпендикулярен касательной.",
+          "common_mistake": "Считать угол зависящим от радиуса.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.3-02",
+          "difficulty": 1,
+          "skill_id": "10.4.3.s2",
+          "skill": "использовать равенство касательных",
+          "statement": "Из точки $M$ проведены касательные $MA$ и $MB$ к окружности, $MA = 7$. Найдите $MB$.",
+          "answer": "$7$",
+          "solution": "Отрезки касательных из одной точки равны.",
+          "common_mistake": "Считать, что данных недостаточно.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.3-03",
+          "difficulty": 2,
+          "skill_id": "10.4.3.s3",
+          "skill": "решать задачи на длины",
+          "statement": "На рисунке $MA$ — касательная, $O$ — центр, $OA = 6$, $OM = 10$. Найдите $MA$.",
+          "answer": "$8$",
+          "solution": "$\\triangle OAM$ прямоугольный ($\\angle A = 90^\\circ$): $\\sqrt{100 - 36}$.",
+          "common_mistake": "Взять $MA$ за гипотенузу.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "O": [
+                0,
+                0
+              ],
+              "A": [
+                3.6,
+                4.8
+              ],
+              "M": [
+                10,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "circle",
+                "center": "O",
+                "radius": 6
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "A"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "M"
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "M",
+                "style": "dashed"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "O",
+                "to": "M",
+                "right": true
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "O",
+                  "A"
+                ],
+                "text": "6",
+                "side": -1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "O",
+                  "M"
+                ],
+                "text": "10",
+                "side": -1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.3-04",
+          "difficulty": 2,
+          "skill_id": "10.4.3.s4",
+          "skill": "решать задачи на углы",
+          "statement": "Касательные из точки $M$ касаются окружности в точках $A$ и $B$, $\\angle AMB = 60^\\circ$. Найдите $\\angle AOB$.",
+          "answer": "$120^\\circ$",
+          "solution": "В четырёхугольнике $OAMB$ два прямых угла: $\\angle AOB = 360 - 90 - 90 - 60$.",
+          "common_mistake": "Ответить $60^\\circ$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.3-05",
+          "difficulty": 3,
+          "skill_id": "10.4.3.s3",
+          "skill": "решать задачи на длины",
+          "statement": "Из точки $M$, находящейся на расстоянии $13$ от центра окружности радиуса $5$, проведены две касательные. Найдите периметр треугольника, образованного касательными и хордой, соединяющей точки касания. (Хорда равна $\\dfrac{120}{13}$.)",
+          "answer": "$24 + \\dfrac{120}{13}$",
+          "solution": "Каждая касательная $\\sqrt{169 - 25} = 12$; $P = 12 + 12 + \\dfrac{120}{13}$.",
+          "common_mistake": "Считать хорду равной радиусу.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.4.3-01",
+          "difficulty": 1,
+          "skill_id": "10.4.3.s1",
+          "skill": "использовать перпендикулярность радиуса касательной",
+          "statement": "$O$ — центр окружности, $AB$ — касательная в точке $A$, $\\angle OBA = 35^\\circ$. Найдите $\\angle AOB$.",
+          "answer": "$55^\\circ$",
+          "solution": "$\\angle OAB = 90^\\circ$; $90 - 35$.",
+          "diagnostic": {
+            "isolates": "10.4.3.s1",
+            "distractors": [
+              {
+                "answer": "$145^\\circ$",
+                "error_code": "10.4.3.perp",
+                "hint": "Угол $OAB$ прямой, треугольник $OAB$ прямоугольный."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.3-02",
+          "difficulty": 1,
+          "skill_id": "10.4.3.s2",
+          "skill": "использовать равенство касательных",
+          "statement": "Из точки $K$ проведены касательные $KA$ и $KB$, $KA = 4{,}5$. Найдите $KA + KB$.",
+          "answer": "$9$",
+          "solution": "$KA = KB$.",
+          "diagnostic": {
+            "isolates": "10.4.3.s2",
+            "distractors": [
+              {
+                "answer": "$4{,}5$",
+                "error_code": "10.4.3.tangent_eq",
+                "hint": "Касательные из одной точки равны: $KB = 4{,}5$, и сумма $9$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.3-03",
+          "difficulty": 2,
+          "skill_id": "10.4.3.s3",
+          "skill": "решать задачи на длины",
+          "statement": "Касательная $MA$ ($A$ — точка касания) равна $12$, радиус $9$. Найдите расстояние от $M$ до центра.",
+          "answer": "$15$",
+          "solution": "$\\sqrt{144 + 81}$.",
+          "diagnostic": {
+            "isolates": "10.4.3.s3",
+            "distractors": [
+              {
+                "answer": "$\\sqrt{63}$",
+                "error_code": "10.4.3.hyp",
+                "hint": "$OM$ — гипотенуза: $OM^2 = MA^2 + OA^2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.3-04",
+          "difficulty": 2,
+          "skill_id": "10.4.3.s4",
+          "skill": "решать задачи на углы",
+          "statement": "Касательные из точки $M$ касаются окружности в $A$ и $B$, $\\angle AOB = 140^\\circ$. Найдите $\\angle AMB$.",
+          "answer": "$40^\\circ$",
+          "solution": "$360 - 90 - 90 - 140$.",
+          "diagnostic": {
+            "isolates": "10.4.3.s4",
+            "distractors": [
+              {
+                "answer": "$140^\\circ$",
+                "error_code": "10.4.3.angle",
+                "hint": "Углы $AOB$ и $AMB$ в сумме $180^\\circ$."
+              },
+              {
+                "answer": "$70^\\circ$",
+                "error_code": "10.4.3.angle",
+                "hint": "Это не вписанный угол; используйте сумму углов четырёхугольника $OAMB$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.3-05",
+          "difficulty": 3,
+          "skill_id": "10.4.3.s3",
+          "skill": "решать задачи на длины",
+          "statement": "На рисунке окружность с центром $O$ вписана в угол с вершиной $M$, $A$ и $B$ — точки касания, $OM = 26$, $MA = 24$. Найдите радиус и длину хорды $AB$.",
+          "answer": "$r = 10$; $AB = \\dfrac{240}{13}$",
+          "solution": "$r = \\sqrt{676 - 576} = 10$; высота $\\triangle OAM$ к $OM$: $\\dfrac{10 \\cdot 24}{26} = \\dfrac{120}{13}$; $AB$ вдвое больше.",
+          "diagnostic": {
+            "isolates": "10.4.3.s3",
+            "distractors": [
+              {
+                "answer": "$r = 10$; $AB = \\dfrac{120}{13}$",
+                "error_code": "10.4.3.hyp",
+                "hint": "$\\dfrac{120}{13}$ — половина хорды (расстояние от $A$ до $OM$)."
+              },
+              {
+                "answer": "$r = \\sqrt{1252}$",
+                "error_code": "10.4.3.hyp",
+                "hint": "$OM$ — гипотенуза, радиус — катет: $r^2 = OM^2 - MA^2$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "O": [
+                0,
+                0
+              ],
+              "M": [
+                26,
+                0
+              ],
+              "A": [
+                3.85,
+                9.23
+              ],
+              "B": [
+                3.85,
+                -9.23
+              ]
+            },
+            "elements": [
+              {
+                "kind": "circle",
+                "center": "O",
+                "radius": 10
+              },
+              {
+                "kind": "segment",
+                "from": "M",
+                "to": "A"
+              },
+              {
+                "kind": "segment",
+                "from": "M",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "A"
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "M",
+                "style": "dashed"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B",
+                "style": "dashed"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "O",
+                "to": "M",
+                "right": true
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "O",
+                  "M"
+                ],
+                "text": "26",
+                "side": 1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "M",
+                  "A"
+                ],
+                "text": "24",
+                "side": 1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

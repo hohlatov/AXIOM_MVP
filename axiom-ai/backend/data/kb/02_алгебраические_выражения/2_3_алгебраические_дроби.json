@@ -1,0 +1,558 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "2",
+  "section": "Алгебраические выражения",
+  "topic_id": "2.3",
+  "topic": "Алгебраические дроби",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "2.2"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "2.3.1",
+      "title": "Сокращение алгебраических дробей",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "2.3.1.s1",
+          "title": "раскладывать числитель и знаменатель на множители"
+        },
+        {
+          "skill_id": "2.3.1.s2",
+          "title": "сокращать дроби"
+        },
+        {
+          "skill_id": "2.3.1.s3",
+          "title": "учитывать ОДЗ"
+        },
+        {
+          "skill_id": "2.3.1.s4",
+          "title": "распознавать противоположные множители"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: раскладывать числитель и знаменатель на множители; сокращать дроби; учитывать ОДЗ; распознавать противоположные множители.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: terms, odz, opposite, factor.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Числители и знаменатели раскладываются на линейные множители; всегда указывать ОДЗ.",
+          "Включать случай противоположных множителей $(a - b)$ и $(b - a)$ не реже чем в каждой четвёртой задаче."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "2.3.1.terms",
+          "description": "Сокращены слагаемые, а не множители."
+        },
+        {
+          "error_code": "2.3.1.odz",
+          "description": "ОДЗ указано неполно."
+        },
+        {
+          "error_code": "2.3.1.opposite",
+          "description": "Потерян знак при противоположных множителях."
+        },
+        {
+          "error_code": "2.3.1.factor",
+          "description": "Не разложено на множители перед сокращением."
+        }
+      ],
+      "prerequisites": [
+        "2.2.5"
+      ],
+      "examples": [
+        {
+          "id": "E-2.3.1-01",
+          "difficulty": 1,
+          "skill_id": "2.3.1.s2",
+          "skill": "сокращать дроби",
+          "statement": "Сократите дробь $\\dfrac{6a^2b}{9ab^3}$.",
+          "answer": "$\\dfrac{2a}{3b^2}$",
+          "solution": "Делим числитель и знаменатель на $3ab$.",
+          "common_mistake": "Сокращать только числа.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-2.3.1-02",
+          "difficulty": 1,
+          "skill_id": "2.3.1.s1",
+          "skill": "раскладывать числитель и знаменатель на множители",
+          "statement": "Сократите дробь $\\dfrac{x^2 - 4}{x + 2}$.",
+          "answer": "$x - 2$",
+          "solution": "$\\dfrac{(x-2)(x+2)}{x+2}$.",
+          "common_mistake": "Сократить $x^2$ и $x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-2.3.1-03",
+          "difficulty": 2,
+          "skill_id": "2.3.1.s3",
+          "skill": "учитывать ОДЗ",
+          "statement": "Сократите дробь $\\dfrac{3x + 3}{x^2 - 1}$ и укажите ОДЗ.",
+          "answer": "$\\dfrac{3}{x - 1}$; $x \\ne \\pm 1$",
+          "solution": "$\\dfrac{3(x+1)}{(x-1)(x+1)}$; ОДЗ исходной дроби $x \\ne \\pm 1$.",
+          "common_mistake": "Указать ОДЗ только $x \\ne 1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-2.3.1-04",
+          "difficulty": 2,
+          "skill_id": "2.3.1.s4",
+          "skill": "распознавать противоположные множители",
+          "statement": "Сократите дробь $\\dfrac{a - b}{b - a}$.",
+          "answer": "$-1$",
+          "solution": "$b - a = -(a - b)$.",
+          "common_mistake": "Ответить $1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.3.1-05",
+          "difficulty": 3,
+          "skill_id": "2.3.1.s4",
+          "skill": "распознавать противоположные множители",
+          "statement": "Сократите дробь $\\dfrac{x^2 - 5x + 6}{9 - x^2}$.",
+          "answer": "$-\\dfrac{x - 2}{x + 3}$ (или $\\dfrac{2 - x}{x + 3}$)",
+          "solution": "$\\dfrac{(x-2)(x-3)}{(3-x)(3+x)} = \\dfrac{(x-2)(x-3)}{-(x-3)(x+3)}$.",
+          "common_mistake": "Потерять знак минус.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-2.3.1-01",
+          "difficulty": 1,
+          "skill_id": "2.3.1.s2",
+          "skill": "сокращать дроби",
+          "statement": "Сократите дробь $\\dfrac{12x^3y}{18x y^2}$.",
+          "answer": "$\\dfrac{2x^2}{3y}$",
+          "solution": "Делим на $6xy$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2x^3}{3y}$",
+                "error_code": "2.3.1.factor",
+                "hint": "Сокращается и $x$: $x^3 : x = x^2$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.1-02",
+          "difficulty": 1,
+          "skill_id": "2.3.1.s1",
+          "skill": "раскладывать числитель и знаменатель на множители",
+          "statement": "Сократите дробь $\\dfrac{a^2 - 9}{a - 3}$.",
+          "answer": "$a + 3$",
+          "solution": "$(a-3)(a+3)$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.3.1.s1",
+            "distractors": [
+              {
+                "answer": "$a^2 - 3$",
+                "error_code": "2.3.1.terms",
+                "hint": "Сокращать можно только множители: разложите $a^2 - 9$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.1-03",
+          "difficulty": 2,
+          "skill_id": "2.3.1.s3",
+          "skill": "учитывать ОДЗ",
+          "statement": "Сократите дробь $\\dfrac{x^2 + 2x}{x^2 - 4}$ и укажите ОДЗ.",
+          "answer": "$\\dfrac{x}{x - 2}$; $x \\ne \\pm 2$",
+          "solution": "$\\dfrac{x(x+2)}{(x-2)(x+2)}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.3.1.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{x}{x - 2}$; $x \\ne 2$",
+                "error_code": "2.3.1.odz",
+                "hint": "В исходной дроби знаменатель $x^2 - 4$ обращается в нуль и при $x = -2$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.1-04",
+          "difficulty": 2,
+          "skill_id": "2.3.1.s4",
+          "skill": "распознавать противоположные множители",
+          "statement": "Сократите дробь $\\dfrac{2a - 2b}{5b - 5a}$.",
+          "answer": "$-\\dfrac{2}{5}$",
+          "solution": "$\\dfrac{2(a-b)}{-5(a-b)}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2}{5}$",
+                "error_code": "2.3.1.opposite",
+                "hint": "$5b - 5a = -5(a - b)$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-2.3.1-05",
+          "difficulty": 3,
+          "skill_id": "2.3.1.s4",
+          "skill": "распознавать противоположные множители",
+          "statement": "Сократите дробь $\\dfrac{4 - x^2}{x^2 - 3x + 2}$.",
+          "answer": "$-\\dfrac{x + 2}{x - 1}$",
+          "solution": "$\\dfrac{-(x-2)(x+2)}{(x-1)(x-2)}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{x + 2}{x - 1}$",
+                "error_code": "2.3.1.opposite",
+                "hint": "$4 - x^2 = -(x - 2)(x + 2)$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "2.3.2",
+      "title": "Действия с алгебраическими дробями",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "2.3.2.s1",
+          "title": "складывать и вычитать дроби"
+        },
+        {
+          "skill_id": "2.3.2.s2",
+          "title": "умножать и делить дроби"
+        },
+        {
+          "skill_id": "2.3.2.s3",
+          "title": "находить общий знаменатель"
+        },
+        {
+          "skill_id": "2.3.2.s4",
+          "title": "упрощать рациональные выражения"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: складывать и вычитать дроби; умножать и делить дроби; находить общий знаменатель; упрощать рациональные выражения.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: denominators, common, divide, reduce.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Числители и знаменатели раскладываются на линейные множители; всегда указывать ОДЗ.",
+          "Включать случай противоположных множителей $(a - b)$ и $(b - a)$ не реже чем в каждой четвёртой задаче."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "2.3.2.denominators",
+          "description": "Сложены/вычтены знаменатели."
+        },
+        {
+          "error_code": "2.3.2.common",
+          "description": "Неверный общий знаменатель."
+        },
+        {
+          "error_code": "2.3.2.divide",
+          "description": "Деление без переворота второй дроби."
+        },
+        {
+          "error_code": "2.3.2.reduce",
+          "description": "Не сокращён результат."
+        }
+      ],
+      "prerequisites": [
+        "2.3.1"
+      ],
+      "examples": [
+        {
+          "id": "E-2.3.2-01",
+          "difficulty": 1,
+          "skill_id": "2.3.2.s1",
+          "skill": "складывать и вычитать дроби",
+          "statement": "Выполните сложение $\\dfrac{3}{x} + \\dfrac{5}{x}$.",
+          "answer": "$\\dfrac{8}{x}$",
+          "solution": "Одинаковые знаменатели.",
+          "common_mistake": "Сложить знаменатели.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-2.3.2-02",
+          "difficulty": 1,
+          "skill_id": "2.3.2.s2",
+          "skill": "умножать и делить дроби",
+          "statement": "Выполните умножение $\\dfrac{a}{b^2} \\cdot \\dfrac{b}{a^3}$.",
+          "answer": "$\\dfrac{1}{a^2 b}$",
+          "solution": "$\\dfrac{ab}{a^3b^2}$, сокращаем на $ab$.",
+          "common_mistake": "Не сократить.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-2.3.2-03",
+          "difficulty": 2,
+          "skill_id": "2.3.2.s3",
+          "skill": "находить общий знаменатель",
+          "statement": "Выполните вычитание $\\dfrac{2}{x} - \\dfrac{1}{x + 1}$.",
+          "answer": "$\\dfrac{x + 2}{x(x + 1)}$",
+          "solution": "Общий знаменатель $x(x+1)$: $\\dfrac{2(x+1) - x}{x(x+1)}$.",
+          "common_mistake": "Взять общий знаменатель $x + 1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-2.3.2-04",
+          "difficulty": 2,
+          "skill_id": "2.3.2.s2",
+          "skill": "умножать и делить дроби",
+          "statement": "Выполните деление $\\dfrac{x^2 - 1}{x} : \\dfrac{x + 1}{x^2}$.",
+          "answer": "$x(x - 1)$",
+          "solution": "$\\dfrac{(x-1)(x+1)}{x} \\cdot \\dfrac{x^2}{x+1}$.",
+          "common_mistake": "Умножить на дробь, не переворачивая.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-2.3.2-05",
+          "difficulty": 3,
+          "skill_id": "2.3.2.s4",
+          "skill": "упрощать рациональные выражения",
+          "statement": "Упростите $\\left(\\dfrac{1}{a} - \\dfrac{1}{a + 2}\\right) \\cdot \\dfrac{a^2 + 2a}{4}$.",
+          "answer": "$\\dfrac{1}{2}$",
+          "solution": "$\\dfrac{2}{a(a+2)} \\cdot \\dfrac{a(a+2)}{4} = \\dfrac{2}{4}$.",
+          "common_mistake": "Ошибка при вычитании дробей в скобке.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-2.3.2-01",
+          "difficulty": 1,
+          "skill_id": "2.3.2.s1",
+          "skill": "складывать и вычитать дроби",
+          "statement": "Выполните вычитание $\\dfrac{7}{a^2} - \\dfrac{4}{a^2}$.",
+          "answer": "$\\dfrac{3}{a^2}$",
+          "solution": "Одинаковые знаменатели.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.3.2.s1",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{3}{a^4}$",
+                "error_code": "2.3.2.denominators",
+                "hint": "При одинаковых знаменателях знаменатель не меняется."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.2-02",
+          "difficulty": 1,
+          "skill_id": "2.3.2.s2",
+          "skill": "умножать и делить дроби",
+          "statement": "Выполните деление $\\dfrac{x^2}{y} : \\dfrac{x}{y^2}$.",
+          "answer": "$xy$",
+          "solution": "$\\dfrac{x^2}{y} \\cdot \\dfrac{y^2}{x}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.3.2.s2",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{x^3}{y^3}$",
+                "error_code": "2.3.2.divide",
+                "hint": "Умножайте на перевёрнутую: $\\dfrac{x^2}{y} \\cdot \\dfrac{y^2}{x}$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-2.3.2-03",
+          "difficulty": 2,
+          "skill_id": "2.3.2.s3",
+          "skill": "находить общий знаменатель",
+          "statement": "Выполните сложение $\\dfrac{1}{x - 3} + \\dfrac{3}{x}$.",
+          "answer": "$\\dfrac{4x - 9}{x(x - 3)}$",
+          "solution": "$\\dfrac{x + 3(x-3)}{x(x-3)}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.3.2.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{4}{2x - 3}$",
+                "error_code": "2.3.2.denominators",
+                "hint": "Общий знаменатель $x(x - 3)$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.2-04",
+          "difficulty": 2,
+          "skill_id": "2.3.2.s2",
+          "skill": "умножать и делить дроби",
+          "statement": "Выполните умножение $\\dfrac{a + 2}{a} \\cdot \\dfrac{a^2}{a^2 - 4}$.",
+          "answer": "$\\dfrac{a}{a - 2}$",
+          "solution": "$\\dfrac{(a+2) a^2}{a (a-2)(a+2)}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.3.2.s2",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{a}{a + 2}$",
+                "error_code": "2.3.2.reduce",
+                "hint": "$a^2 - 4 = (a-2)(a+2)$; сокращается $(a + 2)$, остаётся $(a - 2)$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.2-05",
+          "difficulty": 3,
+          "skill_id": "2.3.2.s4",
+          "skill": "упрощать рациональные выражения",
+          "statement": "Упростите $\\dfrac{x}{x - 2} - \\dfrac{4}{x^2 - 2x}$.",
+          "answer": "$\\dfrac{x + 2}{x}$",
+          "solution": "$\\dfrac{x \\cdot x - 4}{x(x-2)} = \\dfrac{(x-2)(x+2)}{x(x-2)}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.3.2.s4",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{x - 4}{x - 2}$",
+                "error_code": "2.3.2.common",
+                "hint": "Общий знаменатель $x(x - 2)$; числитель $x^2 - 4$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

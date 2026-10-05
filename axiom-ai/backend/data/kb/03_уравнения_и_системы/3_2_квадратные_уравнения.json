@@ -1,0 +1,859 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "3",
+  "section": "Уравнения и системы",
+  "topic_id": "3.2",
+  "topic": "Квадратные уравнения",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.6",
+    "2.2"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 3,
+  "example_count": 15,
+  "assessment_task_count": 15,
+  "subtopics": [
+    {
+      "subtopic_id": "3.2.1",
+      "title": "Неполные квадратные уравнения",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "3.2.1.s1",
+          "title": "решать ax²=0"
+        },
+        {
+          "skill_id": "3.2.1.s2",
+          "title": "решать ax²+c=0"
+        },
+        {
+          "skill_id": "3.2.1.s3",
+          "title": "решать ax²+bx=0"
+        },
+        {
+          "skill_id": "3.2.1.s4",
+          "title": "учитывать два корня"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: решать ax²=0; решать ax²+c=0; решать ax²+bx=0; учитывать два корня.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: zero_as_no_roots, coef_as_root, lost_zero_root, lost_negative_root, no_sqrt, sign, fsu.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Дискриминант — полный квадрат; для неполных уравнений явно требовать все корни.",
+          "В задачах на теорему Виета уравнение приведённое; сумму корней требовать со знаком."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "3.2.1.zero_as_no_roots",
+          "description": "Считать, что $x^2=0$ не имеет корней."
+        },
+        {
+          "error_code": "3.2.1.coef_as_root",
+          "description": "Принять коэффициент уравнения за корень."
+        },
+        {
+          "error_code": "3.2.1.lost_zero_root",
+          "description": "Разделить на $x$ и потерять корень $0$."
+        },
+        {
+          "error_code": "3.2.1.lost_negative_root",
+          "description": "Из $x^2=a$ извлечь только положительный корень."
+        },
+        {
+          "error_code": "3.2.1.no_sqrt",
+          "description": "Не извлечь корень из $x^2 = a$."
+        },
+        {
+          "error_code": "3.2.1.sign",
+          "description": "Знаковая ошибка при решении линейного множителя."
+        },
+        {
+          "error_code": "3.2.1.fsu",
+          "description": "Неверно раскрыть квадрат суммы."
+        }
+      ],
+      "prerequisites": [
+        "1.6.3",
+        "2.2.5"
+      ],
+      "examples": [
+        {
+          "id": "E-3.2.1-01",
+          "difficulty": 1,
+          "skill_id": "3.2.1.s1",
+          "skill": "решать ax²=0",
+          "statement": "Решите уравнение $5x^2 = 0$.",
+          "answer": "$0$",
+          "solution": "$x^2 = 0$, единственный корень $x = 0$.",
+          "common_mistake": "Записать два корня $0$ и $-0$ или «нет корней».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.1-02",
+          "difficulty": 1,
+          "skill_id": "3.2.1.s2",
+          "skill": "решать ax²+c=0",
+          "statement": "Решите уравнение $x^2 - 49 = 0$.",
+          "answer": "$-7;\\ 7$",
+          "solution": "$x^2 = 49$, $x = \\pm 7$.",
+          "common_mistake": "Потерять отрицательный корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.1-03",
+          "difficulty": 2,
+          "skill_id": "3.2.1.s3",
+          "skill": "решать ax²+bx=0",
+          "statement": "Решите уравнение $3x^2 - 12x = 0$.",
+          "answer": "$0;\\ 4$",
+          "solution": "$3x(x - 4) = 0$, откуда $x = 0$ или $x = 4$.",
+          "common_mistake": "Разделить обе части на $x$ и потерять корень $0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.1-04",
+          "difficulty": 2,
+          "skill_id": "3.2.1.s2",
+          "skill": "решать ax²+c=0",
+          "statement": "Решите уравнение $2x^2 + 18 = 0$.",
+          "answer": "корней нет",
+          "solution": "$x^2 = -9$; квадрат числа не может быть отрицательным. Корней нет.",
+          "common_mistake": "Получить $x = \\pm 3$, не заметив знак.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-3.2.1-05",
+          "difficulty": 3,
+          "skill_id": "3.2.1.s4",
+          "skill": "учитывать два корня",
+          "statement": "Решите уравнение $x^2 - 8x = 5x^2$.",
+          "answer": "$-2;\\ 0$",
+          "solution": "$4x^2 + 8x = 0$, $4x(x + 2) = 0$, $x = 0$ или $x = -2$.",
+          "common_mistake": "Оставить только один корень после вынесения $x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-3.2.1-01",
+          "difficulty": 1,
+          "skill_id": "3.2.1.s1",
+          "skill": "решать ax²=0",
+          "statement": "Решите уравнение $-3x^2 = 0$.",
+          "answer": "$0$",
+          "solution": "$x^2 = 0$, $x = 0$ — один корень.",
+          "diagnostic": {
+            "isolates": "3.2.1.s1",
+            "distractors": [
+              {
+                "answer": "корней нет",
+                "error_code": "3.2.1.zero_as_no_roots",
+                "hint": "Уравнение $x^2=0$ имеет корень — число $0$."
+              },
+              {
+                "answer": "$-3;\\ 0$",
+                "error_code": "3.2.1.coef_as_root",
+                "hint": "Коэффициент $-3$ не является корнем; при $x=-3$ получаем $-27 \\ne 0$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-3.2.1-02",
+          "difficulty": 1,
+          "skill_id": "3.2.1.s3",
+          "skill": "решать ax²+bx=0",
+          "statement": "Решите уравнение $x^2 + 6x = 0$.",
+          "answer": "$-6;\\ 0$",
+          "solution": "$x(x+6) = 0$, $x = 0$ или $x = -6$.",
+          "diagnostic": {
+            "isolates": "3.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$-6$",
+                "error_code": "3.2.1.lost_zero_root",
+                "hint": "Разделив обе части на $x$, вы потеряли корень $x=0$."
+              },
+              {
+                "answer": "$0;\\ 6$",
+                "error_code": "3.2.1.sign",
+                "hint": "Из $x + 6 = 0$ следует $x = -6$, а не $6$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-3.2.1-03",
+          "difficulty": 2,
+          "skill_id": "3.2.1.s2",
+          "skill": "решать ax²+c=0",
+          "statement": "Решите уравнение $3x^2 - 27 = 0$.",
+          "answer": "$-3;\\ 3$",
+          "solution": "$x^2 = 9$, $x = \\pm 3$.",
+          "diagnostic": {
+            "isolates": "3.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "3.2.1.lost_negative_root",
+                "hint": "У уравнения $x^2 = 9$ два корня: $3$ и $-3$."
+              },
+              {
+                "answer": "$-9;\\ 9$",
+                "error_code": "3.2.1.no_sqrt",
+                "hint": "Из $x^2 = 9$ нужно извлечь корень, а не оставить $9$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-3.2.1-04",
+          "difficulty": 2,
+          "skill_id": "3.2.1.s4",
+          "skill": "учитывать два корня",
+          "statement": "Решите уравнение $5x^2 - 20 = 0$. В ответ запишите меньший корень.",
+          "answer": "$-2$",
+          "solution": "$x^2 = 4$, корни $-2$ и $2$; меньший — $-2$.",
+          "diagnostic": {
+            "isolates": "3.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "3.2.1.lost_negative_root",
+                "hint": "Есть и отрицательный корень $-2$, он меньше."
+              },
+              {
+                "answer": "$-4$",
+                "error_code": "3.2.1.no_sqrt",
+                "hint": "$x^2 = 4$, значит $x = \\pm 2$, а не $\\pm 4$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-3.2.1-05",
+          "difficulty": 3,
+          "skill_id": "3.2.1.s3",
+          "skill": "решать ax²+bx=0",
+          "statement": "Решите уравнение $(x+2)^2 = 4 - 3x$.",
+          "answer": "$-7;\\ 0$",
+          "solution": "$x^2 + 4x + 4 = 4 - 3x$, $x^2 + 7x = 0$, $x(x+7)=0$, $x = 0$ или $x = -7$.",
+          "diagnostic": {
+            "isolates": "3.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$-7$",
+                "error_code": "3.2.1.lost_zero_root",
+                "hint": "После вынесения $x$ за скобку не забывайте корень $x=0$."
+              },
+              {
+                "answer": "$0;\\ -1$",
+                "error_code": "3.2.1.fsu",
+                "hint": "$(x+2)^2 = x^2 + 4x + 4$, а не $x^2 + 4$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "3.2.2",
+      "title": "Полные квадратные уравнения",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "3.2.2.s1",
+          "title": "вычислять дискриминант"
+        },
+        {
+          "skill_id": "3.2.2.s2",
+          "title": "находить корни"
+        },
+        {
+          "skill_id": "3.2.2.s3",
+          "title": "определять число корней"
+        },
+        {
+          "skill_id": "3.2.2.s4",
+          "title": "проверять корни"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: вычислять дискриминант; находить корни; определять число корней; проверять корни.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: discriminant, formula, roots_count, check.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Дискриминант — полный квадрат; для неполных уравнений явно требовать все корни.",
+          "В задачах на теорему Виета уравнение приведённое; сумму корней требовать со знаком."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "3.2.2.discriminant",
+          "description": "Ошибка в вычислении дискриминанта."
+        },
+        {
+          "error_code": "3.2.2.formula",
+          "description": "Ошибка в формуле корней (знак $b$, деление на $2a$)."
+        },
+        {
+          "error_code": "3.2.2.roots_count",
+          "description": "Неверный вывод о числе корней по знаку $D$."
+        },
+        {
+          "error_code": "3.2.2.check",
+          "description": "Корень не проверен."
+        }
+      ],
+      "prerequisites": [
+        "3.2.1"
+      ],
+      "examples": [
+        {
+          "id": "E-3.2.2-01",
+          "difficulty": 1,
+          "skill_id": "3.2.2.s1",
+          "skill": "вычислять дискриминант",
+          "statement": "Найдите дискриминант уравнения $2x^2 - 5x + 1 = 0$.",
+          "answer": "$17$",
+          "solution": "$D = b^2 - 4ac = 25 - 8 = 17$.",
+          "common_mistake": "Взять $b = 5$ вместо $-5$ — на $b^2$ не влияет, но ошибка в $-4ac$ с неверным знаком.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.2-02",
+          "difficulty": 1,
+          "skill_id": "3.2.2.s2",
+          "skill": "находить корни",
+          "statement": "Решите уравнение $x^2 - 5x + 6 = 0$.",
+          "answer": "$2;\\ 3$",
+          "solution": "$D = 25 - 24 = 1$, $x = \\dfrac{5 \\pm 1}{2}$: $x = 3$, $x = 2$.",
+          "common_mistake": "Ошибка в знаке $b$ в формуле корней.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.2-03",
+          "difficulty": 2,
+          "skill_id": "3.2.2.s3",
+          "skill": "определять число корней",
+          "statement": "Сколько корней имеет уравнение $4x^2 - 4x + 1 = 0$?",
+          "answer": "один",
+          "solution": "$D = 16 - 16 = 0$ — один корень ($x = 0{,}5$).",
+          "common_mistake": "Считать, что $D = 0$ означает отсутствие корней.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-3.2.2-04",
+          "difficulty": 2,
+          "skill_id": "3.2.2.s2",
+          "skill": "находить корни",
+          "statement": "Решите уравнение $2x^2 + 3x - 5 = 0$.",
+          "answer": "$-2{,}5;\\ 1$",
+          "solution": "$D = 9 + 40 = 49$, $x = \\dfrac{-3 \\pm 7}{4}$: $x = 1$, $x = -2{,}5$.",
+          "common_mistake": "Делить на $2$ вместо $2a = 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.2-05",
+          "difficulty": 3,
+          "skill_id": "3.2.2.s4",
+          "skill": "проверять корни",
+          "statement": "Решите уравнение $3x^2 - 7x + 2 = 0$ и проверьте найденные корни подстановкой.",
+          "answer": "$\\dfrac{1}{3};\\ 2$",
+          "solution": "$D = 49 - 24 = 25$, $x = \\dfrac{7 \\pm 5}{6}$: $x = 2$, $x = \\frac13$. Проверка: $12 - 14 + 2 = 0$; $\\frac13 - \\frac73 + 2 = 0$.",
+          "common_mistake": "Округлить $\\frac13$ до $0{,}3$ и получить неверную проверку.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-3.2.2-01",
+          "difficulty": 1,
+          "skill_id": "3.2.2.s1",
+          "skill": "вычислять дискриминант",
+          "statement": "Найдите дискриминант уравнения $x^2 + 4x - 3 = 0$.",
+          "answer": "$28$",
+          "solution": "$D = 16 + 12 = 28$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$4$",
+                "error_code": "3.2.2.discriminant",
+                "hint": "$D = 16 - 4 \\cdot 1 \\cdot (-3) = 16 + 12$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-3.2.2-02",
+          "difficulty": 1,
+          "skill_id": "3.2.2.s2",
+          "skill": "находить корни",
+          "statement": "Решите уравнение $x^2 - 7x + 12 = 0$.",
+          "answer": "$3;\\ 4$",
+          "solution": "$D = 49 - 48 = 1$, $x = \\dfrac{7 \\pm 1}{2}$: $4$ и $3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$-3;\\ -4$",
+                "error_code": "3.2.2.formula",
+                "hint": "$x = \\dfrac{7 \\pm 1}{2}$ — положительные."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-3.2.2-03",
+          "difficulty": 2,
+          "skill_id": "3.2.2.s3",
+          "skill": "определять число корней",
+          "statement": "Определите число корней уравнения $x^2 + 2x + 5 = 0$.",
+          "answer": "корней нет",
+          "solution": "$D = 4 - 20 = -16 < 0$ — корней нет.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.2.2.s3",
+            "distractors": [
+              {
+                "answer": "два корня",
+                "error_code": "3.2.2.roots_count",
+                "hint": "$D = 4 - 20 < 0$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-3.2.2-04",
+          "difficulty": 2,
+          "skill_id": "3.2.2.s2",
+          "skill": "находить корни",
+          "statement": "Решите уравнение $3x^2 + 10x - 8 = 0$.",
+          "answer": "$-4;\\ \\dfrac{2}{3}$",
+          "solution": "$D = 100 + 96 = 196$, $x = \\dfrac{-10 \\pm 14}{6}$: $x = \\frac23$, $x = -4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$-12;\\ 2$",
+                "error_code": "3.2.2.formula",
+                "hint": "Делить нужно на $2a = 6$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-3.2.2-05",
+          "difficulty": 3,
+          "skill_id": "3.2.2.s4",
+          "skill": "проверять корни",
+          "statement": "Убедитесь, что $x = -1$ — корень уравнения $5x^2 + 2x - 3 = 0$, и найдите второй корень.",
+          "answer": "$0{,}6$",
+          "solution": "$5 - 2 - 3 = 0$ — верно. $D = 4 + 60 = 64$, $x = \\dfrac{-2 \\pm 8}{10}$: $-1$ и $0{,}6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$-0{,}6$",
+                "error_code": "3.2.2.formula",
+                "hint": "$\\dfrac{-2 + 8}{10} = 0{,}6$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "3.2.3",
+      "title": "Теорема Виета",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "3.2.3.s1",
+          "title": "находить сумму и произведение корней"
+        },
+        {
+          "skill_id": "3.2.3.s2",
+          "title": "подбирать корни приведённого уравнения"
+        },
+        {
+          "skill_id": "3.2.3.s3",
+          "title": "составлять уравнение по корням"
+        },
+        {
+          "skill_id": "3.2.3.s4",
+          "title": "использовать Виета для вычислений"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить сумму и произведение корней; подбирать корни приведённого уравнения; составлять уравнение по корням; использовать Виета для вычислений.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: sign_sum, pick, compose, expression.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Дискриминант — полный квадрат; для неполных уравнений явно требовать все корни.",
+          "В задачах на теорему Виета уравнение приведённое; сумму корней требовать со знаком."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "3.2.3.sign_sum",
+          "description": "Сумма корней взята с неверным знаком."
+        },
+        {
+          "error_code": "3.2.3.pick",
+          "description": "Подобраны числа с верным произведением, но неверной суммой."
+        },
+        {
+          "error_code": "3.2.3.compose",
+          "description": "Уравнение составлено с перепутанными знаками."
+        },
+        {
+          "error_code": "3.2.3.expression",
+          "description": "Ошибка в выражении через сумму и произведение."
+        }
+      ],
+      "prerequisites": [
+        "3.2.2"
+      ],
+      "examples": [
+        {
+          "id": "E-3.2.3-01",
+          "difficulty": 1,
+          "skill_id": "3.2.3.s1",
+          "skill": "находить сумму и произведение корней",
+          "statement": "Не решая уравнения $x^2 - 9x + 14 = 0$, найдите сумму и произведение его корней.",
+          "answer": "сумма $9$, произведение $14$",
+          "solution": "По теореме Виета для $x^2 + px + q = 0$: $x_1 + x_2 = -p = 9$, $x_1 x_2 = q = 14$.",
+          "common_mistake": "Взять сумму корней равной $p$, а не $-p$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-3.2.3-02",
+          "difficulty": 1,
+          "skill_id": "3.2.3.s2",
+          "skill": "подбирать корни приведённого уравнения",
+          "statement": "Подберите корни уравнения $x^2 + 3x - 10 = 0$.",
+          "answer": "$-5;\\ 2$",
+          "solution": "Ищем два числа с произведением $-10$ и суммой $-3$: это $-5$ и $2$.",
+          "common_mistake": "Взять $5$ и $-2$ (сумма $3$, а нужна $-3$).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.3-03",
+          "difficulty": 2,
+          "skill_id": "3.2.3.s3",
+          "skill": "составлять уравнение по корням",
+          "statement": "Составьте приведённое квадратное уравнение, корни которого равны $-4$ и $6$.",
+          "answer": "$x^2 - 2x - 24 = 0$",
+          "solution": "$x_1 + x_2 = 2$, $x_1 x_2 = -24$, значит $x^2 - 2x - 24 = 0$.",
+          "common_mistake": "Записать $x^2 + 2x - 24 = 0$, перепутав знак суммы.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-3.2.3-04",
+          "difficulty": 2,
+          "skill_id": "3.2.3.s4",
+          "skill": "использовать Виета для вычислений",
+          "statement": "Пусть $x_1, x_2$ — корни уравнения $x^2 - 6x + 4 = 0$. Найдите $x_1^2 + x_2^2$.",
+          "answer": "$28$",
+          "solution": "$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = 36 - 8 = 28$.",
+          "common_mistake": "Считать, что $x_1^2 + x_2^2 = (x_1+x_2)^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.3-05",
+          "difficulty": 3,
+          "skill_id": "3.2.3.s4",
+          "skill": "использовать Виета для вычислений",
+          "statement": "Один из корней уравнения $x^2 + 5x + c = 0$ равен $2$. Найдите $c$ и второй корень.",
+          "answer": "$c = -14$, второй корень $-7$",
+          "solution": "Подставляем $x=2$: $4 + 10 + c = 0$, $c = -14$. По Виета $x_2 = -5 - 2 = -7$ (проверка: $2 \\cdot (-7) = -14$).",
+          "common_mistake": "Найти $c$, но не найти второй корень или найти его с ошибкой знака.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-3.2.3-01",
+          "difficulty": 1,
+          "skill_id": "3.2.3.s1",
+          "skill": "находить сумму и произведение корней",
+          "statement": "Не решая уравнения $x^2 + 8x - 3 = 0$, найдите сумму и произведение его корней.",
+          "answer": "сумма $-8$, произведение $-3$",
+          "solution": "По теореме Виета: $x_1 + x_2 = -8$, $x_1 x_2 = -3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.2.3.s1",
+            "distractors": [
+              {
+                "answer": "сумма $8$, произведение $-3$",
+                "error_code": "3.2.3.sign_sum",
+                "hint": "$x_1 + x_2 = -p = -8$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-3.2.3-02",
+          "difficulty": 1,
+          "skill_id": "3.2.3.s2",
+          "skill": "подбирать корни приведённого уравнения",
+          "statement": "Найдите корни уравнения $x^2 - 8x + 15 = 0$ подбором.",
+          "answer": "$3;\\ 5$",
+          "solution": "Произведение $15$, сумма $8$: числа $3$ и $5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.2.3.s2",
+            "distractors": [
+              {
+                "answer": "$-3;\\ -5$",
+                "error_code": "3.2.3.pick",
+                "hint": "Сумма должна быть $+8$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-3.2.3-03",
+          "difficulty": 2,
+          "skill_id": "3.2.3.s3",
+          "skill": "составлять уравнение по корням",
+          "statement": "Составьте приведённое квадратное уравнение с корнями $3$ и $-7$.",
+          "answer": "$x^2 + 4x - 21 = 0$",
+          "solution": "$x_1 + x_2 = -4$, $x_1 x_2 = -21$; уравнение $x^2 + 4x - 21 = 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.2.3.s3",
+            "distractors": [
+              {
+                "answer": "$x^2 - 4x - 21 = 0$",
+                "error_code": "3.2.3.compose",
+                "hint": "$p = -(3 + (-7)) = 4$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-3.2.3-04",
+          "difficulty": 2,
+          "skill_id": "3.2.3.s4",
+          "skill": "использовать Виета для вычислений",
+          "statement": "$x_1, x_2$ — корни уравнения $x^2 - 3x - 5 = 0$. Найдите $\\dfrac{1}{x_1} + \\dfrac{1}{x_2}$.",
+          "answer": "$-0{,}6$",
+          "solution": "$\\dfrac{1}{x_1} + \\dfrac{1}{x_2} = \\dfrac{x_1 + x_2}{x_1 x_2} = \\dfrac{3}{-5} = -0{,}6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.2.3.s4",
+            "distractors": [
+              {
+                "answer": "$0{,}6$",
+                "error_code": "3.2.3.expression",
+                "hint": "$\\dfrac{x_1 + x_2}{x_1 x_2} = \\dfrac{3}{-5}$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-3.2.3-05",
+          "difficulty": 3,
+          "skill_id": "3.2.3.s4",
+          "skill": "использовать Виета для вычислений",
+          "statement": "Корни уравнения $x^2 + px + 12 = 0$ отличаются на $1$. Найдите все возможные значения $p$.",
+          "answer": "$-7;\\ 7$",
+          "solution": "$x_1 x_2 = 12$, $x_2 = x_1 + 1$: $x_1(x_1+1) = 12$, $x_1 = 3$ или $x_1 = -4$. Пары $(3;4)$ и $(-4;-3)$, $p = -(x_1+x_2) = -7$ или $7$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "3.2.3.s4",
+            "distractors": [
+              {
+                "answer": "$-7$",
+                "error_code": "3.2.3.pick",
+                "hint": "Есть и пара $(-4;-3)$, дающая $p = 7$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

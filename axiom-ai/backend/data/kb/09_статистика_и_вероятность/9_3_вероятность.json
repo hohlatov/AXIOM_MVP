@@ -1,0 +1,558 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "9",
+  "section": "Статистика и вероятность",
+  "topic_id": "9.3",
+  "topic": "Вероятность",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.2"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "9.3.1",
+      "title": "Классическая вероятность",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "9.3.1.s1",
+          "title": "определять число благоприятных исходов"
+        },
+        {
+          "skill_id": "9.3.1.s2",
+          "title": "определять число равновозможных исходов"
+        },
+        {
+          "skill_id": "9.3.1.s3",
+          "title": "вычислять вероятность"
+        },
+        {
+          "skill_id": "9.3.1.s4",
+          "title": "использовать противоположное событие"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: определять число благоприятных исходов; определять число равновозможных исходов; вычислять вероятность; использовать противоположное событие.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: favorable, total, complement, ordered.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Число исходов не более 36; вероятность — несократимая дробь или конечная десятичная.",
+          "Использовать противоположное событие не реже чем в каждой четвёртой задаче."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "9.3.1.favorable",
+          "description": "Неверно найдено число благоприятных исходов."
+        },
+        {
+          "error_code": "9.3.1.total",
+          "description": "Неверно найдено число всех исходов."
+        },
+        {
+          "error_code": "9.3.1.complement",
+          "description": "Ответ — вероятность противоположного события."
+        },
+        {
+          "error_code": "9.3.1.ordered",
+          "description": "Не различаются упорядоченные исходы."
+        }
+      ],
+      "prerequisites": [
+        "1.2.6"
+      ],
+      "examples": [
+        {
+          "id": "E-9.3.1-01",
+          "difficulty": 1,
+          "skill_id": "9.3.1.s3",
+          "skill": "вычислять вероятность",
+          "statement": "Бросают игральный кубик. Найдите вероятность того, что выпадет число, большее $4$.",
+          "answer": "$\\dfrac{1}{3}$",
+          "solution": "Благоприятные исходы: $5$ и $6$ — два из шести; $P = \\dfrac26 = \\dfrac13$.",
+          "common_mistake": "Включить $4$ в благоприятные исходы.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.3.1-02",
+          "difficulty": 1,
+          "skill_id": "9.3.1.s1",
+          "skill": "определять число благоприятных исходов",
+          "statement": "На экзамене $25$ билетов, ученик не выучил $5$ из них. Сколько билетов благоприятны для ученика и какова вероятность вытянуть выученный билет?",
+          "answer": "$20$; $0{,}8$",
+          "solution": "Благоприятных $25 - 5 = 20$; $P = \\dfrac{20}{25} = 0{,}8$.",
+          "common_mistake": "Взять $5$ за число благоприятных исходов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-9.3.1-03",
+          "difficulty": 2,
+          "skill_id": "9.3.1.s4",
+          "skill": "использовать противоположное событие",
+          "statement": "Вероятность того, что новая лампа неисправна, равна $0{,}03$. Найдите вероятность того, что лампа исправна.",
+          "answer": "$0{,}97$",
+          "solution": "События противоположны: $1 - 0{,}03 = 0{,}97$.",
+          "common_mistake": "Ответить $0{,}03$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.3.1-04",
+          "difficulty": 2,
+          "skill_id": "9.3.1.s2",
+          "skill": "определять число равновозможных исходов",
+          "statement": "Дважды бросают монету. Сколько равновозможных исходов? Найдите вероятность того, что оба раза выпадет орёл.",
+          "answer": "$4$; $0{,}25$",
+          "solution": "Исходы: ОО, ОР, РО, РР — четыре; благоприятный один; $P = \\dfrac14$.",
+          "common_mistake": "Считать исходы «два орла, орёл и решка, две решки» равновозможными (три исхода).",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-9.3.1-05",
+          "difficulty": 3,
+          "skill_id": "9.3.1.s3",
+          "skill": "вычислять вероятность",
+          "statement": "Бросают два игральных кубика. Найдите вероятность того, что сумма выпавших очков равна $7$.",
+          "answer": "$\\dfrac{1}{6}$",
+          "solution": "Всего $36$ исходов; сумма $7$: $(1;6), (2;5), (3;4), (4;3), (5;2), (6;1)$ — шесть; $P = \\dfrac{6}{36} = \\dfrac16$.",
+          "common_mistake": "Считать пары $(1;6)$ и $(6;1)$ одним исходом.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-9.3.1-01",
+          "difficulty": 1,
+          "skill_id": "9.3.1.s3",
+          "skill": "вычислять вероятность",
+          "statement": "На карточках написаны числа от $1$ до $12$. Наугад берут одну. Найдите вероятность того, что число кратно $3$.",
+          "answer": "$\\dfrac{1}{3}$",
+          "solution": "Кратны $3$: $3, 6, 9, 12$; $\\dfrac{4}{12} = \\dfrac13$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.3.1.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{1}{4}$",
+                "error_code": "9.3.1.favorable",
+                "hint": "Кратны $3$: $3, 6, 9, 12$ — четыре числа из $12$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.1-02",
+          "difficulty": 1,
+          "skill_id": "9.3.1.s1",
+          "skill": "определять число благоприятных исходов",
+          "statement": "В классе $30$ учеников, из них $12$ занимаются спортом. Найдите вероятность того, что случайно выбранный ученик занимается спортом.",
+          "answer": "$0{,}4$",
+          "solution": "$12 : 30 = 0{,}4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.3.1.s1",
+            "distractors": [
+              {
+                "answer": "$0{,}6$",
+                "error_code": "9.3.1.complement",
+                "hint": "$12 : 30 = 0{,}4$ — вероятность заниматься спортом."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.1-03",
+          "difficulty": 2,
+          "skill_id": "9.3.1.s4",
+          "skill": "использовать противоположное событие",
+          "statement": "Вероятность попадания стрелка в мишень равна $0{,}85$. Найдите вероятность промаха.",
+          "answer": "$0{,}15$",
+          "solution": "$1 - 0{,}85 = 0{,}15$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$0{,}85$",
+                "error_code": "9.3.1.complement",
+                "hint": "Промах — противоположное событие: $1 - 0{,}85$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.1-04",
+          "difficulty": 2,
+          "skill_id": "9.3.1.s2",
+          "skill": "определять число равновозможных исходов",
+          "statement": "Игральный кубик бросают дважды. Сколько всего равновозможных исходов и какова вероятность, что оба раза выпадет $6$?",
+          "answer": "$36$; $\\dfrac{1}{36}$",
+          "solution": "$6 \\cdot 6 = 36$ исходов; благоприятный один.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$12$; $\\dfrac{1}{12}$",
+                "error_code": "9.3.1.total",
+                "hint": "Исходов $6 \\cdot 6 = 36$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-9.3.1-05",
+          "difficulty": 3,
+          "skill_id": "9.3.1.s3",
+          "skill": "вычислять вероятность",
+          "statement": "В соревнованиях участвуют $8$ спортсменов из России, $5$ из Китая и $7$ из Германии. Порядок выступления определяется жребием. Найдите вероятность того, что первым выступит спортсмен не из России.",
+          "answer": "$0{,}6$",
+          "solution": "Всего $20$; не из России $12$; $12 : 20 = 0{,}6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.3.1.s3",
+            "distractors": [
+              {
+                "answer": "$0{,}4$",
+                "error_code": "9.3.1.complement",
+                "hint": "Не из России — $12$ из $20$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "9.3.2",
+      "title": "Вероятность по статистическим данным",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "9.3.2.s1",
+          "title": "оценивать вероятность по частоте"
+        },
+        {
+          "skill_id": "9.3.2.s2",
+          "title": "работать с таблицей наблюдений"
+        },
+        {
+          "skill_id": "9.3.2.s3",
+          "title": "сравнивать частоты"
+        },
+        {
+          "skill_id": "9.3.2.s4",
+          "title": "интерпретировать результат"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: оценивать вероятность по частоте; работать с таблицей наблюдений; сравнивать частоты; интерпретировать результат.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: ratio, total, compare, expectation.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Число исходов не более 36; вероятность — несократимая дробь или конечная десятичная.",
+          "Использовать противоположное событие не реже чем в каждой четвёртой задаче."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "9.3.2.ratio",
+          "description": "Частота найдена делением в обратную сторону."
+        },
+        {
+          "error_code": "9.3.2.total",
+          "description": "Неверное общее число наблюдений."
+        },
+        {
+          "error_code": "9.3.2.compare",
+          "description": "Сравниваются абсолютные числа вместо частот."
+        },
+        {
+          "error_code": "9.3.2.expectation",
+          "description": "Ошибка при оценке ожидаемого числа."
+        }
+      ],
+      "prerequisites": [
+        "9.3.1"
+      ],
+      "examples": [
+        {
+          "id": "E-9.3.2-01",
+          "difficulty": 1,
+          "skill_id": "9.3.2.s1",
+          "skill": "оценивать вероятность по частоте",
+          "statement": "Из $200$ проверенных деталей $6$ оказались бракованными. Найдите частоту брака.",
+          "answer": "$0{,}03$",
+          "solution": "$\\dfrac{6}{200} = 0{,}03$.",
+          "common_mistake": "Разделить $200$ на $6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.3.2-02",
+          "difficulty": 1,
+          "skill_id": "9.3.2.s2",
+          "skill": "работать с таблицей наблюдений",
+          "statement": "В таблице результаты $100$ бросков монеты: орёл — $58$, решка — $42$. Найдите относительную частоту выпадения орла.",
+          "answer": "$0{,}58$",
+          "solution": "$58 : 100 = 0{,}58$.",
+          "common_mistake": "Ответить $58$, не переведя в долю.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.3.2-03",
+          "difficulty": 2,
+          "skill_id": "9.3.2.s3",
+          "skill": "сравнивать частоты",
+          "statement": "Стрелок А попал $40$ раз из $50$, стрелок Б — $51$ раз из $60$. У кого частота попаданий выше?",
+          "answer": "у стрелка Б",
+          "solution": "А: $0{,}8$; Б: $0{,}85$.",
+          "common_mistake": "Сравнить числа попаданий, не деля на число выстрелов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-9.3.2-04",
+          "difficulty": 2,
+          "skill_id": "9.3.2.s4",
+          "skill": "интерпретировать результат",
+          "statement": "По многолетним наблюдениям частота дождливых дней в июне равна $0{,}3$. Сколько дождливых дней следует ожидать в июне ($30$ дней)?",
+          "answer": "$9$",
+          "solution": "$30 \\cdot 0{,}3 = 9$.",
+          "common_mistake": "Разделить $30$ на $0{,}3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-9.3.2-05",
+          "difficulty": 3,
+          "skill_id": "9.3.2.s1",
+          "skill": "оценивать вероятность по частоте",
+          "statement": "Из $2500$ посеянных семян взошли $2350$. Оцените вероятность того, что случайно взятое семя не взойдёт.",
+          "answer": "$0{,}06$",
+          "solution": "Не взошли $150$; $\\dfrac{150}{2500} = 0{,}06$.",
+          "common_mistake": "Найти частоту всхожести ($0{,}94$) вместо противоположного события.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-9.3.2-01",
+          "difficulty": 1,
+          "skill_id": "9.3.2.s1",
+          "skill": "оценивать вероятность по частоте",
+          "statement": "Из $500$ покупателей $35$ вернули товар. Найдите частоту возврата.",
+          "answer": "$0{,}07$",
+          "solution": "$35 : 500 = 0{,}07$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.3.2.s1",
+            "distractors": [
+              {
+                "answer": "$14{,}3$",
+                "error_code": "9.3.2.ratio",
+                "hint": "$35 : 500$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.2-02",
+          "difficulty": 1,
+          "skill_id": "9.3.2.s2",
+          "skill": "работать с таблицей наблюдений",
+          "statement": "В таблице оценок за контрольную: «5» — $6$ учеников, «4» — $12$, «3» — $7$. Найдите частоту оценки «4».",
+          "answer": "$0{,}48$",
+          "solution": "Всего $25$; $12 : 25 = 0{,}48$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.3.2.s2",
+            "distractors": [
+              {
+                "answer": "$0{,}12$",
+                "error_code": "9.3.2.total",
+                "hint": "Всего учеников $25$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.2-03",
+          "difficulty": 2,
+          "skill_id": "9.3.2.s3",
+          "skill": "сравнивать частоты",
+          "statement": "На фабрике А из $400$ изделий $12$ бракованных, на фабрике Б из $800$ — $20$. На какой фабрике доля брака ниже?",
+          "answer": "на фабрике Б",
+          "solution": "А: $0{,}03$; Б: $0{,}025$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.3.2.s3",
+            "distractors": [
+              {
+                "answer": "на фабрике А",
+                "error_code": "9.3.2.compare",
+                "hint": "Сравните доли: $0{,}03$ и $0{,}025$."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-9.3.2-04",
+          "difficulty": 2,
+          "skill_id": "9.3.2.s4",
+          "skill": "интерпретировать результат",
+          "statement": "Вероятность выигрыша лотерейного билета $0{,}02$. Сколько выигрышных билетов следует ожидать среди $1500$ проданных?",
+          "answer": "$30$",
+          "solution": "$1500 \\cdot 0{,}02 = 30$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.3.2.s4",
+            "distractors": [
+              {
+                "answer": "$75\\,000$",
+                "error_code": "9.3.2.expectation",
+                "hint": "$1500 \\cdot 0{,}02$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.2-05",
+          "difficulty": 3,
+          "skill_id": "9.3.2.s4",
+          "skill": "интерпретировать результат",
+          "statement": "Всхожесть семян оценивается вероятностью $0{,}9$. Посеяли $1200$ семян. Сколько семян, предположительно, не взойдёт?",
+          "answer": "$120$",
+          "solution": "Вероятность невсхожести $0{,}1$; $1200 \\cdot 0{,}1 = 120$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "9.3.2.s4",
+            "distractors": [
+              {
+                "answer": "$1080$",
+                "error_code": "9.3.2.expectation",
+                "hint": "$1080$ — сколько взойдёт; не взойдёт $120$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

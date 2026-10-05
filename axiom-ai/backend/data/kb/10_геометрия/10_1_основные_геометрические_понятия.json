@@ -1,0 +1,962 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "10",
+  "section": "Геометрия",
+  "topic_id": "10.1",
+  "topic": "Основные геометрические понятия",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "10.1.1",
+      "title": "Точки, прямые, отрезки и углы",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.1.1.s1",
+          "title": "работать с длинами отрезков"
+        },
+        {
+          "skill_id": "10.1.1.s2",
+          "title": "различать виды углов"
+        },
+        {
+          "skill_id": "10.1.1.s3",
+          "title": "использовать смежные углы"
+        },
+        {
+          "skill_id": "10.1.1.s4",
+          "title": "использовать вертикальные углы"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: работать с длинами отрезков; различать виды углов; использовать смежные углы; использовать вертикальные углы.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: add_instead_sub, angle_type, adjacent_sum, vertical_supplement, half_lost.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Углы — целые градусы; при вертикальных и смежных углах обязателен graph_spec type figure.",
+          "Не использовать транспортир: все углы находятся вычислением."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.1.1.add_instead_sub",
+          "description": "Сложить отрезки там, где нужно вычесть (точка между/вне)."
+        },
+        {
+          "error_code": "10.1.1.angle_type",
+          "description": "Неверно определить вид угла по величине."
+        },
+        {
+          "error_code": "10.1.1.adjacent_sum",
+          "description": "Считать сумму смежных углов равной $90^\\circ$ или $360^\\circ$."
+        },
+        {
+          "error_code": "10.1.1.vertical_supplement",
+          "description": "Считать вертикальные углы дополняющими до $180^\\circ$."
+        },
+        {
+          "error_code": "10.1.1.half_lost",
+          "description": "Забыть разделить на два при работе с биссектрисой/серединой."
+        }
+      ],
+      "prerequisites": [],
+      "examples": [
+        {
+          "id": "E-10.1.1-01",
+          "difficulty": 1,
+          "skill_id": "10.1.1.s1",
+          "skill": "работать с длинами отрезков",
+          "statement": "Точка $M$ лежит на отрезке $AB$, $AM = 3{,}5$ см, $MB = 6{,}2$ см. Найдите $AB$.",
+          "answer": "$9{,}7$ см",
+          "solution": "Точка между концами: $AB = AM + MB$.",
+          "common_mistake": "Вычесть отрезки.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.1.1-02",
+          "difficulty": 1,
+          "skill_id": "10.1.1.s2",
+          "skill": "различать виды углов",
+          "statement": "Угол равен $112^\\circ$. Какой это угол — острый, прямой или тупой?",
+          "answer": "тупой",
+          "solution": "$90^\\circ < 112^\\circ < 180^\\circ$.",
+          "common_mistake": "Назвать острым.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-10.1.1-03",
+          "difficulty": 2,
+          "skill_id": "10.1.1.s3",
+          "skill": "использовать смежные углы",
+          "statement": "Один из смежных углов равен $37^\\circ$. Найдите другой.",
+          "answer": "$143^\\circ$",
+          "solution": "Сумма смежных углов $180^\\circ$: $180 - 37$.",
+          "common_mistake": "Вычесть из $90^\\circ$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.1.1-04",
+          "difficulty": 2,
+          "skill_id": "10.1.1.s4",
+          "skill": "использовать вертикальные углы",
+          "statement": "На рисунке прямые $AB$ и $CD$ пересекаются в точке $O$, $\\angle AOC = 54^\\circ$. Найдите $\\angle BOD$ и $\\angle AOD$.",
+          "answer": "$54^\\circ$ и $126^\\circ$",
+          "solution": "$\\angle BOD$ вертикален $\\angle AOC$, равен $54^\\circ$; $\\angle AOD$ смежен с ним: $126^\\circ$.",
+          "common_mistake": "Считать вертикальные углы смежными.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                -4,
+                -2
+              ],
+              "B": [
+                4,
+                2
+              ],
+              "C": [
+                -4,
+                2
+              ],
+              "D": [
+                4,
+                -2
+              ],
+              "O": [
+                0,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "O",
+                "from": "A",
+                "to": "C",
+                "label": "54°"
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-10.1.1-05",
+          "difficulty": 3,
+          "skill_id": "10.1.1.s3",
+          "skill": "использовать смежные углы",
+          "statement": "Смежные углы относятся как $2 : 7$. Найдите больший из них.",
+          "answer": "$140^\\circ$",
+          "solution": "$9$ частей — $180^\\circ$, часть $20^\\circ$; больший $7 \\cdot 20 = 140$.",
+          "common_mistake": "Делить $90^\\circ$ на $9$ частей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.1.1-01",
+          "difficulty": 1,
+          "skill_id": "10.1.1.s1",
+          "skill": "работать с длинами отрезков",
+          "statement": "Точка $K$ — середина отрезка $AB$, $AK = 4{,}8$ см. Найдите $AB$.",
+          "answer": "$9{,}6$ см",
+          "solution": "$AB = 2 \\cdot AK$.",
+          "diagnostic": {
+            "isolates": "10.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$2{,}4$ см",
+                "error_code": "10.1.1.half_lost",
+                "hint": "Середина делит отрезок пополам, значит $AB$ вдвое больше $AK$, а не меньше."
+              },
+              {
+                "answer": "$4{,}8$ см",
+                "error_code": "10.1.1.half_lost",
+                "hint": "$AK$ — только половина отрезка."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.1.1-02",
+          "difficulty": 1,
+          "skill_id": "10.1.1.s2",
+          "skill": "различать виды углов",
+          "statement": "Назовите вид угла, равного $90^\\circ$, и вид угла, равного $89^\\circ$.",
+          "answer": "прямой; острый",
+          "solution": "$90^\\circ$ — прямой, меньше $90^\\circ$ — острый.",
+          "diagnostic": {
+            "isolates": "10.1.1.s2",
+            "distractors": [
+              {
+                "answer": "прямой; тупой",
+                "error_code": "10.1.1.angle_type",
+                "hint": "Тупой угол больше $90^\\circ$, а $89^\\circ$ меньше."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-10.1.1-03",
+          "difficulty": 2,
+          "skill_id": "10.1.1.s3",
+          "skill": "использовать смежные углы",
+          "statement": "Найдите угол, смежный с углом $124^\\circ$.",
+          "answer": "$56^\\circ$",
+          "solution": "$180 - 124$.",
+          "diagnostic": {
+            "isolates": "10.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$236^\\circ$",
+                "error_code": "10.1.1.adjacent_sum",
+                "hint": "Сумма смежных углов равна $180^\\circ$."
+              },
+              {
+                "answer": "$34^\\circ$",
+                "error_code": "10.1.1.adjacent_sum",
+                "hint": "Вы вычли из $90^\\circ$; смежные углы в сумме дают $180^\\circ$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.1.1-04",
+          "difficulty": 2,
+          "skill_id": "10.1.1.s4",
+          "skill": "использовать вертикальные углы",
+          "statement": "На рисунке прямые пересекаются в точке $O$, $\\angle 1 = 138^\\circ$. Найдите $\\angle 2$ (вертикальный с $\\angle 1$) и $\\angle 3$ (смежный с $\\angle 1$).",
+          "answer": "$138^\\circ$; $42^\\circ$",
+          "solution": "Вертикальные углы равны; смежные — в сумме $180^\\circ$.",
+          "diagnostic": {
+            "isolates": "10.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$42^\\circ$; $42^\\circ$",
+                "error_code": "10.1.1.vertical_supplement",
+                "hint": "Вертикальные углы равны, а не дополняют до $180^\\circ$."
+              },
+              {
+                "answer": "$138^\\circ$; $138^\\circ$",
+                "error_code": "10.1.1.adjacent_sum",
+                "hint": "Смежный угол равен $180^\\circ - 138^\\circ$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                -4,
+                -1.5
+              ],
+              "B": [
+                4,
+                1.5
+              ],
+              "C": [
+                -4,
+                1.5
+              ],
+              "D": [
+                4,
+                -1.5
+              ],
+              "O": [
+                0,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "O",
+                "from": "B",
+                "to": "D",
+                "label": "1"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "O",
+                "from": "A",
+                "to": "C",
+                "label": "2"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "O",
+                "from": "D",
+                "to": "A",
+                "label": "3"
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-10.1.1-05",
+          "difficulty": 3,
+          "skill_id": "10.1.1.s1",
+          "skill": "работать с длинами отрезков",
+          "statement": "Точки $A$, $B$, $C$ лежат на одной прямой, $AB = 12$ см, $BC = 5$ см. Найдите $AC$ (укажите все возможные значения).",
+          "answer": "$17$ см или $7$ см",
+          "solution": "Если $B$ между $A$ и $C$: $AC = 17$; если $C$ между $A$ и $B$: $AC = 7$.",
+          "diagnostic": {
+            "isolates": "10.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$17$ см",
+                "error_code": "10.1.1.add_instead_sub",
+                "hint": "Точка $C$ может лежать и между $A$ и $B$ — тогда $AC = 12 - 5$."
+              },
+              {
+                "answer": "$7$ см",
+                "error_code": "10.1.1.add_instead_sub",
+                "hint": "Есть и второй случай: $B$ между $A$ и $C$, тогда $AC = 17$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "10.1.2",
+      "title": "Параллельные прямые",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.1.2.s1",
+          "title": "использовать признаки параллельности"
+        },
+        {
+          "skill_id": "10.1.2.s2",
+          "title": "работать с углами при секущей"
+        },
+        {
+          "skill_id": "10.1.2.s3",
+          "title": "находить неизвестные углы"
+        },
+        {
+          "skill_id": "10.1.2.s4",
+          "title": "применять свойства параллельных прямых"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать признаки параллельности; работать с углами при секущей; находить неизвестные углы; применять свойства параллельных прямых.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: angle_pair, one_sided_equal, alternate_supplement, criterion.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Углы — целые градусы; при вертикальных и смежных углах обязателен graph_spec type figure.",
+          "Не использовать транспортир: все углы находятся вычислением."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.1.2.angle_pair",
+          "description": "Перепутать накрест лежащие, соответственные и односторонние углы."
+        },
+        {
+          "error_code": "10.1.2.one_sided_equal",
+          "description": "Считать односторонние углы равными (они в сумме $180^\\circ$)."
+        },
+        {
+          "error_code": "10.1.2.alternate_supplement",
+          "description": "Считать накрест лежащие углы дополняющими до $180^\\circ$."
+        },
+        {
+          "error_code": "10.1.2.criterion",
+          "description": "Сделать вывод о параллельности из неверного условия."
+        }
+      ],
+      "prerequisites": [
+        "10.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-10.1.2-01",
+          "difficulty": 1,
+          "skill_id": "10.1.2.s2",
+          "skill": "работать с углами при секущей",
+          "statement": "На рисунке $a \\parallel b$, $c$ — секущая, $\\angle 1 = 65^\\circ$. Найдите накрест лежащий с ним угол $\\angle 2$.",
+          "answer": "$65^\\circ$",
+          "solution": "Накрест лежащие углы при параллельных прямых равны.",
+          "common_mistake": "Вычесть из $180^\\circ$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                -4,
+                1
+              ],
+              "B": [
+                4,
+                1
+              ],
+              "C": [
+                -4,
+                -1
+              ],
+              "D": [
+                4,
+                -1
+              ],
+              "E": [
+                -1.5,
+                2.5
+              ],
+              "F": [
+                1.5,
+                -2.5
+              ],
+              "_P": [
+                -0.6,
+                1
+              ],
+              "_Q": [
+                0.6,
+                -1
+              ]
+            },
+            "elements": [
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "E",
+                "to": "F"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "_P",
+                "from": "B",
+                "to": "F",
+                "label": "1"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "_Q",
+                "from": "C",
+                "to": "E",
+                "label": "2"
+              },
+              {
+                "kind": "text",
+                "at": [
+                  -4.6,
+                  1
+                ],
+                "text": "a"
+              },
+              {
+                "kind": "text",
+                "at": [
+                  -4.6,
+                  -1
+                ],
+                "text": "b"
+              },
+              {
+                "kind": "text",
+                "at": [
+                  -1.9,
+                  2.9
+                ],
+                "text": "c"
+              }
+            ],
+            "show_labels": false
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.1.2-02",
+          "difficulty": 1,
+          "skill_id": "10.1.2.s4",
+          "skill": "применять свойства параллельных прямых",
+          "statement": "Прямые $a \\parallel b$, секущая образует с прямой $a$ угол $50^\\circ$. Какой угол она образует с прямой $b$ (соответственный)?",
+          "answer": "$50^\\circ$",
+          "solution": "Соответственные углы при параллельных прямых равны.",
+          "common_mistake": "Считать соответственные углы смежными.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.1.2-03",
+          "difficulty": 2,
+          "skill_id": "10.1.2.s3",
+          "skill": "находить неизвестные углы",
+          "statement": "На рисунке $a \\parallel b$, $\\angle 1 = 117^\\circ$. Найдите односторонний с ним угол $\\angle 2$.",
+          "answer": "$63^\\circ$",
+          "solution": "Сумма односторонних углов $180^\\circ$.",
+          "common_mistake": "Ответить $117^\\circ$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                -4,
+                1
+              ],
+              "B": [
+                4,
+                1
+              ],
+              "C": [
+                -4,
+                -1
+              ],
+              "D": [
+                4,
+                -1
+              ],
+              "E": [
+                -1.5,
+                2.5
+              ],
+              "F": [
+                1.5,
+                -2.5
+              ],
+              "_P": [
+                -0.6,
+                1
+              ],
+              "_Q": [
+                0.6,
+                -1
+              ]
+            },
+            "elements": [
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "E",
+                "to": "F"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "_P",
+                "from": "B",
+                "to": "F",
+                "label": "1"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "_Q",
+                "from": "D",
+                "to": "E",
+                "label": "2"
+              },
+              {
+                "kind": "text",
+                "at": [
+                  -4.6,
+                  1
+                ],
+                "text": "a"
+              },
+              {
+                "kind": "text",
+                "at": [
+                  -4.6,
+                  -1
+                ],
+                "text": "b"
+              }
+            ],
+            "show_labels": false
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.1.2-04",
+          "difficulty": 2,
+          "skill_id": "10.1.2.s1",
+          "skill": "использовать признаки параллельности",
+          "statement": "Секущая образует с прямыми $a$ и $b$ накрест лежащие углы $48^\\circ$ и $48^\\circ$. Параллельны ли прямые? Почему?",
+          "answer": "да",
+          "solution": "Равенство накрест лежащих углов — признак параллельности.",
+          "common_mistake": "Требовать дополнительно равенства соответственных.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-10.1.2-05",
+          "difficulty": 3,
+          "skill_id": "10.1.2.s3",
+          "skill": "находить неизвестные углы",
+          "statement": "Прямые $a \\parallel b$, секущая $c$. Один из образовавшихся углов в $4$ раза меньше другого одностороннего с ним угла. Найдите эти углы.",
+          "answer": "$36^\\circ$ и $144^\\circ$",
+          "solution": "$x + 4x = 180$, $x = 36$.",
+          "common_mistake": "Составить $x + 4x = 90$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.1.2-01",
+          "difficulty": 1,
+          "skill_id": "10.1.2.s2",
+          "skill": "работать с углами при секущей",
+          "statement": "$a \\parallel b$, секущая $c$; накрест лежащие углы: один равен $73^\\circ$. Найдите второй.",
+          "answer": "$73^\\circ$",
+          "solution": "Накрест лежащие равны.",
+          "diagnostic": {
+            "isolates": "10.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$107^\\circ$",
+                "error_code": "10.1.2.alternate_supplement",
+                "hint": "Накрест лежащие углы при параллельных прямых равны."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.1.2-02",
+          "difficulty": 1,
+          "skill_id": "10.1.2.s4",
+          "skill": "применять свойства параллельных прямых",
+          "statement": "$a \\parallel b$; соответственные углы при секущей: один $128^\\circ$. Найдите другой.",
+          "answer": "$128^\\circ$",
+          "solution": "Соответственные равны.",
+          "diagnostic": {
+            "isolates": "10.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$52^\\circ$",
+                "error_code": "10.1.2.angle_pair",
+                "hint": "Соответственные углы равны; $52^\\circ$ — это односторонний с ним."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.1.2-03",
+          "difficulty": 2,
+          "skill_id": "10.1.2.s3",
+          "skill": "находить неизвестные углы",
+          "statement": "На рисунке $a \\parallel b$, $\\angle 1 = 41^\\circ$. Найдите $\\angle 2$ и $\\angle 3$.",
+          "answer": "$\\angle 2 = 41^\\circ$, $\\angle 3 = 139^\\circ$",
+          "solution": "$\\angle 2$ — накрест лежащий с $\\angle 1$; $\\angle 3$ смежен с $\\angle 2$.",
+          "diagnostic": {
+            "isolates": "10.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$139^\\circ$; $41^\\circ$",
+                "error_code": "10.1.2.angle_pair",
+                "hint": "Угол $2$ — накрест лежащий с углом $1$, а не односторонний."
+              },
+              {
+                "answer": "$41^\\circ$; $41^\\circ$",
+                "error_code": "10.1.2.angle_pair",
+                "hint": "Угол $3$ смежен с углом $2$, поэтому равен $180^\\circ - 41^\\circ$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                -4,
+                1
+              ],
+              "B": [
+                4,
+                1
+              ],
+              "C": [
+                -4,
+                -1
+              ],
+              "D": [
+                4,
+                -1
+              ],
+              "E": [
+                -1.5,
+                2.5
+              ],
+              "F": [
+                1.5,
+                -2.5
+              ],
+              "_P": [
+                -0.6,
+                1
+              ],
+              "_Q": [
+                0.6,
+                -1
+              ]
+            },
+            "elements": [
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "E",
+                "to": "F"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "_P",
+                "from": "B",
+                "to": "F",
+                "label": "1"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "_Q",
+                "from": "C",
+                "to": "E",
+                "label": "2"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "_Q",
+                "from": "D",
+                "to": "E",
+                "label": "3"
+              },
+              {
+                "kind": "text",
+                "at": [
+                  -4.6,
+                  1
+                ],
+                "text": "a"
+              },
+              {
+                "kind": "text",
+                "at": [
+                  -4.6,
+                  -1
+                ],
+                "text": "b"
+              }
+            ],
+            "show_labels": false
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-10.1.2-04",
+          "difficulty": 2,
+          "skill_id": "10.1.2.s1",
+          "skill": "использовать признаки параллельности",
+          "statement": "Секущая образует с прямыми $a$ и $b$ односторонние углы $95^\\circ$ и $85^\\circ$. Параллельны ли $a$ и $b$?",
+          "answer": "да",
+          "solution": "$95 + 85 = 180$ — сумма односторонних $180^\\circ$, признак параллельности.",
+          "diagnostic": {
+            "isolates": "10.1.2.s1",
+            "distractors": [
+              {
+                "answer": "нет",
+                "error_code": "10.1.2.criterion",
+                "hint": "Односторонние углы не должны быть равны — их сумма должна быть $180^\\circ$, и это выполнено."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-10.1.2-05",
+          "difficulty": 3,
+          "skill_id": "10.1.2.s3",
+          "skill": "находить неизвестные углы",
+          "statement": "$a \\parallel b$, секущая $c$. Разность двух односторонних углов равна $40^\\circ$. Найдите больший из них.",
+          "answer": "$110^\\circ$",
+          "solution": "$x + (x + 40) = 180$, $x = 70$; больший $110^\\circ$.",
+          "diagnostic": {
+            "isolates": "10.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$70^\\circ$",
+                "error_code": "10.1.2.angle_pair",
+                "hint": "Вы нашли меньший угол; больший на $40^\\circ$ больше."
+              },
+              {
+                "answer": "$60^\\circ$",
+                "error_code": "10.1.2.one_sided_equal",
+                "hint": "Сумма односторонних углов $180^\\circ$, а не $80^\\circ$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

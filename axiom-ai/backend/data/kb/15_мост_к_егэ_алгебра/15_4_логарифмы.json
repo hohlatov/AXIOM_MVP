@@ -1,0 +1,835 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "hard",
+  "section_id": "15",
+  "section": "Мост к ЕГЭ: алгебра",
+  "topic_id": "15.4",
+  "topic": "Логарифмы",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "15.3"
+  ],
+  "oge_kim_relevance": false,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 3,
+  "example_count": 15,
+  "assessment_task_count": 15,
+  "subtopics": [
+    {
+      "subtopic_id": "15.4.1",
+      "title": "Определение и свойства логарифма",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "15.4.1.s1",
+          "title": "вычислять логарифмы"
+        },
+        {
+          "skill_id": "15.4.1.s2",
+          "title": "применять основное логарифмическое тождество"
+        },
+        {
+          "skill_id": "15.4.1.s3",
+          "title": "использовать свойства логарифмов"
+        },
+        {
+          "skill_id": "15.4.1.s4",
+          "title": "учитывать условия существования"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: вычислять логарифмы; применять основное логарифмическое тождество; использовать свойства логарифмов; учитывать условия существования.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: definition, identity, properties, existence.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Аргументы логарифмов — с явным ОДЗ; основания 2, 3, 5, 10, 1/2, 1/3.",
+          "Ответы — целые или простые дроби; проверять корни подстановкой в ОДЗ."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "15.4.1.definition",
+          "description": "Ошибка в определении: $\\log_a b = c \\Leftrightarrow a^c = b$."
+        },
+        {
+          "error_code": "15.4.1.identity",
+          "description": "Основное тождество применено неверно."
+        },
+        {
+          "error_code": "15.4.1.properties",
+          "description": "Ошибка в свойствах (логарифм суммы, произведения показателей)."
+        },
+        {
+          "error_code": "15.4.1.existence",
+          "description": "Не учтены условия существования логарифма."
+        }
+      ],
+      "prerequisites": [
+        "15.3.3"
+      ],
+      "examples": [
+        {
+          "id": "E-15.4.1-01",
+          "difficulty": 1,
+          "skill_id": "15.4.1.s1",
+          "skill": "вычислять логарифмы",
+          "statement": "Вычислите $\\log_2 32$.",
+          "answer": "$5$",
+          "solution": "$2^5 = 32$.",
+          "common_mistake": "Ответить $16$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.4.1-02",
+          "difficulty": 1,
+          "skill_id": "15.4.1.s2",
+          "skill": "применять основное логарифмическое тождество",
+          "statement": "Вычислите $5^{\\log_5 7}$.",
+          "answer": "$7$",
+          "solution": "Основное логарифмическое тождество.",
+          "common_mistake": "Получить $35$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.4.1-03",
+          "difficulty": 2,
+          "skill_id": "15.4.1.s3",
+          "skill": "использовать свойства логарифмов",
+          "statement": "Вычислите $\\log_6 4 + \\log_6 9$.",
+          "answer": "$2$",
+          "solution": "$\\log_6 36 = 2$.",
+          "common_mistake": "Сложить аргументы.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.4.1-04",
+          "difficulty": 2,
+          "skill_id": "15.4.1.s4",
+          "skill": "учитывать условия существования",
+          "statement": "При каких $x$ существует $\\log_3 (x - 4)$?",
+          "answer": "$x > 4$",
+          "solution": "Аргумент положителен.",
+          "common_mistake": "Записать $x \\ge 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-15.4.1-05",
+          "difficulty": 3,
+          "skill_id": "15.4.1.s3",
+          "skill": "использовать свойства логарифмов",
+          "statement": "Вычислите $\\dfrac{\\log_3 64}{\\log_3 4}$.",
+          "answer": "$3$",
+          "solution": "$\\log_3 64 = 3\\log_3 4$.",
+          "common_mistake": "Сократить логарифмы «по частям».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-15.4.1-01",
+          "difficulty": 1,
+          "skill_id": "15.4.1.s1",
+          "skill": "вычислять логарифмы",
+          "statement": "Вычислите $\\log_3 \\dfrac{1}{81}$.",
+          "answer": "$-4$",
+          "solution": "$3^{-4} = \\dfrac{1}{81}$.",
+          "diagnostic": {
+            "isolates": "15.4.1.s1",
+            "distractors": [
+              {
+                "answer": "$4$",
+                "error_code": "15.4.1.definition",
+                "hint": "$\\dfrac{1}{81} = 3^{-4}$ — показатель отрицательный."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-15.4.1-02",
+          "difficulty": 1,
+          "skill_id": "15.4.1.s2",
+          "skill": "применять основное логарифмическое тождество",
+          "statement": "Вычислите $2^{\\log_2 9} - 3^{2\\log_3 2}$.",
+          "answer": "$5$",
+          "solution": "$9 - 4$.",
+          "diagnostic": {
+            "isolates": "15.4.1.s2",
+            "distractors": [
+              {
+                "answer": "$9 - 2 = 7$",
+                "error_code": "15.4.1.identity",
+                "hint": "$3^{2\\log_3 2} = (3^{\\log_3 2})^2 = 4$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-15.4.1-03",
+          "difficulty": 2,
+          "skill_id": "15.4.1.s3",
+          "skill": "использовать свойства логарифмов",
+          "statement": "Вычислите $\\log_2 40 - \\log_2 5$.",
+          "answer": "$3$",
+          "solution": "$\\log_2 8$.",
+          "diagnostic": {
+            "isolates": "15.4.1.s3",
+            "distractors": [
+              {
+                "answer": "$\\log_2 35$",
+                "error_code": "15.4.1.properties",
+                "hint": "Разность логарифмов — логарифм частного."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-15.4.1-04",
+          "difficulty": 2,
+          "skill_id": "15.4.1.s4",
+          "skill": "учитывать условия существования",
+          "statement": "При каких $x$ существует $\\log_{x - 1} 5$?",
+          "answer": "$x > 1,\\ x \\ne 2$",
+          "solution": "Основание положительно и не равно $1$.",
+          "diagnostic": {
+            "isolates": "15.4.1.s4",
+            "distractors": [
+              {
+                "answer": "$x > 1$",
+                "error_code": "15.4.1.existence",
+                "hint": "Основание не может равняться $1$: $x \\ne 2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-15.4.1-05",
+          "difficulty": 3,
+          "skill_id": "15.4.1.s3",
+          "skill": "использовать свойства логарифмов",
+          "statement": "Вычислите $\\log_5 125 \\cdot \\log_{27} 3$.",
+          "answer": "$1$",
+          "solution": "$3 \\cdot \\dfrac13$.",
+          "diagnostic": {
+            "isolates": "15.4.1.s3",
+            "distractors": [
+              {
+                "answer": "$9$",
+                "error_code": "15.4.1.definition",
+                "hint": "$\\log_{27} 3 = \\dfrac13$, так как $27^{1/3} = 3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "15.4.2",
+      "title": "Логарифмические уравнения",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "15.4.2.s1",
+          "title": "находить ОДЗ"
+        },
+        {
+          "skill_id": "15.4.2.s2",
+          "title": "применять свойства логарифмов"
+        },
+        {
+          "skill_id": "15.4.2.s3",
+          "title": "переходить к алгебраическому уравнению"
+        },
+        {
+          "skill_id": "15.4.2.s4",
+          "title": "проверять корни"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить ОДЗ; применять свойства логарифмов; переходить к алгебраическому уравнению; проверять корни.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: odz, properties, extraneous, solve.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Аргументы логарифмов — с явным ОДЗ; основания 2, 3, 5, 10, 1/2, 1/3.",
+          "Ответы — целые или простые дроби; проверять корни подстановкой в ОДЗ."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "15.4.2.odz",
+          "description": "ОДЗ не найдено."
+        },
+        {
+          "error_code": "15.4.2.properties",
+          "description": "Неверно применено свойство логарифма."
+        },
+        {
+          "error_code": "15.4.2.extraneous",
+          "description": "Корень, не входящий в ОДЗ, не отброшен."
+        },
+        {
+          "error_code": "15.4.2.solve",
+          "description": "Ошибка при решении полученного уравнения."
+        }
+      ],
+      "prerequisites": [
+        "15.4.1"
+      ],
+      "examples": [
+        {
+          "id": "E-15.4.2-01",
+          "difficulty": 1,
+          "skill_id": "15.4.2.s1",
+          "skill": "находить ОДЗ",
+          "statement": "Найдите ОДЗ уравнения $\\log_2 (x - 3) = 4$.",
+          "answer": "$x > 3$",
+          "solution": "$x - 3 > 0$.",
+          "common_mistake": "Не находить ОДЗ.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-15.4.2-02",
+          "difficulty": 1,
+          "skill_id": "15.4.2.s3",
+          "skill": "переходить к алгебраическому уравнению",
+          "statement": "Решите уравнение $\\log_2 (x - 3) = 4$.",
+          "answer": "$19$",
+          "solution": "$x - 3 = 16$.",
+          "common_mistake": "Получить $x - 3 = 8$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.4.2-03",
+          "difficulty": 2,
+          "skill_id": "15.4.2.s2",
+          "skill": "применять свойства логарифмов",
+          "statement": "Решите уравнение $\\log_3 x + \\log_3 (x - 2) = 1$.",
+          "answer": "$3$",
+          "solution": "ОДЗ: $x > 2$. $\\log_3 (x(x-2)) = 1$, $x^2 - 2x - 3 = 0$, $x = 3$ или $x = -1$; $-1$ вне ОДЗ.",
+          "common_mistake": "Оставить $-1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.4.2-04",
+          "difficulty": 2,
+          "skill_id": "15.4.2.s4",
+          "skill": "проверять корни",
+          "statement": "Решите уравнение $\\log_5 (x^2 - 4) = \\log_5 (3x)$.",
+          "answer": "$4$",
+          "solution": "ОДЗ: $x > 2$. $x^2 - 3x - 4 = 0$, $x = 4$ или $x = -1$.",
+          "common_mistake": "Не проверить ОДЗ.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-15.4.2-05",
+          "difficulty": 3,
+          "skill_id": "15.4.2.s3",
+          "skill": "переходить к алгебраическому уравнению",
+          "statement": "Решите уравнение $\\log_2^2 x - 3\\log_2 x + 2 = 0$.",
+          "answer": "$2;\\ 4$",
+          "solution": "$t = \\log_2 x$: $t = 1$ или $t = 2$.",
+          "common_mistake": "Записать ответ $1;\\ 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-15.4.2-01",
+          "difficulty": 1,
+          "skill_id": "15.4.2.s1",
+          "skill": "находить ОДЗ",
+          "statement": "Найдите ОДЗ уравнения $\\log_4 (2x + 1) = 2$.",
+          "answer": "$x > -0{,}5$",
+          "solution": "$2x + 1 > 0$.",
+          "diagnostic": {
+            "isolates": "15.4.2.s1",
+            "distractors": [
+              {
+                "answer": "$x > 0$",
+                "error_code": "15.4.2.odz",
+                "hint": "Условие на аргумент: $2x + 1 > 0$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-15.4.2-02",
+          "difficulty": 1,
+          "skill_id": "15.4.2.s3",
+          "skill": "переходить к алгебраическому уравнению",
+          "statement": "Решите уравнение $\\log_4 (2x + 1) = 2$.",
+          "answer": "$7{,}5$",
+          "solution": "$2x + 1 = 16$.",
+          "diagnostic": {
+            "isolates": "15.4.2.s3",
+            "distractors": [
+              {
+                "answer": "$3{,}5$",
+                "error_code": "15.4.2.solve",
+                "hint": "$4^2 = 16$, а не $8$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-15.4.2-03",
+          "difficulty": 2,
+          "skill_id": "15.4.2.s2",
+          "skill": "применять свойства логарифмов",
+          "statement": "Решите уравнение $\\log_2 (x + 1) + \\log_2 (x - 1) = 3$.",
+          "answer": "$3$",
+          "solution": "ОДЗ: $x > 1$. $x^2 - 1 = 8$, $x = \\pm 3$.",
+          "diagnostic": {
+            "isolates": "15.4.2.s2",
+            "distractors": [
+              {
+                "answer": "$\\pm 3$",
+                "error_code": "15.4.2.extraneous",
+                "hint": "$x = -3$ не входит в ОДЗ $x > 1$."
+              },
+              {
+                "answer": "$4$",
+                "error_code": "15.4.2.properties",
+                "hint": "$\\log_2 (x+1) + \\log_2 (x-1) = \\log_2 (x^2 - 1)$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-15.4.2-04",
+          "difficulty": 2,
+          "skill_id": "15.4.2.s4",
+          "skill": "проверять корни",
+          "statement": "Решите уравнение $\\log_3 (x^2 - 6) = \\log_3 x$.",
+          "answer": "$3$",
+          "solution": "ОДЗ: $x > 0$ и $x^2 > 6$. $x^2 - 6 = x$, $x^2 - x - 6 = 0$, $x = 3$ или $x = -2$; $-2$ вне ОДЗ.",
+          "diagnostic": {
+            "isolates": "15.4.2.s4",
+            "distractors": [
+              {
+                "answer": "$3;\\ -2$",
+                "error_code": "15.4.2.extraneous",
+                "hint": "$x = -2$ не удовлетворяет условию $x > 0$."
+              },
+              {
+                "answer": "$2$",
+                "error_code": "15.4.2.solve",
+                "hint": "Корни $x^2 - x - 6 = 0$: $3$ и $-2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-15.4.2-05",
+          "difficulty": 3,
+          "skill_id": "15.4.2.s3",
+          "skill": "переходить к алгебраическому уравнению",
+          "statement": "Решите уравнение $\\log_3^2 x - 4\\log_3 x + 3 = 0$.",
+          "answer": "$3;\\ 27$",
+          "solution": "$t = \\log_3 x$: $t = 1$ или $t = 3$.",
+          "diagnostic": {
+            "isolates": "15.4.2.s3",
+            "distractors": [
+              {
+                "answer": "$1;\\ 3$",
+                "error_code": "15.4.2.solve",
+                "hint": "Это значения $\\log_3 x$; $x = 3^1$ и $x = 3^3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "15.4.3",
+      "title": "Логарифмические неравенства",
+      "level": "hard",
+      "oge_relevance": false,
+      "skills": [
+        {
+          "skill_id": "15.4.3.s1",
+          "title": "учитывать основание логарифма"
+        },
+        {
+          "skill_id": "15.4.3.s2",
+          "title": "находить ОДЗ"
+        },
+        {
+          "skill_id": "15.4.3.s3",
+          "title": "использовать монотонность"
+        },
+        {
+          "skill_id": "15.4.3.s4",
+          "title": "решать системы условий"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: учитывать основание логарифма; находить ОДЗ; использовать монотонность; решать системы условий.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: base, odz, monotone, system.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Аргументы логарифмов — с явным ОДЗ; основания 2, 3, 5, 10, 1/2, 1/3.",
+          "Ответы — целые или простые дроби; проверять корни подстановкой в ОДЗ."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "15.4.3.base",
+          "description": "Знак не изменён при основании $0 < a < 1$."
+        },
+        {
+          "error_code": "15.4.3.odz",
+          "description": "ОДЗ не пересечено с решением."
+        },
+        {
+          "error_code": "15.4.3.monotone",
+          "description": "Ошибка при переходе к неравенству аргументов."
+        },
+        {
+          "error_code": "15.4.3.system",
+          "description": "Ошибка при решении системы условий."
+        }
+      ],
+      "prerequisites": [
+        "15.4.2"
+      ],
+      "examples": [
+        {
+          "id": "E-15.4.3-01",
+          "difficulty": 1,
+          "skill_id": "15.4.3.s2",
+          "skill": "находить ОДЗ",
+          "statement": "Найдите ОДЗ неравенства $\\log_2 (x - 1) < 3$.",
+          "answer": "$x > 1$",
+          "solution": "Аргумент положителен.",
+          "common_mistake": "Не учесть ОДЗ.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-15.4.3-02",
+          "difficulty": 1,
+          "skill_id": "15.4.3.s3",
+          "skill": "использовать монотонность",
+          "statement": "Решите неравенство $\\log_2 (x - 1) < 3$.",
+          "answer": "$(1;\\ 9)$",
+          "solution": "$0 < x - 1 < 8$.",
+          "common_mistake": "Записать $x < 9$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.4.3-03",
+          "difficulty": 2,
+          "skill_id": "15.4.3.s1",
+          "skill": "учитывать основание логарифма",
+          "statement": "Решите неравенство $\\log_{1/2} (x + 3) \\ge -2$.",
+          "answer": "$(-3;\\ 1]$",
+          "solution": "Основание $< 1$: $0 < x + 3 \\le 4$.",
+          "common_mistake": "Не поменять знак.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.4.3-04",
+          "difficulty": 2,
+          "skill_id": "15.4.3.s4",
+          "skill": "решать системы условий",
+          "statement": "Решите неравенство $\\log_3 (2x - 1) \\ge \\log_3 (x + 2)$.",
+          "answer": "$[3;\\ +\\infty)$",
+          "solution": "Система: $2x - 1 \\ge x + 2$, $x + 2 > 0$ (тогда и $2x - 1 > 0$): $x \\ge 3$.",
+          "common_mistake": "Пересечь только с $2x - 1 > 0$ и получить $x > 0{,}5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-15.4.3-05",
+          "difficulty": 3,
+          "skill_id": "15.4.3.s4",
+          "skill": "решать системы условий",
+          "statement": "Решите неравенство $\\log_{0{,}5} (x^2 - 3x) \\ge \\log_{0{,}5} 4$.",
+          "answer": "$[-1;\\ 0) \\cup (3;\\ 4]$",
+          "solution": "Основание $< 1$: $0 < x^2 - 3x \\le 4$. $x^2 - 3x > 0 \\Rightarrow x < 0$ или $x > 3$; $x^2 - 3x - 4 \\le 0 \\Rightarrow -1 \\le x \\le 4$.",
+          "common_mistake": "Забыть ОДЗ $x^2 - 3x > 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-15.4.3-01",
+          "difficulty": 1,
+          "skill_id": "15.4.3.s2",
+          "skill": "находить ОДЗ",
+          "statement": "Найдите ОДЗ неравенства $\\log_5 (3 - x) > 1$.",
+          "answer": "$x < 3$",
+          "solution": "$3 - x > 0$.",
+          "diagnostic": {
+            "isolates": "15.4.3.s2",
+            "distractors": [
+              {
+                "answer": "$x > 3$",
+                "error_code": "15.4.3.odz",
+                "hint": "$3 - x > 0 \\Rightarrow x < 3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-15.4.3-02",
+          "difficulty": 1,
+          "skill_id": "15.4.3.s3",
+          "skill": "использовать монотонность",
+          "statement": "Решите неравенство $\\log_5 (3 - x) > 1$.",
+          "answer": "$(-\\infty;\\ -2)$",
+          "solution": "$3 - x > 5$.",
+          "diagnostic": {
+            "isolates": "15.4.3.s3",
+            "distractors": [
+              {
+                "answer": "$(-2;\\ 3)$",
+                "error_code": "15.4.3.monotone",
+                "hint": "$3 - x > 5 \\Rightarrow x < -2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.4.3-03",
+          "difficulty": 2,
+          "skill_id": "15.4.3.s1",
+          "skill": "учитывать основание логарифма",
+          "statement": "Решите неравенство $\\log_{1/3} (x - 2) > -1$.",
+          "answer": "$(2;\\ 5)$",
+          "solution": "$0 < x - 2 < 3$.",
+          "diagnostic": {
+            "isolates": "15.4.3.s1",
+            "distractors": [
+              {
+                "answer": "$(5;\\ +\\infty)$",
+                "error_code": "15.4.3.base",
+                "hint": "Основание $\\dfrac13 < 1$ — знак меняется: $x - 2 < 3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.4.3-04",
+          "difficulty": 2,
+          "skill_id": "15.4.3.s4",
+          "skill": "решать системы условий",
+          "statement": "Решите неравенство $\\log_2 (x + 4) \\le \\log_2 (3x)$.",
+          "answer": "$[2;\\ +\\infty)$",
+          "solution": "$x + 4 \\le 3x$ и $3x > 0$: $x \\ge 2$.",
+          "diagnostic": {
+            "isolates": "15.4.3.s4",
+            "distractors": [
+              {
+                "answer": "$(0;\\ 2]$",
+                "error_code": "15.4.3.monotone",
+                "hint": "$x + 4 \\le 3x \\Rightarrow x \\ge 2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "A-15.4.3-05",
+          "difficulty": 3,
+          "skill_id": "15.4.3.s4",
+          "skill": "решать системы условий",
+          "statement": "Решите неравенство $\\log_{0{,}2} (x^2 - 5x + 11) \\ge -1$.",
+          "answer": "$[2;\\ 3]$",
+          "solution": "Основание $0{,}2 < 1$: $0 < x^2 - 5x + 11 \\le 0{,}2^{-1} = 5$. Первое неравенство верно при всех $x$ ($D = 25 - 44 < 0$). Второе: $x^2 - 5x + 6 \\le 0 \\Rightarrow 2 \\le x \\le 3$.",
+          "diagnostic": {
+            "isolates": "15.4.3.s4",
+            "distractors": [
+              {
+                "answer": "$(-\\infty;\\ 2] \\cup [3;\\ +\\infty)$",
+                "error_code": "15.4.3.base",
+                "hint": "Основание меньше $1$: знак неравенства меняется, получаем $x^2 - 5x + 11 \\le 5$."
+              },
+              {
+                "answer": "$[2;\\ 3]$ и $x^2 - 5x + 11 > 0$ нужно решать отдельно",
+                "error_code": "15.4.3.system",
+                "hint": "При $D < 0$ и $a > 0$ трёхчлен положителен всюду — условие ОДЗ не сужает ответ."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

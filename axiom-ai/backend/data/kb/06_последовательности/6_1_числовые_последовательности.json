@@ -1,0 +1,296 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "6",
+  "section": "Последовательности",
+  "topic_id": "6.1",
+  "topic": "Числовые последовательности",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "1.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 1,
+  "example_count": 5,
+  "assessment_task_count": 5,
+  "subtopics": [
+    {
+      "subtopic_id": "6.1.1",
+      "title": "Закономерности и n-й член",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "6.1.1.s1",
+          "title": "продолжать последовательность"
+        },
+        {
+          "skill_id": "6.1.1.s2",
+          "title": "находить формулу n-го члена"
+        },
+        {
+          "skill_id": "6.1.1.s3",
+          "title": "вычислять член по номеру"
+        },
+        {
+          "skill_id": "6.1.1.s4",
+          "title": "определять номер члена"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: продолжать последовательность; находить формулу n-го члена; вычислять член по номеру; определять номер члена.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: pattern, formula_sub, natural, recursive.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Закономерность должна определяться однозначно по 4 членам; формула $n$-го члена — линейная, квадратичная или показательная.",
+          "При поиске номера члена проверять, что он натуральный."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "6.1.1.pattern",
+          "description": "Неверно определена закономерность."
+        },
+        {
+          "error_code": "6.1.1.formula_sub",
+          "description": "Ошибка подстановки в формулу $n$-го члена."
+        },
+        {
+          "error_code": "6.1.1.natural",
+          "description": "Не проверено, что номер натуральный."
+        },
+        {
+          "error_code": "6.1.1.recursive",
+          "description": "Ошибка в рекуррентном вычислении."
+        }
+      ],
+      "prerequisites": [
+        "1.1.14"
+      ],
+      "examples": [
+        {
+          "id": "E-6.1.1-01",
+          "difficulty": 1,
+          "skill_id": "6.1.1.s1",
+          "skill": "продолжать последовательность",
+          "statement": "Найдите два следующих члена последовательности $3,\\ 7,\\ 11,\\ 15,\\ \\dots$",
+          "answer": "$19;\\ 23$",
+          "solution": "Каждый член больше предыдущего на $4$.",
+          "common_mistake": "Найти только один следующий член.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-6.1.1-02",
+          "difficulty": 1,
+          "skill_id": "6.1.1.s3",
+          "skill": "вычислять член по номеру",
+          "statement": "Последовательность задана формулой $a_n = n^2 + 1$. Найдите $a_5$.",
+          "answer": "$26$",
+          "solution": "$a_5 = 25 + 1 = 26$.",
+          "common_mistake": "Вычислить $(n+1)^2$ вместо $n^2 + 1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-6.1.1-03",
+          "difficulty": 2,
+          "skill_id": "6.1.1.s2",
+          "skill": "находить формулу n-го члена",
+          "statement": "Запишите формулу $n$-го члена последовательности $2,\\ 4,\\ 8,\\ 16,\\ \\dots$",
+          "answer": "$a_n = 2^n$",
+          "solution": "$a_1 = 2^1$, $a_2 = 2^2$, $a_3 = 2^3$ — каждый член есть степень двойки с показателем $n$.",
+          "common_mistake": "Записать $a_n = 2n$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-6.1.1-04",
+          "difficulty": 2,
+          "skill_id": "6.1.1.s4",
+          "skill": "определять номер члена",
+          "statement": "Последовательность задана формулой $a_n = 3n - 2$. Является ли число $40$ её членом? Если да, укажите номер.",
+          "answer": "да, $n = 14$",
+          "solution": "$3n - 2 = 40$, $n = 14$ — натуральное число.",
+          "common_mistake": "Получить $n = 14$ и не проверить, что оно натуральное, или наоборот — не решить уравнение.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-6.1.1-05",
+          "difficulty": 3,
+          "skill_id": "6.1.1.s4",
+          "skill": "определять номер члена",
+          "statement": "Последовательность задана формулой $a_n = n^2 - 3n$. Найдите номер члена, равного $10$.",
+          "answer": "$5$",
+          "solution": "$n^2 - 3n - 10 = 0$, $n = 5$ или $n = -2$; номер натуральный, значит $n = 5$.",
+          "common_mistake": "Оставить в ответе $-2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-6.1.1-01",
+          "difficulty": 1,
+          "skill_id": "6.1.1.s1",
+          "skill": "продолжать последовательность",
+          "statement": "Найдите два следующих члена последовательности $1,\\ 4,\\ 9,\\ 16,\\ \\dots$",
+          "answer": "$25;\\ 36$",
+          "solution": "Это квадраты натуральных чисел: $5^2 = 25$, $6^2 = 36$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$23;\\ 30$",
+                "error_code": "6.1.1.pattern",
+                "hint": "Это квадраты: $5^2$, $6^2$."
+              }
+            ]
+          },
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-6.1.1-02",
+          "difficulty": 1,
+          "skill_id": "6.1.1.s3",
+          "skill": "вычислять член по номеру",
+          "statement": "Дана последовательность $b_n = 2n^2 - n$. Найдите $b_4$.",
+          "answer": "$28$",
+          "solution": "$b_4 = 2 \\cdot 16 - 4 = 28$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$60$",
+                "error_code": "6.1.1.formula_sub",
+                "hint": "$2 \\cdot 4^2 - 4 = 28$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-6.1.1-03",
+          "difficulty": 2,
+          "skill_id": "6.1.1.s2",
+          "skill": "находить формулу n-го члена",
+          "statement": "Запишите формулу $n$-го члена последовательности $5,\\ 10,\\ 15,\\ 20,\\ \\dots$",
+          "answer": "$a_n = 5n$",
+          "solution": "Каждый член равен номеру, умноженному на $5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$a_n = n + 5$",
+                "error_code": "6.1.1.pattern",
+                "hint": "$a_2 = 10 \\ne 7$; верно $a_n = 5n$."
+              }
+            ]
+          },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-6.1.1-04",
+          "difficulty": 2,
+          "skill_id": "6.1.1.s4",
+          "skill": "определять номер члена",
+          "statement": "Является ли число $50$ членом последовательности $a_n = 4n + 3$?",
+          "answer": "нет",
+          "solution": "$4n + 3 = 50$, $n = 11{,}75$ — не натуральное.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.1.1.s4",
+            "distractors": [
+              {
+                "answer": "да",
+                "error_code": "6.1.1.natural",
+                "hint": "$n = 11{,}75$ — не натуральное."
+              }
+            ]
+          },
+          "answer_type": "text"
+        },
+        {
+          "id": "A-6.1.1-05",
+          "difficulty": 3,
+          "skill_id": "6.1.1.s3",
+          "skill": "вычислять член по номеру",
+          "statement": "Последовательность задана условиями $a_1 = 2$, $a_{n+1} = 2a_n - 1$. Найдите $a_4$.",
+          "answer": "$9$",
+          "solution": "$a_2 = 3$, $a_3 = 5$, $a_4 = 9$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "6.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$7$",
+                "error_code": "6.1.1.recursive",
+                "hint": "$a_3 = 2 \\cdot 3 - 1 = 5$, $a_4 = 2 \\cdot 5 - 1 = 9$."
+              }
+            ]
+          },
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1619 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "advanced",
+  "section_id": "13",
+  "section": "Графики второй части",
+  "topic_id": "13.1",
+  "topic": "Задача 22",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "5.3",
+    "5.4"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 3,
+  "example_count": 15,
+  "assessment_task_count": 15,
+  "subtopics": [
+    {
+      "subtopic_id": "13.1.1",
+      "title": "Кусочно заданные функции",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "13.1.1.s1",
+          "title": "строить график по частям"
+        },
+        {
+          "skill_id": "13.1.1.s2",
+          "title": "учитывать границы частей"
+        },
+        {
+          "skill_id": "13.1.1.s3",
+          "title": "находить точки пересечения"
+        },
+        {
+          "skill_id": "13.1.1.s4",
+          "title": "решать параметрический вопрос по графику"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: строить график по частям; учитывать границы частей; находить точки пересечения; решать параметрический вопрос по графику.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: branch, endpoint, intersect, count, special.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "К каждой задаче — graph_spec с точным указанием границ ветвей (закрашенные/выколотые точки).",
+          "Параметрический вопрос требует перебора всех случаев $m$, включая совпадение с горизонтальной ветвью и касание."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "13.1.1.branch",
+          "description": "Ветвь построена вне своего промежутка."
+        },
+        {
+          "error_code": "13.1.1.endpoint",
+          "description": "Неверно учтена граница (закрашенная/выколотая точка)."
+        },
+        {
+          "error_code": "13.1.1.intersect",
+          "description": "Найденная точка пересечения не проверена на принадлежность промежутку."
+        },
+        {
+          "error_code": "13.1.1.count",
+          "description": "Ошибка при подсчёте числа общих точек с прямой $y = m$."
+        },
+        {
+          "error_code": "13.1.1.special",
+          "description": "Пропущен особый случай (бесконечно много точек, граница)."
+        }
+      ],
+      "prerequisites": [
+        "5.3.2",
+        "5.4.2"
+      ],
+      "examples": [
+        {
+          "id": "E-13.1.1-01",
+          "difficulty": 1,
+          "skill_id": "13.1.1.s1",
+          "skill": "строить график по частям",
+          "statement": "Постройте график функции $y = |x| - 2$ и укажите точки пересечения с осями координат.",
+          "answer": "$(-2;\\ 0),\\ (2;\\ 0),\\ (0;\\ -2)$",
+          "solution": "При $x < 0$: $y = -x - 2$; при $x \\ge 0$: $y = x - 2$. Две ветви-лучи из вершины $(0;-2)$.",
+          "common_mistake": "Построить только правую ветвь.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "-x-2",
+                "domain": [
+                  -6,
+                  0
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "x-2",
+                "domain": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": -2,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -2,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point_set"
+        },
+        {
+          "id": "E-13.1.1-02",
+          "difficulty": 1,
+          "skill_id": "13.1.1.s2",
+          "skill": "учитывать границы частей",
+          "statement": "Функция задана: $y = x + 1$ при $x < 1$ и $y = 3 - x$ при $x \\ge 1$. Найдите $y(1)$ и $y(-1)$.",
+          "answer": "$y(1) = 2$; $y(-1) = 0$",
+          "solution": "$x = 1$ принадлежит второй ветви: $3 - 1 = 2$; $x = -1$ — первой: $-1 + 1 = 0$.",
+          "common_mistake": "Подставить $1$ в первую ветвь.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              4
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x+1",
+                "domain": [
+                  -6,
+                  1
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "3-x",
+                "domain": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": 2,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-13.1.1-03",
+          "difficulty": 2,
+          "skill_id": "13.1.1.s3",
+          "skill": "находить точки пересечения",
+          "statement": "Функция задана: $y = x^2$ при $x \\le 1$ и $y = x$ при $x > 1$. Найдите все общие точки графика с прямой $y = 2$.",
+          "answer": "$(-\\sqrt{2};\\ 2)$ и $(2;\\ 2)$",
+          "solution": "$x^2 = 2 \\Rightarrow x = \\pm\\sqrt2$, но $\\sqrt2 > 1$ — не подходит; $x = 2 > 1$ — подходит.",
+          "common_mistake": "Оставить $x = \\sqrt2$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -4,
+              6
+            ],
+            "y_range": [
+              -1,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x**2",
+                "domain": [
+                  -3,
+                  1
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "x",
+                "domain": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "2+0*x",
+                "label": "y=2"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point_set"
+        },
+        {
+          "id": "E-13.1.1-04",
+          "difficulty": 2,
+          "skill_id": "13.1.1.s4",
+          "skill": "решать параметрический вопрос по графику",
+          "statement": "Постройте график функции $y = x + 2$ при $x \\le 0$, $y = 2 - x$ при $x > 0$. При каких $m$ прямая $y = m$ имеет с графиком ровно одну общую точку?",
+          "answer": "$m = 2$",
+          "solution": "График — «крыша» с вершиной $(0;2)$: при $m < 2$ две точки, при $m = 2$ одна, при $m > 2$ ни одной.",
+          "common_mistake": "Ответить $m < 2$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              4
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x+2",
+                "domain": [
+                  -6,
+                  0
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "2-x",
+                "domain": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 2,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-13.1.1-05",
+          "difficulty": 3,
+          "skill_id": "13.1.1.s4",
+          "skill": "решать параметрический вопрос по графику",
+          "statement": "Постройте график функции $y = x + 3$ при $x \\le -1$; $y = x^2$ при $-1 < x < 2$; $y = 4$ при $x \\ge 2$. При каких $m$ прямая $y = m$ имеет с графиком ровно две общие точки?",
+          "answer": "$m = 0$ или $1 \\le m \\le 2$",
+          "solution": "Первая ветвь даёт одну точку при $m \\le 2$; парабола на $(-1;2)$ даёт: $m = 0$ — одну, $0 < m < 1$ — две, $1 \\le m < 4$ — одну; третья ветвь — бесконечно много при $m = 4$. Считаем: $m < 0$ — $1$; $m = 0$ — $2$; $0 < m < 1$ — $3$; $1 \\le m \\le 2$ — $2$; $2 < m < 4$ — $1$.",
+          "common_mistake": "Забыть, что точка $x = -1$ у параболы выколота.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -3,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x+3",
+                "domain": [
+                  -6,
+                  -1
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "x**2",
+                "domain": [
+                  -1,
+                  2
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "4+0*x",
+                "domain": [
+                  2,
+                  6
+                ]
+              },
+              {
+                "kind": "point",
+                "x": -1,
+                "y": 2,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -1,
+                "y": 1,
+                "filled": false
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 4,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-13.1.1-01",
+          "difficulty": 1,
+          "skill_id": "13.1.1.s1",
+          "skill": "строить график по частям",
+          "statement": "Постройте график функции $y = |x + 1|$ и укажите координаты его вершины.",
+          "answer": "$(-1;\\ 0)$",
+          "solution": "Ветви $y = -x - 1$ при $x < -1$ и $y = x + 1$ при $x \\ge -1$.",
+          "diagnostic": {
+            "isolates": "13.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$(1;\\ 0)$",
+                "error_code": "13.1.1.branch",
+                "hint": "$|x + 1| = 0$ при $x = -1$."
+              },
+              {
+                "answer": "$(0;\\ 1)$",
+                "error_code": "13.1.1.branch",
+                "hint": "$(0;1)$ — точка пересечения с $Oy$, а не вершина."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -2,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "-x-1",
+                "domain": [
+                  -6,
+                  -1
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "x+1",
+                "domain": [
+                  -1,
+                  6
+                ]
+              },
+              {
+                "kind": "point",
+                "x": -1,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "A-13.1.1-02",
+          "difficulty": 1,
+          "skill_id": "13.1.1.s2",
+          "skill": "учитывать границы частей",
+          "statement": "Функция задана: $y = 2x$ при $x < 1$ и $y = 3$ при $x \\ge 1$. Найдите $y(1)$ и $y(0{,}5)$.",
+          "answer": "$3$; $1$",
+          "solution": "$x = 1$ — вторая ветвь; $x = 0{,}5$ — первая.",
+          "diagnostic": {
+            "isolates": "13.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$2$; $1$",
+                "error_code": "13.1.1.endpoint",
+                "hint": "Точка $x = 1$ относится ко второй ветви ($x \\ge 1$)."
+              },
+              {
+                "answer": "$3$; $3$",
+                "error_code": "13.1.1.branch",
+                "hint": "$0{,}5 < 1$ — первая ветвь: $2 \\cdot 0{,}5$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -4,
+              6
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "2*x",
+                "domain": [
+                  -3,
+                  1
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "3+0*x",
+                "domain": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": 3,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": 2,
+                "filled": false
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-13.1.1-03",
+          "difficulty": 2,
+          "skill_id": "13.1.1.s3",
+          "skill": "находить точки пересечения",
+          "statement": "Функция задана: $y = x^2$ при $x < 0$ и $y = -x$ при $x \\ge 0$. Найдите общие точки графика с прямой $y = 4$.",
+          "answer": "$(-2;\\ 4)$",
+          "solution": "$x^2 = 4 \\Rightarrow x = -2$ ($x = 2$ не подходит); $-x = 4 \\Rightarrow x = -4$ не подходит.",
+          "diagnostic": {
+            "isolates": "13.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$(-2;\\ 4)$ и $(2;\\ 4)$",
+                "error_code": "13.1.1.intersect",
+                "hint": "$x = 2$ не принадлежит промежутку $x < 0$."
+              },
+              {
+                "answer": "$(-2;\\ 4)$ и $(-4;\\ 4)$",
+                "error_code": "13.1.1.intersect",
+                "hint": "$x = -4$ не принадлежит промежутку $x \\ge 0$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -4,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x**2",
+                "domain": [
+                  -3,
+                  0
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "-x",
+                "domain": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "4+0*x",
+                "label": "y=4"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "A-13.1.1-04",
+          "difficulty": 2,
+          "skill_id": "13.1.1.s4",
+          "skill": "решать параметрический вопрос по графику",
+          "statement": "Постройте график функции $y = -x - 1$ при $x < -1$; $y = 0$ при $-1 \\le x \\le 1$; $y = x - 1$ при $x > 1$. При каких $m$ прямая $y = m$ имеет с графиком ровно две общие точки?",
+          "answer": "$m > 0$",
+          "solution": "При $m = 0$ бесконечно много точек, при $m < 0$ ни одной, при $m > 0$ по одной на каждой наклонной ветви.",
+          "diagnostic": {
+            "isolates": "13.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$m \\ge 0$",
+                "error_code": "13.1.1.special",
+                "hint": "При $m = 0$ прямая совпадает с отрезком — бесконечно много точек."
+              },
+              {
+                "answer": "$m \\ne 0$",
+                "error_code": "13.1.1.count",
+                "hint": "При $m < 0$ общих точек нет."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -3,
+              5
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "-x-1",
+                "domain": [
+                  -6,
+                  -1
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "0*x",
+                "domain": [
+                  -1,
+                  1
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "x-1",
+                "domain": [
+                  1,
+                  6
+                ]
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-13.1.1-05",
+          "difficulty": 3,
+          "skill_id": "13.1.1.s4",
+          "skill": "решать параметрический вопрос по графику",
+          "statement": "Постройте график функции $y = x + 4$ при $x \\le -2$; $y = x^2$ при $-2 < x < 2$; $y = -x + 6$ при $x \\ge 2$. При каких $m$ прямая $y = m$ имеет с графиком ровно одну общую точку?",
+          "answer": "$m = 4$",
+          "solution": "Число точек: $m < 0$ — $2$; $m = 0$ — $3$; $0 < m \\le 2$ — $4$; $2 < m < 4$ — $3$; $m = 4$ — $1$ (только $x = 2$; точки параболы при $x = \\pm 2$ выколоты); $m > 4$ — $0$.",
+          "diagnostic": {
+            "isolates": "13.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$m = 4$ и $m < 0$",
+                "error_code": "13.1.1.count",
+                "hint": "При $m < 0$ есть две точки: на левой и правой ветвях."
+              },
+              {
+                "answer": "$m \\ge 4$",
+                "error_code": "13.1.1.count",
+                "hint": "При $m > 4$ общих точек нет."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -3,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x+4",
+                "domain": [
+                  -6,
+                  -2
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "x**2",
+                "domain": [
+                  -2,
+                  2
+                ]
+              },
+              {
+                "kind": "function",
+                "expr": "-x+6",
+                "domain": [
+                  2,
+                  6
+                ]
+              },
+              {
+                "kind": "point",
+                "x": -2,
+                "y": 2,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -2,
+                "y": 4,
+                "filled": false
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 4,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "13.1.2",
+      "title": "Графики рациональных функций",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "13.1.2.s1",
+          "title": "преобразовывать формулу"
+        },
+        {
+          "skill_id": "13.1.2.s2",
+          "title": "учитывать выколотые точки"
+        },
+        {
+          "skill_id": "13.1.2.s3",
+          "title": "строить гиперболу со сдвигом"
+        },
+        {
+          "skill_id": "13.1.2.s4",
+          "title": "решать уравнение графически"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: преобразовывать формулу; учитывать выколотые точки; строить гиперболу со сдвигом; решать уравнение графически.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: simplify, hole, asymptote, param, odz.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "К каждой задаче — graph_spec с точным указанием границ ветвей (закрашенные/выколотые точки).",
+          "Параметрический вопрос требует перебора всех случаев $m$, включая совпадение с горизонтальной ветвью и касание."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "13.1.2.simplify",
+          "description": "Ошибка при сокращении дроби."
+        },
+        {
+          "error_code": "13.1.2.hole",
+          "description": "Выколотая точка не указана или указана с неверной ординатой."
+        },
+        {
+          "error_code": "13.1.2.asymptote",
+          "description": "Неверно найдены асимптоты сдвинутой гиперболы."
+        },
+        {
+          "error_code": "13.1.2.param",
+          "description": "Значение параметра не связано с выколотой точкой."
+        },
+        {
+          "error_code": "13.1.2.odz",
+          "description": "ОДЗ потеряно при упрощении."
+        }
+      ],
+      "prerequisites": [
+        "13.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-13.1.2-01",
+          "difficulty": 1,
+          "skill_id": "13.1.2.s1",
+          "skill": "преобразовывать формулу",
+          "statement": "Упростите формулу функции $y = \\dfrac{x^2 - 4}{x - 2}$ и укажите её область определения.",
+          "answer": "$y = x + 2$, $x \\ne 2$",
+          "solution": "$\\dfrac{(x-2)(x+2)}{x-2} = x + 2$ при $x \\ne 2$.",
+          "common_mistake": "Забыть $x \\ne 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-13.1.2-02",
+          "difficulty": 1,
+          "skill_id": "13.1.2.s2",
+          "skill": "учитывать выколотые точки",
+          "statement": "Постройте график функции $y = \\dfrac{x^2 - 4}{x - 2}$ и укажите выколотую точку.",
+          "answer": "$(2;\\ 4)$",
+          "solution": "Прямая $y = x + 2$ без точки с абсциссой $2$; её ордината $2 + 2 = 4$.",
+          "common_mistake": "Выколоть точку $(2;0)$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -4,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x+2",
+                "label": "y=x+2"
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 4,
+                "filled": false
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-13.1.2-03",
+          "difficulty": 2,
+          "skill_id": "13.1.2.s4",
+          "skill": "решать уравнение графически",
+          "statement": "При каких значениях $m$ прямая $y = m$ не имеет общих точек с графиком функции $y = \\dfrac{x^2 - 4}{x - 2}$?",
+          "answer": "$m = 4$",
+          "solution": "Прямая $y = m$ пересекает $y = x + 2$ всегда, кроме случая, когда точка пересечения выколота: $m = 4$.",
+          "common_mistake": "Ответить «таких $m$ нет».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-13.1.2-04",
+          "difficulty": 2,
+          "skill_id": "13.1.2.s3",
+          "skill": "строить гиперболу со сдвигом",
+          "statement": "Постройте график функции $y = \\dfrac{1}{x - 2} + 1$ и укажите его асимптоты.",
+          "answer": "$x = 2$ и $y = 1$",
+          "solution": "Гипербола $y = \\dfrac1x$, сдвинутая на $2$ вправо и на $1$ вверх.",
+          "common_mistake": "Сдвинуть влево.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -4,
+              8
+            ],
+            "y_range": [
+              -4,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "1/(x-2)+1",
+                "label": "y=1/(x-2)+1"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-13.1.2-05",
+          "difficulty": 3,
+          "skill_id": "13.1.2.s4",
+          "skill": "решать уравнение графически",
+          "statement": "Постройте график функции $y = \\dfrac{x^3 - x}{x^2 - 1}$ и определите, при каких $m$ прямая $y = m$ не имеет с графиком общих точек.",
+          "answer": "$m = -1$ или $m = 1$",
+          "solution": "$\\dfrac{x(x-1)(x+1)}{(x-1)(x+1)} = x$ при $x \\ne \\pm 1$; выколоты точки $(1;1)$ и $(-1;-1)$.",
+          "common_mistake": "Выколоть только одну точку.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x",
+                "label": "y=x"
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": 1,
+                "filled": false
+              },
+              {
+                "kind": "point",
+                "x": -1,
+                "y": -1,
+                "filled": false
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-13.1.2-01",
+          "difficulty": 1,
+          "skill_id": "13.1.2.s1",
+          "skill": "преобразовывать формулу",
+          "statement": "Упростите формулу функции $y = \\dfrac{x^2 - 9}{x + 3}$ и укажите ОДЗ.",
+          "answer": "$y = x - 3$, $x \\ne -3$",
+          "solution": "$\\dfrac{(x-3)(x+3)}{x+3}$.",
+          "diagnostic": {
+            "isolates": "13.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$y = x - 3$",
+                "error_code": "13.1.2.odz",
+                "hint": "Исходная дробь не определена при $x = -3$."
+              },
+              {
+                "answer": "$y = x + 3$, $x \\ne -3$",
+                "error_code": "13.1.2.simplify",
+                "hint": "Сокращается $(x + 3)$, остаётся $x - 3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-13.1.2-02",
+          "difficulty": 1,
+          "skill_id": "13.1.2.s2",
+          "skill": "учитывать выколотые точки",
+          "statement": "Постройте график функции $y = \\dfrac{x^2 - 9}{x + 3}$ и укажите выколотую точку.",
+          "answer": "$(-3;\\ -6)$",
+          "solution": "$y = x - 3$ при $x = -3$ даёт $-6$.",
+          "diagnostic": {
+            "isolates": "13.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$(-3;\\ 0)$",
+                "error_code": "13.1.2.hole",
+                "hint": "Ордината выколотой точки — значение $x - 3$ при $x = -3$."
+              },
+              {
+                "answer": "$(3;\\ 0)$",
+                "error_code": "13.1.2.hole",
+                "hint": "Выколота точка с абсциссой $-3$ (нуль знаменателя)."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -7,
+              6
+            ],
+            "y_range": [
+              -9,
+              4
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x-3",
+                "label": "y=x-3"
+              },
+              {
+                "kind": "point",
+                "x": -3,
+                "y": -6,
+                "filled": false
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "A-13.1.2-03",
+          "difficulty": 2,
+          "skill_id": "13.1.2.s4",
+          "skill": "решать уравнение графически",
+          "statement": "При каких $m$ прямая $y = m$ не имеет общих точек с графиком $y = \\dfrac{x^2 - 9}{x + 3}$?",
+          "answer": "$m = -6$",
+          "solution": "Только когда точка пересечения совпадает с выколотой.",
+          "diagnostic": {
+            "isolates": "13.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$m = -3$",
+                "error_code": "13.1.2.param",
+                "hint": "$-3$ — абсцисса выколотой точки, а прямая $y = m$ горизонтальна: нужна ордината $-6$."
+              },
+              {
+                "answer": "таких $m$ нет",
+                "error_code": "13.1.2.hole",
+                "hint": "При $m = -6$ единственная точка пересечения выколота."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-13.1.2-04",
+          "difficulty": 2,
+          "skill_id": "13.1.2.s3",
+          "skill": "строить гиперболу со сдвигом",
+          "statement": "Постройте график функции $y = \\dfrac{2}{x + 1} - 3$ и укажите асимптоты.",
+          "answer": "$x = -1$ и $y = -3$",
+          "solution": "Сдвиг гиперболы $y = \\dfrac2x$ на $1$ влево и на $3$ вниз.",
+          "diagnostic": {
+            "isolates": "13.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$x = 1$ и $y = 3$",
+                "error_code": "13.1.2.asymptote",
+                "hint": "$x + 1 = 0 \\Rightarrow x = -1$; свободный член $-3$ — горизонтальная асимптота."
+              },
+              {
+                "answer": "$x = -1$ и $y = 2$",
+                "error_code": "13.1.2.asymptote",
+                "hint": "Число $2$ — коэффициент, а не сдвиг по $y$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -7,
+              5
+            ],
+            "y_range": [
+              -9,
+              3
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "2/(x+1)-3",
+                "label": "y=2/(x+1)-3"
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-13.1.2-05",
+          "difficulty": 3,
+          "skill_id": "13.1.2.s4",
+          "skill": "решать уравнение графически",
+          "statement": "Постройте график функции $y = \\dfrac{x - 1}{x^2 - x}$ и определите, при каких $m$ прямая $y = m$ имеет с графиком ровно одну общую точку.",
+          "answer": "$m \\ne 0$, $m \\ne 1$",
+          "solution": "$\\dfrac{x - 1}{x(x - 1)} = \\dfrac1x$ при $x \\ne 1$; выколота точка $(1;1)$. Прямая $y = m$ пересекает гиперболу в одной точке при $m \\ne 0$, но при $m = 1$ эта точка выколота.",
+          "diagnostic": {
+            "isolates": "13.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$m \\ne 0$",
+                "error_code": "13.1.2.hole",
+                "hint": "При $m = 1$ единственная точка $(1;1)$ выколота — общих точек нет."
+              },
+              {
+                "answer": "$m \\ne 1$",
+                "error_code": "13.1.2.asymptote",
+                "hint": "При $m = 0$ прямая совпадает с асимптотой — общих точек нет."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "1/x",
+                "label": "y=1/x"
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": 1,
+                "filled": false
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "13.1.3",
+      "title": "Парабола и прямая с параметром",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "13.1.3.s1",
+          "title": "строить параболу"
+        },
+        {
+          "skill_id": "13.1.3.s2",
+          "title": "строить семейство прямых"
+        },
+        {
+          "skill_id": "13.1.3.s3",
+          "title": "определять число общих точек"
+        },
+        {
+          "skill_id": "13.1.3.s4",
+          "title": "находить значения параметра"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: строить параболу; строить семейство прямых; определять число общих точек; находить значения параметра.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: vertex, tangent, count, abs, boundary.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "К каждой задаче — graph_spec с точным указанием границ ветвей (закрашенные/выколотые точки).",
+          "Параметрический вопрос требует перебора всех случаев $m$, включая совпадение с горизонтальной ветвью и касание."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "13.1.3.vertex",
+          "description": "Вершина параболы найдена неверно."
+        },
+        {
+          "error_code": "13.1.3.tangent",
+          "description": "Условие касания ($D = 0$) не использовано или решено с ошибкой."
+        },
+        {
+          "error_code": "13.1.3.count",
+          "description": "Ошибка при подсчёте числа общих точек."
+        },
+        {
+          "error_code": "13.1.3.abs",
+          "description": "График с модулем построен без отражения."
+        },
+        {
+          "error_code": "13.1.3.boundary",
+          "description": "Пропущен граничный случай $m$ (вершина, точка излома)."
+        }
+      ],
+      "prerequisites": [
+        "13.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-13.1.3-01",
+          "difficulty": 1,
+          "skill_id": "13.1.3.s1",
+          "skill": "строить параболу",
+          "statement": "Постройте график функции $y = x^2 - 4x + 3$. Укажите вершину и нули.",
+          "answer": "вершина $(2;\\ -1)$; нули $1$ и $3$",
+          "solution": "$x_0 = 2$, $y_0 = -1$; $x^2 - 4x + 3 = (x-1)(x-3)$.",
+          "common_mistake": "Взять $x_0 = -2$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -3,
+              6
+            ],
+            "y_range": [
+              -3,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x**2-4*x+3",
+                "label": "y=x²-4x+3"
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": -1,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 3,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-13.1.3-02",
+          "difficulty": 1,
+          "skill_id": "13.1.3.s2",
+          "skill": "строить семейство прямых",
+          "statement": "При каких $m$ прямая $y = m$ пересекает параболу $y = x^2 - 4x + 3$ в двух точках?",
+          "answer": "$m > -1$",
+          "solution": "Прямая выше вершины.",
+          "common_mistake": "Ответить $m > 0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-13.1.3-03",
+          "difficulty": 2,
+          "skill_id": "13.1.3.s3",
+          "skill": "определять число общих точек",
+          "statement": "Сколько общих точек имеют парабола $y = x^2 - 4x + 3$ и прямая $y = -1$?",
+          "answer": "одну",
+          "solution": "Прямая проходит через вершину.",
+          "common_mistake": "Ответить «две».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-13.1.3-04",
+          "difficulty": 2,
+          "skill_id": "13.1.3.s4",
+          "skill": "находить значения параметра",
+          "statement": "При каком $m$ прямая $y = 2x + m$ касается параболы $y = x^2$?",
+          "answer": "$m = -1$",
+          "solution": "$x^2 - 2x - m = 0$, $D = 4 + 4m = 0$.",
+          "common_mistake": "Приравнять функции без условия на $D$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-13.1.3-05",
+          "difficulty": 3,
+          "skill_id": "13.1.3.s4",
+          "skill": "находить значения параметра",
+          "statement": "Постройте график функции $y = x^2 - 4|x| + 3$ и определите, при каких $m$ прямая $y = m$ имеет с графиком ровно три общие точки.",
+          "answer": "$m = 3$",
+          "solution": "При $x \\ge 0$ это $(x-2)^2 - 1$, при $x < 0$ — отражение; график W-образный с минимумами $-1$ при $x = \\pm 2$ и локальным максимумом $3$ при $x = 0$. Число точек: $m < -1$ — $0$; $m = -1$ — $2$; $-1 < m < 3$ — $4$; $m = 3$ — $3$; $m > 3$ — $2$.",
+          "common_mistake": "Построить только правую половину.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -3,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "x**2-4*abs(x)+3",
+                "label": "y=x²-4|x|+3"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 3,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": -1,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -2,
+                "y": -1,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-13.1.3-01",
+          "difficulty": 1,
+          "skill_id": "13.1.3.s1",
+          "skill": "строить параболу",
+          "statement": "Постройте график функции $y = -x^2 + 2x + 3$. Укажите вершину и нули.",
+          "answer": "вершина $(1;\\ 4)$; нули $-1$ и $3$",
+          "solution": "$x_0 = 1$, $y_0 = 4$; $-(x+1)(x-3)$.",
+          "diagnostic": {
+            "isolates": "13.1.3.s1",
+            "distractors": [
+              {
+                "answer": "вершина $(-1;\\ 0)$",
+                "error_code": "13.1.3.vertex",
+                "hint": "$x_0 = -\\dfrac{b}{2a} = -\\dfrac{2}{-2} = 1$."
+              },
+              {
+                "answer": "нули $1$ и $-3$",
+                "error_code": "13.1.3.vertex",
+                "hint": "$-x^2 + 2x + 3 = 0 \\Rightarrow x = -1,\\ 3$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -4,
+              6
+            ],
+            "y_range": [
+              -4,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "-x**2+2*x+3",
+                "label": "y=-x²+2x+3"
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": 4,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -1,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 3,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-13.1.3-02",
+          "difficulty": 1,
+          "skill_id": "13.1.3.s2",
+          "skill": "строить семейство прямых",
+          "statement": "При каких $m$ прямая $y = m$ пересекает параболу $y = -x^2 + 2x + 3$ в двух точках?",
+          "answer": "$m < 4$",
+          "solution": "Ветви вниз, вершина $(1;4)$.",
+          "diagnostic": {
+            "isolates": "13.1.3.s2",
+            "distractors": [
+              {
+                "answer": "$m > 4$",
+                "error_code": "13.1.3.count",
+                "hint": "Ветви вниз — прямая должна быть ниже вершины."
+              },
+              {
+                "answer": "$m \\le 4$",
+                "error_code": "13.1.3.boundary",
+                "hint": "При $m = 4$ одна точка."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-13.1.3-03",
+          "difficulty": 2,
+          "skill_id": "13.1.3.s3",
+          "skill": "определять число общих точек",
+          "statement": "Сколько общих точек имеют парабола $y = -x^2 + 2x + 3$ и прямая $y = 4$?",
+          "answer": "одну",
+          "solution": "$-x^2 + 2x - 1 = 0 \\Rightarrow (x-1)^2 = 0$.",
+          "diagnostic": {
+            "isolates": "13.1.3.s3",
+            "distractors": [
+              {
+                "answer": "две",
+                "error_code": "13.1.3.count",
+                "hint": "$D = 0$ — касание в вершине."
+              },
+              {
+                "answer": "ни одной",
+                "error_code": "13.1.3.vertex",
+                "hint": "Вершина $(1;4)$ лежит на прямой."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-13.1.3-04",
+          "difficulty": 2,
+          "skill_id": "13.1.3.s4",
+          "skill": "находить значения параметра",
+          "statement": "При каком $m$ прямая $y = x + m$ касается параболы $y = x^2 + 3x + 1$?",
+          "answer": "$m = 0$",
+          "solution": "$x^2 + 2x + 1 - m = 0$, $D = 4 - 4(1 - m) = 4m = 0$.",
+          "diagnostic": {
+            "isolates": "13.1.3.s4",
+            "distractors": [
+              {
+                "answer": "$m = 1$",
+                "error_code": "13.1.3.tangent",
+                "hint": "$D = 4 - 4(1 - m) = 4m$; ноль при $m = 0$."
+              },
+              {
+                "answer": "$m = -1$",
+                "error_code": "13.1.3.tangent",
+                "hint": "Проверьте: при $m = -1$ уравнение $x^2 + 2x + 2 = 0$ корней не имеет."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-13.1.3-05",
+          "difficulty": 3,
+          "skill_id": "13.1.3.s4",
+          "skill": "находить значения параметра",
+          "statement": "Постройте график функции $y = |x^2 - 4|$ и определите, при каких $m$ прямая $y = m$ имеет с графиком ровно три общие точки.",
+          "answer": "$m = 4$",
+          "solution": "Часть параболы ниже оси отражена вверх; локальный максимум $4$ при $x = 0$, нули $\\pm 2$. Число точек: $m < 0$ — $0$; $m = 0$ — $2$; $0 < m < 4$ — $4$; $m = 4$ — $3$; $m > 4$ — $2$.",
+          "diagnostic": {
+            "isolates": "13.1.3.s4",
+            "distractors": [
+              {
+                "answer": "$m = 0$",
+                "error_code": "13.1.3.count",
+                "hint": "При $m = 0$ две точки: $x = \\pm 2$."
+              },
+              {
+                "answer": "$0 < m < 4$",
+                "error_code": "13.1.3.abs",
+                "hint": "На этом промежутке четыре точки: две на отражённой части и две на ветвях."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -2,
+              7
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "abs(x**2-4)",
+                "label": "y=|x²-4|"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 4,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -2,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

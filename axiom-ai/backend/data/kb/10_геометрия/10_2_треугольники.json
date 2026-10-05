@@ -1,0 +1,2135 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "10",
+  "section": "Геометрия",
+  "topic_id": "10.2",
+  "topic": "Треугольники",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "10.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 5,
+  "example_count": 25,
+  "assessment_task_count": 25,
+  "subtopics": [
+    {
+      "subtopic_id": "10.2.1",
+      "title": "Сумма углов треугольника",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.2.1.s1",
+          "title": "находить неизвестный угол"
+        },
+        {
+          "skill_id": "10.2.1.s2",
+          "title": "использовать внешний угол"
+        },
+        {
+          "skill_id": "10.2.1.s3",
+          "title": "работать с равнобедренным треугольником"
+        },
+        {
+          "skill_id": "10.2.1.s4",
+          "title": "решать составные задачи"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить неизвестный угол; использовать внешний угол; работать с равнобедренным треугольником; решать составные задачи.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: sum180, exterior, isosceles_base, which_angle.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Пифагоровы тройки (3-4-5, 5-12-13, 8-15-17, 7-24-25) и их кратные; площади через Герона только с целым результатом.",
+          "Для подобия — целые коэффициенты или простые дроби; отношение площадей $k^2$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.2.1.sum180",
+          "description": "Использовать сумму углов треугольника, отличную от $180^\\circ$."
+        },
+        {
+          "error_code": "10.2.1.exterior",
+          "description": "Считать внешний угол равным смежному внутреннему или сумме всех трёх."
+        },
+        {
+          "error_code": "10.2.1.isosceles_base",
+          "description": "Перепутать угол при основании и угол при вершине равнобедренного треугольника."
+        },
+        {
+          "error_code": "10.2.1.which_angle",
+          "description": "Найти не тот угол, который спрашивается."
+        }
+      ],
+      "prerequisites": [
+        "10.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-10.2.1-01",
+          "difficulty": 1,
+          "skill_id": "10.2.1.s1",
+          "skill": "находить неизвестный угол",
+          "statement": "Два угла треугольника равны $48^\\circ$ и $67^\\circ$. Найдите третий угол.",
+          "answer": "$65^\\circ$",
+          "solution": "$180 - 48 - 67$.",
+          "common_mistake": "Вычесть только один угол.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.1-02",
+          "difficulty": 1,
+          "skill_id": "10.2.1.s3",
+          "skill": "работать с равнобедренным треугольником",
+          "statement": "В равнобедренном треугольнике угол при основании равен $70^\\circ$. Найдите угол при вершине.",
+          "answer": "$40^\\circ$",
+          "solution": "Углы при основании равны: $180 - 2 \\cdot 70$.",
+          "common_mistake": "Ответить $110^\\circ$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.1-03",
+          "difficulty": 2,
+          "skill_id": "10.2.1.s2",
+          "skill": "использовать внешний угол",
+          "statement": "На рисунке $\\angle A = 42^\\circ$, $\\angle B = 71^\\circ$. Найдите внешний угол при вершине $C$.",
+          "answer": "$113^\\circ$",
+          "solution": "Внешний угол равен сумме двух не смежных с ним внутренних: $42 + 71$.",
+          "common_mistake": "Найти внутренний угол $C = 67^\\circ$ и остановиться.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                6,
+                0
+              ],
+              "C": [
+                4,
+                3
+              ],
+              "E": [
+                6.4,
+                4.8
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "E",
+                "style": "dashed"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "B",
+                "to": "C",
+                "label": "42°"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "B",
+                "from": "C",
+                "to": "A",
+                "label": "71°"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "C",
+                "from": "B",
+                "to": "E"
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.1-04",
+          "difficulty": 2,
+          "skill_id": "10.2.1.s3",
+          "skill": "работать с равнобедренным треугольником",
+          "statement": "В равнобедренном треугольнике угол при вершине равен $36^\\circ$. Найдите угол при основании.",
+          "answer": "$72^\\circ$",
+          "solution": "$(180 - 36) : 2$.",
+          "common_mistake": "Разделить $36$ пополам.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.1-05",
+          "difficulty": 3,
+          "skill_id": "10.2.1.s4",
+          "skill": "решать составные задачи",
+          "statement": "В треугольнике $ABC$ угол $A$ равен $50^\\circ$, $BD$ — биссектриса угла $B$, $\\angle ABD = 30^\\circ$. Найдите угол $C$.",
+          "answer": "$70^\\circ$",
+          "solution": "$\\angle B = 60^\\circ$; $\\angle C = 180 - 50 - 60$.",
+          "common_mistake": "Взять $\\angle B = 30^\\circ$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.2.1-01",
+          "difficulty": 1,
+          "skill_id": "10.2.1.s1",
+          "skill": "находить неизвестный угол",
+          "statement": "Углы треугольника равны $35^\\circ$, $85^\\circ$ и $x$. Найдите $x$.",
+          "answer": "$60^\\circ$",
+          "solution": "$180 - 35 - 85$.",
+          "diagnostic": {
+            "isolates": "10.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$240^\\circ$",
+                "error_code": "10.2.1.sum180",
+                "hint": "Сумма углов треугольника $180^\\circ$, а не $360^\\circ$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.1-02",
+          "difficulty": 1,
+          "skill_id": "10.2.1.s3",
+          "skill": "работать с равнобедренным треугольником",
+          "statement": "В равнобедренном треугольнике угол при основании $55^\\circ$. Найдите угол при вершине.",
+          "answer": "$70^\\circ$",
+          "solution": "$180 - 110$.",
+          "diagnostic": {
+            "isolates": "10.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$55^\\circ$",
+                "error_code": "10.2.1.isosceles_base",
+                "hint": "Равны углы при основании; угол при вершине другой."
+              },
+              {
+                "answer": "$125^\\circ$",
+                "error_code": "10.2.1.sum180",
+                "hint": "Нужно вычесть оба угла при основании."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.1-03",
+          "difficulty": 2,
+          "skill_id": "10.2.1.s2",
+          "skill": "использовать внешний угол",
+          "statement": "Внешний угол треугольника при вершине $A$ равен $130^\\circ$, угол $B$ равен $45^\\circ$. Найдите угол $C$.",
+          "answer": "$85^\\circ$",
+          "solution": "Внешний угол $= \\angle B + \\angle C$: $130 - 45$.",
+          "diagnostic": {
+            "isolates": "10.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$5^\\circ$",
+                "error_code": "10.2.1.exterior",
+                "hint": "Внутренний угол $A = 50^\\circ$; $\\angle C = 180 - 50 - 45 = 85^\\circ$."
+              },
+              {
+                "answer": "$50^\\circ$",
+                "error_code": "10.2.1.which_angle",
+                "hint": "$50^\\circ$ — это внутренний угол $A$, а спрашивают угол $C$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.1-04",
+          "difficulty": 2,
+          "skill_id": "10.2.1.s3",
+          "skill": "работать с равнобедренным треугольником",
+          "statement": "В треугольнике $ABC$ $AB = BC$, $\\angle B = 100^\\circ$. Найдите $\\angle A$.",
+          "answer": "$40^\\circ$",
+          "solution": "$\\angle A = \\angle C = (180 - 100) : 2$.",
+          "diagnostic": {
+            "isolates": "10.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$80^\\circ$",
+                "error_code": "10.2.1.isosceles_base",
+                "hint": "$80^\\circ$ — сумма двух углов при основании, нужна половина."
+              },
+              {
+                "answer": "$50^\\circ$",
+                "error_code": "10.2.1.isosceles_base",
+                "hint": "Вершина $B$ — между равными сторонами, угол $B$ не делится пополам."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.1-05",
+          "difficulty": 3,
+          "skill_id": "10.2.1.s4",
+          "skill": "решать составные задачи",
+          "statement": "В треугольнике $ABC$ $\\angle C = 90^\\circ$, $\\angle A = 28^\\circ$, $CH$ — высота. Найдите $\\angle BCH$.",
+          "answer": "$28^\\circ$",
+          "solution": "В $\\triangle CHB$: $\\angle B = 62^\\circ$, $\\angle BCH = 90 - 62 = 28^\\circ$.",
+          "diagnostic": {
+            "isolates": "10.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$62^\\circ$",
+                "error_code": "10.2.1.which_angle",
+                "hint": "$62^\\circ$ — это угол $B$; $\\angle BCH$ дополняет его до $90^\\circ$."
+              },
+              {
+                "answer": "$45^\\circ$",
+                "error_code": "10.2.1.sum180",
+                "hint": "Высота не делит прямой угол пополам (кроме равнобедренного случая)."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "C": [
+                0,
+                3
+              ],
+              "A": [
+                -5.6,
+                0
+              ],
+              "B": [
+                1.6,
+                0
+              ],
+              "H": [
+                0,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "H",
+                "style": "dashed"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "C",
+                "from": "A",
+                "to": "B",
+                "right": true
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "H",
+                "from": "C",
+                "to": "B",
+                "right": true
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "C",
+                "to": "B",
+                "label": "28°"
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "10.2.2",
+      "title": "Равенство треугольников",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.2.2.s1",
+          "title": "применять признаки равенства"
+        },
+        {
+          "skill_id": "10.2.2.s2",
+          "title": "находить равные элементы"
+        },
+        {
+          "skill_id": "10.2.2.s3",
+          "title": "использовать равенство в вычислениях"
+        },
+        {
+          "skill_id": "10.2.2.s4",
+          "title": "распознавать достаточные условия"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: применять признаки равенства; находить равные элементы; использовать равенство в вычислениях; распознавать достаточные условия.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: ssa, aaa, correspondence, missing_element.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Пифагоровы тройки (3-4-5, 5-12-13, 8-15-17, 7-24-25) и их кратные; площади через Герона только с целым результатом.",
+          "Для подобия — целые коэффициенты или простые дроби; отношение площадей $k^2$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.2.2.ssa",
+          "description": "Считать «две стороны и угол не между ними» признаком равенства."
+        },
+        {
+          "error_code": "10.2.2.aaa",
+          "description": "Считать равенство трёх углов признаком равенства треугольников."
+        },
+        {
+          "error_code": "10.2.2.correspondence",
+          "description": "Неверно сопоставить соответственные элементы равных треугольников."
+        },
+        {
+          "error_code": "10.2.2.missing_element",
+          "description": "Не заметить общую сторону/вертикальные углы как равные элементы."
+        }
+      ],
+      "prerequisites": [
+        "10.2.1"
+      ],
+      "examples": [
+        {
+          "id": "E-10.2.2-01",
+          "difficulty": 1,
+          "skill_id": "10.2.2.s1",
+          "skill": "применять признаки равенства",
+          "statement": "В треугольниках $ABC$ и $DEF$: $AB = DE$, $BC = EF$, $\\angle B = \\angle E$. Равны ли треугольники? По какому признаку?",
+          "answer": "да, по двум сторонам и углу между ними",
+          "solution": "Первый признак равенства.",
+          "common_mistake": "Считать, что данных недостаточно.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-10.2.2-02",
+          "difficulty": 1,
+          "skill_id": "10.2.2.s2",
+          "skill": "находить равные элементы",
+          "statement": "$\\triangle ABC = \\triangle KLM$, $AB = 7$, $\\angle C = 40^\\circ$. Найдите $KL$ и $\\angle M$.",
+          "answer": "$KL = 7$; $\\angle M = 40^\\circ$",
+          "solution": "В равных треугольниках соответственные элементы равны: $AB \\leftrightarrow KL$, $\\angle C \\leftrightarrow \\angle M$.",
+          "common_mistake": "Сопоставить $AB$ с $LM$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-10.2.2-03",
+          "difficulty": 2,
+          "skill_id": "10.2.2.s4",
+          "skill": "распознавать достаточные условия",
+          "statement": "В треугольниках равны все три угла. Достаточно ли этого для равенства треугольников?",
+          "answer": "нет",
+          "solution": "Треугольники с равными углами могут быть подобны, но не равны (например, со сторонами $3,4,5$ и $6,8,10$).",
+          "common_mistake": "Считать признаком «по трём углам».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-10.2.2-04",
+          "difficulty": 2,
+          "skill_id": "10.2.2.s3",
+          "skill": "использовать равенство в вычислениях",
+          "statement": "На рисунке $AO = OC$, $BO = OD$. Докажите, что $AB = CD$, и найдите $CD$, если $AB = 9$.",
+          "answer": "$CD = 9$",
+          "solution": "$\\triangle AOB = \\triangle COD$ по двум сторонам и углу между ними (углы при $O$ вертикальные); $AB = CD$.",
+          "common_mistake": "Не заметить вертикальные углы.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                -4,
+                2
+              ],
+              "B": [
+                -3,
+                -2
+              ],
+              "C": [
+                4,
+                -2
+              ],
+              "D": [
+                3,
+                2
+              ],
+              "O": [
+                0,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "C"
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D"
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "A",
+                  "O"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "O",
+                  "C"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "B",
+                  "O"
+                ],
+                "count": 2
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "O",
+                  "D"
+                ],
+                "count": 2
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-10.2.2-05",
+          "difficulty": 3,
+          "skill_id": "10.2.2.s3",
+          "skill": "использовать равенство в вычислениях",
+          "statement": "На рисунке $AB = AD$, $\\angle BAC = \\angle DAC$, $BC = 5$, $\\angle ACB = 65^\\circ$. Найдите $DC$ и $\\angle ACD$.",
+          "answer": "$DC = 5$; $\\angle ACD = 65^\\circ$",
+          "solution": "$\\triangle ABC = \\triangle ADC$ по двум сторонам ($AB = AD$, $AC$ общая) и углу между ними.",
+          "common_mistake": "Забыть об общей стороне $AC$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                5,
+                2.5
+              ],
+              "D": [
+                5,
+                -2.5
+              ],
+              "C": [
+                7,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "C"
+              },
+              {
+                "kind": "segment",
+                "from": "D",
+                "to": "C"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "C"
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "A",
+                  "B"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "A",
+                  "D"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "C",
+                "to": "B"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "D",
+                "to": "C"
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.2.2-01",
+          "difficulty": 1,
+          "skill_id": "10.2.2.s1",
+          "skill": "применять признаки равенства",
+          "statement": "В треугольниках $ABC$ и $MNK$: $\\angle A = \\angle M$, $\\angle B = \\angle N$, $AB = MN$. По какому признаку они равны?",
+          "answer": "по стороне и двум прилежащим углам",
+          "solution": "Второй признак.",
+          "diagnostic": {
+            "isolates": "10.2.2.s1",
+            "distractors": [
+              {
+                "answer": "по двум сторонам и углу между ними",
+                "error_code": "10.2.2.correspondence",
+                "hint": "Дана одна сторона и два угла, а не две стороны."
+              },
+              {
+                "answer": "данных недостаточно",
+                "error_code": "10.2.2.aaa",
+                "hint": "Сторона $AB$ лежит между углами $A$ и $B$ — это второй признак."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-10.2.2-02",
+          "difficulty": 1,
+          "skill_id": "10.2.2.s2",
+          "skill": "находить равные элементы",
+          "statement": "$\\triangle PQR = \\triangle XYZ$, $QR = 12$, $\\angle P = 35^\\circ$. Найдите $YZ$ и $\\angle X$.",
+          "answer": "$YZ = 12$; $\\angle X = 35^\\circ$",
+          "solution": "$Q \\to Y$, $R \\to Z$, $P \\to X$.",
+          "diagnostic": {
+            "isolates": "10.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$XY = 12$; $\\angle Z = 35^\\circ$",
+                "error_code": "10.2.2.correspondence",
+                "hint": "Соответствие вершин задано порядком букв: $Q \\to Y$, $R \\to Z$, $P \\to X$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-10.2.2-03",
+          "difficulty": 2,
+          "skill_id": "10.2.2.s4",
+          "skill": "распознавать достаточные условия",
+          "statement": "В треугольниках $ABC$ и $DEF$: $AB = DE$, $AC = DF$, $\\angle B = \\angle E$. Можно ли утверждать, что треугольники равны?",
+          "answer": "нет",
+          "solution": "Угол не заключён между данными сторонами — признака равенства нет.",
+          "diagnostic": {
+            "isolates": "10.2.2.s4",
+            "distractors": [
+              {
+                "answer": "да",
+                "error_code": "10.2.2.ssa",
+                "hint": "Равенство по двум сторонам требует, чтобы равный угол лежал между ними."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-10.2.2-04",
+          "difficulty": 2,
+          "skill_id": "10.2.2.s3",
+          "skill": "использовать равенство в вычислениях",
+          "statement": "На рисунке $AB = CD$, $BC = DA$. Докажите, что $\\angle ABC = \\angle CDA$, и найдите $\\angle CDA$, если $\\angle ABC = 110^\\circ$.",
+          "answer": "$110^\\circ$",
+          "solution": "$\\triangle ABC = \\triangle CDA$ по трём сторонам ($AC$ общая).",
+          "diagnostic": {
+            "isolates": "10.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$70^\\circ$",
+                "error_code": "10.2.2.correspondence",
+                "hint": "Углы $ABC$ и $CDA$ — соответственные в равных треугольниках, они равны, а не смежны."
+              },
+              {
+                "answer": "доказать нельзя",
+                "error_code": "10.2.2.missing_element",
+                "hint": "Сторона $AC$ общая — третий признак выполнен."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                1.5,
+                3
+              ],
+              "C": [
+                6,
+                3
+              ],
+              "D": [
+                4.5,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "C"
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "A",
+                  "B"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "C",
+                  "D"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "B",
+                  "C"
+                ],
+                "count": 2
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "D",
+                  "A"
+                ],
+                "count": 2
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.2-05",
+          "difficulty": 3,
+          "skill_id": "10.2.2.s3",
+          "skill": "использовать равенство в вычислениях",
+          "statement": "На рисунке $BM$ — медиана треугольника $ABC$, продолженная за точку $M$ так, что $MD = BM$. $AB = 6$, $BC = 8$. Найдите $CD$.",
+          "answer": "$6$",
+          "solution": "$\\triangle AMB = \\triangle CMD$ по двум сторонам и углу между ними (вертикальные углы); $CD = AB$.",
+          "diagnostic": {
+            "isolates": "10.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$8$",
+                "error_code": "10.2.2.correspondence",
+                "hint": "$CD$ соответствует стороне $AB$, а не $BC$."
+              },
+              {
+                "answer": "найти нельзя",
+                "error_code": "10.2.2.missing_element",
+                "hint": "Вертикальные углы при $M$ равны — это даёт первый признак."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                8,
+                0
+              ],
+              "B": [
+                2,
+                4
+              ],
+              "M": [
+                4,
+                0
+              ],
+              "D": [
+                6,
+                -4
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D"
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "A",
+                  "M"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "M",
+                  "C"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "B",
+                  "M"
+                ],
+                "count": 2
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "M",
+                  "D"
+                ],
+                "count": 2
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "10.2.3",
+      "title": "Прямоугольный треугольник и теорема Пифагора",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.2.3.s1",
+          "title": "применять теорему Пифагора"
+        },
+        {
+          "skill_id": "10.2.3.s2",
+          "title": "находить катет"
+        },
+        {
+          "skill_id": "10.2.3.s3",
+          "title": "находить гипотенузу"
+        },
+        {
+          "skill_id": "10.2.3.s4",
+          "title": "решать практические геометрические задачи"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: применять теорему Пифагора; находить катет; находить гипотенузу; решать практические геометрические задачи.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: leg_as_hyp, no_sqrt, sum_not_squares, units.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Пифагоровы тройки (3-4-5, 5-12-13, 8-15-17, 7-24-25) и их кратные; площади через Герона только с целым результатом.",
+          "Для подобия — целые коэффициенты или простые дроби; отношение площадей $k^2$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.2.3.leg_as_hyp",
+          "description": "Применить $a^2 + b^2 = c^2$, приняв катет за гипотенузу."
+        },
+        {
+          "error_code": "10.2.3.no_sqrt",
+          "description": "Забыть извлечь корень."
+        },
+        {
+          "error_code": "10.2.3.sum_not_squares",
+          "description": "Складывать стороны вместо квадратов сторон."
+        },
+        {
+          "error_code": "10.2.3.units",
+          "description": "Ошибка при переводе единиц или в интерпретации ответа."
+        }
+      ],
+      "prerequisites": [
+        "10.2.2"
+      ],
+      "examples": [
+        {
+          "id": "E-10.2.3-01",
+          "difficulty": 1,
+          "skill_id": "10.2.3.s3",
+          "skill": "находить гипотенузу",
+          "statement": "Катеты прямоугольного треугольника равны $6$ и $8$. Найдите гипотенузу.",
+          "answer": "$10$",
+          "solution": "$c = \\sqrt{36 + 64} = 10$.",
+          "common_mistake": "Ответить $100$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.3-02",
+          "difficulty": 1,
+          "skill_id": "10.2.3.s2",
+          "skill": "находить катет",
+          "statement": "Гипотенуза $13$, один катет $5$. Найдите другой катет.",
+          "answer": "$12$",
+          "solution": "$\\sqrt{169 - 25} = 12$.",
+          "common_mistake": "Сложить квадраты.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.3-03",
+          "difficulty": 2,
+          "skill_id": "10.2.3.s1",
+          "skill": "применять теорему Пифагора",
+          "statement": "Является ли треугольник со сторонами $7$, $24$, $25$ прямоугольным?",
+          "answer": "да",
+          "solution": "$49 + 576 = 625 = 25^2$ — обратная теорема Пифагора.",
+          "common_mistake": "Проверять сумму сторон.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-10.2.3-04",
+          "difficulty": 2,
+          "skill_id": "10.2.3.s4",
+          "skill": "решать практические геометрические задачи",
+          "statement": "Лестница длиной $5$ м приставлена к стене так, что её нижний конец отстоит от стены на $3$ м. На какой высоте верхний конец?",
+          "answer": "$4$ м",
+          "solution": "$\\sqrt{25 - 9} = 4$.",
+          "common_mistake": "Взять $3$ за гипотенузу.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                3,
+                0
+              ],
+              "C": [
+                0,
+                4
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "B",
+                "to": "C",
+                "right": true
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "A",
+                  "B"
+                ],
+                "text": "3 м",
+                "side": -1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "B",
+                  "C"
+                ],
+                "text": "5 м",
+                "side": 1
+              }
+            ],
+            "show_labels": false
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.3-05",
+          "difficulty": 3,
+          "skill_id": "10.2.3.s4",
+          "skill": "решать практические геометрические задачи",
+          "statement": "В равнобедренном треугольнике боковая сторона $10$, основание $12$. Найдите высоту, проведённую к основанию.",
+          "answer": "$8$",
+          "solution": "Высота делит основание пополам: $\\sqrt{100 - 36} = 8$.",
+          "common_mistake": "Не разделить основание пополам.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.2.3-01",
+          "difficulty": 1,
+          "skill_id": "10.2.3.s3",
+          "skill": "находить гипотенузу",
+          "statement": "Катеты $9$ и $12$. Найдите гипотенузу.",
+          "answer": "$15$",
+          "solution": "$\\sqrt{81 + 144}$.",
+          "diagnostic": {
+            "isolates": "10.2.3.s3",
+            "distractors": [
+              {
+                "answer": "$225$",
+                "error_code": "10.2.3.no_sqrt",
+                "hint": "Вы нашли квадрат гипотенузы; извлеките корень."
+              },
+              {
+                "answer": "$21$",
+                "error_code": "10.2.3.sum_not_squares",
+                "hint": "Складываются квадраты катетов, а не сами катеты."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.3-02",
+          "difficulty": 1,
+          "skill_id": "10.2.3.s2",
+          "skill": "находить катет",
+          "statement": "Гипотенуза $17$, катет $8$. Найдите второй катет.",
+          "answer": "$15$",
+          "solution": "$\\sqrt{289 - 64}$.",
+          "diagnostic": {
+            "isolates": "10.2.3.s2",
+            "distractors": [
+              {
+                "answer": "$\\sqrt{353}$",
+                "error_code": "10.2.3.leg_as_hyp",
+                "hint": "Гипотенуза — наибольшая сторона; её квадрат надо вычитать, а не прибавлять."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.3-03",
+          "difficulty": 2,
+          "skill_id": "10.2.3.s1",
+          "skill": "применять теорему Пифагора",
+          "statement": "Является ли треугольник со сторонами $8$, $15$, $16$ прямоугольным?",
+          "answer": "нет",
+          "solution": "$64 + 225 = 289 \\ne 256$.",
+          "diagnostic": {
+            "isolates": "10.2.3.s1",
+            "distractors": [
+              {
+                "answer": "да",
+                "error_code": "10.2.3.sum_not_squares",
+                "hint": "Проверьте равенство квадратов: $8^2 + 15^2 = 289$, а $16^2 = 256$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-10.2.3-04",
+          "difficulty": 2,
+          "skill_id": "10.2.3.s4",
+          "skill": "решать практические геометрические задачи",
+          "statement": "Столб высотой $12$ м укреплён тросом, закреплённым на земле в $9$ м от основания. Найдите длину троса.",
+          "answer": "$15$ м",
+          "solution": "$\\sqrt{144 + 81}$.",
+          "diagnostic": {
+            "isolates": "10.2.3.s4",
+            "distractors": [
+              {
+                "answer": "$\\sqrt{63}$ м",
+                "error_code": "10.2.3.leg_as_hyp",
+                "hint": "Трос — гипотенуза, столб и расстояние по земле — катеты."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.3-05",
+          "difficulty": 3,
+          "skill_id": "10.2.3.s4",
+          "skill": "решать практические геометрические задачи",
+          "statement": "Диагональ прямоугольника равна $26$, одна из сторон $10$. Найдите площадь прямоугольника.",
+          "answer": "$240$",
+          "solution": "Вторая сторона $\\sqrt{676 - 100} = 24$; $S = 10 \\cdot 24$.",
+          "diagnostic": {
+            "isolates": "10.2.3.s4",
+            "distractors": [
+              {
+                "answer": "$260$",
+                "error_code": "10.2.3.units",
+                "hint": "Площадь — произведение сторон, а не стороны на диагональ."
+              },
+              {
+                "answer": "$24$",
+                "error_code": "10.2.3.units",
+                "hint": "$24$ — вторая сторона; нужна площадь."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "10.2.4",
+      "title": "Подобие треугольников",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.2.4.s1",
+          "title": "применять признаки подобия"
+        },
+        {
+          "skill_id": "10.2.4.s2",
+          "title": "составлять пропорции сторон"
+        },
+        {
+          "skill_id": "10.2.4.s3",
+          "title": "находить коэффициент подобия"
+        },
+        {
+          "skill_id": "10.2.4.s4",
+          "title": "работать с отношением площадей"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: применять признаки подобия; составлять пропорции сторон; находить коэффициент подобия; работать с отношением площадей.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: ratio_direction, area_k, criterion, k_inverse.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Пифагоровы тройки (3-4-5, 5-12-13, 8-15-17, 7-24-25) и их кратные; площади через Герона только с целым результатом.",
+          "Для подобия — целые коэффициенты или простые дроби; отношение площадей $k^2$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.2.4.ratio_direction",
+          "description": "Составить пропорцию с перепутанными сторонами."
+        },
+        {
+          "error_code": "10.2.4.area_k",
+          "description": "Считать отношение площадей равным $k$, а не $k^2$."
+        },
+        {
+          "error_code": "10.2.4.criterion",
+          "description": "Неверно назвать признак подобия."
+        },
+        {
+          "error_code": "10.2.4.k_inverse",
+          "description": "Взять коэффициент подобия обратным."
+        }
+      ],
+      "prerequisites": [
+        "10.2.3"
+      ],
+      "examples": [
+        {
+          "id": "E-10.2.4-01",
+          "difficulty": 1,
+          "skill_id": "10.2.4.s1",
+          "skill": "применять признаки подобия",
+          "statement": "В треугольниках $ABC$ и $DEF$: $\\angle A = \\angle D$, $\\angle B = \\angle E$. Подобны ли треугольники?",
+          "answer": "да, по двум углам",
+          "solution": "Первый признак подобия.",
+          "common_mistake": "Требовать равенства третьего угла.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-10.2.4-02",
+          "difficulty": 1,
+          "skill_id": "10.2.4.s3",
+          "skill": "находить коэффициент подобия",
+          "statement": "Стороны одного треугольника $3, 4, 5$, другого — $9, 12, 15$. Найдите коэффициент подобия.",
+          "answer": "$3$",
+          "solution": "$9 : 3 = 12 : 4 = 15 : 5 = 3$.",
+          "common_mistake": "Ответить $\\frac13$ без указания направления.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.4-03",
+          "difficulty": 2,
+          "skill_id": "10.2.4.s2",
+          "skill": "составлять пропорции сторон",
+          "statement": "$\\triangle ABC \\sim \\triangle KLM$, $AB = 4$, $BC = 6$, $KL = 10$. Найдите $LM$.",
+          "answer": "$15$",
+          "solution": "$\\dfrac{KL}{AB} = \\dfrac{LM}{BC}$: $LM = 6 \\cdot 2{,}5$.",
+          "common_mistake": "Записать $\\dfrac{4}{10} = \\dfrac{LM}{6}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.4-04",
+          "difficulty": 2,
+          "skill_id": "10.2.4.s4",
+          "skill": "работать с отношением площадей",
+          "statement": "Площади подобных треугольников относятся как $4 : 25$. Найдите отношение их сходственных сторон.",
+          "answer": "$2 : 5$",
+          "solution": "Отношение площадей равно $k^2$; $k = \\sqrt{4/25}$.",
+          "common_mistake": "Ответить $4 : 25$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-10.2.4-05",
+          "difficulty": 3,
+          "skill_id": "10.2.4.s2",
+          "skill": "составлять пропорции сторон",
+          "statement": "На рисунке $DE \\parallel AC$, $BD = 4$, $DA = 6$, $DE = 3$. Найдите $AC$.",
+          "answer": "$7{,}5$",
+          "solution": "$\\triangle BDE \\sim \\triangle BAC$, $k = \\dfrac{BA}{BD} = \\dfrac{10}{4}$; $AC = 3 \\cdot 2{,}5$.",
+          "common_mistake": "Взять $BA = 6$ вместо $10$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "B": [
+                3,
+                6
+              ],
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                9,
+                0
+              ],
+              "D": [
+                1.8,
+                3.6
+              ],
+              "E": [
+                5.4,
+                3.6
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "D",
+                "to": "E"
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "B",
+                  "D"
+                ],
+                "text": "4",
+                "side": -1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "D",
+                  "A"
+                ],
+                "text": "6",
+                "side": -1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "D",
+                  "E"
+                ],
+                "text": "3",
+                "side": 1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.2.4-01",
+          "difficulty": 1,
+          "skill_id": "10.2.4.s1",
+          "skill": "применять признаки подобия",
+          "statement": "У треугольников равны по два угла. Какой признак подобия применим?",
+          "answer": "по двум углам",
+          "solution": "Первый признак.",
+          "diagnostic": {
+            "isolates": "10.2.4.s1",
+            "distractors": [
+              {
+                "answer": "по трём сторонам",
+                "error_code": "10.2.4.criterion",
+                "hint": "Даны углы, а не стороны."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-10.2.4-02",
+          "difficulty": 1,
+          "skill_id": "10.2.4.s3",
+          "skill": "находить коэффициент подобия",
+          "statement": "Стороны треугольника $5, 7, 9$, подобного ему — $15, 21, 27$. Найдите коэффициент подобия второго к первому.",
+          "answer": "$3$",
+          "solution": "$15 : 5$.",
+          "diagnostic": {
+            "isolates": "10.2.4.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{1}{3}$",
+                "error_code": "10.2.4.k_inverse",
+                "hint": "Спрашивают отношение второго к первому: $15 : 5 = 3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.4-03",
+          "difficulty": 2,
+          "skill_id": "10.2.4.s2",
+          "skill": "составлять пропорции сторон",
+          "statement": "$\\triangle ABC \\sim \\triangle MNK$, $AB = 6$, $MN = 9$, $AC = 8$. Найдите $MK$.",
+          "answer": "$12$",
+          "solution": "$MK = 8 \\cdot \\dfrac{9}{6}$.",
+          "diagnostic": {
+            "isolates": "10.2.4.s2",
+            "distractors": [
+              {
+                "answer": "$5\\dfrac{1}{3}$",
+                "error_code": "10.2.4.ratio_direction",
+                "hint": "Второй треугольник больше ($9 > 6$), значит и $MK > AC$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.4-04",
+          "difficulty": 2,
+          "skill_id": "10.2.4.s4",
+          "skill": "работать с отношением площадей",
+          "statement": "Сходственные стороны подобных треугольников равны $3$ и $6$. Площадь меньшего $10$. Найдите площадь большего.",
+          "answer": "$40$",
+          "solution": "$k = 2$, площади относятся как $k^2 = 4$.",
+          "diagnostic": {
+            "isolates": "10.2.4.s4",
+            "distractors": [
+              {
+                "answer": "$20$",
+                "error_code": "10.2.4.area_k",
+                "hint": "Площади относятся как квадрат коэффициента подобия."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.4-05",
+          "difficulty": 3,
+          "skill_id": "10.2.4.s2",
+          "skill": "составлять пропорции сторон",
+          "statement": "На рисунке $AB \\parallel CD$, отрезки $AD$ и $BC$ пересекаются в точке $O$, $AO = 6$, $OD = 9$, $BO = 4$. Найдите $OC$.",
+          "answer": "$6$",
+          "solution": "$\\triangle AOB \\sim \\triangle DOC$ (накрест лежащие углы, вертикальные); $\\dfrac{AO}{OD} = \\dfrac{BO}{OC}$.",
+          "diagnostic": {
+            "isolates": "10.2.4.s2",
+            "distractors": [
+              {
+                "answer": "$2\\dfrac{2}{3}$",
+                "error_code": "10.2.4.ratio_direction",
+                "hint": "$OD > AO$, значит $OC > BO$: $OC = 4 \\cdot \\dfrac{9}{6}$."
+              },
+              {
+                "answer": "$7$",
+                "error_code": "10.2.4.criterion",
+                "hint": "Отрезки не равны — используйте подобие, а не «$OD - AO + BO$»."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                -4,
+                2
+              ],
+              "B": [
+                -1,
+                2
+              ],
+              "D": [
+                6,
+                -3
+              ],
+              "C": [
+                1.5,
+                -3
+              ],
+              "O": [
+                0,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "C"
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "A",
+                  "O"
+                ],
+                "text": "6",
+                "side": -1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "O",
+                  "D"
+                ],
+                "text": "9",
+                "side": -1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "B",
+                  "O"
+                ],
+                "text": "4",
+                "side": 1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "10.2.5",
+      "title": "Площадь треугольника",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.2.5.s1",
+          "title": "использовать формулу через основание и высоту"
+        },
+        {
+          "skill_id": "10.2.5.s2",
+          "title": "находить неизвестный элемент"
+        },
+        {
+          "skill_id": "10.2.5.s3",
+          "title": "работать с прямоугольным треугольником"
+        },
+        {
+          "skill_id": "10.2.5.s4",
+          "title": "сравнивать площади"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать формулу через основание и высоту; находить неизвестный элемент; работать с прямоугольным треугольником; сравнивать площади.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: no_half, wrong_height, inverse, right_legs.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Пифагоровы тройки (3-4-5, 5-12-13, 8-15-17, 7-24-25) и их кратные; площади через Герона только с целым результатом.",
+          "Для подобия — целые коэффициенты или простые дроби; отношение площадей $k^2$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.2.5.no_half",
+          "description": "Забыть множитель $\\frac12$ в формуле площади."
+        },
+        {
+          "error_code": "10.2.5.wrong_height",
+          "description": "Взять боковую сторону вместо высоты."
+        },
+        {
+          "error_code": "10.2.5.inverse",
+          "description": "При нахождении элемента по площади умножить вместо деления."
+        },
+        {
+          "error_code": "10.2.5.right_legs",
+          "description": "В прямоугольном треугольнике использовать гипотенузу как катет."
+        }
+      ],
+      "prerequisites": [
+        "10.2.4"
+      ],
+      "examples": [
+        {
+          "id": "E-10.2.5-01",
+          "difficulty": 1,
+          "skill_id": "10.2.5.s1",
+          "skill": "использовать формулу через основание и высоту",
+          "statement": "Основание треугольника $12$, высота к нему $5$. Найдите площадь.",
+          "answer": "$30$",
+          "solution": "$S = \\dfrac12 \\cdot 12 \\cdot 5$.",
+          "common_mistake": "Получить $60$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.5-02",
+          "difficulty": 1,
+          "skill_id": "10.2.5.s3",
+          "skill": "работать с прямоугольным треугольником",
+          "statement": "Катеты прямоугольного треугольника $7$ и $10$. Найдите площадь.",
+          "answer": "$35$",
+          "solution": "$S = \\dfrac12 ab$.",
+          "common_mistake": "Умножить катет на гипотенузу.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.5-03",
+          "difficulty": 2,
+          "skill_id": "10.2.5.s2",
+          "skill": "находить неизвестный элемент",
+          "statement": "Площадь треугольника $48$, основание $16$. Найдите высоту, проведённую к основанию.",
+          "answer": "$6$",
+          "solution": "$h = \\dfrac{2S}{a} = \\dfrac{96}{16}$.",
+          "common_mistake": "Разделить $48$ на $16$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.5-04",
+          "difficulty": 2,
+          "skill_id": "10.2.5.s4",
+          "skill": "сравнивать площади",
+          "statement": "На рисунке $BD$ — медиана треугольника $ABC$. Площадь $\\triangle ABD$ равна $14$. Найдите площадь $\\triangle ABC$.",
+          "answer": "$28$",
+          "solution": "Медиана делит треугольник на два равновеликих.",
+          "common_mistake": "Считать площади частей разными.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                8,
+                0
+              ],
+              "B": [
+                2.5,
+                4
+              ],
+              "D": [
+                4,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "D"
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "A",
+                  "D"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "D",
+                  "C"
+                ],
+                "count": 1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.2.5-05",
+          "difficulty": 3,
+          "skill_id": "10.2.5.s2",
+          "skill": "находить неизвестный элемент",
+          "statement": "Стороны прямоугольного треугольника $5$, $12$, $13$. Найдите высоту, проведённую к гипотенузе.",
+          "answer": "$\\dfrac{60}{13}$",
+          "solution": "$S = 30$; $h = \\dfrac{2S}{13}$.",
+          "common_mistake": "Использовать $5$ или $12$ как высоту к гипотенузе.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.2.5-01",
+          "difficulty": 1,
+          "skill_id": "10.2.5.s1",
+          "skill": "использовать формулу через основание и высоту",
+          "statement": "Сторона треугольника $9$, высота к ней $8$. Найдите площадь.",
+          "answer": "$36$",
+          "solution": "$\\dfrac12 \\cdot 72$.",
+          "diagnostic": {
+            "isolates": "10.2.5.s1",
+            "distractors": [
+              {
+                "answer": "$72$",
+                "error_code": "10.2.5.no_half",
+                "hint": "Площадь треугольника — половина произведения основания на высоту."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.5-02",
+          "difficulty": 1,
+          "skill_id": "10.2.5.s3",
+          "skill": "работать с прямоугольным треугольником",
+          "statement": "Катеты $6$ и $2{,}5$. Найдите площадь.",
+          "answer": "$7{,}5$",
+          "solution": "$\\dfrac12 \\cdot 6 \\cdot 2{,}5$.",
+          "diagnostic": {
+            "isolates": "10.2.5.s3",
+            "distractors": [
+              {
+                "answer": "$15$",
+                "error_code": "10.2.5.no_half",
+                "hint": "Не забудьте $\\frac12$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.5-03",
+          "difficulty": 2,
+          "skill_id": "10.2.5.s2",
+          "skill": "находить неизвестный элемент",
+          "statement": "Площадь треугольника $27$, высота $6$. Найдите основание.",
+          "answer": "$9$",
+          "solution": "$a = 2S : h = 54 : 6$.",
+          "diagnostic": {
+            "isolates": "10.2.5.s2",
+            "distractors": [
+              {
+                "answer": "$4{,}5$",
+                "error_code": "10.2.5.inverse",
+                "hint": "$S = \\frac12 ah$, значит $a = 2S : h$, а не $S : h$."
+              },
+              {
+                "answer": "$162$",
+                "error_code": "10.2.5.inverse",
+                "hint": "Нужно делить, а не умножать."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.5-04",
+          "difficulty": 2,
+          "skill_id": "10.2.5.s4",
+          "skill": "сравнивать площади",
+          "statement": "На рисунке $AD = 2$, $DC = 6$, $S_{ABD} = 5$. Найдите площадь $\\triangle ABC$.",
+          "answer": "$20$",
+          "solution": "Треугольники $ABD$ и $ABC$ имеют общую высоту из $B$; $S_{ABC} : S_{ABD} = AC : AD = 8 : 2$.",
+          "diagnostic": {
+            "isolates": "10.2.5.s4",
+            "distractors": [
+              {
+                "answer": "$15$",
+                "error_code": "10.2.5.wrong_height",
+                "hint": "$S_{ABC} = S_{ABD} \\cdot \\dfrac{AC}{AD}$, а $AC = 8$."
+              },
+              {
+                "answer": "$10$",
+                "error_code": "10.2.5.wrong_height",
+                "hint": "Медианы здесь нет: $AD \\ne DC$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "C": [
+                8,
+                0
+              ],
+              "B": [
+                3,
+                4
+              ],
+              "D": [
+                2,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "D"
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "A",
+                  "D"
+                ],
+                "text": "2",
+                "side": -1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "D",
+                  "C"
+                ],
+                "text": "6",
+                "side": -1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.2.5-05",
+          "difficulty": 3,
+          "skill_id": "10.2.5.s3",
+          "skill": "работать с прямоугольным треугольником",
+          "statement": "Гипотенуза прямоугольного треугольника $10$, один катет $6$. Найдите высоту, проведённую к гипотенузе.",
+          "answer": "$4{,}8$",
+          "solution": "Второй катет $8$, $S = 24$; $h = 48 : 10$.",
+          "diagnostic": {
+            "isolates": "10.2.5.s3",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "10.2.5.right_legs",
+                "hint": "Высота к гипотенузе — не половина катета; найдите её через площадь."
+              },
+              {
+                "answer": "$8$",
+                "error_code": "10.2.5.wrong_height",
+                "hint": "$8$ — второй катет, а не высота к гипотенузе."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}
