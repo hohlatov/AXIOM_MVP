@@ -29,7 +29,7 @@ class AITutorService:
     def _load_topics(self) -> list[dict[str, Any]]:
         manifest = json.loads((self.kb_dir / "manifest.json").read_text(encoding="utf-8"))
         available = {
-            unicodedata.normalize("NFC", str(path.relative_to(self.kb_dir))): path
+            unicodedata.normalize("NFC", path.relative_to(self.kb_dir).as_posix()): path
             for path in self.kb_dir.rglob("*.json")
         }
         return [

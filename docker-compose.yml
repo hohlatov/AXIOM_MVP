@@ -32,6 +32,8 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+    environment:
+      AI_SERVICE_URL: http://ai:8100
     depends_on:
       db:
         condition: service_healthy
@@ -46,10 +48,19 @@ services:
     # падал после первой же новой миграции (найдено 18.09.2026 на миграциях W0).
     command: sh -c "alembic upgrade head && python -m app.seed_tasks && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
 
-  # Заглушка. Здесь будет сервис Валентины (RAG-ассистент + диагностика),
-  # контракт см. в docs/ai-service-contract.md. Пока backend читает
-  # AI_SERVICE_URL из .env и обращается к любому адресу, который сюда впишем —
-  # реальный контейнер подключим, когда сервис будет готов.
+  # Сервис Валентины (RAG-репетитор, теория, подсказки, генерация заданий).
+  # План и контракт — docs/architecture/ai-integration.md. Наружу не публикуется:
+  # порт привязан к localhost для отладки, backend ходит по внутренней сети.
+  # Без OPENAI_API_KEY AI-эндпоинты отвечают 503; AXIOM_MOCK_LLM=1 включает демо-режим.
+  ai:
+    build: ./axiom-ai
+    restart: unless-stopped
+    environment:
+      AXIOM_MOCK_LLM: ${AXIOM_MOCK_LLM:-1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+    ports:
+      - "127.0.0.1:8100:8100"
 
   frontend:
     build:

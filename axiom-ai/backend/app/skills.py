@@ -35,7 +35,7 @@ class SkillsService:
 
     def _load_topics(self) -> list[dict[str, Any]]:
         manifest = json.loads((self.kb_dir / "manifest.json").read_text(encoding="utf-8"))
-        available = {unicodedata.normalize("NFC", str(p.relative_to(self.kb_dir))): p for p in self.kb_dir.rglob("*.json")}
+        available = {unicodedata.normalize("NFC", p.relative_to(self.kb_dir).as_posix()): p for p in self.kb_dir.rglob("*.json")}
         topics = []
         for relative in manifest["topic_files"]:
             path = available[unicodedata.normalize("NFC", relative)]
