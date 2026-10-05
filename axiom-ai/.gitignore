@@ -1,0 +1,5 @@
+# Артефакты индекса RAG: собираются при сборке образа, в git не нужны
+backend/data/rag/pedagogy_embeddings.npy
+backend/data/rag/pedagogy_index.json
+__pycache__/
+.pytest_cache/

@@ -1,7 +1,0 @@
-{
-  "model": "intfloat/multilingual-e5-base",
-  "dimensions": 768,
-  "card_count": 18,
-  "source_hash": "f339ea05e8796c242405d742b28e4ed178991073a87f133b1c172aad0718016f",
-  "metric": "cosine"
-}
