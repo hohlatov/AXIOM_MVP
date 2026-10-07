@@ -61,6 +61,7 @@ services:
       AXIOM_MOCK_LLM: ${AXIOM_MOCK_LLM:-1}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      AXIOM_LLM_MODEL: ${AXIOM_LLM_MODEL:-}
     ports:
       - "127.0.0.1:8100:8100"
 

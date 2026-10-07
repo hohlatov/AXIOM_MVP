@@ -26,3 +26,7 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Стенд для коллег (deploy/share): секреты и состояние туннеля
+deploy/share/.env.share
+deploy/share/.state/
