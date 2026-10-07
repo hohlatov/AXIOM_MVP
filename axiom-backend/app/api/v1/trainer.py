@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.auth import get_current_user
 from app.api.v1.progress import AttemptProgress, record_attempt_progress, state_of, topic_stats, xp_total
 from app.core import progress as rules
+from app.content.kb_import import visible_clause
 from app.core.answer_check import answers_match
 from app.core.subjects import require_enabled
 from app.db.session import get_db
@@ -60,7 +61,7 @@ async def _update_knowledge_state(
 
 async def _pick_topic(db: AsyncSession, user: User, subject: str) -> str | None:
     all_topics = (
-        await db.scalars(select(TrainerTask.topic).where(TrainerTask.subject == subject).distinct())
+        await db.scalars(select(TrainerTask.topic).where(TrainerTask.subject == subject, visible_clause()).distinct())
     ).all()
     if not all_topics:
         return None
@@ -105,7 +106,7 @@ async def next_task(
     ).all()
 
     candidates = (
-        await db.scalars(select(TrainerTask).where(TrainerTask.subject == subject, TrainerTask.topic == topic))
+        await db.scalars(select(TrainerTask).where(TrainerTask.subject == subject, TrainerTask.topic == topic, visible_clause()))
     ).all()
     unsolved = [t for t in candidates if t.id not in solved_ids]
     task = random.choice(unsolved) if unsolved else random.choice(candidates)
@@ -179,7 +180,7 @@ async def skill_map(
     UI мог честно показать «не начато», а не молчать о существовании темы."""
     require_enabled(subject)
     all_topics = (
-        await db.scalars(select(TrainerTask.topic).where(TrainerTask.subject == subject).distinct())
+        await db.scalars(select(TrainerTask.topic).where(TrainerTask.subject == subject, visible_clause()).distinct())
     ).all()
 
     states = (

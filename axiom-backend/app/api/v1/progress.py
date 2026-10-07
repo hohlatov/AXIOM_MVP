@@ -16,6 +16,7 @@ from sqlalchemy import case, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
+from app.content.kb_import import visible_clause
 from app.core import progress as rules
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
@@ -229,7 +230,8 @@ async def pick_analog_task(db: AsyncSession, user: User, task: TrainerTask) -> T
     candidates = (
         await db.scalars(
             select(TrainerTask).where(
-                TrainerTask.subject == task.subject, TrainerTask.topic == task.topic, TrainerTask.id != task.id
+                TrainerTask.subject == task.subject, TrainerTask.topic == task.topic, TrainerTask.id != task.id,
+                visible_clause(),
             )
         )
     ).all()

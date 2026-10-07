@@ -17,6 +17,8 @@ import asyncio
 from sqlalchemy import select
 
 from app.content.generators import GENERATORS, generate_pool
+from app.content.kb_import import import_kb
+from app.core.config import settings
 from app.db.session import AsyncSessionLocal
 from app.models.trainer import TrainerTask
 
@@ -259,6 +261,9 @@ async def seed():
             added += 1
         await db.commit()
         print(f"Добавлено новых заданий: {added} (пропущено уже существующих: {len(ALL_TASKS) - added})")
+        if settings.kb_tasks_enabled:
+            stats = await import_kb(db)
+            print(f"Задания базы знаний: добавлено {stats['added']}, обновлено {stats['updated']}, без изменений {stats['unchanged']}")
 
 
 if __name__ == "__main__":

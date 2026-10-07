@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     # решение 4); русский язык включается добавлением в список и появлением контента.
     enabled_subjects: str = "math"  # через запятую: "math" или "math,russian"
 
+    # Задания из базы знаний Валентины (app/content/kb_tasks.json). Закрытое тестирование — включено;
+    # перед открытым запуском нужны лицензия на материалы и ревью методиста (ai-integration.md, раздел 11).
+    kb_tasks_enabled: bool = True
+
     # AI service (Valentina)
     ai_service_url: str = "http://localhost:8100"
     ai_service_timeout_seconds: int = 20

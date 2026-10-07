@@ -26,6 +26,7 @@ from app.api.v1.auth import get_current_user
 from app.api.v1.progress import xp_total
 from app.api.v1.rhythm import compute_rhythm, local_now
 from app.api.v1.trainer import record_answer
+from app.content.kb_import import visible_clause
 from app.core import lesson as L
 from app.core import path as P
 from app.core import progress as progress_rules
@@ -111,7 +112,7 @@ async def pick_task(db: AsyncSession, user: User, subject: str, topic: str, diff
     ошибки ученика (исправить ошибку можно только другим заданием). Сначала — ни
     разу не решавшиеся; если нужной сложности нет — ближайшая."""
     tasks = (await db.scalars(
-        select(TrainerTask).where(TrainerTask.subject == subject, TrainerTask.topic == topic)
+        select(TrainerTask).where(TrainerTask.subject == subject, TrainerTask.topic == topic, visible_clause())
     )).all()
     unfixed = {str(t) for t in (await db.scalars(
         select(Mistake.task_id).where(Mistake.user_id == user.id, Mistake.status != "fixed")
