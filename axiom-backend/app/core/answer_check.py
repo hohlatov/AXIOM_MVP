@@ -1,23 +1,101 @@
-import re
+"""
+Сравнение ответа ученика с эталоном.
 
-_FRACTION = re.compile(r"(-?\d+(?:\.\d+)?)/(\d+(?:\.\d+)?)")
+Приводит обе записи к канонической форме и сравнивает строки. Понимает то, что ученики
+реально пишут и что лежит в базе знаний (LaTeX): `2,5` = `2.5` = `5/2` = `$2{,}5$`,
+`$\\dfrac{5}{3}$` = `5/3`, `21 420 руб.` = `21420`, `на 15%` = `15`, множества без учёта порядка
+(`3; 4` = `4, 3`), интервалы и точки с учётом порядка и скобок (`(-3; 4]` ≠ `(-3; 4)`),
+`(-∞; 2]` = `(-inf, 2]`, объединения (`∪`, «и»).
+
+Осознанные ограничения: выражения (`2x+1`), текст и доказательства сравниваются как строки
+без пробелов и регистра; `2,3` — это десятичная дробь 2.3, а не два числа (как и раньше).
+"""
+import re
+from fractions import Fraction
+
+# Единицы, которые можно приписать к числу, не меняя ответа. Список закрытый: `2x` не должно
+# превращаться в `2`.
+_UNITS = ("руб", "р", "г", "кг", "т", "мм", "см", "дм", "км", "м", "л", "мл", "ч", "мин", "сек", "с",
+          "дней", "день", "дня", "шт", "км/ч", "м/с", "%", "м2", "м²", "см2", "см²")
+_UNIT_TAIL = re.compile(r"([-+]?\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?)(?:" + "|".join(
+    re.escape(u) for u in sorted(_UNITS, key=len, reverse=True)) + r")\.?")
+_NUMBER = re.compile(r"([-+]?\d+(?:\.\d+)?)(?:/(\d+(?:\.\d+)?))?")
+_FRAC_TEX = re.compile(r"\\[dt]?frac\{\s*([^{}]+?)\s*\}\{\s*([^{}]+?)\s*\}")
+_GROUP = re.compile(r"[(\[][^()\[\]]*[)\]]")
+_VAR_PREFIX = re.compile(r"^[a-zа-я]\s*=\s*")
+_SET_SPLIT = re.compile(r";|,\s|\s+и\s+|\s+или\s+")
+
+_LATEX_SPACES = (r"\left", r"\right", r"\,", r"\;", r"\!", r"\ ", "~")
+
+
+def _clean(raw: str) -> str:
+    s = raw.strip().lower()
+    for dash in ("\u2212", "\u2013", "\u2014"):
+        s = s.replace(dash, "-")
+    s = s.replace("$", "")
+    s = _FRAC_TEX.sub(lambda m: f"{m.group(1)}/{m.group(2)}", s)
+    s = s.replace("{,}", ".")
+    for tex in _LATEX_SPACES:
+        s = s.replace(tex, " ")
+    s = (s.replace("\\%", "%").replace("\\cdot", "*").replace("\\infty", "inf")
+         .replace("\u221e", "inf").replace("\\cup", "\u222a"))
+    s = re.sub(r"\s+", " ", s).strip()
+    return re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", s)  # «21 420» → «21420»
+
+
+def _fraction(token: str) -> Fraction | None:
+    m = _NUMBER.fullmatch(token)
+    if not m:
+        return None
+    value = Fraction(m.group(1))
+    if m.group(2) is not None:
+        denominator = Fraction(m.group(2))
+        if denominator == 0:
+            return None
+        value /= denominator
+    return value
+
+
+def _token(raw: str) -> tuple[int, Fraction | str]:
+    """Одно значение → (0, число) или (1, текст); ключ для сортировки множеств."""
+    t = _VAR_PREFIX.sub("", raw.strip())
+    t = re.sub(r"^на\s+", "", t)
+    t = re.sub(r"(?<=\d),(?=\d)", ".", t)  # десятичная запятая
+    compact = t.replace(" ", "")
+    if compact in ("inf", "+inf"):
+        return 1, "inf"
+    if compact == "-inf":
+        return 1, "-inf"
+    unit = _UNIT_TAIL.fullmatch(compact)
+    number = _fraction(unit.group(1) if unit else compact)
+    if number is not None:
+        return 0, number
+    return 1, compact
+
+
+def _show(token: tuple[int, Fraction | str]) -> str:
+    return str(token[1])
+
+
+def _group(text: str) -> str | None:
+    """«(-3; 4]» → «(-3;4]». Разделитель внутри — «;»; без него — запятая («(2,3)» — точка)."""
+    opening, inner, closing = text[0], text[1:-1], text[-1]
+    parts = re.split(r";", inner) if ";" in inner else re.split(r",\s*", inner)
+    return opening + ";".join(_show(_token(p)) for p in parts) + closing
 
 
 def normalize_answer(raw: str) -> str:
-    """Приводит ответ к сравнимому виду: убирает пробелы, унифицирует
-    десятичный разделитель (запятая -> точка), приводит к нижнему регистру.
-    Для чисел вида '2.50' и '2.5' считает их равными."""
-    value = raw.strip().lower().replace(",", ".").replace(" ", "")
-    fraction = _FRACTION.fullmatch(value)
-    if fraction and float(fraction.group(2)) != 0:
-        # 1/2 и 0,5 — один и тот же ответ, это не ошибка ученика
-        return "%g" % (float(fraction.group(1)) / float(fraction.group(2)))
-    try:
-        num = float(value)
-        # избавляемся от лишних нулей: 2.50 -> 2.5, 3.0 -> 3
-        return ("%g" % num)
-    except ValueError:
-        return value
+    """Каноническая форма ответа — то, что сравнивается в answers_match."""
+    s = _clean(raw)
+    if s[:1] in ("(", "["):
+        groups = _GROUP.findall(s)
+        rest = _GROUP.sub("", s)
+        if groups and not re.sub(r"[\s;,\u222a]|и|или", "", rest):
+            return "\u222a".join(sorted(_group(g) for g in groups))
+    parts = [p for p in _SET_SPLIT.split(s) if p.strip()]
+    if len(parts) > 1:
+        return ";".join(_show(t) for t in sorted(_token(p) for p in parts))
+    return _show(_token(s)) if parts else ""
 
 
 def answers_match(submitted: str, correct: str) -> bool:
