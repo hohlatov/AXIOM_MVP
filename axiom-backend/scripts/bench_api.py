@@ -62,6 +62,8 @@ def percentile(sorted_values: list[float], p: float) -> float:
 class Recorder:
     def __init__(self) -> None:
         self.samples: dict[str, list[tuple[float, int]]] = defaultdict(list)
+        self.counters: dict[str, int] = defaultdict(int)   # ai_used, visual_spec — для чата
+        self.lengths: list[int] = []                       # длины ответов, символов
 
     def add(self, label: str, seconds: float, status: int) -> None:
         self.samples[label].append((seconds, status))
@@ -74,6 +76,9 @@ class Recorder:
             out[label] = {
                 "n": len(rows), "p50_ms": round(percentile(times, 0.50) * 1000), "p95_ms": round(percentile(times, 0.95) * 1000),
                 "p99_ms": round(percentile(times, 0.99) * 1000), "max_ms": round(times[-1] * 1000),
+                "min_ms": round(times[0] * 1000), "mean_ms": round(sum(times) / len(times) * 1000),
+                "over_5s_pct": round(100 * sum(1 for t in times if t > 5) / len(times), 1),
+                "raw_ms": [round(t * 1000) for t in times],
                 "error_rate_pct": round(100 * errors / len(rows), 2),
             }
         return out
@@ -81,9 +86,9 @@ class Recorder:
 
 def print_table(title: str, report: dict[str, dict]) -> None:
     print(f"\n{title}")
-    print(f"{'запрос':34}{'n':>6}{'p50':>8}{'p95':>8}{'p99':>8}{'max':>8}{'err%':>7}")
+    print(f"{'запрос':34}{'n':>6}{'min':>8}{'p50':>8}{'mean':>8}{'p95':>8}{'p99':>8}{'max':>8}{'err%':>7}")
     for label, r in report.items():
-        print(f"{label:34}{r['n']:>6}{r['p50_ms']:>8}{r['p95_ms']:>8}{r['p99_ms']:>8}{r['max_ms']:>8}{r['error_rate_pct']:>7}")
+        print(f"{label:34}{r['n']:>6}{r['min_ms']:>8}{r['p50_ms']:>8}{r['mean_ms']:>8}{r['p95_ms']:>8}{r['p99_ms']:>8}{r['max_ms']:>8}{r['error_rate_pct']:>7}")
 
 
 async def timed(client, rec: Recorder, label: str, method: str, url: str, **kw):
@@ -174,22 +179,41 @@ async def lesson_user(client, rec: Recorder, token: str, think: float = 0.0) -> 
         step = r.json()
 
 
-async def chat_user(client, rec: Recorder, token: str, msgs: int) -> None:
+QUESTIONS = [
+    "Как решать линейные уравнения? Объясни коротко.",
+    "Найди 35% от 180 и объясни, как считать проценты.",
+    "Реши систему x + y = 10, x - y = 2.",
+    "Как решить неравенство 2x + 9 <= 1? Запиши ответ интервалом.",
+    "Найди разность арифметической прогрессии 12, 9, 6 и сумму первых 5 членов.",
+    "Реши квадратное уравнение x^2 - 5x + 6 = 0.",
+    "Нарисуй график функции y = x^2 - 4 и найди нули.",
+    "Какова вероятность выбрать число, кратное 3, среди чисел от 1 до 12?",
+    "Объясни, чем отличается функция y = 2x + 1 от y = -x + 3 на графике.",
+    "Почему при делении неравенства на отрицательное число знак меняется?",
+]
+
+
+async def chat_user(client, rec: Recorder, token: str, msgs: int, fresh: bool = False, offset: int = 0) -> None:
+    """msgs сообщений от одного ученика. fresh — каждое в новой сессии (история не растёт, замеряется «чистый» ответ)."""
     h = {"Authorization": f"Bearer {token}"}
     session_id = None
     for i in range(msgs):
-        body = {"message": f"Как решать линейные уравнения? Вопрос {i}"}
-        body.update({"session_id": session_id} if session_id else {"subject": "math"})
+        body = {"message": QUESTIONS[(offset + i) % len(QUESTIONS)]}
+        body.update({"session_id": session_id} if (session_id and not fresh) else {"subject": "math"})
         r = await timed(client, rec, "POST /assistant/chat", "POST", "/api/v1/assistant/chat", headers=h, json=body)
         if r is not None and r.status_code == 200:
-            session_id = r.json()["session_id"]
+            data = r.json()
+            session_id = data["session_id"]
+            rec.counters["ai_used=true" if data.get("ai_used") else "ai_used=false"] += 1
+            rec.counters["visual_spec"] += 1 if data.get("visual_spec") else 0
+            rec.lengths.append(len(data.get("answer", "")))
 
 
-async def direct_ai_user(client, rec: Recorder, url: str, token: str | None, msgs: int) -> None:
+async def direct_ai_user(client, rec: Recorder, url: str, token: str | None, msgs: int, offset: int = 0) -> None:
     h = {"X-Service-Token": token} if token else {}
     for i in range(msgs):
         await timed(client, rec, "POST axiom-ai /ai-tutor/chat (напрямую)", "POST", f"{url}/api/ai-tutor/chat", headers=h,
-                    json={"message": f"Как решать линейные уравнения? Вопрос {i}", "history": [], "subtopic_id": "3.1.1"})
+                    json={"message": QUESTIONS[(offset + i) % len(QUESTIONS)], "history": []})
 
 
 # --- запуск -------------------------------------------------------------------------------------
@@ -199,14 +223,26 @@ async def run(args) -> int:
     import httpx
 
     tag = uuid.uuid4().hex[:6]
-    users = await create_users(args.users + 1, args.history, tag)  # +1 — прогрев
+    if args.tokens:   # готовые токены (стенд с недоступной с хоста БД): пользователей не создаём и не удаляем
+        tokens = json.loads(Path(args.tokens).read_text(encoding="utf-8"))
+        if len(tokens) < args.users + 1:
+            raise SystemExit(f"В {args.tokens} токенов {len(tokens)}, нужно {args.users + 1} (ученики + один на прогрев).")
+        users = [(None, t) for t in tokens[: args.users + 1]]
+    else:
+        users = await create_users(args.users + 1, args.history, tag)  # +1 — прогрев
     warm, users = users[0], users[1:]
     try:
         limits = httpx.Limits(max_connections=max(args.users * 2, 20))
         async with httpx.AsyncClient(base_url=args.api, timeout=args.timeout, trust_env=False, limits=limits) as client:
-            scenario = (lambda rec, t: lesson_user(client, rec, t, args.think)) if args.cmd == "lesson" \
-                else (lambda rec, t: chat_user(client, rec, t, args.msgs))
-            await scenario(Recorder(), warm[1])  # прогрев: импорты, пул соединений, кэши — не учитывается
+            scenario = (lambda rec, t, i: lesson_user(client, rec, t, args.think)) if args.cmd == "lesson"                 else (lambda rec, t, i: chat_user(client, rec, t, args.msgs, args.fresh, offset=i))
+            # прогрев: импорты, пул соединений, кэши (в чате — ещё и первая загрузка модели эмбеддингов).
+            # В основную статистику не входит, но для чата печатается отдельно: это «холодный» первый запрос.
+            cold = Recorder()
+            if args.cmd == "chat":
+                await chat_user(client, cold, warm[1], 1, True)
+                print_table("холодный первый запрос (не входит в статистику ниже)", cold.report())
+            else:
+                await scenario(cold, warm[1], 0)
 
             rec = Recorder()
             started = time.perf_counter()
@@ -214,26 +250,29 @@ async def run(args) -> int:
             async def staggered(i: int, token: str) -> None:
                 if args.ramp:
                     await asyncio.sleep(args.ramp * i / max(len(users), 1))  # ученики приходят постепенно, а не в одну миллисекунду
-                await scenario(rec, token)
+                await scenario(rec, token, i)
 
             await asyncio.gather(*(staggered(i, token) for i, (_, token) in enumerate(users)))
             wall = time.perf_counter() - started
             title = (f"{args.cmd}: учеников одновременно={args.users}, история попыток={args.history}, "
                      f"пауза на размышление={args.think} с, вход за {args.ramp} с, wall={wall:.1f} с")
             print_table(title, rec.report())
-            result = {"scenario": args.cmd, "users": args.users, "history": args.history, "think_s": args.think, "ramp_s": args.ramp, "wall_s": round(wall, 1),
+            if rec.counters:
+                mean_len = round(sum(rec.lengths) / len(rec.lengths)) if rec.lengths else 0
+                print(f"ответы: {dict(rec.counters)}; средняя длина ответа {mean_len} символов")
+            result = {"counters": dict(rec.counters), "scenario": args.cmd, "users": args.users, "history": args.history, "think_s": args.think, "ramp_s": args.ramp, "wall_s": round(wall, 1),
                       "env": {"platform": platform.platform(), "cpus": os.cpu_count()}, "report": rec.report()}
 
             if args.cmd == "chat" and args.direct_ai:
                 base = Recorder()
-                await asyncio.gather(*(direct_ai_user(client, base, args.direct_ai, args.ai_token, args.msgs)
-                                       for _ in users))
+                await asyncio.gather(*(direct_ai_user(client, base, args.direct_ai, args.ai_token, args.msgs, i)
+                                       for i, _ in enumerate(users)))
                 print_table("baseline: тот же чат напрямую в axiom-ai (без нашего backend)", base.report())
                 result["baseline_direct_ai"] = base.report()
         if args.out:
             Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     finally:
-        if not args.keep:
+        if not args.keep and not args.tokens:   # с готовыми токенами пользователей в хостовой БД мы не создавали
             await delete_users(tag)
     return 0
 
@@ -251,11 +290,14 @@ def main() -> int:
     ap.add_argument("--ai-token", default=os.environ.get("AXIOM_SERVICE_TOKEN"))
     ap.add_argument("--db-url", default=DEFAULT_DB)
     ap.add_argument("--timeout", type=float, default=60)
+    ap.add_argument("--tokens", default="", help="JSON-список готовых токенов (scripts/mint_bench_tokens.py) вместо создания пользователей в БД")
+    ap.add_argument("--fresh", action="store_true", help="chat: каждое сообщение в новой сессии (история не растёт)")
     ap.add_argument("--keep", action="store_true", help="не удалять созданных пользователей")
     ap.add_argument("--out", default="", help="сохранить результат в JSON")
     args = ap.parse_args()
-    _assert_local(args.db_url)
-    _bootstrap_env(args.db_url)
+    if not args.tokens:
+        _assert_local(args.db_url)
+        _bootstrap_env(args.db_url)
     return asyncio.run(run(args))
 
 
