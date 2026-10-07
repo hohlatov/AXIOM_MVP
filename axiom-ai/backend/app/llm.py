@@ -24,6 +24,9 @@ import os
 from typing import Any
 
 
+DEFAULT_BASE_URL = "https://api.openai.com/v1"
+
+
 class LLMError(RuntimeError):
     pass
 
@@ -39,9 +42,12 @@ def has_key() -> bool:
 def _make_client():
     from openai import OpenAI
 
+    # Адрес задаём явно: если передать None, библиотека сама читает OPENAI_BASE_URL, а пустая строка
+    # (так её отдаёт compose, когда переменная не задана) для неё — «адрес есть», и все запросы уходят в никуда
+    # («Connection error»).
     return OpenAI(
         api_key=api_key(),
-        base_url=os.getenv("OPENAI_BASE_URL") or None,
+        base_url=os.getenv("OPENAI_BASE_URL") or DEFAULT_BASE_URL,
         timeout=float(os.getenv("AXIOM_LLM_TIMEOUT", "60")),
     )
 

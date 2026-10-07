@@ -152,3 +152,14 @@ def test_chat_endpoint_accepts_student_context_and_rejects_oversize(monkeypatch)
     bad = c.post("/api/ai-tutor/chat", json={"message": "привет", "history": [],
                                              "student_context": {"recent_mistakes": ["x" * 301]}})
     assert bad.status_code == 422
+
+
+def test_empty_base_url_env_means_openai_default(monkeypatch):
+    """Регрессия: compose отдаёт неустановленный OPENAI_BASE_URL пустой строкой, и клиент слал запросы на адрес ''."""
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setenv("OPENAI_BASE_URL", "")
+    assert str(llm._make_client().base_url).startswith("https://api.openai.com/v1")
+    monkeypatch.delenv("OPENAI_BASE_URL")
+    assert str(llm._make_client().base_url).startswith("https://api.openai.com/v1")
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://llm.example/v1")
+    assert str(llm._make_client().base_url).startswith("https://llm.example/v1")
