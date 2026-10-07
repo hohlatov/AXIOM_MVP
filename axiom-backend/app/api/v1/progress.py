@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
 from app.content.kb_import import visible_clause
+from app.core.error_match import find_by_code
 from app.core import progress as rules
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
@@ -93,10 +94,15 @@ class AttemptProgress:
     xp_awarded: int
     mistake_id: uuid.UUID | None
     mistakes_fixed: int
+    # Опознанная типовая ошибка (app/core/error_match.py): код, название и подсказка к ответу.
+    error_code: str | None = None
+    error_title: str | None = None
+    error_hint: str | None = None
 
 
 async def record_attempt_progress(
     db: AsyncSession, user: User, task: TrainerTask, attempt: TaskAttempt, now: datetime,
+    error_code: str | None = None,
 ) -> AttemptProgress:
     """Вызывается до commit, после того как attempt добавлен в сессию."""
     previous = (
@@ -128,10 +134,13 @@ async def record_attempt_progress(
         )
         if existing:
             mistake_id = existing.id
+            if error_code and not existing.error_code:
+                existing.error_code = error_code  # причина стала известна при повторной ошибке
         else:
             mistake = Mistake(
                 id=uuid.uuid4(), user_id=user.id, task_id=task.id, subject=task.subject, topic=task.topic,
                 status="open", submitted_answer=attempt.submitted_answer, attempt_id=attempt.id, created_at=now,
+                error_code=error_code,
             )
             db.add(mistake)
             mistake_id = mistake.id
@@ -200,10 +209,13 @@ async def update_progress_settings(
 
 
 def _mistake_out(m: Mistake, task: TrainerTask) -> MistakeOut:
+    error = find_by_code(task.error_hints, m.error_code)
     return MistakeOut(
         id=m.id, task_id=m.task_id, subject=m.subject, topic=m.topic, status=m.status,
         question=task.question, submitted_answer=m.submitted_answer,
         created_at=m.created_at, reviewed_at=m.reviewed_at, fixed_at=m.fixed_at,
+        error_code=m.error_code, error_title=error.title if error else None,
+        error_hint=error.hint if error else None,
     )
 
 

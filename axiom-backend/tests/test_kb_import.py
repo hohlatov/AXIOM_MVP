@@ -1,10 +1,11 @@
 """Импорт заданий KB в trainer_tasks и флаг KB_TASKS_ENABLED (docs/architecture/ai-integration.md, фаза 2)."""
 import pytest
 import pytest_asyncio
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, text
 
 from app.api.v1.lessons import pick_task
 from app.content.kb_import import SOURCE, import_kb, load_items
+import app.db.session as db_session
 from app.core.config import settings
 from app.db.session import AsyncSessionLocal
 from app.models.trainer import TrainerTask
@@ -13,14 +14,17 @@ from app.models.user import User
 
 @pytest_asyncio.fixture
 async def kb_clean():
-    """trainer_tasks между тестами не чистится (это контент) — убираем за собой импортированное."""
-    async def wipe():
-        async with AsyncSessionLocal() as db:
-            await db.execute(delete(TrainerTask).where(TrainerTask.source == SOURCE))
-            await db.commit()
-    await wipe()
+    """trainer_tasks между тестами не чистится (это контент) — убираем за собой импортированное.
+    На задания ссылаются попытки и ошибки, поэтому в конце сначала данные учеников (как в test_learning);
+    в начале — только задания KB: пользователь теста к этому моменту уже создан."""
+    async with AsyncSessionLocal() as db:
+        await db.execute(delete(TrainerTask).where(TrainerTask.source == SOURCE))
+        await db.commit()
     yield
-    await wipe()
+    async with db_session.engine.begin() as conn:
+        tables = [t.name for t in db_session.Base.metadata.sorted_tables if t.name != "trainer_tasks"]
+        await conn.execute(text(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE"))
+        await conn.execute(delete(TrainerTask).where(TrainerTask.source == SOURCE))
 
 
 async def _count_kb(db) -> int:

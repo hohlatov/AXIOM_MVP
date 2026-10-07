@@ -32,6 +32,10 @@ class SubmitResult(BaseModel):
     level_up: bool = False
     mistake_id: uuid.UUID | None = None  # ошибка в журнале, если ответ неверный
     mistakes_fixed: int = 0              # сколько старых ошибок темы закрыл этот ответ
+    # Типовая ошибка, опознанная по неверному ответу (только у заданий из базы знаний)
+    error_code: str | None = None
+    error_title: str | None = None
+    error_hint: str | None = None
 
 
 class SkillMapTopic(BaseModel):

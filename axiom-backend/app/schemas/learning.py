@@ -162,6 +162,10 @@ class LessonAnswerOut(BaseModel):
     level_up: bool
     mistake_id: uuid.UUID | None
     mistakes_fixed: int
+    # Опознанная типовая ошибка; в чеке (разведке) не показываем, как и верность ответа
+    error_code: str | None = None
+    error_title: str | None = None
+    error_hint: str | None = None
 
 
 class LessonBrief(BaseModel):

@@ -536,6 +536,9 @@ async def answer(lesson_id: uuid.UUID, payload: AnswerIn,
         explanation=None if hide else task.explanation,
         xp_awarded=progress.xp_awarded, xp_total=total, level=level, level_up=level > level_before,
         mistake_id=progress.mistake_id, mistakes_fixed=progress.mistakes_fixed,
+        error_code=None if hide else progress.error_code,
+        error_title=None if hide else progress.error_title,
+        error_hint=None if hide else progress.error_hint,
     )
 
 

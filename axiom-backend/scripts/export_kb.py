@@ -28,15 +28,17 @@ AUTO_TYPES = ("number", "number_set", "interval", "point", "point_set")
 OUT = ROOT / "app" / "content" / "kb_tasks.json"
 
 
-def _hints(item: dict) -> list[dict]:
+def _hints(item: dict, titles: dict[str, str]) -> list[dict]:
+    """Дистракторы задания: неверный ответ → код ошибки, её название из каталога и подсказка."""
     out = []
     for d in (item.get("diagnostic") or {}).get("distractors") or []:
         if d.get("answer") and d.get("error_code"):
-            out.append({"answer": d["answer"], "error_code": d["error_code"], "hint": d.get("hint", "")})
+            out.append({"answer": d["answer"], "error_code": d["error_code"],
+                        "title": titles.get(d["error_code"], ""), "hint": d.get("hint", "")})
     return out
 
 
-def _convert(item: dict, topic: str, subtopic: dict, kind: str) -> dict | None:
+def _convert(item: dict, topic: str, subtopic: dict, kind: str, titles: dict[str, str]) -> dict | None:
     if item.get("answer_type") not in AUTO_TYPES or item.get("requires_graph"):
         return None
     if not str(item.get("answer", "")).strip() or not str(item.get("statement", "")).strip():
@@ -54,7 +56,7 @@ def _convert(item: dict, topic: str, subtopic: dict, kind: str) -> dict | None:
         "answer_type": item["answer_type"],
         "explanation": item.get("solution", ""),
         "common_mistake": item.get("common_mistake"),
-        "error_hints": _hints(item),
+        "error_hints": _hints(item, titles),
     }
 
 
@@ -69,9 +71,10 @@ def build(kb_dir: Path) -> dict:
             topic = SUBTOPIC_TO_TOPIC.get(sub["subtopic_id"])
             if not topic or sub.get("content_status") != "authored":
                 continue
+            titles = {e["error_code"]: e.get("description", "") for e in sub.get("common_errors", [])}
             for key, kind in (("assessment_pool", "task"), ("examples", "example")):
                 for raw in sub.get(key, []):
-                    converted = _convert(raw, topic, sub, kind)
+                    converted = _convert(raw, topic, sub, kind, titles)
                     if converted:
                         items.append(converted)
     items.sort(key=lambda i: i["external_id"])

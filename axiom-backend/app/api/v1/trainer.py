@@ -20,6 +20,7 @@ from app.api.v1.progress import AttemptProgress, record_attempt_progress, state_
 from app.core import progress as rules
 from app.content.kb_import import visible_clause
 from app.core.answer_check import answers_match
+from app.core.error_match import match_error
 from app.core.subjects import require_enabled
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
@@ -132,8 +133,11 @@ async def record_answer(
     )
     db.add(attempt)
     ks = await _knowledge_state(db, user, task)
-    progress = (await record_attempt_progress(db, user, task, attempt, now) if with_progress
-                else AttemptProgress(xp_awarded=0, mistake_id=None, mistakes_fixed=0))
+    error = None if is_correct else match_error(task.error_hints, answer)
+    progress = (await record_attempt_progress(db, user, task, attempt, now, error_code=error.code if error else None)
+                if with_progress else AttemptProgress(xp_awarded=0, mistake_id=None, mistakes_fixed=0))
+    if error:
+        progress.error_code, progress.error_title, progress.error_hint = error.code, error.title, error.hint
     await _update_knowledge_state(db, user, task, is_correct, ks)
     return attempt, progress
 
@@ -165,6 +169,7 @@ async def submit_answer(
         level_up=level_after.level > level_before,
         mistake_id=progress.mistake_id,
         mistakes_fixed=progress.mistakes_fixed,
+        error_code=progress.error_code, error_title=progress.error_title, error_hint=progress.error_hint,
     )
 
 

@@ -31,6 +31,10 @@ class MistakeOut(BaseModel):
     created_at: datetime
     reviewed_at: datetime | None
     fixed_at: datetime | None
+    # Опознанная типовая ошибка (если ответ совпал с известным неверным ответом из базы знаний)
+    error_code: str | None = None
+    error_title: str | None = None
+    error_hint: str | None = None
 
 
 class MistakeReviewOut(BaseModel):
