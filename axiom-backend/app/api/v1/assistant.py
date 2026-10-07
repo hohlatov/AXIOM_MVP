@@ -15,6 +15,7 @@ from app.api.v1.auth import get_current_user
 from app.core.ai_client import AIServiceError, get_chat_answer
 from app.core.rate_limit import rate_limit_by_key
 from app.core.student_context import build_student_context
+from app.core.subjects import require_enabled
 from app.db.session import get_db
 from app.models.assistant import ChatMessage, ChatSession
 from app.models.user import User
@@ -48,6 +49,7 @@ async def chat(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                 detail="Для новой сессии укажите subject",
             )
+        require_enabled(payload.subject)
         session = ChatSession(user_id=user.id, subject=payload.subject)
         db.add(session)
         await db.commit()

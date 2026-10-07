@@ -1,3 +1,5 @@
+from app.core.config import settings
+
 import pytest
 
 
@@ -25,7 +27,9 @@ async def test_next_task_invalid_subject(client, auth_headers):
     assert resp.status_code == 422
 
 
-async def test_next_task_no_tasks_for_subject(client, auth_headers):
+async def test_next_task_no_tasks_for_subject(client, auth_headers, monkeypatch):
+    # предмет без заданий проверяем при включённом русском (по умолчанию на MVP он скрыт)
+    monkeypatch.setattr(settings, "enabled_subjects", "math,russian")
     headers, _ = auth_headers
     resp = await client.get(
         "/api/v1/trainer/next-task", params={"subject": "russian"}, headers=headers
@@ -82,7 +86,9 @@ async def test_skill_map_invalid_subject(client, auth_headers):
     assert resp.status_code == 422
 
 
-async def test_skill_map_empty_for_subject_without_tasks(client, auth_headers):
+async def test_skill_map_empty_for_subject_without_tasks(client, auth_headers, monkeypatch):
+    # предмет без заданий проверяем при включённом русском (по умолчанию на MVP он скрыт)
+    monkeypatch.setattr(settings, "enabled_subjects", "math,russian")
     headers, _ = auth_headers
     resp = await client.get(
         "/api/v1/trainer/skill-map", params={"subject": "russian"}, headers=headers

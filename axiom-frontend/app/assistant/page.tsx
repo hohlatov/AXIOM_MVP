@@ -8,6 +8,8 @@ import { track } from "@/lib/analytics";
 import { Notice } from "@/components/ui";
 import { MathText } from "@/components/MathText";
 import { VisualSpec } from "@/components/VisualSpec";
+import { SUBJECT_LABELS } from "@/lib/progress";
+import { ENABLED_SUBJECTS, HAS_SUBJECT_CHOICE, Subject } from "@/lib/subjects";
 
 type Source = { kind: string; title: string };
 type Message = {
@@ -26,11 +28,9 @@ type ChatResponse = {
 
 const SOURCE_KIND: Record<string, string> = { knowledge: "Тема", pedagogy: "Методика" };
 
-const SUBJECT_LABELS: Record<string, string> = { math: "Математика", russian: "Русский язык" };
-
 export default function AssistantPage() {
   const { user, loading: authLoading } = useRequireAuth();
-  const [subject, setSubject] = useState<"math" | "russian">("math");
+  const [subject, setSubject] = useState<Subject>("math");
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -52,7 +52,7 @@ export default function AssistantPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
-  function startNewChat(newSubject: "math" | "russian") {
+  function startNewChat(newSubject: Subject) {
     setSubject(newSubject);
     setSessionId(null);
     setMessages([]);
@@ -103,8 +103,9 @@ export default function AssistantPage() {
     <Shell>
       <div className="flex items-center justify-between flex-wrap gap-3">
         <h1 className="font-display font-extrabold text-2xl text-ink">ИИ-ассистент</h1>
+        {HAS_SUBJECT_CHOICE && (
         <div className="flex gap-1 rounded-lg border border-hairline bg-card p-1">
-          {(["math", "russian"] as const).map((s) => (
+          {ENABLED_SUBJECTS.map((s) => (
             <button
               key={s}
               onClick={() => startNewChat(s)}
@@ -116,6 +117,7 @@ export default function AssistantPage() {
             </button>
           ))}
         </div>
+        )}
       </div>
 
       {aiUsed === false && (

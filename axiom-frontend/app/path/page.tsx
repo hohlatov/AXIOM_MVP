@@ -155,9 +155,6 @@ export default function PathPage() {
                   <StepRow key={s.topic} step={s} highlighted={s.topic === path.recommended_topic} />
                 ))}
               </ol>
-              <p className="mt-4 text-xs text-muted">
-                Русский язык появится на пути, когда в банке станет больше заданий. Пока — в свободной практике.
-              </p>
             </section>
 
             <section className="mt-8 grid gap-3 sm:grid-cols-2">

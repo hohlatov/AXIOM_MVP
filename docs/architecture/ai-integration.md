@@ -183,17 +183,13 @@ XP, ритм, `KnowledgeState`, `Mistake`, аналитика. Сервис Ва
 
 Данных у Валентины по русскому нет. Наш seed (4 темы) остаётся в БД, но не показывается.
 
-Минимальная реализация — одна константа `ENABLED_SUBJECTS = ["math"]` в backend-конфиге и зеркальная
-в [lib](../../axiom-frontend/lib). Места, где это учитывается:
+**Сделано 07.10.2026.** Настройка `ENABLED_SUBJECTS=math` (backend, `app/core/subjects.py`) — единственный источник
+правды. Скрытый или неизвестный предмет → 422 в тренажёре (`next-task`, `skill-map`), диагностике (`start`) и при
+создании чата; сводка дашборда перечисляет только включённые предметы. Фронт: `lib/subjects.ts`
+(`ENABLED_SUBJECTS`), переключатели предмета в ассистенте и тренажёре не рисуются, пока выбирать не из чего,
+строка про русский язык на странице пути удалена. Защита — на сервере, константа фронта только решает, что рисовать.
 
-- backend: `Query(pattern="^(math|russian)$")` в `diagnostics.py`, `trainer.py`; `ChatSession.subject` в `assistant.py`;
-  `SUBJECT_LABELS` в `dashboard.py` — запрашивать неразрешённый предмет → 422;
-- frontend: переключатели предмета в [assistant/page.tsx](../../axiom-frontend/app/assistant/page.tsx) и
-  [trainer/page.tsx](../../axiom-frontend/app/trainer/page.tsx), строка про русский язык в
-  [path/page.tsx](../../axiom-frontend/app/path/page.tsx), `SUBJECT_LABELS` в `lib/progress.ts`;
-- когда в тренажёре один предмет, переключатель не рисуем вообще.
-
-Включение русского позже — смена константы и контент, без миграции.
+Включение русского позже — добавить предмет в `ENABLED_SUBJECTS` (backend и `lib/subjects.ts`) и контент, без миграции.
 
 ## 9. План по фазам
 

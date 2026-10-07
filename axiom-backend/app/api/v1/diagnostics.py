@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
 from app.core.ai_client import AIServiceError, finalize_session, get_next_item
+from app.core.subjects import require_enabled
 from app.db.session import get_db
 from app.models.diagnostics import DiagnosticAnswer, DiagnosticResult, DiagnosticSession
 from app.models.user import User
@@ -33,6 +34,7 @@ async def start_diagnostic(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
+    require_enabled(subject)
     session = DiagnosticSession(user_id=user.id, subject=subject, status="in_progress")
     db.add(session)
     await db.commit()

@@ -7,10 +7,11 @@ import { apiFetch, ApiError } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
 import { SUBJECT_LABELS, SubmitResult, Task } from "@/lib/progress";
+import { ENABLED_SUBJECTS, HAS_SUBJECT_CHOICE, Subject } from "@/lib/subjects";
 
 export default function TrainerPage() {
   const { user, loading: authLoading } = useRequireAuth();
-  const [subject, setSubject] = useState<"math" | "russian">("math");
+  const [subject, setSubject] = useState<Subject>("math");
   const [task, setTask] = useState<Task | null>(null);
   const [answer, setAnswer] = useState("");
   const [result, setResult] = useState<SubmitResult | null>(null);
@@ -91,8 +92,9 @@ export default function TrainerPage() {
           <h1 className="font-display font-extrabold text-2xl text-ink">Свободная практика</h1>
           <p className="mt-1 text-sm text-muted">Задания без плана. XP и журнал ошибок работают, в ритм недели не засчитывается.</p>
         </div>
+        {HAS_SUBJECT_CHOICE && (
         <div className="flex gap-1 rounded-lg border border-hairline bg-card p-1">
-          {(["math", "russian"] as const).map((s) => (
+          {ENABLED_SUBJECTS.map((s) => (
             <button
               key={s}
               onClick={() => setSubject(s)}
@@ -104,6 +106,7 @@ export default function TrainerPage() {
             </button>
           ))}
         </div>
+        )}
       </div>
 
       <div className="mt-6 max-w-xl">

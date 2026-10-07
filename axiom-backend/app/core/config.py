@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_use_tls: bool = True
 
+    # Предметы, доступные ученикам. MVP — только математика (docs/architecture/ai-integration.md,
+    # решение 4); русский язык включается добавлением в список и появлением контента.
+    enabled_subjects: str = "math"  # через запятую: "math" или "math,russian"
+
     # AI service (Valentina)
     ai_service_url: str = "http://localhost:8100"
     ai_service_timeout_seconds: int = 20

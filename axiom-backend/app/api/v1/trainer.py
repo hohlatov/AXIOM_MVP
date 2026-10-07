@@ -19,6 +19,7 @@ from app.api.v1.auth import get_current_user
 from app.api.v1.progress import AttemptProgress, record_attempt_progress, state_of, topic_stats, xp_total
 from app.core import progress as rules
 from app.core.answer_check import answers_match
+from app.core.subjects import require_enabled
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
 from app.models.trainer import TaskAttempt, TrainerTask
@@ -91,6 +92,7 @@ async def next_task(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
+    require_enabled(subject)
     topic = await _pick_topic(db, user, subject)
     if not topic:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Для этого предмета пока нет заданий")
@@ -175,6 +177,7 @@ async def skill_map(
     (EWMA по попыткам в тренажёре) и число попыток. Темы, которых ученик ещё
     не касался, тоже возвращаются (ability_score=null, attempts_count=0), чтобы
     UI мог честно показать «не начато», а не молчать о существовании темы."""
+    require_enabled(subject)
     all_topics = (
         await db.scalars(select(TrainerTask.topic).where(TrainerTask.subject == subject).distinct())
     ).all()
