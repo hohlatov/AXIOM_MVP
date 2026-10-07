@@ -1,0 +1,3225 @@
+{
+ "kb_version": "cc320bc526fd",
+ "items": [
+  {
+   "external_id": "A-1.4.4-01",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.4",
+   "subtopic_title": "Процент от числа",
+   "skill_id": "1.4.4.s1",
+   "difficulty": 1,
+   "question": "Найдите $35\\%$ от $180$.",
+   "correct_answer": "$63$",
+   "answer_type": "number",
+   "explanation": "$180 \\cdot 0{,}35$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$6{,}3$",
+     "error_code": "1.4.4.percent_to_decimal",
+     "hint": "$35\\% = 0{,}35$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.4-02",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.4",
+   "subtopic_title": "Процент от числа",
+   "skill_id": "1.4.4.s4",
+   "difficulty": 1,
+   "question": "Площадь участка $1200$ м², $30\\%$ занято постройками. Сколько м² свободно?",
+   "correct_answer": "$840$",
+   "answer_type": "number",
+   "explanation": "$1200 \\cdot 0{,}7$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$360$",
+     "error_code": "1.4.4.complement",
+     "hint": "Спрашивают свободную площадь — $70\\%$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.4-03",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.4",
+   "subtopic_title": "Процент от числа",
+   "skill_id": "1.4.4.s2",
+   "difficulty": 2,
+   "question": "В книге $400$ страниц. В первый день прочитано $25\\%$, во второй — $40\\%$ оставшегося. Сколько страниц осталось?",
+   "correct_answer": "$180$",
+   "answer_type": "number",
+   "explanation": "$400 - 100 = 300$; $300 \\cdot 0{,}6 = 180$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$140$",
+     "error_code": "1.4.4.base",
+     "hint": "$40\\%$ берутся от оставшихся $300$ страниц."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.4-04",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.4",
+   "subtopic_title": "Процент от числа",
+   "skill_id": "1.4.4.s3",
+   "difficulty": 2,
+   "question": "Стоимость номера $3600$ руб. в сутки; при бронировании на неделю скидка $15\\%$. Сколько стоит неделя?",
+   "correct_answer": "$21\\,420$ руб.",
+   "answer_type": "number",
+   "explanation": "$3600 \\cdot 7 \\cdot 0{,}85$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$25\\,200$",
+     "error_code": "1.4.4.percent_to_decimal",
+     "hint": "Скидка $15\\%$ означает оплату $85\\%$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.4-05",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.4",
+   "subtopic_title": "Процент от числа",
+   "skill_id": "1.4.4.s3",
+   "difficulty": 3,
+   "question": "Цену акции $800$ руб. сначала снизили на $25\\%$, затем повысили на $25\\%$. Найдите итоговую цену.",
+   "correct_answer": "$750$ руб.",
+   "answer_type": "number",
+   "explanation": "$800 \\cdot 0{,}75 = 600$; $600 \\cdot 1{,}25 = 750$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$800$",
+     "error_code": "1.4.4.sequential",
+     "hint": "$-25\\%$ и $+25\\%$ не компенсируются: $0{,}75 \\cdot 1{,}25 = 0{,}9375$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.5-01",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.5",
+   "subtopic_title": "Число по его проценту",
+   "skill_id": "1.4.5.s1",
+   "difficulty": 1,
+   "question": "$8\\%$ числа равны $26$. Найдите число.",
+   "correct_answer": "$325$",
+   "answer_type": "number",
+   "explanation": "$26 : 0{,}08$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$2{,}08$",
+     "error_code": "1.4.5.direction",
+     "hint": "$26$ — это $8\\%$; всё число $= 26 : 0{,}08$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.5-02",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.5",
+   "subtopic_title": "Число по его проценту",
+   "skill_id": "1.4.5.s2",
+   "difficulty": 1,
+   "question": "$45$ учеников класса пришли на экскурсию, это $90\\%$ класса. Сколько учеников в классе?",
+   "correct_answer": "$50$",
+   "answer_type": "number",
+   "explanation": "$45 : 0{,}9$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$40{,}5$",
+     "error_code": "1.4.5.direction",
+     "hint": "$45 : 0{,}9$, а не $45 \\cdot 0{,}9$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.5-03",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.5",
+   "subtopic_title": "Число по его проценту",
+   "skill_id": "1.4.5.s3",
+   "difficulty": 2,
+   "question": "После подорожания на $30\\%$ билет стоит $780$ руб. Сколько стоил билет раньше?",
+   "correct_answer": "$600$ руб.",
+   "answer_type": "number",
+   "explanation": "$780 : 1{,}3$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$546$",
+     "error_code": "1.4.5.base100",
+     "hint": "$780$ — это $130\\%$ старой цены."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.5-04",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.5",
+   "subtopic_title": "Число по его проценту",
+   "skill_id": "1.4.5.s4",
+   "difficulty": 2,
+   "question": "Сколько процентов от $160$ составляет $56$?",
+   "correct_answer": "$35\\%$",
+   "answer_type": "number",
+   "explanation": "$56 : 160 = 0{,}35$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$2{,}86\\%$",
+     "error_code": "1.4.5.check",
+     "hint": "$56 : 160 = 0{,}35$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.5-05",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.5",
+   "subtopic_title": "Число по его проценту",
+   "skill_id": "1.4.5.s2",
+   "difficulty": 3,
+   "question": "Магазин продал $70\\%$ партии и ещё $18$ ящиков, после чего осталось $12$ ящиков. Сколько ящиков было в партии?",
+   "correct_answer": "$100$",
+   "answer_type": "number",
+   "explanation": "$30\\%$ партии $= 30$ ящиков; партия $100$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$60$",
+     "error_code": "1.4.5.residual",
+     "hint": "После $70\\%$ осталось $30\\%$, и они равны $18 + 12 = 30$ ящикам."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.6-01",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.6",
+   "subtopic_title": "Процентное изменение",
+   "skill_id": "1.4.6.s1",
+   "difficulty": 1,
+   "question": "Зарплата выросла с $40\\,000$ до $46\\,000$ руб. На сколько процентов?",
+   "correct_answer": "на $15\\%$",
+   "answer_type": "number",
+   "explanation": "$6000 : 40\\,000$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "на $13\\%$",
+     "error_code": "1.4.6.base",
+     "hint": "Делите на исходные $40\\,000$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.6-02",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.6",
+   "subtopic_title": "Процентное изменение",
+   "skill_id": "1.4.6.s2",
+   "difficulty": 1,
+   "question": "Цена снизилась с $1250$ до $1000$ руб. На сколько процентов?",
+   "correct_answer": "на $20\\%$",
+   "answer_type": "number",
+   "explanation": "$250 : 1250$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "на $25\\%$",
+     "error_code": "1.4.6.base",
+     "hint": "$250 : 1250 = 0{,}2$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.6-05",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.6",
+   "subtopic_title": "Процентное изменение",
+   "skill_id": "1.4.6.s3",
+   "difficulty": 3,
+   "question": "На сколько процентов надо уменьшить число, увеличенное на $25\\%$, чтобы вернуться к исходному?",
+   "correct_answer": "на $20\\%$",
+   "answer_type": "number",
+   "explanation": "$1 : 1{,}25 = 0{,}8$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "на $25\\%$",
+     "error_code": "1.4.6.inverse",
+     "hint": "$1{,}25 \\cdot 0{,}75 \\ne 1$; нужно $1 : 1{,}25 = 0{,}8$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.7-01",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.7",
+   "subtopic_title": "Практические задачи на проценты",
+   "skill_id": "1.4.7.s1",
+   "difficulty": 1,
+   "question": "Ноутбук стоил $48\\,000$ руб.; наценка $15\\%$. Новая цена?",
+   "correct_answer": "$55\\,200$ руб.",
+   "answer_type": "number",
+   "explanation": "$48\\,000 \\cdot 1{,}15$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$7\\,200$",
+     "error_code": "1.4.7.markup",
+     "hint": "Наценка $15\\%$ — это $115\\%$: $48\\,000 \\cdot 1{,}15$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.7-02",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.7",
+   "subtopic_title": "Практические задачи на проценты",
+   "skill_id": "1.4.7.s2",
+   "difficulty": 1,
+   "question": "На вклад $120\\,000$ руб. под $5\\%$ годовых начислены простые проценты за $3$ года. Сколько процентов (в рублях) начислено?",
+   "correct_answer": "$18\\,000$ руб.",
+   "answer_type": "number",
+   "explanation": "$120\\,000 \\cdot 0{,}05 \\cdot 3$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$6\\,000$",
+     "error_code": "1.4.7.simple_interest",
+     "hint": "За три года: $\\cdot 3$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.7-03",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.7",
+   "subtopic_title": "Практические задачи на проценты",
+   "skill_id": "1.4.7.s3",
+   "difficulty": 2,
+   "question": "Сколько граммов соли в $250$ г $8\\%$-го раствора?",
+   "correct_answer": "$20$ г",
+   "answer_type": "number",
+   "explanation": "$250 \\cdot 0{,}08$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$31{,}25$",
+     "error_code": "1.4.7.concentration",
+     "hint": "$8\\%$ от $250$ — умножение, не деление."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.7-04",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.7",
+   "subtopic_title": "Практические задачи на проценты",
+   "skill_id": "1.4.7.s4",
+   "difficulty": 2,
+   "question": "Тариф: $500$ руб. в месяц, при оплате за год скидка $12\\%$. Сколько стоит год?",
+   "correct_answer": "$5280$ руб.",
+   "answer_type": "number",
+   "explanation": "$6000 \\cdot 0{,}88$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$5\\,400$",
+     "error_code": "1.4.7.markup",
+     "hint": "Скидка от годовой суммы $6000$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-1.4.7-05",
+   "kind": "task",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.7",
+   "subtopic_title": "Практические задачи на проценты",
+   "skill_id": "1.4.7.s4",
+   "difficulty": 3,
+   "question": "Билет на поезд стоит $2400$ руб., детский — $40\\%$ от взрослого. Семья из двух взрослых и двух детей едет туда и обратно. Сколько они заплатят?",
+   "correct_answer": "$13\\,440$ руб.",
+   "answer_type": "number",
+   "explanation": "В одну сторону: $2 \\cdot 2400 + 2 \\cdot 960 = 6720$; туда и обратно $13\\,440$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$6\\,720$",
+     "error_code": "1.4.7.partial",
+     "hint": "Это стоимость в одну сторону; туда и обратно — вдвое."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.1.1-01",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.1",
+   "subtopic_title": "Линейные уравнения",
+   "skill_id": "3.1.1.s1",
+   "difficulty": 1,
+   "question": "Решите уравнение $-4x + 10 = 0$.",
+   "correct_answer": "$2{,}5$",
+   "answer_type": "number",
+   "explanation": "$-4x = -10$, $x = 2{,}5$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-2{,}5$",
+     "error_code": "3.1.1.divide",
+     "hint": "$-4x = -10 \\Rightarrow x = 2{,}5$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.1.1-02",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.1",
+   "subtopic_title": "Линейные уравнения",
+   "skill_id": "3.1.1.s3",
+   "difficulty": 1,
+   "question": "Решите уравнение $9x - 7 = 4x + 13$.",
+   "correct_answer": "$4$",
+   "answer_type": "number",
+   "explanation": "$9x - 4x = 13 + 7$, $5x = 20$, $x = 4$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$1{,}2$",
+     "error_code": "3.1.1.sign_transfer",
+     "hint": "$9x - 4x = 13 + 7$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.1.1-03",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.1",
+   "subtopic_title": "Линейные уравнения",
+   "skill_id": "3.1.1.s2",
+   "difficulty": 2,
+   "question": "Решите уравнение $2(3x + 1) = 5 - (x - 4)$.",
+   "correct_answer": "$1$",
+   "answer_type": "number",
+   "explanation": "$6x + 2 = 9 - x$, $7x = 7$, $x = 1$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-1$",
+     "error_code": "3.1.1.parens",
+     "hint": "$-(x - 4) = -x + 4$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.1.1-04",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.1",
+   "subtopic_title": "Линейные уравнения",
+   "skill_id": "3.1.1.s4",
+   "difficulty": 2,
+   "question": "Решите уравнение $0{,}2x + 1{,}5 = 0{,}7x - 1$.",
+   "correct_answer": "$5$",
+   "answer_type": "number",
+   "explanation": "$1{,}5 + 1 = 0{,}7x - 0{,}2x$, $2{,}5 = 0{,}5x$, $x = 5$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-5$",
+     "error_code": "3.1.1.sign_transfer",
+     "hint": "$0{,}7x - 0{,}2x = 1{,}5 + 1$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.1.1-05",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.1",
+   "subtopic_title": "Линейные уравнения",
+   "skill_id": "3.1.1.s4",
+   "difficulty": 3,
+   "question": "Решите уравнение $\\dfrac{x+2}{3} - \\dfrac{x-1}{6} = 1$.",
+   "correct_answer": "$1$",
+   "answer_type": "number",
+   "explanation": "Умножаем на $6$: $2(x+2) - (x-1) = 6$, $x + 5 = 6$, $x = 1$. Проверка: $1 - 0 = 1$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$3$",
+     "error_code": "3.1.1.fractions",
+     "hint": "Правая часть тоже умножается на $6$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.1.2-01",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.2",
+   "subtopic_title": "Уравнения, сводимые к линейным",
+   "skill_id": "3.1.2.s1",
+   "difficulty": 1,
+   "question": "Решите уравнение $2(x+3) + x = 4x - 2$.",
+   "correct_answer": "$8$",
+   "answer_type": "number",
+   "explanation": "$3x + 6 = 4x - 2$, $x = 8$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$4$",
+     "error_code": "3.1.2.simplify",
+     "hint": "Слева $3x + 6$; $3x + 6 = 4x - 2 \\Rightarrow x = 8$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.1.2-04",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.2",
+   "subtopic_title": "Уравнения, сводимые к линейным",
+   "skill_id": "3.1.2.s2",
+   "difficulty": 2,
+   "question": "Решите уравнение $\\dfrac{x}{5} - \\dfrac{x-3}{2} = 1$.",
+   "correct_answer": "$\\dfrac{5}{3}$",
+   "answer_type": "number",
+   "explanation": "Умножаем на $10$: $2x - 5(x-3) = 10$, $-3x + 15 = 10$, $x = \\frac{5}{3}$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-\\dfrac{5}{3}$",
+     "error_code": "3.1.2.fractions",
+     "hint": "$2x - 5x + 15 = 10 \\Rightarrow -3x = -5$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.1-01",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.1",
+   "subtopic_title": "Неполные квадратные уравнения",
+   "skill_id": "3.2.1.s1",
+   "difficulty": 1,
+   "question": "Решите уравнение $-3x^2 = 0$.",
+   "correct_answer": "$0$",
+   "answer_type": "number",
+   "explanation": "$x^2 = 0$, $x = 0$ — один корень.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "корней нет",
+     "error_code": "3.2.1.zero_as_no_roots",
+     "hint": "Уравнение $x^2=0$ имеет корень — число $0$."
+    },
+    {
+     "answer": "$-3;\\ 0$",
+     "error_code": "3.2.1.coef_as_root",
+     "hint": "Коэффициент $-3$ не является корнем; при $x=-3$ получаем $-27 \\ne 0$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.1-02",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.1",
+   "subtopic_title": "Неполные квадратные уравнения",
+   "skill_id": "3.2.1.s3",
+   "difficulty": 1,
+   "question": "Решите уравнение $x^2 + 6x = 0$.",
+   "correct_answer": "$-6;\\ 0$",
+   "answer_type": "number_set",
+   "explanation": "$x(x+6) = 0$, $x = 0$ или $x = -6$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-6$",
+     "error_code": "3.2.1.lost_zero_root",
+     "hint": "Разделив обе части на $x$, вы потеряли корень $x=0$."
+    },
+    {
+     "answer": "$0;\\ 6$",
+     "error_code": "3.2.1.sign",
+     "hint": "Из $x + 6 = 0$ следует $x = -6$, а не $6$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.1-03",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.1",
+   "subtopic_title": "Неполные квадратные уравнения",
+   "skill_id": "3.2.1.s2",
+   "difficulty": 2,
+   "question": "Решите уравнение $3x^2 - 27 = 0$.",
+   "correct_answer": "$-3;\\ 3$",
+   "answer_type": "number_set",
+   "explanation": "$x^2 = 9$, $x = \\pm 3$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$3$",
+     "error_code": "3.2.1.lost_negative_root",
+     "hint": "У уравнения $x^2 = 9$ два корня: $3$ и $-3$."
+    },
+    {
+     "answer": "$-9;\\ 9$",
+     "error_code": "3.2.1.no_sqrt",
+     "hint": "Из $x^2 = 9$ нужно извлечь корень, а не оставить $9$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.1-04",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.1",
+   "subtopic_title": "Неполные квадратные уравнения",
+   "skill_id": "3.2.1.s4",
+   "difficulty": 2,
+   "question": "Решите уравнение $5x^2 - 20 = 0$. В ответ запишите меньший корень.",
+   "correct_answer": "$-2$",
+   "answer_type": "number",
+   "explanation": "$x^2 = 4$, корни $-2$ и $2$; меньший — $-2$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$2$",
+     "error_code": "3.2.1.lost_negative_root",
+     "hint": "Есть и отрицательный корень $-2$, он меньше."
+    },
+    {
+     "answer": "$-4$",
+     "error_code": "3.2.1.no_sqrt",
+     "hint": "$x^2 = 4$, значит $x = \\pm 2$, а не $\\pm 4$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.1-05",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.1",
+   "subtopic_title": "Неполные квадратные уравнения",
+   "skill_id": "3.2.1.s3",
+   "difficulty": 3,
+   "question": "Решите уравнение $(x+2)^2 = 4 - 3x$.",
+   "correct_answer": "$-7;\\ 0$",
+   "answer_type": "number_set",
+   "explanation": "$x^2 + 4x + 4 = 4 - 3x$, $x^2 + 7x = 0$, $x(x+7)=0$, $x = 0$ или $x = -7$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-7$",
+     "error_code": "3.2.1.lost_zero_root",
+     "hint": "После вынесения $x$ за скобку не забывайте корень $x=0$."
+    },
+    {
+     "answer": "$0;\\ -1$",
+     "error_code": "3.2.1.fsu",
+     "hint": "$(x+2)^2 = x^2 + 4x + 4$, а не $x^2 + 4$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.2-01",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.2",
+   "subtopic_title": "Полные квадратные уравнения",
+   "skill_id": "3.2.2.s1",
+   "difficulty": 1,
+   "question": "Найдите дискриминант уравнения $x^2 + 4x - 3 = 0$.",
+   "correct_answer": "$28$",
+   "answer_type": "number",
+   "explanation": "$D = 16 + 12 = 28$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$4$",
+     "error_code": "3.2.2.discriminant",
+     "hint": "$D = 16 - 4 \\cdot 1 \\cdot (-3) = 16 + 12$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.2-02",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.2",
+   "subtopic_title": "Полные квадратные уравнения",
+   "skill_id": "3.2.2.s2",
+   "difficulty": 1,
+   "question": "Решите уравнение $x^2 - 7x + 12 = 0$.",
+   "correct_answer": "$3;\\ 4$",
+   "answer_type": "number_set",
+   "explanation": "$D = 49 - 48 = 1$, $x = \\dfrac{7 \\pm 1}{2}$: $4$ и $3$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-3;\\ -4$",
+     "error_code": "3.2.2.formula",
+     "hint": "$x = \\dfrac{7 \\pm 1}{2}$ — положительные."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.2-04",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.2",
+   "subtopic_title": "Полные квадратные уравнения",
+   "skill_id": "3.2.2.s2",
+   "difficulty": 2,
+   "question": "Решите уравнение $3x^2 + 10x - 8 = 0$.",
+   "correct_answer": "$-4;\\ \\dfrac{2}{3}$",
+   "answer_type": "number_set",
+   "explanation": "$D = 100 + 96 = 196$, $x = \\dfrac{-10 \\pm 14}{6}$: $x = \\frac23$, $x = -4$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-12;\\ 2$",
+     "error_code": "3.2.2.formula",
+     "hint": "Делить нужно на $2a = 6$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.2-05",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.2",
+   "subtopic_title": "Полные квадратные уравнения",
+   "skill_id": "3.2.2.s4",
+   "difficulty": 3,
+   "question": "Убедитесь, что $x = -1$ — корень уравнения $5x^2 + 2x - 3 = 0$, и найдите второй корень.",
+   "correct_answer": "$0{,}6$",
+   "answer_type": "number",
+   "explanation": "$5 - 2 - 3 = 0$ — верно. $D = 4 + 60 = 64$, $x = \\dfrac{-2 \\pm 8}{10}$: $-1$ и $0{,}6$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-0{,}6$",
+     "error_code": "3.2.2.formula",
+     "hint": "$\\dfrac{-2 + 8}{10} = 0{,}6$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.3-02",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.3",
+   "subtopic_title": "Теорема Виета",
+   "skill_id": "3.2.3.s2",
+   "difficulty": 1,
+   "question": "Найдите корни уравнения $x^2 - 8x + 15 = 0$ подбором.",
+   "correct_answer": "$3;\\ 5$",
+   "answer_type": "number_set",
+   "explanation": "Произведение $15$, сумма $8$: числа $3$ и $5$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-3;\\ -5$",
+     "error_code": "3.2.3.pick",
+     "hint": "Сумма должна быть $+8$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.3-04",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.3",
+   "subtopic_title": "Теорема Виета",
+   "skill_id": "3.2.3.s4",
+   "difficulty": 2,
+   "question": "$x_1, x_2$ — корни уравнения $x^2 - 3x - 5 = 0$. Найдите $\\dfrac{1}{x_1} + \\dfrac{1}{x_2}$.",
+   "correct_answer": "$-0{,}6$",
+   "answer_type": "number",
+   "explanation": "$\\dfrac{1}{x_1} + \\dfrac{1}{x_2} = \\dfrac{x_1 + x_2}{x_1 x_2} = \\dfrac{3}{-5} = -0{,}6$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$0{,}6$",
+     "error_code": "3.2.3.expression",
+     "hint": "$\\dfrac{x_1 + x_2}{x_1 x_2} = \\dfrac{3}{-5}$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.2.3-05",
+   "kind": "task",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.3",
+   "subtopic_title": "Теорема Виета",
+   "skill_id": "3.2.3.s4",
+   "difficulty": 3,
+   "question": "Корни уравнения $x^2 + px + 12 = 0$ отличаются на $1$. Найдите все возможные значения $p$.",
+   "correct_answer": "$-7;\\ 7$",
+   "answer_type": "number_set",
+   "explanation": "$x_1 x_2 = 12$, $x_2 = x_1 + 1$: $x_1(x_1+1) = 12$, $x_1 = 3$ или $x_1 = -4$. Пары $(3;4)$ и $(-4;-3)$, $p = -(x_1+x_2) = -7$ или $7$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-7$",
+     "error_code": "3.2.3.pick",
+     "hint": "Есть и пара $(-4;-3)$, дающая $p = 7$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.3.1-01",
+   "kind": "task",
+   "topic": "Системы",
+   "subtopic_id": "3.3.1",
+   "subtopic_title": "Системы двух линейных уравнений",
+   "skill_id": "3.3.1.s1",
+   "difficulty": 1,
+   "question": "Решите систему $\\begin{cases} x = 3y, \\\\ x + 2y = 15. \\end{cases}$",
+   "correct_answer": "$(9;\\ 3)$",
+   "answer_type": "point",
+   "explanation": "$3y + 2y = 15$, $y = 3$, $x = 9$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(3;\\ 9)$",
+     "error_code": "3.3.1.substitute",
+     "hint": "$x = 3y$: если $y = 3$, то $x = 9$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.3.1-02",
+   "kind": "task",
+   "topic": "Системы",
+   "subtopic_id": "3.3.1",
+   "subtopic_title": "Системы двух линейных уравнений",
+   "skill_id": "3.3.1.s2",
+   "difficulty": 1,
+   "question": "Решите систему $\\begin{cases} x + y = 10, \\\\ x - y = 4. \\end{cases}$",
+   "correct_answer": "$(7;\\ 3)$",
+   "answer_type": "point",
+   "explanation": "$2x = 14$, $x = 7$, $y = 3$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(3;\\ 7)$",
+     "error_code": "3.3.1.add",
+     "hint": "$2x = 14 \\Rightarrow x = 7$, значит $y = 3$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.3.1-03",
+   "kind": "task",
+   "topic": "Системы",
+   "subtopic_id": "3.3.1",
+   "subtopic_title": "Системы двух линейных уравнений",
+   "skill_id": "3.3.1.s2",
+   "difficulty": 2,
+   "question": "Решите систему $\\begin{cases} 3x + 2y = 7, \\\\ 5x - 2y = 9. \\end{cases}$",
+   "correct_answer": "$(2;\\ 0{,}5)$",
+   "answer_type": "point",
+   "explanation": "$8x = 16$, $x = 2$; $6 + 2y = 7$, $y = 0{,}5$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(2;\\ 2)$",
+     "error_code": "3.3.1.second_var",
+     "hint": "$3 \\cdot 2 + 2y = 7 \\Rightarrow y = 0{,}5$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-3.3.1-05",
+   "kind": "task",
+   "topic": "Системы",
+   "subtopic_id": "3.3.1",
+   "subtopic_title": "Системы двух линейных уравнений",
+   "skill_id": "3.3.1.s4",
+   "difficulty": 3,
+   "question": "За $3$ тетради и $2$ ручки заплатили $240$ руб., а за $5$ тетрадей и $2$ ручки — $320$ руб. Сколько стоит одна тетрадь?",
+   "correct_answer": "$40$ руб.",
+   "answer_type": "number",
+   "explanation": "$\\begin{cases} 3t + 2p = 240, \\\\ 5t + 2p = 320 \\end{cases}$; вычитаем: $2t = 80$, $t = 40$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$60$",
+     "error_code": "3.3.1.second_var",
+     "hint": "$60$ — цена ручки; тетрадь $40$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-4.2.1-01",
+   "kind": "task",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.1",
+   "subtopic_title": "Линейные неравенства",
+   "skill_id": "4.2.1.s1",
+   "difficulty": 1,
+   "question": "Решите неравенство $2x + 9 \\le 1$.",
+   "correct_answer": "$(-\\infty;\\ -4]$",
+   "answer_type": "interval",
+   "explanation": "$2x \\le -8$, $x \\le -4$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(-\\infty;\\ -4)$",
+     "error_code": "4.2.1.bracket",
+     "hint": "Неравенство нестрогое: граница включается."
+    }
+   ]
+  },
+  {
+   "external_id": "A-4.2.1-02",
+   "kind": "task",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.1",
+   "subtopic_title": "Линейные неравенства",
+   "skill_id": "4.2.1.s2",
+   "difficulty": 1,
+   "question": "Решите неравенство $-5x < 15$.",
+   "correct_answer": "$(-3;\\ +\\infty)$",
+   "answer_type": "interval",
+   "explanation": "$x > -3$ (знак меняется при делении на $-5$).",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(-\\infty;\\ -3)$",
+     "error_code": "4.2.1.sign",
+     "hint": "Деление на $-5$ меняет знак."
+    }
+   ]
+  },
+  {
+   "external_id": "A-4.2.1-03",
+   "kind": "task",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.1",
+   "subtopic_title": "Линейные неравенства",
+   "skill_id": "4.2.1.s3",
+   "difficulty": 2,
+   "question": "Решите неравенство $7x - 3 \\ge 4x + 9$.",
+   "correct_answer": "$[4;\\ +\\infty)$",
+   "answer_type": "interval",
+   "explanation": "$3x \\ge 12$, $x \\ge 4$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(-\\infty;\\ 4]$",
+     "error_code": "4.2.1.transfer",
+     "hint": "$3x \\ge 12 \\Rightarrow x \\ge 4$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-4.2.1-05",
+   "kind": "task",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.1",
+   "subtopic_title": "Линейные неравенства",
+   "skill_id": "4.2.1.s2",
+   "difficulty": 3,
+   "question": "Решите неравенство $\\dfrac{x}{3} - \\dfrac{x - 2}{2} \\ge 1$.",
+   "correct_answer": "$(-\\infty;\\ 0]$",
+   "answer_type": "interval",
+   "explanation": "Умножаем на $6$: $2x - 3(x-2) \\ge 6$, $-x + 6 \\ge 6$, $-x \\ge 0$, $x \\le 0$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$[0;\\ +\\infty)$",
+     "error_code": "4.2.1.sign",
+     "hint": "$-x \\ge 0 \\Rightarrow x \\le 0$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-4.2.2-01",
+   "kind": "task",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.2",
+   "subtopic_title": "Системы линейных неравенств",
+   "skill_id": "4.2.2.s1",
+   "difficulty": 1,
+   "question": "Решите систему неравенств $\\begin{cases} x + 4 > 1, \\\\ x - 1 \\le 3. \\end{cases}$",
+   "correct_answer": "$(-3;\\ 4]$",
+   "answer_type": "interval",
+   "explanation": "$x > -3$ и $x \\le 4$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(-3;\\ 4)$",
+     "error_code": "4.2.2.bracket",
+     "hint": "$x \\le 4$ — граница $4$ включается."
+    }
+   ]
+  },
+  {
+   "external_id": "A-4.2.2-02",
+   "kind": "task",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.2",
+   "subtopic_title": "Системы линейных неравенств",
+   "skill_id": "4.2.2.s2",
+   "difficulty": 1,
+   "question": "Решите систему неравенств $\\begin{cases} x \\ge 2, \\\\ x > 5. \\end{cases}$",
+   "correct_answer": "$(5;\\ +\\infty)$",
+   "answer_type": "interval",
+   "explanation": "Пересечение лучей $[2;+\\infty)$ и $(5;+\\infty)$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$[2;\\ +\\infty)$",
+     "error_code": "4.2.2.union",
+     "hint": "Нужно пересечение: $x > 5$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-4.2.2-03",
+   "kind": "task",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.2",
+   "subtopic_title": "Системы линейных неравенств",
+   "skill_id": "4.2.2.s4",
+   "difficulty": 2,
+   "question": "Найдите все целые решения системы $\\begin{cases} x - 2 \\le 1, \\\\ 2x + 5 > 3. \\end{cases}$",
+   "correct_answer": "$0;\\ 1;\\ 2;\\ 3$",
+   "answer_type": "number_set",
+   "explanation": "$x \\le 3$ и $x > -1$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$1;\\ 2;\\ 3$",
+     "error_code": "4.2.2.integers",
+     "hint": "$0 > -1$ — тоже решение."
+    }
+   ]
+  },
+  {
+   "external_id": "A-4.2.2-04",
+   "kind": "task",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.2",
+   "subtopic_title": "Системы линейных неравенств",
+   "skill_id": "4.2.2.s3",
+   "difficulty": 2,
+   "question": "Решите систему неравенств $\\begin{cases} 4x - 3 < 9, \\\\ 1 - x < 4. \\end{cases}$",
+   "correct_answer": "$(-3;\\ 3)$",
+   "answer_type": "interval",
+   "explanation": "$x < 3$ и $x > -3$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(-\\infty;\\ 3)$",
+     "error_code": "4.2.2.single",
+     "hint": "Второе неравенство даёт $x > -3$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-4.2.2-05",
+   "kind": "task",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.2",
+   "subtopic_title": "Системы линейных неравенств",
+   "skill_id": "4.2.2.s4",
+   "difficulty": 3,
+   "question": "Найдите наибольшее целое решение системы $\\begin{cases} 3 - 2x \\ge -7, \\\\ \\dfrac{x}{2} + 1 > 0. \\end{cases}$",
+   "correct_answer": "$5$",
+   "answer_type": "number",
+   "explanation": "$-2x \\ge -10 \\Rightarrow x \\le 5$; $x > -2$. Наибольшее целое — $5$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$4$",
+     "error_code": "4.2.2.bracket",
+     "hint": "$x \\le 5$ — само $5$ подходит."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.1.1-01",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.1.1",
+   "subtopic_title": "Значение функции и аргумента",
+   "skill_id": "5.1.1.s1",
+   "difficulty": 1,
+   "question": "Функция задана формулой $y = 5 - 2x$. Найдите $y(-3)$.",
+   "correct_answer": "$11$",
+   "answer_type": "number",
+   "explanation": "$5 - 2 \\cdot (-3) = 11$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-1$",
+     "error_code": "5.1.1.swap",
+     "hint": "$5 - 2 \\cdot (-3) = 11$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.1.1-02",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.1.1",
+   "subtopic_title": "Значение функции и аргумента",
+   "skill_id": "5.1.1.s2",
+   "difficulty": 1,
+   "question": "Функция задана формулой $y = 4x - 6$. При каком $x$ значение функции равно $10$?",
+   "correct_answer": "$4$",
+   "answer_type": "number",
+   "explanation": "$4x - 6 = 10$, $x = 4$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$34$",
+     "error_code": "5.1.1.swap",
+     "hint": "Дано $y = 10$; решите $4x - 6 = 10$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.1.1-05",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.1.1",
+   "subtopic_title": "Значение функции и аргумента",
+   "skill_id": "5.1.1.s4",
+   "difficulty": 3,
+   "question": "При каких значениях $a$ точка $(a;\\ 10)$ лежит на графике функции $y = x^2 + 1$?",
+   "correct_answer": "$-3;\\ 3$",
+   "answer_type": "number_set",
+   "explanation": "$a^2 + 1 = 10$, $a^2 = 9$, $a = \\pm 3$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$3$",
+     "error_code": "5.1.1.roots",
+     "hint": "$a^2 = 9$ даёт и $a = -3$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.1.2-02",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.1.2",
+   "subtopic_title": "Область определения и множество значений",
+   "skill_id": "5.1.2.s4",
+   "difficulty": 1,
+   "question": "Найдите область определения функции $y = \\sqrt{3 - x}$.",
+   "correct_answer": "$(-\\infty;\\ 3]$",
+   "answer_type": "interval",
+   "explanation": "$3 - x \\ge 0$, $x \\le 3$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(-\\infty;\\ 3)$",
+     "error_code": "5.1.2.strict",
+     "hint": "$3 - x \\ge 0$ — нестрого."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.2.1-02",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.2.1",
+   "subtopic_title": "График y=kx+b",
+   "skill_id": "5.2.1.s3",
+   "difficulty": 1,
+   "question": "Найдите точки пересечения графика $y = -1{,}5x + 6$ с осями координат.",
+   "correct_answer": "$(4;\\ 0)$ и $(0;\\ 6)$",
+   "answer_type": "point_set",
+   "explanation": "$y=0 \\Rightarrow x = 4$; $x = 0 \\Rightarrow y = 6$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(0;\\ 4)$ и $(6;\\ 0)$",
+     "error_code": "5.2.1.axes",
+     "hint": "С осью $Ox$ при $y = 0$: $x = 4$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.3.1-02",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.3.1",
+   "subtopic_title": "Парабола y=ax²",
+   "skill_id": "5.3.1.s2",
+   "difficulty": 1,
+   "question": "Найдите значение функции $y = -x^2$ при $x = 4$.",
+   "correct_answer": "$-16$",
+   "answer_type": "number",
+   "explanation": "$-(4^2) = -16$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$16$",
+     "error_code": "5.3.1.sign",
+     "hint": "$-x^2 = -(x^2)$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.3.1-04",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.3.1",
+   "subtopic_title": "Парабола y=ax²",
+   "skill_id": "5.3.1.s4",
+   "difficulty": 2,
+   "question": "Для функции $y = ax^2$ известно, что $y(-4) = 8$. Найдите $y(4)$.",
+   "correct_answer": "$8$",
+   "answer_type": "number",
+   "explanation": "Симметрия параболы относительно оси $Oy$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-8$",
+     "error_code": "5.3.1.symmetry",
+     "hint": "$y(4) = y(-4)$ — парабола $y = ax^2$ симметрична."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.3.2-01",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.3.2",
+   "subtopic_title": "График y=ax²+bx+c",
+   "skill_id": "5.3.2.s1",
+   "difficulty": 1,
+   "question": "Найдите нули функции $y = x^2 + 2x - 8$.",
+   "correct_answer": "$-4;\\ 2$",
+   "answer_type": "number_set",
+   "explanation": "По Виета: произведение $-8$, сумма $-2$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$4;\\ -2$",
+     "error_code": "5.3.2.zeros",
+     "hint": "Сумма корней $-2$: $-4$ и $2$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.3.2-02",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.3.2",
+   "subtopic_title": "График y=ax²+bx+c",
+   "skill_id": "5.3.2.s2",
+   "difficulty": 1,
+   "question": "Найдите вершину параболы $y = -x^2 + 4x + 1$.",
+   "correct_answer": "$(2;\\ 5)$",
+   "answer_type": "point",
+   "explanation": "$x_0 = 2$, $y_0 = -4 + 8 + 1 = 5$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(-2;\\ -11)$",
+     "error_code": "5.3.2.vertex",
+     "hint": "$x_0 = -\\dfrac{b}{2a} = -\\dfrac{4}{-2} = 2$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.3.2-03",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.3.2",
+   "subtopic_title": "График y=ax²+bx+c",
+   "skill_id": "5.3.2.s3",
+   "difficulty": 2,
+   "question": "Решите неравенство $x^2 - 9 > 0$, используя график функции $y = x^2 - 9$.",
+   "correct_answer": "$(-\\infty;\\ -3) \\cup (3;\\ +\\infty)$",
+   "answer_type": "interval",
+   "explanation": "Нули $\\pm 3$, ветви вверх — положительна вне отрезка $[-3;3]$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$(-3;\\ 3)$",
+     "error_code": "5.3.2.sign_intervals",
+     "hint": "Ветви вверх: положительна вне нулей."
+    }
+   ]
+  },
+  {
+   "external_id": "A-5.3.2-05",
+   "kind": "task",
+   "topic": "Функции",
+   "subtopic_id": "5.3.2",
+   "subtopic_title": "График y=ax²+bx+c",
+   "skill_id": "5.3.2.s2",
+   "difficulty": 3,
+   "question": "Найдите наибольшее значение функции $y = -3x^2 + 6x + 7$.",
+   "correct_answer": "$10$",
+   "answer_type": "number",
+   "explanation": "$x_0 = 1$, $y_0 = -3 + 6 + 7 = 10$; ветви вниз — это максимум.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$1$",
+     "error_code": "5.3.2.extremum",
+     "hint": "$1$ — абсцисса вершины; значение $y(1) = 10$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.2.1-01",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.1",
+   "subtopic_title": "n-й член арифметической прогрессии",
+   "skill_id": "6.2.1.s1",
+   "difficulty": 1,
+   "question": "Найдите разность арифметической прогрессии $12,\\ 9,\\ 6,\\ \\dots$",
+   "correct_answer": "$-3$",
+   "answer_type": "number",
+   "explanation": "$d = 9 - 12 = -3$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$3$",
+     "error_code": "6.2.1.d_sign",
+     "hint": "$d = a_2 - a_1 = 9 - 12$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.2.1-02",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.1",
+   "subtopic_title": "n-й член арифметической прогрессии",
+   "skill_id": "6.2.1.s2",
+   "difficulty": 1,
+   "question": "В арифметической прогрессии $a_1 = -4$, $d = 2{,}5$. Найдите $a_8$.",
+   "correct_answer": "$13{,}5$",
+   "answer_type": "number",
+   "explanation": "$a_8 = -4 + 7 \\cdot 2{,}5 = 13{,}5$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$16$",
+     "error_code": "6.2.1.n_minus_1",
+     "hint": "$a_8 = a_1 + 7d$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.2.1-03",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.1",
+   "subtopic_title": "n-й член арифметической прогрессии",
+   "skill_id": "6.2.1.s3",
+   "difficulty": 2,
+   "question": "В арифметической прогрессии $a_9 = 30$, $d = -2$. Найдите $a_1$.",
+   "correct_answer": "$46$",
+   "answer_type": "number",
+   "explanation": "$a_1 = a_9 - 8d = 30 + 16 = 46$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$14$",
+     "error_code": "6.2.1.back",
+     "hint": "$a_1 = a_9 - 8d = 30 + 16$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.2.1-04",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.1",
+   "subtopic_title": "n-й член арифметической прогрессии",
+   "skill_id": "6.2.1.s4",
+   "difficulty": 2,
+   "question": "В арифметической прогрессии $a_1 = 2$, $d = 7$. Какой по счёту член равен $65$?",
+   "correct_answer": "$10$",
+   "answer_type": "number",
+   "explanation": "$2 + 7(n-1) = 65$, $n - 1 = 9$, $n = 10$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$9$",
+     "error_code": "6.2.1.n_minus_1",
+     "hint": "$n - 1 = 9 \\Rightarrow n = 10$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.2.1-05",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.1",
+   "subtopic_title": "n-й член арифметической прогрессии",
+   "skill_id": "6.2.1.s2",
+   "difficulty": 3,
+   "question": "В арифметической прогрессии $a_4 = 1$, $a_{10} = 19$. Найдите $a_{20}$.",
+   "correct_answer": "$49$",
+   "answer_type": "number",
+   "explanation": "$6d = 18$, $d = 3$; $a_{20} = a_{10} + 10d = 49$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$46$",
+     "error_code": "6.2.1.steps",
+     "hint": "От $a_{10}$ до $a_{20}$ десять шагов: $19 + 30$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.2.2-01",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.2",
+   "subtopic_title": "Сумма арифметической прогрессии",
+   "skill_id": "6.2.2.s2",
+   "difficulty": 1,
+   "question": "В арифметической прогрессии $a_1 = -5$, $d = 3$. Найдите $S_8$.",
+   "correct_answer": "$44$",
+   "answer_type": "number",
+   "explanation": "$S_8 = \\dfrac{-10 + 21}{2} \\cdot 8 = 44$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$88$",
+     "error_code": "6.2.2.half",
+     "hint": "$S_8 = \\dfrac{2a_1 + 7d}{2} \\cdot 8$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.2.2-02",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.2",
+   "subtopic_title": "Сумма арифметической прогрессии",
+   "skill_id": "6.2.2.s1",
+   "difficulty": 1,
+   "question": "В арифметической прогрессии $a_1 = 7$, $a_{20} = 64$. Найдите $S_{20}$.",
+   "correct_answer": "$710$",
+   "answer_type": "number",
+   "explanation": "$S_{20} = \\dfrac{7 + 64}{2} \\cdot 20 = 710$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$1420$",
+     "error_code": "6.2.2.half",
+     "hint": "$\\dfrac{7 + 64}{2} \\cdot 20$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.2.2-03",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.2",
+   "subtopic_title": "Сумма арифметической прогрессии",
+   "skill_id": "6.2.2.s3",
+   "difficulty": 2,
+   "question": "В арифметической прогрессии $a_1 = 4$ и $S_5 = 50$. Найдите разность $d$.",
+   "correct_answer": "$3$",
+   "answer_type": "number",
+   "explanation": "$\\dfrac{8 + 4d}{2} \\cdot 5 = 50$, $8 + 4d = 20$, $d = 3$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$2{,}4$",
+     "error_code": "6.2.2.n_minus_1",
+     "hint": "$S_5 = \\dfrac{2 \\cdot 4 + 4d}{2} \\cdot 5$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.2.2-04",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.2",
+   "subtopic_title": "Сумма арифметической прогрессии",
+   "skill_id": "6.2.2.s4",
+   "difficulty": 2,
+   "question": "Найдите сумму всех натуральных чисел, кратных $3$, от $3$ до $60$ включительно.",
+   "correct_answer": "$630$",
+   "answer_type": "number",
+   "explanation": "$n = 20$, $S = \\dfrac{3 + 60}{2} \\cdot 20 = 630$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$1890$",
+     "error_code": "6.2.2.count",
+     "hint": "Членов $20$ (от $3$ до $60$ с шагом $3$)."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.2.2-05",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.2",
+   "subtopic_title": "Сумма арифметической прогрессии",
+   "skill_id": "6.2.2.s3",
+   "difficulty": 3,
+   "question": "В арифметической прогрессии $a_1 = 5$, $d = 2$. Найдите число членов $n$, при котором $S_n = 140$.",
+   "correct_answer": "$10$",
+   "answer_type": "number",
+   "explanation": "$S_n = \\dfrac{10 + 2(n-1)}{2} n = n(n + 4) = 140$; $n^2 + 4n - 140 = 0$, $n = 10$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-14$",
+     "error_code": "6.2.2.quadratic",
+     "hint": "Номер натуральный: $n = 10$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.3.1-01",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.1",
+   "subtopic_title": "n-й член геометрической прогрессии",
+   "skill_id": "6.3.1.s1",
+   "difficulty": 1,
+   "question": "Найдите знаменатель геометрической прогрессии $2,\\ -10,\\ 50,\\ \\dots$",
+   "correct_answer": "$-5$",
+   "answer_type": "number",
+   "explanation": "$q = -10 : 2 = -5$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$-12$",
+     "error_code": "6.3.1.q_diff",
+     "hint": "$q = b_2 : b_1$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.3.1-02",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.1",
+   "subtopic_title": "n-й член геометрической прогрессии",
+   "skill_id": "6.3.1.s2",
+   "difficulty": 1,
+   "question": "В геометрической прогрессии $b_1 = -2$, $q = -3$. Найдите $b_5$.",
+   "correct_answer": "$-162$",
+   "answer_type": "number",
+   "explanation": "$b_5 = -2 \\cdot (-3)^4 = -2 \\cdot 81 = -162$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$162$",
+     "error_code": "6.3.1.sign_q",
+     "hint": "$-2 \\cdot 81 = -162$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.3.1-03",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.1",
+   "subtopic_title": "n-й член геометрической прогрессии",
+   "skill_id": "6.3.1.s3",
+   "difficulty": 2,
+   "question": "В геометрической прогрессии $b_4 = 250$, $q = 5$. Найдите $b_1$.",
+   "correct_answer": "$2$",
+   "answer_type": "number",
+   "explanation": "$b_1 = 250 : 5^3 = 2$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$0{,}4$",
+     "error_code": "6.3.1.back",
+     "hint": "$b_1 = b_4 : q^3 = 250 : 125$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.3.1-04",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.1",
+   "subtopic_title": "n-й член геометрической прогрессии",
+   "skill_id": "6.3.1.s2",
+   "difficulty": 2,
+   "question": "В геометрической прогрессии $b_1 = 64$, $q = \\dfrac12$. Найдите $b_7$.",
+   "correct_answer": "$1$",
+   "answer_type": "number",
+   "explanation": "$b_7 = 64 \\cdot \\left(\\dfrac12\\right)^6 = 64 : 64 = 1$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$0{,}5$",
+     "error_code": "6.3.1.q_power",
+     "hint": "$b_7 = 64 \\cdot \\left(\\frac12\\right)^6$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.3.1-05",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.1",
+   "subtopic_title": "n-й член геометрической прогрессии",
+   "skill_id": "6.3.1.s4",
+   "difficulty": 3,
+   "question": "В геометрической прогрессии $b_3 = 12$, $b_5 = 48$, $q < 0$. Найдите $b_4$.",
+   "correct_answer": "$-24$",
+   "answer_type": "number",
+   "explanation": "$q^2 = 48 : 12 = 4$, $q = -2$; $b_4 = b_3 q = -24$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$24$",
+     "error_code": "6.3.1.sign_q",
+     "hint": "$q = -2$, поэтому $b_4 = 12 \\cdot (-2) = -24$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.3.2-01",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.2",
+   "subtopic_title": "Сумма первых n членов",
+   "skill_id": "6.3.2.s1",
+   "difficulty": 1,
+   "question": "В геометрической прогрессии $b_1 = 5$, $q = 2$. Найдите $S_4$.",
+   "correct_answer": "$75$",
+   "answer_type": "number",
+   "explanation": "$S_4 = 5(2^4 - 1) = 75$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$35$",
+     "error_code": "6.3.2.n_power",
+     "hint": "$S_4 = \\dfrac{5(2^4 - 1)}{2 - 1}$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.3.2-02",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.2",
+   "subtopic_title": "Сумма первых n членов",
+   "skill_id": "6.3.2.s2",
+   "difficulty": 1,
+   "question": "Вычислите $1 + 3 + 9 + 27 + 81$.",
+   "correct_answer": "$121$",
+   "answer_type": "number",
+   "explanation": "$S_5 = \\dfrac{3^5 - 1}{2} = 121$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$120$",
+     "error_code": "6.3.2.formula",
+     "hint": "$\\dfrac{3^5 - 1}{2} = 121$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.3.2-03",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.2",
+   "subtopic_title": "Сумма первых n членов",
+   "skill_id": "6.3.2.s3",
+   "difficulty": 2,
+   "question": "В геометрической прогрессии $b_1 = 1$, $q = 3$. Найдите $n$, если $S_n = 40$.",
+   "correct_answer": "$4$",
+   "answer_type": "number",
+   "explanation": "$\\dfrac{3^n - 1}{2} = 40$, $3^n = 81$, $n = 4$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$3$",
+     "error_code": "6.3.2.formula",
+     "hint": "$3^n = 81 \\Rightarrow n = 4$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.3.2-04",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.2",
+   "subtopic_title": "Сумма первых n членов",
+   "skill_id": "6.3.2.s2",
+   "difficulty": 2,
+   "question": "В геометрической прогрессии $b_1 = -4$, $q = -2$. Найдите $S_5$.",
+   "correct_answer": "$-44$",
+   "answer_type": "number",
+   "explanation": "$S_5 = \\dfrac{-4((-2)^5 - 1)}{-2 - 1} = \\dfrac{-4 \\cdot (-33)}{-3} = -44$. Проверка: $-4 + 8 - 16 + 32 - 64 = -44$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$44$",
+     "error_code": "6.3.2.formula",
+     "hint": "Проверьте прямым сложением: $-4 + 8 - 16 + 32 - 64$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-6.3.2-05",
+   "kind": "task",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.2",
+   "subtopic_title": "Сумма первых n членов",
+   "skill_id": "6.3.2.s4",
+   "difficulty": 3,
+   "question": "В первую неделю магазин продал $100$ единиц товара, а каждую следующую неделю — втрое больше, чем в предыдущую. Сколько единиц продано за три недели?",
+   "correct_answer": "$1300$",
+   "answer_type": "number",
+   "explanation": "$S_3 = \\dfrac{100(3^3 - 1)}{2} = 1300$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$900$",
+     "error_code": "6.3.2.applied",
+     "hint": "$900$ — продажи только в третью неделю; нужна сумма $100 + 300 + 900$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-9.3.1-01",
+   "kind": "task",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.1",
+   "subtopic_title": "Классическая вероятность",
+   "skill_id": "9.3.1.s3",
+   "difficulty": 1,
+   "question": "На карточках написаны числа от $1$ до $12$. Наугад берут одну. Найдите вероятность того, что число кратно $3$.",
+   "correct_answer": "$\\dfrac{1}{3}$",
+   "answer_type": "number",
+   "explanation": "Кратны $3$: $3, 6, 9, 12$; $\\dfrac{4}{12} = \\dfrac13$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$\\dfrac{1}{4}$",
+     "error_code": "9.3.1.favorable",
+     "hint": "Кратны $3$: $3, 6, 9, 12$ — четыре числа из $12$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-9.3.1-02",
+   "kind": "task",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.1",
+   "subtopic_title": "Классическая вероятность",
+   "skill_id": "9.3.1.s1",
+   "difficulty": 1,
+   "question": "В классе $30$ учеников, из них $12$ занимаются спортом. Найдите вероятность того, что случайно выбранный ученик занимается спортом.",
+   "correct_answer": "$0{,}4$",
+   "answer_type": "number",
+   "explanation": "$12 : 30 = 0{,}4$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$0{,}6$",
+     "error_code": "9.3.1.complement",
+     "hint": "$12 : 30 = 0{,}4$ — вероятность заниматься спортом."
+    }
+   ]
+  },
+  {
+   "external_id": "A-9.3.1-03",
+   "kind": "task",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.1",
+   "subtopic_title": "Классическая вероятность",
+   "skill_id": "9.3.1.s4",
+   "difficulty": 2,
+   "question": "Вероятность попадания стрелка в мишень равна $0{,}85$. Найдите вероятность промаха.",
+   "correct_answer": "$0{,}15$",
+   "answer_type": "number",
+   "explanation": "$1 - 0{,}85 = 0{,}15$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$0{,}85$",
+     "error_code": "9.3.1.complement",
+     "hint": "Промах — противоположное событие: $1 - 0{,}85$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-9.3.1-04",
+   "kind": "task",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.1",
+   "subtopic_title": "Классическая вероятность",
+   "skill_id": "9.3.1.s2",
+   "difficulty": 2,
+   "question": "Игральный кубик бросают дважды. Сколько всего равновозможных исходов и какова вероятность, что оба раза выпадет $6$?",
+   "correct_answer": "$36$; $\\dfrac{1}{36}$",
+   "answer_type": "number_set",
+   "explanation": "$6 \\cdot 6 = 36$ исходов; благоприятный один.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$12$; $\\dfrac{1}{12}$",
+     "error_code": "9.3.1.total",
+     "hint": "Исходов $6 \\cdot 6 = 36$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-9.3.1-05",
+   "kind": "task",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.1",
+   "subtopic_title": "Классическая вероятность",
+   "skill_id": "9.3.1.s3",
+   "difficulty": 3,
+   "question": "В соревнованиях участвуют $8$ спортсменов из России, $5$ из Китая и $7$ из Германии. Порядок выступления определяется жребием. Найдите вероятность того, что первым выступит спортсмен не из России.",
+   "correct_answer": "$0{,}6$",
+   "answer_type": "number",
+   "explanation": "Всего $20$; не из России $12$; $12 : 20 = 0{,}6$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$0{,}4$",
+     "error_code": "9.3.1.complement",
+     "hint": "Не из России — $12$ из $20$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-9.3.2-01",
+   "kind": "task",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.2",
+   "subtopic_title": "Вероятность по статистическим данным",
+   "skill_id": "9.3.2.s1",
+   "difficulty": 1,
+   "question": "Из $500$ покупателей $35$ вернули товар. Найдите частоту возврата.",
+   "correct_answer": "$0{,}07$",
+   "answer_type": "number",
+   "explanation": "$35 : 500 = 0{,}07$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$14{,}3$",
+     "error_code": "9.3.2.ratio",
+     "hint": "$35 : 500$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-9.3.2-02",
+   "kind": "task",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.2",
+   "subtopic_title": "Вероятность по статистическим данным",
+   "skill_id": "9.3.2.s2",
+   "difficulty": 1,
+   "question": "В таблице оценок за контрольную: «5» — $6$ учеников, «4» — $12$, «3» — $7$. Найдите частоту оценки «4».",
+   "correct_answer": "$0{,}48$",
+   "answer_type": "number",
+   "explanation": "Всего $25$; $12 : 25 = 0{,}48$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$0{,}12$",
+     "error_code": "9.3.2.total",
+     "hint": "Всего учеников $25$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-9.3.2-04",
+   "kind": "task",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.2",
+   "subtopic_title": "Вероятность по статистическим данным",
+   "skill_id": "9.3.2.s4",
+   "difficulty": 2,
+   "question": "Вероятность выигрыша лотерейного билета $0{,}02$. Сколько выигрышных билетов следует ожидать среди $1500$ проданных?",
+   "correct_answer": "$30$",
+   "answer_type": "number",
+   "explanation": "$1500 \\cdot 0{,}02 = 30$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$75\\,000$",
+     "error_code": "9.3.2.expectation",
+     "hint": "$1500 \\cdot 0{,}02$."
+    }
+   ]
+  },
+  {
+   "external_id": "A-9.3.2-05",
+   "kind": "task",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.2",
+   "subtopic_title": "Вероятность по статистическим данным",
+   "skill_id": "9.3.2.s4",
+   "difficulty": 3,
+   "question": "Всхожесть семян оценивается вероятностью $0{,}9$. Посеяли $1200$ семян. Сколько семян, предположительно, не взойдёт?",
+   "correct_answer": "$120$",
+   "answer_type": "number",
+   "explanation": "Вероятность невсхожести $0{,}1$; $1200 \\cdot 0{,}1 = 120$.",
+   "common_mistake": null,
+   "error_hints": [
+    {
+     "answer": "$1080$",
+     "error_code": "9.3.2.expectation",
+     "hint": "$1080$ — сколько взойдёт; не взойдёт $120$."
+    }
+   ]
+  },
+  {
+   "external_id": "E-1.4.4-01",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.4",
+   "subtopic_title": "Процент от числа",
+   "skill_id": "1.4.4.s1",
+   "difficulty": 1,
+   "question": "Найдите $15\\%$ от $240$.",
+   "correct_answer": "$36$",
+   "answer_type": "number",
+   "explanation": "$240 \\cdot 0{,}15 = 36$.",
+   "common_mistake": "Разделить $240$ на $15$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.4-02",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.4",
+   "subtopic_title": "Процент от числа",
+   "skill_id": "1.4.4.s4",
+   "difficulty": 1,
+   "question": "В школе $600$ учеников, $45\\%$ из них — мальчики. Сколько в школе девочек?",
+   "correct_answer": "$330$",
+   "answer_type": "number",
+   "explanation": "Девочек $55\\%$: $600 \\cdot 0{,}55 = 330$.",
+   "common_mistake": "Найти число мальчиков и остановиться.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.4-03",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.4",
+   "subtopic_title": "Процент от числа",
+   "skill_id": "1.4.4.s2",
+   "difficulty": 2,
+   "question": "Из $80$ задач ученик решил $60\\%$, а из решённых $75\\%$ — без ошибок. Сколько задач решено без ошибок?",
+   "correct_answer": "$36$",
+   "answer_type": "number",
+   "explanation": "$80 \\cdot 0{,}6 = 48$; $48 \\cdot 0{,}75 = 36$.",
+   "common_mistake": "Сложить проценты: $135\\%$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.4-04",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.4",
+   "subtopic_title": "Процент от числа",
+   "skill_id": "1.4.4.s3",
+   "difficulty": 2,
+   "question": "Зарплата $48\\,000$ руб., подоходный налог $13\\%$. Сколько получит работник после уплаты налога?",
+   "correct_answer": "$41\\,760$ руб.",
+   "answer_type": "number",
+   "explanation": "$48\\,000 \\cdot 0{,}87 = 41\\,760$.",
+   "common_mistake": "Вычесть $13$ рублей или $1300$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.4-05",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.4",
+   "subtopic_title": "Процент от числа",
+   "skill_id": "1.4.4.s3",
+   "difficulty": 3,
+   "question": "Товар стоил $2500$ руб. Его цену повысили на $12\\%$, а затем дали скидку $12\\%$. Какова итоговая цена?",
+   "correct_answer": "$2464$ руб.",
+   "answer_type": "number",
+   "explanation": "$2500 \\cdot 1{,}12 = 2800$; $2800 \\cdot 0{,}88 = 2464$.",
+   "common_mistake": "Считать, что цена вернулась к $2500$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.5-01",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.5",
+   "subtopic_title": "Число по его проценту",
+   "skill_id": "1.4.5.s1",
+   "difficulty": 1,
+   "question": "$12\\%$ числа равны $54$. Найдите число.",
+   "correct_answer": "$450$",
+   "answer_type": "number",
+   "explanation": "$54 : 0{,}12 = 450$.",
+   "common_mistake": "Умножить $54$ на $0{,}12$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.5-02",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.5",
+   "subtopic_title": "Число по его проценту",
+   "skill_id": "1.4.5.s2",
+   "difficulty": 1,
+   "question": "В саду $36$ яблонь, что составляет $40\\%$ всех деревьев. Сколько деревьев в саду?",
+   "correct_answer": "$90$",
+   "answer_type": "number",
+   "explanation": "$36 : 0{,}4 = 90$.",
+   "common_mistake": "Найти $40\\%$ от $36$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.5-03",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.5",
+   "subtopic_title": "Число по его проценту",
+   "skill_id": "1.4.5.s3",
+   "difficulty": 2,
+   "question": "После скидки $20\\%$ куртка стоит $4800$ руб. Какова цена без скидки?",
+   "correct_answer": "$6000$ руб.",
+   "answer_type": "number",
+   "explanation": "$4800$ — это $80\\%$: $4800 : 0{,}8 = 6000$.",
+   "common_mistake": "Прибавить $20\\%$ к $4800$ и получить $5760$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.5-04",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.5",
+   "subtopic_title": "Число по его проценту",
+   "skill_id": "1.4.5.s4",
+   "difficulty": 2,
+   "question": "Сколько процентов от $250$ составляет $35$? Проверьте результат.",
+   "correct_answer": "$14\\%$",
+   "answer_type": "number",
+   "explanation": "$\\dfrac{35}{250} = 0{,}14$; проверка: $250 \\cdot 0{,}14 = 35$.",
+   "common_mistake": "Найти $250 : 35$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.5-05",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.5",
+   "subtopic_title": "Число по его проценту",
+   "skill_id": "1.4.5.s2",
+   "difficulty": 3,
+   "question": "Цену товара повысили на $15\\%$, и она стала $2070$ руб. Найдите первоначальную цену.",
+   "correct_answer": "$1800$ руб.",
+   "answer_type": "number",
+   "explanation": "$2070$ — это $115\\%$: $2070 : 1{,}15 = 1800$.",
+   "common_mistake": "Вычесть $15\\%$ от $2070$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.6-01",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.6",
+   "subtopic_title": "Процентное изменение",
+   "skill_id": "1.4.6.s1",
+   "difficulty": 1,
+   "question": "Цена выросла с $200$ до $250$ руб. На сколько процентов?",
+   "correct_answer": "на $25\\%$",
+   "answer_type": "number",
+   "explanation": "$\\dfrac{50}{200} = 0{,}25$.",
+   "common_mistake": "Делить на новую цену.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.6-02",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.6",
+   "subtopic_title": "Процентное изменение",
+   "skill_id": "1.4.6.s2",
+   "difficulty": 1,
+   "question": "Масса уменьшилась с $80$ до $68$ кг. На сколько процентов?",
+   "correct_answer": "на $15\\%$",
+   "answer_type": "number",
+   "explanation": "$\\dfrac{12}{80} = 0{,}15$.",
+   "common_mistake": "Делить $12$ на $68$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.6-05",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.6",
+   "subtopic_title": "Процентное изменение",
+   "skill_id": "1.4.6.s3",
+   "difficulty": 3,
+   "question": "Цену дважды повышали на $10\\%$. На сколько процентов она выросла в итоге?",
+   "correct_answer": "на $21\\%$",
+   "answer_type": "number",
+   "explanation": "$1{,}1^2 = 1{,}21$.",
+   "common_mistake": "Ответить «на $20\\%$».",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.7-01",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.7",
+   "subtopic_title": "Практические задачи на проценты",
+   "skill_id": "1.4.7.s1",
+   "difficulty": 1,
+   "question": "Футболка стоила $900$ руб. Скидка $30\\%$. Сколько стоит футболка со скидкой?",
+   "correct_answer": "$630$ руб.",
+   "answer_type": "number",
+   "explanation": "$900 \\cdot 0{,}7 = 630$.",
+   "common_mistake": "Вычесть $30$ руб.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.7-02",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.7",
+   "subtopic_title": "Практические задачи на проценты",
+   "skill_id": "1.4.7.s2",
+   "difficulty": 1,
+   "question": "На вклад $50\\,000$ руб. начисляется $8\\%$ годовых (простые проценты). Сколько будет на счёте через год?",
+   "correct_answer": "$54\\,000$ руб.",
+   "answer_type": "number",
+   "explanation": "$50\\,000 \\cdot 1{,}08$.",
+   "common_mistake": "Начислить $8$ руб.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.7-03",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.7",
+   "subtopic_title": "Практические задачи на проценты",
+   "skill_id": "1.4.7.s3",
+   "difficulty": 2,
+   "question": "В $300$ г раствора $45$ г соли. Сколько процентов составляет соль?",
+   "correct_answer": "$15\\%$",
+   "answer_type": "number",
+   "explanation": "$45 : 300 = 0{,}15$.",
+   "common_mistake": "Разделить на массу воды.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.7-04",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.7",
+   "subtopic_title": "Практические задачи на проценты",
+   "skill_id": "1.4.7.s1",
+   "difficulty": 2,
+   "question": "Магазин купил товар по $800$ руб. и продаёт с наценкой $35\\%$, а по акции даёт скидку $10\\%$ от цены продажи. Какова цена по акции?",
+   "correct_answer": "$972$ руб.",
+   "answer_type": "number",
+   "explanation": "$800 \\cdot 1{,}35 = 1080$; $1080 \\cdot 0{,}9 = 972$.",
+   "common_mistake": "Считать наценку $25\\%$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-1.4.7-05",
+   "kind": "example",
+   "topic": "Проценты",
+   "subtopic_id": "1.4.7",
+   "subtopic_title": "Практические задачи на проценты",
+   "skill_id": "1.4.7.s4",
+   "difficulty": 3,
+   "question": "Стоимость проезда в автобусе $40$ руб. Учащимся скидка $50\\%$. Сколько рублей заплатят за проезд $3$ взрослых и $5$ учащихся?",
+   "correct_answer": "$220$ руб.",
+   "answer_type": "number",
+   "explanation": "$3 \\cdot 40 + 5 \\cdot 20 = 220$.",
+   "common_mistake": "Применить скидку ко всем.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.1.1-01",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.1",
+   "subtopic_title": "Линейные уравнения",
+   "skill_id": "3.1.1.s1",
+   "difficulty": 1,
+   "question": "Решите уравнение $7x - 21 = 0$.",
+   "correct_answer": "$3$",
+   "answer_type": "number",
+   "explanation": "$7x = 21$, откуда $x = 21 : 7 = 3$.",
+   "common_mistake": "Получить $x=-3$, забыв, что при переносе $-21$ меняет знак.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.1.1-02",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.1",
+   "subtopic_title": "Линейные уравнения",
+   "skill_id": "3.1.1.s3",
+   "difficulty": 1,
+   "question": "Решите уравнение $5x + 4 = 2x - 8$.",
+   "correct_answer": "$-4$",
+   "answer_type": "number",
+   "explanation": "Переносим: $5x - 2x = -8 - 4$, $3x = -12$, $x = -4$.",
+   "common_mistake": "Перенести слагаемое через знак равенства, не меняя его знак.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.1.1-03",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.1",
+   "subtopic_title": "Линейные уравнения",
+   "skill_id": "3.1.1.s2",
+   "difficulty": 2,
+   "question": "Решите уравнение $3(x-2) - 2(x+1) = 4$.",
+   "correct_answer": "$12$",
+   "answer_type": "number",
+   "explanation": "Раскрываем скобки: $3x - 6 - 2x - 2 = 4$, $x - 8 = 4$, $x = 12$.",
+   "common_mistake": "При раскрытии $-2(x+1)$ получить $-2x+1$ вместо $-2x-2$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.1.1-04",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.1",
+   "subtopic_title": "Линейные уравнения",
+   "skill_id": "3.1.1.s4",
+   "difficulty": 2,
+   "question": "Решите уравнение $\\dfrac{x}{3} - \\dfrac{x}{4} = 2$.",
+   "correct_answer": "$24$",
+   "answer_type": "number",
+   "explanation": "Умножаем обе части на $12$: $4x - 3x = 24$, $x = 24$.",
+   "common_mistake": "Умножить на общий знаменатель только левую часть.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.1.1-05",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.1",
+   "subtopic_title": "Линейные уравнения",
+   "skill_id": "3.1.1.s4",
+   "difficulty": 3,
+   "question": "Решите уравнение $\\dfrac{2x-1}{5} = \\dfrac{x+3}{2}$.",
+   "correct_answer": "$-17$",
+   "answer_type": "number",
+   "explanation": "Крест-накрест: $2(2x-1) = 5(x+3)$, $4x - 2 = 5x + 15$, $x = -17$. Проверка: $\\frac{-35}{5} = -7$, $\\frac{-14}{2} = -7$.",
+   "common_mistake": "Умножить числители на «свои» знаменатели вместо противоположных.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.1.2-01",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.2",
+   "subtopic_title": "Уравнения, сводимые к линейным",
+   "skill_id": "3.1.2.s1",
+   "difficulty": 1,
+   "question": "Решите уравнение $4(x+1) - 3x = 2x + 7$.",
+   "correct_answer": "$-3$",
+   "answer_type": "number",
+   "explanation": "Левая часть: $4x + 4 - 3x = x + 4$. Тогда $x + 4 = 2x + 7$, $x = -3$.",
+   "common_mistake": "Не упростить левую часть перед переносом слагаемых.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.1.2-04",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.1.2",
+   "subtopic_title": "Уравнения, сводимые к линейным",
+   "skill_id": "3.1.2.s2",
+   "difficulty": 2,
+   "question": "Решите уравнение $\\dfrac{x-1}{2} + \\dfrac{x+2}{3} = 3$.",
+   "correct_answer": "$3{,}4$",
+   "answer_type": "number",
+   "explanation": "Умножаем на $6$: $3(x-1) + 2(x+2) = 18$, $5x + 1 = 18$, $x = 3{,}4$.",
+   "common_mistake": "Забыть умножить правую часть на $6$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.2.1-01",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.1",
+   "subtopic_title": "Неполные квадратные уравнения",
+   "skill_id": "3.2.1.s1",
+   "difficulty": 1,
+   "question": "Решите уравнение $5x^2 = 0$.",
+   "correct_answer": "$0$",
+   "answer_type": "number",
+   "explanation": "$x^2 = 0$, единственный корень $x = 0$.",
+   "common_mistake": "Записать два корня $0$ и $-0$ или «нет корней».",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.2.1-02",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.1",
+   "subtopic_title": "Неполные квадратные уравнения",
+   "skill_id": "3.2.1.s2",
+   "difficulty": 1,
+   "question": "Решите уравнение $x^2 - 49 = 0$.",
+   "correct_answer": "$-7;\\ 7$",
+   "answer_type": "number_set",
+   "explanation": "$x^2 = 49$, $x = \\pm 7$.",
+   "common_mistake": "Потерять отрицательный корень.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.2.1-03",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.1",
+   "subtopic_title": "Неполные квадратные уравнения",
+   "skill_id": "3.2.1.s3",
+   "difficulty": 2,
+   "question": "Решите уравнение $3x^2 - 12x = 0$.",
+   "correct_answer": "$0;\\ 4$",
+   "answer_type": "number_set",
+   "explanation": "$3x(x - 4) = 0$, откуда $x = 0$ или $x = 4$.",
+   "common_mistake": "Разделить обе части на $x$ и потерять корень $0$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.2.1-05",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.1",
+   "subtopic_title": "Неполные квадратные уравнения",
+   "skill_id": "3.2.1.s4",
+   "difficulty": 3,
+   "question": "Решите уравнение $x^2 - 8x = 5x^2$.",
+   "correct_answer": "$-2;\\ 0$",
+   "answer_type": "number_set",
+   "explanation": "$4x^2 + 8x = 0$, $4x(x + 2) = 0$, $x = 0$ или $x = -2$.",
+   "common_mistake": "Оставить только один корень после вынесения $x$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.2.2-01",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.2",
+   "subtopic_title": "Полные квадратные уравнения",
+   "skill_id": "3.2.2.s1",
+   "difficulty": 1,
+   "question": "Найдите дискриминант уравнения $2x^2 - 5x + 1 = 0$.",
+   "correct_answer": "$17$",
+   "answer_type": "number",
+   "explanation": "$D = b^2 - 4ac = 25 - 8 = 17$.",
+   "common_mistake": "Взять $b = 5$ вместо $-5$ — на $b^2$ не влияет, но ошибка в $-4ac$ с неверным знаком.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.2.2-02",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.2",
+   "subtopic_title": "Полные квадратные уравнения",
+   "skill_id": "3.2.2.s2",
+   "difficulty": 1,
+   "question": "Решите уравнение $x^2 - 5x + 6 = 0$.",
+   "correct_answer": "$2;\\ 3$",
+   "answer_type": "number_set",
+   "explanation": "$D = 25 - 24 = 1$, $x = \\dfrac{5 \\pm 1}{2}$: $x = 3$, $x = 2$.",
+   "common_mistake": "Ошибка в знаке $b$ в формуле корней.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.2.2-04",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.2",
+   "subtopic_title": "Полные квадратные уравнения",
+   "skill_id": "3.2.2.s2",
+   "difficulty": 2,
+   "question": "Решите уравнение $2x^2 + 3x - 5 = 0$.",
+   "correct_answer": "$-2{,}5;\\ 1$",
+   "answer_type": "number_set",
+   "explanation": "$D = 9 + 40 = 49$, $x = \\dfrac{-3 \\pm 7}{4}$: $x = 1$, $x = -2{,}5$.",
+   "common_mistake": "Делить на $2$ вместо $2a = 4$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.2.2-05",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.2",
+   "subtopic_title": "Полные квадратные уравнения",
+   "skill_id": "3.2.2.s4",
+   "difficulty": 3,
+   "question": "Решите уравнение $3x^2 - 7x + 2 = 0$ и проверьте найденные корни подстановкой.",
+   "correct_answer": "$\\dfrac{1}{3};\\ 2$",
+   "answer_type": "number_set",
+   "explanation": "$D = 49 - 24 = 25$, $x = \\dfrac{7 \\pm 5}{6}$: $x = 2$, $x = \\frac13$. Проверка: $12 - 14 + 2 = 0$; $\\frac13 - \\frac73 + 2 = 0$.",
+   "common_mistake": "Округлить $\\frac13$ до $0{,}3$ и получить неверную проверку.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.2.3-02",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.3",
+   "subtopic_title": "Теорема Виета",
+   "skill_id": "3.2.3.s2",
+   "difficulty": 1,
+   "question": "Подберите корни уравнения $x^2 + 3x - 10 = 0$.",
+   "correct_answer": "$-5;\\ 2$",
+   "answer_type": "number_set",
+   "explanation": "Ищем два числа с произведением $-10$ и суммой $-3$: это $-5$ и $2$.",
+   "common_mistake": "Взять $5$ и $-2$ (сумма $3$, а нужна $-3$).",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.2.3-04",
+   "kind": "example",
+   "topic": "Уравнения",
+   "subtopic_id": "3.2.3",
+   "subtopic_title": "Теорема Виета",
+   "skill_id": "3.2.3.s4",
+   "difficulty": 2,
+   "question": "Пусть $x_1, x_2$ — корни уравнения $x^2 - 6x + 4 = 0$. Найдите $x_1^2 + x_2^2$.",
+   "correct_answer": "$28$",
+   "answer_type": "number",
+   "explanation": "$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = 36 - 8 = 28$.",
+   "common_mistake": "Считать, что $x_1^2 + x_2^2 = (x_1+x_2)^2$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.3.1-01",
+   "kind": "example",
+   "topic": "Системы",
+   "subtopic_id": "3.3.1",
+   "subtopic_title": "Системы двух линейных уравнений",
+   "skill_id": "3.3.1.s1",
+   "difficulty": 1,
+   "question": "Решите систему $\\begin{cases} y = 2x - 1, \\\\ 3x + y = 9. \\end{cases}$",
+   "correct_answer": "$(2;\\ 3)$",
+   "answer_type": "point",
+   "explanation": "Подставляем $y$: $3x + 2x - 1 = 9$, $x = 2$, $y = 3$.",
+   "common_mistake": "Найти $x$ и забыть вычислить $y$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.3.1-02",
+   "kind": "example",
+   "topic": "Системы",
+   "subtopic_id": "3.3.1",
+   "subtopic_title": "Системы двух линейных уравнений",
+   "skill_id": "3.3.1.s2",
+   "difficulty": 1,
+   "question": "Решите систему $\\begin{cases} x + y = 7, \\\\ x - y = 3. \\end{cases}$",
+   "correct_answer": "$(5;\\ 2)$",
+   "answer_type": "point",
+   "explanation": "Складываем уравнения: $2x = 10$, $x = 5$, тогда $y = 2$.",
+   "common_mistake": "Вычесть уравнения и получить $2y = 4$ с неверным знаком.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.3.1-03",
+   "kind": "example",
+   "topic": "Системы",
+   "subtopic_id": "3.3.1",
+   "subtopic_title": "Системы двух линейных уравнений",
+   "skill_id": "3.3.1.s2",
+   "difficulty": 2,
+   "question": "Решите систему $\\begin{cases} 2x + 3y = 12, \\\\ 4x - 3y = 6. \\end{cases}$",
+   "correct_answer": "$(3;\\ 2)$",
+   "answer_type": "point",
+   "explanation": "Складываем: $6x = 18$, $x = 3$. Из первого: $6 + 3y = 12$, $y = 2$.",
+   "common_mistake": "Складывать, не заметив, что коэффициенты при $y$ противоположны.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.3.1-05",
+   "kind": "example",
+   "topic": "Системы",
+   "subtopic_id": "3.3.1",
+   "subtopic_title": "Системы двух линейных уравнений",
+   "skill_id": "3.3.1.s4",
+   "difficulty": 3,
+   "question": "Сумма двух чисел равна $20$, а их разность равна $6$. Найдите эти числа.",
+   "correct_answer": "$13$ и $7$",
+   "answer_type": "number_set",
+   "explanation": "$\\begin{cases} x + y = 20, \\\\ x - y = 6 \\end{cases}$; сложение даёт $2x = 26$, $x = 13$, $y = 7$.",
+   "common_mistake": "Получить дробные числа, разделив $20$ пополам и прибавив $6$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-3.3.2-05",
+   "kind": "example",
+   "topic": "Системы",
+   "subtopic_id": "3.3.2",
+   "subtopic_title": "Графический смысл системы",
+   "skill_id": "3.3.2.s4",
+   "difficulty": 3,
+   "question": "Прямые $y = x + 1$ и $y = -2x + 7$ пересекаются в точке $A$. Найдите координаты $A$ и укажите, в какой координатной четверти она лежит.",
+   "correct_answer": "$A(2;\\ 3)$, I четверть",
+   "answer_type": "point",
+   "explanation": "$x + 1 = -2x + 7$, $x = 2$, $y = 3$; обе координаты положительны — I четверть.",
+   "common_mistake": "Перепутать нумерацию четвертей.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-4.2.1-01",
+   "kind": "example",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.1",
+   "subtopic_title": "Линейные неравенства",
+   "skill_id": "4.2.1.s1",
+   "difficulty": 1,
+   "question": "Решите неравенство $3x - 5 > 7$.",
+   "correct_answer": "$(4;\\ +\\infty)$",
+   "answer_type": "interval",
+   "explanation": "$3x > 12$, $x > 4$.",
+   "common_mistake": "Записать ответ $[4; +\\infty)$ с включённой границей.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-4.2.1-02",
+   "kind": "example",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.1",
+   "subtopic_title": "Линейные неравенства",
+   "skill_id": "4.2.1.s2",
+   "difficulty": 1,
+   "question": "Решите неравенство $-2x \\ge 8$.",
+   "correct_answer": "$(-\\infty;\\ -4]$",
+   "answer_type": "interval",
+   "explanation": "Делим на $-2$, меняя знак: $x \\le -4$.",
+   "common_mistake": "Не поменять знак при делении на отрицательное число.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-4.2.1-03",
+   "kind": "example",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.1",
+   "subtopic_title": "Линейные неравенства",
+   "skill_id": "4.2.1.s3",
+   "difficulty": 2,
+   "question": "Решите неравенство $5 - 2x < 3x + 15$.",
+   "correct_answer": "$(-2;\\ +\\infty)$",
+   "answer_type": "interval",
+   "explanation": "$-2x - 3x < 15 - 5$, $-5x < 10$, $x > -2$.",
+   "common_mistake": "Записать ответ в виде $x > -2$ без промежутка, когда требуется промежуток.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-4.2.1-05",
+   "kind": "example",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.1",
+   "subtopic_title": "Линейные неравенства",
+   "skill_id": "4.2.1.s2",
+   "difficulty": 3,
+   "question": "Решите неравенство $\\dfrac{3 - x}{2} > x + 3$.",
+   "correct_answer": "$(-\\infty;\\ -1)$",
+   "answer_type": "interval",
+   "explanation": "$3 - x > 2x + 6$, $-3x > 3$, $x < -1$.",
+   "common_mistake": "Забыть умножить $x + 3$ на $2$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-4.2.2-03",
+   "kind": "example",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.2",
+   "subtopic_title": "Системы линейных неравенств",
+   "skill_id": "4.2.2.s4",
+   "difficulty": 2,
+   "question": "Найдите все целые решения системы $\\begin{cases} 3x - 1 > 2, \\\\ x - 6 < -2. \\end{cases}$",
+   "correct_answer": "$2;\\ 3$",
+   "answer_type": "number_set",
+   "explanation": "$x > 1$ и $x < 4$, целые: $2$ и $3$.",
+   "common_mistake": "Включить границу $1$ или $4$ при строгих неравенствах.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-4.2.2-04",
+   "kind": "example",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.2",
+   "subtopic_title": "Системы линейных неравенств",
+   "skill_id": "4.2.2.s3",
+   "difficulty": 2,
+   "question": "Решите систему неравенств $\\begin{cases} 5 - x \\ge 2, \\\\ 3x + 4 > -5. \\end{cases}$",
+   "correct_answer": "$(-3;\\ 3]$",
+   "answer_type": "interval",
+   "explanation": "$x \\le 3$ и $x > -3$.",
+   "common_mistake": "Не поменять знак при переходе от $-x \\ge -3$ к $x \\le 3$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-4.2.2-05",
+   "kind": "example",
+   "topic": "Неравенства",
+   "subtopic_id": "4.2.2",
+   "subtopic_title": "Системы линейных неравенств",
+   "skill_id": "4.2.2.s4",
+   "difficulty": 3,
+   "question": "Сколько целых решений имеет система $\\begin{cases} 2(x + 1) \\le 10, \\\\ 4 - 3x < 13? \\end{cases}$",
+   "correct_answer": "$7$",
+   "answer_type": "number",
+   "explanation": "$x \\le 4$ и $x > -3$: целые $-2, -1, 0, 1, 2, 3, 4$ — семь чисел.",
+   "common_mistake": "Пропустить $0$ при подсчёте.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.1.1-01",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.1.1",
+   "subtopic_title": "Значение функции и аргумента",
+   "skill_id": "5.1.1.s1",
+   "difficulty": 1,
+   "question": "Функция задана формулой $y = 3x - 7$. Найдите значение функции при $x = 4$.",
+   "correct_answer": "$5$",
+   "answer_type": "number",
+   "explanation": "$y(4) = 3 \\cdot 4 - 7 = 5$.",
+   "common_mistake": "Подставить $4$ вместо $y$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.1.1-02",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.1.1",
+   "subtopic_title": "Значение функции и аргумента",
+   "skill_id": "5.1.1.s2",
+   "difficulty": 1,
+   "question": "Функция задана формулой $y = -2x + 9$. При каком значении аргумента значение функции равно $1$?",
+   "correct_answer": "$4$",
+   "answer_type": "number",
+   "explanation": "$-2x + 9 = 1$, $-2x = -8$, $x = 4$.",
+   "common_mistake": "Подставить $1$ вместо $x$ и найти $y = 7$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.1.1-05",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.1.1",
+   "subtopic_title": "Значение функции и аргумента",
+   "skill_id": "5.1.1.s2",
+   "difficulty": 3,
+   "question": "Функция задана формулой $y = x^2 - 4x$. При каких значениях $x$ значение функции равно $5$?",
+   "correct_answer": "$-1;\\ 5$",
+   "answer_type": "number_set",
+   "explanation": "$x^2 - 4x - 5 = 0$, $D = 36$, $x = 5$ или $x = -1$.",
+   "common_mistake": "Найти только один корень.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.1.2-02",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.1.2",
+   "subtopic_title": "Область определения и множество значений",
+   "skill_id": "5.1.2.s4",
+   "difficulty": 1,
+   "question": "Найдите область определения функции $y = \\sqrt{x + 2}$.",
+   "correct_answer": "$[-2;\\ +\\infty)$",
+   "answer_type": "interval",
+   "explanation": "Подкоренное выражение неотрицательно: $x + 2 \\ge 0$, $x \\ge -2$.",
+   "common_mistake": "Написать строгое неравенство $x > -2$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.1.2-05",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.1.2",
+   "subtopic_title": "Область определения и множество значений",
+   "skill_id": "5.1.2.s4",
+   "difficulty": 3,
+   "question": "Найдите область определения функции $y = \\dfrac{\\sqrt{6 - 2x}}{x + 1}$.",
+   "correct_answer": "$(-\\infty;\\ -1) \\cup (-1;\\ 3]$",
+   "answer_type": "interval",
+   "explanation": "$6 - 2x \\ge 0 \\Rightarrow x \\le 3$; $x + 1 \\ne 0 \\Rightarrow x \\ne -1$.",
+   "common_mistake": "Забыть исключить $x = -1$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.2.1-02",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.2.1",
+   "subtopic_title": "График y=kx+b",
+   "skill_id": "5.2.1.s3",
+   "difficulty": 1,
+   "question": "Найдите точки пересечения графика $y = 2x - 8$ с осями координат.",
+   "correct_answer": "$(4;\\ 0)$ и $(0;\\ -8)$",
+   "answer_type": "point_set",
+   "explanation": "С осью $Ox$: $y = 0 \\Rightarrow x = 4$; с осью $Oy$: $x = 0 \\Rightarrow y = -8$.",
+   "common_mistake": "Перепутать оси: записать $(0;4)$ и $(-8;0)$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.3.1-02",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.3.1",
+   "subtopic_title": "Парабола y=ax²",
+   "skill_id": "5.3.1.s2",
+   "difficulty": 1,
+   "question": "Найдите значение функции $y = 2x^2$ при $x = -3$.",
+   "correct_answer": "$18$",
+   "answer_type": "number",
+   "explanation": "$2 \\cdot (-3)^2 = 2 \\cdot 9 = 18$.",
+   "common_mistake": "Получить $-18$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.3.1-04",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.3.1",
+   "subtopic_title": "Парабола y=ax²",
+   "skill_id": "5.3.1.s4",
+   "difficulty": 2,
+   "question": "График $y = ax^2$ проходит через точку $(3;\\ -6)$. Найдите значение функции при $x = -3$.",
+   "correct_answer": "$-6$",
+   "answer_type": "number",
+   "explanation": "Парабола симметрична относительно оси $Oy$: $y(-3) = y(3) = -6$.",
+   "common_mistake": "Вычислять $a$, хотя достаточно симметрии.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.3.2-01",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.3.2",
+   "subtopic_title": "График y=ax²+bx+c",
+   "skill_id": "5.3.2.s1",
+   "difficulty": 1,
+   "question": "Найдите нули функции $y = x^2 - 5x + 4$.",
+   "correct_answer": "$1;\\ 4$",
+   "answer_type": "number_set",
+   "explanation": "$x^2 - 5x + 4 = 0$, по Виета корни $1$ и $4$.",
+   "common_mistake": "Найти вершину вместо нулей.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.3.2-02",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.3.2",
+   "subtopic_title": "График y=ax²+bx+c",
+   "skill_id": "5.3.2.s2",
+   "difficulty": 1,
+   "question": "Найдите координаты вершины параболы $y = x^2 - 6x + 5$.",
+   "correct_answer": "$(3;\\ -4)$",
+   "answer_type": "point",
+   "explanation": "$x_0 = -\\dfrac{b}{2a} = 3$; $y_0 = 9 - 18 + 5 = -4$.",
+   "common_mistake": "Взять $x_0 = \\dfrac{b}{2a} = -3$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.3.2-03",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.3.2",
+   "subtopic_title": "График y=ax²+bx+c",
+   "skill_id": "5.3.2.s3",
+   "difficulty": 2,
+   "question": "При каких значениях $x$ функция $y = x^2 - 2x - 3$ принимает отрицательные значения?",
+   "correct_answer": "$(-1;\\ 3)$",
+   "answer_type": "interval",
+   "explanation": "Нули $-1$ и $3$; ветви вверх, значит $y < 0$ между нулями.",
+   "common_mistake": "Записать объединение внешних промежутков.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-5.3.2-05",
+   "kind": "example",
+   "topic": "Функции",
+   "subtopic_id": "5.3.2",
+   "subtopic_title": "График y=ax²+bx+c",
+   "skill_id": "5.3.2.s2",
+   "difficulty": 3,
+   "question": "Найдите наименьшее значение функции $y = 2x^2 - 8x + 3$.",
+   "correct_answer": "$-5$",
+   "answer_type": "number",
+   "explanation": "Ветви вверх, минимум в вершине: $x_0 = 2$, $y_0 = 8 - 16 + 3 = -5$.",
+   "common_mistake": "Ответить $x_0 = 2$ вместо $y_0$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.2.1-01",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.1",
+   "subtopic_title": "n-й член арифметической прогрессии",
+   "skill_id": "6.2.1.s1",
+   "difficulty": 1,
+   "question": "Найдите разность арифметической прогрессии $7,\\ 11,\\ 15,\\ \\dots$",
+   "correct_answer": "$4$",
+   "answer_type": "number",
+   "explanation": "$d = a_2 - a_1 = 11 - 7 = 4$.",
+   "common_mistake": "Вычесть в обратном порядке и получить $-4$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.2.1-02",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.1",
+   "subtopic_title": "n-й член арифметической прогрессии",
+   "skill_id": "6.2.1.s2",
+   "difficulty": 1,
+   "question": "В арифметической прогрессии $a_1 = 5$, $d = -3$. Найдите $a_{10}$.",
+   "correct_answer": "$-22$",
+   "answer_type": "number",
+   "explanation": "$a_{10} = a_1 + 9d = 5 - 27 = -22$.",
+   "common_mistake": "Умножить $d$ на $10$, а не на $9$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.2.1-03",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.1",
+   "subtopic_title": "n-й член арифметической прогрессии",
+   "skill_id": "6.2.1.s3",
+   "difficulty": 2,
+   "question": "В арифметической прогрессии $a_6 = 20$, $d = 3$. Найдите $a_1$.",
+   "correct_answer": "$5$",
+   "answer_type": "number",
+   "explanation": "$a_6 = a_1 + 5d$, $a_1 = 20 - 15 = 5$.",
+   "common_mistake": "Вычесть $6d$ вместо $5d$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.2.1-04",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.1",
+   "subtopic_title": "n-й член арифметической прогрессии",
+   "skill_id": "6.2.1.s4",
+   "difficulty": 2,
+   "question": "Арифметическая прогрессия задана условиями $a_1 = -8$, $d = 5$. Найдите номер члена, равного $47$.",
+   "correct_answer": "$12$",
+   "answer_type": "number",
+   "explanation": "$-8 + 5(n-1) = 47$, $n - 1 = 11$, $n = 12$.",
+   "common_mistake": "Забыть прибавить $1$ после нахождения $n-1$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.2.1-05",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.1",
+   "subtopic_title": "n-й член арифметической прогрессии",
+   "skill_id": "6.2.1.s2",
+   "difficulty": 3,
+   "question": "В арифметической прогрессии $a_3 = 10$, $a_7 = 22$. Найдите $a_{15}$.",
+   "correct_answer": "$46$",
+   "answer_type": "number",
+   "explanation": "$a_7 - a_3 = 4d = 12$, $d = 3$; $a_{15} = a_7 + 8d = 22 + 24 = 46$.",
+   "common_mistake": "Считать, что между $a_3$ и $a_7$ три шага $d$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.2.2-01",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.2",
+   "subtopic_title": "Сумма арифметической прогрессии",
+   "skill_id": "6.2.2.s2",
+   "difficulty": 1,
+   "question": "В арифметической прогрессии $a_1 = 3$, $d = 4$. Найдите сумму первых десяти членов.",
+   "correct_answer": "$210$",
+   "answer_type": "number",
+   "explanation": "$S_{10} = \\dfrac{2a_1 + 9d}{2} \\cdot 10 = \\dfrac{6 + 36}{2} \\cdot 10 = 210$.",
+   "common_mistake": "Использовать $10d$ вместо $9d$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.2.2-02",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.2",
+   "subtopic_title": "Сумма арифметической прогрессии",
+   "skill_id": "6.2.2.s1",
+   "difficulty": 1,
+   "question": "В арифметической прогрессии $a_1 = 2$, $a_{12} = 35$. Найдите $S_{12}$.",
+   "correct_answer": "$222$",
+   "answer_type": "number",
+   "explanation": "$S_{12} = \\dfrac{a_1 + a_{12}}{2} \\cdot 12 = \\dfrac{37}{2} \\cdot 12 = 222$.",
+   "common_mistake": "Забыть разделить на $2$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.2.2-03",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.2",
+   "subtopic_title": "Сумма арифметической прогрессии",
+   "skill_id": "6.2.2.s3",
+   "difficulty": 2,
+   "question": "В арифметической прогрессии $a_1 = 1$, $d = 2$. При каком $n$ сумма первых $n$ членов равна $100$?",
+   "correct_answer": "$10$",
+   "answer_type": "number",
+   "explanation": "$S_n = \\dfrac{2 + 2(n-1)}{2} \\cdot n = n^2$; $n^2 = 100$, $n = 10$.",
+   "common_mistake": "Оставить $n = -10$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.2.2-04",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.2",
+   "subtopic_title": "Сумма арифметической прогрессии",
+   "skill_id": "6.2.2.s4",
+   "difficulty": 2,
+   "question": "Найдите сумму всех нечётных чисел от $1$ до $49$ включительно.",
+   "correct_answer": "$625$",
+   "answer_type": "number",
+   "explanation": "Прогрессия $1, 3, \\dots, 49$: $d = 2$, $n = 25$, $S = \\dfrac{1 + 49}{2} \\cdot 25 = 625$.",
+   "common_mistake": "Взять $n = 49$ или $n = 24$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.2.2-05",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.2.2",
+   "subtopic_title": "Сумма арифметической прогрессии",
+   "skill_id": "6.2.2.s4",
+   "difficulty": 3,
+   "question": "В амфитеатре $12$ рядов. В первом ряду $20$ мест, в каждом следующем — на $2$ больше, чем в предыдущем. Сколько всего мест в амфитеатре?",
+   "correct_answer": "$372$",
+   "answer_type": "number",
+   "explanation": "$a_{12} = 20 + 11 \\cdot 2 = 42$; $S_{12} = \\dfrac{20 + 42}{2} \\cdot 12 = 372$.",
+   "common_mistake": "Найти число мест в последнем ряду и остановиться.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.3.1-01",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.1",
+   "subtopic_title": "n-й член геометрической прогрессии",
+   "skill_id": "6.3.1.s1",
+   "difficulty": 1,
+   "question": "Найдите знаменатель геометрической прогрессии $3,\\ 6,\\ 12,\\ 24,\\ \\dots$",
+   "correct_answer": "$2$",
+   "answer_type": "number",
+   "explanation": "$q = \\dfrac{b_2}{b_1} = \\dfrac{6}{3} = 2$.",
+   "common_mistake": "Вычесть члены, как в арифметической прогрессии.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.3.1-02",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.1",
+   "subtopic_title": "n-й член геометрической прогрессии",
+   "skill_id": "6.3.1.s2",
+   "difficulty": 1,
+   "question": "В геометрической прогрессии $b_1 = 5$, $q = 3$. Найдите $b_4$.",
+   "correct_answer": "$135$",
+   "answer_type": "number",
+   "explanation": "$b_4 = b_1 q^3 = 5 \\cdot 27 = 135$.",
+   "common_mistake": "Возвести $q$ в четвёртую степень.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.3.1-03",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.1",
+   "subtopic_title": "n-й член геометрической прогрессии",
+   "skill_id": "6.3.1.s3",
+   "difficulty": 2,
+   "question": "В геометрической прогрессии $b_5 = 48$, $q = 2$. Найдите $b_1$.",
+   "correct_answer": "$3$",
+   "answer_type": "number",
+   "explanation": "$b_5 = b_1 q^4$, $b_1 = 48 : 16 = 3$.",
+   "common_mistake": "Разделить на $q^5$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.3.1-05",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.1",
+   "subtopic_title": "n-й член геометрической прогрессии",
+   "skill_id": "6.3.1.s4",
+   "difficulty": 3,
+   "question": "В геометрической прогрессии $b_2 = 6$, $b_4 = 54$, $q > 0$. Найдите $b_6$.",
+   "correct_answer": "$486$",
+   "answer_type": "number",
+   "explanation": "$b_4 = b_2 q^2$, $q^2 = 9$, $q = 3$; $b_6 = b_4 q^2 = 54 \\cdot 9 = 486$.",
+   "common_mistake": "Взять $q = -3$, не учитывая условие $q > 0$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.3.2-01",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.2",
+   "subtopic_title": "Сумма первых n членов",
+   "skill_id": "6.3.2.s1",
+   "difficulty": 1,
+   "question": "В геометрической прогрессии $b_1 = 2$, $q = 3$. Найдите сумму первых пяти членов.",
+   "correct_answer": "$242$",
+   "answer_type": "number",
+   "explanation": "$S_5 = \\dfrac{b_1(q^5 - 1)}{q - 1} = \\dfrac{2 \\cdot 242}{2} = 242$.",
+   "common_mistake": "Использовать $q^4$ вместо $q^5$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.3.2-02",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.2",
+   "subtopic_title": "Сумма первых n членов",
+   "skill_id": "6.3.2.s2",
+   "difficulty": 1,
+   "question": "Вычислите сумму $1 + 2 + 4 + \\dots + 128$.",
+   "correct_answer": "$255$",
+   "answer_type": "number",
+   "explanation": "Это $8$ членов прогрессии с $b_1 = 1$, $q = 2$: $S_8 = 2^8 - 1 = 255$.",
+   "common_mistake": "Неверно посчитать число членов.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.3.2-03",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.2",
+   "subtopic_title": "Сумма первых n членов",
+   "skill_id": "6.3.2.s3",
+   "difficulty": 2,
+   "question": "В геометрической прогрессии $b_1 = 3$, $q = 2$. Найдите $n$, если $S_n = 93$.",
+   "correct_answer": "$5$",
+   "answer_type": "number",
+   "explanation": "$3(2^n - 1) = 93$, $2^n = 32$, $n = 5$.",
+   "common_mistake": "Получить $2^n = 31$, забыв про $-1$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.3.2-04",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.2",
+   "subtopic_title": "Сумма первых n членов",
+   "skill_id": "6.3.2.s2",
+   "difficulty": 2,
+   "question": "Найдите сумму первых шести членов геометрической прогрессии $96,\\ 48,\\ 24,\\ \\dots$",
+   "correct_answer": "$189$",
+   "answer_type": "number",
+   "explanation": "$q = \\dfrac12$; $S_6 = \\dfrac{96\\left(1 - \\frac{1}{64}\\right)}{1 - \\frac12} = 192 \\cdot \\dfrac{63}{64} = 189$.",
+   "common_mistake": "Ошибиться при делении на $\\frac12$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-6.3.2-05",
+   "kind": "example",
+   "topic": "Прогрессии",
+   "subtopic_id": "6.3.2",
+   "subtopic_title": "Сумма первых n членов",
+   "skill_id": "6.3.2.s4",
+   "difficulty": 3,
+   "question": "В первый день ученик решил $3$ задачи, а в каждый следующий день — вдвое больше, чем в предыдущий. Сколько задач он решил за $6$ дней?",
+   "correct_answer": "$189$",
+   "answer_type": "number",
+   "explanation": "$b_1 = 3$, $q = 2$: $S_6 = 3(2^6 - 1) = 3 \\cdot 63 = 189$.",
+   "common_mistake": "Найти число задач только в шестой день ($96$).",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-9.3.1-01",
+   "kind": "example",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.1",
+   "subtopic_title": "Классическая вероятность",
+   "skill_id": "9.3.1.s3",
+   "difficulty": 1,
+   "question": "Бросают игральный кубик. Найдите вероятность того, что выпадет число, большее $4$.",
+   "correct_answer": "$\\dfrac{1}{3}$",
+   "answer_type": "number",
+   "explanation": "Благоприятные исходы: $5$ и $6$ — два из шести; $P = \\dfrac26 = \\dfrac13$.",
+   "common_mistake": "Включить $4$ в благоприятные исходы.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-9.3.1-02",
+   "kind": "example",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.1",
+   "subtopic_title": "Классическая вероятность",
+   "skill_id": "9.3.1.s1",
+   "difficulty": 1,
+   "question": "На экзамене $25$ билетов, ученик не выучил $5$ из них. Сколько билетов благоприятны для ученика и какова вероятность вытянуть выученный билет?",
+   "correct_answer": "$20$; $0{,}8$",
+   "answer_type": "number_set",
+   "explanation": "Благоприятных $25 - 5 = 20$; $P = \\dfrac{20}{25} = 0{,}8$.",
+   "common_mistake": "Взять $5$ за число благоприятных исходов.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-9.3.1-03",
+   "kind": "example",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.1",
+   "subtopic_title": "Классическая вероятность",
+   "skill_id": "9.3.1.s4",
+   "difficulty": 2,
+   "question": "Вероятность того, что новая лампа неисправна, равна $0{,}03$. Найдите вероятность того, что лампа исправна.",
+   "correct_answer": "$0{,}97$",
+   "answer_type": "number",
+   "explanation": "События противоположны: $1 - 0{,}03 = 0{,}97$.",
+   "common_mistake": "Ответить $0{,}03$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-9.3.1-04",
+   "kind": "example",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.1",
+   "subtopic_title": "Классическая вероятность",
+   "skill_id": "9.3.1.s2",
+   "difficulty": 2,
+   "question": "Дважды бросают монету. Сколько равновозможных исходов? Найдите вероятность того, что оба раза выпадет орёл.",
+   "correct_answer": "$4$; $0{,}25$",
+   "answer_type": "number_set",
+   "explanation": "Исходы: ОО, ОР, РО, РР — четыре; благоприятный один; $P = \\dfrac14$.",
+   "common_mistake": "Считать исходы «два орла, орёл и решка, две решки» равновозможными (три исхода).",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-9.3.1-05",
+   "kind": "example",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.1",
+   "subtopic_title": "Классическая вероятность",
+   "skill_id": "9.3.1.s3",
+   "difficulty": 3,
+   "question": "Бросают два игральных кубика. Найдите вероятность того, что сумма выпавших очков равна $7$.",
+   "correct_answer": "$\\dfrac{1}{6}$",
+   "answer_type": "number",
+   "explanation": "Всего $36$ исходов; сумма $7$: $(1;6), (2;5), (3;4), (4;3), (5;2), (6;1)$ — шесть; $P = \\dfrac{6}{36} = \\dfrac16$.",
+   "common_mistake": "Считать пары $(1;6)$ и $(6;1)$ одним исходом.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-9.3.2-01",
+   "kind": "example",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.2",
+   "subtopic_title": "Вероятность по статистическим данным",
+   "skill_id": "9.3.2.s1",
+   "difficulty": 1,
+   "question": "Из $200$ проверенных деталей $6$ оказались бракованными. Найдите частоту брака.",
+   "correct_answer": "$0{,}03$",
+   "answer_type": "number",
+   "explanation": "$\\dfrac{6}{200} = 0{,}03$.",
+   "common_mistake": "Разделить $200$ на $6$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-9.3.2-02",
+   "kind": "example",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.2",
+   "subtopic_title": "Вероятность по статистическим данным",
+   "skill_id": "9.3.2.s2",
+   "difficulty": 1,
+   "question": "В таблице результаты $100$ бросков монеты: орёл — $58$, решка — $42$. Найдите относительную частоту выпадения орла.",
+   "correct_answer": "$0{,}58$",
+   "answer_type": "number",
+   "explanation": "$58 : 100 = 0{,}58$.",
+   "common_mistake": "Ответить $58$, не переведя в долю.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-9.3.2-04",
+   "kind": "example",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.2",
+   "subtopic_title": "Вероятность по статистическим данным",
+   "skill_id": "9.3.2.s4",
+   "difficulty": 2,
+   "question": "По многолетним наблюдениям частота дождливых дней в июне равна $0{,}3$. Сколько дождливых дней следует ожидать в июне ($30$ дней)?",
+   "correct_answer": "$9$",
+   "answer_type": "number",
+   "explanation": "$30 \\cdot 0{,}3 = 9$.",
+   "common_mistake": "Разделить $30$ на $0{,}3$.",
+   "error_hints": []
+  },
+  {
+   "external_id": "E-9.3.2-05",
+   "kind": "example",
+   "topic": "Вероятность",
+   "subtopic_id": "9.3.2",
+   "subtopic_title": "Вероятность по статистическим данным",
+   "skill_id": "9.3.2.s1",
+   "difficulty": 3,
+   "question": "Из $2500$ посеянных семян взошли $2350$. Оцените вероятность того, что случайно взятое семя не взойдёт.",
+   "correct_answer": "$0{,}06$",
+   "answer_type": "number",
+   "explanation": "Не взошли $150$; $\\dfrac{150}{2500} = 0{,}06$.",
+   "common_mistake": "Найти частоту всхожести ($0{,}94$) вместо противоположного события.",
+   "error_hints": []
+  }
+ ]
+}
