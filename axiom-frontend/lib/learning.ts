@@ -96,6 +96,9 @@ export type LessonAnswer = {
   level_up: boolean;
   mistake_id: string | null;
   mistakes_fixed: number;
+  error_code?: string | null;
+  error_title?: string | null;
+  error_hint?: string | null;
 };
 
 export type LessonSummary = {

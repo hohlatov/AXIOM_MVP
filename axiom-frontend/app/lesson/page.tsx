@@ -1,5 +1,7 @@
 "use client";
 
+import { MathText } from "@/components/MathText";
+import { ErrorHint } from "@/components/ErrorHint";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -239,11 +241,11 @@ function Example({ title, example }: { title: string; example: WorkedExample }) 
   return (
     <div className="mt-4 rounded-lg bg-paper p-4 text-sm">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">{title}</p>
-      <p className="mt-2 text-ink leading-relaxed">{example.question}</p>
+      <p className="mt-2 text-ink leading-relaxed"><MathText text={example.question} /></p>
       <p className="mt-2 text-ink">
         Ответ: <span className="font-mono font-semibold">{example.answer}</span>
       </p>
-      <p className="mt-2 text-ink leading-relaxed">{example.explanation}</p>
+      <p className="mt-2 text-ink leading-relaxed"><MathText text={example.explanation} /></p>
     </div>
   );
 }
@@ -376,7 +378,7 @@ function TaskCard({ step, onNext, onSkipCheck }: { step: LessonStep; onNext: () 
   return (
     <div className="mt-6 rounded-card border border-hairline bg-card p-6">
       <p className="text-xs font-medium uppercase tracking-wide text-indigo">{headline}</p>
-      <p className="mt-3 text-base text-ink leading-relaxed">{task.question}</p>
+      <p className="mt-3 text-base text-ink leading-relaxed"><MathText text={task.question} /></p>
 
       {!result ? (
         <div className="mt-5">
@@ -441,12 +443,13 @@ function TaskCard({ step, onNext, onSkipCheck }: { step: LessonStep; onNext: () 
       ) : (
         <div className="mt-5">
           <div className="rounded-lg bg-paper px-4 py-3 text-sm text-ink">Не сошлось. Разберём, где расхождение?</div>
+          <ErrorHint title={result.error_title} hint={result.error_hint} className="mt-3" />
           {showSolution && (
             <div className="mt-4 space-y-2 text-sm">
               <p className="text-ink">
-                Ответ: <span className="font-mono font-semibold">{result.correct_answer}</span>
+                Ответ: <span className="font-semibold"><MathText text={result.correct_answer ?? ""} /></span>
               </p>
-              <p className="text-ink leading-relaxed">{result.explanation}</p>
+              <p className="text-ink leading-relaxed"><MathText text={result.explanation ?? ""} /></p>
               <p className="text-muted">Ошибка в журнале. Через день попадётся похожее задание — решишь, и она закроется.</p>
             </div>
           )}

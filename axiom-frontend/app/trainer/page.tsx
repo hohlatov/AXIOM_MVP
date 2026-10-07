@@ -6,6 +6,8 @@ import { useRequireAuth } from "@/lib/auth";
 import { apiFetch, ApiError } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
+import { MathText } from "@/components/MathText";
+import { ErrorHint } from "@/components/ErrorHint";
 import { SUBJECT_LABELS, SubmitResult, Task } from "@/lib/progress";
 import { ENABLED_SUBJECTS, HAS_SUBJECT_CHOICE, Subject } from "@/lib/subjects";
 
@@ -119,7 +121,7 @@ export default function TrainerPage() {
             <p className="text-xs font-medium text-indigo uppercase tracking-wide">
               {task.topic}
             </p>
-            <p className="mt-3 text-base text-ink leading-relaxed">{task.question}</p>
+            <p className="mt-3 text-base text-ink leading-relaxed"><MathText text={task.question} /></p>
 
             {!result ? (
               <div className="mt-5">
@@ -167,14 +169,15 @@ export default function TrainerPage() {
                 {result.is_correct && result.mistakes_fixed > 0 && (
                   <p className="mt-3 text-sm text-ink">Старая ошибка по этой теме исправлена.</p>
                 )}
+                {!result.is_correct && <ErrorHint title={result.error_title} hint={result.error_hint} className="mt-3" />}
                 {(result.is_correct || showSolution) && (
                   <div className="mt-3 space-y-1 text-sm">
                     {!result.is_correct && (
                       <p className="text-ink">
-                        Ответ: <span className="font-mono font-semibold">{result.correct_answer}</span>
+                        Ответ: <span className="font-semibold"><MathText text={result.correct_answer} /></span>
                       </p>
                     )}
-                    <p className="text-ink leading-relaxed">{result.explanation}</p>
+                    <p className="text-ink leading-relaxed"><MathText text={result.explanation} /></p>
                   </div>
                 )}
                 <div className="mt-4 flex flex-wrap gap-2">

@@ -1,5 +1,7 @@
 "use client";
 
+import { MathText } from "@/components/MathText";
+import { ErrorHint } from "@/components/ErrorHint";
 import { useCallback, useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { useRequireAuth } from "@/lib/auth";
@@ -132,7 +134,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
           {created} · {STATUS_TEXT[mistake.status]}
         </span>
       </div>
-      <p className="mt-2 text-sm text-ink leading-relaxed">{mistake.question}</p>
+      <p className="mt-2 text-sm text-ink leading-relaxed"><MathText text={mistake.question} /></p>
       <p className="mt-1 text-sm text-muted">
         Твой ответ: <span className="font-mono">{mistake.submitted_answer}</span>
       </p>
@@ -145,15 +147,16 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
 
       {review && (
         <div className="mt-4 space-y-3 border-t border-hairline pt-4 text-sm">
+          <ErrorHint title={review.mistake.error_title} hint={review.mistake.error_hint} />
           <p className="text-ink">
-            Ответ: <span className="font-mono font-semibold">{review.correct_answer}</span>
+            Ответ: <span className="font-semibold"><MathText text={review.correct_answer} /></span>
           </p>
-          <p className="text-ink leading-relaxed">{review.explanation}</p>
+          <p className="text-ink leading-relaxed"><MathText text={review.explanation} /></p>
 
           {analog ? (
             <div className="rounded-lg bg-paper p-4">
               <p className="text-xs font-medium uppercase tracking-wide text-muted">Похожее задание</p>
-              <p className="mt-2 text-ink leading-relaxed">{analog.question}</p>
+              <p className="mt-2 text-ink leading-relaxed"><MathText text={analog.question} /></p>
               {!result ? (
                 analog.options ? (
                   <div className="mt-3 flex flex-col gap-2">
@@ -192,9 +195,13 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
               ) : (
                 <div className="mt-3 space-y-2">
                   <p className={result.is_correct ? "font-medium text-teal" : "text-ink"}>
-                    {result.is_correct
-                      ? `Верно${result.xp_awarded ? ` · +${result.xp_awarded} XP` : ""}`
-                      : `Не сошлось. Ответ: ${result.correct_answer}`}
+                    {result.is_correct ? (
+                      `Верно${result.xp_awarded ? ` · +${result.xp_awarded} XP` : ""}`
+                    ) : (
+                      <>
+                        Не сошлось. Ответ: <MathText text={result.correct_answer} />
+                      </>
+                    )}
                   </p>
                   {result.mistakes_fixed > 0 ? (
                     <p className="text-ink">Ошибка исправлена.</p>
@@ -204,7 +211,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                       понимание держится.
                     </p>
                   ) : (
-                    <p className="text-muted">{result.explanation}</p>
+                    <p className="text-muted"><MathText text={result.explanation} /></p>
                   )}
                   <button onClick={onChanged} className="focus-ring text-sm font-medium text-indigo hover:underline">
                     Обновить журнал
