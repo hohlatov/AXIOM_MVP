@@ -52,6 +52,9 @@ class Mistake(Base):
     topic: Mapped[str] = mapped_column(String(128))
     status: Mapped[str] = mapped_column(String(16), default="open")  # "open" | "reviewed" | "fixed"
     submitted_answer: Mapped[str] = mapped_column(String(255))
+    # Код типовой ошибки из базы знаний (напр. "3.1.1.sign_transfer"), если неверный ответ совпал
+    # с известным дистрактором; иначе NULL — ошибка есть, а причина неизвестна.
+    error_code: Mapped[str | None] = mapped_column(String(48), nullable=True)
     attempt_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("task_attempts.id", ondelete="CASCADE")
     )

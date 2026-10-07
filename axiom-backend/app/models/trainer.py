@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, func
-from sqlalchemy.dialects.postgresql import ARRAY, UUID
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.session import Base
@@ -22,6 +22,17 @@ class TrainerTask(Base):
     # "bank" — написано вручную (seed_tasks.py), "generated" — из генератора
     # (app/content/generators.py). Нужно, чтобы отличать в аналитике и при ревью контента.
     source: Mapped[str] = mapped_column(String(16), default="bank", server_default="bank")
+    # Задания из базы знаний Валентины (app/content/kb_tasks.json, source="kb"): стабильный id из KB
+    # для идемпотентного импорта, подтема/навык каталога, версия контента, подсказки по типовым ошибкам.
+    external_id: Mapped[str | None] = mapped_column(String(32), unique=True, nullable=True)
+    subtopic_id: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    skill_id: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    kb_version: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    # [{"answer": "...", "error_code": "3.1.1.sign_transfer", "hint": "..."}] — по неверному ответу
+    # ученика без LLM понятно, что именно он сделал не так.
+    error_hints: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    # "plain" — обычный текст, "latex" — формулы в $...$ (клиент рисует через KaTeX)
+    notation: Mapped[str] = mapped_column(String(8), default="plain", server_default="plain")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
