@@ -145,7 +145,7 @@ export default function TrainerPage() {
                       onChange={(e) => setAnswer(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
                       placeholder="Твой ответ"
-                      className="focus-ring flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
+                      className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
                     />
                     <Button onClick={() => handleSubmit()} disabled={submitting}>
                       {submitting ? "Проверяем…" : "Проверить"}

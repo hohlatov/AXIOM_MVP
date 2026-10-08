@@ -185,7 +185,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                       onChange={(e) => setAnswer(e.target.value)}
                       placeholder="Твой ответ"
                       autoComplete="off"
-                      className="focus-ring flex-1 rounded-lg border border-hairline bg-card px-3 py-2 text-sm"
+                      className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3 py-2 text-sm"
                     />
                     <Button type="submit" disabled={busy}>
                       Проверить

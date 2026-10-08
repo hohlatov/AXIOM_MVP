@@ -177,7 +177,7 @@ export default function AssistantPage() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && send()}
                 placeholder="Введите вопрос…"
-                className="focus-ring flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
+                className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
               />
               <button
                 onClick={send}

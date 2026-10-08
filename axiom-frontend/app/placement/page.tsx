@@ -154,7 +154,7 @@ export default function PlacementPage() {
                       onChange={(e) => setAnswer(e.target.value)}
                       placeholder="Твой ответ"
                       autoComplete="off"
-                      className="focus-ring flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
+                      className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
                     />
                     <Button type="submit" disabled={busy}>
                       Ответить
