@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -58,7 +59,12 @@ async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
         parental_consent_at=datetime.now(timezone.utc),
     )
     db.add(user)
-    await db.commit()
+    try:
+        await db.commit()
+    except IntegrityError:
+        # Двойной клик или два параллельных запроса: оба прошли SELECT выше, второй упёрся в UNIQUE-индекс email.
+        await db.rollback()
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email уже зарегистрирован")
     await db.refresh(user)
     return user
 
