@@ -8,51 +8,41 @@ export class ApiError extends Error {
   }
 }
 
-export function getAccessToken(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem("axiom_access_token");
+/**
+ * Сессия живёт в httpOnly-cookie, которые backend ставит при входе (docs/security/session-cookies.md): скрипт страницы
+ * токен не видит и сохранить его не может. Поэтому здесь нет ни localStorage, ни заголовка Authorization.
+ *
+ * Каждый запрос идёт с `credentials: "include"` (браузер сам прикладывает cookie, в том числе на другой порт или
+ * поддомен) и с заголовком X-Requested-With: axiom — без него backend не принимает изменяющие запросы с cookie (защита от CSRF).
+ */
+const CSRF_HEADERS = { "X-Requested-With": "axiom" } as const;
+
+/**
+ * Есть ли у браузера сессия. Backend рядом с httpOnly-cookie ставит читаемый маркер axiom_session=1 (это не секрет).
+ * По нему решаем, стоит ли пробовать /auth/refresh: иначе каждый анонимный посетитель дёргал бы его и съедал лимит
+ * по IP (в школе за одним NAT он общий).
+ */
+export function hasSession(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.cookie.split(/;\s*/).includes("axiom_session=1");
 }
 
-function getRefreshToken(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem("axiom_refresh_token");
-}
-
-export function setAccessToken(token: string | null) {
-  if (typeof window === "undefined") return;
-  if (token) localStorage.setItem("axiom_access_token", token);
-  else localStorage.removeItem("axiom_access_token");
-}
-
-export function setRefreshToken(token: string | null) {
-  if (typeof window === "undefined") return;
-  if (token) localStorage.setItem("axiom_refresh_token", token);
-  else localStorage.removeItem("axiom_refresh_token");
-}
-
-// Несколько запросов могут словить 401 почти одновременно (например, дашборд
-// сразу после открытия делает пару параллельных запросов) — де-дуплицируем
-// попытки обновления токена в один промис, чтобы не слать /auth/refresh
-// несколько раз подряд для одного и того же истёкшего токена.
+// Несколько запросов могут получить 401 почти одновременно (например, экран открывает пару запросов сразу) —
+// попытки обновить сессию сводим в один запрос.
 let refreshInFlight: Promise<boolean> | null = null;
 
-async function tryRefreshToken(): Promise<boolean> {
-  const refreshToken = getRefreshToken();
-  if (!refreshToken) return false;
+async function tryRefreshSession(): Promise<boolean> {
+  if (!hasSession()) return false;
 
   if (!refreshInFlight) {
     refreshInFlight = (async () => {
       try {
         const res = await fetch(`${API_URL}/api/v1/auth/refresh`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ refresh_token: refreshToken }),
+          credentials: "include",
+          headers: { ...CSRF_HEADERS },
         });
-        if (!res.ok) return false;
-        const body = await res.json();
-        setAccessToken(body.access_token);
-        if (body.refresh_token) setRefreshToken(body.refresh_token);
-        return true;
+        return res.ok;
       } catch {
         return false;
       } finally {
@@ -61,6 +51,16 @@ async function tryRefreshToken(): Promise<boolean> {
     })();
   }
   return refreshInFlight;
+}
+
+const SESSION_CHECK_PATH = "/api/v1/auth/me";
+
+/**
+ * 401 на auth-эндпоинтах (вход с неверным паролем, выход, сам refresh) — не «истёкшая сессия»: обновлять нечего.
+ * Исключение — /auth/me: это проверка сессии при каждой загрузке страницы, и именно ей обновление нужно в первую очередь.
+ */
+function canRefreshAfter401(path: string): boolean {
+  return !path.startsWith("/api/v1/auth/") || path === SESSION_CHECK_PATH;
 }
 
 function extractErrorDetail(body: unknown): string | null {
@@ -83,21 +83,16 @@ export async function apiFetch<T>(
   options: RequestInit = {},
   _retriedAfterRefresh = false
 ): Promise<T> {
-  const token = getAccessToken();
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
+    ...CSRF_HEADERS,
     ...(options.headers as Record<string, string> | undefined),
   };
-  if (token) headers["Authorization"] = `Bearer ${token}`;
 
-  const res = await fetch(`${API_URL}${path}`, { ...options, headers });
+  const res = await fetch(`${API_URL}${path}`, { ...options, headers, credentials: "include" });
 
-  if (res.status === 401 && !_retriedAfterRefresh && getRefreshToken()) {
-    const refreshed = await tryRefreshToken();
-    if (refreshed) return apiFetch<T>(path, options, true);
-    // Refresh не помог (истёк/отозван) — сессия действительно закончилась.
-    setAccessToken(null);
-    setRefreshToken(null);
+  if (res.status === 401 && !_retriedAfterRefresh && canRefreshAfter401(path)) {
+    if (await tryRefreshSession()) return apiFetch<T>(path, options, true);
   }
 
   if (!res.ok) {
@@ -115,4 +110,4 @@ export async function apiFetch<T>(
   return res.json() as Promise<T>;
 }
 
-export { API_URL };
+export { API_URL, CSRF_HEADERS };

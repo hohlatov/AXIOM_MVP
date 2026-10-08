@@ -1,16 +1,34 @@
-import { expect, test, type Page } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+
+import { expect, test as base, type Page } from "@playwright/test";
 
 /**
  * Ключевой путь ученика в настоящем браузере против настоящего backend:
- * регистрация → цель → путь → вход/выход → занятие → ошибка → журнал ошибок → свободная практика.
+ * регистрация → цель → путь → вход/выход → занятие → ошибка → журнал ошибок → свободная практика,
+ * плюс свойства сессии в httpOnly-cookie (docs/security/session-cookies.md).
  *
- * Один ученик на весь файл (регистрация ограничена 5/час с одного IP): сначала создаётся через интерфейс,
- * дальше в него входят. Префикс e2e_ в адресе отличает тестовых учеников от настоящих (чистка — docs/qa/e2e.md);
- * зона .test для адреса не годится: backend отклоняет служебные домены.
+ * Один ученик на весь файл (регистрация ограничена 5 в час с одного IP). Вход на один адрес ограничен 5 попытками
+ * за 15 минут, поэтому в интерфейсе вход выполняется только там, где проверяется сам вход, а остальные тесты стартуют
+ * с сохранённой сессией (storageState после регистрации). Префикс e2e_ в адресе отличает тестовых учеников от настоящих
+ * (чистка — docs/qa/e2e.md); зона .test не годится: backend отклоняет служебные домены.
  */
 const stamp = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const EMAIL = `e2e_smoke_${stamp}@example.com`;
 const PASSWORD = "e2e-password-123";
+const STATE_FILE = "test-results/e2e-session.json"; // каталог игнорируется git и очищается Playwright перед прогоном
+
+type Fixtures = { session: Page };
+
+/** `session` — страница в новом контексте браузера, уже вошедшая как ученик из теста регистрации. */
+const test = base.extend<Fixtures>({
+  session: async ({ browser }, run) => {
+    // параметр назван run, а не use: правила React-хуков в линтере принимают `use` за хук
+    const context = await browser.newContext({ storageState: STATE_FILE });
+    await run(await context.newPage());
+    await context.close();
+  },
+});
 
 test.describe.configure({ mode: "serial" });
 
@@ -61,6 +79,9 @@ test("регистрация → цель → путь математики", as
   for (const topic of ["Проценты", "Уравнения", "Прогрессии", "Вероятность"]) {
     await expect(page.getByText(topic).first()).toBeVisible();
   }
+
+  mkdirSync(dirname(STATE_FILE), { recursive: true }); // в CI каталога ещё нет
+  await page.context().storageState({ path: STATE_FILE }); // сессия для остальных тестов: повторный вход не нужен
 });
 
 test("выход и повторный вход возвращают на путь", async ({ page }) => {
@@ -68,13 +89,13 @@ test("выход и повторный вход возвращают на пут
   await page.getByRole("button", { name: "Выйти" }).click();
   await expect(page).toHaveURL(/\/login$/);
   await page.goto("/path");
-  await expect(page).toHaveURL(/\/login$/); // после выхода токена нет
+  await expect(page).toHaveURL(/\/login$/); // после выхода сессии нет
   await signIn(page);
   await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
 });
 
-test("занятие: неверный ответ в тренировке попадает в журнал ошибок", async ({ page }) => {
-  await signIn(page);
+test("занятие: неверный ответ в тренировке попадает в журнал ошибок", async ({ session: page }) => {
+  await page.goto("/path");
   const topic = (await page.locator("section", { hasText: "Начать здесь" }).locator("p.font-display").innerText()).trim();
 
   await page.getByRole("link", { name: "Открыть занятие" }).click();
@@ -108,12 +129,97 @@ test("занятие: неверный ответ в тренировке поп
   await expect(page.getByText(new RegExp(`Математика · ${topic}`)).first()).toBeVisible();
 });
 
-test("свободная практика: ответ проверяется", async ({ page }) => {
-  await signIn(page);
+test("свободная практика: ответ проверяется", async ({ session: page }) => {
+  await page.goto("/path");
   await page.getByRole("navigation").getByRole("link", { name: "Практика" }).click(); // в меню; на экране пути есть ещё карточка-ссылка
   await expect(page.getByRole("heading", { name: "Свободная практика" })).toBeVisible();
   await page.getByPlaceholder("Твой ответ").fill("-99999");
   await page.getByRole("button", { name: "Проверить" }).click();
   await expect(page.getByText(/Не сошлось/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Следующее задание" })).toBeVisible();
+});
+
+// --- Сессия в httpOnly-cookie (docs/security/session-cookies.md) ---------------------------------------------------
+
+const SESSION_COOKIES = ["axiom_access", "axiom_refresh", "axiom_session"];
+
+test("токены недоступны скрипту: ни в localStorage, ни в document.cookie, а в cookie стоят защитные флаги", async ({ session: page }) => {
+  await page.goto("/path");
+  const visible = await page.evaluate(() => ({
+    storage: Object.entries(localStorage).map(([k, v]) => `${k}=${v}`).join("\n"),
+    cookie: document.cookie,
+  }));
+  expect(visible.storage.toLowerCase()).not.toContain("token");
+  expect(visible.storage).not.toMatch(/eyJ[\w-]+\./); // JWT
+  expect(visible.cookie).toContain("axiom_session=1"); // читаемый маркер: не секрет
+  expect(visible.cookie).not.toContain("axiom_access");
+  expect(visible.cookie).not.toContain("axiom_refresh");
+
+  const jar = Object.fromEntries((await page.context().cookies()).map((c) => [c.name, c]));
+  expect(jar.axiom_access).toMatchObject({ httpOnly: true, sameSite: "Lax", path: "/" });
+  expect(jar.axiom_refresh).toMatchObject({ httpOnly: true, sameSite: "Lax", path: "/api/v1/auth" });
+  expect(jar.axiom_session).toMatchObject({ httpOnly: false });
+});
+
+test("сессия переживает перезагрузку страницы", async ({ session: page }) => {
+  await page.goto("/path");
+  await page.reload();
+  await expect(page).toHaveURL(/\/path$/);
+  await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
+});
+
+test("истёкший access-токен тихо восстанавливается через refresh", async ({ session: page }) => {
+  const context = page.context();
+  await page.goto("/path");
+  await context.clearCookies({ name: "axiom_access" }); // как будто прошёл час
+  expect((await context.cookies()).some((c) => c.name === "axiom_access")).toBe(false);
+
+  await page.reload(); // /auth/me → 401 → маркер сессии есть → /auth/refresh по refresh-cookie → повтор
+  await expect(page).toHaveURL(/\/path$/);
+  await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
+  expect((await context.cookies()).some((c) => c.name === "axiom_access")).toBe(true);
+});
+
+test("без refresh-cookie истёкшая сессия ведёт на вход, а лишних попыток обновления нет", async ({ session: page }) => {
+  const context = page.context();
+  await context.clearCookies({ name: "axiom_access" });
+  await context.clearCookies({ name: "axiom_refresh" });
+
+  const refreshCalls: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/auth/refresh")) refreshCalls.push(r.url());
+  });
+  await page.goto("/path"); // маркер ещё есть, refresh-cookie уже нет: одна попытка, она отвечает 401 и стирает маркер
+  await expect(page).toHaveURL(/\/login$/);
+  expect(refreshCalls.length).toBeLessThanOrEqual(1);
+  expect((await context.cookies()).some((c) => c.name === "axiom_session")).toBe(false);
+
+  refreshCalls.length = 0;
+  await page.goto("/path"); // маркера нет: обновление больше не пробуется
+  await expect(page).toHaveURL(/\/login$/);
+  expect(refreshCalls).toHaveLength(0);
+});
+
+test("выход стирает cookie сессии", async ({ session: page }) => {
+  await page.goto("/path");
+  await page.getByRole("button", { name: "Выйти" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  const left = (await page.context().cookies()).filter((c) => SESSION_COOKIES.includes(c.name));
+  expect(left).toEqual([]);
+  await page.goto("/path");
+  await expect(page).toHaveURL(/\/login$/);
+});
+
+test("защита от CSRF: запрос с cookie, но без защитного заголовка, отклоняется", async ({ session: page }) => {
+  await page.goto("/path");
+  const status = await page.evaluate(async () => {
+    const res = await fetch("http://localhost:8000/api/v1/feedback", {
+      method: "POST",
+      credentials: "include", // cookie уйдёт сама, как ушла бы с чужого сайта
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "csrf-проверка" }),
+    });
+    return res.status;
+  });
+  expect(status).toBe(403);
 });

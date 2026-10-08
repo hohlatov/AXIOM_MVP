@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { apiFetch, setAccessToken, setRefreshToken, ApiError } from "./api";
+import { apiFetch, ApiError } from "./api";
 import { track } from "./analytics";
 
 type User = {
@@ -17,7 +17,9 @@ type AuthContextValue = {
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string, grade: number | null, parentalConsent: boolean) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
+  /** Перечитать пользователя с сервера (после входа вне формы, например через VK). */
+  refreshUser: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -43,12 +45,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function login(email: string, password: string) {
     try {
-      const tokens = await apiFetch<{ access_token: string; refresh_token: string }>(
-        "/api/v1/auth/login",
-        { method: "POST", body: JSON.stringify({ email, password }) }
-      );
-      setAccessToken(tokens.access_token);
-      setRefreshToken(tokens.refresh_token);
+      // Токены приходят в httpOnly-cookie; тело ответа (для скриптов) здесь не нужно и не сохраняется.
+      await apiFetch("/api/v1/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
       await loadUser();
       track("login", { method: "email" });
     } catch (err) {
@@ -77,15 +75,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await login(email, password);
   }
 
-  function logout() {
+  async function logout() {
     track("logout");
-    setAccessToken(null);
-    setRefreshToken(null);
+    try {
+      await apiFetch("/api/v1/auth/logout", { method: "POST" }); // backend стирает cookie сессии
+    } catch {
+      // сеть недоступна: локально ученика всё равно выводим из интерфейса
+    }
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, refreshUser: loadUser }}>
       {children}
     </AuthContext.Provider>
   );

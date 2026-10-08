@@ -2,12 +2,14 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { setAccessToken, setRefreshToken, API_URL } from "@/lib/api";
+import { apiFetch } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
 
 function VkCallbackInner() {
   const router = useRouter();
+  const { refreshUser } = useAuth();
   const searchParams = useSearchParams();
   const code = searchParams.get("code");
   const state = searchParams.get("state");
@@ -37,14 +39,9 @@ function VkCallbackInner() {
     setError(null);
     try {
       const params = new URLSearchParams({ code, state, parental_consent: "true" });
-      const res = await fetch(`${API_URL}/api/v1/auth/vk/callback?${params.toString()}`);
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.detail || "Не удалось войти через VK");
-      }
-      const tokens = await res.json();
-      setAccessToken(tokens.access_token);
-      setRefreshToken(tokens.refresh_token);
+      // Сессия приходит в httpOnly-cookie, тело ответа не нужно
+      await apiFetch(`/api/v1/auth/vk/callback?${params.toString()}`);
+      await refreshUser(); // иначе провайдер остался бы с «пользователя нет», и /path вернул бы на /login
       track("login", { method: "vk" });
       router.replace("/path");
     } catch (err) {

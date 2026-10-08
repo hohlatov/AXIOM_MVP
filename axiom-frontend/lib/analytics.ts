@@ -1,4 +1,4 @@
-import { API_URL, getAccessToken } from "./api";
+import { API_URL, CSRF_HEADERS } from "./api";
 
 /**
  * Минимальная событийная аналитика — P0, см. docs/product/analytics-spec.md.
@@ -27,9 +27,8 @@ export function track(eventName: string, properties: Record<string, unknown> = {
   if (typeof window === "undefined") return;
 
   try {
-    const token = getAccessToken();
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (token) headers["Authorization"] = `Bearer ${token}`;
+    // Сессия (если есть) уходит в cookie; без неё событие останется анонимным
+    const headers: Record<string, string> = { "Content-Type": "application/json", ...CSRF_HEADERS };
 
     const body = JSON.stringify({
       event_name: eventName,
@@ -41,7 +40,7 @@ export function track(eventName: string, properties: Record<string, unknown> = {
 
     // keepalive — событие успевает уйти, даже если пользователь тут же
     // переходит на другую страницу (важно для diagnostic_abandoned/logout).
-    fetch(`${API_URL}/api/v1/events`, { method: "POST", headers, body, keepalive: true }).catch(() => {
+    fetch(`${API_URL}/api/v1/events`, { method: "POST", headers, body, keepalive: true, credentials: "include" }).catch(() => {
       // сеть недоступна/сервер не ответил — аналитика не должна ронять продукт
     });
   } catch {
