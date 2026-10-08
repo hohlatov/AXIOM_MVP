@@ -55,7 +55,7 @@ function VkCallbackInner() {
     return (
       <div className="text-center">
         <p className="text-sm text-brick">{error}</p>
-        <a href="/login" className="focus-ring mt-4 inline-block text-sm font-medium text-indigo hover:underline">
+        <a href="/login" className="focus-ring mt-4 inline-block text-sm font-medium text-sigtext hover:underline">
           Вернуться ко входу
         </a>
       </div>
@@ -93,7 +93,7 @@ export default function VkCallbackPage() {
     <div className="min-h-screen bg-dot-grid flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <span className="font-display font-extrabold text-2xl tracking-tight text-indigo">
+          <span className="font-display font-semibold tracking-tight text-2xl tracking-tight text-sigtext">
             AXIOM
           </span>
           <p className="mt-2 text-sm text-muted">Вход через VK ID</p>

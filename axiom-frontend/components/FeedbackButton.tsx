@@ -79,7 +79,7 @@ export function FeedbackButton() {
                   onChange={(e) => setMessage(e.target.value)}
                   rows={4}
                   placeholder="Что случилось?"
-                  className="focus-ring mt-3 w-full rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted"
+                  className="focus-ring mt-3 w-full rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-muted"
                 />
                 {status === "error" && (
                   <p className="mt-2 text-xs text-brick">Не удалось отправить. Попробуйте ещё раз.</p>

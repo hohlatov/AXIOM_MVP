@@ -1,67 +1,62 @@
 /** @type {import('tailwindcss').Config} */
+// Токены — CSS-переменные в app/globals.css (тёмная тема по умолчанию, светлая — через
+// prefers-color-scheme и data-theme). Имена классов (paper/card/ink/indigo/…) сохранены:
+// «indigo» теперь означает основной акцент («сигнал»), «sigtext» — акцент для текста.
+const c = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        paper: "#F6F7F5",
-        card: "#FFFFFF",
-        ink: "#14181C",
-        muted: "#5B6169",
-        hairline: "#E3E1D6",
+        paper: c("paper"),
+        card: c("card"),
+        raised: c("raised"),
+        ink: c("ink"),
+        muted: c("muted"),
+        hairline: c("hairline"),
+        onprimary: c("on-signal"),
+        sigtext: c("sigtext"),
+        ai: c("ai"),
         indigo: {
-          DEFAULT: "#2F3B7A",
-          hover: "#24305F",
-          soft: "#EEF0FB",
+          DEFAULT: c("signal"),
+          hover: c("signal-hover"),
+          soft: c("signal-soft"),
         },
         teal: {
-          DEFAULT: "#0F9D75",
-          soft: "#E4F5EE",
+          DEFAULT: c("sigtext"),
+          soft: c("signal-soft"),
         },
         amber: {
-          DEFAULT: "#C97A2B",
-          soft: "#FBEEDD",
+          DEFAULT: c("warn"),
+          soft: c("warn-soft"),
         },
         brick: {
-          DEFAULT: "#C1443B",
-          soft: "#FBEAE8",
+          DEFAULT: c("brick"),
+          soft: c("brick-soft"),
         },
       },
       fontFamily: {
-        display: [
-          "Nunito Sans",
-          "Segoe UI",
-          "-apple-system",
-          "system-ui",
-          "sans-serif",
-        ],
-        sans: [
-          "-apple-system",
-          "system-ui",
-          "Segoe UI",
-          "Roboto",
-          "Helvetica Neue",
-          "Arial",
-          "sans-serif",
-        ],
+        display: ["var(--font-inter)", "Inter", "system-ui", "Segoe UI", "sans-serif"],
+        sans: ["var(--font-inter)", "Inter", "system-ui", "Segoe UI", "Roboto", "Arial", "sans-serif"],
         mono: [
+          "var(--font-mono)",
+          "JetBrains Mono",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
           "Consolas",
-          "Liberation Mono",
           "monospace",
         ],
       },
       borderRadius: {
-        card: "16px",
+        card: "10px",
       },
       backgroundImage: {
-        "dot-grid":
-          "radial-gradient(circle, rgba(47,59,122,0.14) 1px, transparent 1px)",
+        "dot-grid": "radial-gradient(circle, rgb(var(--hairline)) 1px, transparent 1px)",
       },
       backgroundSize: {
-        "dot-grid": "18px 18px",
+        "dot-grid": "22px 22px",
       },
     },
   },

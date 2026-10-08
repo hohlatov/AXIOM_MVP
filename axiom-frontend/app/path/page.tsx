@@ -102,14 +102,14 @@ export default function PathPage() {
               <section className="relative mt-5 overflow-hidden rounded-card border border-indigo/40 bg-card p-6">
                 <div className="absolute inset-0 bg-dot-grid opacity-40 pointer-events-none" />
                 <div className="relative">
-                  <p className="text-xs font-medium uppercase tracking-wide text-indigo">Начать здесь</p>
+                  <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Начать здесь</p>
                   <p className="mt-2 font-display font-bold text-xl text-ink">{recommended.topic}</p>
                   <p className="mt-1 text-sm text-muted">
                     {recommended.reason} · ~{recommended.minutes} минут
                   </p>
                   <Link
                     href={lessonHref(recommended.topic, recommended.status === "review_due" ? "review" : "lesson")}
-                    className="focus-ring mt-4 inline-flex rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-hover"
+                    className="focus-ring mt-4 inline-flex rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
                   >
                     {recommended.status === "in_progress"
                       ? "Продолжить"
@@ -141,7 +141,7 @@ export default function PathPage() {
                       : "Короткая диагностика покажет, что уже получается и где быстрее всего появятся баллы"}
                   </span>
                 </span>
-                <span aria-hidden="true" className="text-indigo">→</span>
+                <span aria-hidden="true" className="text-sigtext">→</span>
               </Link>
             )}
 
@@ -179,8 +179,8 @@ export default function PathPage() {
 const STATUS_STYLES: Record<StepStatus, string> = {
   locked: "border-dashed border-hairline text-muted",
   available: "border-hairline text-ink",
-  in_progress: "border-indigo text-indigo",
-  mastered: "border-indigo bg-indigo text-white",
+  in_progress: "border-indigo text-sigtext",
+  mastered: "border-indigo bg-indigo text-onprimary",
   review_due: "border-amber text-amber",
 };
 

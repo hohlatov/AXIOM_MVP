@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/Logo";
 import { useState } from "react";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api";
@@ -31,9 +32,7 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen bg-dot-grid flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <span className="font-display font-extrabold text-2xl tracking-tight text-indigo">
-            AXIOM
-          </span>
+          <Logo className="text-2xl" />
           <p className="mt-2 text-sm text-muted">Восстановление пароля</p>
         </div>
 
@@ -46,7 +45,7 @@ export default function ForgotPasswordPage() {
               </p>
               <Link
                 href="/login"
-                className="focus-ring mt-5 inline-block text-sm font-medium text-indigo hover:underline"
+                className="focus-ring mt-5 inline-block text-sm font-medium text-sigtext hover:underline"
               >
                 Вернуться ко входу
               </Link>
@@ -69,7 +68,7 @@ export default function ForgotPasswordPage() {
                 {submitting ? "Отправляем…" : "Отправить ссылку"}
               </Button>
               <p className="text-center text-sm text-muted pt-1">
-                <Link href="/login" className="text-indigo hover:underline focus-ring rounded">
+                <Link href="/login" className="text-sigtext hover:underline focus-ring rounded">
                   Вернуться ко входу
                 </Link>
               </p>

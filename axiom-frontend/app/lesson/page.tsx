@@ -125,7 +125,7 @@ function Lesson() {
   if (!topic) {
     return (
       <Shell>
-        <p className="text-sm text-muted">Тема не выбрана. <Link href="/path" className="text-indigo">Открыть путь</Link></p>
+        <p className="text-sm text-muted">Тема не выбрана. <Link href="/path" className="text-sigtext">Открыть путь</Link></p>
       </Shell>
     );
   }
@@ -166,20 +166,20 @@ function Cover({ topic, mode, cover, busy, error, onStart }: {
   const inProgress = cover?.status === "in_progress";
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-indigo">
+      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">
         {mode === "review" ? "Повторение" : "Занятие"}
         {cover && ` · ${STEP_STATUS_LABELS[cover.status]}`}
       </p>
-      <h1 className="mt-2 font-display font-extrabold text-2xl text-ink">{topic}</h1>
+      <h1 className="mt-2 font-display font-semibold tracking-tight text-2xl text-ink">{topic}</h1>
       {cover && <p className="mt-1 text-sm text-muted">{cover.blurb}</p>}
       <div className="mt-5 rounded-card border border-hairline bg-card p-5 text-sm text-ink">
         {mode === "review" ? (
           <p>5 заданий, около 5 минут. Проверим, что тема держится: 4 верных — и следующее повторение отодвинется.</p>
         ) : (
           <ol className="space-y-2">
-            <li><span className="font-mono text-indigo">1</span> · Короткий чек — 4 задания, чтобы понять, с чего начинать</li>
-            <li><span className="font-mono text-indigo">2</span> · Тренировка — 3 блока по 5 заданий, сложность подстраивается</li>
-            <li><span className="font-mono text-indigo">3</span> · Контроль — 3 задания без подсказок, нужно 2 верных</li>
+            <li><span className="font-mono text-sigtext">1</span> · Короткий чек — 4 задания, чтобы понять, с чего начинать</li>
+            <li><span className="font-mono text-sigtext">2</span> · Тренировка — 3 блока по 5 заданий, сложность подстраивается</li>
+            <li><span className="font-mono text-sigtext">3</span> · Контроль — 3 задания без подсказок, нужно 2 верных</li>
           </ol>
         )}
         {cover && <p className="mt-4 text-muted">Около {cover.minutes} минут · закончить можно в любой момент</p>}
@@ -215,7 +215,7 @@ function Header({ step, onFinish, busy }: { step: LessonStep; onFinish: () => vo
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display font-extrabold text-2xl text-ink">{step.topic}</h1>
+        <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">{step.topic}</h1>
         <button onClick={onFinish} disabled={busy} className="focus-ring text-sm font-medium text-muted hover:text-ink">
           Закончить занятие
         </button>
@@ -226,7 +226,7 @@ function Header({ step, onFinish, busy }: { step: LessonStep; onFinish: () => vo
             key={s.key}
             aria-current={s.key === current ? "step" : undefined}
             className={`rounded-full px-3 py-1 text-xs font-medium ${
-              s.key === current ? "bg-indigo text-white" : "border border-hairline text-muted"
+              s.key === current ? "bg-indigo text-onprimary" : "border border-hairline text-muted"
             }`}
           >
             {s.label} <span className="font-mono">{s.done}/{s.target}</span>
@@ -274,7 +274,7 @@ function BlockBreak({ info, busy, onContinue, onFinish }: {
 }) {
   return (
     <div className="mt-6 rounded-card border border-hairline bg-card p-6">
-      <p className="text-xs font-medium uppercase tracking-wide text-indigo">Блок {info.block} пройден</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Блок {info.block} пройден</p>
       <p className="mt-2 font-display font-bold text-xl text-ink">
         {info.correct} из {info.total}
       </p>
@@ -377,7 +377,7 @@ function TaskCard({ step, onNext, onSkipCheck }: { step: LessonStep; onNext: () 
 
   return (
     <div className="mt-6 rounded-card border border-hairline bg-card p-6">
-      <p className="text-xs font-medium uppercase tracking-wide text-indigo">{headline}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">{headline}</p>
       <p className="mt-3 text-base text-ink leading-relaxed"><MathText text={task.question} /></p>
 
       {!result ? (
@@ -409,7 +409,7 @@ function TaskCard({ step, onNext, onSkipCheck }: { step: LessonStep; onNext: () 
                 onChange={(e) => setAnswer(e.target.value)}
                 placeholder="Твой ответ"
                 autoComplete="off"
-                className="focus-ring flex-1 rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm text-ink"
+                className="focus-ring flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
               />
               <Button type="submit" disabled={busy}>
                 {busy ? "Проверяем…" : "Ответить"}
@@ -500,8 +500,8 @@ function Summary({ summary }: { summary: LessonSummary }) {
   const left = Math.max(0, summary.rhythm.goal - summary.rhythm.done_this_week);
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-indigo">Итог · {summary.topic}</p>
-      <h1 className="mt-2 font-display font-extrabold text-2xl text-ink">{o.title}</h1>
+      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Итог · {summary.topic}</p>
+      <h1 className="mt-2 font-display font-semibold tracking-tight text-2xl text-ink">{o.title}</h1>
       <p className="mt-2 text-sm text-ink leading-relaxed">{o.text}</p>
       {summary.level_up && (
         <p className="mt-3 rounded-lg border border-indigo/30 bg-indigo-soft px-4 py-3 text-sm text-ink">
@@ -548,7 +548,7 @@ function Summary({ summary }: { summary: LessonSummary }) {
         {summary.next_topic && summary.next_topic !== summary.topic && (
           <Link
             href={lessonHref(summary.postpone_to ?? summary.next_topic)}
-            className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-hover"
+            className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
           >
             Дальше: «{summary.postpone_to ?? summary.next_topic}»
           </Link>

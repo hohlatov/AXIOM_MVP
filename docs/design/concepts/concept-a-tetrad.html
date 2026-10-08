@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIOM — Концепция A «Тетрадь»</title>
+<meta name="description" content="Демо-макет: тетрадь в клетку, репетитор пишет на полях. Hero + чат с репетитором.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,600;0,700;1,400;1,500&family=Onest:wght@400;500;600&display=swap">
+<script>try{var t=localStorage.getItem('axiom-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { bg:'var(--bg)', surface:'var(--surface)', ink:'var(--ink)', muted:'var(--muted)', line:'var(--line)',
+            primary:'var(--primary)', onprimary:'var(--on-primary)', ok:'var(--ok)', okbg:'var(--okbg)' },
+  fontFamily: { display:['Literata','Georgia','serif'], sans:['Onest','system-ui','Segoe UI','sans-serif'] }
+}}}
+</script>
+<script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#FBF8F1;--surface:#FFFFFF;--ink:#1F2430;--muted:#5A5F6B;--line:#E3DCC8;--grid:#EFE9D8;--primary:#24408E;--on-primary:#FFFFFF;--hl:#F6D55C;--ok:#1B6B50;--okbg:#E3F1EA;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181D;--surface:#1F2229;--ink:#ECE8DD;--muted:#A5A9B4;--line:#343843;--grid:#222630;--primary:#9DB2FF;--on-primary:#0E1530;--hl:rgba(242,201,76,.30);--ok:#6FD3A8;--okbg:#1C2B26;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181D;--surface:#1F2229;--ink:#ECE8DD;--muted:#A5A9B4;--line:#343843;--grid:#222630;--primary:#9DB2FF;--on-primary:#0E1530;--hl:rgba(242,201,76,.30);--ok:#6FD3A8;--okbg:#1C2B26;color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:6px}
+.grid-paper{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.hl{background:linear-gradient(transparent 55%,var(--hl) 55%);padding:0 .12em}
+.ink{font-family:Literata,Georgia,serif;font-style:italic;color:var(--primary)}
+.paper-card{background:var(--surface);border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--line);border-radius:6px}
+
+/* шкала владения: штриховка, а не только цвет */
+.m{display:inline-block;width:28px;height:28px;border:1.5px solid var(--primary);border-radius:4px;position:relative;flex:none}
+.m-0{border-style:dashed;border-color:var(--muted)}
+.m-1{background:repeating-linear-gradient(45deg,var(--primary) 0 1.5px,transparent 1.5px 8px)}
+.m-2{background:repeating-linear-gradient(45deg,var(--primary) 0 1.5px,transparent 1.5px 6px),repeating-linear-gradient(-45deg,var(--primary) 0 1.5px,transparent 1.5px 6px)}
+.m-3{background:var(--primary)}
+.m-4{background:var(--primary);box-shadow:0 0 0 3px var(--surface),0 0 0 4.5px var(--primary)}
+.m-4::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--on-primary);font-size:15px;font-weight:700}
+
+.margin-note{font-family:Literata,Georgia,serif;font-style:italic;color:var(--ok)}
+.tutor{border-left:3px solid var(--ok);padding-left:14px}
+.chip{border:1.5px solid var(--primary);color:var(--primary);background:transparent;border-radius:999px;padding:8px 14px;font-weight:500;min-height:44px;transition:background .15s,color .15s}
+.chip:hover{background:var(--primary);color:var(--on-primary)}
+
+@media (prefers-reduced-motion:no-preference){
+  .draw{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.1s .5s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .msg-in{animation:msgin .35s ease-out both}
+  @keyframes msgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .dots span{animation:dot 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  .bar{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .hatch-in{animation:hatch .6s ease-out both}
+  @keyframes hatch{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+}
+.tilt{transform:none}
+@media (min-width:1024px){.tilt{transform:rotate(-1.2deg)}}
+</style>
+</head>
+<body class="bg-bg text-ink font-sans">
+<a href="#chat" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 bg-primary text-onprimary px-4 py-2 rounded">К чату с репетитором</a>
+
+<header class="border-b border-line">
+  <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between">
+    <a href="#" class="font-display font-bold text-xl tracking-tight flex items-center gap-2" aria-label="AXIOM — на главную">
+      <span class="relative">AXIOM<svg class="absolute -bottom-1.5 left-0 w-full" height="6" viewBox="0 0 60 6" preserveAspectRatio="none" aria-hidden="true"><path d="M1 4 Q15 0 30 3 T59 2" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/></svg></span>
+    </a>
+    <nav aria-label="Основная" class="flex items-center gap-1 sm:gap-3 text-sm">
+      <a href="#chat" class="hidden sm:inline px-3 py-2 text-muted hover:text-ink">Как разбираем ошибки</a>
+      <button id="theme" type="button" class="p-2.5 rounded-full hover:bg-line min-w-11 min-h-11 grid place-items-center" aria-label="Переключить тему"><i data-lucide="moon" class="w-5 h-5"></i></button>
+      <a href="#" class="px-4 py-2.5 rounded-md border-[1.5px] border-ink font-medium hover:bg-ink hover:text-bg min-h-11 grid place-items-center">Войти</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="grid-paper border-b border-line">
+  <div class="mx-auto max-w-6xl px-4 py-12 md:py-20 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-6">
+      <p class="text-sm font-medium text-muted">ОГЭ · математика и русский · 9 класс</p>
+      <h1 class="mt-3 font-display font-bold text-[2rem] leading-[1.15] sm:text-5xl sm:leading-[1.1] tracking-tight">
+        Здесь можно ошибаться. <span class="hl">Репетитор покажет, где именно.</span>
+      </h1>
+      <p class="mt-5 text-lg text-muted max-w-xl leading-relaxed">
+        Разбираем твои решения по шагам — как учитель, который пишет на полях тетради. Без красных крестов: ошибка — это рабочий материал.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="#" class="min-h-12 px-6 rounded-md bg-primary text-onprimary font-semibold grid place-items-center hover:opacity-90">Начать бесплатно</a>
+        <a href="#chat" class="min-h-12 px-6 rounded-md border-[1.5px] border-ink font-semibold grid place-items-center hover:bg-surface">Посмотреть разбор ошибки</a>
+      </div>
+      <p class="mt-4 text-sm text-muted">Мы ещё дорабатываем ИИ-часть — в демо ниже работает упрощённый режим.</p>
+    </div>
+
+    <!-- «страница тетради» -->
+    <div class="lg:col-span-6">
+      <div class="paper-card tilt p-5 sm:p-7">
+        <div class="flex items-baseline justify-between gap-3 text-sm text-muted">
+          <span>Задание 7 · квадратные уравнения</span><span>попытка 2</span>
+        </div>
+        <p class="mt-3 font-display text-xl">Решите уравнение <b class="font-semibold">x² − 5x + 6 = 0</b></p>
+        <div class="mt-5 space-y-2 ink text-lg sm:text-xl">
+          <p>По Виету: x₁·x₂ = 6,</p>
+          <p class="relative inline-block">x₁ + x₂ = <span class="relative">−5
+            <svg class="absolute -inset-x-2 -inset-y-1.5 w-[calc(100%+16px)] h-[calc(100%+12px)]" viewBox="0 0 60 36" preserveAspectRatio="none" aria-hidden="true"><ellipse class="draw" cx="30" cy="18" rx="27" ry="14" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" transform="rotate(-3 30 18)"/></svg></span></p>
+          <p>x₁ = −2, x₂ = −3</p>
+        </div>
+        <p class="margin-note mt-4 text-base sm:text-lg flex gap-2 items-start"><i data-lucide="corner-left-up" class="w-5 h-5 mt-1 flex-none" aria-hidden="true"></i><span>Сумма корней — это <b>−b</b>. Чему равно b здесь? Проверь подстановкой.</span></p>
+
+        <hr class="my-6 border-line">
+        <p class="text-sm font-medium">Твоя карта навыков <span class="text-muted font-normal">— растёт после каждой попытки</span></p>
+        <ul class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 text-sm">
+          <li class="flex items-center gap-2.5"><span class="m m-4" aria-hidden="true"></span>Дроби<span class="sr-only">: освоено</span></li>
+          <li class="flex items-center gap-2.5"><span class="m m-3" aria-hidden="true"></span>Степени<span class="sr-only">: уверенно</span></li>
+          <li class="flex items-center gap-2.5"><span class="m m-3" aria-hidden="true"></span>Линейные<span class="sr-only">: уверенно</span></li>
+          <li class="flex items-center gap-2.5"><span class="m m-2 hatch-in" aria-hidden="true"></span>Виета<span class="sr-only">: тренируюсь</span></li>
+          <li class="flex items-center gap-2.5"><span class="m m-1" aria-hidden="true"></span>Системы<span class="sr-only">: знакомлюсь</span></li>
+          <li class="flex items-center gap-2.5"><span class="m m-0" aria-hidden="true"></span>Неравенства<span class="sr-only">: не начато</span></li>
+        </ul>
+        <p class="mt-3 text-xs text-muted">Чем гуще штриховка — тем увереннее. Низкий уровень — это точка старта, не провал.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЧАТ ============ -->
+<section id="chat" class="mx-auto max-w-3xl px-4 py-12 md:py-20" aria-labelledby="chat-h">
+  <h2 id="chat-h" class="font-display font-bold text-2xl sm:text-3xl tracking-tight">Как репетитор разбирает ошибку</h2>
+  <p class="mt-2 text-muted">Нажми на ответ или напиши свой. Репетитор не даёт готовый ответ — он задаёт следующий вопрос.</p>
+
+  <div class="paper-card mt-6 overflow-hidden">
+    <div class="px-4 sm:px-6 py-3 border-b border-line bg-surface flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+      <span class="flex items-center gap-1.5 font-medium"><i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>Разбор ошибки</span>
+      <span class="text-muted">Квадратные уравнения · Теорема Виета · попытка 2</span>
+      <div class="w-full sm:w-auto sm:ml-auto flex items-center gap-2">
+        <span class="text-muted">Виета</span>
+        <div class="w-28 h-2.5 rounded-sm border border-primary overflow-hidden" role="progressbar" aria-label="Владение темой «Теорема Виета»" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" id="meter">
+          <div id="bar" class="bar h-full bg-primary" style="width:42%"></div>
+        </div>
+        <span id="pct" class="tabular-nums font-medium w-9">42%</span>
+      </div>
+    </div>
+
+    <ol id="log" role="log" aria-live="polite" aria-label="Диалог с репетитором" class="grid-paper px-4 sm:px-6 py-6 space-y-6 min-h-[22rem] max-h-[34rem] overflow-y-auto leading-relaxed">
+      <li class="text-right"><p class="text-xs text-muted">Ты</p><p class="ink text-xl">x = −2 и x = −3</p></li>
+      <li class="tutor">
+        <p class="text-xs font-medium text-ok">Репетитор · на полях</p>
+        <p class="mt-1">Ты нашёл числа с произведением 6 и суммой −5 — они подходят под твою запись. Вопрос: подходит ли сама запись? <span class="hl">Давай проверим подстановкой.</span> Чему равно (−2)² − 5·(−2) + 6?</p>
+      </li>
+    </ol>
+
+    <div class="border-t border-line bg-surface px-4 sm:px-6 py-4">
+      <div id="chips" class="flex flex-wrap gap-2" aria-label="Быстрые ответы"></div>
+      <form id="form" class="mt-3 flex gap-2" autocomplete="off">
+        <label for="msg" class="sr-only">Твой ответ репетитору</label>
+        <input id="msg" class="flex-1 min-h-12 rounded-md border-[1.5px] border-line bg-bg px-4 placeholder:text-muted" placeholder="Напиши ответ своими словами…">
+        <button class="min-h-12 min-w-12 rounded-md bg-primary text-onprimary grid place-items-center" aria-label="Отправить"><i data-lucide="send" class="w-5 h-5"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-muted">
+    AXIOM — учебный проект. Диалог в демо — заготовка, а не живой ИИ. Данные учеников обрабатываются по 152-ФЗ.
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* тема */
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function isDark(){var t=root.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+  function icon(){btn.innerHTML='<i data-lucide="'+(isDark()?'sun':'moon')+'" class="w-5 h-5"></i>';window.lucide&&lucide.createIcons()}
+  btn.addEventListener('click',function(){var n=isDark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('axiom-theme',n)}catch(e){}icon()});
+
+  /* сценарий-заглушка (в проде — запрос к AI-сервису) */
+  var log=document.getElementById('log'), chips=document.getElementById('chips'), form=document.getElementById('form'), input=document.getElementById('msg');
+  var bar=document.getElementById('bar'), pct=document.getElementById('pct'), meter=document.getElementById('meter');
+  var flow={
+    a20:{t:'Верно: 4 + 10 + 6 = 20, а должно быть 0. Значит, −2 не корень. Смотри на формулу: <span class="hl">сумма корней равна −b</span>. Здесь b = −5. Чему равна сумма?',c:[['Сумма = 5','sign'],['Нужно 2 и 3','sign']]},
+    how:{t:'Вместо x ставим −2. (−2)² — это 4. Дальше −5·(−2) — минус на минус даёт +10. И прибавляем 6. Посчитай сам(а), я подожду.',c:[['Получилось 20','a20']]},
+    hint:{t:'Подсказка 1 из 3. В уравнении x² + bx + c = 0 сумма корней равна −b. А не b. Что у тебя за b?',c:[['b = −5, значит сумма 5','sign'],['Ещё подсказку','hint2']]},
+    hint2:{t:'Подсказка 2 из 3. Сумма корней = 5, произведение = 6. Какие два числа это дают?',c:[['2 и 3','sign']]},
+    sign:{t:'Да! Сумма 5, произведение 6 — это x = 2 и x = 3. Знак у суммы — самая частая ловушка в Виете, на ней спотыкаются многие. <span class="hl">Я отметил это на твоей карте</span>: потренируем «знаки в Виете» ещё на двух заданиях.',c:[['Дальше','next']],win:true},
+    next:{t:'Дальше в демо ничего нет — но именно так выглядел бы следующий шаг: два задания на знаки, потом возвращение к этому уравнению через пару дней.',c:[['Начать сначала','reset']]}
+  };
+  var start=[['Получилось 20','a20'],['Не понимаю, как подставлять','how'],['Дай подсказку','hint']];
+  var cur=start, busy=false;
+  function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+  function say(who,html){var li=el(who==='me'
+      ? '<li class="text-right msg-in"><p class="text-xs text-muted">Ты</p><p class="ink text-xl"></p></li>'
+      : '<li class="tutor msg-in"><p class="text-xs font-medium text-ok">Репетитор · на полях</p><p class="mt-1"></p></li>');
+    li.querySelector('p:last-child')[who==='me'?'textContent':'innerHTML']=html;log.appendChild(li);log.scrollTop=log.scrollHeight}
+  function renderChips(list){chips.innerHTML='';list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c[0];b.onclick=function(){go(c[0],c[1])};chips.appendChild(b)})}
+  function setMeter(v){bar.style.width=v+'%';pct.textContent=v+'%';meter.setAttribute('aria-valuenow',v)}
+  function go(text,key){
+    if(busy)return;busy=true;chips.innerHTML='';
+    if(key==='reset'){log.querySelectorAll('li').forEach(function(l,i){if(i>1)l.remove()});setMeter(42);cur=start;renderChips(cur);busy=false;return}
+    say('me',text);
+    var typing=el('<li class="tutor dots" aria-hidden="true"><span class="inline-block w-2 h-2 rounded-full bg-ok mr-1"></span><span class="inline-block w-2 h-2 rounded-full bg-ok mr-1"></span><span class="inline-block w-2 h-2 rounded-full bg-ok"></span></li>');
+    log.appendChild(typing);log.scrollTop=log.scrollHeight;
+    setTimeout(function(){typing.remove();var f=flow[key];say('tutor',f.t);cur=f.c;renderChips(cur);if(f.win)setMeter(48);busy=false},750);
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var v=input.value.trim();if(!v)return;input.value='';
+    var has=function(n){return new RegExp('(^|\\D)'+n+'(\\D|$)').test(v)};
+    if(has(2)&&has(3))return go(v,'sign');
+    if(has(20))return go(v,'a20');
+    if(busy)return;busy=true;say('me',v);
+    setTimeout(function(){say('tutor','Пока я умею разбирать только этот пример — в демо работает упрощённый режим. Выбери один из вариантов ниже.');busy=false},500);
+  });
+  renderChips(cur);icon();
+  window.addEventListener('load',function(){window.lucide&&lucide.createIcons()});
+})();
+</script>
+</body>
+</html>

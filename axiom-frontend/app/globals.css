@@ -2,12 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #f6f7f5;
-  color: #14181c;
+/* Концепция B «Пульт» (docs/design/06-design-concepts.md). Значения — RGB-каналы,
+   чтобы работали модификаторы прозрачности (bg-indigo/10). Тёмная тема — по умолчанию. */
+:root {
+  --paper: 12 14 18;
+  --card: 20 23 29;
+  --raised: 27 31 39;
+  --ink: 232 234 238;
+  --muted: 152 160 175;
+  --hairline: 38 43 53;
+  --signal: 163 230 53;
+  --signal-hover: 190 242 100;
+  --signal-soft: 30 40 22;
+  --on-signal: 12 14 18;
+  --sigtext: 163 230 53;
+  --ai: 122 162 255;
+  --warn: 255 179 71;
+  --warn-soft: 46 37 25;
+  --brick: 255 138 128;
+  --brick-soft: 46 31 33;
+  color-scheme: dark;
 }
 
-.focus-ring:focus-visible {
-  outline: 2px solid #2f3b7a;
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --paper: 246 247 249;
+    --card: 255 255 255;
+    --raised: 238 240 244;
+    --ink: 15 18 24;
+    --muted: 88 96 113;
+    --hairline: 221 225 232;
+    --signal-hover: 150 214 40;
+    --signal-soft: 236 248 214;
+    --sigtext: 63 98 18;
+    --ai: 47 84 214;
+    --warn: 154 91 0;
+    --warn-soft: 253 240 219;
+    --brick: 180 35 24;
+    --brick-soft: 253 232 230;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --paper: 246 247 249;
+  --card: 255 255 255;
+  --raised: 238 240 244;
+  --ink: 15 18 24;
+  --muted: 88 96 113;
+  --hairline: 221 225 232;
+  --signal-hover: 150 214 40;
+  --signal-soft: 236 248 214;
+  --sigtext: 63 98 18;
+  --ai: 47 84 214;
+  --warn: 154 91 0;
+  --warn-soft: 253 240 219;
+  --brick: 180 35 24;
+  --brick-soft: 253 232 230;
+  color-scheme: light;
+}
+
+body {
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
+}
+
+.focus-ring:focus-visible,
+:focus-visible {
+  outline: 2px solid rgb(var(--ai));
   outline-offset: 2px;
+}
+
+.kbd {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  border: 1px solid rgb(var(--hairline));
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: rgb(var(--muted));
+  background: rgb(var(--card));
+}
+
+/* Граф навыков: ступени владения — от пунктирного контура к заливке (не только цвет). */
+.n { fill: rgb(var(--paper)); stroke: rgb(var(--muted)); stroke-width: 1.5; }
+.n-0 { stroke-dasharray: 3 3; }
+.n-1 { fill: rgb(var(--signal) / 0.14); stroke: rgb(var(--sigtext)); }
+.n-2 { fill: rgb(var(--signal) / 0.4); stroke: rgb(var(--sigtext)); stroke-width: 2.5; }
+.n-3, .n-4 { fill: rgb(var(--signal)); stroke: rgb(var(--sigtext)); }
+.n-ring { fill: none; stroke: rgb(var(--sigtext)); stroke-width: 1.5; }
+.edge { stroke: rgb(var(--hairline)); stroke-width: 1.5; }
+.edge-on { stroke: rgb(var(--sigtext)); stroke-dasharray: 4 4; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
+  .flow { animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -8; } }
 }

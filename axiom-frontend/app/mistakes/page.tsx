@@ -46,7 +46,7 @@ export default function MistakesPage() {
   return (
     <Shell>
       <div className="max-w-2xl">
-        <h1 className="font-display font-extrabold text-2xl text-ink">Журнал ошибок</h1>
+        <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">Журнал ошибок</h1>
         <p className="mt-1 text-sm text-muted">
           Каждая ошибка — подсказка, что подтянуть. Разбери её, а через день реши похожее задание — и она закроется.
           За исправленную ошибку XP больше, чем за лёгкий верный ответ.
@@ -60,7 +60,7 @@ export default function MistakesPage() {
               aria-selected={tab === t}
               onClick={() => setTab(t)}
               className={`focus-ring rounded-md px-3 py-1.5 text-sm font-medium ${
-                tab === t ? "bg-indigo text-white" : "text-muted hover:text-ink"
+                tab === t ? "bg-indigo text-onprimary" : "text-muted hover:text-ink"
               }`}
             >
               {t === "active" ? "В работе" : "Исправленные"}
@@ -127,7 +127,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
   return (
     <li className="rounded-card border border-hairline bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="font-medium uppercase tracking-wide text-indigo">
+        <span className="font-medium uppercase tracking-wide text-sigtext">
           {SUBJECT_LABELS[mistake.subject] ?? mistake.subject} · {mistake.topic}
         </span>
         <span className="text-muted">
@@ -185,7 +185,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                       onChange={(e) => setAnswer(e.target.value)}
                       placeholder="Твой ответ"
                       autoComplete="off"
-                      className="focus-ring flex-1 rounded-lg border border-hairline bg-white px-3 py-2 text-sm"
+                      className="focus-ring flex-1 rounded-lg border border-hairline bg-card px-3 py-2 text-sm"
                     />
                     <Button type="submit" disabled={busy}>
                       Проверить
@@ -213,7 +213,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                   ) : (
                     <p className="text-muted"><MathText text={result.explanation} /></p>
                   )}
-                  <button onClick={onChanged} className="focus-ring text-sm font-medium text-indigo hover:underline">
+                  <button onClick={onChanged} className="focus-ring text-sm font-medium text-sigtext hover:underline">
                     Обновить журнал
                   </button>
                 </div>

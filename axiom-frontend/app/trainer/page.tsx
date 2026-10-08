@@ -91,7 +91,7 @@ export default function TrainerPage() {
     <Shell>
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="font-display font-extrabold text-2xl text-ink">Свободная практика</h1>
+          <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">Свободная практика</h1>
           <p className="mt-1 text-sm text-muted">Задания без плана. XP и журнал ошибок работают, в ритм недели не засчитывается.</p>
         </div>
         {HAS_SUBJECT_CHOICE && (
@@ -101,7 +101,7 @@ export default function TrainerPage() {
               key={s}
               onClick={() => setSubject(s)}
               className={`focus-ring rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                subject === s ? "bg-indigo text-white" : "text-muted hover:text-ink"
+                subject === s ? "bg-indigo text-onprimary" : "text-muted hover:text-ink"
               }`}
             >
               {SUBJECT_LABELS[s]}
@@ -118,7 +118,7 @@ export default function TrainerPage() {
 
         {!loading && task && (
           <div className="rounded-card border border-hairline bg-card p-6">
-            <p className="text-xs font-medium text-indigo uppercase tracking-wide">
+            <p className="text-xs font-medium text-sigtext uppercase tracking-wide">
               {task.topic}
             </p>
             <p className="mt-3 text-base text-ink leading-relaxed"><MathText text={task.question} /></p>
@@ -145,7 +145,7 @@ export default function TrainerPage() {
                       onChange={(e) => setAnswer(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
                       placeholder="Твой ответ"
-                      className="focus-ring flex-1 rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm text-ink"
+                      className="focus-ring flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
                     />
                     <Button onClick={() => handleSubmit()} disabled={submitting}>
                       {submitting ? "Проверяем…" : "Проверить"}

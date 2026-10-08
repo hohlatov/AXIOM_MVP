@@ -102,7 +102,7 @@ export default function AssistantPage() {
   return (
     <Shell>
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <h1 className="font-display font-extrabold text-2xl text-ink">ИИ-ассистент</h1>
+        <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">ИИ-ассистент</h1>
         {HAS_SUBJECT_CHOICE && (
         <div className="flex gap-1 rounded-lg border border-hairline bg-card p-1">
           {ENABLED_SUBJECTS.map((s) => (
@@ -110,7 +110,7 @@ export default function AssistantPage() {
               key={s}
               onClick={() => startNewChat(s)}
               className={`focus-ring rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                subject === s ? "bg-indigo text-white" : "text-muted hover:text-ink"
+                subject === s ? "bg-indigo text-onprimary" : "text-muted hover:text-ink"
               }`}
             >
               {SUBJECT_LABELS[s]}
@@ -130,39 +130,40 @@ export default function AssistantPage() {
 
       <div className="mt-6 max-w-2xl">
         <div className="rounded-card border border-hairline bg-card flex flex-col h-[60vh]">
-          <div className="flex-1 overflow-y-auto p-5 space-y-3">
+          <div className="flex-1 overflow-y-auto p-5 space-y-5" role="log" aria-live="polite" aria-label="Диалог с ассистентом">
             {messages.length === 0 && (
               <p className="text-sm text-muted text-center mt-10">
                 Задайте вопрос по теме «{SUBJECT_LABELS[subject]}» — объясним «на пальцах».
               </p>
             )}
             {messages.map((m, i) => (
-              <div
-                key={i}
-                className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
-              >
-                <div
-                  className={`max-w-[80%] rounded-lg px-4 py-2.5 text-sm leading-relaxed ${
-                    m.role === "user"
-                      ? "bg-indigo text-white"
-                      : "bg-paper text-ink border border-hairline"
-                  }`}
-                >
-                  {m.role === "assistant" ? <MathText text={m.content} /> : m.content}
-                  {m.role === "assistant" && <VisualSpec spec={m.visual_spec} />}
-                  {m.role === "assistant" && m.sources && m.sources.length > 0 && (
-                    <p className="mt-2 text-xs text-muted">
+              m.role === "user" ? (
+                <div key={i} className="flex justify-end">
+                  <p className="max-w-[85%] rounded-lg border border-hairline bg-raised px-3.5 py-2 font-mono text-[15px] leading-relaxed text-ink">
+                    {m.content}
+                  </p>
+                </div>
+              ) : (
+                <div key={i} className="border-l-2 border-ai pl-3.5 text-sm leading-relaxed text-ink">
+                  <p className="font-mono text-xs text-muted flex items-center gap-2">
+                    <span className="inline-block h-2 w-2 rounded-[2px] bg-ai" aria-hidden="true" />
+                    ассистент
+                  </p>
+                  <div className="mt-1">
+                    <MathText text={m.content} />
+                    <VisualSpec spec={m.visual_spec} />
+                  </div>
+                  {m.sources && m.sources.length > 0 && (
+                    <p className="mt-2 font-mono text-xs text-muted">
                       {m.sources.map((s) => `${SOURCE_KIND[s.kind] ?? "Источник"}: ${s.title}`).join(" · ")}
                     </p>
                   )}
                 </div>
-              </div>
+              )
             ))}
             {sending && (
-              <div className="flex justify-start">
-                <div className="rounded-lg px-4 py-2.5 text-sm bg-paper border border-hairline text-muted">
-                  Печатает…
-                </div>
+              <div className="border-l-2 border-ai pl-3.5 font-mono text-xs text-muted" role="status">
+                ассистент печатает…
               </div>
             )}
             <div ref={bottomRef} />
@@ -176,12 +177,12 @@ export default function AssistantPage() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && send()}
                 placeholder="Введите вопрос…"
-                className="focus-ring flex-1 rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm text-ink"
+                className="focus-ring flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
               />
               <button
                 onClick={send}
                 disabled={sending || !input.trim()}
-                className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-hover disabled:opacity-50"
+                className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover disabled:opacity-50"
               >
                 Отправить
               </button>

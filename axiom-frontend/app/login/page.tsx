@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/Logo";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -50,9 +51,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-dot-grid flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <span className="font-display font-extrabold text-2xl tracking-tight text-indigo">
-            AXIOM
-          </span>
+          <Logo className="text-2xl" />
           <p className="mt-2 text-sm text-muted">Персональный ИИ-репетитор для ОГЭ</p>
         </div>
 
@@ -79,7 +78,7 @@ export default function LoginPage() {
           <div className="flex justify-end -mt-2">
             <Link
               href="/forgot-password"
-              className="focus-ring text-xs text-indigo hover:underline rounded"
+              className="focus-ring text-xs text-sigtext hover:underline rounded"
             >
               Забыли пароль?
             </Link>
@@ -92,7 +91,7 @@ export default function LoginPage() {
             Войти через VK ID
           </Button>
           <p className="text-center text-sm text-muted pt-1">
-            <Link href="/register" className="text-indigo hover:underline focus-ring rounded">
+            <Link href="/register" className="text-sigtext hover:underline focus-ring rounded">
               Ещё нет аккаунта? Зарегистрироваться
             </Link>
           </p>

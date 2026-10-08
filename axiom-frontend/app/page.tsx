@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { Notice } from "@/components/ui";
+import { Logo } from "@/components/Logo";
+import { SkillGraph } from "@/components/SkillGraph";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const STEPS = [
   {
@@ -42,77 +45,101 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-paper">
-      <header className="border-b border-hairline bg-card">
-        <div className="mx-auto max-w-3xl px-4 py-5 flex items-center justify-between">
-          <span className="font-display font-extrabold text-lg tracking-tight text-indigo">
-            AXIOM
-          </span>
-          <div className="flex items-center gap-4">
-            <Link href="/login" className="focus-ring text-sm font-medium text-ink hover:underline">
+      <header className="sticky top-0 z-40 border-b border-hairline bg-paper/90 backdrop-blur">
+        <div className="mx-auto max-w-6xl px-4 h-14 flex items-center justify-between">
+          <Link href="/" aria-label="AXIOM — на главную" className="focus-ring rounded-md">
+            <Logo />
+          </Link>
+          <nav aria-label="Основная" className="flex items-center gap-1 sm:gap-2">
+            <ThemeToggle />
+            <Link
+              href="/login"
+              className="focus-ring grid min-h-11 place-items-center rounded-lg border border-hairline bg-card px-4 text-sm font-medium text-ink hover:bg-raised"
+            >
               Войти
             </Link>
-            <Link
-              href="/register"
-              className="focus-ring rounded-lg bg-indigo px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-hover"
-            >
-              Зарегистрироваться
-            </Link>
-          </div>
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-12">
-        <section className="relative overflow-hidden rounded-card border border-hairline bg-card p-8 sm:p-10">
-          <div className="absolute inset-0 bg-dot-grid opacity-40 pointer-events-none" />
-          <div className="relative">
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink leading-tight">
-              Тренажёр для подготовки к ОГЭ с живой картой навыков
-            </h1>
-            <p className="mt-4 text-base text-muted leading-relaxed max-w-xl">
-              Математика и русский язык, 9 класс. Решаешь задания — тренажёр видит,
-              что получается, а что нет, и сам предлагает, что тренировать дальше.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/register"
-                className="focus-ring rounded-lg bg-indigo px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-hover"
-              >
-                Начать бесплатно
-              </Link>
-              <Link
-                href="/login"
-                className="focus-ring rounded-lg border border-hairline bg-white px-5 py-3 text-sm font-semibold text-ink hover:bg-paper"
-              >
-                У меня уже есть аккаунт
-              </Link>
+      <main>
+        <section className="border-b border-hairline bg-dot-grid bg-[length:22px_22px]">
+          <div className="mx-auto max-w-6xl px-4 py-12 md:py-20 grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6">
+              <p className="font-mono text-xs text-muted">ОГЭ · математика · русский язык · 9 класс</p>
+              <h1 className="mt-3 font-display font-semibold text-[2rem] leading-[1.12] sm:text-5xl sm:leading-[1.08] tracking-[-0.02em] text-ink">
+                Знай, где ты стоишь на&nbsp;ОГЭ.
+                <br />
+                <span className="text-sigtext">С точностью до навыка.</span>
+              </h1>
+              <p className="mt-5 text-lg text-muted max-w-xl leading-relaxed">
+                Каждая попытка двигает твою карту навыков. Тренажёр видит, что получается, а что нет, и
+                сам предлагает, что тренировать дальше.
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Link
+                  href="/register"
+                  className="focus-ring grid min-h-12 place-items-center rounded-lg bg-indigo px-6 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
+                >
+                  Начать бесплатно
+                </Link>
+                <Link
+                  href="/login"
+                  className="focus-ring grid min-h-12 place-items-center rounded-lg border border-hairline bg-card px-6 text-sm font-semibold text-ink hover:bg-raised"
+                >
+                  У меня уже есть аккаунт
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="rounded-card border border-hairline bg-card p-4 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <p className="text-sm font-medium text-ink">Карта навыков</p>
+                  <p className="font-mono text-xs text-muted flex items-center gap-1.5">
+                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-indigo" aria-hidden="true" />
+                    пример · обновляется после каждой попытки
+                  </p>
+                </div>
+                <div className="mt-2">
+                  <SkillGraph />
+                </div>
+                <ul className="mt-3 space-y-1.5 font-mono text-[13px]" aria-label="Пример последних событий">
+                  <li className="flex gap-3"><span className="text-muted">18:42</span><span className="text-sigtext">+6</span><span className="text-ink">Виета · верно со 2-й попытки</span></li>
+                  <li className="flex gap-3"><span className="text-muted">18:40</span><span className="text-amber">±0</span><span className="text-ink">Виета · ошибка: знак суммы корней</span></li>
+                  <li className="flex gap-3"><span className="text-muted">18:31</span><span className="text-sigtext">+4</span><span className="text-ink">Квадр. ур. · верно</span></li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="mt-10">
-          <h2 className="font-display font-bold text-xl text-ink">Как это работает</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
-            {STEPS.map((step, i) => (
-              <div key={step.title} className="rounded-card border border-hairline bg-card p-5">
-                <p className="font-mono text-sm text-indigo font-semibold">{i + 1}</p>
-                <p className="mt-2 text-sm font-semibold text-ink">{step.title}</p>
-                <p className="mt-1.5 text-sm text-muted leading-relaxed">{step.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <div className="mx-auto max-w-6xl px-4 py-12">
+          <section aria-labelledby="how-h">
+            <h2 id="how-h" className="font-display font-semibold tracking-tight text-xl text-ink">Как это работает</h2>
+            <ol className="mt-5 grid gap-4 sm:grid-cols-3">
+              {STEPS.map((step, i) => (
+                <li key={step.title} className="rounded-card border border-hairline bg-card p-5">
+                  <p className="font-mono text-sm font-semibold text-sigtext">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="mt-2 text-sm font-semibold text-ink">{step.title}</p>
+                  <p className="mt-1.5 text-sm text-muted leading-relaxed">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-        <section className="mt-8">
-          <Notice>
-            Честно о статусе: диагностика и ИИ-ассистент сейчас работают в упрощённом
-            режиме — мы активно их дорабатываем. Тренажёр и карта навыков уже полностью
-            рабочие и обновляются от ваших реальных ответов.
-          </Notice>
-        </section>
+          <section className="mt-8">
+            <Notice>
+              Честно о статусе: диагностика и ИИ-ассистент сейчас работают в упрощённом
+              режиме — мы активно их дорабатываем. Тренажёр и карта навыков уже полностью
+              рабочие и обновляются от ваших реальных ответов.
+            </Notice>
+          </section>
+        </div>
       </main>
 
       <footer className="border-t border-hairline">
-        <div className="mx-auto max-w-3xl px-4 py-6 text-xs text-muted">
+        <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted">
           AXIOM — учебный проект, подготовка к ОГЭ. Персональные данные обрабатываются
           в соответствии с 152-ФЗ; для учеников младше 14 лет требуется согласие
           родителя или законного представителя.

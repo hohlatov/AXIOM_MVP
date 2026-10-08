@@ -102,14 +102,14 @@ export function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: (
               onClick={() => setGoal(g)}
               aria-pressed={rhythm.goal === g}
               className={`focus-ring h-8 w-8 rounded-md font-mono text-sm ${
-                rhythm.goal === g ? "bg-indigo text-white" : "border border-hairline text-ink hover:bg-paper"
+                rhythm.goal === g ? "bg-indigo text-onprimary" : "border border-hairline text-ink hover:bg-paper"
               }`}
             >
               {g}
             </button>
           ))}
         </div>
-        <button onClick={() => setPauseOpen((o) => !o)} className="focus-ring font-medium text-indigo hover:underline">
+        <button onClick={() => setPauseOpen((o) => !o)} className="focus-ring font-medium text-sigtext hover:underline">
           {pauseOpen ? "Скрыть" : "Поставить паузу"}
         </button>
       </div>
@@ -124,7 +124,7 @@ export function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: (
               min={rhythm.earliest_pause_start}
               value={start}
               onChange={(e) => setStart(e.target.value)}
-              className="focus-ring rounded-lg border border-hairline bg-white px-3 py-2 text-sm"
+              className="focus-ring rounded-lg border border-hairline bg-card px-3 py-2 text-sm"
             />
           </label>
           <label className="text-sm">
@@ -135,7 +135,7 @@ export function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: (
               min={start || rhythm.earliest_pause_start}
               value={end}
               onChange={(e) => setEnd(e.target.value)}
-              className="focus-ring rounded-lg border border-hairline bg-white px-3 py-2 text-sm"
+              className="focus-ring rounded-lg border border-hairline bg-card px-3 py-2 text-sm"
             />
           </label>
           <Button onClick={createPause} disabled={!start || saving}>
@@ -153,7 +153,7 @@ export function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: (
             <li key={p.id} className="flex items-center gap-3 text-muted">
               Пауза {p.start_date} — {p.end_date}
               {new Date(p.start_date) > new Date() && (
-                <button onClick={() => removePause(p.id)} className="focus-ring text-indigo hover:underline">
+                <button onClick={() => removePause(p.id)} className="focus-ring text-sigtext hover:underline">
                   отменить
                 </button>
               )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/Logo";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -42,9 +43,7 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-dot-grid flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <span className="font-display font-extrabold text-2xl tracking-tight text-indigo">
-            AXIOM
-          </span>
+          <Logo className="text-2xl" />
           <p className="mt-2 text-sm text-muted">Регистрация ученика</p>
         </div>
 
@@ -73,7 +72,7 @@ export default function RegisterPage() {
             <select
               value={grade}
               onChange={(e) => setGrade(e.target.value)}
-              className="focus-ring w-full rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm text-ink"
+              className="focus-ring w-full rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
             >
               <option value="9">9 класс</option>
               <option value="8">8 класс</option>
@@ -99,7 +98,7 @@ export default function RegisterPage() {
             {submitting ? "Создаём аккаунт…" : "Создать аккаунт"}
           </Button>
           <p className="text-center text-sm text-muted pt-1">
-            <Link href="/login" className="text-indigo hover:underline focus-ring rounded">
+            <Link href="/login" className="text-sigtext hover:underline focus-ring rounded">
               Уже есть аккаунт? Войти
             </Link>
           </p>

@@ -60,7 +60,7 @@ export default function GoalPage() {
     <main className="min-h-screen px-4 py-10">
       <div className="mx-auto max-w-xl">
         <div className="flex items-center justify-between">
-          <span className="font-display font-extrabold text-lg tracking-tight text-indigo">AXIOM</span>
+          <span className="font-display font-semibold tracking-tight text-lg tracking-tight text-sigtext">AXIOM</span>
           <button
             onClick={() => save(true)}
             disabled={saving}
@@ -70,7 +70,7 @@ export default function GoalPage() {
           </button>
         </div>
 
-        <h1 className="mt-8 font-display font-extrabold text-2xl text-ink">Пара вопросов — и начнём</h1>
+        <h1 className="mt-8 font-display font-semibold tracking-tight text-2xl text-ink">Пара вопросов — и начнём</h1>
         <p className="mt-1 text-sm text-muted">Меняется в любой момент. Если не знаешь — пропускай.</p>
 
         <section className="mt-8 rounded-card border border-hairline bg-card p-5">
@@ -88,7 +88,7 @@ export default function GoalPage() {
                 aria-checked={grade === g}
                 onClick={() => setGrade(g)}
                 className={`focus-ring h-11 w-14 rounded-lg font-mono text-lg ${
-                  grade === g ? "bg-indigo text-white" : "border border-hairline text-ink hover:bg-paper"
+                  grade === g ? "bg-indigo text-onprimary" : "border border-hairline text-ink hover:bg-paper"
                 }`}
               >
                 {g}
@@ -99,7 +99,7 @@ export default function GoalPage() {
               aria-checked={grade === null}
               onClick={() => setGrade(null)}
               className={`focus-ring h-11 rounded-lg px-4 text-sm ${
-                grade === null ? "bg-indigo text-white" : "border border-hairline text-ink hover:bg-paper"
+                grade === null ? "bg-indigo text-onprimary" : "border border-hairline text-ink hover:bg-paper"
               }`}
             >
               пока не знаю
@@ -118,7 +118,7 @@ export default function GoalPage() {
                 aria-checked={rhythm === r}
                 onClick={() => setRhythm(r)}
                 className={`focus-ring h-11 w-14 rounded-lg font-mono text-lg ${
-                  rhythm === r ? "bg-indigo text-white" : "border border-hairline text-ink hover:bg-paper"
+                  rhythm === r ? "bg-indigo text-onprimary" : "border border-hairline text-ink hover:bg-paper"
                 }`}
               >
                 {r}
@@ -133,7 +133,7 @@ export default function GoalPage() {
                 aria-pressed={days.includes(d)}
                 onClick={() => toggleDay(d)}
                 className={`focus-ring h-9 w-11 rounded-md text-sm ${
-                  days.includes(d) ? "bg-indigo text-white" : "border border-hairline text-ink hover:bg-paper"
+                  days.includes(d) ? "bg-indigo text-onprimary" : "border border-hairline text-ink hover:bg-paper"
                 }`}
               >
                 {label}

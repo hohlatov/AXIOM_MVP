@@ -83,8 +83,8 @@ export default function PlacementPage() {
           <Result result={result} />
         ) : !step ? (
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-indigo">Входная диагностика</p>
-            <h1 className="mt-2 font-display font-extrabold text-2xl text-ink">Разметим путь</h1>
+            <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Входная диагностика</p>
+            <h1 className="mt-2 font-display font-semibold tracking-tight text-2xl text-ink">Разметим путь</h1>
             <div className="mt-5 rounded-card border border-hairline bg-card p-5 text-sm text-ink leading-relaxed">
               <p>Это не контрольная. Оценки не будет.</p>
               <p className="mt-2">По два задания на каждую тему пути — около 10 минут.</p>
@@ -125,7 +125,7 @@ export default function PlacementPage() {
 
             {step.task && (
               <div className="mt-5 rounded-card border border-hairline bg-card p-6">
-                <p className="text-xs font-medium uppercase tracking-wide text-indigo">{step.task.topic}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-sigtext">{step.task.topic}</p>
                 <p className="mt-3 text-base text-ink leading-relaxed">{step.task.question}</p>
                 {step.task.options ? (
                   <div className="mt-5 flex flex-col gap-2">
@@ -154,7 +154,7 @@ export default function PlacementPage() {
                       onChange={(e) => setAnswer(e.target.value)}
                       placeholder="Твой ответ"
                       autoComplete="off"
-                      className="focus-ring flex-1 rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-sm text-ink"
+                      className="focus-ring flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
                     />
                     <Button type="submit" disabled={busy}>
                       Ответить
@@ -182,8 +182,8 @@ function Result({ result }: { result: PlacementResult }) {
   const start = result.growth[0] ?? null;
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-indigo">Итог диагностики</p>
-      <h1 className="mt-2 font-display font-extrabold text-2xl text-ink">Путь размечен</h1>
+      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Итог диагностики</p>
+      <h1 className="mt-2 font-display font-semibold tracking-tight text-2xl text-ink">Путь размечен</h1>
 
       {result.strong.length > 0 && (
         <section className="mt-5 rounded-card border border-hairline bg-card p-5">
@@ -212,7 +212,7 @@ function Result({ result }: { result: PlacementResult }) {
         {start && (
           <Link
             href={lessonHref(start)}
-            className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-hover"
+            className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
           >
             Начать с темы «{start}»
           </Link>
