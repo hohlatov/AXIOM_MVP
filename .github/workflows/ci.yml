@@ -84,6 +84,8 @@ jobs:
         run: npx tsc --noEmit
       - name: Линтер
         run: npx eslint .
+      - name: Юнит-тесты (lib/)
+        run: npm test
       - name: Сборка
         run: npm run build
 
