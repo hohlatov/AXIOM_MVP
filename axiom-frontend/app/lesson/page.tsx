@@ -422,6 +422,24 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
     }
   }
 
+  // Горячие клавиши: «/» — в поле ответа, 1–9 — выбрать вариант. Не мешают, пока ученик печатает.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey || result || busy) return;
+      const target = e.target as HTMLElement | null;
+      if (target && /^(input|textarea|select)$/i.test(target.tagName)) return;
+      if (e.key === "/" && !task.options) {
+        e.preventDefault();
+        document.getElementById("lesson-answer")?.focus();
+      } else if (task.options && /^[1-9]$/.test(e.key) && task.options[Number(e.key) - 1] !== undefined) {
+        e.preventDefault();
+        void submit(task.options[Number(e.key) - 1], retried);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   function retry() {
     track("mistake_retry", { task_id: task.id, topic: task.topic });
     setRetried(true);
@@ -447,13 +465,14 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
         <div className="mt-5">
           {task.options ? (
             <div className="flex flex-col gap-2">
-              {task.options.map((o) => (
+              {task.options.map((o, i) => (
                 <button
                   key={o}
                   disabled={busy}
                   onClick={() => submit(o, retried)}
-                  className="focus-ring rounded-lg border border-hairline px-4 py-2.5 text-left text-sm text-ink hover:bg-paper"
+                  className="focus-ring flex items-center gap-3 rounded-lg border border-hairline px-4 py-2.5 text-left text-sm text-ink hover:bg-paper"
                 >
+                  <span className="kbd hidden sm:inline-block" aria-hidden="true">{i + 1}</span>
                   {o}
                 </button>
               ))}
@@ -470,7 +489,7 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
                 id="lesson-answer"
                 value={answer}
                 onChange={(e) => setAnswer(e.target.value)}
-                placeholder="Твой ответ"
+                placeholder="Твой ответ (нажми /)"
                 autoComplete="off"
                 className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
               />

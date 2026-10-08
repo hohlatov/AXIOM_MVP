@@ -76,6 +76,7 @@ test("регистрация → цель → путь математики", as
   await expect(page).toHaveURL(/\/path$/);
   await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
   await expect(page.getByText("Начать здесь")).toBeVisible();
+  await expect(page.getByRole("img", { name: /Освоено тем: 0 из \d+/ })).toBeVisible(); // сводка освоения пути
   for (const topic of ["Проценты", "Уравнения", "Прогрессии", "Вероятность"]) {
     await expect(page.getByText(topic).first()).toBeVisible();
   }
@@ -117,6 +118,8 @@ test("занятие: неверный ответ в тренировке поп
   }).toPass({ timeout: 20_000 });
   await expect(answer).toBeVisible();
 
+  await page.keyboard.press("/"); // горячая клавиша: фокус в поле ответа
+  await expect(answer).toBeFocused();
   await answer.fill("-99999");
   await page.getByRole("button", { name: "Ответить" }).click();
   await expect(page.getByText(/Не сошлось/)).toBeVisible();
@@ -143,6 +146,69 @@ test("свободная практика: ответ проверяется", a
   await page.getByRole("button", { name: "Проверить" }).click();
   await expect(page.getByText(/Не сошлось/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Следующее задание" })).toBeVisible();
+});
+
+test("на телефоне (375 px) страницы не уезжают вбок", async ({ browser }) => {
+  const context = await browser.newContext({ storageState: STATE_FILE, viewport: { width: 375, height: 800 } });
+  const page = await context.newPage();
+  for (const path of ["/path", "/trainer", "/mistakes", "/assistant"]) {
+    await page.goto(path);
+    await expect(page.getByRole("navigation").first()).toBeVisible();
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width, `${path}: ширина страницы ${width}px`).toBeLessThanOrEqual(375);
+  }
+  await context.close();
+});
+
+// --- Защитные заголовки и CSP (docs/security/csp.md) ----------------------------------------------------------------
+
+/** Собирает нарушения CSP из консоли страницы: браузер пишет их как ошибки «Content Security Policy». */
+function trackCspViolations(page: Page): string[] {
+  const violations: string[] = [];
+  page.on("console", (m) => {
+    if (/content security policy/i.test(m.text())) violations.push(m.text().slice(0, 200));
+  });
+  return violations;
+}
+
+test("CSP и защитные заголовки: есть на ответе, публичные страницы работают без нарушений", async ({ page }) => {
+  const violations = trackCspViolations(page);
+  const response = await page.goto("/login");
+  const headers = response!.headers();
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["content-security-policy"]).toContain("object-src 'none'");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+
+  for (const path of ["/", "/login", "/register", "/forgot-password"]) {
+    await page.goto(path);
+    await expect(page.locator("body")).toBeVisible();
+  }
+  expect(violations, "собственные страницы не должны нарушать политику").toEqual([]);
+});
+
+test("CSP режет внешний скрипт, подсунутый в страницу", async ({ page }) => {
+  const violations = trackCspViolations(page);
+  await page.goto("/login");
+  await page.evaluate(() => {
+    const s = document.createElement("script");
+    s.src = "https://evil.example/steal.js"; // как если бы XSS вставил внешний скрипт
+    document.head.appendChild(s);
+  });
+  await expect.poll(() => violations.length).toBeGreaterThan(0);
+});
+
+test("CSP: экраны ученика (путь, практика, ошибки, занятие) работают без нарушений", async ({ session: page }) => {
+  const violations = trackCspViolations(page);
+  for (const path of ["/path", "/trainer", "/mistakes", "/assistant"]) {
+    await page.goto(path);
+    await expect(page.getByRole("navigation").first()).toBeVisible();
+  }
+  await page.goto("/path");
+  await page.locator('a[href^="/lesson?"]').first().click(); // «Открыть занятие» или «Продолжить»: зависит от прошлых тестов
+  await expect(page).toHaveURL(/\/lesson\?/);
+  await expect(page.getByRole("button", { name: /^(Начать|Продолжить)$/ })).toBeVisible();
+  expect(violations, "формулы (KaTeX), шрифты и запросы к API не должны нарушать политику").toEqual([]);
 });
 
 // --- Сессия в httpOnly-cookie (docs/security/session-cookies.md) ---------------------------------------------------

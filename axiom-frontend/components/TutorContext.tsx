@@ -51,7 +51,7 @@ export function TutorContext({
                     <div className="flex-1"><MasteryBar ability={skill.ability_score} /></div>
                     <span className="font-mono text-[13px] tabular-nums text-ink">{percent === null ? "—" : `${percent}%`}</span>
                     {delta !== 0 && (
-                      <span className={`font-mono text-[13px] ${delta > 0 ? "text-sigtext" : "text-amber"}`}>
+                      <span key={delta} className={`delta-pop font-mono text-[13px] ${delta > 0 ? "text-sigtext" : "text-amber"}`}>
                         {delta > 0 ? `+${delta}` : delta}
                       </span>
                     )}

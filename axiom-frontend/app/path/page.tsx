@@ -61,6 +61,8 @@ export default function PathPage() {
   if (authLoading || !user) return null;
 
   const recommended = path?.steps.find((s) => s.topic === path.recommended_topic) ?? null;
+  const mastered = path?.steps.filter((s) => s.status === "mastered").length ?? 0;
+  const reviewDue = path?.steps.filter((s) => s.status === "review_due") ?? [];
 
   return (
     <Shell>
@@ -145,10 +147,41 @@ export default function PathPage() {
               </Link>
             )}
 
+            {reviewDue.length > 0 && (
+              <section className="mt-3 rounded-card border border-amber/40 bg-amber-soft px-5 py-4" aria-label="Что повторить">
+                <p className="text-sm font-semibold text-ink">Пора повторить: {reviewDue.length}</p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {reviewDue.map((s) => (
+                    <li key={s.topic}>
+                      <Link
+                        href={lessonHref(s.topic, "review")}
+                        className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-lg border border-hairline bg-card px-3 text-sm text-ink hover:bg-paper"
+                      >
+                        {s.topic} <span className="font-mono text-xs text-muted">5 мин</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <section className="mt-8">
               <div className="flex items-baseline justify-between gap-2">
                 <h1 className="font-display font-bold text-lg text-ink">Путь · математика</h1>
                 <span className="text-xs text-muted">{path.exam_hint}</span>
+              </div>
+              <div className="mt-3 flex items-center gap-3" role="img" aria-label={`Освоено тем: ${mastered} из ${path.steps.length}`}>
+                <div className="flex flex-1 gap-1" aria-hidden="true">
+                  {path.steps.map((s) => (
+                    <span
+                      key={s.topic}
+                      className={`h-1.5 flex-1 rounded-full ${
+                        s.status === "mastered" ? "bg-sigtext" : s.status === "in_progress" ? "bg-sigtext/40" : "bg-hairline"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="font-mono text-xs text-muted">{mastered} из {path.steps.length}</span>
               </div>
               <ol className="mt-4 space-y-2">
                 {path.steps.map((s) => (
