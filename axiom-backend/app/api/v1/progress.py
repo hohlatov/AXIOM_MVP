@@ -19,6 +19,7 @@ from app.api.v1.auth import get_current_user
 from app.content.kb_import import visible_clause
 from app.core.error_match import find_by_code
 from app.core import progress as rules
+from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
 from app.models.progress import Mistake, XpEvent
@@ -264,7 +265,7 @@ async def pick_analog_task(db: AsyncSession, user: User, task: TrainerTask) -> T
     return random.choice(candidates)
 
 
-@router.post("/mistakes/{mistake_id}/review", response_model=MistakeReviewOut)
+@router.post("/mistakes/{mistake_id}/review", response_model=MistakeReviewOut, dependencies=[Depends(user_write_limit)])
 async def review_mistake(
     mistake_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)
 ):

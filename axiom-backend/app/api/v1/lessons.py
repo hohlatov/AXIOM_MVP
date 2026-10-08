@@ -31,6 +31,7 @@ from app.core import lesson as L
 from app.core import path as P
 from app.core import progress as progress_rules
 from app.core import rhythm as rhythm_rules
+from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.progress import Mistake, XpEvent
 from app.models.session import LearningSession
@@ -408,7 +409,7 @@ def _require_active(session: LearningSession) -> None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Занятие уже завершено")
 
 
-@router.post("/lessons", response_model=LessonStepOut)
+@router.post("/lessons", response_model=LessonStepOut, dependencies=[Depends(user_write_limit)])
 async def start_lesson(payload: LessonStartIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """Начать занятие или продолжить незаконченное. Одновременно открыто одно
     занятие: начатое по другой теме закрывается как частичное (прогресс сохранён)."""
@@ -472,7 +473,7 @@ async def next_step(lesson_id: uuid.UUID, user: User = Depends(get_current_user)
     return await _serve(db, user, session)
 
 
-@router.post("/lessons/{lesson_id}/answer", response_model=LessonAnswerOut)
+@router.post("/lessons/{lesson_id}/answer", response_model=LessonAnswerOut, dependencies=[Depends(user_write_limit)])
 async def answer(lesson_id: uuid.UUID, payload: AnswerIn,
                  user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     session = await _own(db, user, lesson_id)
@@ -542,7 +543,7 @@ async def answer(lesson_id: uuid.UUID, payload: AnswerIn,
     )
 
 
-@router.post("/lessons/{lesson_id}/action", response_model=LessonStepOut)
+@router.post("/lessons/{lesson_id}/action", response_model=LessonStepOut, dependencies=[Depends(user_write_limit)])
 async def action(lesson_id: uuid.UUID, payload: LessonActionIn,
                  user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     session = await _own(db, user, lesson_id)
@@ -609,7 +610,7 @@ async def action(lesson_id: uuid.UUID, payload: LessonActionIn,
     return await _serve(db, user, session)
 
 
-@router.post("/lessons/{lesson_id}/finish", response_model=LessonSummaryOut)
+@router.post("/lessons/{lesson_id}/finish", response_model=LessonSummaryOut, dependencies=[Depends(user_write_limit)])
 async def finish(lesson_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """Идемпотентно: повторный вызов для завершённого занятия возвращает тот же итог."""
     now = datetime.now(timezone.utc)

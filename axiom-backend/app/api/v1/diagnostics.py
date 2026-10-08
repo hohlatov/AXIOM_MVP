@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.auth import get_current_user
 from app.core.ai_client import AIServiceError, finalize_session, get_next_item
 from app.core.subjects import require_enabled
+from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.diagnostics import DiagnosticAnswer, DiagnosticResult, DiagnosticSession
 from app.models.user import User
@@ -28,7 +29,7 @@ from app.schemas.diagnostics import (
 router = APIRouter(prefix="/diagnostics", tags=["diagnostics"])
 
 
-@router.post("/start", response_model=StartDiagnosticOut, status_code=status.HTTP_201_CREATED)
+@router.post("/start", response_model=StartDiagnosticOut, status_code=status.HTTP_201_CREATED, dependencies=[Depends(user_write_limit)])
 async def start_diagnostic(
     subject: str = Query(pattern="^(math|russian)$"),
     user: User = Depends(get_current_user),
@@ -48,7 +49,7 @@ async def start_diagnostic(
     return StartDiagnosticOut(session_id=session.id, item=DiagnosticItem(**item))
 
 
-@router.post("/answer", response_model=StartDiagnosticOut)
+@router.post("/answer", response_model=StartDiagnosticOut, dependencies=[Depends(user_write_limit)])
 async def submit_diagnostic_answer(
     payload: AnswerIn,
     user: User = Depends(get_current_user),
@@ -74,7 +75,7 @@ async def submit_diagnostic_answer(
     return StartDiagnosticOut(session_id=session.id, item=DiagnosticItem(**item))
 
 
-@router.post("/{session_id}/finalize", response_model=DiagnosticResultOut)
+@router.post("/{session_id}/finalize", response_model=DiagnosticResultOut, dependencies=[Depends(user_write_limit)])
 async def finalize_diagnostic(
     session_id: uuid.UUID,
     user: User = Depends(get_current_user),

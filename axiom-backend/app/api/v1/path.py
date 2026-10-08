@@ -19,6 +19,7 @@ from app.api.v1.auth import get_current_user
 from app.api.v1.lessons import finalize, finalize_stale, path_states, pick_task
 from app.api.v1.trainer import record_answer
 from app.core import path as P
+from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.progress import XpEvent
 from app.models.session import LearningSession
@@ -131,7 +132,7 @@ def _step_out(s: LearningSession, task: TrainerTask | None, comment: str | None)
     )
 
 
-@router.post("/placement", response_model=PlacementStepOut)
+@router.post("/placement", response_model=PlacementStepOut, dependencies=[Depends(user_write_limit)])
 async def start_placement(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """Начать входную диагностику или продолжить прерванную."""
     await finalize_stale(db, user, datetime.now(timezone.utc))
@@ -167,7 +168,7 @@ async def next_placement(placement_id: uuid.UUID, user: User = Depends(get_curre
     return _step_out(s, task, comment)
 
 
-@router.post("/placement/{placement_id}/answer", response_model=PlacementStepOut)
+@router.post("/placement/{placement_id}/answer", response_model=PlacementStepOut, dependencies=[Depends(user_write_limit)])
 async def answer_placement(placement_id: uuid.UUID, payload: AnswerIn,
                            user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     s = await _own_placement(db, user, placement_id)
@@ -187,7 +188,7 @@ async def answer_placement(placement_id: uuid.UUID, payload: AnswerIn,
     return await next_placement(s.id, user, db)
 
 
-@router.post("/placement/{placement_id}/finish", response_model=PlacementResultOut)
+@router.post("/placement/{placement_id}/finish", response_model=PlacementResultOut, dependencies=[Depends(user_write_limit)])
 async def finish_placement(placement_id: uuid.UUID, user: User = Depends(get_current_user),
                            db: AsyncSession = Depends(get_db)):
     """Итог диагностики: по каждой ступени 0–2 верных, сильные стороны, точки роста.

@@ -22,6 +22,7 @@ from app.content.kb_import import visible_clause
 from app.core.answer_check import answers_match
 from app.core.error_match import match_error
 from app.core.subjects import require_enabled
+from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
 from app.models.trainer import TaskAttempt, TrainerTask
@@ -142,7 +143,7 @@ async def record_answer(
     return attempt, progress
 
 
-@router.post("/submit", response_model=SubmitResult)
+@router.post("/submit", response_model=SubmitResult, dependencies=[Depends(user_write_limit)])
 async def submit_answer(
     payload: SubmitAnswer,
     user: User = Depends(get_current_user),
