@@ -21,6 +21,10 @@ class Settings(BaseSettings):
     vk_client_secret: str = ""
     vk_redirect_uri: str = ""
 
+    # Secure-флаг cookie сессии (app/core/auth_cookies.py). None — по схеме FRONTEND_URL (https → Secure);
+    # явное значение нужно, если TLS завершается на прокси, а FRONTEND_URL задан иначе.
+    cookie_secure: bool | None = None
+
     # Email (пока консольный backend — см. app/core/email.py)
     mail_from: str = "no-reply@axiom.local"
     frontend_url: str = "http://localhost:3000"

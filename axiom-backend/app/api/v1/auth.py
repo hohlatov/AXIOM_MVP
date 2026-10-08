@@ -2,13 +2,21 @@ import secrets
 import uuid
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi.responses import JSONResponse
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.auth_cookies import (
+    ACCESS_COOKIE,
+    REFRESH_COOKIE,
+    clear_auth_cookies,
+    set_auth_cookies,
+    verify_cookie_request,
+)
 from app.core.config import settings
 from app.core.email import send_password_reset_email
 from app.core.rate_limit import rate_limit_by_ip, rate_limit_by_key
@@ -34,7 +42,7 @@ from app.schemas.user import (
 )
 
 router = APIRouter(prefix="/auth", tags=["auth"])
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
 
 PASSWORD_RESET_TTL_SECONDS = 30 * 60
 PASSWORD_RESET_KEY_PREFIX = "pwdreset:"
@@ -74,7 +82,7 @@ async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
     response_model=TokenPair,
     dependencies=[Depends(rate_limit_by_ip("login", max_requests=8, window_seconds=900))],
 )
-async def login(payload: UserLogin, db: AsyncSession = Depends(get_db)):
+async def login(payload: UserLogin, response: Response, db: AsyncSession = Depends(get_db)):
     # Отдельный лимит по email — защищает конкретный аккаунт от перебора,
     # даже если атакующий распределяет попытки по разным IP.
     await rate_limit_by_key("login-email", payload.email, max_requests=5, window_seconds=900)
@@ -83,10 +91,7 @@ async def login(payload: UserLogin, db: AsyncSession = Depends(get_db)):
     if not user or not user.password_hash or not verify_password(payload.password, user.password_hash):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Неверный email или пароль")
 
-    return TokenPair(
-        access_token=create_access_token(user.id),
-        refresh_token=create_refresh_token(user.id),
-    )
+    return _issue_session(response, user)
 
 
 @router.post(
@@ -94,34 +99,86 @@ async def login(payload: UserLogin, db: AsyncSession = Depends(get_db)):
     response_model=TokenPair,
     dependencies=[Depends(rate_limit_by_ip("refresh", max_requests=30, window_seconds=900))],
 )
-async def refresh(payload: RefreshRequest, db: AsyncSession = Depends(get_db)):
-    """Обмен refresh-токена на новый access-токен — без него сессия обрывалась
-    через ACCESS_TOKEN_EXPIRE_MINUTES (60 мин) без возможности переавторизации,
-    включая посреди диагностики/разговора с ассистентом (docs/architecture/
-    technical-debt.md, C4). refresh_token не ротируется (возвращаем тот же) —
-    у нас нет denylist для отзыва старых токенов, а вводить его сейчас ради
-    "полной" ротации было бы избыточно для текущего масштаба; тот же
-    refresh_token просто действует до своего естественного истечения
+async def refresh(
+    request: Request, response: Response, payload: RefreshRequest | None = None, db: AsyncSession = Depends(get_db),
+):
+    """Обмен refresh-токена на новый access-токен — без него сессия обрывалась бы через ACCESS_TOKEN_EXPIRE_MINUTES
+    (60 мин) без возможности переавторизации (docs/architecture/technical-debt.md, C4).
+
+    Токен берётся из тела (скрипты) или из cookie axiom_refresh (браузер). Для cookie действуют проверки CSRF.
+    Если cookie-сессия недействительна, ответ 401 ещё и стирает cookie: фронтенд перестаёт пробовать обновление.
+    refresh_token не ротируется: у нас нет denylist для отзыва старых токенов, он действует до своего истечения
     (REFRESH_TOKEN_EXPIRE_DAYS)."""
+    from_cookie = payload is None
+    token = payload.refresh_token if payload else request.cookies.get(REFRESH_COOKIE)
+    if from_cookie and token:
+        verify_cookie_request(request)
+
+    def invalid(detail: str):
+        if not from_cookie:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=detail)
+        failure = JSONResponse(status_code=status.HTTP_401_UNAUTHORIZED, content={"detail": detail})
+        clear_auth_cookies(failure)
+        return failure
+
+    if not token:
+        return invalid("Невалидный refresh-токен")
     try:
-        token_payload = decode_token(payload.refresh_token)
+        token_payload = decode_token(token)
         if token_payload.get("type") != "refresh":
             raise ValueError("wrong token type")
         user_id = uuid.UUID(token_payload["sub"])
     except (JWTError, ValueError, KeyError):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Невалидный refresh-токен")
+        return invalid("Невалидный refresh-токен")
 
     user = await db.get(User, user_id)
     if not user:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Пользователь не найден")
+        return invalid("Пользователь не найден")
 
-    return TokenPair(
+    access = create_access_token(user.id)
+    set_auth_cookies(response, access=access)  # refresh-cookie остаётся прежней
+    return TokenPair(access_token=access, refresh_token=token)
+
+
+@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
+async def logout(request: Request):
+    """Выход: стирает cookie сессии. Работает и без действующей сессии (идемпотентен).
+    Серверной отмены токенов нет (JWT без состояния) — это отдельная задача, см. docs/security/session-cookies.md."""
+    if request.cookies.get(ACCESS_COOKIE) or request.cookies.get(REFRESH_COOKIE):
+        verify_cookie_request(request)  # иначе чужой сайт мог бы разлогинить ученика
+    out = Response(status_code=status.HTTP_204_NO_CONTENT)
+    clear_auth_cookies(out)
+    return out
+
+
+def _issue_session(response: Response, user: User) -> TokenPair:
+    """Пара токенов: в cookie (для браузера) и в теле ответа (для скриптов и тестов; фронтенд тело игнорирует)."""
+    tokens = TokenPair(
         access_token=create_access_token(user.id),
-        refresh_token=payload.refresh_token,
+        refresh_token=create_refresh_token(user.id),
     )
+    set_auth_cookies(response, access=tokens.access_token, refresh=tokens.refresh_token)
+    return tokens
 
 
-async def get_current_user(token: str = Depends(oauth2_scheme), db: AsyncSession = Depends(get_db)) -> User:
+def _request_token(request: Request, bearer: str | None) -> tuple[str | None, bool]:
+    """Откуда токен: заголовок Authorization (приоритет) или cookie. Второй элемент — пришёл ли он из cookie."""
+    if bearer:
+        return bearer, False
+    cookie = request.cookies.get(ACCESS_COOKIE)
+    return (cookie, True) if cookie else (None, False)
+
+
+async def get_current_user(
+    request: Request, bearer: str | None = Depends(oauth2_scheme), db: AsyncSession = Depends(get_db),
+) -> User:
+    token, from_cookie = _request_token(request, bearer)
+    if not token:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated", headers={"WWW-Authenticate": "Bearer"},
+        )
+    if from_cookie:
+        verify_cookie_request(request)  # до разбора токена: не раскрываем, валиден ли он
     try:
         payload = decode_token(token)
         if payload.get("type") != "access":
@@ -136,18 +193,22 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: AsyncSession
     return user
 
 
-oauth2_scheme_optional = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
-
-
 async def get_current_user_optional(
-    token: str | None = Depends(oauth2_scheme_optional), db: AsyncSession = Depends(get_db)
+    request: Request, bearer: str | None = Depends(oauth2_scheme), db: AsyncSession = Depends(get_db)
 ) -> User | None:
     """Как get_current_user, но не требует авторизации — для эндпоинтов вроде
     /events, которые обязаны принимать события и до логина (signup_failed,
     login_failed), но должны безопасно проставлять user_id, когда токен есть,
-    а не доверять user_id, присланному клиентом в теле запроса."""
+    а не доверять user_id, присланному клиентом в теле запроса. Cookie-сессия без заголовка защиты от CSRF здесь
+    не ошибка 403, а анонимный запрос: аналитика не должна падать."""
+    token, from_cookie = _request_token(request, bearer)
     if not token:
         return None
+    if from_cookie:
+        try:
+            verify_cookie_request(request)
+        except HTTPException:
+            return None
     try:
         payload = decode_token(token)
         if payload.get("type") != "access":
@@ -188,7 +249,9 @@ async def vk_login():
     response_model=TokenPair,
     dependencies=[Depends(rate_limit_by_ip("vk-callback", max_requests=20, window_seconds=3600))],
 )
-async def vk_callback(code: str, state: str, parental_consent: bool, db: AsyncSession = Depends(get_db)):
+async def vk_callback(
+    code: str, state: str, parental_consent: bool, response: Response, db: AsyncSession = Depends(get_db),
+):
     redis = get_redis()
     state_key = f"{VK_STATE_KEY_PREFIX}{state}"
     if not await redis.get(state_key):
@@ -229,10 +292,7 @@ async def vk_callback(code: str, state: str, parental_consent: bool, db: AsyncSe
         await db.commit()
         await db.refresh(user)
 
-    return TokenPair(
-        access_token=create_access_token(user.id),
-        refresh_token=create_refresh_token(user.id),
-    )
+    return _issue_session(response, user)
 
 
 # ---------- Восстановление пароля ----------
