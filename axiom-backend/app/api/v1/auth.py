@@ -25,6 +25,7 @@ from app.core.security import (
     create_access_token,
     create_refresh_token,
     decode_token,
+    token_is_current,
     hash_password,
     verify_password,
 )
@@ -107,8 +108,8 @@ async def refresh(
 
     Токен берётся из тела (скрипты) или из cookie axiom_refresh (браузер). Для cookie действуют проверки CSRF.
     Если cookie-сессия недействительна, ответ 401 ещё и стирает cookie: фронтенд перестаёт пробовать обновление.
-    refresh_token не ротируется: у нас нет denylist для отзыва старых токенов, он действует до своего истечения
-    (REFRESH_TOKEN_EXPIRE_DAYS)."""
+    refresh_token не ротируется и действует до истечения (REFRESH_TOKEN_EXPIRE_DAYS) либо до отзыва сессий:
+    сброс пароля увеличивает User.token_version, и токены прежней версии перестают приниматься."""
     from_cookie = payload is None
     token = payload.refresh_token if payload else request.cookies.get(REFRESH_COOKIE)
     if from_cookie and token:
@@ -134,8 +135,10 @@ async def refresh(
     user = await db.get(User, user_id)
     if not user:
         return invalid("Пользователь не найден")
+    if not token_is_current(token_payload, user.token_version):
+        return invalid("Сессия отозвана — войдите заново")
 
-    access = create_access_token(user.id)
+    access = create_access_token(user.id, user.token_version)
     set_auth_cookies(response, access=access)  # refresh-cookie остаётся прежней
     return TokenPair(access_token=access, refresh_token=token)
 
@@ -143,7 +146,7 @@ async def refresh(
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 async def logout(request: Request):
     """Выход: стирает cookie сессии. Работает и без действующей сессии (идемпотентен).
-    Серверной отмены токенов нет (JWT без состояния) — это отдельная задача, см. docs/security/session-cookies.md."""
+    Выход стирает cookie этого браузера; токены на других устройствах отзывает только сброс пароля (token_version)."""
     if request.cookies.get(ACCESS_COOKIE) or request.cookies.get(REFRESH_COOKIE):
         verify_cookie_request(request)  # иначе чужой сайт мог бы разлогинить ученика
     out = Response(status_code=status.HTTP_204_NO_CONTENT)
@@ -154,8 +157,8 @@ async def logout(request: Request):
 def _issue_session(response: Response, user: User) -> TokenPair:
     """Пара токенов: в cookie (для браузера) и в теле ответа (для скриптов и тестов; фронтенд тело игнорирует)."""
     tokens = TokenPair(
-        access_token=create_access_token(user.id),
-        refresh_token=create_refresh_token(user.id),
+        access_token=create_access_token(user.id, user.token_version),
+        refresh_token=create_refresh_token(user.id, user.token_version),
     )
     set_auth_cookies(response, access=tokens.access_token, refresh=tokens.refresh_token)
     return tokens
@@ -190,6 +193,8 @@ async def get_current_user(
     user = await db.get(User, user_id)
     if not user:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Пользователь не найден")
+    if not token_is_current(payload, user.token_version):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Сессия отозвана — войдите заново")
     return user
 
 
@@ -216,7 +221,8 @@ async def get_current_user_optional(
         user_id = uuid.UUID(payload["sub"])
     except (JWTError, ValueError, KeyError):
         return None
-    return await db.get(User, user_id)
+    user = await db.get(User, user_id)
+    return user if user and token_is_current(payload, user.token_version) else None
 
 
 @router.get("/me", response_model=UserOut)
@@ -334,6 +340,7 @@ async def confirm_password_reset(payload: PasswordResetConfirm, db: AsyncSession
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Пользователь не найден")
 
     user.password_hash = hash_password(payload.new_password)
+    user.token_version = (user.token_version or 0) + 1  # отзывает все выданные сессии, в том числе украденные
     await db.commit()
     await redis.delete(key)  # токен одноразовый
     return {"detail": "Пароль обновлён"}

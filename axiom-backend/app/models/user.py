@@ -23,6 +23,9 @@ class User(Base):
     timezone: Mapped[str] = mapped_column(String(64), default="Europe/Moscow", server_default="Europe/Moscow")
     # Цель ритма: 2, 3 или 4 сессии в неделю. Действует сразу — истории изменений нет
     # (убрана 19.09.2026 вместе со щитами: правило должно объясняться одной фразой).
+    # Версия сессий: токен несёт её в claim "ver", и токен с устаревшей версией отклоняется. Сброс пароля увеличивает
+    # версию, поэтому украденная сессия не переживает смену пароля (docs/security/session-cookies.md).
+    token_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     rhythm_goal: Mapped[int] = mapped_column(Integer, default=3, server_default="3")
     # Цель (экран после регистрации): целевая отметка 3/4/5 или None — «пока не знаю»;
     # дни занятий «0,2,4» (0 — понедельник) — пригодятся для напоминаний; goal_set_at
