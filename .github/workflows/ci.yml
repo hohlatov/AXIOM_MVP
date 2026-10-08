@@ -89,6 +89,78 @@ jobs:
       - name: Сборка
         run: npm run build
 
+  e2e:
+    name: e2e — ключевой путь ученика в браузере
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: axiom
+          POSTGRES_PASSWORD: axiom
+          POSTGRES_DB: axiom_e2e
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U axiom"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://axiom:axiom@localhost:5432/axiom_e2e
+      REDIS_URL: redis://localhost:6379/3
+      JWT_SECRET: ci-e2e-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: axiom-backend/requirements*.txt
+      - name: Зависимости backend
+        run: pip install -r axiom-backend/requirements.txt
+      - name: Миграции и стартовые задания
+        working-directory: axiom-backend
+        run: |
+          alembic upgrade head
+          python -m app.seed_tasks
+      - name: Запуск backend на :8000
+        working-directory: axiom-backend
+        run: |
+          nohup uvicorn app.main:app --host 127.0.0.1 --port 8000 > "$GITHUB_WORKSPACE/backend.log" 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && exit 0; sleep 1; done
+          cat "$GITHUB_WORKSPACE/backend.log"; exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: axiom-frontend/package-lock.json
+      - name: Зависимости и сборка frontend
+        working-directory: axiom-frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Браузер для Playwright
+        working-directory: axiom-frontend
+        run: npx playwright install --with-deps chromium
+      - name: Сквозные тесты (сам поднимает frontend на :3000)
+        working-directory: axiom-frontend
+        run: npx playwright test
+      - name: Отчёт и журнал backend при падении
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-failure
+          path: |
+            axiom-frontend/playwright-report
+            axiom-frontend/test-results
+            backend.log
+          retention-days: 7
+
   audit:
     name: зависимости frontend — уязвимости (high и выше)
     runs-on: ubuntu-latest

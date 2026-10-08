@@ -30,3 +30,8 @@ Thumbs.db
 # Стенд для коллег (deploy/share): секреты и состояние туннеля
 deploy/share/.env.share
 deploy/share/.state/
+
+# Артефакты сквозных тестов (Playwright)
+axiom-frontend/test-results/
+axiom-frontend/playwright-report/
+axiom-frontend/blob-report/
