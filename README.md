@@ -1,5 +1,7 @@
 # AXIOM
 
+[![CI](https://github.com/hohlatov/AXIOM_MVP/actions/workflows/ci.yml/badge.svg)](https://github.com/hohlatov/AXIOM_MVP/actions/workflows/ci.yml)
+
 Персональный ИИ-репетитор 24/7 для подготовки к ОГЭ. См. `docs/` — ТЗ, контракт
 интеграции с ИИ-сервисом и **полный стратегический аудит** (код vs документация
 vs живой MVP vs рынок) — начать стоит с `docs/AXIOM-STRATEGIC-AUDIT-V2.md` и

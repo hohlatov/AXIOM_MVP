@@ -1,0 +1,145 @@
+# Непрерывная проверка: на каждый push в main и каждый pull request. Те же команды можно выполнить локально —
+# список в docs/qa/ci.md. Сервис axiom-ai (зона Валентины) сюда сознательно не входит: его образ ~5,6 ГБ и тянет модель
+# эмбеддингов; границу с ним охраняют тесты backend (контракт ai_client).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1"   # по понедельникам: новые уязвимости в зависимостях появляются без единого нашего коммита
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: backend — тесты и миграции
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: pgvector/pgvector:pg16   # тот же образ, что в docker-compose.yml
+        env:
+          POSTGRES_USER: axiom
+          POSTGRES_PASSWORD: axiom
+          POSTGRES_DB: axiom_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U axiom"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: axiom-backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"   # как в axiom-backend/Dockerfile
+          cache: pip
+          cache-dependency-path: axiom-backend/requirements*.txt
+      - name: Зависимости
+        run: pip install -r requirements-dev.txt
+      - name: Тесты (БД axiom_test и Redis 6379/1 — значения по умолчанию в tests/conftest.py)
+        run: python -m pytest -q --tb=short
+      - name: Миграции применяются на чистой БД, откатываются на шаг и применяются снова
+        env:
+          DATABASE_URL: postgresql+asyncpg://axiom:axiom@localhost:5432/axiom_migrations
+          JWT_SECRET: ci-only-secret
+          REDIS_URL: redis://localhost:6379/2
+        run: |
+          PGPASSWORD=axiom psql -h localhost -U axiom -d axiom_test -c "CREATE DATABASE axiom_migrations"
+          alembic upgrade head
+          alembic downgrade -1
+          alembic upgrade head
+
+  frontend:
+    name: frontend — типы, линтер, сборка
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: axiom-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"   # как в axiom-frontend/Dockerfile
+          cache: npm
+          cache-dependency-path: axiom-frontend/package-lock.json
+      - name: Зависимости строго по lock-файлу
+        run: npm ci --no-audit --no-fund
+      - name: Типы
+        run: npx tsc --noEmit
+      - name: Линтер
+        run: npx eslint .
+      - name: Сборка
+        run: npm run build
+
+  audit:
+    name: зависимости frontend — уязвимости (high и выше)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: axiom-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: axiom-frontend/package-lock.json
+      # Отдельным заданием: новая публикация об уязвимости краснит только его, а не тесты и сборку.
+      # Только рабочие зависимости: dev-инструменты в прод не попадают.
+      - run: npm audit --omit=dev --audit-level=high
+
+  compose:
+    name: docker compose — конфигурации валидны
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Рабочий стек (нужен .env, в репозитории его нет — берём шаблон)
+        run: |
+          cp .env.example .env
+          docker compose config -q
+      - name: Стенд для коллег
+        env:
+          DB_PASSWORD: ci
+          JWT_SECRET: ci
+          SERVICE_TOKEN: ci
+        run: docker compose -f deploy/share/docker-compose.yml config -q
+
+  docker-build:
+    name: образ ${{ matrix.name }} собирается
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: backend
+            context: axiom-backend
+          - name: frontend
+            context: axiom-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          push: false
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
