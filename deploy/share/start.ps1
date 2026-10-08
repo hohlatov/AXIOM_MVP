@@ -78,7 +78,7 @@ if ($LASTEXITCODE -ne 0) { throw "docker compose завершился с оши�
 $ready = $false
 for ($i = 0; $i -lt 180 -and -not $ready; $i++) {
     Start-Sleep -Seconds 5
-    docker compose --env-file $EnvFile exec -T backend python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/docs', timeout=3)" *> $null
+    docker compose --env-file $EnvFile exec -T backend python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)" *> $null
     $backendOk = ($LASTEXITCODE -eq 0)
     docker compose --env-file $EnvFile exec -T frontend node -e "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" *> $null
     $ready = $backendOk -and ($LASTEXITCODE -eq 0)

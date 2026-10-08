@@ -18,7 +18,12 @@ from app.core.config import settings
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
-app = FastAPI(title="AXIOM API", version="0.1.0")
+def docs_kwargs(enabled: bool) -> dict:
+    """Адреса документации FastAPI: None выключает и страницу, и схему."""
+    return {} if enabled else {"docs_url": None, "redoc_url": None, "openapi_url": None}
+
+
+app = FastAPI(title="AXIOM API", version="0.1.0", **docs_kwargs(settings.docs_enabled))
 
 app.add_middleware(
     CORSMiddleware,

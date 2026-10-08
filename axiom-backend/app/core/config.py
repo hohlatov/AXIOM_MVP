@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_use_tls: bool = True
 
+    # Документация API (/docs, /redoc, /openapi.json) отдаёт всю схему любому, кто знает адрес, поэтому по умолчанию
+    # выключена. Для разработки включается DOCS_ENABLED=true (dev-compose это делает).
+    docs_enabled: bool = False
+
     # Предметы, доступные ученикам. MVP — только математика (docs/architecture/ai-integration.md,
     # решение 4); русский язык включается добавлением в список и появлением контента.
     enabled_subjects: str = "math"  # через запятую: "math" или "math,russian"

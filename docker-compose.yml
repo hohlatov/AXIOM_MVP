@@ -35,6 +35,7 @@ services:
     environment:
       AI_SERVICE_URL: http://ai:8100
       AI_SERVICE_TOKEN: ${AXIOM_SERVICE_TOKEN:-}
+      DOCS_ENABLED: "true"   # только для разработки: в проде документация API закрыта
     depends_on:
       db:
         condition: service_healthy
