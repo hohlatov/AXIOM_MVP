@@ -120,6 +120,12 @@ test("занятие: неверный ответ в тренировке поп
   await answer.fill("-99999");
   await page.getByRole("button", { name: "Ответить" }).click();
   await expect(page.getByText(/Не сошлось/)).toBeVisible();
+  // Панель «Что видит система»: тема, уровень из карты навыков и счёт этого занятия (чек в счёт не идёт).
+  const panel = page.getByRole("complementary", { name: "Что видит система" });
+  await expect(panel).toContainText(topic);
+  await expect(panel).toContainText("Тренировка");
+  await expect(panel.getByText("не сошлось", { exact: false })).toBeVisible();
+  await expect(panel.getByRole("progressbar")).toBeVisible();
   await page.getByRole("button", { name: "Разобрать" }).click();
   await expect(page.getByText(/^Ответ:/).first()).toBeVisible();
 

@@ -2,7 +2,7 @@
 
 import { MathText } from "@/components/MathText";
 import { ErrorHint } from "@/components/ErrorHint";
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Shell } from "@/components/Shell";
@@ -10,7 +10,8 @@ import { useRequireAuth } from "@/lib/auth";
 import { apiFetch, ApiError } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
-import { pluralSessions } from "@/lib/progress";
+import { pluralSessions, SkillMapTopic } from "@/lib/progress";
+import { LastError, TutorContext } from "@/components/TutorContext";
 import {
   lessonHref, LessonAnswer, LessonStep, LessonSummary, PathData, PathStep, STEP_STATUS_LABELS, WorkedExample,
 } from "@/lib/learning";
@@ -46,6 +47,37 @@ function Lesson() {
   const [summary, setSummary] = useState<LessonSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [skill, setSkill] = useState<SkillMapTopic | null>(null);
+  const [baseAbility, setBaseAbility] = useState<number | null>(null); // null — карта ещё не загружена
+  const skillRequested = useRef(false);
+  const [tally, setTally] = useState({ correct: 0, wrong: 0 });
+  const [lastError, setLastError] = useState<LastError | null>(null);
+  const subject = step?.task?.subject ?? "math";
+
+  const loadSkill = useCallback(
+    (initial: boolean) =>
+      apiFetch<SkillMapTopic[]>(`/api/v1/trainer/skill-map?subject=${subject}`)
+        .then((rows) => {
+          const row = rows.find((r) => r.topic === topic) ?? null;
+          setSkill(row);
+          if (initial) setBaseAbility(row?.ability_score ?? 0); // нетронутая тема стартует с нуля
+        })
+        .catch(() => {}), // панель — справка: без неё занятие работает
+    [subject, topic]
+  );
+
+  useEffect(() => {
+    if (!user || !topic || !step || skillRequested.current) return;
+    skillRequested.current = true;
+    void loadSkill(true);
+  }, [user, topic, step, loadSkill]);
+
+  function onAnswered(r: LessonAnswer, phase: string) {
+    if (phase === "check") return; // чек — разведка: панель не должна выдавать результат по каждому заданию
+    setTally((t) => (r.is_correct ? { ...t, correct: t.correct + 1 } : { ...t, wrong: t.wrong + 1 }));
+    setLastError(r.is_correct ? null : { title: r.error_title ?? null, hint: r.error_hint ?? null });
+    void loadSkill(false);
+  }
 
   useEffect(() => {
     if (!user || !topic) return;
@@ -132,13 +164,14 @@ function Lesson() {
 
   return (
     <Shell>
-      <div className="max-w-2xl">
+      <div className={step && !summary ? "max-w-4xl" : "max-w-2xl"}>
         {summary ? (
           <Summary summary={summary} />
         ) : !step ? (
           <Cover topic={topic} mode={mode} cover={cover} busy={busy} error={error} onStart={start} />
         ) : (
-          <>
+          <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
+            <div className="min-w-0">
             <Header step={step} onFinish={() => finish(step.id)} busy={busy} />
             {error && <p className="mt-4 text-sm text-brick">{error}</p>}
             {step.phase === "branch" && step.branch && (
@@ -151,13 +184,40 @@ function Lesson() {
               <Stuck info={step.stuck} busy={busy} onAct={act} />
             )}
             {["check", "training", "control", "review"].includes(step.phase) && step.task && (
-              <TaskCard key={step.task.id} step={step} onNext={next} onSkipCheck={() => act("skip_check")} />
+              <TaskCard key={step.task.id} step={step} onNext={next} onSkipCheck={() => act("skip_check")} onAnswered={onAnswered} />
             )}
-          </>
+            </div>
+            <div className="lg:pt-12">
+              <TutorContext
+                topic={step.topic}
+                skill={skill}
+                baseAbility={baseAbility}
+                phaseLabel={PHASE_LABELS[step.phase] ?? "Занятие"}
+                {...stageCounts(step)}
+                difficulty={step.task?.difficulty ?? null}
+                correct={tally.correct}
+                wrong={tally.wrong}
+                lastError={lastError}
+              />
+            </div>
+          </div>
         )}
       </div>
     </Shell>
   );
+}
+
+const PHASE_LABELS: Record<string, string> = {
+  check: "Чек", branch: "Чек", training: "Тренировка", block_break: "Тренировка", stuck: "Тренировка",
+  control: "Контроль", review: "Повторение",
+};
+
+function stageCounts(step: LessonStep): { done: number; target: number } {
+  const p = step.progress;
+  if (step.mode === "review") return p.review;
+  if (step.phase === "check" || step.phase === "branch") return p.check;
+  if (step.phase === "control") return p.control;
+  return p.training;
 }
 
 function Cover({ topic, mode, cover, busy, error, onStart }: {
@@ -321,7 +381,9 @@ function Stuck({ info, busy, onAct }: {
   );
 }
 
-function TaskCard({ step, onNext, onSkipCheck }: { step: LessonStep; onNext: () => void; onSkipCheck: () => void }) {
+function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
+  step: LessonStep; onNext: () => void; onSkipCheck: () => void; onAnswered: (r: LessonAnswer, phase: string) => void;
+}) {
   const task = step.task!;
   const phase = step.phase;
   const [answer, setAnswer] = useState("");
@@ -347,6 +409,7 @@ function TaskCard({ step, onNext, onSkipCheck }: { step: LessonStep; onNext: () 
         task_id: task.id, topic: task.topic, phase, retry, lesson_id: step.id,
       });
       if (r.level_up) track("level_up", { level: r.level });
+      onAnswered(r, phase);
       if (phase === "check") {
         onNext(); // чек — разведка: без обратной связи по каждому заданию
         return;
