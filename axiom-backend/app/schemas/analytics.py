@@ -11,6 +11,7 @@ ALLOWED_EVENTS: set[str] = {
     "signup", "signup_failed",
     "login", "login_failed",
     "logout",
+    "account_deleted",  # анонимно: аккаунта уже нет
     "vk_oauth_started", "vk_oauth_failed",
     "password_reset_requested", "password_reset_completed",
     # Навигация / основные экраны

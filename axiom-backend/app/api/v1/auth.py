@@ -1,3 +1,4 @@
+import logging
 import secrets
 import uuid
 from datetime import datetime, timezone
@@ -6,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from fastapi.responses import JSONResponse
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -31,8 +32,11 @@ from app.core.security import (
 )
 from app.core.vk_oauth import build_authorize_url, exchange_code
 from app.db.session import get_db
+from app.models.analytics import AnalyticsEvent
 from app.models.user import User
 from app.schemas.user import (
+    DELETE_CONFIRMATION,
+    AccountDeleteIn,
     PasswordResetConfirm,
     PasswordResetRequest,
     RefreshRequest,
@@ -43,6 +47,7 @@ from app.schemas.user import (
 )
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+logger = logging.getLogger("axiom.auth")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
 
 PASSWORD_RESET_TTL_SECONDS = 30 * 60
@@ -227,7 +232,31 @@ async def get_current_user_optional(
 
 @router.get("/me", response_model=UserOut)
 async def read_current_user(user: User = Depends(get_current_user)):
-    return user
+    return UserOut.model_validate(user).model_copy(update={"has_password": bool(user.password_hash)})
+
+
+@router.post("/delete-account", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_account(payload: AccountDeleteIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Удаление аккаунта по запросу ученика или родителя (152-ФЗ: отзыв согласия, удаление ПД).
+
+    Удаляется всё: пользователь и каскадом попытки, занятия, карта навыков, ошибки, XP, диалоги, обратная связь;
+    события аналитики с его id стираются явно (у них ON DELETE SET NULL, иначе они остались бы в базе).
+    Защита от случайного и чужого удаления: защитное слово + пароль (если он есть), CSRF-проверки cookie-сессии
+    (через get_current_user), не больше 5 попыток за 15 минут на аккаунт — пароль здесь нельзя перебирать."""
+    await rate_limit_by_key("delete-account", str(user.id), max_requests=5, window_seconds=900)
+    if payload.confirm.strip().upper() != DELETE_CONFIRMATION:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=f"Введите слово {DELETE_CONFIRMATION}")
+    if user.password_hash and not (payload.password and verify_password(payload.password, user.password_hash)):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Неверный пароль")
+
+    await db.execute(delete(AnalyticsEvent).where(AnalyticsEvent.user_id == user.id))
+    await db.delete(user)
+    await db.commit()
+    logger.info("account deleted")  # без id и email: после удаления в логах не должно оставаться следа ученика
+
+    out = Response(status_code=status.HTTP_204_NO_CONTENT)
+    clear_auth_cookies(out)
+    return out
 
 
 # ---------- VK ID ----------

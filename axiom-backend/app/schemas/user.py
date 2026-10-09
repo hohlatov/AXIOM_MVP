@@ -23,6 +23,15 @@ class UserRegister(BaseModel):
         return v
 
 
+DELETE_CONFIRMATION = "УДАЛИТЬ"
+
+
+class AccountDeleteIn(BaseModel):
+    """Удаление аккаунта: защитное слово обязательно всем, пароль — тем, у кого он есть."""
+    confirm: str = Field(max_length=32)
+    password: str | None = Field(default=None, max_length=128)
+
+
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
@@ -33,6 +42,7 @@ class UserOut(BaseModel):
     email: EmailStr | None
     grade: int | None
     parental_consent_given: bool
+    has_password: bool = False   # вход через VK без пароля: при удалении аккаунта пароль не спрашиваем
 
     class Config:
         from_attributes = True

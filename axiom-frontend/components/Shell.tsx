@@ -46,7 +46,13 @@ export function Shell({ children }: { children: ReactNode }) {
           })}
         </nav>
         <div className="md:mt-auto px-5 py-4 border-t border-hairline space-y-2">
-          <p className="font-mono text-xs text-muted truncate">{user?.email}</p>
+          <Link
+            href="/account"
+            className="focus-ring block font-mono text-xs text-muted truncate hover:text-ink"
+            title="Аккаунт и данные"
+          >
+            {user?.email ?? "Аккаунт"}
+          </Link>
           <div className="flex items-center gap-3">
             <button
               onClick={logout}

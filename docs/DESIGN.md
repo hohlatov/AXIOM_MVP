@@ -65,7 +65,7 @@
 
 | Компонент | Файл | Назначение |
 |---|---|---|
-| `Button` (`primary` / `secondary`) | `components/ui.tsx` | Кнопки |
+| `Button` (`primary` / `secondary` / `danger`) | `components/ui.tsx` | Кнопки; `danger` — контурная, только для необратимых действий (удаление аккаунта) |
 | `TextField` | `components/ui.tsx` | Поле с подписью и ошибкой |
 | `Notice` | `components/ui.tsx` | Честная пометка статуса функции |
 | `StateBadge`, `MasteryBar`, `XpBar`, `WeekDots`, `ReviewDot` | `components/progress.tsx` | Прогресс и состояния владения |

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { trackLanding } from "@/lib/analytics";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -38,6 +38,12 @@ export default function Home() {
     if (!loading && !user) trackLanding();
   }, [loading, user]);
 
+  // После удаления аккаунта сюда ведёт /?deleted=1 — подтверждаем, что всё стёрто.
+  const [deleted, setDeleted] = useState(false);
+  useEffect(() => {
+    setDeleted(new URLSearchParams(window.location.search).has("deleted"));
+  }, []);
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-paper">
@@ -68,6 +74,11 @@ export default function Home() {
       </header>
 
       <main>
+        {deleted && (
+          <div role="status" className="mx-auto max-w-6xl px-4 pt-4">
+            <Notice>Аккаунт и все данные удалены. Если захочешь вернуться — просто зарегистрируйся заново.</Notice>
+          </div>
+        )}
         <section className="border-b border-hairline bg-dot-grid bg-[length:22px_22px]">
           <div className="mx-auto max-w-6xl px-4 py-12 md:py-20 grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">

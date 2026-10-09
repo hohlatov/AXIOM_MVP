@@ -295,3 +295,32 @@ test("защита от CSRF: запрос с cookie, но без защитно
   });
   expect(status).toBe(403);
 });
+
+// --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------
+
+test("удаление аккаунта: защитное слово и пароль, после — данных и входа нет", async ({ session: page }) => {
+  await page.goto("/path");
+  await page.getByRole("link", { name: EMAIL }).click(); // адрес в меню ведёт на страницу аккаунта
+  await expect(page).toHaveURL(/\/account$/);
+
+  const submit = page.getByRole("button", { name: "Удалить аккаунт навсегда" });
+  await expect(submit).toBeDisabled(); // без слова и пароля кнопка не нажимается
+  await page.getByLabel(/напиши УДАЛИТЬ/).fill("удалить");
+  await page.getByLabel("Пароль").fill("wrong-password-1");
+  await submit.click();
+  await expect(page.getByRole("alert").filter({ hasText: "Неверный пароль" })).toBeVisible(); // у Next есть свой скрытый alert
+  await expect(page).toHaveURL(/\/account$/); // аккаунт на месте
+
+  await page.getByLabel("Пароль").fill(PASSWORD);
+  await submit.click();
+  await expect(page).toHaveURL(/\/\?deleted=1$/);
+  await expect(page.getByRole("status")).toContainText("Аккаунт и все данные удалены");
+  expect((await page.context().cookies()).filter((c) => SESSION_COOKIES.includes(c.name))).toEqual([]);
+
+  await page.goto("/login");
+  await page.getByLabel("Email").fill(EMAIL);
+  await page.getByLabel("Пароль").fill(PASSWORD);
+  await page.getByRole("button", { name: "Войти", exact: true }).click();
+  await expect(page.locator("p.text-brick")).toBeVisible(); // войти больше нельзя
+  await expect(page).toHaveURL(/\/login$/);
+});

@@ -10,6 +10,7 @@ type User = {
   email: string | null;
   grade: number | null;
   parental_consent_given: boolean;
+  has_password: boolean;
 };
 
 type AuthContextValue = {
@@ -18,6 +19,10 @@ type AuthContextValue = {
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string, grade: number | null, parentalConsent: boolean) => Promise<void>;
   logout: () => Promise<void>;
+  /** Удалить аккаунт и все данные. Ошибки (неверный пароль, лимит) пробрасываются в форму.
+   * Пользователя в контексте не обнуляет: страница сама уходит полной перезагрузкой, иначе защита страницы
+   * успела бы увести на /login раньше, чем ученик увидит подтверждение. */
+  deleteAccount: (confirm: string, password: string | null) => Promise<void>;
   /** Перечитать пользователя с сервера (после входа вне формы, например через VK). */
   refreshUser: () => Promise<void>;
 };
@@ -85,8 +90,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }
 
+  async function deleteAccount(confirm: string, password: string | null) {
+    await apiFetch("/api/v1/auth/delete-account", { method: "POST", body: JSON.stringify({ confirm, password }) });
+    // Событие уходит анонимным: аккаунта уже нет, а число удалений нужно знать.
+    track("account_deleted");
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, refreshUser: loadUser }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, deleteAccount, refreshUser: loadUser }}>
       {children}
     </AuthContext.Provider>
   );
