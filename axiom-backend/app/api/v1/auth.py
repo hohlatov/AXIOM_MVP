@@ -48,6 +48,14 @@ from app.schemas.user import (
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 logger = logging.getLogger("axiom.auth")
+
+# Лимиты по IP рассчитаны на класс за одним адресом (школьный Wi-Fi, NAT): 30 учеников регистрируются и входят
+# одновременно. От перебора паролей защищает лимит по email (LOGIN_PER_EMAIL), его не ослабляем.
+REGISTER_PER_IP_HOUR = 40
+LOGIN_PER_IP_15MIN = 60
+LOGIN_PER_EMAIL_15MIN = 5
+REFRESH_PER_IP_15MIN = 300      # refresh требует действующий токен — перебирать нечего, лимит только от сбоев клиента
+VK_CALLBACK_PER_IP_HOUR = 60
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
 
 PASSWORD_RESET_TTL_SECONDS = 30 * 60
@@ -58,7 +66,7 @@ PASSWORD_RESET_KEY_PREFIX = "pwdreset:"
     "/register",
     response_model=UserOut,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[Depends(rate_limit_by_ip("register", max_requests=5, window_seconds=3600))],
+    dependencies=[Depends(rate_limit_by_ip("register", max_requests=REGISTER_PER_IP_HOUR, window_seconds=3600))],
 )
 async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
     existing = await db.scalar(select(User).where(User.email == payload.email))
@@ -86,12 +94,12 @@ async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
 @router.post(
     "/login",
     response_model=TokenPair,
-    dependencies=[Depends(rate_limit_by_ip("login", max_requests=8, window_seconds=900))],
+    dependencies=[Depends(rate_limit_by_ip("login", max_requests=LOGIN_PER_IP_15MIN, window_seconds=900))],
 )
 async def login(payload: UserLogin, response: Response, db: AsyncSession = Depends(get_db)):
     # Отдельный лимит по email — защищает конкретный аккаунт от перебора,
     # даже если атакующий распределяет попытки по разным IP.
-    await rate_limit_by_key("login-email", payload.email, max_requests=5, window_seconds=900)
+    await rate_limit_by_key("login-email", payload.email, max_requests=LOGIN_PER_EMAIL_15MIN, window_seconds=900)
 
     user = await db.scalar(select(User).where(User.email == payload.email))
     if not user or not user.password_hash or not verify_password(payload.password, user.password_hash):
@@ -103,7 +111,7 @@ async def login(payload: UserLogin, response: Response, db: AsyncSession = Depen
 @router.post(
     "/refresh",
     response_model=TokenPair,
-    dependencies=[Depends(rate_limit_by_ip("refresh", max_requests=30, window_seconds=900))],
+    dependencies=[Depends(rate_limit_by_ip("refresh", max_requests=REFRESH_PER_IP_15MIN, window_seconds=900))],
 )
 async def refresh(
     request: Request, response: Response, payload: RefreshRequest | None = None, db: AsyncSession = Depends(get_db),
@@ -282,7 +290,7 @@ async def vk_login():
 @router.get(
     "/vk/callback",
     response_model=TokenPair,
-    dependencies=[Depends(rate_limit_by_ip("vk-callback", max_requests=20, window_seconds=3600))],
+    dependencies=[Depends(rate_limit_by_ip("vk-callback", max_requests=VK_CALLBACK_PER_IP_HOUR, window_seconds=3600))],
 )
 async def vk_callback(
     code: str, state: str, parental_consent: bool, response: Response, db: AsyncSession = Depends(get_db),

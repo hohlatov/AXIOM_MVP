@@ -12,7 +12,8 @@ async def test_login_email_rate_limit_returns_429(client):
         json={"email": email, "password": "correctpassword123", "grade": 9, "parental_consent": True},
     )
 
-    limit = 5  # см. rate_limit_by_key("login-email", ..., max_requests=5, ...) в auth.py
+    limit = auth_module.LOGIN_PER_EMAIL_15MIN
+    assert limit <= 5  # защиту от перебора пароля не ослабляем ради школьного пилота
     last_status = None
     for _ in range(limit + 2):
         resp = await client.post(
@@ -25,7 +26,7 @@ async def test_login_email_rate_limit_returns_429(client):
 
 
 async def test_register_ip_rate_limit_returns_429(client):
-    limit = 5  # rate_limit_by_ip("register", max_requests=5, ...)
+    limit = auth_module.REGISTER_PER_IP_HOUR
     last_status = None
     for i in range(limit + 2):
         resp = await client.post(
@@ -65,3 +66,26 @@ async def test_rate_limit_does_not_leak_across_different_emails(client):
         "/api/v1/auth/login", json={"email": "unrelated@example.com", "password": "wrong"}
     )
     assert resp.status_code == 401  # не 429 — это другой email, свой лимит
+
+
+# --- Класс за одним IP (школьный Wi-Fi): лимиты по IP не должны мешать уроку ------------------------------------
+
+CLASS_SIZE = 30
+
+
+async def test_whole_class_behind_one_ip_can_register_and_log_in(client):
+    for i in range(CLASS_SIZE):
+        reg = await client.post("/api/v1/auth/register", json={
+            "email": f"pupil{i}@school.example.com", "password": "testpassword123", "grade": 9, "parental_consent": True})
+        assert reg.status_code == 201, (i, reg.status_code)
+    for i in range(CLASS_SIZE):
+        login = await client.post("/api/v1/auth/login", json={"email": f"pupil{i}@school.example.com", "password": "testpassword123"})
+        assert login.status_code == 200, (i, login.status_code)
+
+
+async def test_login_ip_limit_still_stops_mass_guessing(client):
+    statuses = []
+    for i in range(auth_module.LOGIN_PER_IP_15MIN + 2):
+        resp = await client.post("/api/v1/auth/login", json={"email": f"nobody{i}@example.com", "password": "wrongpassword"})
+        statuses.append(resp.status_code)
+    assert statuses[-1] == 429 and set(statuses[: auth_module.LOGIN_PER_IP_15MIN]) == {401}
