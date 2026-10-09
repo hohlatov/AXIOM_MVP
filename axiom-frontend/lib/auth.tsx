@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch, ApiError } from "./api";
-import { track } from "./analytics";
+import { getUtm, track } from "./analytics";
 
 type User = {
   id: string;
@@ -71,7 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
       throw err;
     }
-    track("signup", { grade, parental_consent: parentalConsent, method: "email" });
+    track("signup", { grade, parental_consent: parentalConsent, method: "email", ...getUtm() });
     await login(email, password);
   }
 

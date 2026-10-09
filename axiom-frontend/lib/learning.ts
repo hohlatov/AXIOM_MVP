@@ -124,7 +124,7 @@ export type LessonSummary = {
 };
 
 export const STEP_STATUS_LABELS: Record<StepStatus, string> = {
-  locked: "Закрыта",
+  locked: "Нужна опора",
   available: "Доступна",
   in_progress: "В работе",
   mastered: "Освоена",

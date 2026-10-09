@@ -14,6 +14,7 @@ ALLOWED_EVENTS: set[str] = {
     "vk_oauth_started", "vk_oauth_failed",
     "password_reset_requested", "password_reset_completed",
     # Навигация / основные экраны
+    "landing_viewed",  # + utm_source/utm_medium/utm_campaign первого визита и домен referrer
     "dashboard_viewed",
     "recommendation_clicked",
     # Диагностика

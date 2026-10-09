@@ -23,6 +23,41 @@ function getAnonymousId(): string {
   }
 }
 
+const UTM_KEY = "axiom_utm";
+const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign"] as const;
+
+/** Первые utm-метки, с которыми пришёл посетитель: по ним видно, какой канал приводит учеников. */
+export function getUtm(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(UTM_KEY) ?? "{}") as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
+/** Просмотр лендинга. Метки из адреса запоминаются один раз (первый визит) и потом уходят в событие регистрации. */
+export function trackLanding(): void {
+  if (typeof window === "undefined") return;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const fresh: Record<string, string> = {};
+    for (const f of UTM_FIELDS) {
+      const v = params.get(f);
+      if (v) fresh[f] = v.slice(0, 64);
+    }
+    if (Object.keys(fresh).length && !localStorage.getItem(UTM_KEY)) localStorage.setItem(UTM_KEY, JSON.stringify(fresh));
+  } catch {
+    // localStorage недоступен — событие уйдёт без меток
+  }
+  let referrer: string | null = null;
+  try {
+    referrer = document.referrer ? new URL(document.referrer).hostname : null;
+  } catch {
+    // нестандартный referrer — не важен
+  }
+  track("landing_viewed", { ...getUtm(), referrer });
+}
+
 export function track(eventName: string, properties: Record<string, unknown> = {}): void {
   if (typeof window === "undefined") return;
 

@@ -1,7 +1,12 @@
+import asyncio
 import logging
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+
+import app.db.session as db_session
 
 from app.api.v1.auth import router as auth_router
 from app.api.v1.assistant import router as assistant_router
@@ -15,8 +20,10 @@ from app.api.v1.lessons import router as lessons_router
 from app.api.v1.path import router as path_router
 from app.api.v1.trainer import router as trainer_router
 from app.core.config import settings
+from app.core.redis import get_redis
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger("axiom.health")
 
 def docs_kwargs(enabled: bool) -> dict:
     """Адреса документации FastAPI: None выключает и страницу, и схему."""
@@ -46,6 +53,32 @@ app.include_router(path_router, prefix="/api/v1")
 app.include_router(trainer_router, prefix="/api/v1")
 
 
+HEALTH_CHECK_TIMEOUT_SECONDS = 2
+
+
+async def _check_db() -> None:
+    async with db_session.engine.connect() as conn:
+        await conn.execute(text("SELECT 1"))
+
+
+async def _check_redis() -> None:
+    await get_redis().ping()
+
+
+HEALTH_CHECKS = {"db": _check_db, "redis": _check_redis}
+
+
 @app.get("/health")
 async def health():
-    return {"status": "ok"}
+    """Готовность backend: отвечают БД и Redis. 503, если хоть что-то не отвечает за 2 с — по нему ждут CI, стенд и мониторинг.
+    ИИ-сервис сюда не входит намеренно: занятия и путь работают без него. Причина сбоя — только в лог, наружу — «fail»."""
+    results = {}
+    for name, check in HEALTH_CHECKS.items():
+        try:
+            await asyncio.wait_for(check(), HEALTH_CHECK_TIMEOUT_SECONDS)
+            results[name] = "ok"
+        except Exception as exc:  # любой сбой зависимости — «не готов», детали не раскрываем
+            logger.warning("health: %s unavailable: %s", name, type(exc).__name__)
+            results[name] = "fail"
+    healthy = all(v == "ok" for v in results.values())
+    return JSONResponse(status_code=200 if healthy else 503, content={"status": "ok" if healthy else "degraded", **results})

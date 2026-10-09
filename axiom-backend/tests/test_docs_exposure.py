@@ -9,7 +9,7 @@ async def test_docs_and_schema_are_closed_by_default(client):
 
 async def test_health_stays_open_for_probes(client):
     resp = await client.get("/health")
-    assert resp.status_code == 200 and resp.json() == {"status": "ok"}
+    assert resp.status_code == 200 and resp.json()["status"] == "ok"
 
 
 def test_docs_urls_follow_the_flag():

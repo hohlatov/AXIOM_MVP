@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { trackLanding } from "@/lib/analytics";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
@@ -11,16 +12,16 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 
 const STEPS = [
   {
-    title: "Решай задания в тренажёре",
-    body: "45 заданий по математике и русскому языку в стиле ОГЭ — с мгновенной проверкой и разбором ошибки.",
+    title: "Получи свой путь",
+    body: "7 тем ОГЭ по математике в нужном порядке. Короткая разметка за 10 минут покажет, с чего начать именно тебе.",
   },
   {
-    title: "Смотри живую карту навыков",
-    body: "После каждой попытки уровень владения темой обновляется у тебя на глазах — видно, что реально получается, а что ещё нет.",
+    title: "Занимайся по 20 минут",
+    body: "Занятие подстраивается под твои ответы: не знаешь тему — начнём с разобранного примера, знаешь — подтвердишь за 3 задания.",
   },
   {
-    title: "Тренируйся там, где слабее",
-    body: "Тренажёр сам предлагает следующее задание по самой слабой теме — не нужно гадать, что учить сегодня.",
+    title: "Разбирай ошибки сразу",
+    body: "Если ошибка типичная, сразу скажем, в чём она. Через день дадим похожее задание, а через неделю — повторение темы.",
   },
 ];
 
@@ -32,6 +33,10 @@ export default function Home() {
     if (loading || !user) return;
     router.replace("/path");
   }, [user, loading, router]);
+
+  useEffect(() => {
+    if (!loading && !user) trackLanding();
+  }, [loading, user]);
 
   if (loading) {
     return (
@@ -66,15 +71,15 @@ export default function Home() {
         <section className="border-b border-hairline bg-dot-grid bg-[length:22px_22px]">
           <div className="mx-auto max-w-6xl px-4 py-12 md:py-20 grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
-              <p className="font-mono text-xs text-muted">ОГЭ · математика · русский язык · 9 класс</p>
+              <p className="font-mono text-xs text-muted">ОГЭ · математика · 9 класс · бесплатно в бета-тесте</p>
               <h1 className="mt-3 font-display font-semibold text-[2rem] leading-[1.12] sm:text-5xl sm:leading-[1.08] tracking-[-0.02em] text-ink">
                 Знай, где ты стоишь на&nbsp;ОГЭ.
                 <br />
                 <span className="text-sigtext">С точностью до навыка.</span>
               </h1>
               <p className="mt-5 text-lg text-muted max-w-xl leading-relaxed">
-                Каждая попытка двигает твою карту навыков. Тренажёр видит, что получается, а что нет, и
-                сам предлагает, что тренировать дальше.
+                Каждая попытка двигает твою карту навыков. AXIOM видит, что получается, а что нет, и
+                ведёт по пути: что решать сегодня и что повторить.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <Link
@@ -130,9 +135,9 @@ export default function Home() {
 
           <section className="mt-8">
             <Notice>
-              Честно о статусе: диагностика и ИИ-ассистент сейчас работают в упрощённом
-              режиме — мы активно их дорабатываем. Тренажёр и карта навыков уже полностью
-              рабочие и обновляются от ваших реальных ответов.
+              Честно о статусе: ИИ-ассистент пока работает в упрощённом режиме — мы его
+              дорабатываем. Путь, занятия, карта навыков и разбор ошибок работают по-настоящему
+              и обновляются от твоих реальных ответов.
             </Notice>
           </section>
         </div>

@@ -52,7 +52,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <Logo className="text-2xl" />
-          <p className="mt-2 text-sm text-muted">Персональный ИИ-репетитор для ОГЭ</p>
+          <p className="mt-2 text-sm text-muted">Адаптивная подготовка к ОГЭ по математике</p>
         </div>
 
         <form
