@@ -1,0 +1,164 @@
+"""
+Собирает банк заданий ОГЭ части 1 (№1–19) из сервиса Валентины в один файл для backend:
+app/content/oge_bank.json (docs/architecture/valentina-ui-migration.md, фаза 1). Картинки к блокам 1–5
+копируются во фронтенд (axiom-frontend/public/oge/). Backend не читает файлы соседнего сервиса — только этот
+артефакт, который коммитится вместе с кодом; bank_version (хеш итогового содержимого) показывает, что банк изменился.
+
+Что берём:
+  - блоки заданий 1–5 с общим условием (текст, картинка, таблица) — все, полные и неполные;
+  - отдельные задания 6–19: условие, варианты ответа, ответ, решение и данные для рисунка;
+  - часть 2 (20–25) пока не берём — она появится вместе с редакторами (фаза 2).
+
+Запуск (из axiom-backend):  python -m scripts.export_oge [--bank ../axiom-ai/backend/data/tasks_1-25.json]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "app" / "content" / "oge_bank.json"
+DEFAULT_BANK = ROOT.parent / "axiom-ai" / "backend" / "data" / "tasks_1-25.json"
+FRONT_ASSETS = ROOT.parent / "axiom-frontend" / "public" / "oge"
+ASSET_URL = "/oge/"
+
+# Поля, нужные только чтобы нарисовать условие. Решение и «график-ответ» сюда не входят: их нельзя показывать до ответа.
+VISUAL_KEYS = ("visualization", "diagram", "graph", "points", "range", "axis_marks", "visual_options")
+DIFFICULTY = {"базовый": 1, "сложный": 3}
+
+
+def _difficulty(raw) -> int:
+    return DIFFICULTY.get(str(raw or "").strip().lower(), 2)
+
+
+def _external_id(number: int, condition: str, salt: str) -> str:
+    digest = hashlib.sha256(f"{number}|{condition}|{salt}".encode("utf-8")).hexdigest()[:16]
+    return f"oge-{number}-{digest}"
+
+
+def _images(images: list[dict] | None) -> list[dict]:
+    return [{"id": i.get("id"), "url": ASSET_URL + Path(str(i.get("url", ""))).name, "caption": i.get("caption", "")}
+            for i in images or []]
+
+
+def _copy_asset(src: Path, dst: Path) -> None:
+    """В копии сервиса картинки могут лежать указателями Git LFS (131 байт текста). Такой указатель не копируем:
+    оставляем уже скачанный файл, если его хеш совпадает с указателем, иначе просим скачать оригинал."""
+    head = src.read_bytes()[:200]
+    if not head.startswith(b"version https://git-lfs"):
+        shutil.copyfile(src, dst)
+        return
+    oid = head.decode().split("sha256:")[1].split()[0]
+    if dst.exists() and hashlib.sha256(dst.read_bytes()).hexdigest() == oid:
+        return
+    raise SystemExit(f"{src.name} — указатель Git LFS. Скачайте оригинал в {dst} "
+                     f"(huggingface.co/spaces/valentinashumakova/axiom-ai-agent/resolve/<коммит>/backend/assets/{src.name})")
+
+
+def _fix_escapes(value):
+    """В банке встречается испорченное экранирование: начало команды frac (обратная косая + f) JSON прочитал как символ
+    перевода страницы U+000C. Возвращаем обратную косую черту, иначе KaTeX не разберёт формулу. Рекурсивно — для
+    таблиц и рисунков."""
+    if isinstance(value, str):
+        return value.replace(chr(12), r"\f").replace(chr(8), r"\b")
+    if isinstance(value, list):
+        return [_fix_escapes(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _fix_escapes(v) for k, v in value.items()}
+    return value
+
+
+def split_markdown_table(text: str) -> tuple[str, dict | None]:
+    """Таблица в условии записана Markdown-строками «| a | b |». Выносим её в данные задания (visual.table), чтобы
+    фронтенд нарисовал настоящую таблицу, а не строки с вертикальными чертами. Строки-подзаголовки («| **…** ||»)
+    становятся строкой с пустой второй ячейкой; жирное выделение «**» снимается."""
+    lines = text.split("\n")
+    start = next((i for i, line in enumerate(lines) if re.fullmatch(r"\s*\|.*\|\s*", line)), None)
+    if start is None:
+        return text, None
+    end = start
+    while end < len(lines) and re.fullmatch(r"\s*\|.*\|\s*", lines[end]):
+        end += 1
+    cells = [[c.replace("**", "").strip() for c in line.strip().strip("|").split("|")] for line in lines[start:end]]
+    if len(cells) < 2 or not all(re.fullmatch(r":?-{3,}:?", c) for c in cells[1]):
+        return text, None
+    width = len(cells[0])
+    rows = [(row + [""] * width)[:width] for row in cells[2:]]
+    rest = "\n".join(lines[:start] + lines[end:]).strip()
+    return rest, {"headers": cells[0], "rows": rows}
+
+
+def build(raw: list[dict], bank_version: str) -> dict:
+    contexts, tasks = [], []
+    for block in (b for b in raw if isinstance(b.get("tasks"), list)):
+        ctx = block.get("context") or {}
+        key = "ctx-" + hashlib.sha256(str(ctx.get("text", "")).encode("utf-8")).hexdigest()[:12]
+        numbers = {int(t["task_number"]) for t in block["tasks"]}
+        contexts.append({
+            "key": key, "topic": block.get("topic"), "subtopic": block.get("subtopic"),
+            "text": ctx.get("text", ""), "images": _images(ctx.get("images")), "table": ctx.get("table"),
+            "complete": all(n in numbers for n in range(1, 6)),
+        })
+        for t in block["tasks"]:
+            n = int(t["task_number"])
+            question, md_table = split_markdown_table(t.get("condition", ""))
+            table = t.get("table") or md_table
+            tasks.append({
+                "external_id": _external_id(n, t.get("condition", ""), f"{block.get('subtopic')}|{t.get('task_number_in_subtopic')}"),
+                "oge_number": n, "topic": block.get("topic") or "Прикладные задачи", "subtopic": block.get("subtopic"),
+                "difficulty": _difficulty(block.get("difficulty")), "question": question,
+                "options": None, "answer": str(t.get("answer", "")), "solution": t.get("solution", ""),
+                "visual": {"table": table} if table else None, "context_key": key,
+            })
+    for t in raw:
+        if "tasks" in t:
+            continue
+        n = int(t.get("task_number") or 0)
+        if not 6 <= n <= 19:
+            continue
+        visual = {k: t[k] for k in VISUAL_KEYS if t.get(k) not in (None, [], {}, "")}
+        tasks.append({
+            # Одно условие («На рисунке изображено множество решений…») бывает у разных заданий с разным рисунком и
+            # ответом, поэтому в id входят подтема и ответ (у Валентины id из номера, условия и порядкового номера совпадают).
+            "external_id": _external_id(n, t.get("condition", ""),
+                                        f"{t.get('task_number_in_subtopic', '')}|{t.get('subtopic', '')}|{t.get('answer', '')}"),
+            "oge_number": n, "topic": t.get("topic"), "subtopic": t.get("subtopic"),
+            "difficulty": _difficulty(t.get("difficulty")), "question": t.get("condition", ""),
+            "options": [str(o) for o in t["options"]] if t.get("options") else None,
+            "answer": str(t.get("answer", "")), "solution": t.get("solution", ""),
+            "visual": visual or None, "context_key": None,
+        })
+    ids = [t["external_id"] for t in tasks]
+    duplicates = {i for i in ids if ids.count(i) > 1}
+    if duplicates:
+        raise SystemExit(f"Совпадающие external_id: {sorted(duplicates)[:5]} — задания-дубликаты в банке")
+    return {"bank_version": bank_version, "contexts": contexts, "tasks": tasks}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--bank", type=Path, default=DEFAULT_BANK)
+    args = ap.parse_args()
+    source = args.bank.read_bytes()
+    data = build(_fix_escapes(json.loads(source.decode("utf-8"))), "")
+    # Версия — хеш итогового содержимого, а не исходного файла: правка экспорта (разбор таблиц, починка формул)
+    # тоже должна дойти до уже загруженных заданий при импорте.
+    content = json.dumps({"contexts": data["contexts"], "tasks": data["tasks"]}, ensure_ascii=False, sort_keys=True)
+    data["bank_version"] = hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    assets = args.bank.parent.parent / "assets"
+    FRONT_ASSETS.mkdir(parents=True, exist_ok=True)
+    needed = {Path(i["url"]).name for c in data["contexts"] for i in c["images"]}
+    for name in sorted(needed):
+        _copy_asset(assets / name, FRONT_ASSETS / name)
+    print(f"{OUT.name}: {len(data['contexts'])} блоков 1–5, {len(data['tasks'])} заданий, версия {data['bank_version']}; "
+          f"картинок скопировано: {len(needed)}")
+
+
+if __name__ == "__main__":
+    main()

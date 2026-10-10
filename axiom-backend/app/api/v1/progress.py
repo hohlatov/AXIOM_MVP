@@ -239,15 +239,17 @@ async def list_mistakes(
 
 async def pick_analog_task(db: AsyncSession, user: User, task: TrainerTask) -> TrainerTask | None:
     """Задание-аналог — другое задание той же темы. Предпочтение: ни разу не
-    решавшиеся → решавшиеся, но не решённые верно → любые."""
-    candidates = (
-        await db.scalars(
-            select(TrainerTask).where(
-                TrainerTask.subject == task.subject, TrainerTask.topic == task.topic, TrainerTask.id != task.id,
-                visible_clause(),
-            )
-        )
-    ).all()
+    решавшиеся → решавшиеся, но не решённые верно → любые.
+    Для заданий вариантов ОГЭ аналог — другое задание того же номера; у заданий 1–5 аналога нет:
+    без общего условия блока их не решить."""
+    if task.source == "oge":
+        if task.context_key:
+            return None
+        same = [TrainerTask.source == "oge", TrainerTask.oge_number == task.oge_number, TrainerTask.id != task.id]
+    else:
+        same = [TrainerTask.subject == task.subject, TrainerTask.topic == task.topic, TrainerTask.id != task.id,
+                visible_clause()]
+    candidates = (await db.scalars(select(TrainerTask).where(*same))).all()
     if not candidates:
         return None
     attempts = (

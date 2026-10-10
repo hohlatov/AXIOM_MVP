@@ -1,0 +1,249 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { Shell } from "@/components/Shell";
+import { Button } from "@/components/ui";
+import { OgeContextBlock } from "@/components/oge/OgeContextBlock";
+import { OgeTaskCard } from "@/components/oge/OgeTaskCard";
+import { apiFetch } from "@/lib/api";
+import { track } from "@/lib/analytics";
+import { useRequireAuth } from "@/lib/auth";
+import { PART1_NUMBERS, STANDALONE_NUMBERS, type OgeBlock, type OgeTask, type OgeVariant } from "@/lib/oge";
+
+type Mode = "variant" | "numbers";
+
+/**
+ * «Варианты ОГЭ» (docs/architecture/valentina-ui-migration.md, фаза 1): полный вариант части 1 и тренировка по номерам
+ * на банке Валентины. Вариант и ответы хранятся на сервере — его можно продолжить с другого устройства.
+ */
+export default function OgePage() {
+  const { user, loading } = useRequireAuth();
+  const [mode, setMode] = useState<Mode>("variant");
+  if (loading || !user) return null;
+  return (
+    <Shell>
+      <div className="max-w-5xl">
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Варианты ОГЭ</h1>
+        <p className="mt-1 text-sm text-muted">
+          Часть 1 · задания 1–19 из банка в формате ОГЭ. Часть 2 с развёрнутым решением появится позже.
+        </p>
+        <div role="tablist" aria-label="Режим" className="mt-5 inline-flex gap-1 rounded-lg border border-hairline bg-card p-1">
+          {([["variant", "Вариант"], ["numbers", "По номерам"]] as const).map(([key, label]) => (
+            <button
+              key={key}
+              role="tab"
+              aria-selected={mode === key}
+              onClick={() => setMode(key)}
+              className={`focus-ring rounded-md px-4 py-1.5 text-sm font-medium ${mode === key ? "bg-indigo text-onprimary" : "text-muted hover:text-ink"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-6">{mode === "variant" ? <VariantMode /> : <NumbersMode />}</div>
+      </div>
+    </Shell>
+  );
+}
+
+// --- Вариант -----------------------------------------------------------------------------------------------------------
+
+function VariantMode() {
+  const [variant, setVariant] = useState<OgeVariant | null>(null);
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [current, setCurrent] = useState(1);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    apiFetch<OgeVariant | null>("/api/v1/oge/variants/current")
+      .then((v) => { setVariant(v); setState("ready"); })
+      .catch(() => setState("error"));
+  }, []);
+
+  async function start() {
+    setBusy(true);
+    try {
+      const v = await apiFetch<OgeVariant>("/api/v1/oge/variants", { method: "POST" });
+      track("oge_variant_started", { context: v.context.subtopic });
+      setVariant(v);
+      setCurrent(1);
+    } catch {
+      setState("error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function finish() {
+    if (!variant) return;
+    setBusy(true);
+    try {
+      const v = await apiFetch<OgeVariant>(`/api/v1/oge/variants/${variant.id}/finish`, { method: "POST" });
+      track("oge_variant_finished", { solved: v.solved.length, total: v.total });
+      setVariant(v);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (state === "loading") return <p className="text-sm text-muted">Загрузка…</p>;
+  if (state === "error") return <p className="text-sm text-brick">Не получилось загрузить вариант. Обнови страницу через минуту.</p>;
+
+  if (!variant) {
+    return (
+      <section className="max-w-xl rounded-card border border-hairline bg-card p-6">
+        <p className="font-display text-lg font-semibold text-ink">Вариант части 1</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          19 заданий как на экзамене: блок 1–5 с общим условием и задания 6–19. Решай в любом порядке, ответ можно
+          исправить, прогресс сохраняется. За каждое верное задание — 1 балл.
+        </p>
+        <Button className="mt-5" onClick={start} disabled={busy}>Начать вариант</Button>
+      </section>
+    );
+  }
+
+  const solved = new Set(variant.solved);
+  const onAnswered = (n: number, ok: boolean) => {
+    setVariant((v) => (v && ok && !v.solved.includes(n) ? { ...v, solved: [...v.solved, n].sort((a, b) => a - b) } : v));
+  };
+
+  if (variant.finished) {
+    return (
+      <section className="max-w-xl rounded-card border border-hairline bg-card p-6">
+        <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Вариант завершён</p>
+        <p className="mt-2 font-display text-3xl font-semibold text-ink">
+          <span className="font-mono">{variant.solved.length}</span> из {variant.total}
+        </p>
+        <p className="mt-1 text-sm text-muted">баллов за часть 1. Перевод в отметку покажем, когда добавим часть 2.</p>
+        <Button className="mt-5" onClick={start} disabled={busy}>Новый вариант</Button>
+      </section>
+    );
+  }
+
+  const task = variant.tasks.find((t) => t.number === current);
+  return (
+    <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+      <aside aria-label="Задания варианта" className="lg:sticky lg:top-6 lg:self-start">
+        <div className="flex items-baseline justify-between">
+          <p className="text-xs text-muted">Решено</p>
+          <p className="font-mono text-sm text-ink">{variant.solved.length} из {variant.total}</p>
+        </div>
+        <div className="mt-2 h-1.5 rounded-full bg-hairline" role="progressbar" aria-valuemin={0} aria-valuemax={variant.total} aria-valuenow={variant.solved.length}>
+          <div className="h-full rounded-full bg-sigtext" style={{ width: `${(100 * variant.solved.length) / variant.total}%` }} />
+        </div>
+        <NumberGrid numbers={PART1_NUMBERS} current={current} done={solved} onPick={setCurrent} />
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button variant="secondary" onClick={finish} disabled={busy}>Завершить</Button>
+          <Button variant="secondary" onClick={start} disabled={busy}>Новый вариант</Button>
+        </div>
+      </aside>
+      <div className="min-w-0 space-y-4">
+        {current <= 5 ? (
+          <>
+            <OgeContextBlock context={variant.context} />
+            {variant.tasks.filter((t) => t.number <= 5).map((t) => (
+              <OgeTaskCard key={t.id} task={t} variantId={variant.id} solved={solved.has(t.number)} onAnswered={(r) => onAnswered(t.number, r.is_correct)} />
+            ))}
+          </>
+        ) : (
+          task && <OgeTaskCard key={task.id} task={task} variantId={variant.id} solved={solved.has(task.number)} onAnswered={(r) => onAnswered(task.number, r.is_correct)} />
+        )}
+        {current < 19 && (
+          <Button variant="secondary" onClick={() => setCurrent(current <= 5 ? 6 : current + 1)}>
+            Следующее задание →
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function NumberGrid({ numbers, current, done, onPick, label }: {
+  numbers: number[]; current: number; done?: Set<number>; onPick: (n: number) => void; label?: (n: number) => string;
+}) {
+  return (
+    <div className="mt-4 grid grid-cols-7 gap-1.5 lg:grid-cols-5">
+      {numbers.map((n) => {
+        const active = n === current || (current <= 5 && n <= 5 && !label);
+        return (
+          <button
+            key={n}
+            onClick={() => onPick(n)}
+            aria-current={n === current ? "step" : undefined}
+            aria-label={`Задание ${n}${done?.has(n) ? ", решено" : ""}`}
+            className={`focus-ring grid h-10 place-items-center rounded-lg border font-mono text-sm ${
+              active ? "border-indigo bg-indigo text-onprimary"
+                : done?.has(n) ? "border-sigtext/40 bg-indigo-soft text-sigtext"
+                : "border-hairline text-ink hover:bg-raised"
+            }`}
+          >
+            {label ? label(n) : n}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// --- Тренировка по номерам -----------------------------------------------------------------------------------------------
+
+const BLOCK = 0; // «задания 1–5» — один пункт: они решаются блоком с общим условием
+
+function NumbersMode() {
+  const [number, setNumber] = useState<number>(9);
+  const [tasks, setTasks] = useState<OgeTask[] | null>(null);
+  const [blocks, setBlocks] = useState<OgeBlock[] | null>(null);
+  const [index, setIndex] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async (n: number) => {
+    setError(null);
+    setIndex(0);
+    try {
+      if (n === BLOCK) {
+        setTasks(null);
+        setBlocks(await apiFetch<OgeBlock[]>("/api/v1/oge/blocks"));
+      } else {
+        setBlocks(null);
+        setTasks((await apiFetch<{ tasks: OgeTask[] }>(`/api/v1/oge/numbers/${n}`)).tasks);
+      }
+    } catch {
+      setError("Не получилось загрузить задания. Проверь соединение.");
+    }
+  }, []);
+
+  useEffect(() => { void load(number); }, [number, load]);
+
+  const items = number === BLOCK ? blocks : tasks;
+  const count = items?.length ?? 0;
+  return (
+    <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+      <aside aria-label="Номера заданий" className="lg:sticky lg:top-6 lg:self-start">
+        <p className="text-xs text-muted">Выбери номер</p>
+        <NumberGrid numbers={[BLOCK, ...STANDALONE_NUMBERS]} current={number} onPick={setNumber} label={(n) => (n === BLOCK ? "1–5" : String(n))} />
+      </aside>
+      <div className="min-w-0 space-y-4">
+        {error && <p className="text-sm text-brick">{error}</p>}
+        {!items && !error && <p className="text-sm text-muted">Загрузка…</p>}
+        {items && count > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted">
+              {number === BLOCK ? "Блок" : `Задание ${number} · вариант`} <span className="font-mono text-ink">{index + 1}</span> из {count}
+            </p>
+            <div className="flex gap-2">
+              <Button variant="secondary" disabled={index === 0} onClick={() => setIndex(index - 1)}>← Назад</Button>
+              <Button variant="secondary" disabled={index >= count - 1} onClick={() => setIndex(index + 1)}>Дальше →</Button>
+            </div>
+          </div>
+        )}
+        {number === BLOCK && blocks?.[index] && (
+          <>
+            <OgeContextBlock context={blocks[index].context} />
+            {blocks[index].tasks.map((t) => <OgeTaskCard key={t.id} task={t} />)}
+          </>
+        )}
+        {number !== BLOCK && tasks?.[index] && <OgeTaskCard key={tasks[index].id} task={tasks[index]} />}
+      </div>
+    </div>
+  );
+}

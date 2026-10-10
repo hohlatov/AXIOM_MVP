@@ -11,7 +11,7 @@ KB_TASKS_ENABLED=false скрывает такие задания из выда�
 import json
 from pathlib import Path
 
-from sqlalchemy import select, true
+from sqlalchemy import and_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -22,8 +22,10 @@ SOURCE = "kb"
 
 
 def visible_clause():
-    """Условие для запросов выдачи: задания KB видны, только если включён KB_TASKS_ENABLED."""
-    return true() if settings.kb_tasks_enabled else TrainerTask.source != SOURCE
+    """Условие для выдачи заданий в занятиях и практике: задания KB видны, только если включён KB_TASKS_ENABLED;
+    задания вариантов ОГЭ (source="oge") сюда не попадают никогда — у них свои экраны и свой порядок выдачи."""
+    not_oge = TrainerTask.source != "oge"
+    return not_oge if settings.kb_tasks_enabled else and_(not_oge, TrainerTask.source != SOURCE)
 
 
 def load_items() -> tuple[str, list[dict]]:

@@ -29,6 +29,25 @@ describe("splitMath", () => {
     expect(splitMath("$a\nb$").some((p) => p.math)).toBe(false);
   });
 
+  it("LaTeX-разделители банка ОГЭ: \\(...\\) — строчная, \\[...\\] — блочная", () => {
+    const parts = splitMath("Решите \\(4x + 7 = 0\\). Ответ: \\[x = -\\frac{7}{4}\\]");
+    expect(parts.map((p) => [p.math, p.display, p.text])).toEqual([
+      [false, false, "Решите "],
+      [true, false, "4x + 7 = 0"],
+      [false, false, ". Ответ: "],
+      [true, true, "x = -\\frac{7}{4}"],
+    ]);
+  });
+
+  it("смешанные разделители в одном тексте и многострочная формула в \\[...\\]", () => {
+    const parts = splitMath("$$a$$ и \\(b\\) и $c$ и \\[d\ne\\]");
+    expect(parts.filter((p) => p.math).map((p) => p.text)).toEqual(["a", "b", "c", "d\ne"]);
+  });
+
+  it("незакрытый \\( остаётся текстом", () => {
+    expect(splitMath("скобка \\(x + 1 без конца").some((p) => p.math)).toBe(false);
+  });
+
   it("пустой ввод — пустой результат", () => {
     expect(splitMath("")).toEqual([]);
   });

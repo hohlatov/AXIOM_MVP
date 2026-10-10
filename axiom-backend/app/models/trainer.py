@@ -8,6 +8,20 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.db.session import Base
 
 
+class OgeContext(Base):
+    """Общее условие заданий 1–5 ОГЭ (текст, картинка, таблица): одно на блок из пяти заданий."""
+    __tablename__ = "oge_contexts"
+
+    key: Mapped[str] = mapped_column(String(32), primary_key=True)
+    topic: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    subtopic: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    text: Mapped[str] = mapped_column(Text)
+    images: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    table: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    complete: Mapped[bool] = mapped_column(Boolean, default=False)   # есть все задания 1–5 — годится для варианта
+    bank_version: Mapped[str] = mapped_column(String(16))
+
+
 class TrainerTask(Base):
     __tablename__ = "trainer_tasks"
 
@@ -33,6 +47,12 @@ class TrainerTask(Base):
     error_hints: Mapped[list | None] = mapped_column(JSONB, nullable=True)
     # "plain" — обычный текст, "latex" — формулы в $...$ (клиент рисует через KaTeX)
     notation: Mapped[str] = mapped_column(String(8), default="plain", server_default="plain")
+    # Банк вариантов ОГЭ (source="oge", docs/architecture/valentina-ui-migration.md): номер задания 1–19, подтема,
+    # данные для рисунка (координатная прямая, график, фигура, таблица) и общий контекст блока 1–5.
+    oge_number: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    subtopic_title: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    visual: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    context_key: Mapped[str | None] = mapped_column(String(32), ForeignKey("oge_contexts.key"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

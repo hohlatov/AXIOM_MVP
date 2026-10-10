@@ -19,7 +19,7 @@ from app.api.v1.auth import get_current_user
 from app.api.v1.progress import AttemptProgress, record_attempt_progress, state_of, topic_stats, xp_total
 from app.core import progress as rules
 from app.content.kb_import import visible_clause
-from app.core.answer_check import answers_match
+from app.core.answer_check import task_answer_matches
 from app.core.error_match import match_error
 from app.core.subjects import require_enabled
 from app.core.write_limit import user_write_limit
@@ -126,7 +126,7 @@ async def record_answer(
     with_progress=False — для чека темы и входной диагностики: это разведка, за
     каждый ответ там XP не начисляется и ошибки в журнал не пишутся."""
     now = datetime.now(timezone.utc)
-    is_correct = answer is not None and answers_match(answer, task.correct_answer)
+    is_correct = answer is not None and task_answer_matches(answer, task.correct_answer, task.options)
     attempt = TaskAttempt(
         id=uuid.uuid4(), user_id=user.id, task_id=task.id,
         submitted_answer=answer if answer is not None else "не знаю",

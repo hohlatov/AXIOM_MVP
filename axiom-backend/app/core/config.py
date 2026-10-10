@@ -50,6 +50,10 @@ class Settings(BaseSettings):
     # перед открытым запуском нужны лицензия на материалы и ревью методиста (ai-integration.md, раздел 11).
     kb_tasks_enabled: bool = True
 
+    # Банк вариантов ОГЭ из сервиса Валентины (app/content/oge_bank.json): экраны «Варианты ОГЭ». Условия те же,
+    # что у базы знаний: закрытое тестирование, лицензия ФИПИ и ревью методиста — до открытого запуска.
+    oge_tasks_enabled: bool = True
+
     # AI service (Valentina)
     ai_service_url: str = "http://localhost:8100"
     ai_service_timeout_seconds: int = 20

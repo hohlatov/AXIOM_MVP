@@ -11,6 +11,9 @@ class TrainerTaskOut(BaseModel):
     difficulty: int
     question: str
     options: list[str] | None
+    # Задания вариантов ОГЭ: номер и данные для рисунка (без рисунка часть заданий не решить)
+    oge_number: int | None = None
+    visual: dict | None = None
 
     class Config:
         from_attributes = True

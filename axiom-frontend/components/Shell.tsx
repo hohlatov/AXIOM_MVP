@@ -10,6 +10,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_ITEMS = [
   { href: "/path", label: "Путь" },
+  { href: "/oge", label: "Варианты ОГЭ" },
   { href: "/mistakes", label: "Ошибки" },
   { href: "/trainer", label: "Практика" },
   { href: "/assistant", label: "Ассистент" },
@@ -26,7 +27,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Logo className="text-lg" />
           <ThemeToggle className="md:hidden" />
         </div>
-        <nav aria-label="Основная" className="flex md:flex-col px-3 pb-3 md:pb-0 gap-1">
+        <nav aria-label="Основная" className="flex md:flex-col px-3 pb-3 md:pb-0 gap-1 overflow-x-auto">
           {NAV_ITEMS.map((item) => {
             const active = pathname?.startsWith(item.href);
             return (
@@ -34,7 +35,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`focus-ring rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`focus-ring shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   active
                     ? "bg-indigo-soft text-sigtext"
                     : "text-muted hover:bg-raised hover:text-ink"

@@ -80,11 +80,20 @@ async def _seed_trainer_tasks(_setup_database):
         await db.commit()
 
 
+# Контент, который не очищается между тестами: задания и общие условия ОГЭ. На oge_contexts ссылаются задания,
+# поэтому TRUNCATE ... CASCADE по этой таблице стёр бы и все задания. Очищать — только через user_tables().
+CONTENT_TABLES = ("trainer_tasks", "oge_contexts")
+
+
+def user_tables() -> list[str]:
+    return [t.name for t in db_session.Base.metadata.sorted_tables if t.name not in CONTENT_TABLES]
+
+
 @pytest_asyncio.fixture(autouse=True)
 async def _clean_between_tests():
     yield
     async with db_session.engine.begin() as conn:
-        tables = [t.name for t in db_session.Base.metadata.sorted_tables if t.name != "trainer_tasks"]
+        tables = user_tables()
         if tables:
             await conn.execute(text(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE"))
     redis = get_redis()

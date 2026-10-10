@@ -94,6 +94,29 @@ body {
 .edge { stroke: rgb(var(--hairline)); stroke-width: 1.5; }
 .edge-on { stroke: rgb(var(--sigtext)); stroke-dasharray: 4 4; }
 
+/* Рисунки к заданиям ОГЭ (components/oge/TaskVisual.tsx): линии и подписи — цвет текста темы, выделение — сигнал. */
+.tv-svg { display: block; width: min(100%, 700px); max-height: 430px; margin: 0 auto; overflow: visible;
+  background: rgb(var(--card)); border: 1px solid rgb(var(--hairline)); border-radius: 10px; }
+.tv-svg text { fill: rgb(var(--ink)); font-family: var(--font-inter), system-ui, sans-serif; }
+.tv-line { fill: none; stroke: rgb(var(--ink)); stroke-width: 2; }
+.tv-curve { fill: none; stroke: rgb(var(--ink)); stroke-width: 2.5; }
+.tv-dash { stroke: rgb(var(--ink)); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.tv-grid { stroke: rgb(var(--hairline)); stroke-width: 1; }
+.tv-tick { stroke: rgb(var(--muted)); stroke-width: 1.15; }
+.tv-point { fill: rgb(var(--ink)); }
+.tv-open { fill: rgb(var(--card)); stroke: rgb(var(--ink)); stroke-width: 2; }
+.tv-highlight { stroke: rgb(var(--sigtext)); stroke-width: 5; }
+.tv-box { fill: none; stroke: rgb(var(--muted)); }
+.tv-badge { fill: rgb(var(--card)); stroke: rgb(var(--hairline)); }
+.tv-cell { fill: rgb(var(--sigtext) / 0.25); stroke: rgb(var(--ink)); stroke-width: 1; }
+.tv-guide, .tv-dimension { fill: none; stroke: rgb(var(--muted)); stroke-width: 1.5; }
+.tv-svg .tv-mark { font-size: 12px; fill: rgb(var(--muted)); }
+.tv-svg .tv-point-label, .tv-svg .tv-label { font-size: 16px; font-weight: 700; }
+.tv-svg .tv-value { font-size: 18px; font-weight: 600; }
+.tv-svg .tv-geo-label, .tv-svg .tv-measure { font-size: 18px; font-weight: 800; paint-order: stroke;
+  stroke: rgb(var(--card)); stroke-width: 7px; stroke-linejoin: round; }
+.tv-svg .tv-hint { font-size: 13px; font-weight: 700; fill: rgb(var(--muted)); }
+
 @media (prefers-reduced-motion: no-preference) {
   .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-out infinite; }
   @keyframes pulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }

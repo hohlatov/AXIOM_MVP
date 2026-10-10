@@ -151,7 +151,7 @@ test("свободная практика: ответ проверяется", a
 test("на телефоне (375 px) страницы не уезжают вбок", async ({ browser }) => {
   const context = await browser.newContext({ storageState: STATE_FILE, viewport: { width: 375, height: 800 } });
   const page = await context.newPage();
-  for (const path of ["/path", "/trainer", "/mistakes", "/assistant"]) {
+  for (const path of ["/path", "/oge", "/trainer", "/mistakes", "/assistant"]) {
     await page.goto(path);
     await expect(page.getByRole("navigation").first()).toBeVisible();
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -200,7 +200,7 @@ test("CSP режет внешний скрипт, подсунутый в стр
 
 test("CSP: экраны ученика (путь, практика, ошибки, занятие) работают без нарушений", async ({ session: page }) => {
   const violations = trackCspViolations(page);
-  for (const path of ["/path", "/trainer", "/mistakes", "/assistant"]) {
+  for (const path of ["/path", "/oge", "/trainer", "/mistakes", "/assistant"]) {
     await page.goto(path);
     await expect(page.getByRole("navigation").first()).toBeVisible();
   }
@@ -294,6 +294,41 @@ test("защита от CSRF: запрос с cookie, но без защитно
     return res.status;
   });
   expect(status).toBe(403);
+});
+
+// --- Варианты ОГЭ (docs/architecture/valentina-ui-migration.md) ---------------------------------------------------------
+
+test("варианты ОГЭ: вариант с общим условием 1–5, ответ проверяется и сохраняется на сервере", async ({ session: page }) => {
+  await page.goto("/oge");
+  await page.getByRole("button", { name: /^(Начать вариант|Новый вариант)$/ }).first().click();
+  await expect(page.getByRole("region", { name: "Общее условие заданий 1–5" })).toBeVisible();
+  await expect(page.getByRole("article", { name: "Задание 1" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Задание 9", exact: true }).click();
+  const task9 = page.getByRole("article", { name: "Задание 9" });
+  await task9.getByLabel("Ответ на задание 9").fill("-99999");
+  await task9.getByRole("button", { name: "Ответить" }).click();
+  await expect(task9.getByText(/Не сошлось/)).toBeVisible();
+  await task9.getByRole("button", { name: "Показать решение" }).click();
+  await expect(task9.getByText(/^Ответ:/)).toBeVisible();
+
+  await page.reload(); // вариант продолжается с того же места: он хранится на сервере
+  await expect(page.getByRole("button", { name: "Завершить" })).toBeVisible();
+  await expect(page.getByText(/0 из 19/)).toBeVisible();
+});
+
+test("варианты ОГЭ: тренировка по номерам рисует варианты-рисунки №13", async ({ session: page }) => {
+  await page.goto("/oge");
+  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Задание 13", exact: true }).click();
+  const task = page.getByRole("article", { name: "Задание 13" });
+  await expect(task).toBeVisible();
+  // в банке вариант 1 №13 — выбор рисунка координатной прямой
+  await expect(task.getByRole("paragraph").filter({ hasText: /^Рисунок 1$/ })).toBeVisible(); // подпись рисунка
+  await expect(task.getByRole("button", { name: /Рисунок 4/ })).toBeVisible();                // и вариант ответа
+  await expect(task.getByRole("img", { name: "Рисунок к заданию" }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Дальше →" }).click();
+  await expect(page.getByText(/вариант\s*2\s*из/)).toBeVisible();
 });
 
 // --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------

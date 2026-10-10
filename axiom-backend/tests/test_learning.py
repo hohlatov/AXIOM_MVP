@@ -2,6 +2,7 @@
 from datetime import datetime, timedelta, timezone
 
 import pytest_asyncio
+from tests.conftest import user_tables
 from sqlalchemy import delete, select, text, update
 
 from app.content.generators import GENERATORS, generate_pool
@@ -30,7 +31,7 @@ async def _path_tasks():
         await db.commit()
     yield
     async with db_session.engine.begin() as conn:
-        tables = [t.name for t in db_session.Base.metadata.sorted_tables if t.name != "trainer_tasks"]
+        tables = user_tables()  # без контента: oge_contexts по CASCADE стёр бы и задания
         await conn.execute(text(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE"))
         await conn.execute(delete(TrainerTask).where(TrainerTask.source == "generated"))
 

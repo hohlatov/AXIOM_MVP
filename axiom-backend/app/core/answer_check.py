@@ -100,3 +100,24 @@ def normalize_answer(raw: str) -> str:
 
 def answers_match(submitted: str, correct: str) -> bool:
     return normalize_answer(submitted) == normalize_answer(correct)
+
+
+def _option(options: list[str], raw: str) -> str | None:
+    raw = raw.strip()
+    if raw.isdigit() and 1 <= int(raw) <= len(options):
+        return options[int(raw) - 1]
+    return None
+
+
+def task_answer_matches(answer: str, correct: str, options: list[str] | None = None) -> bool:
+    """Ответ на задание с вариантами (ОГЭ №7, №11, №13): в банке эталоном бывает и номер варианта («3»), и его текст
+    («k>0, b>0»). Засчитываем любую из записей: номер варианта, его текст или сам ответ."""
+    if answers_match(answer, correct):
+        return True
+    if not options:
+        return False
+    chosen = _option(options, answer)            # ученик указал номер варианта
+    if chosen is not None and answers_match(chosen, correct):
+        return True
+    expected = _option(options, correct)         # эталон — номер варианта, ученик написал его текст
+    return expected is not None and answers_match(answer, expected)
