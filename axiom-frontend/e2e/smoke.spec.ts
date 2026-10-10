@@ -344,11 +344,10 @@ test("варианты ОГЭ, часть 2: решение №20 в редак�
 
   const field = task.locator("math-field").first();
   await expect(field).toBeVisible(); // mathlive загрузился и зарегистрировал элемент
-  await field.click();
-  // mathlive принимает фокус асинхронно: без ожидания первые нажатия теряются
-  await expect.poll(() => field.evaluate((el) => (el as HTMLElement & { hasFocus(): boolean }).hasFocus())).toBe(true);
-  await page.keyboard.type("x=2");
-  await expect.poll(() => field.evaluate((el) => (el as HTMLElement & { value: string }).value)).toBe("x=2");
+  // Ввод через панель символов редактора: нажатия клавиш headless-Chromium в Linux (CI) в поле mathlive не доходят,
+  // а панель вставляет формулу его же командой — тот же путь до нашего состояния и сервера.
+  await task.getByRole("button", { name: "±", exact: true }).click();
+  await expect.poll(() => field.evaluate((el) => (el as HTMLElement & { value: string }).value)).toBe(String.raw`\pm`);
   await task.getByRole("button", { name: "Проверить решение" }).click();
   const result = task.getByRole("region", { name: "Результат проверки" });
   await expect(result.getByText("Без оценки")).toBeVisible(); // в dev и CI проверка в демо-режиме (без модели)
