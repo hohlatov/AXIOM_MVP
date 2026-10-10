@@ -22,7 +22,7 @@ from app.core.redis import get_redis
 
 logger = logging.getLogger("axiom.ai_budget")
 
-KINDS = ("oge_grade", "chat", "skill_check", "theory")
+KINDS = ("oge_grade", "chat", "skill_check", "theory", "hint")
 TTL_SECONDS = 40 * 24 * 3600
 TZ = ZoneInfo("Europe/Moscow")
 
@@ -34,7 +34,7 @@ def _today() -> date:
 def user_limit(kind: str) -> int:
     return {"oge_grade": settings.ai_daily_limit_oge_grade_per_user, "chat": settings.ai_daily_limit_chat_per_user,
             "skill_check": settings.ai_daily_limit_skill_check_per_user,
-            "theory": settings.ai_daily_limit_theory_per_user}[kind]
+            "theory": settings.ai_daily_limit_theory_per_user, "hint": settings.ai_daily_limit_hint_per_user}[kind]
 
 
 def _keys(kind: str, user_id: uuid.UUID | str, day: date) -> tuple[str, str, str]:
@@ -107,10 +107,11 @@ def main() -> int:
     rows = asyncio.run(run())
     print(f"Лимиты в сутки: всего {settings.ai_daily_limit_global}; на ученика — проверка части 2 "
           f"{settings.ai_daily_limit_oge_grade_per_user}, ассистент {settings.ai_daily_limit_chat_per_user}, "
-          f"проверка навыков {settings.ai_daily_limit_skill_check_per_user}, теория {settings.ai_daily_limit_theory_per_user}")
-    print(f"{'день':<12}{'всего':>8}{'часть 2':>10}{'ассистент':>11}{'навыки':>9}{'теория':>9}")
+          f"проверка навыков {settings.ai_daily_limit_skill_check_per_user}, теория {settings.ai_daily_limit_theory_per_user}, "
+          f"подсказки {settings.ai_daily_limit_hint_per_user}")
+    print(f"{'день':<12}{'всего':>8}{'часть 2':>10}{'ассистент':>11}{'навыки':>9}{'теория':>9}{'подсказки':>11}")
     for r in rows:
-        print(f"{r['day']:<12}{r['all']:>8}{r['oge_grade']:>10}{r['chat']:>11}{r['skill_check']:>9}{r['theory']:>9}")
+        print(f"{r['day']:<12}{r['all']:>8}{r['oge_grade']:>10}{r['chat']:>11}{r['skill_check']:>9}{r['theory']:>9}{r['hint']:>11}")
     return 0
 
 

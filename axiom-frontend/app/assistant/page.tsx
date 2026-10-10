@@ -10,6 +10,7 @@ import { MathText } from "@/components/MathText";
 import { VisualSpec } from "@/components/VisualSpec";
 import { SUBJECT_LABELS } from "@/lib/progress";
 import { ENABLED_SUBJECTS, HAS_SUBJECT_CHOICE, Subject } from "@/lib/subjects";
+import type { Catalogue } from "@/lib/skills";
 
 type Source = { kind: string; title: string };
 type Message = {
@@ -28,6 +29,14 @@ type ChatResponse = {
 
 const SOURCE_KIND: Record<string, string> = { knowledge: "Тема", pedagogy: "Методика" };
 
+// Стартовые вопросы — как у репетитора Валентины: с ними легче начать разговор по выбранной теме.
+const STARTERS = [
+  "Объясни эту тему простыми словами",
+  "Покажи алгоритм решения по шагам",
+  "Какие ошибки здесь встречаются чаще всего?",
+  "Задай мне вопрос для проверки понимания",
+];
+
 export default function AssistantPage() {
   const { user, loading: authLoading } = useRequireAuth();
   const [subject, setSubject] = useState<Subject>("math");
@@ -39,6 +48,18 @@ export default function AssistantPage() {
   // null — ответов ещё не было; false — ответил демо-режим сервиса, а не модель
   const [aiUsed, setAiUsed] = useState<boolean | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  // Тема разговора из каталога навыков (необязательно): репетитор отвечает в контексте подтемы
+  const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
+  const [topicId, setTopicId] = useState("");
+  const [subtopicId, setSubtopicId] = useState("");
+
+  useEffect(() => {
+    if (!user) return;
+    apiFetch<Catalogue>("/api/v1/skills/catalogue").then(setCatalogue).catch(() => setCatalogue(null));
+  }, [user]);
+  const topics = catalogue?.sections.flatMap((s) => s.topics.map((t) => ({ ...t, section: s.title }))) ?? [];
+  const topic = topics.find((t) => t.id === topicId);
+  const subtopic = topic?.subtopics.find((s) => s.id === subtopicId);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -60,10 +81,10 @@ export default function AssistantPage() {
     setAiUsed(null);
   }
 
-  async function send() {
-    const text = input.trim();
+  async function send(preset?: string) {
+    const text = (preset ?? input).trim();
     if (!text || sending) return;
-    setInput("");
+    if (!preset) setInput("");
     setError(null);
     setMessages((prev) => [...prev, { role: "user", content: text }]);
     setSending(true);
@@ -71,7 +92,7 @@ export default function AssistantPage() {
       const res = await apiFetch<ChatResponse>("/api/v1/assistant/chat", {
         method: "POST",
         body: JSON.stringify(
-          sessionId ? { session_id: sessionId, message: text } : { subject, message: text }
+          { ...(sessionId ? { session_id: sessionId } : { subject }), message: text, subtopic_id: subtopic?.id ?? null }
         ),
       });
       setSessionId(res.session_id);
@@ -83,6 +104,8 @@ export default function AssistantPage() {
       track("AI_message", {
         chat_session_id: res.session_id,
         subject,
+        subtopic_id: subtopic?.id ?? null,
+        starter: preset ? STARTERS.indexOf(preset) : null,
         message_length: text.length,
         response_length: res.answer.length,
         // Сервер говорит, ответила ли настоящая модель: без этого нельзя отличить
@@ -131,12 +154,47 @@ export default function AssistantPage() {
       )}
 
       <div className="mt-6 max-w-2xl">
+        {topics.length > 0 && (
+          <div className="mb-3 flex flex-wrap items-end gap-2" aria-label="Тема разговора">
+            <label className="min-w-0 flex-1 text-xs text-muted">
+              Тема
+              <select aria-label="Тема" value={topicId} onChange={(e) => { setTopicId(e.target.value); setSubtopicId(""); }}
+                className="focus-ring mt-1 block w-full rounded-lg border border-hairline bg-card px-3 py-2 text-sm text-ink">
+                <option value="">Свободный вопрос</option>
+                {topics.map((t) => <option key={t.id} value={t.id}>{t.section} · {t.title}</option>)}
+              </select>
+            </label>
+            {topic && (
+              <label className="min-w-0 flex-1 text-xs text-muted">
+                Подтема
+                <select aria-label="Подтема" value={subtopicId} onChange={(e) => setSubtopicId(e.target.value)}
+                  className="focus-ring mt-1 block w-full rounded-lg border border-hairline bg-card px-3 py-2 text-sm text-ink">
+                  <option value="">Выбери подтему</option>
+                  {topic.subtopics.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+        )}
         <div className="rounded-card border border-hairline bg-card flex flex-col h-[60vh]">
           <div className="flex-1 overflow-y-auto p-5 space-y-5" role="log" aria-live="polite" aria-label="Диалог с ассистентом">
             {messages.length === 0 && (
-              <p className="text-sm text-muted text-center mt-10">
-                Задайте вопрос по теме «{SUBJECT_LABELS[subject]}» — объясним «на пальцах».
-              </p>
+              <div className="mt-6 text-center">
+                <p className="text-sm text-muted">
+                  {subtopic ? <>Тема: «{subtopic.title}». Спроси что угодно или начни с готового вопроса.</>
+                    : <>Задайте вопрос по теме «{SUBJECT_LABELS[subject]}» — объясним «на пальцах». Можно выбрать тему выше.</>}
+                </p>
+                {subtopic && (
+                  <div className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Готовые вопросы">
+                    {STARTERS.map((q) => (
+                      <button key={q} onClick={() => send(q)} disabled={sending}
+                        className="focus-ring rounded-lg border border-hairline px-3 py-1.5 text-sm text-ink hover:bg-raised disabled:opacity-50">
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             )}
             {messages.map((m, i) => (
               m.role === "user" ? (
@@ -177,12 +235,12 @@ export default function AssistantPage() {
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && send()}
+                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) void send(); }}
                 placeholder="Введите вопрос…"
                 className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
               />
               <button
-                onClick={send}
+                onClick={() => send()}
                 disabled={sending || !input.trim()}
                 className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover disabled:opacity-50"
               >

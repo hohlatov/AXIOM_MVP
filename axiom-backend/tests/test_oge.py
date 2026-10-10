@@ -433,3 +433,83 @@ async def test_part2_failed_grading_returns_the_ticket(client, monkeypatch):
     monkeypatch.setattr(ai_client, "grade_extended", fake_grader(2))
     ok = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
     assert ok["score"] == 2 and ok["ai_checks_left"] == 0         # единственный билет не сгорел на ошибке
+
+
+# --- Подсказки 1–4 и прогноз (фаза 4) --------------------------------------------------------------------------------
+
+async def test_local_hint_level_follows_mistakes(client):
+    headers = await login(client)
+    t = await oge_task(9)
+    first = (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t.id)})).json()
+    assert first["level"] == 1 and first["mistakes"] == 0 and first["ai_used"] is False
+    for _ in range(3):
+        await client.post("/api/v1/oge/answer", headers=headers, json={"task_id": str(t.id), "answer": "-99999"})
+    third = (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t.id)})).json()
+    assert third["level"] == 3 and third["mistakes"] == 3 and third["hint"] != first["hint"]
+    assert t.correct_answer not in third["hint"]
+    t21 = await oge_task(21)
+    assert (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t21.id)})).status_code == 422
+
+
+async def test_model_hint_gets_attempts_context_and_options(client, monkeypatch):
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    calls = []
+
+    async def fake(task, attempts, questions, question):
+        calls.append((task, attempts, questions, question))
+        return {"hint": "Подумай о знаке", "level": 2, "mistakes": 2, "ai_used": True}
+
+    monkeypatch.setattr(ai_client, "task_hint", fake)
+    headers = await login(client)
+    t2 = await oge_task(2)                       # из блока 1–5 — нужен общий контекст
+    for _ in range(2):
+        await client.post("/api/v1/oge/answer", headers=headers, json={"task_id": str(t2.id), "answer": "-99999"})
+    out = (await client.post("/api/v1/oge/hint", headers=headers,
+                             json={"task_id": str(t2.id), "question": "Почему так?", "questions": ["А это?"]})).json()
+    assert out == {"hint": "Подумай о знаке", "level": 2, "mistakes": 2, "ai_used": True}
+    task, attempts, questions, question = calls[0]
+    assert task["task_number"] == 2 and task["_context_block"]["context"]["text"] and task["answer"] == t2.correct_answer
+    assert [a["correct"] for a in attempts] == [False, False] and questions == ["А это?"] and question == "Почему так?"
+
+    t7 = await oge_task(7)                       # с вариантами ответа — они в условии
+    if t7.options:
+        await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t7.id)})
+        assert "Варианты ответа: 1)" in calls[1][0]["condition"]
+
+
+async def test_hint_over_budget_or_on_failure_falls_back_to_templates(client, monkeypatch):
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    monkeypatch.setattr(settings, "ai_daily_limit_hint_per_user", 1)
+    calls = []
+
+    async def down(*a):
+        calls.append(1)
+        raise ai_client.AIServiceError("down")
+
+    async def ok(*a):
+        calls.append(1)
+        return {"hint": "От модели", "level": 1, "mistakes": 0, "ai_used": True}
+
+    headers = await login(client)
+    t = await oge_task(10)
+    monkeypatch.setattr(ai_client, "task_hint", down)
+    assert (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t.id)})).json()["ai_used"] is False
+    monkeypatch.setattr(ai_client, "task_hint", ok)     # билет вернулся после сбоя
+    assert (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t.id)})).json()["hint"] == "От модели"
+    over = (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t.id)})).json()
+    assert over["ai_used"] is False and len(calls) == 2
+
+
+async def test_forecast_endpoint_uses_oge_answers_and_part_two(client, monkeypatch):
+    headers = await login(client)
+    empty = (await client.get("/api/v1/progress/oge-forecast", headers=headers)).json()
+    assert empty["forecast"] is None and empty["sample"] == 0 and empty["readiness"] == 0
+    t = await oge_task(9)
+    for _ in range(10):
+        await client.post("/api/v1/oge/answer", headers=headers, json={"task_id": str(t.id), "answer": t.correct_answer})
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(1))
+    await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str((await oge_task(22)).id), "work": WORK})
+    out = (await client.get("/api/v1/progress/oge-forecast", headers=headers)).json()
+    assert out["sample"] == 11 and out["forecast"] == round(31 * 11 / 12)
+    states = {n["number"]: n["state"] for n in out["numbers"]}
+    assert states[9] == "mastered" and states[22] == "learning" and out["mastered_numbers"] == 1

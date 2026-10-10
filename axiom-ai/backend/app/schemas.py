@@ -90,6 +90,15 @@ class TutorRequest(BaseModel):
     question: str | None = None
 
 
+class TutorTaskRequest(BaseModel):
+    """Подсказка к заданию, которое приходит целиком (банк ОГЭ хранится в AXIOM): task_number, condition, topic,
+    subtopic, solution, answer и при необходимости _context_block — общее условие заданий 1–5."""
+    task: dict
+    attempts: list[TutorAttempt] = Field(default_factory=list, max_length=30)
+    questions: list[str] = Field(default_factory=list, max_length=6)
+    question: str | None = Field(default=None, max_length=1000)
+
+
 class TutorResponse(BaseModel):
     hint: str
     level: int

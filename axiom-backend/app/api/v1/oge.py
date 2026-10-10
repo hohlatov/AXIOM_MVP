@@ -25,10 +25,11 @@ from app.core.config import settings
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.session import LearningSession
-from app.models.trainer import OgeContext, OgeSubmission, TrainerTask
+from app.models.trainer import OgeContext, OgeSubmission, TaskAttempt, TrainerTask
 from app.models.user import User
 from app.schemas.oge import (
-    OgeAnswerIn, OgeAnswerOut, OgeBlockOut, OgeCatalogOut, OgeContextOut, OgeGradeIn, OgeGradeOut, OgeNumberOut,
+    OgeAnswerIn, OgeAnswerOut, OgeBlockOut, OgeCatalogOut, OgeContextOut, OgeGradeIn, OgeGradeOut, OgeHintIn, OgeHintOut,
+    OgeNumberOut,
     OgeNumberTasksOut, OgeStructural, OgeSubmissionOut, OgeTaskOut, OgeVariantOut, OgeWork,
 )
 
@@ -229,6 +230,53 @@ async def answer(payload: OgeAnswerIn, user: User = Depends(get_current_user), d
         error_code=progress.error_code, error_title=progress.error_title, error_hint=progress.error_hint,
         variant_solved=solved,
     )
+
+
+# --- Подсказки 1–4 (фаза 4) ------------------------------------------------------------------------------------------
+
+async def _hint_task(db: AsyncSession, task: TrainerTask) -> dict:
+    """Задание для подсказки в формате её банка: условие (с вариантами ответа), тема, эталон, общий контекст 1–5."""
+    condition = task.question
+    if task.options:
+        condition += "\nВарианты ответа: " + "; ".join(f"{i}) {o}" for i, o in enumerate(task.options, 1))
+    payload = {"task_number": task.oge_number, "condition": condition, "topic": task.topic,
+               "subtopic": task.subtopic_title, "solution": task.explanation, "answer": task.correct_answer}
+    if task.context_key:
+        ctx = await db.get(OgeContext, task.context_key)
+        if ctx:
+            payload["_context_block"] = {"context": {"text": ctx.text}}
+    return payload
+
+
+@router.post("/hint", response_model=OgeHintOut, dependencies=[Depends(require_oge), Depends(user_write_limit)])
+async def hint(payload: OgeHintIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Подсказка к заданию 1–19 — как у Валентины: уровень растёт с числом ошибок ученика на этом задании
+    (1 — направление мысли, 2 — следующий шаг, 3 — первый существенный шаг, 4 — полный разбор). Ученик может задать
+    вопрос. Модель — в рамках дневного бюджета; без неё или сверх лимита — её шаблонные подсказки того же уровня."""
+    task = await _oge_task(db, payload.task_id)
+    if task.oge_number in PART2:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Подсказки — для заданий 1–19")
+    rows = (await db.execute(select(TaskAttempt.submitted_answer, TaskAttempt.is_correct)
+                             .where(TaskAttempt.user_id == user.id, TaskAttempt.task_id == task.id)
+                             .order_by(TaskAttempt.created_at))).all()
+    attempts = [{"answer": a, "correct": ok} for a, ok in rows]
+    mistakes = sum(1 for a in attempts if not a["correct"])
+    task_payload = await _hint_task(db, task)
+
+    if not ai_client.skills_use_model():
+        return OgeHintOut(**ai_client.local_hint(task_payload, mistakes))
+    denied, _ = await ai_budget.take("hint", user.id)
+    if denied:
+        return OgeHintOut(**ai_client.local_hint(task_payload, mistakes))
+    try:
+        result = await ai_client.task_hint(task_payload, attempts, [q[:500] for q in payload.questions], payload.question)
+    except ai_client.AIServiceError:
+        await ai_budget.refund("hint", user.id)
+        logger.warning("hint: AI service unavailable, local hint")
+        return OgeHintOut(**ai_client.local_hint(task_payload, mistakes))
+    if not result["ai_used"]:
+        await ai_budget.refund("hint", user.id)
+    return OgeHintOut(**result)
 
 
 # --- Часть 2: развёрнутое решение ------------------------------------------------------------------------------------

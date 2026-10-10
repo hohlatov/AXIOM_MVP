@@ -1,0 +1,69 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { apiFetch } from "@/lib/api";
+
+type Forecast = {
+  forecast: number | null;
+  max_points: number;
+  sample: number;
+  min_sample: number;
+  numbers_tried: number;
+  readiness: number;
+  mastered_numbers: number;
+  mastered_subtopics: number;
+  total_subtopics: number;
+  numbers: { number: number; state: "mastered" | "learning" | "new" }[];
+};
+
+/**
+ * Прогноз баллов ОГЭ и готовность (фаза 4, формулы Валентины, считает сервер: app/api/v1/forecast.py).
+ * Прогноз показываем только при достаточной выборке — иначе честно пишем, сколько ещё решить.
+ */
+export function OgeForecastCard() {
+  const [data, setData] = useState<Forecast | null>(null);
+
+  useEffect(() => {
+    apiFetch<Forecast>("/api/v1/progress/oge-forecast").then(setData).catch(() => setData(null));
+  }, []);
+
+  if (!data) return null;
+  const left = Math.max(0, data.min_sample - data.sample);
+  return (
+    <section aria-label="Прогноз ОГЭ" className="mt-5 rounded-card border border-hairline bg-card p-5">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="text-xs text-muted">Прогноз ОГЭ</p>
+          <p className="mt-1 font-display text-3xl font-semibold text-ink">
+            {data.forecast === null ? "—" : <><span className="font-mono">{data.forecast}</span> <span className="text-lg text-muted">из {data.max_points}</span></>}
+          </p>
+          <p className="mt-1 max-w-sm text-xs text-muted">
+            {data.forecast === null
+              ? `Реши ещё ${left} ${left === 1 ? "задание" : left < 5 ? "задания" : "заданий"} в «Вариантах ОГЭ» или «Навыках» — и появится прогноз.`
+              : `Первичных баллов по ${data.sample} решениям за 30 дней (номеров: ${data.numbers_tried} из 25). Это оценка по тренировке, не результат экзамена.`}
+          </p>
+        </div>
+        <div className="text-right">
+          <p className="text-xs text-muted">Готовность</p>
+          <p className="mt-1 font-mono text-2xl text-ink">{data.readiness}%</p>
+          <p className="mt-1 text-xs text-muted">номеров освоено: {data.mastered_numbers} из 25 · тем: {data.mastered_subtopics} из {data.total_subtopics}</p>
+        </div>
+      </div>
+      <div className="mt-4 grid grid-cols-9 gap-1 sm:grid-cols-[repeat(25,minmax(0,1fr))]" aria-label="Номера ОГЭ">
+        {data.numbers.map((n) => (
+          <span key={n.number} title={n.state === "mastered" ? "освоено" : n.state === "learning" ? "в процессе" : "не начато"}
+            aria-label={`Задание ${n.number}: ${n.state === "mastered" ? "освоено" : n.state === "learning" ? "в процессе" : "не начато"}`}
+            className={`grid h-7 place-items-center rounded font-mono text-[11px] ${
+              n.state === "mastered" ? "bg-indigo text-onprimary" : n.state === "learning" ? "bg-indigo-soft text-sigtext" : "bg-paper text-muted"}`}>
+            {n.number}
+          </span>
+        ))}
+      </div>
+      <p className="mt-3 text-xs text-muted">
+        Освоено — последний ответ верный и не меньше 70 % верных из пяти последних.{" "}
+        <Link href="/oge" className="text-sigtext underline-offset-2 hover:underline">Решить вариант</Link>
+      </p>
+    </section>
+  );
+}

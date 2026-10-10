@@ -234,3 +234,41 @@ async def check_skill_task(task: dict, answer: str, solution: str) -> dict:
         "errors": [str(x) for x in data.get("errors") or []][:5], "explanation": str(data.get("explanation") or ""),
         "next_step": str(data.get("next_step") or ""),
     }
+
+
+# --- Подсказки 1–4 к заданиям ОГЭ 1–19 (фаза 4) -------------------------------------------------------------------
+
+# Шаблоны Валентины (axiom-ai/backend/app/tutor.py) на случай без модели: направление мысли → следующий шаг →
+# проверка перехода → сверка по шагам. Эталон не раскрывают.
+LOCAL_HINTS = {
+    1: "Определи, какое правило или формулу по теме «{topic}» нужно применить. Не спеши считать весь ответ сразу.",
+    2: "Разбей решение на два шага: сначала выпиши известные величины или преобразуй выражение, затем выполни вычисление.",
+    3: "Проверь последний выполненный переход: знак, арифметику, область допустимых значений и то, что именно требуется записать в ответ.",
+    4: "Сверь свой ход решения с условием по шагам. Полный разбор откроется кнопкой «Показать решение».",
+}
+
+
+def hint_level(mistakes: int) -> int:
+    return min(4, max(1, mistakes))
+
+
+def local_hint(task: dict, mistakes: int) -> dict:
+    level = hint_level(mistakes)
+    topic = task.get("subtopic") or task.get("topic") or "математика"
+    return {"hint": LOCAL_HINTS[level].format(topic=topic), "level": level, "mistakes": mistakes, "ai_used": False}
+
+
+async def task_hint(task: dict, attempts: list[dict], questions: list[str], question: str | None) -> dict:
+    """Подсказка её модели (POST /api/tutor/task): уровень = число ошибок (1–4), до уровня 4 ответ не раскрывается."""
+    payload = {"task": task, "attempts": attempts[-30:], "questions": questions[-6:], "question": question}
+    async with httpx.AsyncClient(timeout=settings.ai_grade_timeout_seconds) as client:
+        try:
+            resp = await client.post(f"{settings.ai_service_url}/api/tutor/task", json=payload, headers=_headers())
+            resp.raise_for_status()
+            data = resp.json()
+        except (httpx.HTTPError, ValueError) as e:
+            raise AIServiceError(f"AI-сервис недоступен: {e}") from e
+    if not str(data.get("hint") or "").strip():
+        raise AIServiceError("AI-сервис вернул пустую подсказку")
+    return {"hint": str(data["hint"]).strip()[:3000], "level": int(data.get("level") or 1),
+            "mistakes": int(data.get("mistakes") or 0), "ai_used": bool(data.get("ai_used", True))}

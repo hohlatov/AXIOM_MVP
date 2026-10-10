@@ -167,3 +167,20 @@ def test_visual_spec_is_sanitized():
     assert ai_client.sanitize_visual_spec("<script>") is None
     assert ai_client.sanitize_visual_spec(None) is None
     assert ai_client.sanitize_visual_spec({"type": "cartesian", "blob": "x" * 30_000}) is None
+
+
+async def test_chosen_subtopic_reaches_the_tutor_and_unknown_is_rejected(client, auth_headers, monkeypatch):
+    headers, _ = auth_headers
+    seen = {}
+
+    async def fake_answer(message, history, student_context=None, subtopic_id=None):
+        seen["subtopic_id"] = subtopic_id
+        return {"answer": "ок", "sources": [], "visual_spec": None, "ai_used": False}
+
+    monkeypatch.setattr(assistant_api, "get_chat_answer", fake_answer)
+    ok = await client.post("/api/v1/assistant/chat", headers=headers,
+                           json={"subject": "math", "message": "Объясни тему", "subtopic_id": "3.1.1"})
+    assert ok.status_code == 200 and seen["subtopic_id"] == "3.1.1"
+    bad = await client.post("/api/v1/assistant/chat", headers=headers,
+                            json={"subject": "math", "message": "x", "subtopic_id": "99.9.9"})
+    assert bad.status_code == 422

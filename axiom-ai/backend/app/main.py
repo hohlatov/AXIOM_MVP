@@ -16,7 +16,7 @@ from .grader import AIGrader
 from .ai_tutor import AITutorService
 from .tutor import ShortTaskTutor
 from .repository import TaskRepository
-from .schemas import GradeRequest, GradeResponse, TaskGradeRequest, ShortAnswerRequest, ShortAnswerResponse, TutorRequest, TutorResponse, SkillGenerateRequest, SkillTheoryRequest, SkillCheckRequest, SkillTaskCheckRequest, AITutorRequest, AITutorResponse
+from .schemas import GradeRequest, GradeResponse, TaskGradeRequest, ShortAnswerRequest, ShortAnswerResponse, TutorRequest, TutorTaskRequest, TutorResponse, SkillGenerateRequest, SkillTheoryRequest, SkillCheckRequest, SkillTaskCheckRequest, AITutorRequest, AITutorResponse
 from .skills import SkillsService
 from .structural import structural_check
 from .exam import check_short_answer
@@ -203,6 +203,18 @@ def tutor_help(req: TutorRequest):
         questions=req.questions,
         question=req.question,
     )
+
+
+@app.post("/api/tutor/task", response_model=TutorResponse)
+def tutor_help_task(req: TutorTaskRequest):
+    """То же, что /api/tutor, но задание приходит в запросе: AXIOM хранит банк у себя и id этого сервиса не знает."""
+    n = int(req.task.get("task_number") or 0)
+    if not 1 <= n <= 19:
+        raise HTTPException(400, "AI-подсказки этого endpoint предназначены для 1–19.")
+    if not str(req.task.get("condition") or "").strip():
+        raise HTTPException(422, "В задании нет условия.")
+    return tutor.help(task=req.task, attempts=[x.model_dump() for x in req.attempts],
+                      questions=[q[:500] for q in req.questions], question=req.question)
 
 def _grade_task(task: dict, req: GradeRequest | TaskGradeRequest) -> GradeResponse:
     n = int(task.get("task_number",0))

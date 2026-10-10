@@ -9,6 +9,8 @@ class ChatRequest(BaseModel):
     session_id: uuid.UUID | None = None  # None = создать новую сессию
     subject: str | None = None  # обязателен, если session_id не передан
     message: str = Field(min_length=1, max_length=2000)
+    # Подтема каталога навыков, выбранная учеником (фаза 4): репетитор отвечает в её контексте (база знаний, RAG)
+    subtopic_id: str | None = Field(default=None, max_length=16)
 
 
 class Source(BaseModel):

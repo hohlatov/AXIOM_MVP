@@ -404,6 +404,37 @@ test("варианты ОГЭ, часть 2: в №22 есть редактор 
   expect(violations).toEqual([]);
 });
 
+test("фаза 4: подсказка после ошибки, прогноз на пути, тема и готовый вопрос в ассистенте", async ({ session: page }) => {
+  await page.goto("/oge");
+  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Задание 10", exact: true }).click();
+  const task = page.getByRole("article", { name: "Задание 10" });
+  const input = task.getByLabel("Ответ на задание 10");
+  const options = task.getByRole("list", { name: "Варианты ответа" });
+  await expect(input.or(options)).toBeVisible();   // задание загрузилось: поле ответа или варианты
+  if (await input.count()) {
+    await input.fill("-99999");
+    await task.getByRole("button", { name: "Ответить" }).click();
+  } else {
+    await options.getByRole("button").first().click();
+  }
+  const hint = task.getByRole("region", { name: "Подсказка" });
+  await hint.getByRole("button", { name: "Подсказка" }).click();
+  await expect(hint.getByText(/подсказка [1-4]\/4/)).toBeVisible();
+
+  await page.goto("/path");
+  const forecast = page.getByRole("region", { name: "Прогноз ОГЭ" });
+  await expect(forecast).toBeVisible();
+  await expect(forecast.getByText("Готовность")).toBeVisible();
+  await expect(forecast.getByLabel(/Задание 25:/)).toBeVisible();
+
+  await page.goto("/assistant");
+  await page.getByLabel("Тема", { exact: true }).selectOption({ index: 1 });
+  await page.getByLabel("Подтема").selectOption({ index: 1 });
+  await page.getByRole("button", { name: "Покажи алгоритм решения по шагам" }).click();
+  await expect(page.getByRole("log", { name: "Диалог с ассистентом" }).getByText("ассистент", { exact: true })).toBeVisible();
+});
+
 // --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------
 
 test("удаление аккаунта: защитное слово и пароль, после — данных и входа нет", async ({ session: page }) => {

@@ -75,6 +75,19 @@ class OgeAnswerOut(SubmitResult):
     variant_solved: int | None = None    # сколько номеров варианта уже решено верно
 
 
+class OgeHintIn(BaseModel):
+    task_id: uuid.UUID
+    question: str | None = Field(default=None, max_length=1000)          # вопрос ученика к заданию (необязателен)
+    questions: list[str] = Field(default_factory=list, max_length=6)     # прежние вопросы в этом задании
+
+
+class OgeHintOut(BaseModel):
+    hint: str
+    level: int                           # 1–4: направление → шаг → разбор первого шага → полный разбор
+    mistakes: int
+    ai_used: bool
+
+
 class SolutionStep(BaseModel):
     id: str = Field(max_length=32)
     latex: str = Field(max_length=4000)

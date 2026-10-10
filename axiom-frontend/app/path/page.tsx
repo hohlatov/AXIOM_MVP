@@ -8,6 +8,7 @@ import { useRequireAuth } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { RhythmCard } from "@/components/RhythmCard";
+import { OgeForecastCard } from "@/components/OgeForecastCard";
 import { XpBar } from "@/components/progress";
 import { browserTimezone, Progress, Rhythm } from "@/lib/progress";
 import {
@@ -164,6 +165,8 @@ export default function PathPage() {
                 </ul>
               </section>
             )}
+
+            <OgeForecastCard />
 
             <section className="mt-8">
               <div className="flex items-baseline justify-between gap-2">

@@ -5,6 +5,7 @@ import { ErrorHint } from "@/components/ErrorHint";
 import { MathText } from "@/components/MathText";
 import { Button } from "@/components/ui";
 import { OgeTableView } from "@/components/oge/OgeContextBlock";
+import { OgeHintPanel } from "@/components/oge/OgeHintPanel";
 import { TaskVisual } from "@/components/oge/TaskVisual";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
@@ -161,6 +162,7 @@ export function OgeTaskCard({
           </div>
         </div>
       )}
+      {!result?.is_correct && <OgeHintPanel taskId={task.id} number={task.number} />}
     </article>
   );
 }

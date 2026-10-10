@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
+from app.api.v1.skills import _catalogue_index
 from app.core import ai_budget
 from app.core.ai_client import AIServiceError, get_chat_answer
 from app.core.config import settings
@@ -28,6 +29,11 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/assistant", tags=["assistant"])
 
 
+def known_subtopics() -> set[str]:
+    """Подтемы каталога навыков Валентины — их можно выбрать как тему разговора."""
+    return {sub for subs in _catalogue_index()[1].values() for sub in subs}
+
+
 @router.post("/chat", response_model=ChatResponse)
 async def chat(
     payload: ChatRequest,
@@ -40,6 +46,9 @@ async def chat(
     # сервис, а не после. 30/час — щедро для честного использования, но не даёт
     # одному токену исчерпать бюджет ИИ-провайдера скриптом.
     await rate_limit_by_key("assistant-chat", str(user.id), max_requests=30, window_seconds=3600)
+
+    if payload.subtopic_id and payload.subtopic_id not in known_subtopics():
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Неизвестная тема")
 
     if payload.session_id:
         session = await db.get(ChatSession, payload.session_id)
@@ -83,7 +92,7 @@ async def chat(
 
     student_context = await build_student_context(db, user, session.subject)
     try:
-        result = await get_chat_answer(payload.message, history, student_context)
+        result = await get_chat_answer(payload.message, history, student_context, subtopic_id=payload.subtopic_id)
     except AIServiceError as e:
         if paid:
             await ai_budget.refund("chat", user.id)
