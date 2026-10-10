@@ -75,6 +75,7 @@
 | Заголовки | CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy` (production-сборка) |
 | Лимиты (Redis) | Регистрация 40/ч на IP; вход 60/15 мин на IP и 5/15 мин на email; refresh 300/15 мин на IP; VK 60/ч на IP; чат 30/ч; запись 120/мин на ученика. Лимиты по IP рассчитаны на класс за одним школьным IP, от перебора пароля защищает лимит по email |
 | ИИ | Сервисный токен; в модель уходят слабые темы и открытые ошибки, без id, email и имени |
+| Расход ИИ | Дневной бюджет платных вызовов в Redis (`app/core/ai_budget.py`): на ученика по видам (проверка части 2, ассистент) и общий; без Redis — отказ |
 | API-документация | Закрыта по умолчанию (`DOCS_ENABLED`) |
 
 Подробно: [session-cookies.md](security/session-cookies.md), [csp.md](security/csp.md), [security-audit.md](security/security-audit.md).

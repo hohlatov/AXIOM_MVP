@@ -146,6 +146,20 @@ async def get_chat_answer(
     }
 
 
+def grading_uses_model() -> bool:
+    """Пойдёт ли проверка части 2 в платную модель (иначе — без оценки, бюджет не тратится)."""
+    return not settings.ai_service_mock and settings.oge_ai_grading_enabled
+
+
+def ungraded(task: dict, verdict: str) -> dict:
+    """Результат без оценки: ученик сверяется с образцом по критериям."""
+    return {
+        "score": None, "max_score": int((task.get("grading_focus") or {}).get("max_score", 2)), "is_preliminary": True,
+        "ai_used": False, "verdict": verdict, "strengths": [], "issues": [], "next_step": "",
+        "structural_check": {"status": "not_applicable", "findings": []},
+    }
+
+
 async def grade_extended(task: dict, work: dict) -> dict:
     """Проверка развёрнутого решения 20–25 (docs/architecture/valentina-ui-migration.md, фаза 2).
 
@@ -155,14 +169,8 @@ async def grade_extended(task: dict, work: dict) -> dict:
     детерминированная и работает без ключа LLM; балл ставит только модель."""
     max_score = int((task.get("grading_focus") or {}).get("max_score", 2))
     if settings.ai_service_mock or not settings.oge_ai_grading_enabled:
-        verdict = ("Решение сохранено. Проверка в демо-режиме: сравни с образцом по критериям." if settings.ai_service_mock
-                   else "Решение сохранено. Автопроверка пока выключена: сравни своё решение с образцом по критериям.")
-        return {
-            "score": None, "max_score": max_score, "is_preliminary": True, "ai_used": False,
-            "verdict": verdict,
-            "strengths": [], "issues": [], "next_step": "",
-            "structural_check": {"status": "not_applicable", "findings": []},
-        }
+        return ungraded(task, "Решение сохранено. Проверка в демо-режиме: сравни с образцом по критериям." if settings.ai_service_mock
+                        else "Решение сохранено. Автопроверка пока выключена: сравни своё решение с образцом по критериям.")
     payload = {"task": task, "solution": work.get("solution") or {"steps": []},
                "graph": work.get("graph"), "geometry": work.get("geometry")}
     async with httpx.AsyncClient(timeout=settings.ai_grade_timeout_seconds) as client:

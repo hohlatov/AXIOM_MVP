@@ -110,6 +110,7 @@ class OgeGradeOut(BaseModel):
     reference_solution: str | None = None   # образец — после первой проверки, для самопроверки по критериям
     xp_awarded: int = 0                  # только за полный балл; в журнал ошибок 20–25 не попадают
     variant_points: int | None = None
+    ai_checks_left: int | None = None    # сколько автопроверок осталось сегодня (None — модель не используется)
 
 
 class OgeSubmissionOut(BaseModel):

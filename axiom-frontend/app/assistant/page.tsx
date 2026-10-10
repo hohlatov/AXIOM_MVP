@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { useRequireAuth } from "@/lib/auth";
-import { apiFetch } from "@/lib/api";
+import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Notice } from "@/components/ui";
 import { MathText } from "@/components/MathText";
@@ -89,9 +89,11 @@ export default function AssistantPage() {
         // фиктивные сессии от реальных в ретроспективном анализе.
         is_mock: !res.ai_used,
       });
-    } catch {
-      setError("Не удалось получить ответ. Попробуйте ещё раз.");
-      track("AI_message_failed", { subject, error_code: "request_failed" });
+    } catch (e) {
+      // 429 и 503 — дневной лимит вопросов или бюджет ассистента: сервер объясняет сам
+      const limited = e instanceof ApiError && (e.status === 429 || e.status === 503);
+      setError(limited ? e.message : "Не удалось получить ответ. Попробуйте ещё раз.");
+      track("AI_message_failed", { subject, error_code: limited ? `http_${(e as ApiError).status}` : "request_failed" });
     } finally {
       setSending(false);
     }

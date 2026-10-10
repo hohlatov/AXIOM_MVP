@@ -77,6 +77,7 @@ export type OgeGrade = {
   reference_solution: string | null;
   xp_awarded: number;
   variant_points: number | null;
+  ai_checks_left?: number | null;         // сколько автопроверок моделью осталось сегодня
 };
 
 export type OgeSubmission = { work: OgeWork; result: OgeGrade };

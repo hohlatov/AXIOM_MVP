@@ -12,7 +12,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
+from app.core import ai_budget
 from app.core.ai_client import AIServiceError, get_chat_answer
+from app.core.config import settings
 from app.core.rate_limit import rate_limit_by_key
 from app.core.student_context import build_student_context
 from app.core.subjects import require_enabled
@@ -62,6 +64,19 @@ async def chat(
     ).all()
     history = [{"role": m.role, "content": m.content} for m in history_rows]
 
+    # Дневной бюджет платной модели (app/core/ai_budget.py) — проверяем до записи вопроса, чтобы не копить
+    # вопросы без ответов. В демо-режиме модель не вызывается и бюджет не тратится.
+    paid = not settings.ai_service_mock
+    if paid:
+        denied, _ = await ai_budget.take("chat", user.id)
+        if denied == "user":
+            raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                                detail=f"На сегодня лимит вопросов ассистенту исчерпан ({ai_budget.user_limit('chat')}). "
+                                       "Завтра он обновится.")
+        if denied:
+            raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                                detail="Ассистент на сегодня недоступен. Попробуй завтра.")
+
     user_msg = ChatMessage(session_id=session.id, role="user", content=payload.message)
     db.add(user_msg)
     await db.commit()
@@ -70,11 +85,15 @@ async def chat(
     try:
         result = await get_chat_answer(payload.message, history, student_context)
     except AIServiceError as e:
+        if paid:
+            await ai_budget.refund("chat", user.id)
         # Подробности (адрес внутреннего сервиса, текст ошибки) — в лог, не ученику.
         logger.error("AI service error: %s", e)
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                             detail="Ассистент временно недоступен. Попробуйте чуть позже.")
 
+    if paid and not result["ai_used"]:   # сервис ответил без модели — денег это не стоило
+        await ai_budget.refund("chat", user.id)
     assistant_msg = ChatMessage(session_id=session.id, role="assistant", content=result["answer"],
                                 sources=result["sources"] or None, visual_spec=result["visual_spec"])
     db.add(assistant_msg)

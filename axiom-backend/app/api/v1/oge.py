@@ -19,7 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.auth import get_current_user
 from app.api.v1.progress import xp_total
 from app.api.v1.trainer import record_answer
-from app.core import ai_client
+from app.core import ai_budget, ai_client
 from app.core import progress as rules
 from app.core.config import settings
 from app.core.write_limit import user_write_limit
@@ -233,6 +233,15 @@ async def answer(payload: OgeAnswerIn, user: User = Depends(get_current_user), d
 
 # --- Часть 2: развёрнутое решение ------------------------------------------------------------------------------------
 
+# Почему проверка прошла без модели, если бюджет на сегодня не дал вызвать её (app/core/ai_budget.py).
+BUDGET_VERDICTS = {
+    "user": "Решение сохранено. Сегодня ты уже проверил {limit} решений — это дневной лимит автопроверки. "
+            "Сравни своё решение с образцом по критериям, завтра проверка снова заработает.",
+    "global": "Решение сохранено. Автопроверка на сегодня закончилась. Сравни своё решение с образцом по критериям, "
+              "завтра проверка снова заработает.",
+    "unavailable": "Решение сохранено. Автопроверка сейчас недоступна. Сравни своё решение с образцом по критериям.",
+}
+
 def _grading_task(task: TrainerTask) -> dict:
     """Задание для проверки в сервисе Валентины: публичная часть + закрытые эталоны (в её формате банка)."""
     return {**(task.grading or {}), "task_number": task.oge_number, "condition": task.question, "topic": task.topic,
@@ -270,19 +279,34 @@ async def grade(payload: OgeGradeIn, user: User = Depends(get_current_user), db:
                 or session.plan["tasks"].get(str(task.oge_number)) != str(task.id)):
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание не из текущего варианта")
 
-    try:
-        result = await ai_client.grade_extended(_grading_task(task), {"solution": {"steps": work["steps"]},
-                                                                      "graph": work["graph"], "geometry": work["geometry"]})
-    except ai_client.AIGradeRejected as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e)) from e
-    except ai_client.AIServiceError:
-        logger.warning("grade: AI service unavailable")
-        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                            detail="Проверка сейчас недоступна. Решение не потеряно — попробуй через минуту.")
+    grading_task = _grading_task(task)
+    paid = ai_client.grading_uses_model()
+    denied, used = await ai_budget.take("oge_grade", user.id) if paid else (None, 0)
+    if denied:
+        result = ai_client.ungraded(grading_task, BUDGET_VERDICTS[denied].format(limit=ai_budget.user_limit("oge_grade")))
+    else:
+        try:
+            result = await ai_client.grade_extended(grading_task, {"solution": {"steps": work["steps"]},
+                                                                   "graph": work["graph"], "geometry": work["geometry"]})
+        except ai_client.AIGradeRejected as e:
+            if paid:
+                await ai_budget.refund("oge_grade", user.id)
+            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e)) from e
+        except ai_client.AIServiceError:
+            if paid:
+                await ai_budget.refund("oge_grade", user.id)
+            logger.warning("grade: AI service unavailable")
+            raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                                detail="Проверка сейчас недоступна. Решение не потеряно — попробуй через минуту.")
+        if paid and not result.get("ai_used"):   # сервис ответил без модели — денег это не стоило
+            await ai_budget.refund("oge_grade", user.id)
+            used -= 1
     out = _grade_out(result, task)
+    if paid and denied != "unavailable":
+        out.ai_checks_left = max(0, ai_budget.user_limit("oge_grade") - used)
 
     db.add(OgeSubmission(user_id=user.id, task_id=task.id, session_id=session.id if session else None, work=work,
-                         result=out.model_dump(mode="json"), score=out.score, max_score=out.max_score, ai_used=out.ai_used))
+                         result=out.model_dump(mode="json", exclude={"ai_checks_left"}), score=out.score, max_score=out.max_score, ai_used=out.ai_used))
     if out.score is not None:
         # Оценённое решение — попытка для карты навыков. XP — только за полный балл; в журнал ошибок 20–25 не пишем:
         # его «аналог» решается коротким ответом, а здесь нужен развёрнутый — разбор идёт по образцу и критериям.

@@ -394,3 +394,42 @@ async def test_ai_grading_switched_off_never_calls_the_ai_service(client, monkey
     out = (await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str(t.id), "work": WORK})).json()
     assert out["score"] is None and out["ai_used"] is False and "выключена" in out["verdict"]
     assert out["reference_solution"] == t.grading["reference_solution"]
+
+
+async def test_part2_daily_budget_stops_paid_grading(client, monkeypatch):
+    """Дневной лимит автопроверок: после него — без оценки и без вызова модели; остаток виден ученику."""
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    monkeypatch.setattr(settings, "oge_ai_grading_enabled", True)
+    monkeypatch.setattr(settings, "ai_daily_limit_oge_grade_per_user", 2)
+    calls = []
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(1, calls))
+    headers = await login(client)
+    body = {"task_id": str((await oge_task(20)).id), "work": WORK}
+
+    first = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
+    assert first["score"] == 1 and first["ai_checks_left"] == 1
+    second = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
+    assert second["ai_checks_left"] == 0
+    third = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
+    assert third["score"] is None and "дневной лимит" in third["verdict"] and third["ai_checks_left"] == 0
+    assert third["reference_solution"] and len(calls) == 2
+
+    saved = (await client.get(f"/api/v1/oge/tasks/{body['task_id']}/submission", headers=headers)).json()
+    assert saved["result"]["ai_checks_left"] is None             # остаток не хранится: к утру он устарел бы
+
+
+async def test_part2_failed_grading_returns_the_ticket(client, monkeypatch):
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    monkeypatch.setattr(settings, "oge_ai_grading_enabled", True)
+    monkeypatch.setattr(settings, "ai_daily_limit_oge_grade_per_user", 1)
+
+    async def down(task, work):
+        raise ai_client.AIServiceError("down")
+
+    headers = await login(client)
+    body = {"task_id": str((await oge_task(21)).id), "work": WORK}
+    monkeypatch.setattr(ai_client, "grade_extended", down)
+    assert (await client.post("/api/v1/oge/grade", headers=headers, json=body)).status_code == 503
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(2))
+    ok = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
+    assert ok["score"] == 2 and ok["ai_checks_left"] == 0         # единственный билет не сгорел на ошибке

@@ -62,6 +62,11 @@ class Settings(BaseSettings):
     # Проверка части 2 ОГЭ моделью тратит деньги с ключа (≈ 1 вызов LLM на каждое «Проверить»). Пока выключена:
     # решение сохраняется, ученик сверяется с образцом по критериям; в сервис ИИ запрос не уходит вовсе.
     oge_ai_grading_enabled: bool = False
+    # Дневной бюджет платных вызовов модели (app/core/ai_budget.py), сутки по Москве. Общий лимит — потолок расхода
+    # на всё приложение; лимиты на ученика не дают одному аккаунту съесть общий.
+    ai_daily_limit_global: int = 1000
+    ai_daily_limit_oge_grade_per_user: int = 20
+    ai_daily_limit_chat_per_user: int = 40
     ai_service_token: str = ""  # X-Service-Token; должен совпадать с AXIOM_SERVICE_TOKEN у axiom-ai
     ai_service_mock: bool = True  # true = не ходит по сети, отдаёт тестовые данные (см. app/core/ai_client.py)
 

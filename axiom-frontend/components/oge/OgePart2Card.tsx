@@ -143,6 +143,9 @@ function GradeResult({ result }: { result: OgeGrade }) {
       {graded && (
         <p className="text-xs text-muted">Оценка предварительная: её ставит ИИ по критериям ОГЭ, она может ошибаться.</p>
       )}
+      {result.ai_checks_left != null && (
+        <p className="text-xs text-muted">Автопроверок на сегодня осталось: <span className="font-mono">{result.ai_checks_left}</span></p>
+      )}
     </section>
   );
 }
