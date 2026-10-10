@@ -268,6 +268,53 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "expression"
+        },
+        {
+          "id": "A-5.2.1-06",
+          "difficulty": 2,
+          "skill_id": "5.2.1.s1",
+          "skill": "определять k и b",
+          "statement": "На рисунке изображены прямые I и II — графики функций $y=2x-1$ и $y=2x+3$. Какой коэффициент изменился и как это отразилось на положении графика?",
+          "answer": "Изменился свободный член $b$: прямая II получена сдвигом прямой I на 4 единицы вверх; угловой коэффициент $k=2$ не изменился.",
+          "solution": "В формулах одинаковый коэффициент при $x$, поэтому прямые параллельны. Свободный член изменился с $-1$ до $3$, значит весь график поднялся на $3-(-1)=4$ единицы.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [-5, 5],
+            "y_range": [-6, 6],
+            "grid": true,
+            "elements": [
+              {"kind": "function", "expr": "2*x-1", "label": "I"},
+              {"kind": "function", "expr": "2*x+3", "label": "II"}
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-5.2.1-07",
+          "difficulty": 3,
+          "skill_id": "5.2.1.s1",
+          "skill": "определять k и b",
+          "statement": "На рисунке прямые I, II и III проходят через точку $(0;1)$. Какая прямая соответствует функции $y=-2x+1$? Объясните выбор через коэффициенты $k$ и $b$.",
+          "answer": "Прямая III.",
+          "solution": "$b=1$, поэтому график пересекает ось $Oy$ в точке $(0;1)$. Так как $k=-2<0$, функция убывает; среди трёх графиков это прямая III.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [-5, 5],
+            "y_range": [-6, 6],
+            "grid": true,
+            "elements": [
+              {"kind": "function", "expr": "0.5*x+1", "label": "I"},
+              {"kind": "function", "expr": "2*x+1", "label": "II"},
+              {"kind": "function", "expr": "-2*x+1", "label": "III"}
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         }
       ],
       "assessment_pool": [

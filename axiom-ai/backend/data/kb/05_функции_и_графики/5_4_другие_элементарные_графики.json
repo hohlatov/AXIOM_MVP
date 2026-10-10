@@ -209,6 +209,29 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "expression"
+        },
+        {
+          "id": "A-5.4.1-06",
+          "difficulty": 2,
+          "skill_id": "5.4.1.s2",
+          "skill": "определять знак k",
+          "statement": "На рисунке изображены гиперболы I и II — графики $y=\\dfrac{4}{x}$ и $y=\\dfrac{-4}{x}$. Сопоставьте графики и формулы. Объясните, как знак коэффициента $k$ определяет расположение ветвей.",
+          "answer": "I: $y=\\dfrac{4}{x}$; II: $y=\\dfrac{-4}{x}$.",
+          "solution": "При $k>0$ ветви гиперболы находятся в I и III четвертях, а при $k<0$ — во II и IV четвертях.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [-6, 6],
+            "y_range": [-6, 6],
+            "grid": true,
+            "elements": [
+              {"kind": "function", "expr": "4/x", "label": "I"},
+              {"kind": "function", "expr": "-4/x", "label": "II"}
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         }
       ],
       "assessment_pool": [

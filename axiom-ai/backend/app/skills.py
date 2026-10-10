@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import ast
 import json
 import logging
 import math
 import os
 import re
 import unicodedata
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +22,7 @@ logger = logging.getLogger(__name__)
 class SkillsService:
     def __init__(self, kb_dir: Path):
         self.kb_dir = kb_dir
+        # Модель и провайдер — через единый адаптер llm.py (AXIOM_LLM_MODEL, OPENAI_BASE_URL), как во всём сервисе.
         self.default_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
         self.mock = os.getenv("AXIOM_MOCK_LLM") == "1"
         self.pedagogy = PedagogyRAG(Path(__file__).resolve().parents[1] / "data" / "rag")
@@ -34,7 +37,7 @@ class SkillsService:
 
     def _load_topics(self) -> list[dict[str, Any]]:
         manifest = json.loads((self.kb_dir / "manifest.json").read_text(encoding="utf-8"))
-        available = {unicodedata.normalize("NFC", p.relative_to(self.kb_dir).as_posix()): p for p in self.kb_dir.rglob("*.json")}
+        available = {unicodedata.normalize("NFC", p.relative_to(self.kb_dir).as_posix()): p for p in self.kb_dir.rglob("*.json")}  # as_posix: на Windows str() даёт обратные слеши
         topics = []
         for relative in manifest["topic_files"]:
             path = available[unicodedata.normalize("NFC", relative)]
@@ -63,6 +66,36 @@ class SkillsService:
 
     @staticmethod
     def _oge_task_number(subtopic_id: str) -> int | None:
+        # Part 1 is mapped by the actual skill tested in the OGE item, not by
+        # a broad textbook section. One topic may therefore feed several items.
+        if subtopic_id in {"1.1.3", "1.1.4", "1.1.5"}:
+            return 7
+        if subtopic_id.startswith(("1.5.", "1.6.", "2.")):
+            return 8
+        if subtopic_id.startswith("1."):
+            return 6
+        if subtopic_id.startswith("3."):
+            return 9
+        if subtopic_id.startswith("4."):
+            return 13
+        if subtopic_id.startswith("5."):
+            return 11
+        if subtopic_id.startswith("6."):
+            return 12
+        if subtopic_id.startswith("7."):
+            return 21
+        if subtopic_id.startswith("9.3."):
+            return 10
+        if subtopic_id.startswith("9."):
+            return 14
+        if subtopic_id.startswith("10.4."):
+            return 16
+        if subtopic_id.startswith("10.3."):
+            return 17
+        if subtopic_id.startswith("10.5."):
+            return 18
+        if subtopic_id.startswith("10."):
+            return 15
         if subtopic_id.startswith("11."):
             return 20
         if subtopic_id.startswith("12."):
@@ -78,9 +111,15 @@ class SkillsService:
         return None
 
     @staticmethod
-    def _workspace_type(subtopic_id: str, graph_spec: dict[str, Any] | None = None) -> str:
+    def _workspace_type(
+        subtopic_id: str,
+        graph_spec: dict[str, Any] | None = None,
+        statement: str = "",
+    ) -> str:
         """Choose the student's workspace independently from an OGE task number."""
         section = subtopic_id.split(".", 1)[0]
+        if section == "5" and re.search(r"\bпостро(?:й|йте|ить|ение)\w*\b", statement, re.IGNORECASE):
+            return "graph"
         if section in {"13", "17", "19"} and (section == "13" or (graph_spec or {}).get("type") == "cartesian"):
             return "graph"
         if section in {"14", "20"}:
@@ -108,6 +147,41 @@ class SkillsService:
                     seen.add(marker)
                 if len(selected) == 4:
                     return selected
+        return selected
+
+    @classmethod
+    def _select_bank_task(
+        cls,
+        sub: dict[str, Any],
+        skill_id: str,
+        difficulty: int,
+        previous_statements: list[str],
+        generation_index: int,
+    ) -> dict[str, Any] | None:
+        """Select a vetted card from the bank; never invent mathematical content."""
+        raw_tasks = [*(sub.get("assessment_pool") or []), *(sub.get("examples") or [])]
+        valid: list[dict[str, Any]] = []
+        for raw in raw_tasks:
+            task = cls._normalize_generated_result(raw)
+            status = str(task.get("status") or sub.get("content_status") or "")
+            if status == "placeholder" or task.get("skill_id") != skill_id:
+                continue
+            if not cls._valid_generated_task(task) or cls._task_quality_issue(task):
+                continue
+            valid.append(task)
+        if not valid:
+            return None
+
+        # Exact level first; if the bank has a gap, use the nearest authored level
+        # for the same skill instead of asking an LLM to create a new task.
+        valid.sort(key=lambda task: (abs(int(task.get("difficulty", difficulty)) - difficulty), int(task.get("difficulty", difficulty))))
+        best_distance = abs(int(valid[0].get("difficulty", difficulty)) - difficulty)
+        candidates = [task for task in valid if abs(int(task.get("difficulty", difficulty)) - difficulty) == best_distance]
+        fresh = [task for task in candidates if str(task.get("statement", "")).strip() not in previous_statements]
+        candidates = fresh or candidates
+        selected = dict(candidates[generation_index % len(candidates)])
+        selected["source"] = "bank"
+        selected["bank_task_id"] = selected.get("id")
         return selected
 
     @staticmethod
@@ -170,7 +244,7 @@ class SkillsService:
                 shared = set(first["on"]) & set(second["on"])
                 if len(shared) == 1:
                     middle = shared.pop()
-                    ends = list((set(first["on"]) | set(second["on"])) - {middle})
+                    ends = sorted((set(first["on"]) | set(second["on"])) - {middle})  # sorted: порядок множества зависит от PYTHONHASHSEED
                     if len(ends) == 2:
                         relations.append({"kind": "midpoint", "point": middle, "from": ends[0], "to": ends[1]})
 
@@ -350,7 +424,194 @@ class SkillsService:
             r"_{2,}|…|\.\.\.|□|\[\s*\]|\(\s*\)", statement
         ):
             return "Условие требует заполнить пропуски, но ни одного обозначенного пропуска в нём нет."
+        if re.search(r"сколько\s+равновозможн\w*\s+исход", statement, re.IGNORECASE):
+            return (
+                "Фраза «сколько равновозможных исходов» неоднозначна без явного описания элементарного исхода. "
+                "Нужно спросить конкретную вероятность или точно определить пространство исходов."
+            )
+        if re.search(r"(?:урн|мешк|коробк)\w*", statement, re.IGNORECASE) and re.search(
+            r"(?:выбира|вынима|достава)\w*\s+\d+", statement, re.IGNORECASE
+        ) and not re.search(r"(?:без\s+возвращения|с\s+возвращением|одновременно)", statement, re.IGNORECASE):
+            return "В вероятностной задаче не указан способ выбора: с возвращением, без возвращения или одновременно."
+        solved = SkillsService._solve_simple_linear_equation(statement)
+        if solved is not None and not SkillsService._answer_matches_value(result.get("answer"), solved):
+            return (
+                "Эталонный ответ не совпадает с результатом линейного уравнения: "
+                f"правильное значение x = {SkillsService._fraction_text(solved)}."
+            )
+        evaluated = SkillsService._evaluate_substitution_task(statement)
+        if evaluated is not None and not SkillsService._answer_matches_value(result.get("answer"), evaluated):
+            return (
+                "Эталонный ответ не совпадает с точным значением выражения: "
+                f"правильный результат {SkillsService._fraction_text(evaluated)}."
+            )
         return ""
+
+    @staticmethod
+    def _linear_expression(value: str) -> tuple[Fraction, Fraction] | None:
+        """Parse a safe affine expression and return coefficients (a, b) for ax+b."""
+        value = value.replace(r"\left", "").replace(r"\right", "")
+        value = value.replace(r"\cdot", "*").replace("·", "*").replace("−", "-")
+        value = value.replace("{", "(").replace("}", ")").replace("^", "**")
+        value = re.sub(r"(?<=\d),(?=\d)", ".", value)
+        value = re.sub(r"(?<=[\d)x])(?=[x(])", "*", value, flags=re.IGNORECASE)
+        value = re.sub(r"(?<=x)(?=\d|\()", "*", value, flags=re.IGNORECASE)
+        if re.search(r"[^0-9xX+\-*/().\s]", value):
+            return None
+        try:
+            tree = ast.parse(value, mode="eval")
+        except (SyntaxError, ValueError):
+            return None
+
+        def walk(node: ast.AST) -> tuple[Fraction, Fraction]:
+            if isinstance(node, ast.Expression):
+                return walk(node.body)
+            if isinstance(node, ast.Name) and node.id.lower() == "x":
+                return Fraction(1), Fraction(0)
+            if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+                return Fraction(0), Fraction(str(node.value))
+            if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+                a, b = walk(node.operand)
+                return (a, b) if isinstance(node.op, ast.UAdd) else (-a, -b)
+            if isinstance(node, ast.BinOp):
+                left = walk(node.left)
+                right = walk(node.right)
+                if isinstance(node.op, ast.Add):
+                    return left[0] + right[0], left[1] + right[1]
+                if isinstance(node.op, ast.Sub):
+                    return left[0] - right[0], left[1] - right[1]
+                if isinstance(node.op, ast.Mult):
+                    if left[0] and right[0]:
+                        raise ValueError("non-linear")
+                    if left[0]:
+                        return left[0] * right[1], left[1] * right[1]
+                    if right[0]:
+                        return right[0] * left[1], right[1] * left[1]
+                    return Fraction(0), left[1] * right[1]
+                if isinstance(node.op, ast.Div):
+                    if right[0] or right[1] == 0:
+                        raise ValueError("variable or zero divisor")
+                    return left[0] / right[1], left[1] / right[1]
+            raise ValueError("unsupported expression")
+
+        try:
+            return walk(tree)
+        except (ValueError, ZeroDivisionError):
+            return None
+
+    @classmethod
+    def _solve_simple_linear_equation(cls, statement: str) -> Fraction | None:
+        """Deterministically solve an explicit one-variable linear equation in a task."""
+        candidates = re.findall(r"\$([^$\n]*=[^$\n]*)\$", str(statement or ""))
+        if not candidates:
+            candidates = re.findall(r"(?<![<>])([\dXx()\s+\-*/·]+=[\dXx()\s+\-*/·]+)", str(statement or ""))
+        for candidate in candidates:
+            if candidate.count("=") != 1 or not re.search(r"\bx\b|\d\s*x|x\s*\(", candidate, re.IGNORECASE):
+                continue
+            left_text, right_text = candidate.split("=", 1)
+            left = cls._linear_expression(left_text)
+            right = cls._linear_expression(right_text)
+            if left is None or right is None:
+                continue
+            coefficient = left[0] - right[0]
+            if coefficient:
+                return (right[1] - left[1]) / coefficient
+        return None
+
+    @staticmethod
+    def _fraction_text(value: Fraction) -> str:
+        return str(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
+
+    @classmethod
+    def _answer_matches_value(cls, answer: Any, expected: Fraction) -> bool:
+        value = str(answer or "").strip().replace("−", "-").replace(",", ".")
+        value = value.replace("$", "").replace(r"\(", "").replace(r"\)", "")
+        value = re.sub(r"^\s*x\s*=\s*", "", value, flags=re.IGNORECASE).strip(" .;\n\t")
+        latex_fraction = re.fullmatch(r"\\frac\s*\{\s*(-?\d+)\s*}\s*\{\s*(\d+)\s*}", value)
+        if latex_fraction:
+            value = f"{latex_fraction.group(1)}/{latex_fraction.group(2)}"
+        candidates = [value]
+        final_value = re.search(
+            r"(?:=|ответ\s*[:—-]?)\s*(?:[a-z]\s*=\s*)?(-?\d+(?:\.\d+)?(?:/\d+)?)\s*[.;]?\s*$",
+            value,
+            re.IGNORECASE,
+        )
+        if final_value:
+            candidates.append(final_value.group(1))
+        for candidate in candidates:
+            try:
+                if Fraction(candidate) == expected:
+                    return True
+            except (ValueError, ZeroDivisionError):
+                continue
+        return False
+
+    @staticmethod
+    def _numeric_expression(value: str, variables: dict[str, Fraction]) -> Fraction | None:
+        """Evaluate a small arithmetic expression without eval or model inference."""
+        value = value.replace(r"\left", "").replace(r"\right", "")
+        value = value.replace(r"\cdot", "*").replace("·", "*").replace("−", "-")
+        value = value.replace("{", "(").replace("}", ")").replace("^", "**")
+        value = re.sub(r"(?<=\d),(?=\d)", ".", value)
+        names = "".join(re.escape(name) for name in variables)
+        value = re.sub(rf"(?<=[\d){names}])(?=[{names}(])", "*", value, flags=re.IGNORECASE)
+        value = re.sub(rf"(?<=[{names}])(?=\d|\()", "*", value, flags=re.IGNORECASE)
+        if re.search(rf"[^0-9{names}+\-*/().\s]", value, re.IGNORECASE):
+            return None
+        try:
+            tree = ast.parse(value, mode="eval")
+        except (SyntaxError, ValueError):
+            return None
+
+        def walk(node: ast.AST) -> Fraction:
+            if isinstance(node, ast.Expression):
+                return walk(node.body)
+            if isinstance(node, ast.Name) and node.id.lower() in variables:
+                return variables[node.id.lower()]
+            if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+                return Fraction(str(node.value))
+            if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+                result = walk(node.operand)
+                return result if isinstance(node.op, ast.UAdd) else -result
+            if isinstance(node, ast.BinOp):
+                left, right = walk(node.left), walk(node.right)
+                if isinstance(node.op, ast.Add):
+                    return left + right
+                if isinstance(node.op, ast.Sub):
+                    return left - right
+                if isinstance(node.op, ast.Mult):
+                    return left * right
+                if isinstance(node.op, ast.Div):
+                    return left / right
+                if isinstance(node.op, ast.Pow) and right.denominator == 1 and abs(right) <= 10:
+                    return left ** right.numerator
+            raise ValueError("unsupported arithmetic expression")
+
+        try:
+            return walk(tree)
+        except (ValueError, ZeroDivisionError, OverflowError):
+            return None
+
+    @classmethod
+    def _evaluate_substitution_task(cls, statement: str) -> Fraction | None:
+        """Find `expression при x=..., y=...` tasks and calculate their exact value."""
+        text = str(statement or "")
+        variables = {
+            name.lower(): Fraction(raw.replace("−", "-").replace(",", "."))
+            for name, raw in re.findall(
+                r"\b([a-zA-Z])\s*=\s*([−-]?\d+(?:[.,]\d+)?)",
+                text,
+            )
+        }
+        if not variables or not re.search(r"найд\w*\s+значен\w*\s+выражен", text, re.IGNORECASE):
+            return None
+        for candidate in re.findall(r"\$([^$\n]+)\$", text):
+            if "=" in candidate or not any(re.search(rf"\b{name}\b", candidate, re.IGNORECASE) for name in variables):
+                continue
+            result = cls._numeric_expression(candidate, variables)
+            if result is not None:
+                return result
+        return None
 
     @staticmethod
     def _is_error_analysis_task(statement: str) -> bool:
@@ -405,10 +666,28 @@ class SkillsService:
         if declared is True:
             return True
         return bool(re.search(
-            r"\b(обоснуй\w*|объясни\w*|докажи\w*|исправь\w*\s+ошиб\w*|найди\w*\s+(?:и\s+)?исправь\w*|покажи\w*,?\s+что)\b",
+            r"\b(обоснуй\w*|объясни\w*|докажи\w*|исправь\w*\s+ошиб\w*|найди\w*\s+(?:и\s+)?исправь\w*|покажи\w*,?\s+что|укажи\w*\s+одз)\b",
             statement,
             re.IGNORECASE,
         ))
+
+    @staticmethod
+    def _requests_domain_restrictions(statement: str) -> bool:
+        return bool(re.search(r"\b(?:одз|област\w*\s+допустим\w*\s+значен\w*)\b", str(statement or ""), re.IGNORECASE))
+
+    @staticmethod
+    def _contains_domain_restrictions(student_text: str) -> bool:
+        """Recognise an actually written restriction; never let the LLM invent one."""
+        text = (
+            str(student_text or "").lower().replace("−", "-")
+            .replace("\\neq", "≠").replace("\\ne", "≠").replace("\\pm", "±")
+        )
+        return bool(
+            re.search(r"\bодз\b", text, re.IGNORECASE)
+            or re.search(r"[a-zа-я]\s*(?:≠|!=|не\s+рав\w*)\s*[-+±]?\s*\d", text, re.IGNORECASE)
+            or re.search(r"[a-zа-я]\s*\^?\s*\d*\s*[-+]\s*\d+\s*(?:≠|!=)\s*0", text, re.IGNORECASE)
+            or re.search(r"[a-zа-я]\s*(?:∈|\\in)\s*", text, re.IGNORECASE)
+        )
 
     @staticmethod
     def _statement_structure(statement: str) -> str:
@@ -499,8 +778,16 @@ class SkillsService:
     def generate(self, subtopic_id: str, skill_id: str, difficulty: int, previous_statements: list[str] | None = None, generation_index: int = 0, lesson_phase: str = "practice", secondary_topic: str | None = None) -> dict[str, Any]:
         topic, sub, skill = self._find(subtopic_id, skill_id)
         previous_statements = [str(item).strip() for item in (previous_statements or []) if str(item).strip()][-6:]
-        if self.mock:
+        bank_result = self._select_bank_task(sub, skill_id, difficulty, previous_statements, generation_index)
+        if bank_result is not None:
+            result = bank_result
+        elif self.mock:
             result = {"statement": "Решите уравнение $x^2-9x=0$.", "answer": "$0; 9$", "solution": "$x(x-9)=0$.", "answer_type": "number_set", "requires_solution": False}
+        elif os.getenv("AXIOM_ALLOW_FREE_GENERATION") != "1":
+            raise ValueError(
+                "Для выбранного навыка пока нет проверенной карточки в банке. "
+                "Свободная генерация отключена, чтобы не показывать ученику непроверенное задание."
+            )
         else:
             examples = self._select_examples(sub, skill_id, difficulty)
             profile = self._profiles.get(skill_id, {}).get("levels", {}).get(str(difficulty), {})
@@ -536,6 +823,7 @@ class SkillsService:
                     "diversity_requirement": "Сохрани точный проверяемый навык, но измени форму деятельности согласно required_variation_mode. Нельзя вводить математическое понятие или операцию из соседнего навыка ради разнообразия. Простая замена чисел, имён точек или бытового сюжета запрещена.",
                     "classification_rule": classification_rule,
                     "lesson_rule": lesson_rule,
+                    "wording_rule": "Формулируй один однозначный вопрос без лишнего промежуточного вопроса. Для выбора нескольких предметов из урны, мешка или коробки обязательно укажи «без возвращения», «с возвращением» или «одновременно». Запрещена фраза «сколько равновозможных исходов»: вместо неё спроси конкретную вероятность либо явно определи, что считается одним элементарным исходом, и спроси число элементарных исходов.",
                     "alignment_check": "Перед ответом сформулируй для себя, какое единственное действие ученика проверяется. Оно должно дословно соответствовать полю skill. Если задача в основном проверяет соседнее умение из constraints или examples, перепиши её.",
                     "error_analysis_rule": "Если required_variation_mode требует найти и исправить ошибку, помести в исходное рассуждение ровно одну реальную содержательную ошибку. Сначала самостоятельно проверь, что хотя бы одно утверждение объективно ложно. В solution явно процитируй ошибочный шаг и запиши верное исправление. Запрещено просить найти ошибку в полностью правильном рассуждении.",
                     "graph_spec_schema": "Если для условия нужен рисунок, обязательно верни requires_graph=true и graph_spec в том же формате, что в образцах: cartesian, figure или number_line. Не дублируй одну и ту же линию функции. Геометрические углы записывай в LaTeX, например $60^\\circ$. Для figure обязательно добавь relations для всех зависимых точек: midpoint {point,from,to}, point_on_segment {point,from,to,t}, point_on_circle {point,center,radius}, intersection {point,lines:[[A,B],[C,D]]}. Перед ответом проверь, что каждая упомянутая в условии точка действительно находится на нужной стороне/окружности, а все нужные отрезки соединены.",
@@ -635,7 +923,7 @@ class SkillsService:
         if subtopic_id.startswith("20."):
             result["requires_graph"] = False
             result["graph_spec"] = None
-        result.update({"id": os.urandom(8).hex(), "skill": skill["title"], "difficulty": difficulty, "subtopic_id": subtopic_id, "skill_id": skill_id, "oge_task_number": self._oge_task_number(subtopic_id), "workspace_type": self._workspace_type(subtopic_id, result.get("graph_spec"))})
+        result.update({"id": os.urandom(8).hex(), "skill": skill["title"], "difficulty": int(result.get("difficulty", difficulty)), "subtopic_id": subtopic_id, "skill_id": skill_id, "oge_task_number": self._oge_task_number(subtopic_id), "workspace_type": self._workspace_type(subtopic_id, result.get("graph_spec"), result["statement"])})
         self._generated[result["id"]] = result
         return {k: v for k, v in result.items() if k not in {"answer", "solution"}}
 
@@ -643,6 +931,10 @@ class SkillsService:
         task = self._generated.get(task_id)
         if not task:
             raise KeyError("Задание не найдено. Возможно, сервер был перезапущен — сгенерируйте новое.")
+        return self.check_task(task, student_answer, student_solution)
+
+    def check_task(self, task: dict[str, Any], student_answer: str, student_solution: str) -> dict[str, Any]:
+        """Та же проверка, но задание приходит целиком (AXIOM хранит банк у себя и id этого процесса не знает)."""
         if self.mock:
             correct = "0" in student_answer and "9" in student_answer
             return {"correct": correct, "assessment": "correct" if correct else "incorrect", "verdict": "Верно." if correct else "Пока неверно.", "errors": [] if correct else ["Проверьте, не потерян ли один из корней."], "explanation": "Вынесите $x$ за скобки и приравняйте каждый множитель к нулю.", "next_step": "Переходите дальше." if correct else "Запишите разложение на множители."}
@@ -650,14 +942,25 @@ class SkillsService:
             f"{task.get('skill', '')}. {task.get('statement', '')}. "
             f"Проверить ответ и решение ученика, диагностировать ошибку и объяснить следующий шаг."
         )
+        student_workspace: dict[str, Any] | None = None
+        if task.get("workspace_type") == "graph":
+            try:
+                parsed_workspace = json.loads(student_solution)
+                if isinstance(parsed_workspace, dict):
+                    student_workspace = parsed_workspace
+            except (TypeError, json.JSONDecodeError):
+                student_workspace = None
         grading_context = {
             "statement": task.get("statement"), "reference_answer": task.get("answer"), "reference_solution": task.get("solution"),
             "answer_type": task.get("answer_type"), "student_answer": student_answer, "student_solution": student_solution,
+            "reference_graph_spec": task.get("graph_spec") if task.get("workspace_type") == "graph" else None,
+            "student_graph_workspace": student_workspace,
             "pedagogical_context": pedagogy,
             "pedagogy_rule": "Используй контекст для способа объяснения и проверки, но математический эталон имеет приоритет.",
             "speaker_rule": "Слова «ученик утверждает» внутри statement могут описывать вымышленного персонажа задачи. student_answer и student_solution — это ответ реального пользователя, который может правильно опровергать персонажа. Никогда не приписывай пользователю ошибочное утверждение персонажа.",
             "assessment_rule": "assessment=correct только если ответ и требуемое обоснование верны; assessment=partial, если итоговый ответ верен, но обязательное обоснование отсутствует или существенно неполно; assessment=incorrect, если итог неверен. correct=true только при assessment=correct.",
             "justification_rule": "Оценивай наличие и достаточность обоснования по математическому смыслу всего student_solution, а не по ключевым словам, длине текста или пунктуации. Краткое определение, верный признак, вычисление или логическая связь могут быть достаточным обоснованием. Наличие слов «так как» само по себе ничего не доказывает.",
+            "graph_rule": "Если переданы reference_graph_spec и student_graph_workspace, проверь математические параметры построенных учеником кривых и точек. Эталонный график служит только для проверки и не должен упоминаться как заранее показанный ученику.",
             "natural_numbers_rule": "Положительные целые числа 1, 2, 3, ... являются натуральными. Если натуральное число не удовлетворяет дополнительному условию отбора (например, не кратно заданному числу), пиши «не удовлетворяет условию», а не «не является натуральным».",
             "output": {"correct": "boolean", "assessment": "correct|partial|incorrect", "verdict": "краткий итог", "errors": ["конкретные ошибки"], "explanation": "понятное объяснение", "next_step": "что исправить или изучать дальше"},
         }
@@ -671,6 +974,37 @@ class SkillsService:
             assessment = "correct" if reviewed.get("correct") is True else "incorrect"
         reviewed["assessment"] = assessment
         reviewed["correct"] = assessment == "correct"
+
+        # The language model is not allowed to contradict an equation that can be
+        # checked exactly. This also protects already generated tasks whose saved
+        # reference answer was inconsistent with their own statement.
+        statement = str(task.get("statement", ""))
+        solved_linear = self._solve_simple_linear_equation(statement)
+        evaluated_expression = self._evaluate_substitution_task(statement)
+        exact_result = solved_linear if solved_linear is not None else evaluated_expression
+        submitted_value = student_answer.strip()
+        if not submitted_value and not task.get("requires_solution") and len(student_solution.strip()) <= 80:
+            submitted_value = student_solution.strip()
+        if (
+            exact_result is not None
+            and not task.get("requires_solution")
+            and self._answer_matches_value(submitted_value, exact_result)
+        ):
+            expected_text = self._fraction_text(exact_result)
+            explanation = (
+                f"Проверка линейного уравнения даёт $x={expected_text}$, поэтому ваш ответ совпадает с решением."
+                if solved_linear is not None
+                else f"Точное вычисление выражения после подстановки даёт ${expected_text}$, поэтому ваш ответ верен."
+            )
+            reviewed = {
+                "correct": True,
+                "assessment": "correct",
+                "verdict": "Ответ верный.",
+                "errors": [],
+                "explanation": explanation,
+                "next_step": "Переходите к следующему заданию.",
+            }
+            assessment = "correct"
         if task.get("requires_solution") and assessment == "correct" and not student_solution.strip():
             assessment = "partial"
             reviewed["assessment"] = "partial"
@@ -694,4 +1028,18 @@ class SkillsService:
                     assessment = "correct" if reviewed.get("correct") is True else "incorrect"
                 reviewed["assessment"] = assessment
                 reviewed["correct"] = assessment == "correct"
+
+        combined_student_work = "\n".join(part for part in (student_answer, student_solution) if str(part).strip())
+        if self._requests_domain_restrictions(str(task.get("statement", ""))) and not self._contains_domain_restrictions(combined_student_work):
+            reviewed = {
+                "correct": False,
+                "assessment": "partial",
+                "verdict": "Преобразование выполнено верно, но ответ неполный.",
+                "errors": ["В условии требуется указать ОДЗ, но ограничения на переменную в решении не записаны."],
+                "explanation": (
+                    "При сокращении дроби необходимо сохранить ограничения исходного знаменателя. "
+                    "Найдите значения, при которых знаменатель равен нулю, и исключите их из ОДЗ."
+                ),
+                "next_step": "Допишите ОДЗ исходного выражения рядом с полученным результатом.",
+            }
         return reviewed

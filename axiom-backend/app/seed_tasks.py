@@ -19,6 +19,7 @@ from sqlalchemy import select
 from app.content.generators import GENERATORS, generate_pool
 from app.content.kb_import import import_kb
 from app.content.oge_import import import_oge
+from app.content.skills_import import import_skills
 from app.core.config import settings
 from app.db.session import AsyncSessionLocal
 from app.models.trainer import TrainerTask
@@ -268,6 +269,9 @@ async def seed():
         if settings.oge_tasks_enabled:
             stats = await import_oge(db)
             print(f"Банк вариантов ОГЭ: добавлено {stats['added']}, обновлено {stats['updated']}, без изменений {stats['unchanged']}")
+        if settings.skills_enabled:
+            stats = await import_skills(db)
+            print(f"Банк навыков: добавлено {stats['added']}, обновлено {stats['updated']}, без изменений {stats['unchanged']}")
 
 
 if __name__ == "__main__":

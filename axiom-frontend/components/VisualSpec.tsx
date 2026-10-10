@@ -3,8 +3,8 @@
 import { compileExpr } from "@/lib/safeExpr";
 
 /**
- * График или чертёж от ассистента. Спецификация приходит от модели через внешний
- * сервис и считается недоверенной: рисуем только известные элементы, числа проверяем
+ * График, чертёж или координатная прямая — от ассистента или к заданию навыка (graph_spec из базы знаний
+ * Валентины, тот же формат). Спецификация считается недоверенной: рисуем только известные элементы, числа проверяем
  * на конечность, выражения считает lib/safeExpr (без eval). Что не распознано — молча
  * пропускается, а если рисовать нечего — компонент ничего не выводит.
  */
@@ -49,14 +49,21 @@ function Cartesian({ spec }: { spec: Spec }) {
     }
     return [{ pts, name: label(e.label) }];
   });
-  const marks = elements.flatMap((e) => (e.kind === "point" && num(e.x) && num(e.y) ? [{ x: e.x, y: e.y, name: label(e.label) }] : []));
-  if (!curves.length && !marks.length) return null;
+  const marks = elements.flatMap((e) => (e.kind === "point" && num(e.x) && num(e.y)
+    ? [{ x: e.x, y: e.y, name: label(e.label), open: e.filled === false }] : []));
+  const lines = elements.flatMap((e) => {
+    if (e.kind !== "polyline" || !Array.isArray(e.points)) return [];
+    const pts = e.points.map(pair).filter((p): p is [number, number] => !!p).slice(0, 60);
+    return pts.length >= 2 ? [pts] : [];
+  });
+  if (!curves.length && !marks.length && !lines.length) return null;
 
   const yr = pair(spec.y_range);
   let [y0, y1] = yr && yr[0] < yr[1] ? yr : [Infinity, -Infinity];
   if (!yr) {
     for (const c of curves) for (const p of c.pts) if (p) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
     for (const m of marks) { y0 = Math.min(y0, m.y); y1 = Math.max(y1, m.y); }
+    for (const l of lines) for (const p of l) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
     y0 = Math.max(Math.min(y0, -1), -50);
     y1 = Math.min(Math.max(y1, 1), 50);
   }
@@ -82,16 +89,24 @@ function Cartesian({ spec }: { spec: Spec }) {
       {curves.map((c, i) => {
         let d = "";
         let pen = false;
+        let prev: number | null = null;
         for (const p of c.pts) {
-          if (!p || !inside(p[1])) { pen = false; continue; }
+          if (!p || !inside(p[1])) { pen = false; prev = null; continue; }
+          // Разрыв у асимптоты (гипербола): не соединяем точки, между которыми кривая «прыгает» через весь график
+          if (prev !== null && Math.abs(sy(p[1]) - prev) > H * 0.45) pen = false;
           d += `${pen ? "L" : "M"}${sx(p[0]).toFixed(1)} ${sy(p[1]).toFixed(1)} `;
           pen = true;
+          prev = sy(p[1]);
         }
         return d ? <path key={i} d={d} fill="none" stroke={COLORS[i % COLORS.length]} strokeWidth="2" /> : null;
       })}
+      {lines.map((l, i) => (
+        <polyline key={`l${i}`} points={l.map((p) => `${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ")}
+          fill="none" stroke={COLORS[(curves.length + i) % COLORS.length]} strokeWidth="2" />
+      ))}
       {marks.map((m, i) => (
         <g key={`m${i}`}>
-          <circle cx={sx(m.x)} cy={sy(m.y)} r="3.5" fill="#be123c" />
+          <circle cx={sx(m.x)} cy={sy(m.y)} r="3.5" fill={m.open ? "#ffffff" : "#be123c"} stroke="#be123c" strokeWidth={m.open ? 1.5 : 0} />
           {m.name && <text x={sx(m.x) + 6} y={sy(m.y) - 6} fontSize="11" fill="#111827">{m.name}</text>}
         </g>
       ))}
@@ -109,8 +124,16 @@ function Figure({ spec }: { spec: Spec }) {
   const names = Object.keys(pts);
   if (!names.length) return null;
 
+  const elements = items(spec.elements);
   const xs = names.map((n) => pts[n][0]);
   const ys = names.map((n) => pts[n][1]);
+  for (const e of elements) {   // окружность целиком должна поместиться в кадр
+    if (e.kind === "circle" && typeof e.center === "string" && e.center in pts && num(e.radius)) {
+      const [cx, cy] = pts[e.center];
+      xs.push(cx - e.radius, cx + e.radius);
+      ys.push(cy - e.radius, cy + e.radius);
+    }
+  }
   const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
   const span = Math.max(maxX - minX, maxY - minY, 1e-6);
   const k = Math.min((W - 2 * PAD) / span, (H - 2 * PAD) / span);
@@ -119,8 +142,9 @@ function Figure({ spec }: { spec: Spec }) {
   const X = (n: string) => ox + k * pts[n][0];
   const Y = (n: string) => oy - k * pts[n][1];
   const known = (n: unknown): n is string => typeof n === "string" && n in pts;
+  const sxp = (x: number) => ox + k * x;
+  const syp = (y: number) => oy - k * y;
 
-  const elements = items(spec.elements);
   return (
     <Frame title="Чертёж">
       {elements.map((e, i) => {
@@ -129,7 +153,21 @@ function Figure({ spec }: { spec: Spec }) {
           return <polygon key={i} points={v.map((n) => `${X(n)},${Y(n)}`).join(" ")} fill="#eef2ff" stroke="#4f46e5" strokeWidth="2" />;
         }
         if (e.kind === "segment" && known(e.from) && known(e.to)) {
-          return <line key={i} x1={X(e.from)} y1={Y(e.from)} x2={X(e.to)} y2={Y(e.to)} stroke="#4f46e5" strokeWidth="2" />;
+          return <line key={i} x1={X(e.from)} y1={Y(e.from)} x2={X(e.to)} y2={Y(e.to)} stroke="#4f46e5" strokeWidth="2"
+            strokeDasharray={e.style === "dashed" ? "6 4" : undefined} />;
+        }
+        if (e.kind === "circle" && known(e.center) && num(e.radius)) {
+          return <circle key={i} cx={X(e.center)} cy={Y(e.center)} r={Math.abs(e.radius) * k} fill="none" stroke="#4f46e5" strokeWidth="2" />;
+        }
+        if (e.kind === "tick" && Array.isArray(e.on) && e.on.length === 2 && known(e.on[0]) && known(e.on[1])) {
+          const [a, b] = e.on as [string, string];
+          const mx = (X(a) + X(b)) / 2, my = (Y(a) + Y(b)) / 2, dx = X(b) - X(a), dy = Y(b) - Y(a);
+          const len = Math.hypot(dx, dy) || 1, nx = (-dy / len) * 6, ny = (dx / len) * 6;
+          return <line key={i} x1={mx - nx} y1={my - ny} x2={mx + nx} y2={my + ny} stroke="#4f46e5" strokeWidth="2" />;
+        }
+        if (e.kind === "text") {
+          const at = pair(e.at);
+          return at ? <text key={i} x={sxp(at[0])} y={syp(at[1])} fontSize="11" textAnchor="middle" fill="#111827">{label(e.text)}</text> : null;
         }
         if (e.kind === "length_label" && Array.isArray(e.on) && e.on.length === 2 && known(e.on[0]) && known(e.on[1])) {
           const [a, b] = e.on as [string, string];
@@ -150,9 +188,41 @@ function Figure({ spec }: { spec: Spec }) {
   );
 }
 
+function NumberLine({ spec }: { spec: Spec }) {
+  const xr = pair(spec.x_range) ?? [-8, 8];
+  const [x0, x1] = xr[0] < xr[1] && xr[1] - xr[0] <= 60 ? xr : [-8, 8];
+  const NH = 90;
+  const X = (x: number) => PAD + ((x - x0) / (x1 - x0)) * (W - 2 * PAD);
+  const ticks: number[] = [];
+  for (let x = Math.ceil(x0); x <= Math.floor(x1); x++) ticks.push(x);
+  const step = Math.max(1, Math.ceil(ticks.length / 16));   // подписи не слипаются на длинной прямой
+  const shading = items(spec.shading).map((s) => [num(s.from) ? s.from : x0, num(s.to) ? s.to : x1] as [number, number]);
+  const points = items(spec.points).filter((p) => num(p.x));
+  return (
+    <svg role="img" aria-label="Координатная прямая" viewBox={`0 0 ${W} ${NH}`} className="mt-2 w-full max-w-sm rounded-lg border border-hairline bg-white">
+      {shading.map(([a, b], i) => <line key={`s${i}`} x1={X(a)} x2={X(b)} y1="40" y2="40" stroke="#4f46e5" strokeWidth="6" strokeOpacity="0.35" />)}
+      <line x1={PAD - 8} x2={W - PAD + 8} y1="40" y2="40" stroke="#374151" strokeWidth="1.5" />
+      <path d={`M${W - PAD + 8} 40 l-8 -4 m8 4 l-8 4`} stroke="#374151" fill="none" />
+      {ticks.map((x) => (
+        <g key={x}>
+          <line x1={X(x)} x2={X(x)} y1="35" y2="45" stroke="#374151" />
+          {(x - ticks[0]) % step === 0 && <text x={X(x)} y="62" fontSize="10" textAnchor="middle" fill="#374151">{x}</text>}
+        </g>
+      ))}
+      {points.map((p, i) => (
+        <g key={`p${i}`}>
+          <circle cx={X(p.x as number)} cy="40" r="4.5" fill={p.filled === false ? "#ffffff" : "#be123c"} stroke="#be123c" strokeWidth="1.5" />
+          {label(p.label) && <text x={X(p.x as number)} y="24" fontSize="11" textAnchor="middle" fill="#111827">{label(p.label)}</text>}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function VisualSpec({ spec }: { spec: Record<string, unknown> | null | undefined }) {
   if (!spec || typeof spec !== "object") return null;
   if (spec.type === "cartesian") return <Cartesian spec={spec} />;
   if (spec.type === "figure") return <Figure spec={spec} />;
+  if (spec.type === "number_line") return <NumberLine spec={spec} />;
   return null;
 }

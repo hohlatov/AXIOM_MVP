@@ -186,3 +186,51 @@ async def grade_extended(task: dict, work: dict) -> dict:
     if score is not None:
         data["score"] = max(0, min(int(data.get("max_score", max_score)), int(score)))
     return data
+
+
+# --- Навыки (docs/architecture/valentina-ui-migration.md, фаза 3) ------------------------------------------------
+
+def skills_use_model() -> bool:
+    """Пойдут ли проверка заданий навыков и теория в платную модель. В демо-режиме — нет: проверка становится
+    самопроверкой по эталону, теория недоступна."""
+    return not settings.ai_service_mock
+
+
+async def skill_theory(subtopic_id: str, skill_id: str) -> dict:
+    """Теория по навыку от её модели (POST /api/skills/theory): meaning, definitions, rules, algorithm,
+    common_mistakes, example{problem, steps, answer}. Вызывающий код кладёт ответ в кеш skill_theory."""
+    async with httpx.AsyncClient(timeout=settings.ai_grade_timeout_seconds) as client:
+        try:
+            resp = await client.post(f"{settings.ai_service_url}/api/skills/theory",
+                                     json={"subtopic_id": subtopic_id, "skill_id": skill_id}, headers=_headers())
+            resp.raise_for_status()
+            data = resp.json()
+        except (httpx.HTTPError, ValueError) as e:
+            raise AIServiceError(f"AI-сервис недоступен: {e}") from e
+    if not isinstance(data, dict) or not data.get("rules") or not data.get("example"):
+        raise AIServiceError("AI-сервис вернул неполную теорию")
+    return data
+
+
+async def check_skill_task(task: dict, answer: str, solution: str) -> dict:
+    """Проверка ответа или решения задания навыка её моделью (POST /api/skills/check/task — задание целиком,
+    банк хранится у нас). Возвращает correct, assessment (correct|partial|incorrect), verdict, errors,
+    explanation, next_step."""
+    async with httpx.AsyncClient(timeout=settings.ai_grade_timeout_seconds) as client:
+        try:
+            resp = await client.post(f"{settings.ai_service_url}/api/skills/check/task",
+                                     json={"task": task, "answer": answer, "solution": solution}, headers=_headers())
+            if resp.status_code == 422:
+                raise AIGradeRejected(resp.json().get("detail", "Введите ответ или решение."))
+            resp.raise_for_status()
+            data = resp.json()
+        except (httpx.HTTPError, ValueError) as e:
+            raise AIServiceError(f"AI-сервис недоступен: {e}") from e
+    assessment = str(data.get("assessment") or "").lower()
+    if assessment not in ("correct", "partial", "incorrect"):
+        assessment = "correct" if data.get("correct") is True else "incorrect"
+    return {
+        "assessment": assessment, "verdict": str(data.get("verdict") or ""),
+        "errors": [str(x) for x in data.get("errors") or []][:5], "explanation": str(data.get("explanation") or ""),
+        "next_step": str(data.get("next_step") or ""),
+    }

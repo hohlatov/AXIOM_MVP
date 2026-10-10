@@ -6,7 +6,7 @@
   "section": "Алгебраические выражения",
   "topic_id": "2.3",
   "topic": "Алгебраические дроби",
-  "architecture": "hybrid_llm_generation",
+  "architecture": "bank_first_adaptive_practice",
   "notation": "latex",
   "prerequisites": [
     "2.2"
@@ -14,12 +14,12 @@
   "oge_kim_relevance": true,
   "content_status": "authored",
   "generation_policy": {
-    "primary_training_source": "llm_generation",
-    "use_examples_as_few_shot": true,
+    "primary_training_source": "authored_bank",
+    "use_examples_as_few_shot": false,
     "avoid_recent_student_tasks": true,
     "validate_answer_before_delivery": true,
     "fixed_tasks_for_assessment": true,
-    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "assessment_policy": "Для тренировки и диагностики использовать только проверенные карточки из examples и assessment_pool.",
     "adaptive_generation": {
       "use_student_error_history": true,
       "adjust_difficulty_by_performance": true,
@@ -28,7 +28,7 @@
   },
   "subtopic_count": 2,
   "example_count": 10,
-  "assessment_task_count": 10,
+  "assessment_task_count": 24,
   "subtopics": [
     {
       "subtopic_id": "2.3.1",
@@ -59,7 +59,7 @@
         "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
       },
       "generation_rules": {
-        "primary_source": "llm",
+        "primary_source": "authored_bank",
         "avoid_trivial_tasks": true,
         "unique_answer": true,
         "validate_answer_before_delivery": true,
@@ -282,6 +282,97 @@
             ]
           },
           "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.1-06",
+          "difficulty": 2,
+          "skill_id": "2.3.1.s1",
+          "skill": "раскладывать числитель и знаменатель на множители",
+          "statement": "Сократите дробь $\\dfrac{x^2-5x}{x}$.",
+          "answer": "$x-5$",
+          "solution": "$x^2-5x=x(x-5)$, поэтому $\\dfrac{x(x-5)}x=x-5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.1-07",
+          "difficulty": 3,
+          "skill_id": "2.3.1.s1",
+          "skill": "раскладывать числитель и знаменатель на множители",
+          "statement": "Сократите дробь $\\dfrac{x^2-9}{x^2+x-6}$.",
+          "answer": "$\\dfrac{x-3}{x-2}$",
+          "solution": "$x^2-9=(x-3)(x+3)$, $x^2+x-6=(x+3)(x-2)$. После сокращения получаем $\\dfrac{x-3}{x-2}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.1-08",
+          "difficulty": 2,
+          "skill_id": "2.3.1.s2",
+          "skill": "сокращать дроби",
+          "statement": "Сократите дробь $\\dfrac{15a^3b^2}{25ab^4}$.",
+          "answer": "$\\dfrac{3a^2}{5b^2}$",
+          "solution": "$\\dfrac{15}{25}=\\dfrac35$, $a^3:a=a^2$, $b^2:b^4=\\dfrac1{b^2}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.1-09",
+          "difficulty": 3,
+          "skill_id": "2.3.1.s2",
+          "skill": "сокращать дроби",
+          "statement": "Сократите дробь $\\dfrac{6x^2-24}{9x+18}$.",
+          "answer": "$\\dfrac{2(x-2)}3$",
+          "solution": "$6x^2-24=6(x-2)(x+2)$, $9x+18=9(x+2)$. После сокращения получаем $\\dfrac{2(x-2)}3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.1-10",
+          "difficulty": 1,
+          "skill_id": "2.3.1.s3",
+          "skill": "учитывать ОДЗ",
+          "statement": "Сократите дробь $\\dfrac{x^2-4x}{x-4}$ и укажите ОДЗ.",
+          "answer": "$x$; $x\\ne4$",
+          "solution": "$x^2-4x=x(x-4)$, поэтому дробь равна $x$, но в исходной дроби $x\\ne4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-2.3.1-11",
+          "difficulty": 3,
+          "skill_id": "2.3.1.s3",
+          "skill": "учитывать ОДЗ",
+          "statement": "Сократите дробь $\\dfrac{x^2-1}{x^2-2x+1}$ и укажите ОДЗ.",
+          "answer": "$\\dfrac{x+1}{x-1}$; $x\\ne1$",
+          "solution": "$x^2-1=(x-1)(x+1)$, $x^2-2x+1=(x-1)^2$. Сокращаем один множитель $x-1$, сохраняя ограничение $x\\ne1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-2.3.1-12",
+          "difficulty": 1,
+          "skill_id": "2.3.1.s4",
+          "skill": "распознавать противоположные множители",
+          "statement": "Сократите дробь $\\dfrac{b-a}{a-b}$.",
+          "answer": "$-1$",
+          "solution": "$b-a=-(a-b)$, поэтому значение дроби равно $-1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "common_errors_generic": false,
@@ -321,7 +412,7 @@
         "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
       },
       "generation_rules": {
-        "primary_source": "llm",
+        "primary_source": "authored_bank",
         "avoid_trivial_tasks": true,
         "unique_answer": true,
         "validate_answer_before_delivery": true,
@@ -543,6 +634,97 @@
               }
             ]
           },
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.2-06",
+          "difficulty": 2,
+          "skill_id": "2.3.2.s1",
+          "skill": "складывать и вычитать дроби",
+          "statement": "Выполните сложение $\\dfrac2x+\\dfrac3{2x}$.",
+          "answer": "$\\dfrac7{2x}$",
+          "solution": "$\\dfrac2x=\\dfrac4{2x}$, поэтому сумма равна $\\dfrac{4+3}{2x}=\\dfrac7{2x}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.2-07",
+          "difficulty": 3,
+          "skill_id": "2.3.2.s1",
+          "skill": "складывать и вычитать дроби",
+          "statement": "Выполните вычитание $\\dfrac1{x-1}-\\dfrac1{x+1}$.",
+          "answer": "$\\dfrac2{x^2-1}$",
+          "solution": "$\\dfrac{(x+1)-(x-1)}{(x-1)(x+1)}=\\dfrac2{x^2-1}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.2-08",
+          "difficulty": 3,
+          "skill_id": "2.3.2.s2",
+          "skill": "умножать и делить дроби",
+          "statement": "Выполните деление $\\dfrac{x^2-9}{x^2}:\\dfrac{x-3}{x}$.",
+          "answer": "$\\dfrac{x+3}{x}$",
+          "solution": "$\\dfrac{(x-3)(x+3)}{x^2}\\cdot\\dfrac{x}{x-3}=\\dfrac{x+3}{x}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.2-09",
+          "difficulty": 1,
+          "skill_id": "2.3.2.s3",
+          "skill": "находить общий знаменатель",
+          "statement": "Приведите к общему знаменателю и сложите дроби $\\dfrac1a+\\dfrac1b$.",
+          "answer": "$\\dfrac{a+b}{ab}$",
+          "solution": "Общий знаменатель равен $ab$: $\\dfrac1a=\\dfrac b{ab}$, $\\dfrac1b=\\dfrac a{ab}$, поэтому сумма равна $\\dfrac{a+b}{ab}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.2-10",
+          "difficulty": 3,
+          "skill_id": "2.3.2.s3",
+          "skill": "находить общий знаменатель",
+          "statement": "Выполните сложение $\\dfrac2{x^2-4}+\\dfrac1{x+2}$.",
+          "answer": "$\\dfrac{x}{x^2-4}$",
+          "solution": "$x^2-4=(x-2)(x+2)$. Получаем $\\dfrac2{x^2-4}+\\dfrac{x-2}{x^2-4}=\\dfrac{x}{x^2-4}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.2-11",
+          "difficulty": 1,
+          "skill_id": "2.3.2.s4",
+          "skill": "упрощать рациональные выражения",
+          "statement": "Упростите выражение $\\dfrac{x^2-4}{x+2}$.",
+          "answer": "$x-2$",
+          "solution": "$x^2-4=(x-2)(x+2)$, после сокращения остаётся $x-2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-2.3.2-12",
+          "difficulty": 2,
+          "skill_id": "2.3.2.s4",
+          "skill": "упрощать рациональные выражения",
+          "statement": "Упростите выражение $\\left(\\dfrac1x+\\dfrac1y\\right)xy$.",
+          "answer": "$x+y$",
+          "solution": "$\\left(\\dfrac{x+y}{xy}\\right)xy=x+y$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
           "answer_type": "expression"
         }
       ],

@@ -163,3 +163,29 @@ def test_empty_base_url_env_means_openai_default(monkeypatch):
     assert str(llm._make_client().base_url).startswith("https://api.openai.com/v1")
     monkeypatch.setenv("OPENAI_BASE_URL", "https://llm.example/v1")
     assert str(llm._make_client().base_url).startswith("https://llm.example/v1")
+
+
+def test_chat_retries_without_temperature_when_model_rejects_it(fake):
+    """Рассуждающие модели отвечают 400 на temperature≠1 — адаптер повторяет запрос без неё (навыки, 10.10)."""
+    real_chat = fake._chat
+
+    def picky(**kw):
+        if "temperature" in kw:
+            fake.calls.append(("chat-rejected", kw))
+            raise RuntimeError("Error code: 400 - Unsupported value: 'temperature' does not support 0.2 with this model.")
+        return real_chat(**kw)
+
+    fake.chat.completions.create = picky
+    assert llm.complete(user="u", default_model="m", temperature=0.2, json_mode=True, api="chat")
+    assert [c[0] for c in fake.calls] == ["chat-rejected", "chat"] and "temperature" not in fake.calls[1][1]
+
+
+def test_chat_other_errors_are_not_retried(fake):
+    def boom(**kw):
+        fake.calls.append(("chat", kw))
+        raise RuntimeError("Error code: 401 - invalid key")
+
+    fake.chat.completions.create = boom
+    with pytest.raises(RuntimeError):
+        llm.complete(user="u", default_model="m", temperature=0.2, api="chat")
+    assert len(fake.calls) == 1

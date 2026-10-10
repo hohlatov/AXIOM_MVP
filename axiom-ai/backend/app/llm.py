@@ -114,5 +114,13 @@ def complete(
         kwargs["temperature"] = temperature
     if json_mode or json_schema:
         kwargs["response_format"] = {"type": "json_object"}
-    response = client.chat.completions.create(**kwargs)
+    try:
+        response = client.chat.completions.create(**kwargs)
+    except Exception as exc:
+        # Рассуждающие модели принимают только temperature по умолчанию (400 unsupported_value) — повторяем без неё,
+        # а не роняем вызов: вызывающий код (навыки Валентины) задаёт её для обычных моделей.
+        if "temperature" not in kwargs or "temperature" not in str(exc):
+            raise
+        kwargs.pop("temperature")
+        response = client.chat.completions.create(**kwargs)
     return response.choices[0].message.content or ""

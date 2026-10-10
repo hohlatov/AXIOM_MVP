@@ -41,6 +41,8 @@ ALLOWED_EVENTS: set[str] = {
     "lesson_started", "lesson_branch", "lesson_action", "lesson_finished",
     # Варианты ОГЭ (docs/architecture/valentina-ui-migration.md)
     "oge_variant_started", "oge_variant_finished", "oge_part2_checked",
+    # Навыки (фаза 3)
+    "skill_theory_opened",
     # Заготовки на будущее — фичи ещё нет, но схема закреплена заранее
     # (см. analytics-spec.md §3), чтобы её не забыли при реализации.
     "onboarding_completed", "hint_used",

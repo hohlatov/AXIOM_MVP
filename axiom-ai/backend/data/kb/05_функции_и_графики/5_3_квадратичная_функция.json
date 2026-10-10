@@ -198,6 +198,52 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "expression"
+        },
+        {
+          "id": "A-5.3.1-06",
+          "difficulty": 2,
+          "skill_id": "5.3.1.s1",
+          "skill": "определять направление ветвей",
+          "statement": "На рисунке изображены параболы I: $y=x^2$ и II: $y=3x^2$. Какая парабола уже и какое свойство коэффициента $a$ это объясняет?",
+          "answer": "Парабола II уже, потому что у неё $|a|=3$ больше, чем $|a|=1$ у параболы I.",
+          "solution": "В функции $y=ax^2$ увеличение $|a|$ делает параболу уже. Оба коэффициента положительны, поэтому ветви обеих парабол направлены вверх.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [-4, 4],
+            "y_range": [-1, 9],
+            "grid": true,
+            "elements": [
+              {"kind": "function", "expr": "x^2", "label": "I"},
+              {"kind": "function", "expr": "3*x^2", "label": "II"}
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-5.3.1-07",
+          "difficulty": 3,
+          "skill_id": "5.3.1.s1",
+          "skill": "определять направление ветвей",
+          "statement": "Сопоставьте графики I и II с формулами $y=2x^2$ и $y=-0{,}5x^2$. Объясните, как знак и модуль коэффициента $a$ влияют на каждую параболу.",
+          "answer": "I: $y=2x^2$; II: $y=-0{,}5x^2$.",
+          "solution": "У графика I ветви вверх, значит $a>0$; он уже, так как $|a|=2$. У графика II ветви вниз, значит $a<0$; он шире, так как $|a|=0{,}5$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [-5, 5],
+            "y_range": [-7, 7],
+            "grid": true,
+            "elements": [
+              {"kind": "function", "expr": "2*x^2", "label": "I"},
+              {"kind": "function", "expr": "-0.5*x^2", "label": "II"}
+            ]
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         }
       ],
       "assessment_pool": [

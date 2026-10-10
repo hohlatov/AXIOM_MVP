@@ -53,6 +53,8 @@ class Settings(BaseSettings):
     # Банк вариантов ОГЭ из сервиса Валентины (app/content/oge_bank.json): экраны «Варианты ОГЭ». Условия те же,
     # что у базы знаний: закрытое тестирование, лицензия ФИПИ и ревью методиста — до открытого запуска.
     oge_tasks_enabled: bool = True
+    # Банк «Навыков» Валентины (app/content/skills_bank.json, фаза 3): каталог навыков, задания, теория.
+    skills_enabled: bool = True
 
     # AI service (Valentina)
     ai_service_url: str = "http://localhost:8100"
@@ -67,6 +69,8 @@ class Settings(BaseSettings):
     ai_daily_limit_global: int = 1000
     ai_daily_limit_oge_grade_per_user: int = 20
     ai_daily_limit_chat_per_user: int = 40
+    ai_daily_limit_skill_check_per_user: int = 40   # проверка моделью заданий навыков с ответом-выражением, текстом
+    ai_daily_limit_theory_per_user: int = 10        # новая теория по навыку (готовая из кеша — бесплатно)
     ai_service_token: str = ""  # X-Service-Token; должен совпадать с AXIOM_SERVICE_TOKEN у axiom-ai
     ai_service_mock: bool = True  # true = не ходит по сети, отдаёт тестовые данные (см. app/core/ai_client.py)
 

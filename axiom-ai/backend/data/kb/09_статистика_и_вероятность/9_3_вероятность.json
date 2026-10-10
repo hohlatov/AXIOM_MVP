@@ -6,7 +6,7 @@
   "section": "Статистика и вероятность",
   "topic_id": "9.3",
   "topic": "Вероятность",
-  "architecture": "hybrid_llm_generation",
+  "architecture": "bank_first_adaptive_practice",
   "notation": "latex",
   "prerequisites": [
     "1.2"
@@ -14,12 +14,12 @@
   "oge_kim_relevance": true,
   "content_status": "authored",
   "generation_policy": {
-    "primary_training_source": "llm_generation",
-    "use_examples_as_few_shot": true,
+    "primary_training_source": "authored_bank",
+    "use_examples_as_few_shot": false,
     "avoid_recent_student_tasks": true,
     "validate_answer_before_delivery": true,
     "fixed_tasks_for_assessment": true,
-    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "assessment_policy": "Для тренировки и диагностики использовать только проверенные карточки из examples и assessment_pool.",
     "adaptive_generation": {
       "use_student_error_history": true,
       "adjust_difficulty_by_performance": true,
@@ -28,7 +28,7 @@
   },
   "subtopic_count": 2,
   "example_count": 10,
-  "assessment_task_count": 10,
+  "assessment_task_count": 23,
   "subtopics": [
     {
       "subtopic_id": "9.3.1",
@@ -59,7 +59,7 @@
         "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
       },
       "generation_rules": {
-        "primary_source": "llm",
+        "primary_source": "authored_bank",
         "avoid_trivial_tasks": true,
         "unique_answer": true,
         "validate_answer_before_delivery": true,
@@ -282,6 +282,97 @@
             ]
           },
           "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.1-06",
+          "difficulty": 2,
+          "skill_id": "9.3.1.s1",
+          "skill": "определять число благоприятных исходов",
+          "statement": "На карточках записаны натуральные числа от $1$ до $20$. Случайно выбирают одну карточку. Сколько исходов благоприятствуют событию «число кратно $4$ или $5$»?",
+          "answer": "$8$",
+          "solution": "Подходят числа $4, 5, 8, 10, 12, 15, 16, 20$. Благоприятных исходов $8$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.1-07",
+          "difficulty": 3,
+          "skill_id": "9.3.1.s1",
+          "skill": "определять число благоприятных исходов",
+          "statement": "Два игральных кубика бросают одновременно. Элементарный исход — упорядоченная пара выпавших чисел. Сколько исходов благоприятствуют событию «сумма очков больше $9$»?",
+          "answer": "$6$",
+          "solution": "Сумму больше $9$ дают пары $(4;6), (5;5), (6;4), (5;6), (6;5), (6;6)$. Всего $6$ исходов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.1-08",
+          "difficulty": 1,
+          "skill_id": "9.3.1.s2",
+          "skill": "определять число равновозможных исходов",
+          "statement": "Монету бросают один раз. Элементарный исход определяется выпавшей стороной монеты. Сколько элементарных исходов имеет опыт?",
+          "answer": "$2$",
+          "solution": "Может выпасть орёл или решка, поэтому элементарных исходов $2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.1-09",
+          "difficulty": 3,
+          "skill_id": "9.3.1.s2",
+          "skill": "определять число равновозможных исходов",
+          "statement": "Одновременно бросают игральный кубик и монету. Элементарный исход задаётся парой «число на кубике; сторона монеты». Сколько элементарных исходов имеет опыт?",
+          "answer": "$12$",
+          "solution": "Для каждого из $6$ результатов кубика возможны $2$ стороны монеты: $6\\cdot2=12$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.1-10",
+          "difficulty": 2,
+          "skill_id": "9.3.1.s3",
+          "skill": "вычислять вероятность",
+          "statement": "В коробке находятся $5$ белых и $3$ чёрных шара. Одновременно случайно выбирают два шара. Найдите вероятность того, что оба шара белые.",
+          "answer": "$\\dfrac{5}{14}$",
+          "solution": "Всего пар $C_8^2=28$, белых пар $C_5^2=10$. Поэтому $P=\\dfrac{10}{28}=\\dfrac{5}{14}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.1-11",
+          "difficulty": 1,
+          "skill_id": "9.3.1.s4",
+          "skill": "использовать противоположное событие",
+          "statement": "Вероятность того, что автобус опоздает, равна $0{,}12$. Найдите вероятность того, что автобус не опоздает.",
+          "answer": "$0{,}88$",
+          "solution": "События противоположны, поэтому $1-0{,}12=0{,}88$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.1-12",
+          "difficulty": 3,
+          "skill_id": "9.3.1.s4",
+          "skill": "использовать противоположное событие",
+          "statement": "Игральный кубик бросают дважды. Найдите вероятность того, что хотя бы один раз выпадет $6$.",
+          "answer": "$\\dfrac{11}{36}$",
+          "solution": "Противоположное событие — ни разу не выпала $6$. Его вероятность $(\\dfrac56)^2=\\dfrac{25}{36}$. Искомая вероятность $1-\\dfrac{25}{36}=\\dfrac{11}{36}$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "common_errors_generic": false,
@@ -321,7 +412,7 @@
         "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
       },
       "generation_rules": {
-        "primary_source": "llm",
+        "primary_source": "authored_bank",
         "avoid_trivial_tasks": true,
         "unique_answer": true,
         "validate_answer_before_delivery": true,
@@ -543,6 +634,84 @@
               }
             ]
           },
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.2-06",
+          "difficulty": 2,
+          "skill_id": "9.3.2.s1",
+          "skill": "оценивать вероятность по частоте",
+          "statement": "Баскетболист выполнил $400$ штрафных бросков и попал $276$ раз. Оцените вероятность попадания по результатам наблюдений.",
+          "answer": "$0{,}69$",
+          "solution": "Относительная частота попаданий равна $\\dfrac{276}{400}=0{,}69$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.2-07",
+          "difficulty": 2,
+          "skill_id": "9.3.2.s2",
+          "skill": "работать с таблицей наблюдений",
+          "statement": "По результатам $40$ проверок число ошибок распределилось так: $0$ ошибок — $18$ раз, $1$ ошибка — $8$ раз, $2$ ошибки — $10$ раз, $3$ ошибки — $4$ раза. Найдите относительную частоту результатов, в которых было не менее двух ошибок.",
+          "answer": "$0{,}35$",
+          "solution": "Не менее двух ошибок было в $10+4=14$ проверках. Частота равна $\\dfrac{14}{40}=0{,}35$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.2-08",
+          "difficulty": 3,
+          "skill_id": "9.3.2.s2",
+          "skill": "работать с таблицей наблюдений",
+          "statement": "За $300$ дней наблюдений отмечено: ясных дней — $120$, облачных — $105$, дождливых — $75$. По таблице оцените вероятность того, что случайно выбранный день окажется неясным.",
+          "answer": "$0{,}6$",
+          "solution": "Неясных дней $105+75=180$. Относительная частота равна $\\dfrac{180}{300}=0{,}6$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-9.3.2-09",
+          "difficulty": 1,
+          "skill_id": "9.3.2.s3",
+          "skill": "сравнивать частоты",
+          "statement": "Игрок А реализовал $18$ бросков из $20$, а игрок Б — $42$ броска из $50$. У кого относительная частота попаданий выше?",
+          "answer": "у игрока А",
+          "solution": "У игрока А частота $\\dfrac{18}{20}=0{,}9$, у игрока Б — $\\dfrac{42}{50}=0{,}84$. Выше у игрока А.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-9.3.2-10",
+          "difficulty": 3,
+          "skill_id": "9.3.2.s3",
+          "skill": "сравнивать частоты",
+          "statement": "Три станка изготовили детали. На станке А качественными оказались $84$ детали из $100$, на станке Б — $119$ из $140$, на станке В — $162$ из $180$. На каком станке относительная частота выпуска качественных деталей наибольшая?",
+          "answer": "на станке В",
+          "solution": "Частоты: А — $0{,}84$, Б — $0{,}85$, В — $0{,}9$. Наибольшая частота у станка В.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-9.3.2-11",
+          "difficulty": 1,
+          "skill_id": "9.3.2.s4",
+          "skill": "интерпретировать результат",
+          "statement": "Вероятность брака детали равна $0{,}04$. Сколько бракованных деталей следует ожидать среди $500$ изготовленных?",
+          "answer": "$20$",
+          "solution": "$500\\cdot0{,}04=20$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
           "answer_type": "number"
         }
       ],

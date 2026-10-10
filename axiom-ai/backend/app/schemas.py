@@ -118,6 +118,14 @@ class SkillCheckRequest(BaseModel):
     solution: str = ""
 
 
+class SkillTaskCheckRequest(BaseModel):
+    """Проверка задания навыка, которое приходит целиком: банк хранится в AXIOM (statement, answer, solution,
+    answer_type, requires_solution, skill, workspace_type, graph_spec)."""
+    task: dict
+    answer: str = Field(default="", max_length=4000)
+    solution: str = Field(default="", max_length=20000)
+
+
 class AITutorMessage(BaseModel):
     role: Literal["user", "assistant"]
     content: str = Field(min_length=1, max_length=6000)

@@ -39,8 +39,8 @@ class TrainerTask(Base):
     # Задания из базы знаний Валентины (app/content/kb_tasks.json, source="kb"): стабильный id из KB
     # для идемпотентного импорта, подтема/навык каталога, версия контента, подсказки по типовым ошибкам.
     external_id: Mapped[str | None] = mapped_column(String(32), unique=True, nullable=True)
-    subtopic_id: Mapped[str | None] = mapped_column(String(16), nullable=True)
-    skill_id: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    subtopic_id: Mapped[str | None] = mapped_column(String(16), nullable=True, index=True)
+    skill_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     kb_version: Mapped[str | None] = mapped_column(String(16), nullable=True)
     # [{"answer": "...", "error_code": "3.1.1.sign_transfer", "hint": "..."}] — по неверному ответу
     # ученика без LLM понятно, что именно он сделал не так.
@@ -55,6 +55,25 @@ class TrainerTask(Base):
     context_key: Mapped[str | None] = mapped_column(String(32), ForeignKey("oge_contexts.key"), nullable=True)
     # Часть 2 (№20–25): критерии, эталонный график/построение, образец решения. Закрыто: уходит только в проверку.
     grading: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    # Банк навыков (source="skills", фаза 3): название навыка, тип ответа (number, interval, expression, text, proof…),
+    # нужно ли письменное решение и рабочая область ученика (short | solution | graph | geometry). Рисунок — в visual.
+    skill_title: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    answer_type: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    requires_solution: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    workspace_type: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    # true — краткий ответ проверяем сами (answer_check); false — проверяет модель (выражение, текст, порядок, форма записи)
+    auto_check: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class SkillTheory(Base):
+    """Теория по навыку, написанная моделью Валентины один раз (/api/skills/theory) и сохранённая у нас:
+    не платим за неё при каждом открытии, и все ученики видят один и тот же текст."""
+    __tablename__ = "skill_theory"
+
+    skill_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    subtopic_id: Mapped[str] = mapped_column(String(16))
+    content: Mapped[dict] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

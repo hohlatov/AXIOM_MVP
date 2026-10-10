@@ -12,7 +12,7 @@ const NAV_ITEMS = [
   { href: "/path", label: "Путь" },
   { href: "/oge", label: "Варианты ОГЭ" },
   { href: "/mistakes", label: "Ошибки" },
-  { href: "/trainer", label: "Практика" },
+  { href: "/skills", label: "Навыки" },
   { href: "/assistant", label: "Ассистент" },
 ];
 

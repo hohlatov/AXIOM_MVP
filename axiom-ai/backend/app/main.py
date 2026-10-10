@@ -16,7 +16,7 @@ from .grader import AIGrader
 from .ai_tutor import AITutorService
 from .tutor import ShortTaskTutor
 from .repository import TaskRepository
-from .schemas import GradeRequest, GradeResponse, TaskGradeRequest, ShortAnswerRequest, ShortAnswerResponse, TutorRequest, TutorResponse, SkillGenerateRequest, SkillTheoryRequest, SkillCheckRequest, AITutorRequest, AITutorResponse
+from .schemas import GradeRequest, GradeResponse, TaskGradeRequest, ShortAnswerRequest, ShortAnswerResponse, TutorRequest, TutorResponse, SkillGenerateRequest, SkillTheoryRequest, SkillCheckRequest, SkillTaskCheckRequest, AITutorRequest, AITutorResponse
 from .skills import SkillsService
 from .structural import structural_check
 from .exam import check_short_answer
@@ -122,6 +122,21 @@ def check_skill_task(req: SkillCheckRequest):
         return skills.check(req.task_id, req.answer, req.solution)
     except KeyError as exc:
         raise HTTPException(404, str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(502, f"Не удалось проверить решение: {exc}") from exc
+
+
+@app.post("/api/skills/check/task")
+def check_skill_task_stateless(req: SkillTaskCheckRequest):
+    """То же, что /api/skills/check, но задание приходит в запросе: AXIOM хранит банк у себя."""
+    if not skills.enabled:
+        raise HTTPException(503, "Для проверки нужен OPENAI_API_KEY.")
+    if not req.answer.strip() and not req.solution.strip():
+        raise HTTPException(422, "Введите ответ или решение.")
+    if not str(req.task.get("statement") or "").strip():
+        raise HTTPException(422, "В задании нет условия.")
+    try:
+        return skills.check_task(req.task, req.answer, req.solution)
     except Exception as exc:
         raise HTTPException(502, f"Не удалось проверить решение: {exc}") from exc
 

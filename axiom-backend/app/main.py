@@ -18,6 +18,7 @@ from app.api.v1.progress import router as progress_router
 from app.api.v1.rhythm import router as rhythm_router
 from app.api.v1.lessons import router as lessons_router
 from app.api.v1.oge import router as oge_router
+from app.api.v1.skills import router as skills_router
 from app.api.v1.path import router as path_router
 from app.api.v1.trainer import router as trainer_router
 from app.core.config import settings
@@ -53,6 +54,7 @@ app.include_router(lessons_router, prefix="/api/v1")
 app.include_router(path_router, prefix="/api/v1")
 app.include_router(trainer_router, prefix="/api/v1")
 app.include_router(oge_router, prefix="/api/v1")
+app.include_router(skills_router, prefix="/api/v1")
 
 
 HEALTH_CHECK_TIMEOUT_SECONDS = 2

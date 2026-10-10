@@ -241,15 +241,21 @@ async def pick_analog_task(db: AsyncSession, user: User, task: TrainerTask) -> T
     """Задание-аналог — другое задание той же темы. Предпочтение: ни разу не
     решавшиеся → решавшиеся, но не решённые верно → любые.
     Для заданий вариантов ОГЭ аналог — другое задание того же номера; у заданий 1–5 аналога нет:
-    без общего условия блока их не решить."""
+    без общего условия блока их не решить. Для навыков — задание той же подтемы с кратким ответом."""
     if task.source == "oge":
         if task.context_key:
             return None
         same = [TrainerTask.source == "oge", TrainerTask.oge_number == task.oge_number, TrainerTask.id != task.id]
+    elif task.source == "skills":
+        # Навыки: другое задание той же подтемы, и только с кратким ответом — журнал проверяет аналог сам, без модели.
+        same = [TrainerTask.source == "skills", TrainerTask.subtopic_id == task.subtopic_id, TrainerTask.id != task.id,
+                TrainerTask.auto_check.is_(True)]
     else:
         same = [TrainerTask.subject == task.subject, TrainerTask.topic == task.topic, TrainerTask.id != task.id,
                 visible_clause()]
     candidates = (await db.scalars(select(TrainerTask).where(*same))).all()
+    if task.source == "skills":   # координатная прямая в банке навыков рисует ответ — такое задание аналогом не даём
+        candidates = [c for c in candidates if not (c.visual and c.visual.get("type") == "number_line")]
     if not candidates:
         return None
     attempts = (

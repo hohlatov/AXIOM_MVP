@@ -138,20 +138,34 @@ test("занятие: неверный ответ в тренировке поп
   await expect(page.getByText(new RegExp(`Математика · ${topic}`)).first()).toBeVisible();
 });
 
-test("свободная практика: ответ проверяется", async ({ session: page }) => {
+test("навыки: номер → тема → подтема, ответ проверяется, старая «Практика» ведёт сюда", async ({ session: page }) => {
+  await page.goto("/trainer");
+  await expect(page).toHaveURL(/\/skills$/);
   await page.goto("/path");
-  await page.getByRole("navigation").getByRole("link", { name: "Практика" }).click(); // в меню; на экране пути есть ещё карточка-ссылка
-  await expect(page.getByRole("heading", { name: "Свободная практика" })).toBeVisible();
-  await page.getByPlaceholder("Твой ответ").fill("-99999");
-  await page.getByRole("button", { name: "Проверить" }).click();
-  await expect(page.getByText(/Не сошлось/)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Следующее задание" })).toBeVisible();
+  await page.getByRole("navigation").getByRole("link", { name: "Навыки" }).click(); // в меню; на экране пути есть ещё карточка-ссылка
+  await expect(page.getByRole("heading", { name: "Навыки" })).toBeVisible();
+  await page.getByRole("button", { name: "Задание 9", exact: true }).click();
+  await page.getByRole("region", { name: "Темы" }).getByRole("button").first().click();
+  await page.getByRole("region", { name: "Объём тренировки" }).getByRole("button", { name: /Вся тема/ }).click();
+  const card = page.getByRole("article", { name: "Задание навыка" });
+  await expect(card).toBeVisible();
+  // в теме бывают задания с проверкой моделью — листаем до задания, которое проверяется без неё (бесплатно и детерминированно)
+  for (let i = 0; i < 12 && (await card.getAttribute("data-checked-by")) !== "auto"; i++) {
+    await card.getByRole("button", { name: "Другое задание" }).click();
+  }
+  await card.getByLabel("Ответ").fill("-99999");
+  await card.getByRole("button", { name: "Проверить" }).click();
+  const result = card.getByRole("region", { name: "Результат проверки" });
+  await expect(result.getByText(/Пока неверно|Самопроверка/)).toBeVisible();
+  await expect(result.getByText("Ответ и решение")).toBeVisible();
+  await expect(card.getByRole("button", { name: "Следующее задание →" })).toBeVisible();
+  await expect(card.getByRole("button", { name: /^Теория:/ })).toBeVisible();
 });
 
 test("на телефоне (375 px) страницы не уезжают вбок", async ({ browser }) => {
   const context = await browser.newContext({ storageState: STATE_FILE, viewport: { width: 375, height: 800 } });
   const page = await context.newPage();
-  for (const path of ["/path", "/oge", "/trainer", "/mistakes", "/assistant"]) {
+  for (const path of ["/path", "/oge", "/skills", "/mistakes", "/assistant"]) {
     await page.goto(path);
     await expect(page.getByRole("navigation").first()).toBeVisible();
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -200,7 +214,7 @@ test("CSP режет внешний скрипт, подсунутый в стр
 
 test("CSP: экраны ученика (путь, практика, ошибки, занятие) работают без нарушений", async ({ session: page }) => {
   const violations = trackCspViolations(page);
-  for (const path of ["/path", "/oge", "/trainer", "/mistakes", "/assistant"]) {
+  for (const path of ["/path", "/oge", "/skills", "/mistakes", "/assistant"]) {
     await page.goto(path);
     await expect(page.getByRole("navigation").first()).toBeVisible();
   }

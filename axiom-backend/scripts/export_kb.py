@@ -6,7 +6,9 @@ app/content/kb_tasks.json. Backend не читает файлы соседнег
 Берём только то, что можно проверить автоматически и показать как текст:
   - подтемы со статусом authored (legacy_ok ждут ревью);
   - ответ — число, множество, интервал, точка(и); текст, выражения и доказательства не сверить;
-  - без графика (requires_graph) — рисовать условие пока нечем.
+  - без графика (requires_graph) — рисовать условие пока нечем;
+  - проверочное задание — только с типовыми ошибками (diagnostic.distractors): занятие пути опирается на них в разборе.
+    Новые задания без них (например, 9.3.x от 10.10) доступны в «Навыках» (scripts/export_skills.py).
 
 Запуск (из axiom-backend):  python -m scripts.export_kb [--kb ../axiom-ai/backend/data/kb]
 """
@@ -43,6 +45,9 @@ def _convert(item: dict, topic: str, subtopic: dict, kind: str, titles: dict[str
         return None
     if not str(item.get("answer", "")).strip() or not str(item.get("statement", "")).strip():
         return None
+    hints = _hints(item, titles)
+    if kind == "task" and not hints:
+        return None
     return {
         "external_id": item["id"],
         "kind": kind,                      # "task" — проверочное задание, "example" — разобранный пример
@@ -56,7 +61,7 @@ def _convert(item: dict, topic: str, subtopic: dict, kind: str, titles: dict[str
         "answer_type": item["answer_type"],
         "explanation": item.get("solution", ""),
         "common_mistake": item.get("common_mistake"),
-        "error_hints": _hints(item, titles),
+        "error_hints": hints,
     }
 
 

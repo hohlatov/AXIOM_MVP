@@ -1,7 +1,8 @@
 {
   "schema_version": "2.1",
   "course": "ОГЭ по математике",
-  "architecture": "hybrid_llm_generation",
+  "architecture": "bank_first_adaptive_practice",
+  "generation_policy": "Ученик получает только карточки из банка со статусом authored или legacy_latexified. LLM не создаёт математическое содержание задания; свободная генерация допускается только явным техническим флагом для внутренней модерации.",
   "topic_file_count": 49,
   "topic_files": [
     "01_числа_и_вычисления/1_1_натуральные_и_целые_числа.json",

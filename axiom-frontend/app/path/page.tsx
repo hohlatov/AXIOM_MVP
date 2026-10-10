@@ -197,9 +197,9 @@ export default function PathPage() {
                   {progress?.open_mistakes ? `В работе: ${progress.open_mistakes}` : "Сейчас ничего не ждёт разбора"}
                 </p>
               </Link>
-              <Link href="/trainer" className="focus-ring rounded-card border border-hairline bg-card p-4 hover:bg-paper">
-                <p className="text-sm font-semibold text-ink">Свободная практика</p>
-                <p className="mt-1 text-sm text-muted">Любая тема без плана. В ритм недели не засчитывается</p>
+              <Link href="/skills" className="focus-ring rounded-card border border-hairline bg-card p-4 hover:bg-paper">
+                <p className="text-sm font-semibold text-ink">Навыки</p>
+                <p className="mt-1 text-sm text-muted">Любой навык ОГЭ по номеру задания, с теорией. В ритм недели не засчитывается</p>
               </Link>
             </section>
           </>
