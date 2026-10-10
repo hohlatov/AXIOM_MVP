@@ -154,10 +154,12 @@ async def grade_extended(task: dict, work: dict) -> dict:
     strengths, issues, next_step, structural_check. Структурная проверка графика (№22) и построения (№23–25) у неё
     детерминированная и работает без ключа LLM; балл ставит только модель."""
     max_score = int((task.get("grading_focus") or {}).get("max_score", 2))
-    if settings.ai_service_mock:
+    if settings.ai_service_mock or not settings.oge_ai_grading_enabled:
+        verdict = ("Решение сохранено. Проверка в демо-режиме: сравни с образцом по критериям." if settings.ai_service_mock
+                   else "Решение сохранено. Автопроверка пока выключена: сравни своё решение с образцом по критериям.")
         return {
             "score": None, "max_score": max_score, "is_preliminary": True, "ai_used": False,
-            "verdict": "Решение сохранено. Проверка в демо-режиме: сравни с образцом по критериям.",
+            "verdict": verdict,
             "strengths": [], "issues": [], "next_step": "",
             "structural_check": {"status": "not_applicable", "findings": []},
         }

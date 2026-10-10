@@ -377,3 +377,20 @@ async def test_submissions_are_deleted_with_the_student(client):
         await db.delete(user)
         await db.commit()
         assert await db.scalar(select(func.count()).select_from(OgeSubmission).where(OgeSubmission.user_id == user_id)) == 0
+
+
+async def test_ai_grading_switched_off_never_calls_the_ai_service(client, monkeypatch):
+    """OGE_AI_GRADING_ENABLED=false: даже с настоящим ИИ-сервисом (не mock) платный вызов модели не делается."""
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    monkeypatch.setattr(settings, "oge_ai_grading_enabled", False)
+
+    class NoNetwork:
+        def __init__(self, *a, **kw):
+            raise AssertionError("запрос в ИИ-сервис при выключенной автопроверке")
+
+    monkeypatch.setattr(ai_client.httpx, "AsyncClient", NoNetwork)
+    headers = await login(client)
+    t = await oge_task(21)
+    out = (await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str(t.id), "work": WORK})).json()
+    assert out["score"] is None and out["ai_used"] is False and "выключена" in out["verdict"]
+    assert out["reference_solution"] == t.grading["reference_solution"]

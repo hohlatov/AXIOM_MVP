@@ -59,6 +59,9 @@ class Settings(BaseSettings):
     ai_service_timeout_seconds: int = 20
     # Проверка развёрнутого решения моделью дольше ответа в чате (до 700 токенов JSON) — отдельный таймаут.
     ai_grade_timeout_seconds: int = 45
+    # Проверка части 2 ОГЭ моделью тратит деньги с ключа (≈ 1 вызов LLM на каждое «Проверить»). Пока выключена:
+    # решение сохраняется, ученик сверяется с образцом по критериям; в сервис ИИ запрос не уходит вовсе.
+    oge_ai_grading_enabled: bool = False
     ai_service_token: str = ""  # X-Service-Token; должен совпадать с AXIOM_SERVICE_TOKEN у axiom-ai
     ai_service_mock: bool = True  # true = не ходит по сети, отдаёт тестовые данные (см. app/core/ai_client.py)
 
