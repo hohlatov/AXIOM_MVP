@@ -16,7 +16,7 @@ from .grader import AIGrader
 from .ai_tutor import AITutorService
 from .tutor import ShortTaskTutor
 from .repository import TaskRepository
-from .schemas import GradeRequest, GradeResponse, ShortAnswerRequest, ShortAnswerResponse, TutorRequest, TutorResponse, SkillGenerateRequest, SkillTheoryRequest, SkillCheckRequest, AITutorRequest, AITutorResponse
+from .schemas import GradeRequest, GradeResponse, TaskGradeRequest, ShortAnswerRequest, ShortAnswerResponse, TutorRequest, TutorResponse, SkillGenerateRequest, SkillTheoryRequest, SkillCheckRequest, AITutorRequest, AITutorResponse
 from .skills import SkillsService
 from .structural import structural_check
 from .exam import check_short_answer
@@ -189,11 +189,7 @@ def tutor_help(req: TutorRequest):
         question=req.question,
     )
 
-@app.post("/api/grade", response_model=GradeResponse)
-def grade(req: GradeRequest):
-    task = repo.get_private(req.task_id)
-    if not task:
-        raise HTTPException(404,"Неизвестный task_id.")
+def _grade_task(task: dict, req: GradeRequest | TaskGradeRequest) -> GradeResponse:
     n = int(task.get("task_number",0))
     if n < 20:
         raise HTTPException(400,"Для 1–19 используется /api/answer.")
@@ -208,6 +204,20 @@ def grade(req: GradeRequest):
         geometry=req.geometry,
         structural=structural,
     )
+
+
+@app.post("/api/grade", response_model=GradeResponse)
+def grade(req: GradeRequest):
+    task = repo.get_private(req.task_id)
+    if not task:
+        raise HTTPException(404,"Неизвестный task_id.")
+    return _grade_task(task, req)
+
+
+@app.post("/api/grade/task", response_model=GradeResponse)
+def grade_task(req: TaskGradeRequest):
+    """То же, что /api/grade, но задание приходит в запросе: AXIOM хранит банк у себя, id этого сервиса не знает."""
+    return _grade_task(req.task, req)
 
 
 # --- Production React frontend ---

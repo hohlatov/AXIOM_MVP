@@ -11,7 +11,10 @@ export type OgeTask = {
   visual: Record<string, unknown> | null;
   answer_format: string | null;
   context_key: string | null;
+  criteria: OgeCriteria | null;   // часть 2: критерии на 0/1/2 балла (на ОГЭ открыты)
 };
+
+export type OgeCriteria = { max_score?: number; score_2?: string; score_1?: string; score_0?: string };
 
 export type OgeTable = { headers: string[]; rows: (string | number)[][]; caption?: string };
 
@@ -33,6 +36,9 @@ export type OgeVariant = {
   solved: number[];
   answered: number[];
   total: number;
+  points: number;                         // часть 1 — по 1 баллу, часть 2 — лучшая оценка
+  max_points: number;                     // 31, как на ОГЭ (у вариантов до 10.10 — 19)
+  part2: Record<string, number | null>;   // номер 20–25 → лучший балл (null — решение без оценки)
   finished: boolean;
 };
 
@@ -52,6 +58,36 @@ export type OgeAnswer = {
   variant_solved: number | null;
 };
 
+/** Развёрнутое решение — в формате редакторов Валентины (components/oge/editors). */
+export type OgeWork = {
+  steps: { id: string; latex: string }[];
+  graph: Record<string, unknown> | null;
+  geometry: Record<string, unknown> | null;
+};
+
+export type OgeGrade = {
+  score: number | null;                   // null — без оценки модели: самопроверка по образцу и критериям
+  max_score: number;
+  ai_used: boolean;
+  verdict: string;
+  strengths: string[];
+  issues: string[];
+  next_step: string;
+  structural: { status: string; findings: string[] };
+  reference_solution: string | null;
+  xp_awarded: number;
+  variant_points: number | null;
+};
+
+export type OgeSubmission = { work: OgeWork; result: OgeGrade };
+
+export const EMPTY_WORK: OgeWork = { steps: [{ id: "step_1", latex: "" }], graph: null, geometry: null };
+
+/** Есть ли что отправлять на проверку — сервис отвечает 422 на пустое решение. */
+export function workIsEmpty(w: OgeWork): boolean {
+  return !w.steps.some((s) => s.latex.trim()) && !w.graph && !w.geometry;
+}
+
 /** Таблица задания 1–5 лежит в visual.table, у блока — в context.table. */
 export function taskTable(task: OgeTask): OgeTable | null {
   const t = (task.visual as { table?: OgeTable } | null)?.table;
@@ -59,5 +95,6 @@ export function taskTable(task: OgeTask): OgeTable | null {
 }
 
 /** Номера, для которых есть тренировка отдельными заданиями (1–5 решаются блоком). */
-export const STANDALONE_NUMBERS = Array.from({ length: 14 }, (_, i) => i + 6);
-export const PART1_NUMBERS = Array.from({ length: 19 }, (_, i) => i + 1);
+export const STANDALONE_NUMBERS = Array.from({ length: 20 }, (_, i) => i + 6);
+export const VARIANT_NUMBERS = Array.from({ length: 25 }, (_, i) => i + 1);
+export const isPart2 = (n: number) => n >= 20;

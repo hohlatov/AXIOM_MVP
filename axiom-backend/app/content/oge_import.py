@@ -31,7 +31,7 @@ def _task_fields(item: dict, version: str) -> dict:
         options=item["options"], correct_answer=item["answer"], explanation=item["solution"] or "",
         source=SOURCE, external_id=item["external_id"], kb_version=version, notation="latex",
         oge_number=item["oge_number"], subtopic_title=item["subtopic"], visual=item["visual"],
-        context_key=item["context_key"],
+        context_key=item["context_key"], grading=item.get("grading"),
     )
 
 

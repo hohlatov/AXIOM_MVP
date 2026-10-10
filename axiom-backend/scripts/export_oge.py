@@ -7,7 +7,10 @@ app/content/oge_bank.json (docs/architecture/valentina-ui-migration.md, фаза
 Что берём:
   - блоки заданий 1–5 с общим условием (текст, картинка, таблица) — все, полные и неполные;
   - отдельные задания 6–19: условие, варианты ответа, ответ, решение и данные для рисунка;
-  - часть 2 (20–25) пока не берём — она появится вместе с редакторами (фаза 2).
+  - часть 2 (20–25): условие и критерии — публично; эталонный график (№22), эталонное построение (№23–25), образец
+    решения и ответ — в закрытом поле grading, оно уходит только в проверку ИИ-сервиса и ученику не отдаётся.
+    Поле visualization у №22 у Валентины публичное, но содержит упрощённое выражение и выколотые точки —
+    фактически половину решения; у нас оно закрытое.
 
 Запуск (из axiom-backend):  python -m scripts.export_oge [--bank ../axiom-ai/backend/data/tasks_1-25.json]
 """
@@ -28,6 +31,8 @@ ASSET_URL = "/oge/"
 
 # Поля, нужные только чтобы нарисовать условие. Решение и «график-ответ» сюда не входят: их нельзя показывать до ответа.
 VISUAL_KEYS = ("visualization", "diagram", "graph", "points", "range", "axis_marks", "visual_options")
+# Часть 2: всё, что нужно проверке (структурной и ИИ), но не ученику до ответа. Критерии (grading_focus) API отдаёт отдельно.
+GRADING_KEYS = ("grading_focus", "reference_solution", "solution_graph", "solution_diagram", "visualization", "answer", "context")
 DIFFICULTY = {"базовый": 1, "сложный": 3}
 
 
@@ -112,15 +117,16 @@ def build(raw: list[dict], bank_version: str) -> dict:
                 "oge_number": n, "topic": block.get("topic") or "Прикладные задачи", "subtopic": block.get("subtopic"),
                 "difficulty": _difficulty(block.get("difficulty")), "question": question,
                 "options": None, "answer": str(t.get("answer", "")), "solution": t.get("solution", ""),
-                "visual": {"table": table} if table else None, "context_key": key,
+                "visual": {"table": table} if table else None, "context_key": key, "grading": None,
             })
     for t in raw:
         if "tasks" in t:
             continue
         n = int(t.get("task_number") or 0)
-        if not 6 <= n <= 19:
+        if not 6 <= n <= 25:
             continue
-        visual = {k: t[k] for k in VISUAL_KEYS if t.get(k) not in (None, [], {}, "")}
+        part2 = n >= 20
+        visual = None if part2 else {k: t[k] for k in VISUAL_KEYS if t.get(k) not in (None, [], {}, "")}
         tasks.append({
             # Одно условие («На рисунке изображено множество решений…») бывает у разных заданий с разным рисунком и
             # ответом, поэтому в id входят подтема и ответ (у Валентины id из номера, условия и порядкового номера совпадают).
@@ -131,6 +137,7 @@ def build(raw: list[dict], bank_version: str) -> dict:
             "options": [str(o) for o in t["options"]] if t.get("options") else None,
             "answer": str(t.get("answer", "")), "solution": t.get("solution", ""),
             "visual": visual or None, "context_key": None,
+            "grading": {k: t.get(k) for k in GRADING_KEYS if t.get(k) not in (None, [], {}, "")} if part2 else None,
         })
     ids = [t["external_id"] for t in tasks]
     duplicates = {i for i in ids if ids.count(i) > 1}

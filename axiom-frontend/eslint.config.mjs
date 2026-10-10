@@ -27,6 +27,16 @@ const eslintConfig = [
       "react-hooks/set-state-in-effect": "off",
     },
   },
+  {
+    // Редакторы развёрнутого решения перенесены из сервиса Валентины без правок (кроме путей импорта и
+    // "use client"), чтобы её обновления переносились диффом. react-hooks/refs ругается на чтение истории
+    // undo/redo в рендере для disabled у кнопок — перерисовку там даёт отдельный счётчик historyTick.
+    files: ["components/oge/editors/**"],
+    rules: {
+      "react-hooks/refs": "off",
+      "react-hooks/exhaustive-deps": "off",
+    },
+  },
 ];
 
 export default eslintConfig;

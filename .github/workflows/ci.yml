@@ -86,6 +86,8 @@ jobs:
         run: npx eslint .
       - name: Юнит-тесты (lib/)
         run: npm test
+      - name: Тесты движков редакторов графика и чертежа (node --test, как у Валентины)
+        run: npm run test:editors
       - name: Сборка
         run: npm run build
 

@@ -11,9 +11,11 @@ from sqlalchemy import delete, func, select
 
 import app.db.session as db_session
 from app.content import oge_import
+from app.core import ai_client
 from app.core.answer_check import task_answer_matches
 from app.core.config import settings
-from app.models.trainer import OgeContext, TrainerTask
+from app.models.trainer import OgeContext, OgeSubmission, TaskAttempt, TrainerTask
+from app.models.user import User
 
 PASSWORD = "testpassword123"
 BANK = oge_import.load_bank()
@@ -55,7 +57,7 @@ async def oge_task(number: int) -> TrainerTask:
 # --- Банк и проверка ответов (без HTTP) ----------------------------------------------------------------------------
 
 def test_every_bank_answer_is_accepted_and_a_wrong_one_is_not():
-    for t in BANK["tasks"]:
+    for t in (x for x in BANK["tasks"] if x["oge_number"] < 20):
         assert task_answer_matches(t["answer"], t["answer"], t["options"]), (t["oge_number"], t["answer"])
         assert not task_answer_matches("-99999", t["answer"], t["options"]), (t["oge_number"], t["answer"])
 
@@ -73,9 +75,9 @@ def test_option_tasks_accept_number_and_text_of_the_right_option_only():
     assert checked == sum(1 for x in BANK["tasks"] if x["options"]) > 100
 
 
-def test_bank_has_every_number_of_part_one_and_complete_blocks():
+def test_bank_has_every_number_and_complete_blocks():
     numbers = {t["oge_number"] for t in BANK["tasks"]}
-    assert numbers == set(range(1, 20))
+    assert numbers == set(range(1, 26))
     assert sum(c["complete"] for c in BANK["contexts"]) >= 1
 
 
@@ -99,13 +101,13 @@ async def test_oge_tasks_never_appear_in_free_practice(client):
 
 # --- Каталог и тренировка по номерам -------------------------------------------------------------------------------
 
-async def test_catalog_lists_part_one_with_counts(client):
+async def test_catalog_lists_all_numbers_with_counts(client):
     headers = await login(client)
     cat = (await client.get("/api/v1/oge/catalog", headers=headers)).json()
-    assert [n["number"] for n in cat["numbers"]] == list(range(1, 20))
-    expected = {n: sum(1 for t in BANK["tasks"] if t["oge_number"] == n) for n in range(1, 20)}
+    assert [n["number"] for n in cat["numbers"]] == list(range(1, 26))
+    expected = {n: sum(1 for t in BANK["tasks"] if t["oge_number"] == n) for n in range(1, 26)}
     assert {n["number"]: n["count"] for n in cat["numbers"]} == expected
-    assert cat["part2_available"] is False
+    assert cat["part2_available"] is True
 
 
 async def test_tasks_by_number_hide_answers(client):
@@ -120,8 +122,8 @@ async def test_tasks_by_number_hide_answers(client):
     assert any(t["visual"] for t in tasks)                 # координатная прямая
 
 
-@pytest.mark.parametrize("number", [3, 20, 25, 0])
-async def test_numbers_outside_6_19_are_rejected(client, number):
+@pytest.mark.parametrize("number", [3, 26, 0])
+async def test_numbers_outside_6_25_are_rejected(client, number):
     headers = await login(client)
     assert (await client.get(f"/api/v1/oge/numbers/{number}", headers=headers)).status_code == 422
 
@@ -139,11 +141,14 @@ async def test_blocks_carry_context_and_tasks(client):
 async def test_variant_has_one_task_per_number_and_tasks_1_5_share_its_context(client):
     headers = await login(client)
     v = (await client.post("/api/v1/oge/variants", headers=headers)).json()
-    assert [t["number"] for t in v["tasks"]] == list(range(1, 20))
+    assert [t["number"] for t in v["tasks"]] == list(range(1, 26))
     assert all(t["context_key"] == v["context"]["key"] for t in v["tasks"][:5])
     assert all(t["context_key"] is None for t in v["tasks"][5:])
-    assert v["solved"] == [] and v["total"] == 19 and v["finished"] is False
-    assert "correct_answer" not in json.dumps(v)
+    assert v["solved"] == [] and v["total"] == 25 and v["finished"] is False
+    assert v["points"] == 0 and v["max_points"] == 31          # как на ОГЭ: 19 + 6 × 2
+    assert all(t["criteria"] for t in v["tasks"][19:]) and not any(t["criteria"] for t in v["tasks"][:19])
+    text = json.dumps(v)
+    assert "correct_answer" not in text and "reference_solution" not in text and "solution_graph" not in text
 
 
 async def test_variant_progress_is_kept_on_the_server(client):
@@ -237,3 +242,138 @@ async def test_flag_off_hides_oge(client, monkeypatch):
     monkeypatch.setattr(settings, "oge_tasks_enabled", False)
     for method, url in (("GET", "/api/v1/oge/catalog"), ("POST", "/api/v1/oge/variants"), ("GET", "/api/v1/oge/numbers/9")):
         assert (await client.request(method, url, headers=headers)).status_code == 404, url
+
+
+# --- Часть 2: развёрнутое решение (фаза 2) ---------------------------------------------------------------------------
+
+WORK = {"steps": [{"id": "s1", "latex": "x^2-4=0"}, {"id": "s2", "latex": "x=\\pm 2"}], "graph": None, "geometry": None}
+
+
+def fake_grader(score, calls=None):
+    async def grade_extended(task, work):
+        if calls is not None:
+            calls.append((task, work))
+        return {"score": score, "max_score": 2, "ai_used": True, "verdict": "Проверено", "strengths": ["Верный ход"],
+                "issues": [], "next_step": "Дальше", "structural_check": {"status": "ok", "findings": ["Ветви на месте"]}}
+    return grade_extended
+
+
+async def test_part2_task_shows_criteria_but_not_the_reference(client):
+    headers = await login(client)
+    resp = await client.get("/api/v1/oge/numbers/22", headers=headers)
+    assert resp.status_code == 200
+    tasks = resp.json()["tasks"]
+    assert tasks and all(t["criteria"] for t in tasks)
+    for secret in ("reference_solution", "solution_graph", "solution_diagram", "visualization", "correct_answer"):
+        assert secret not in resp.text, secret
+
+
+async def test_short_answer_and_extended_endpoints_do_not_mix(client):
+    headers = await login(client)
+    t20, t9 = await oge_task(20), await oge_task(9)
+    assert (await client.post("/api/v1/oge/answer", headers=headers, json={"task_id": str(t20.id), "answer": "1"})).status_code == 422
+    assert (await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str(t9.id), "work": WORK})).status_code == 422
+
+
+async def test_mock_grading_saves_the_solution_and_opens_the_reference(client):
+    headers = await login(client)
+    t = await oge_task(21)
+    resp = await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str(t.id), "work": WORK})
+    assert resp.status_code == 200
+    out = resp.json()
+    assert out["score"] is None and out["ai_used"] is False and out["max_score"] == 2
+    assert out["reference_solution"] == t.grading["reference_solution"] and out["xp_awarded"] == 0
+    saved = (await client.get(f"/api/v1/oge/tasks/{t.id}/submission", headers=headers)).json()
+    assert saved["work"]["steps"][1]["latex"] == "x=\\pm 2" and saved["result"]["verdict"] == out["verdict"]
+
+    other = await login(client, "other-p2@example.com")
+    assert (await client.get(f"/api/v1/oge/tasks/{t.id}/submission", headers=other)).json() is None
+    async with db_session.AsyncSessionLocal() as db:   # без оценки — не попытка: ни верной, ни неверной
+        assert await db.scalar(select(func.count()).select_from(TaskAttempt).where(TaskAttempt.task_id == t.id)) == 0
+
+
+async def test_grader_receives_private_references(client, monkeypatch):
+    headers = await login(client)
+    calls = []
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(2, calls))
+    t = await oge_task(22)
+    graph = {"points": [[0, 0], [1, 1]]}
+    assert (await client.post("/api/v1/oge/grade", headers=headers,
+                              json={"task_id": str(t.id), "work": {**WORK, "graph": graph}})).status_code == 200
+    task, work = calls[0]
+    assert task["task_number"] == 22 and task["condition"] == t.question and task["grading_focus"]
+    assert task.get("solution_graph") == t.grading.get("solution_graph")
+    assert work["graph"] == graph and work["solution"]["steps"][0]["latex"] == "x^2-4=0"
+
+
+async def test_variant_counts_best_part2_score_and_full_score_gives_xp(client, monkeypatch):
+    headers = await login(client)
+    v = (await client.post("/api/v1/oge/variants", headers=headers)).json()
+    t23 = next(t for t in v["tasks"] if t["number"] == 23)
+    body = {"task_id": t23["id"], "work": WORK, "variant_id": v["id"]}
+
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(1))
+    partial = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
+    assert partial["score"] == 1 and partial["variant_points"] == 1 and partial["xp_awarded"] == 0
+
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(2))
+    full = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
+    assert full["variant_points"] == 2 and full["xp_awarded"] > 0
+
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(0))
+    worse = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
+    assert worse["variant_points"] == 2                     # засчитывается лучшая попытка
+
+    current = (await client.get("/api/v1/oge/variants/current", headers=headers)).json()
+    assert current["part2"] == {"23": 2} and current["points"] == 2 and 23 in current["solved"]
+    assert (await client.get("/api/v1/mistakes", headers=headers)).json() == []   # 20–25 — не в журнал ошибок
+
+
+async def test_grade_rejects_task_outside_the_variant(client):
+    headers = await login(client)
+    v = (await client.post("/api/v1/oge/variants", headers=headers)).json()
+    t = await oge_task(24)
+    if str(t.id) != next(x["id"] for x in v["tasks"] if x["number"] == 24):
+        resp = await client.post("/api/v1/oge/grade", headers=headers,
+                                 json={"task_id": str(t.id), "work": WORK, "variant_id": v["id"]})
+        assert resp.status_code == 409
+
+
+async def test_grading_errors_are_explained_without_details(client, monkeypatch):
+    headers = await login(client)
+    t = await oge_task(25)
+
+    async def down(task, work):
+        raise ai_client.AIServiceError("connect error to http://internal:8001")
+
+    async def rejected(task, work):
+        raise ai_client.AIGradeRejected("Сначала запишите решение или построение.")
+
+    monkeypatch.setattr(ai_client, "grade_extended", down)
+    resp = await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str(t.id), "work": WORK})
+    assert resp.status_code == 503 and "internal" not in resp.text
+    monkeypatch.setattr(ai_client, "grade_extended", rejected)
+    resp = await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str(t.id), "work": WORK})
+    assert resp.status_code == 422 and "запишите" in resp.json()["detail"]
+    async with db_session.AsyncSessionLocal() as db:   # неудачная проверка не сохраняется
+        assert await db.scalar(select(func.count()).select_from(OgeSubmission).where(OgeSubmission.task_id == t.id)) == 0
+
+
+async def test_oversized_work_is_rejected(client):
+    headers = await login(client)
+    t = await oge_task(22)
+    huge = {**WORK, "graph": {"junk": "x" * 250_000}}
+    assert (await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str(t.id), "work": huge})).status_code == 413
+
+
+async def test_submissions_are_deleted_with_the_student(client):
+    headers = await login(client, "gone-p2@example.com")
+    t = await oge_task(20)
+    await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str(t.id), "work": WORK})
+    async with db_session.AsyncSessionLocal() as db:
+        user = await db.scalar(select(User).where(User.email == "gone-p2@example.com"))
+        user_id = user.id
+        assert await db.scalar(select(func.count()).select_from(OgeSubmission).where(OgeSubmission.user_id == user_id)) == 1
+        await db.delete(user)
+        await db.commit()
+        assert await db.scalar(select(func.count()).select_from(OgeSubmission).where(OgeSubmission.user_id == user_id)) == 0

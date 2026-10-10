@@ -1,0 +1,204 @@
+/* Сгенерировано из styles.css сервиса Валентины (scripts/scope_editors_css.py, docs/architecture/valentina-ui-migration.md):
+   только правила редакторов, под обёрткой .ve, цвета переведены на токены темы. Руками не править. */
+.ve button{border:1px solid rgb(var(--hairline));background:rgb(var(--card));border-radius:9px;padding:8px 11px;cursor:pointer}
+.ve button.active{background:rgb(var(--signal));color:rgb(var(--on-signal))}
+.ve .workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(520px,.9fr);gap:18px}
+.ve .workspace.single{grid-template-columns:1fr}
+.ve .mathEditor, .ve .sideEditor{background:rgb(var(--card));border:1px solid rgb(var(--hairline));border-radius:16px;padding:20px;min-width:0}
+.ve .sectionHeader, .ve .sideHeader{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.ve h1, .ve h2{margin:4px 0 14px}
+.ve .sectionHeader small, .ve .sideHeader small{color:rgb(var(--muted))}
+.ve .modeBadge{font-size:13px;background:rgb(var(--raised));border-radius:20px;padding:6px 10px;color:rgb(var(--muted))}
+.ve .toolbar{display:flex;flex-wrap:wrap;gap:6px;border-block:1px solid rgb(var(--hairline));padding:11px 0;margin-bottom:18px}
+.ve .toolbar button{font-size:15px}
+.ve .steps{display:flex;flex-direction:column;gap:10px}
+.ve .step{display:grid;grid-template-columns:30px 1fr;align-items:center}
+.ve .step>span{color:rgb(var(--muted))}
+.ve .step math-field{width:100%;min-height:50px;border:1px solid rgb(var(--hairline));border-radius:10px;padding:8px 12px;font-size:20px}
+.ve .addStep{align-self:flex-start;margin-left:30px;border-style:dashed;color:rgb(var(--muted))}
+.ve .inlineCheck{display:block;font-size:13px;color:rgb(var(--muted));margin-bottom:10px}
+.ve .plane{width:100%;aspect-ratio:720/520;border:1px solid rgb(var(--hairline));border-radius:12px;touch-action:none;cursor:crosshair}
+.ve .planeBg{fill:rgb(var(--card))}
+.ve .grid{stroke:rgb(var(--hairline));stroke-width:1}
+.ve .axis{stroke:rgb(var(--muted));stroke-width:1.5}
+.ve .curve{fill:none;stroke:rgb(var(--ink));stroke-width:2.5}
+.ve .point{fill:rgb(var(--ink))}
+.ve .label{font-size:12px;fill:rgb(var(--muted))}
+.ve .ink{fill:none;stroke:rgb(var(--muted));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ve .segment{stroke:rgb(var(--ink));stroke-width:2.5;stroke-linecap:round}
+.ve .sideHint{font-size:13px;color:rgb(var(--muted));line-height:1.5}
+@media(max-width:1100px){
+  .ve .workspace{grid-template-columns:1fr}
+}
+.ve button, .ve input{font: inherit;}
+.ve button{cursor: pointer;}
+.ve .geometry-shell{max-width: 1440px; margin: 0 auto; padding: 28px;}
+.ve .geometry-header{display:flex; gap:24px; justify-content:space-between; align-items:flex-start; margin-bottom:18px;}
+.ve .eyebrow{font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:rgb(var(--muted));}
+.ve h1{margin:6px 0 8px; font-size:30px; line-height:1.15; letter-spacing:-.03em;}
+.ve .geometry-header p{margin:0; color:rgb(var(--muted)); max-width:760px;}
+.ve .status-pill{background:rgb(var(--card)); border:1px solid rgb(var(--hairline)); border-radius:999px; padding:10px 14px; font-weight:700; white-space:nowrap; box-shadow:0 1px 2px rgba(16,24,40,.04);}
+.ve .toolbar{display:flex; align-items:center; gap:8px; background:rgb(var(--card)); border:1px solid rgb(var(--hairline)); padding:8px; border-radius:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(16,24,40,.05);}
+.ve .toolbar button{display:flex; align-items:center; gap:7px; border:0; background:transparent; border-radius:10px; padding:9px 12px; color:rgb(var(--ink));}
+.ve .toolbar button:hover{background:rgb(var(--card));}
+.ve .toolbar button.active{background:rgb(var(--ai)); color:rgb(var(--on-signal));}
+.ve .toolbar-spacer{flex:1;}
+.ve .workspace{display:grid; grid-template-columns:minmax(0, 1fr) 330px; gap:14px;}
+.ve .canvas-card, .ve .properties{background:rgb(var(--card)); border:1px solid rgb(var(--hairline)); border-radius:18px; box-shadow:0 1px 3px rgba(16,24,40,.05); overflow:hidden;}
+.ve .geometry-canvas{width:100%; height:clamp(560px,62vw,720px); display:block; background:rgb(var(--card)); touch-action:none; user-select:none;}
+.ve .geometry-canvas.draw{cursor:crosshair;}
+.ve .geometry-canvas.select{cursor:default;}
+.ve .grid-line{fill:none;stroke:rgb(var(--hairline));stroke-width:1}
+.ve .geometry-canvas.move{cursor:grab}
+.ve .geometry-canvas.move:active{cursor:grabbing}
+.ve .segment{stroke:rgb(var(--ai)); stroke-width:4; stroke-linecap:round; pointer-events:stroke;}
+.ve .segment.selected{stroke:rgb(var(--ai)); stroke-width:6;}
+.ve .raw-stroke{fill:none; stroke:rgb(var(--muted)); stroke-width:3; stroke-linecap:round; stroke-linejoin:round;}
+.ve .point-hit{fill:transparent; cursor:grab;}
+.ve .point-hit:active{cursor:grabbing;}
+.ve .point{fill:rgb(var(--card)); stroke:rgb(var(--ai)); stroke-width:3; pointer-events:none;}
+.ve .point.selected{fill:rgb(var(--ai)); stroke:rgb(var(--ai));}
+.ve .point-label{font-size:22px; font-weight:800; fill:rgb(var(--ai)); pointer-events:none; paint-order:stroke; stroke:rgb(var(--card)); stroke-width:6px; stroke-linejoin:round;}
+.ve .measure-label{font-size:18px; font-weight:700; fill:rgb(var(--ink)); text-anchor:middle; paint-order:stroke; stroke:rgb(var(--card)); stroke-width:6px;}
+.ve .canvas-hint{border-top:1px solid rgb(var(--hairline)); padding:11px 16px; font-size:13px; color:rgb(var(--muted));}
+.ve .properties{padding:18px; min-height:620px;}
+.ve .properties h2{margin:0 0 16px; font-size:18px;}
+.ve .empty-properties{display:flex; flex-direction:column; gap:5px; padding:16px; background:rgb(var(--card)); border-radius:12px; color:rgb(var(--muted));}
+.ve .empty-properties strong{color:rgb(var(--ink));}
+.ve .property-group{display:flex; flex-direction:column; gap:8px; padding:14px; background:rgb(var(--card)); border-radius:12px; margin-bottom:14px;}
+.ve .property-group label{font-weight:800;}
+.ve .input-caption{color:rgb(var(--muted)); font-size:12px; font-weight:700;}
+.ve .property-group input{border:1px solid rgb(var(--hairline)); border-radius:9px; padding:10px 11px; outline:none; background:rgb(var(--card));}
+.ve .property-group input:focus{border-color:rgb(var(--ai)); box-shadow:0 0 0 3px rgba(127,86,217,.12);}
+.ve .property-group p{margin:4px 0 0; color:rgb(var(--muted)); font-size:12px; line-height:1.45;}
+.ve .json-title{font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:rgb(var(--muted)); margin-bottom:8px;}
+@media (max-width: 980px){
+  .ve .workspace{grid-template-columns:1fr;}
+  .ve .properties{min-height:auto;}
+  .ve .geometry-header{flex-direction:column;}
+  .ve .toolbar{overflow:auto;}
+  .ve .geometry-canvas{height:520px;}
+}
+.ve .expandedGeometry{position:fixed!important;inset:10px!important;z-index:1200!important;max-width:none!important;margin:0!important;padding:18px!important;background:rgb(var(--card))!important;overflow:auto!important}
+.ve .expandedGeometry .geometry-canvas{height:calc(100vh - 220px);min-height:620px}
+.ve .expandedGeometry .workspace{grid-template-columns:minmax(0,1fr) 300px}
+.ve .relation-banner{padding:8px 12px; border-radius:10px; background:rgb(var(--warn-soft)); color:rgb(var(--warn)); font-size:13px; font-weight:800; white-space:nowrap;}
+.ve .constraint-mark{stroke:rgb(var(--ai)); stroke-width:4; stroke-linecap:round; pointer-events:none;}
+.ve .constraint-mark-fill{fill:none; stroke:rgb(var(--ai)); stroke-width:4; stroke-linecap:round; stroke-linejoin:round; pointer-events:none;}
+.ve .right-angle{fill:none; stroke:rgb(var(--brick)); stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; pointer-events:none;}
+.ve .right-angle.subtle{stroke:rgb(var(--ai)); stroke-width:3;}
+.ve .angle-arc{fill:none; stroke:rgb(var(--brick)); stroke-width:3; pointer-events:none;}
+.ve .angle-label{font-size:17px; font-weight:800; fill:rgb(var(--brick)); text-anchor:middle; dominant-baseline:middle; paint-order:stroke; stroke:rgb(var(--card)); stroke-width:5px; pointer-events:none;}
+.ve .inline-input{display:flex; align-items:center; gap:8px;}
+.ve .inline-input input{flex:1; min-width:0;}
+.ve .inline-input span{font-size:18px; font-weight:800;}
+.ve .relation-actions{display:grid; grid-template-columns:1fr; gap:7px; margin-top:4px;}
+.ve .property-action{display:flex; align-items:center; gap:8px; justify-content:flex-start; border:1px solid rgb(var(--hairline)); background:rgb(var(--card)); border-radius:9px; padding:9px 10px; color:rgb(var(--ink)); font-weight:750;}
+.ve .property-action:hover{background:rgb(var(--card)); border-color:rgb(var(--muted));}
+.ve .property-action.active{background:rgb(var(--card)); border-color:rgb(var(--brick)); color:rgb(var(--brick));}
+.ve .facts-panel{padding:14px; border:1px solid rgb(var(--hairline)); border-radius:12px; margin-top:14px;}
+.ve .fact-list{display:flex; flex-wrap:wrap; gap:7px;}
+.ve .fact-chip{padding:6px 9px; background:rgb(var(--card)); color:rgb(var(--ai)); border-radius:999px; font-size:12px; font-weight:800;}
+.ve .muted{color:rgb(var(--muted)); font-size:13px;}
+.ve .geometry-canvas.ink{cursor:crosshair;}
+.ve .ink-stroke{fill:none; stroke:rgb(var(--sigtext)); stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none;}
+.ve .ink-stroke.live{opacity:.72;}
+.ve .ink-confirmation{border:1px solid rgb(var(--sigtext)); background:rgb(var(--signal-soft)); border-radius:12px; padding:14px; margin-bottom:14px; display:flex; flex-direction:column; gap:8px;}
+.ve .ink-confirmation strong{color:rgb(var(--sigtext));}
+.ve .ink-confidence{font-size:12px; color:rgb(var(--sigtext)); font-weight:700;}
+.ve .ink-confirmation input{border:1px solid rgb(var(--sigtext)); border-radius:9px; padding:10px 11px; outline:none; background:rgb(var(--card)); font-weight:800; font-size:18px;}
+.ve .ink-confirm-actions{display:flex; gap:8px;}
+.ve .ink-confirm-actions button{border:0; border-radius:9px; padding:9px 12px; background:rgb(var(--sigtext)); color:rgb(var(--on-signal)); font-weight:800;}
+.ve .ink-confirm-actions button.secondary{background:rgb(var(--card)); color:rgb(var(--ink)); border:1px solid rgb(var(--hairline));}
+.ve .ink-confirm-actions button:disabled{opacity:.45; cursor:not-allowed;}
+.ve .taskCard{background:rgb(var(--card));border:1px solid rgb(var(--hairline));border-radius:16px;padding:20px;margin-bottom:18px}
+.ve .taskMeta{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.ve .taskMeta>div{display:flex;flex-direction:column;gap:4px}
+.ve .taskMeta span{font-size:13px;color:rgb(var(--muted))}
+.ve .taskMeta b{font-size:17px}
+.ve .condition{font-size:18px;line-height:1.6;margin:16px 0;white-space:pre-wrap}
+.ve .criteria{margin-top:14px;border-top:1px solid rgb(var(--hairline));padding-top:12px;color:rgb(var(--muted))}
+.ve .criteria div{margin:7px 0;line-height:1.45}
+.ve .graphModes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.ve .pieceHelp{font-size:13px;background:rgb(var(--card));border-radius:8px;padding:8px 10px;margin-bottom:8px;color:rgb(var(--muted))}
+.ve .piecePending{fill:rgb(var(--card));stroke:rgb(var(--muted));stroke-width:2;stroke-dasharray:2 2}
+.ve .checkPanel{display:flex;align-items:center;gap:12px;margin-top:16px}
+.ve .primaryCheck{background:rgb(var(--signal));color:rgb(var(--on-signal));border-color:rgb(var(--ink));font-weight:600;padding:11px 18px}
+.ve .primaryCheck:disabled{opacity:.55}
+.ve .checkError{color:rgb(var(--brick));font-size:14px}
+.ve .assessment{margin-top:16px;background:rgb(var(--card));border:1px solid rgb(var(--hairline));border-radius:16px;padding:20px;display:grid;grid-template-columns:150px 1fr;gap:20px}
+.ve .scoreBox{background:rgb(var(--card));border-radius:13px;padding:18px;display:flex;flex-direction:column;gap:8px;height:max-content}
+.ve .scoreBox span{font-size:12px;color:rgb(var(--muted))}
+.ve .scoreBox b{font-size:30px}
+.ve .assessmentBody h3{margin:0 0 14px}
+.ve .assessmentBody h4{margin:14px 0 6px;font-size:14px}
+.ve .assessmentBody ul{margin:0;padding-left:20px;line-height:1.5}
+.ve .nextStep{margin-top:16px;padding:12px 14px;background:rgb(var(--card));border-radius:10px}
+@media(max-width:700px){
+  .ve .assessment{grid-template-columns:1fr}
+  .ve .scoreBox{width:160px}
+}
+.ve .equal-angle-arc{fill:none;stroke:rgb(var(--ink));stroke-width:2.2;stroke-linecap:round}
+.ve .equal-angle-marks{pointer-events:none}
+.ve .semantic-circle{fill:none;stroke:rgb(var(--ink));stroke-width:3;cursor:pointer}
+.ve .semantic-circle.selected{stroke:rgb(var(--ai));stroke-width:5}
+.ve .circle-preview{fill:rgba(108,92,231,.06);stroke:rgb(var(--ai));stroke-width:3;stroke-dasharray:8 6;pointer-events:none}
+.ve .circleRadiusControl{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:9px;align-items:center}
+.ve .circleRadiusControl input[type="range"]{padding:0}
+.ve .circleRadiusControl input[type="number"]{width:100%}
+.ve .graphHeaderActions{display:flex;gap:6px}
+.ve .expandedEditor{position:fixed!important;inset:14px!important;z-index:1000!important;background:rgb(var(--card))!important;overflow:auto!important;padding:20px!important;box-shadow:0 20px 60px rgba(0,0,0,.28)!important}
+.ve .expandedEditor .plane{height:calc(100vh - 180px);width:100%;aspect-ratio:auto}
+.ve .geometryTaskFlow{display:flex;flex-direction:column;gap:18px}
+.ve .geometryTaskFlow>.geometry-shell{width:100%;max-width:none;margin:0;padding:0}
+.ve .geometryTaskFlow>.mathEditor{width:100%}
+.ve .geometryTaskFlow .workspace{grid-template-columns:minmax(0,1fr) 330px}
+.ve .snapRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ve .snapChoice{display:flex;align-items:center;gap:5px;font-size:12px;color:rgb(var(--muted))}
+.ve .snapChoice button{padding:4px 8px}
+.ve .curveInspector{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:10px;padding:10px 12px;background:rgb(var(--card));border-radius:10px}
+.ve .curveInspector label{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.ve .curveInspector input, .ve .curveInspector select{border:1px solid rgb(var(--hairline));border-radius:7px;padding:7px 9px}
+.ve .dashedCurve{stroke-dasharray:10 8}
+.ve .selectedGraphCurve{stroke-width:4}
+.ve .curveLabel{font-size:14px;font-weight:700;fill:rgb(var(--ink))}
+.ve .minorGrid{stroke:rgb(var(--card))}
+.ve .majorGrid{stroke:rgb(var(--hairline))}
+.ve .semantic-circle{pointer-events:stroke}
+.ve .toolChoice{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 10px;padding:9px 10px;background:rgb(var(--card));border-radius:9px;font-size:13px}
+.ve .toolChoice button{padding:6px 9px}
+.ve .inlineLabelPrompt{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;background:rgb(var(--card));border-radius:10px}
+.ve .inlineLabelPrompt input{flex:1;border:1px solid rgb(var(--hairline));border-radius:8px;padding:8px 10px}
+.ve .axisLabel{font-size:14px;font-weight:700;fill:rgb(var(--ink))}
+.ve .graphPointOpen{fill:rgb(var(--card));stroke:rgb(var(--ink));stroke-width:2.2}
+.ve .angle-choice-grid{display:flex;flex-wrap:wrap;gap:7px}
+.ve .angle-choice-grid .property-action{width:auto}
+.ve .graphPointHit{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
+.ve .draggableCurveLabel{cursor:grab;user-select:none;paint-order:stroke;stroke:rgb(var(--card));stroke-width:5px;stroke-linejoin:round}
+.ve .draggableCurveLabel.dragging{cursor:grabbing}
+.ve .historyActions{display:flex;gap:6px}
+.ve .historyActions button:disabled{opacity:.4;cursor:not-allowed}
+.ve .graphPointClosed{fill:rgb(var(--ink));stroke:rgb(var(--ink));stroke-width:2.2;pointer-events:none}
+.ve .primaryCheck{background:var(--axiom-accent);border-color:var(--axiom-accent);color:rgb(var(--on-signal))}
+.ve .primaryCheck:hover{background:var(--axiom-accent-hover);border-color:var(--axiom-accent-hover)}
+.ve .graphEditor .curve{stroke-width:1.8}
+.ve .graphEditor .selectedGraphCurve{stroke-width:2.7}
+.ve .graphEditor .graphPointClosed{r:4.5;stroke-width:1.4}
+.ve .graphEditor .graphPointOpen{r:4.5;stroke-width:1.6}
+.ve .graphEditor .piecePending{r:4.5}
+.ve .graphEditor .ink{stroke-width:1.5}
+.ve .inlineLabelPrompt{flex-wrap:wrap}
+.ve .inlineLabelPrompt>input{min-width:220px}
+.ve .graphLabelMathButtons{display:flex;gap:6px;flex-wrap:wrap;width:100%;padding-left:0}
+.ve .graphLabelMathButtons button{border:1px solid rgb(var(--ai) / .14);background:rgb(var(--card));color:rgb(var(--ai));border-radius:8px;padding:6px 9px;font-weight:700}
+.ve .graphLabelMathButtons button:hover{background:rgb(var(--ai) / .14);border-color:rgb(var(--ai))}
+.ve .textSolutionEditor{background:rgb(var(--card));border:1px solid rgb(var(--hairline));border-radius:16px;padding:20px;min-width:0}
+.ve .textSolutionHint{margin:0 0 12px;color:rgb(var(--muted));font-size:13px;line-height:1.45}
+.ve .mathTextArea{width:100%;min-width:0}
+.ve .mathTextToolbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;margin-bottom:7px;border:1px solid rgb(var(--hairline));border-radius:11px;background:rgb(var(--card))}
+.ve .mathTextToolbar button{border:1px solid rgb(var(--ai) / .14);background:rgb(var(--card));color:rgb(var(--ai));border-radius:8px;padding:6px 9px;font-weight:750}
+.ve .mathTextToolbar button:hover{background:rgb(var(--ai) / .14);border-color:rgb(var(--ai))}
+.ve .mathTextArea textarea{display:block;width:100%;min-height:230px;border:1px solid rgb(var(--hairline));border-radius:11px;padding:14px;font:16px/1.55 Inter,system-ui,sans-serif;resize:vertical;outline:none}
+.ve .mathTextArea textarea:focus{border-color:var(--axiom-accent);box-shadow:0 0 0 3px rgba(109,79,211,.1)}
+.ve .mathTypingHint{display:block;margin-top:7px;color:rgb(var(--muted));font-weight:500}
+.ve .mathTypingHint code{padding:1px 4px;border-radius:4px;background:rgb(var(--ai) / .14);color:rgb(var(--ai))}

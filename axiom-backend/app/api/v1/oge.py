@@ -5,6 +5,8 @@
 ответ записывается той же функцией, что и в практике (попытка, XP, журнал ошибок, карта навыков), а вариант —
 учебной сессией mode="oge_variant", поэтому его можно продолжить с другого устройства и он попадает в метрики.
 """
+import json
+import logging
 import random
 import uuid
 from collections import defaultdict
@@ -17,23 +19,28 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.auth import get_current_user
 from app.api.v1.progress import xp_total
 from app.api.v1.trainer import record_answer
+from app.core import ai_client
 from app.core import progress as rules
 from app.core.config import settings
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.session import LearningSession
-from app.models.trainer import OgeContext, TrainerTask
+from app.models.trainer import OgeContext, OgeSubmission, TrainerTask
 from app.models.user import User
 from app.schemas.oge import (
-    OgeAnswerIn, OgeAnswerOut, OgeBlockOut, OgeCatalogOut, OgeContextOut, OgeNumberOut, OgeNumberTasksOut,
-    OgeTaskOut, OgeVariantOut,
+    OgeAnswerIn, OgeAnswerOut, OgeBlockOut, OgeCatalogOut, OgeContextOut, OgeGradeIn, OgeGradeOut, OgeNumberOut,
+    OgeNumberTasksOut, OgeStructural, OgeSubmissionOut, OgeTaskOut, OgeVariantOut, OgeWork,
 )
 
 router = APIRouter(prefix="/oge", tags=["oge"])
+logger = logging.getLogger("axiom.oge")
 
 SOURCE = "oge"
 MODE = "oge_variant"
 PART1 = range(1, 20)
+PART2 = range(20, 26)
+VARIANT = range(1, 26)
+MAX_WORK_BYTES = 200_000   # шаги + график + построение; редакторы Валентины дают десятки килобайт
 
 
 def require_oge() -> None:
@@ -54,9 +61,10 @@ def answer_format(task: TrainerTask) -> str | None:
 
 
 def task_out(t: TrainerTask) -> OgeTaskOut:
+    criteria = (t.grading or {}).get("grading_focus") if t.oge_number in PART2 else None
     return OgeTaskOut(id=t.id, number=t.oge_number, topic=t.topic, subtopic=t.subtopic_title, difficulty=t.difficulty,
                       question=t.question, options=t.options, visual=t.visual, answer_format=answer_format(t),
-                      context_key=t.context_key)
+                      context_key=t.context_key, criteria=criteria)
 
 
 def context_out(c: OgeContext) -> OgeContextOut:
@@ -76,15 +84,16 @@ async def catalog(user: User = Depends(get_current_user), db: AsyncSession = Dep
         select(TrainerTask.oge_number, func.min(TrainerTask.topic), func.count())
         .where(TrainerTask.source == SOURCE).group_by(TrainerTask.oge_number).order_by(TrainerTask.oge_number)
     )).all()
-    return OgeCatalogOut(numbers=[OgeNumberOut(number=n, title=title, count=count) for n, title, count in rows if n in PART1])
+    numbers = [OgeNumberOut(number=n, title=title, count=count) for n, title, count in rows if n in VARIANT]
+    return OgeCatalogOut(numbers=numbers, part2_available=any(n.number in PART2 for n in numbers))
 
 
 @router.get("/numbers/{number}", response_model=OgeNumberTasksOut, dependencies=[Depends(require_oge)])
 async def tasks_by_number(number: int, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
-    """Тренировка по номеру 6–19: все варианты этого номера, в постоянном порядке банка."""
-    if not 6 <= number <= 19:
+    """Тренировка по номеру 6–25: все варианты этого номера, в постоянном порядке банка."""
+    if not 6 <= number <= 25:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                            detail="Задания 1–5 решаются блоком с общим условием, 20–25 пока недоступны")
+                            detail="Задания 1–5 решаются блоком с общим условием")
     tasks = (await db.scalars(
         select(TrainerTask).where(TrainerTask.source == SOURCE, TrainerTask.oge_number == number)
         .order_by(TrainerTask.difficulty, TrainerTask.external_id)
@@ -106,16 +115,27 @@ async def blocks(user: User = Depends(get_current_user), db: AsyncSession = Depe
     return [OgeBlockOut(context=context_out(c), tasks=[task_out(t) for t in by_ctx[c.key]]) for c in contexts]
 
 
+def _max_score(task: TrainerTask) -> int:
+    return int(((task.grading or {}).get("grading_focus") or {}).get("max_score", 2)) if task.oge_number in PART2 else 1
+
+
 async def _variant_out(db: AsyncSession, session: LearningSession) -> OgeVariantOut:
     plan = session.plan
-    ids = [uuid.UUID(plan["tasks"][str(n)]) for n in PART1]
+    numbers = sorted(int(n) for n in plan["tasks"])        # варианты до фазы 2 — только 1–19
+    ids = [uuid.UUID(plan["tasks"][str(n)]) for n in numbers]
     tasks = {t.id: t for t in (await db.scalars(select(TrainerTask).where(TrainerTask.id.in_(ids)))).all()}
     context = await db.get(OgeContext, plan["context"])
     answers = plan.get("answers", {})
+    part2 = plan.get("part2", {})
+    by_number = {tasks[i].oge_number: tasks[i] for i in ids}
+    full_part2 = [int(n) for n, s in part2.items() if s is not None and s >= _max_score(by_number[int(n)])]
+    points = sum(1 for ok in answers.values() if ok) + sum(s for s in part2.values() if s)
     return OgeVariantOut(
         id=session.id, context=context_out(context), tasks=[task_out(tasks[i]) for i in ids],
-        solved=sorted(int(n) for n, ok in answers.items() if ok), answered=sorted(int(n) for n in answers),
-        total=len(PART1), finished=session.status != "active",
+        solved=sorted([int(n) for n, ok in answers.items() if ok] + full_part2),
+        answered=sorted({*(int(n) for n in answers), *(int(n) for n in part2)}),
+        total=len(numbers), points=points, max_points=sum(_max_score(t) for t in tasks.values()),
+        part2={n: s for n, s in part2.items()}, finished=session.status != "active",
     )
 
 
@@ -128,7 +148,7 @@ async def _active_variant(db: AsyncSession, user: User) -> LearningSession | Non
 
 @router.post("/variants", response_model=OgeVariantOut, dependencies=[Depends(require_oge), Depends(user_write_limit)])
 async def new_variant(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
-    """Новый вариант части 1: случайный полный блок 1–5 и по одному случайному заданию 6–19.
+    """Новый вариант ОГЭ: случайный полный блок 1–5 и по одному случайному заданию 6–25.
     Незаконченный прошлый вариант закрывается — одновременно идёт только один."""
     contexts = (await db.scalars(select(OgeContext).where(OgeContext.complete.is_(True)))).all()
     if not contexts:
@@ -136,9 +156,9 @@ async def new_variant(user: User = Depends(get_current_user), db: AsyncSession =
     context = random.choice(contexts)
     pool = defaultdict(list)
     for t in (await db.scalars(select(TrainerTask).where(TrainerTask.source == SOURCE))).all():
-        if t.oge_number in PART1 and (t.oge_number > 5 or t.context_key == context.key):
+        if t.oge_number in VARIANT and (t.oge_number > 5 or t.context_key == context.key):
             pool[t.oge_number].append(t)
-    missing = [n for n in PART1 if not pool[n]]
+    missing = [n for n in VARIANT if not pool[n]]
     if missing:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=f"В банке нет заданий № {missing}")
 
@@ -148,7 +168,8 @@ async def new_variant(user: User = Depends(get_current_user), db: AsyncSession =
         previous.status, previous.finished_at = "abandoned", now
     session = LearningSession(
         id=uuid.uuid4(), user_id=user.id, subject="math", mode=MODE, status="active", started_at=now,
-        plan={"context": context.key, "tasks": {str(n): str(random.choice(pool[n]).id) for n in PART1}, "answers": {}},
+        plan={"context": context.key, "tasks": {str(n): str(random.choice(pool[n]).id) for n in VARIANT},
+              "answers": {}, "part2": {}},
     )
     db.add(session)
     await db.commit()
@@ -178,6 +199,9 @@ async def answer(payload: OgeAnswerIn, user: User = Depends(get_current_user), d
     """Ответ на задание ОГЭ — из варианта или из тренировки по номерам. В варианте номер засчитывается решённым
     после первого верного ответа; повторные попытки разрешены, как на тренировке."""
     task = await _oge_task(db, payload.task_id)
+    if task.oge_number in PART2:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                            detail="Задания 20–25 проверяются развёрнутым решением")
     session = None
     if payload.variant_id:
         session = await db.get(LearningSession, payload.variant_id)
@@ -205,3 +229,82 @@ async def answer(payload: OgeAnswerIn, user: User = Depends(get_current_user), d
         error_code=progress.error_code, error_title=progress.error_title, error_hint=progress.error_hint,
         variant_solved=solved,
     )
+
+
+# --- Часть 2: развёрнутое решение ------------------------------------------------------------------------------------
+
+def _grading_task(task: TrainerTask) -> dict:
+    """Задание для проверки в сервисе Валентины: публичная часть + закрытые эталоны (в её формате банка)."""
+    return {**(task.grading or {}), "task_number": task.oge_number, "condition": task.question, "topic": task.topic,
+            "subtopic": task.subtopic_title, "solution": task.explanation}
+
+
+def _grade_out(result: dict, task: TrainerTask) -> OgeGradeOut:
+    structural = result.get("structural_check") or {}
+    return OgeGradeOut(
+        score=result.get("score"), max_score=int(result.get("max_score") or _max_score(task)),
+        ai_used=bool(result.get("ai_used")), verdict=str(result.get("verdict") or ""),
+        strengths=[str(x) for x in result.get("strengths") or []][:4], issues=[str(x) for x in result.get("issues") or []][:4],
+        next_step=str(result.get("next_step") or ""),
+        structural=OgeStructural(status=str(structural.get("status") or "not_applicable"),
+                                 findings=[str(x) for x in structural.get("findings") or []][:6]),
+        reference_solution=(task.grading or {}).get("reference_solution"),
+    )
+
+
+@router.post("/grade", response_model=OgeGradeOut, dependencies=[Depends(require_oge), Depends(user_write_limit)])
+async def grade(payload: OgeGradeIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Проверка развёрнутого решения 20–25 через сервис Валентины (POST /api/grade/task).
+    Структурная проверка графика и построения работает всегда; балл ставит модель, без неё score=None — тогда ученик
+    сверяется с образцом по критериям, а попытка не засчитывается ни верной, ни неверной."""
+    task = await _oge_task(db, payload.task_id)
+    if task.oge_number not in PART2:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Развёрнутое решение — только для 20–25")
+    work = payload.work.model_dump()
+    if len(json.dumps(work, ensure_ascii=False).encode("utf-8")) > MAX_WORK_BYTES:
+        raise HTTPException(status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail="Решение слишком большое")
+    session = None
+    if payload.variant_id:
+        session = await db.get(LearningSession, payload.variant_id)
+        if (not session or session.user_id != user.id or session.mode != MODE or session.status != "active"
+                or session.plan["tasks"].get(str(task.oge_number)) != str(task.id)):
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание не из текущего варианта")
+
+    try:
+        result = await ai_client.grade_extended(_grading_task(task), {"solution": {"steps": work["steps"]},
+                                                                      "graph": work["graph"], "geometry": work["geometry"]})
+    except ai_client.AIGradeRejected as e:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e)) from e
+    except ai_client.AIServiceError:
+        logger.warning("grade: AI service unavailable")
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                            detail="Проверка сейчас недоступна. Решение не потеряно — попробуй через минуту.")
+    out = _grade_out(result, task)
+
+    db.add(OgeSubmission(user_id=user.id, task_id=task.id, session_id=session.id if session else None, work=work,
+                         result=out.model_dump(mode="json"), score=out.score, max_score=out.max_score, ai_used=out.ai_used))
+    if out.score is not None:
+        # Оценённое решение — попытка для карты навыков. XP — только за полный балл; в журнал ошибок 20–25 не пишем:
+        # его «аналог» решается коротким ответом, а здесь нужен развёрнутый — разбор идёт по образцу и критериям.
+        full = out.score >= out.max_score
+        _, progress = await record_answer(db, user, task, "[развёрнутое решение]", session_id=session.id if session else None,
+                                          block="oge", is_correct=full, with_progress=full)
+        out.xp_awarded = progress.xp_awarded
+    if session:
+        part2 = dict(session.plan.get("part2", {}))
+        key = str(task.oge_number)
+        best = part2.get(key)
+        part2[key] = out.score if best is None else (max(best, out.score) if out.score is not None else best)
+        session.plan = {**session.plan, "part2": part2}
+    await db.commit()
+    if session:
+        out.variant_points = (await _variant_out(db, session)).points
+    return out
+
+
+@router.get("/tasks/{task_id}/submission", response_model=OgeSubmissionOut | None, dependencies=[Depends(require_oge)])
+async def last_submission(task_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Последнее решение ученика по заданию — чтобы вернуться к нему с другого устройства."""
+    row = await db.scalar(select(OgeSubmission).where(OgeSubmission.user_id == user.id, OgeSubmission.task_id == task_id)
+                          .order_by(OgeSubmission.created_at.desc()).limit(1))
+    return OgeSubmissionOut(work=OgeWork(**row.work), result=OgeGradeOut(**row.result)) if row else None

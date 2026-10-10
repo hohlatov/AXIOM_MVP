@@ -4,17 +4,18 @@ import { useCallback, useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { Button } from "@/components/ui";
 import { OgeContextBlock } from "@/components/oge/OgeContextBlock";
+import { OgePart2Card } from "@/components/oge/OgePart2Card";
 import { OgeTaskCard } from "@/components/oge/OgeTaskCard";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { useRequireAuth } from "@/lib/auth";
-import { PART1_NUMBERS, STANDALONE_NUMBERS, type OgeBlock, type OgeTask, type OgeVariant } from "@/lib/oge";
+import { STANDALONE_NUMBERS, isPart2, type OgeBlock, type OgeGrade, type OgeTask, type OgeVariant } from "@/lib/oge";
 
 type Mode = "variant" | "numbers";
 
 /**
- * «Варианты ОГЭ» (docs/architecture/valentina-ui-migration.md, фаза 1): полный вариант части 1 и тренировка по номерам
- * на банке Валентины. Вариант и ответы хранятся на сервере — его можно продолжить с другого устройства.
+ * «Варианты ОГЭ» (docs/architecture/valentina-ui-migration.md, фазы 1–2): полный вариант 1–25 и тренировка по номерам
+ * на банке Валентины. Вариант, ответы и развёрнутые решения хранятся на сервере — его можно продолжить с другого устройства.
  */
 export default function OgePage() {
   const { user, loading } = useRequireAuth();
@@ -25,7 +26,7 @@ export default function OgePage() {
       <div className="max-w-5xl">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Варианты ОГЭ</h1>
         <p className="mt-1 text-sm text-muted">
-          Часть 1 · задания 1–19 из банка в формате ОГЭ. Часть 2 с развёрнутым решением появится позже.
+          Задания 1–25 в формате ОГЭ: часть 1 с кратким ответом и часть 2 с развёрнутым решением.
         </p>
         <div role="tablist" aria-label="Режим" className="mt-5 inline-flex gap-1 rounded-lg border border-hairline bg-card p-1">
           {([["variant", "Вариант"], ["numbers", "По номерам"]] as const).map(([key, label]) => (
@@ -92,10 +93,10 @@ function VariantMode() {
   if (!variant) {
     return (
       <section className="max-w-xl rounded-card border border-hairline bg-card p-6">
-        <p className="font-display text-lg font-semibold text-ink">Вариант части 1</p>
+        <p className="font-display text-lg font-semibold text-ink">Вариант ОГЭ</p>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          19 заданий как на экзамене: блок 1–5 с общим условием и задания 6–19. Решай в любом порядке, ответ можно
-          исправить, прогресс сохраняется. За каждое верное задание — 1 балл.
+          25 заданий как на экзамене: блок 1–5 с общим условием, задания 6–19 с кратким ответом (по 1 баллу) и 20–25
+          с развёрнутым решением (до 2 баллов). Решай в любом порядке, прогресс сохраняется. Максимум — 31 балл.
         </p>
         <Button className="mt-5" onClick={start} disabled={busy}>Начать вариант</Button>
       </section>
@@ -103,8 +104,24 @@ function VariantMode() {
   }
 
   const solved = new Set(variant.solved);
+  const numbers = variant.tasks.map((t) => t.number);
+  const last = numbers[numbers.length - 1];
+  const markSolved = (v: OgeVariant, n: number) => (v.solved.includes(n) ? v.solved : [...v.solved, n].sort((a, b) => a - b));
   const onAnswered = (n: number, ok: boolean) => {
-    setVariant((v) => (v && ok && !v.solved.includes(n) ? { ...v, solved: [...v.solved, n].sort((a, b) => a - b) } : v));
+    setVariant((v) => (v && ok && !v.solved.includes(n) ? { ...v, solved: markSolved(v, n), points: v.points + 1 } : v));
+  };
+  const onGraded = (n: number, r: OgeGrade) => {
+    setVariant((v) => {
+      if (!v) return v;
+      const prev = v.part2[String(n)];
+      const bestScore = r.score === null ? (prev ?? null) : Math.max(prev ?? 0, r.score);
+      return {
+        ...v,
+        part2: { ...v.part2, [String(n)]: bestScore },
+        points: r.variant_points ?? v.points,
+        solved: r.score !== null && r.score >= r.max_score ? markSolved(v, n) : v.solved,
+      };
+    });
   };
 
   if (variant.finished) {
@@ -112,9 +129,11 @@ function VariantMode() {
       <section className="max-w-xl rounded-card border border-hairline bg-card p-6">
         <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Вариант завершён</p>
         <p className="mt-2 font-display text-3xl font-semibold text-ink">
-          <span className="font-mono">{variant.solved.length}</span> из {variant.total}
+          <span className="font-mono">{variant.points}</span> из {variant.max_points}
         </p>
-        <p className="mt-1 text-sm text-muted">баллов за часть 1. Перевод в отметку покажем, когда добавим часть 2.</p>
+        <p className="mt-1 text-sm text-muted">
+          баллов · решено полностью {variant.solved.length} из {variant.total}. Баллы за часть 2 предварительные.
+        </p>
         <Button className="mt-5" onClick={start} disabled={busy}>Новый вариант</Button>
       </section>
     );
@@ -125,13 +144,13 @@ function VariantMode() {
     <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
       <aside aria-label="Задания варианта" className="lg:sticky lg:top-6 lg:self-start">
         <div className="flex items-baseline justify-between">
-          <p className="text-xs text-muted">Решено</p>
-          <p className="font-mono text-sm text-ink">{variant.solved.length} из {variant.total}</p>
+          <p className="text-xs text-muted">Баллы</p>
+          <p className="font-mono text-sm text-ink">{variant.points} из {variant.max_points}</p>
         </div>
-        <div className="mt-2 h-1.5 rounded-full bg-hairline" role="progressbar" aria-valuemin={0} aria-valuemax={variant.total} aria-valuenow={variant.solved.length}>
-          <div className="h-full rounded-full bg-sigtext" style={{ width: `${(100 * variant.solved.length) / variant.total}%` }} />
+        <div className="mt-2 h-1.5 rounded-full bg-hairline" role="progressbar" aria-label="Баллы за вариант" aria-valuemin={0} aria-valuemax={variant.max_points} aria-valuenow={variant.points}>
+          <div className="h-full rounded-full bg-sigtext" style={{ width: `${(100 * variant.points) / Math.max(1, variant.max_points)}%` }} />
         </div>
-        <NumberGrid numbers={PART1_NUMBERS} current={current} done={solved} onPick={setCurrent} />
+        <NumberGrid numbers={numbers} current={current} done={solved} onPick={setCurrent} />
         <div className="mt-4 flex flex-wrap gap-2">
           <Button variant="secondary" onClick={finish} disabled={busy}>Завершить</Button>
           <Button variant="secondary" onClick={start} disabled={busy}>Новый вариант</Button>
@@ -145,10 +164,12 @@ function VariantMode() {
               <OgeTaskCard key={t.id} task={t} variantId={variant.id} solved={solved.has(t.number)} onAnswered={(r) => onAnswered(t.number, r.is_correct)} />
             ))}
           </>
+        ) : task && isPart2(task.number) ? (
+          <OgePart2Card key={task.id} task={task} variantId={variant.id} best={variant.part2[String(task.number)]} onGraded={(r) => onGraded(task.number, r)} />
         ) : (
           task && <OgeTaskCard key={task.id} task={task} variantId={variant.id} solved={solved.has(task.number)} onAnswered={(r) => onAnswered(task.number, r.is_correct)} />
         )}
-        {current < 19 && (
+        {current < last && (
           <Button variant="secondary" onClick={() => setCurrent(current <= 5 ? 6 : current + 1)}>
             Следующее задание →
           </Button>
@@ -242,7 +263,9 @@ function NumbersMode() {
             {blocks[index].tasks.map((t) => <OgeTaskCard key={t.id} task={t} />)}
           </>
         )}
-        {number !== BLOCK && tasks?.[index] && <OgeTaskCard key={tasks[index].id} task={tasks[index]} />}
+        {number !== BLOCK && tasks?.[index] && (isPart2(number)
+          ? <OgePart2Card key={tasks[index].id} task={tasks[index]} />
+          : <OgeTaskCard key={tasks[index].id} task={tasks[index]} />)}
       </div>
     </div>
   );

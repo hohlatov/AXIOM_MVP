@@ -118,15 +118,19 @@ async def next_task(
 async def record_answer(
     db: AsyncSession, user: User, task: TrainerTask, answer: str | None, *,
     session_id: uuid.UUID | None = None, block: str | None = None, with_progress: bool = True,
+    is_correct: bool | None = None,
 ) -> tuple[TaskAttempt, AttemptProgress]:
     """Единая запись ответа: попытка, карта навыков и — если with_progress — XP и
     журнал ошибок. answer=None — «не знаю»: попытка неверная, но это честный
     сигнал для карты, а не ошибка для журнала.
 
     with_progress=False — для чека темы и входной диагностики: это разведка, за
-    каждый ответ там XP не начисляется и ошибки в журнал не пишутся."""
+    каждый ответ там XP не начисляется и ошибки в журнал не пишутся.
+
+    is_correct задан — результат уже известен (развёрнутое решение ОГЭ проверил ИИ-сервис), сверять ответ не нужно."""
     now = datetime.now(timezone.utc)
-    is_correct = answer is not None and task_answer_matches(answer, task.correct_answer, task.options)
+    if is_correct is None:
+        is_correct = answer is not None and task_answer_matches(answer, task.correct_answer, task.options)
     attempt = TaskAttempt(
         id=uuid.uuid4(), user_id=user.id, task_id=task.id,
         submitted_answer=answer if answer is not None else "не знаю",

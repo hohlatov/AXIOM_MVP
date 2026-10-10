@@ -44,6 +44,15 @@ class GradeRequest(BaseModel):
     geometry: dict[str, Any] | None = None
 
 
+class TaskGradeRequest(BaseModel):
+    """Проверка без состояния: AXIOM присылает задание целиком (условие, критерии, эталоны) из своей БД,
+    а не id из памяти этого сервиса (docs/architecture/valentina-ui-migration.md, фаза 2)."""
+    task: dict[str, Any]
+    solution: StudentSolution
+    graph: dict[str, Any] | None = None
+    geometry: dict[str, Any] | None = None
+
+
 class StructuralCheck(BaseModel):
     status: Literal["ok","warning","not_applicable","correct","partial","incorrect"] = "not_applicable"
     findings: list[str] = Field(default_factory=list)

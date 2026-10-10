@@ -1,0 +1,44 @@
+/* Наши поправки поверх editors.css (тот генерируется из стилей Валентины и руками не правится).
+   Её раскладка рассчитана на экран ~1500 px, а карточка задания у нас уже ~780 px. */
+
+/* Поля ввода — в цветах темы, а не браузерный фон по умолчанию (в тёмной теме он серый). */
+.ve textarea,
+.ve input:not([type="checkbox"]):not([type="range"]),
+.ve select {
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  border: 1px solid rgb(var(--hairline));
+}
+.ve math-field {
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+}
+
+/* Чертёж: панель свойств — под холстом, а не сбоку фиксированными 330 px (на телефоне она вылезала за экран). */
+.ve .geometryTaskFlow .workspace,
+.ve .workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ve .expandedGeometry .workspace {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+/* Служебная надпись прототипа ученику не нужна. */
+.ve .geometry-header .eyebrow {
+  display: none;
+}
+
+/* Холст чертежа — строго 900×580, как его viewBox. У неё высота фиксированная (560–720 px), и в узкой колонке SVG
+   ужимается с полями сверху и снизу, а svgPoint() считает клик пропорционально всему элементу — точка ставилась бы
+   со смещением. */
+.ve .geometry-canvas {
+  height: auto;
+  aspect-ratio: 900 / 580;
+}
+.ve .expandedGeometry .geometry-canvas {
+  height: calc(100vh - 220px);
+  aspect-ratio: auto;
+}
+.ve .properties {
+  min-height: auto;
+}

@@ -53,6 +53,26 @@ class TrainerTask(Base):
     subtopic_title: Mapped[str | None] = mapped_column(String(128), nullable=True)
     visual: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     context_key: Mapped[str | None] = mapped_column(String(32), ForeignKey("oge_contexts.key"), nullable=True)
+    # Часть 2 (№20–25): критерии, эталонный график/построение, образец решения. Закрыто: уходит только в проверку.
+    grading: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class OgeSubmission(Base):
+    """Развёрнутое решение задания 20–25: что ученик записал и построил и что сказала проверка.
+    Хранится у нас (а не только в браузере), удаляется вместе с учеником."""
+    __tablename__ = "oge_submissions"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    task_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("trainer_tasks.id"), index=True)
+    session_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("learning_sessions.id", ondelete="SET NULL"), nullable=True)
+    work: Mapped[dict] = mapped_column(JSONB)                  # шаги решения, график, построение
+    result: Mapped[dict] = mapped_column(JSONB)                # ответ проверки (вердикт, замечания, структурная проверка)
+    score: Mapped[int | None] = mapped_column(Integer, nullable=True)   # None — оценки нет (ИИ недоступен)
+    max_score: Mapped[int] = mapped_column(Integer)
+    ai_used: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 

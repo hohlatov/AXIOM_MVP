@@ -314,7 +314,7 @@ test("варианты ОГЭ: вариант с общим условием 1�
 
   await page.reload(); // вариант продолжается с того же места: он хранится на сервере
   await expect(page.getByRole("button", { name: "Завершить" })).toBeVisible();
-  await expect(page.getByText(/0 из 19/)).toBeVisible();
+  await expect(page.getByText(/0 из 31/)).toBeVisible(); // 19 заданий части 1 по баллу + 6 × 2 за часть 2
 });
 
 test("варианты ОГЭ: тренировка по номерам рисует варианты-рисунки №13", async ({ session: page }) => {
@@ -329,6 +329,66 @@ test("варианты ОГЭ: тренировка по номерам рису
   await expect(task.getByRole("img", { name: "Рисунок к заданию" }).first()).toBeVisible();
   await page.getByRole("button", { name: "Дальше →" }).click();
   await expect(page.getByText(/вариант\s*2\s*из/)).toBeVisible();
+});
+
+test("варианты ОГЭ, часть 2: решение №20 в редакторе формул проверяется, сохраняется на сервере, CSP не нарушен", async ({ session: page }) => {
+  const violations = trackCspViolations(page);
+  await page.goto("/oge");
+  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Задание 20", exact: true }).click();
+  const task = page.getByRole("article", { name: "Задание 20" });
+  await expect(task.getByText("Критерии оценивания")).toBeVisible();
+
+  await task.getByRole("button", { name: "Проверить решение" }).click(); // пустое решение не отправляется
+  await expect(task.getByText("Сначала запиши решение.")).toBeVisible();
+
+  const field = task.locator("math-field").first();
+  await expect(field).toBeVisible(); // mathlive загрузился и зарегистрировал элемент
+  await field.click();
+  // mathlive принимает фокус асинхронно: без ожидания первые нажатия теряются
+  await expect.poll(() => field.evaluate((el) => (el as HTMLElement & { hasFocus(): boolean }).hasFocus())).toBe(true);
+  await page.keyboard.type("x=2");
+  await expect.poll(() => field.evaluate((el) => (el as HTMLElement & { value: string }).value)).toBe("x=2");
+  await task.getByRole("button", { name: "Проверить решение" }).click();
+  const result = task.getByRole("region", { name: "Результат проверки" });
+  await expect(result.getByText("Без оценки")).toBeVisible(); // в dev и CI проверка в демо-режиме (без модели)
+  await expect(result.getByText(/Образец решения/)).toBeVisible();
+
+  await page.reload(); // решение и результат подтягиваются с сервера
+  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Задание 20", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Проверить ещё раз" })).toBeVisible();
+  expect(violations, "mathlive и редакторы не должны нарушать политику").toEqual([]);
+});
+
+test("варианты ОГЭ, часть 2: в №22 есть редактор графика, в №23 — чертёжный редактор", async ({ session: page }) => {
+  const violations = trackCspViolations(page);
+  await page.goto("/oge");
+  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Задание 22", exact: true }).click();
+  const t22 = page.getByRole("article", { name: "Задание 22" });
+  await expect(t22.getByRole("heading", { name: "График функции" })).toBeVisible();
+  await t22.getByRole("button", { name: "● Точка" }).click();
+  await t22.locator("svg.plane").click({ position: { x: 200, y: 120 } });
+  await expect(t22.locator("svg.plane .graphPointClosed")).toHaveCount(1);
+  await t22.getByRole("button", { name: "Проверить решение" }).click(); // одна точка на графике — уже решение
+  await expect(t22.getByRole("region", { name: "Результат проверки" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Задание 23", exact: true }).click();
+  const t23 = page.getByRole("article", { name: "Задание 23" });
+  const canvas = t23.locator("svg.geometry-canvas");
+  await expect(canvas).toBeVisible();
+  // точка ставится ровно под курсором: холст держит пропорции viewBox, иначе клик пересчитывался бы со смещением
+  await t23.getByRole("button", { name: "● Свободная точка" }).click();
+  await canvas.scrollIntoViewIfNeeded();
+  const box = (await canvas.boundingBox())!;
+  await canvas.click({ position: { x: box.width * 0.25, y: box.height * 0.75 } });
+  const dot = (await t23.locator("circle.point").first().boundingBox())!;
+  const after = (await canvas.boundingBox())!; // подсказка над холстом меняется после клика и сдвигает его
+  expect(Math.abs(dot.x + dot.width / 2 - (after.x + after.width * 0.25))).toBeLessThan(3);
+  expect(Math.abs(dot.y + dot.height / 2 - (after.y + after.height * 0.75))).toBeLessThan(3);
+  await expect(t23.getByRole("heading", { name: "Решение и обоснование" })).toBeVisible();
+  expect(violations).toEqual([]);
 });
 
 // --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------

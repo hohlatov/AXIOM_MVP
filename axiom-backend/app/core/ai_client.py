@@ -20,6 +20,10 @@ VISUAL_TYPES = ("cartesian", "figure")
 VISUAL_MAX_BYTES = 20_000
 
 
+class AIGradeRejected(Exception):
+    """Сервис проверки отклонил решение по содержанию (например, пустое) — это не сбой сервиса."""
+
+
 class AIServiceError(Exception):
     pass
 
@@ -140,3 +144,35 @@ async def get_chat_answer(
         "visual_spec": sanitize_visual_spec(data.get("visual_spec")),
         "ai_used": bool(data.get("ai_used", True)),
     }
+
+
+async def grade_extended(task: dict, work: dict) -> dict:
+    """Проверка развёрнутого решения 20–25 (docs/architecture/valentina-ui-migration.md, фаза 2).
+
+    Контракт — POST /api/grade/task сервиса Валентины: задание приходит целиком (условие, критерии, эталоны), потому
+    что банк хранится у нас. Возвращает её GradeResponse: score (None — без оценки), max_score, ai_used, verdict,
+    strengths, issues, next_step, structural_check. Структурная проверка графика (№22) и построения (№23–25) у неё
+    детерминированная и работает без ключа LLM; балл ставит только модель."""
+    max_score = int((task.get("grading_focus") or {}).get("max_score", 2))
+    if settings.ai_service_mock:
+        return {
+            "score": None, "max_score": max_score, "is_preliminary": True, "ai_used": False,
+            "verdict": "Решение сохранено. Проверка в демо-режиме: сравни с образцом по критериям.",
+            "strengths": [], "issues": [], "next_step": "",
+            "structural_check": {"status": "not_applicable", "findings": []},
+        }
+    payload = {"task": task, "solution": work.get("solution") or {"steps": []},
+               "graph": work.get("graph"), "geometry": work.get("geometry")}
+    async with httpx.AsyncClient(timeout=settings.ai_grade_timeout_seconds) as client:
+        try:
+            resp = await client.post(f"{settings.ai_service_url}/api/grade/task", json=payload, headers=_headers())
+            if resp.status_code == 422:
+                raise AIGradeRejected(resp.json().get("detail", "Сначала запишите решение или построение."))
+            resp.raise_for_status()
+            data = resp.json()
+        except (httpx.HTTPError, ValueError) as e:
+            raise AIServiceError(f"AI-сервис недоступен: {e}") from e
+    score = data.get("score")
+    if score is not None:
+        data["score"] = max(0, min(int(data.get("max_score", max_score)), int(score)))
+    return data
