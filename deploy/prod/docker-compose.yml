@@ -1,0 +1,96 @@
+# Прод: один сервер (docs/deploy/prod.md). Образы собираются локально и привозятся готовыми (deploy/prod/deploy.sh):
+# на сервере с 10 % процессора сборка Next.js и PyTorch шла бы десятки минут. Секреты — в .env рядом (на сервере,
+# в git не попадает); его создаёт deploy.sh при первом запуске.
+name: axiom
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }   # диск 30 ГБ — логи не должны его съесть
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: axiom
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?нет .env — запустите deploy.sh}
+      POSTGRES_DB: axiom
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U axiom"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging: *logging
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *logging
+
+  backend:
+    image: axiom-backend:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+asyncpg://axiom:${DB_PASSWORD}@db:5432/axiom
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET}
+      FRONTEND_URL: ${PUBLIC_URL}             # http(s)://адрес — от схемы зависит флаг Secure у cookie
+      AI_SERVICE_URL: http://ai:8100
+      AI_SERVICE_TOKEN: ${SERVICE_TOKEN}
+      AI_SERVICE_MOCK: ${AI_SERVICE_MOCK:-false}
+      OGE_AI_GRADING_ENABLED: ${OGE_AI_GRADING_ENABLED:-true}
+      AI_DAILY_LIMIT_GLOBAL: ${AI_DAILY_LIMIT_GLOBAL:-1000}
+      ENABLED_SUBJECTS: math
+      KB_TASKS_ENABLED: "true"
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@axiom.local}
+      PORT: "8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    logging: *logging
+
+  ai:
+    image: axiom-ai:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      AXIOM_SERVICE_TOKEN: ${SERVICE_TOKEN}
+      AXIOM_MOCK_LLM: ${AXIOM_MOCK_LLM:-0}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      AXIOM_LLM_MODEL: ${AXIOM_LLM_MODEL:-}
+    logging: *logging
+
+  frontend:
+    image: axiom-frontend:${TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    logging: *logging
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}      # :80 — по IP без HTTPS; домен (axiom.example.ru) — HTTPS сам
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data                       # сертификаты Let's Encrypt переживают перезапуск
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - frontend
+      - backend
+    logging: *logging
+
+volumes:
+  pg:
+  caddy_data:

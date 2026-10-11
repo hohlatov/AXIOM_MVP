@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Выкладка на сервер (docs/deploy/prod.md). Запуск из корня репозитория (Git Bash / Linux / macOS):
+#
+#   deploy/prod/deploy.sh sal1ver@176.123.160.47 http://176.123.160.47
+#   deploy/prod/deploy.sh sal1ver@176.123.160.47 https://axiom.example.ru      # когда появится домен
+#
+# Что делает: собирает образы локально (на сервере с 10 % процессора это шло бы десятки минут), передаёт на
+# сервер только изменившиеся, кладёт compose и Caddyfile, при первом запуске создаёт на сервере .env с новыми
+# секретами (ключ модели берёт из локального .env, нигде не печатая), запускает и ждёт /health.
+set -euo pipefail
+
+HOST="${1:?укажите пользователь@сервер}"
+PUBLIC_URL="${2:?укажите адрес сайта, например http://176.123.160.47}"
+KEY="${SSH_KEY:-$HOME/.ssh/axiom_deploy}"
+SSH=(ssh -i "$KEY" -o BatchMode=yes -o ConnectTimeout=40 -o ServerAliveInterval=30 "$HOST")
+REMOTE_DIR=axiom
+TAG="$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- axiom-backend axiom-ai axiom-frontend || echo -dirty)"
+
+case "$PUBLIC_URL" in
+  https://*) SITE_ADDRESS="${PUBLIC_URL#https://}" ;;   # домен → Caddy сам получит сертификат
+  http://*)  SITE_ADDRESS=":80" ;;                     # по IP — без HTTPS
+  *) echo "адрес должен начинаться с http:// или https://"; exit 1 ;;
+esac
+
+echo "== сборка образов, тег $TAG"
+docker build -q -t "axiom-backend:$TAG" axiom-backend
+docker build -q -t "axiom-ai:$TAG" axiom-ai
+docker build -q --build-arg NEXT_PUBLIC_API_URL= -t "axiom-frontend:$TAG" axiom-frontend   # API на том же адресе
+
+# Передача кусками по 100 МБ с повтором: один поток в 2 ГБ рвётся на медленном канале (10.10 — оборвался на
+# середине образа ИИ). Уже переданные куски при повторном запуске не отправляются; на сервере сверяется sha256.
+CHUNK_DIR="${TMPDIR:-/tmp}/axiom-deploy"
+send_image() {
+  local name="$1" file="$CHUNK_DIR/$1-$TAG.tar.gz" remote="$REMOTE_DIR/incoming/$1-$TAG"
+  mkdir -p "$CHUNK_DIR"
+  if [ ! -f "$file" ]; then
+    docker save "$name:$TAG" | gzip -1 > "$file.tmp" && mv "$file.tmp" "$file"
+  fi
+  local sum; sum="$(sha256sum "$file" | cut -d' ' -f1)"
+  rm -f "$CHUNK_DIR/$name-$TAG.part."*
+  split -b 100M -d -a 3 "$file" "$CHUNK_DIR/$name-$TAG.part."
+  local parts=("$CHUNK_DIR/$name-$TAG.part."*) i=0
+  "${SSH[@]}" "mkdir -p $remote"
+  for part in "${parts[@]}"; do
+    i=$((i + 1))
+    local base size; base="$(basename "$part")"; size="$(stat -c %s "$part")"
+    if [ "$("${SSH[@]}" "stat -c %s $remote/$base 2>/dev/null || echo 0")" = "$size" ]; then
+      continue   # кусок уже на сервере
+    fi
+    for attempt in 1 2 3 4 5; do
+      if "${SSH[@]}" "cat > $remote/$base.tmp && mv $remote/$base.tmp $remote/$base" < "$part"; then break; fi
+      echo "  кусок $i: обрыв, повтор $attempt"; sleep 10
+      [ "$attempt" = 5 ] && { echo "  не удалось передать кусок $i — запустите deploy.sh ещё раз, переданное сохранится"; exit 1; }
+    done
+    echo "  $name: $i из ${#parts[@]} кусков ($(awk -v i=$i -v n=${#parts[@]} 'BEGIN{printf "%.0f", 100*i/n}') %)"
+  done
+  "${SSH[@]}" "cd $remote && cat $name-$TAG.part.* > image.tar.gz && echo '$sum  image.tar.gz' | sha256sum -c --quiet \
+    && gunzip -c image.tar.gz | docker load -q && cd .. && rm -rf $name-$TAG" \
+    || { echo "  $name: контрольная сумма не сошлась или загрузка не удалась"; exit 1; }
+  rm -f "$file" "$CHUNK_DIR/$name-$TAG.part."*
+}
+
+echo "== передача изменившихся образов"
+for name in axiom-backend axiom-ai axiom-frontend; do
+  if "${SSH[@]}" "docker image inspect $name:$TAG >/dev/null 2>&1"; then
+    echo "$name: уже на сервере"
+  else
+    echo "$name: передаю ($(docker image inspect --format '{{.Size}}' "$name:$TAG" | awk '{printf "%.1f ГБ", $1/1e9}') сжатым)…"
+    send_image "$name"
+  fi
+done
+
+echo "== файлы конфигурации"
+"${SSH[@]}" "mkdir -p $REMOTE_DIR/backups"
+for f in docker-compose.yml Caddyfile backup.sh; do
+  "${SSH[@]}" "cat > $REMOTE_DIR/$f" < "deploy/prod/$f"
+done
+"${SSH[@]}" "chmod +x $REMOTE_DIR/backup.sh"
+
+echo "== .env на сервере"
+if "${SSH[@]}" "test -f $REMOTE_DIR/.env"; then
+  echo "уже есть — секреты не трогаю, обновляю адрес и тег"
+else
+  # Ключ модели и её настройки — из локального .env, через stdin (в аргументах команды их видно в ps).
+  grep -E '^(OPENAI_API_KEY|OPENAI_BASE_URL|AXIOM_LLM_MODEL|AXIOM_MOCK_LLM|OGE_AI_GRADING_ENABLED)=' .env \
+    | "${SSH[@]}" "umask 077 && cat > $REMOTE_DIR/.env && {
+        echo DB_PASSWORD=\$(openssl rand -hex 24)
+        echo JWT_SECRET=\$(openssl rand -hex 32)
+        echo SERVICE_TOKEN=\$(openssl rand -hex 32)
+        echo AI_SERVICE_MOCK=false
+      } >> $REMOTE_DIR/.env"
+  echo "создан с новыми секретами"
+fi
+"${SSH[@]}" "cd $REMOTE_DIR && sed -i '/^PUBLIC_URL=/d;/^SITE_ADDRESS=/d;/^TAG=/d' .env && printf 'PUBLIC_URL=%s\nSITE_ADDRESS=%s\nTAG=%s\n' '$PUBLIC_URL' '$SITE_ADDRESS' '$TAG' >> .env"
+
+echo "== запуск"
+"${SSH[@]}" "cd $REMOTE_DIR && docker compose up -d --remove-orphans"
+echo -n "жду /health"
+for i in $(seq 1 60); do
+  if "${SSH[@]}" "curl -fsS http://localhost/health >/dev/null 2>&1"; then echo " — ок"; break; fi
+  echo -n "."; sleep 10
+  if [ "$i" = 60 ]; then echo " — не дождался, смотрите: docker compose logs backend"; exit 1; fi
+done
+
+echo "== ежедневный бэкап (cron, 03:30) и уборка старых образов"
+"${SSH[@]}" "(crontab -l 2>/dev/null | grep -v axiom/backup.sh; echo '30 3 * * * \$HOME/$REMOTE_DIR/backup.sh >> \$HOME/$REMOTE_DIR/backups/backup.log 2>&1') | crontab -"
+"${SSH[@]}" "docker image prune -f >/dev/null"
+echo "готово: $PUBLIC_URL (тег $TAG)"

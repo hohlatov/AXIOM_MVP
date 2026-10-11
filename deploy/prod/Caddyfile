@@ -1,0 +1,39 @@
+{
+	admin off
+}
+
+# SITE_ADDRESS из .env: ":80" — сайт по IP без HTTPS (до домена); "axiom.example.ru" — Caddy сам получит
+# сертификат Let's Encrypt, включит HTTPS и редирект с http.
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+
+	# Служебное наружу не отдаём: документация API и оптимизатор картинок Next.js (не используется,
+	# в зависимостях к нему есть уязвимости). handle-блоки выполняются по порядку записи.
+	@blocked path /docs /docs/* /redoc /redoc/* /openapi.json /_next/image /_next/image/*
+	handle @blocked {
+		respond 404
+	}
+
+	handle /api/* {
+		reverse_proxy backend:8000 {
+			# Caddy смотрит в интернет напрямую: IP клиента — адрес соединения, а не присланный заголовок,
+			# иначе лимиты по IP в backend обходятся подделкой X-Forwarded-For.
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+
+	handle /health {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+}
