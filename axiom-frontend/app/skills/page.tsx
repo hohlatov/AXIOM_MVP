@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Shell } from "@/components/Shell";
+import { Skeleton } from "@/components/Skeleton";
 import { SkillPractice } from "@/components/skills/SkillPractice";
 import { apiFetch } from "@/lib/api";
 import { useRequireAuth } from "@/lib/auth";
@@ -40,13 +41,13 @@ export default function SkillsPage() {
   if (loading || !user) return null;
   return (
     <Shell>
-      <div className="max-w-5xl">
+      <div className="max-w-5xl 2xl:max-w-none">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Навыки</h1>
         <p className="mt-1 text-sm text-muted">
           Выбери номер задания ОГЭ, затем тему целиком или одну подтему. Задания — из проверенного банка, сложность растёт вместе с тобой.
         </p>
         {error && <p className="mt-4 text-sm text-brick">Не получилось загрузить каталог. Обнови страницу через минуту.</p>}
-        {!catalogue && !error && <p className="mt-4 text-sm text-muted">Загрузка…</p>}
+        {!catalogue && !error && <div className="mt-6"><Skeleton lines={4} /></div>}
         {catalogue && (
           <div className="mt-6 grid gap-6 lg:grid-cols-[220px_1fr]">
             <aside aria-label="Номер задания" className="lg:sticky lg:top-6 lg:self-start">

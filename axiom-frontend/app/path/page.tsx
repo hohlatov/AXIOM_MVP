@@ -8,7 +8,9 @@ import { useRequireAuth } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { RhythmCard } from "@/components/RhythmCard";
+import { Skeleton } from "@/components/Skeleton";
 import { OgeForecastCard } from "@/components/OgeForecastCard";
+import { RailCard, WithRail } from "@/components/WithRail";
 import { XpBar } from "@/components/progress";
 import { browserTimezone, Progress, Rhythm } from "@/lib/progress";
 import {
@@ -65,9 +67,43 @@ export default function PathPage() {
   const mastered = path?.steps.filter((s) => s.status === "mastered").length ?? 0;
   const reviewDue = path?.steps.filter((s) => s.status === "review_due") ?? [];
 
+  // Правая панель (на узких экранах — под путём): прогноз ОГЭ, ритм недели, быстрые переходы.
+  const rail = path && (
+    <>
+      <OgeForecastCard compact />
+      {rhythm && (
+        <div className="hidden xl:block">
+          <RhythmCard rhythm={rhythm} onChanged={load} />
+        </div>
+      )}
+      <RailCard title="Быстро">
+        <ul className="space-y-1 text-sm">
+          <li>
+            <Link href="/mistakes" className="focus-ring flex items-center justify-between rounded-lg px-2 py-2 hover:bg-paper">
+              <span className="text-ink">Журнал ошибок</span>
+              <span className="font-mono text-xs text-muted">{progress?.open_mistakes ? `в работе: ${progress.open_mistakes}` : "пусто"}</span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/skills" className="focus-ring flex items-center justify-between rounded-lg px-2 py-2 hover:bg-paper">
+              <span className="text-ink">Навыки</span>
+              <span className="text-xs text-muted">любой номер ОГЭ</span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/oge" className="focus-ring flex items-center justify-between rounded-lg px-2 py-2 hover:bg-paper">
+              <span className="text-ink">Вариант ОГЭ</span>
+              <span className="text-xs text-muted">25 заданий</span>
+            </Link>
+          </li>
+        </ul>
+      </RailCard>
+    </>
+  );
+
   return (
     <Shell>
-      <div className="max-w-3xl">
+      <WithRail rail={rail} label="Панель пути" mainClassName="max-w-3xl xl:max-w-none">
         {progress && rhythm && (
           <section className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-card border border-hairline bg-card px-5 py-4">
             <div className="min-w-[180px] flex-1">
@@ -91,13 +127,13 @@ export default function PathPage() {
           </section>
         )}
         {showRhythm && rhythm && (
-          <div className="mt-3">
+          <div className="mt-3 xl:hidden">
             <RhythmCard rhythm={rhythm} onChanged={load} />
           </div>
         )}
 
         {error && <p className="mt-8 text-sm text-brick">{error}</p>}
-        {!path && !error && <p className="mt-8 text-sm text-muted">Загрузка…</p>}
+        {!path && !error && <div className="mt-5 space-y-3"><Skeleton lines={3} /><Skeleton lines={5} /></div>}
 
         {path && (
           <>
@@ -166,8 +202,6 @@ export default function PathPage() {
               </section>
             )}
 
-            <OgeForecastCard />
-
             <section className="mt-8">
               <div className="flex items-baseline justify-between gap-2">
                 <h1 className="font-display font-bold text-lg text-ink">Путь · математика</h1>
@@ -193,21 +227,9 @@ export default function PathPage() {
               </ol>
             </section>
 
-            <section className="mt-8 grid gap-3 sm:grid-cols-2">
-              <Link href="/mistakes" className="focus-ring rounded-card border border-hairline bg-card p-4 hover:bg-paper">
-                <p className="text-sm font-semibold text-ink">Журнал ошибок</p>
-                <p className="mt-1 text-sm text-muted">
-                  {progress?.open_mistakes ? `В работе: ${progress.open_mistakes}` : "Сейчас ничего не ждёт разбора"}
-                </p>
-              </Link>
-              <Link href="/skills" className="focus-ring rounded-card border border-hairline bg-card p-4 hover:bg-paper">
-                <p className="text-sm font-semibold text-ink">Навыки</p>
-                <p className="mt-1 text-sm text-muted">Любой навык ОГЭ по номеру задания, с теорией. В ритм недели не засчитывается</p>
-              </Link>
-            </section>
           </>
         )}
-      </div>
+      </WithRail>
     </Shell>
   );
 }

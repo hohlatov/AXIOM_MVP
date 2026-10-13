@@ -6,6 +6,8 @@ import { ErrorHint } from "@/components/ErrorHint";
 import { MathText } from "@/components/MathText";
 import { VisualSpec } from "@/components/VisualSpec";
 import { Button } from "@/components/ui";
+import { WithRail } from "@/components/WithRail";
+import { Skeleton } from "@/components/Skeleton";
 import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { scopeQuery, type NextTask, type Scope, type SkillAnswer, type SkillTask, type Theory } from "@/lib/skills";
@@ -44,8 +46,9 @@ export function SkillPractice({ scope }: { scope: Scope }) {
 
   useEffect(() => { void load(); }, [load]);
 
-  return (
-    <section aria-label="Тренировка" className="space-y-4">
+  // На очень широком экране (от 1536 px) уровень и теория — справа от задания, иначе — под ним.
+  const rail = (
+    <>
       <div className="rounded-card border border-hairline bg-card p-4">
         <p className="text-xs text-muted">Сложность подбирает алгоритм: верные ответы повышают уровень, после ошибки — шаг попроще</p>
         <ol className="mt-2 flex flex-wrap items-center gap-2 text-sm" aria-label="Уровень сложности">
@@ -61,10 +64,17 @@ export function SkillPractice({ scope }: { scope: Scope }) {
           ))}
         </ol>
       </div>
-      {state === "loading" && <p className="text-sm text-muted">Подбираем задание…</p>}
+      {state === "ready" && task && <TheoryPanel key={task.skill_id} skillId={task.skill_id} skill={task.skill} />}
+    </>
+  );
+  return (
+    <section aria-label="Тренировка">
+      <WithRail rail={rail} label="Уровень и теория" from="2xl" mainClassName="space-y-4">
+      {state === "loading" && <Skeleton lines={4} label="Подбираем задание" />}
       {state === "error" && <p className="text-sm text-brick">Не получилось загрузить задание. Проверь соединение.</p>}
       {state === "empty" && <p className="text-sm text-muted">В этой теме пока нет заданий.</p>}
       {state === "ready" && task && <SkillTaskCard key={task.id} task={task} onNext={() => load(task.id)} />}
+      </WithRail>
     </section>
   );
 }
@@ -153,7 +163,6 @@ function SkillTaskCard({ task, onNext }: { task: SkillTask; onNext: () => void }
 
       {result && <AnswerResult result={result} />}
       {result && <div className="mt-4"><Button onClick={onNext}>Следующее задание →</Button></div>}
-      <TheoryPanel skillId={task.skill_id} skill={task.skill} />
     </article>
   );
 }
@@ -164,9 +173,9 @@ function AnswerResult({ result }: { result: SkillAnswer }) {
     : result.assessment === "incorrect" ? "Пока неверно" : "Самопроверка";
   return (
     <section aria-label="Результат проверки" className="mt-5 space-y-3 text-sm">
-      <div className={`flex flex-wrap items-baseline justify-between gap-2 rounded-lg px-4 py-3 ${tone}`}>
+      <div className={`flex flex-wrap items-baseline justify-between gap-2 rounded-lg px-4 py-3 ${tone} ${result.assessment === "correct" ? "success-pop" : ""}`}>
         <span className="font-medium">{title}</span>
-        {result.xp_awarded > 0 && <span className="font-mono">+{result.xp_awarded} XP</span>}
+        {result.xp_awarded > 0 && <span className="delta-pop font-mono">+{result.xp_awarded} XP</span>}
       </div>
       {/* при нашей проверке вердикт («Верно.», «Пока неверно.») повторяет заголовок — показываем только от модели или самопроверки */}
       {result.verdict && (result.ai_used || result.assessment === null) && <p className="leading-relaxed text-ink"><MathText text={result.verdict} /></p>}
@@ -209,7 +218,7 @@ function TheoryPanel({ skillId, skill }: { skillId: string; skill: string }) {
 
   if (!theory) {
     return (
-      <div className="mt-4 border-t border-hairline pt-4">
+      <div className="rounded-card border border-hairline bg-card p-4">
         <Button variant="secondary" onClick={open} disabled={state === "loading"}>
           {state === "loading" ? "Готовим теорию… (в первый раз до 30 секунд)" : `Теория: ${skill}`}
         </Button>
@@ -218,7 +227,7 @@ function TheoryPanel({ skillId, skill }: { skillId: string; skill: string }) {
     );
   }
   return (
-    <section aria-label="Теория" className="mt-4 space-y-3 border-t border-hairline pt-4 text-sm leading-relaxed text-ink">
+    <section aria-label="Теория" className="space-y-3 rounded-card border border-hairline bg-card p-4 text-sm leading-relaxed text-ink">
       <p className="font-display text-base font-semibold">{theory.title}</p>
       <p><MathText text={theory.meaning} /></p>
       <TheoryList title="Определения" items={theory.definitions} />

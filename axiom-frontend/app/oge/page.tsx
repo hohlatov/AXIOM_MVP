@@ -6,6 +6,9 @@ import { Button } from "@/components/ui";
 import { OgeContextBlock } from "@/components/oge/OgeContextBlock";
 import { OgePart2Card } from "@/components/oge/OgePart2Card";
 import { OgeTaskCard } from "@/components/oge/OgeTaskCard";
+import { OgeForecastCard } from "@/components/OgeForecastCard";
+import { Skeleton } from "@/components/Skeleton";
+import { RailCard, WithRail } from "@/components/WithRail";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { useRequireAuth } from "@/lib/auth";
@@ -23,7 +26,7 @@ export default function OgePage() {
   if (loading || !user) return null;
   return (
     <Shell>
-      <div className="max-w-5xl">
+      <div className="max-w-5xl 2xl:max-w-none">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Варианты ОГЭ</h1>
         <p className="mt-1 text-sm text-muted">
           Задания 1–25 в формате ОГЭ: часть 1 с кратким ответом и часть 2 с развёрнутым решением.
@@ -41,7 +44,23 @@ export default function OgePage() {
             </button>
           ))}
         </div>
-        <div className="mt-6">{mode === "variant" ? <VariantMode /> : <NumbersMode />}</div>
+        <div className="mt-6">
+          <WithRail from="2xl" label="Прогноз и устройство экзамена" rail={
+            <>
+              <OgeForecastCard compact />
+              <RailCard title="Как устроен ОГЭ">
+                <ul className="space-y-1.5 text-sm text-ink">
+                  <li><span className="font-mono">1–5</span> — блок с общим условием (практическая задача)</li>
+                  <li><span className="font-mono">6–19</span> — краткий ответ, по 1 баллу</li>
+                  <li><span className="font-mono">20–25</span> — развёрнутое решение, до 2 баллов</li>
+                  <li>Максимум — <span className="font-mono">31</span> балл, время — 3 ч 55 мин</li>
+                </ul>
+              </RailCard>
+            </>
+          }>
+            {mode === "variant" ? <VariantMode /> : <NumbersMode />}
+          </WithRail>
+        </div>
       </div>
     </Shell>
   );
@@ -87,7 +106,7 @@ function VariantMode() {
     }
   }
 
-  if (state === "loading") return <p className="text-sm text-muted">Загрузка…</p>;
+  if (state === "loading") return <Skeleton lines={4} label="Загружаем вариант" />;
   if (state === "error") return <p className="text-sm text-brick">Не получилось загрузить вариант. Обнови страницу через минуту.</p>;
 
   if (!variant) {
@@ -245,7 +264,7 @@ function NumbersMode() {
       </aside>
       <div className="min-w-0 space-y-4">
         {error && <p className="text-sm text-brick">{error}</p>}
-        {!items && !error && <p className="text-sm text-muted">Загрузка…</p>}
+        {!items && !error && <Skeleton lines={4} label="Загружаем задания" />}
         {items && count > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-muted">

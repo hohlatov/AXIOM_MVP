@@ -8,6 +8,9 @@ import { useRequireAuth } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
+import { Skeleton } from "@/components/Skeleton";
+import Link from "next/link";
+import { RailCard, WithRail } from "@/components/WithRail";
 import { Mistake, MistakeReview, SubmitResult, SUBJECT_LABELS } from "@/lib/progress";
 
 /**
@@ -26,6 +29,8 @@ export default function MistakesPage() {
   const [tab, setTab] = useState<"active" | "fixed">("active");
   const [items, setItems] = useState<Mistake[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Все ошибки — для панели статистики справа (список слева показывает только выбранную вкладку)
+  const [all, setAll] = useState<Mistake[] | null>(null);
 
   const load = useCallback(async (status: "active" | "fixed") => {
     setItems(null);
@@ -41,11 +46,15 @@ export default function MistakesPage() {
     if (user) load(tab);
   }, [user, tab, load]);
 
+  useEffect(() => {
+    if (user) apiFetch<Mistake[]>("/api/v1/mistakes?status=all").then(setAll).catch(() => setAll(null));
+  }, [user, items]);
+
   if (authLoading || !user) return null;
 
   return (
     <Shell>
-      <div className="max-w-2xl">
+      <WithRail rail={all && <MistakesRail all={all} />} label="Сводка по ошибкам" mainClassName="max-w-2xl xl:max-w-3xl">
         <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">Журнал ошибок</h1>
         <p className="mt-1 text-sm text-muted">
           Каждая ошибка — подсказка, что подтянуть. Разбери её, а через день реши похожее задание — и она закроется.
@@ -69,11 +78,16 @@ export default function MistakesPage() {
         </div>
 
         {error && <p className="mt-6 text-sm text-brick">{error}</p>}
-        {!items && !error && <p className="mt-6 text-sm text-muted">Загрузка…</p>}
+        {!items && !error && <div className="mt-6 space-y-3"><Skeleton lines={2} /><Skeleton lines={2} /></div>}
         {items && items.length === 0 && (
-          <p className="mt-6 text-sm text-muted">
-            {tab === "active" ? "Сейчас ничего не ждёт разбора." : "Исправленных пока нет — всё впереди."}
-          </p>
+          <EmptyState
+            title={tab === "active" ? "Ошибок в работе нет" : "Исправленных пока нет"}
+            text={tab === "active"
+              ? "Ошибка появится здесь, когда ответ не сойдётся. Каждая — подсказка, что подтянуть, а не штраф."
+              : "Ошибка считается исправленной, когда через день ты верно решаешь похожее задание."}
+            href={tab === "active" ? "/oge" : "/mistakes"}
+            action={tab === "active" ? "Решить вариант ОГЭ" : undefined}
+          />
         )}
 
         <ul className="mt-6 space-y-3">
@@ -81,8 +95,84 @@ export default function MistakesPage() {
             <MistakeItem key={m.id} mistake={m} onChanged={() => load(tab)} />
           ))}
         </ul>
-      </div>
+      </WithRail>
     </Shell>
+  );
+}
+
+function EmptyState({ title, text, href, action }: { title: string; text: string; href: string; action?: string }) {
+  return (
+    <div className="mt-6 rounded-card border border-dashed border-hairline px-6 py-10 text-center">
+      <p aria-hidden="true" className="font-mono text-3xl text-sigtext">✓</p>
+      <p className="mt-2 font-display text-lg font-semibold text-ink">{title}</p>
+      <p className="mx-auto mt-1 max-w-md text-sm text-muted">{text}</p>
+      {action && (
+        <Link href={href} className="focus-ring mt-4 inline-flex rounded-lg bg-indigo px-4 py-2 text-sm font-semibold text-onprimary hover:bg-indigo-hover">
+          {action}
+        </Link>
+      )}
+    </div>
+  );
+}
+
+const WEEK = 7 * 24 * 3600 * 1000;
+
+/** Сводка справа: статусы, исправлено за неделю, темы и типовые ошибки, где ошибок больше всего. */
+function MistakesRail({ all }: { all: Mistake[] }) {
+  const open = all.filter((m) => m.status === "open").length;
+  const reviewed = all.filter((m) => m.status === "reviewed").length;
+  const fixed = all.filter((m) => m.status === "fixed");
+  const fixedWeek = fixed.filter((m) => m.fixed_at && Date.now() - new Date(m.fixed_at).getTime() < WEEK).length;
+  const active = all.filter((m) => m.status !== "fixed");
+  const top = (key: (m: Mistake) => string | null) => {
+    const counts = new Map<string, number>();
+    for (const m of active) {
+      const k = key(m);
+      if (k) counts.set(k, (counts.get(k) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+  };
+  const topics = top((m) => m.topic);
+  const kinds = top((m) => m.error_title ?? null);
+  return (
+    <>
+      <RailCard title="Сводка">
+        <dl className="grid grid-cols-3 gap-2 text-center">
+          {([["ждут разбора", open], ["разобраны", reviewed], ["за неделю исправлено", fixedWeek]] as const).map(([label, n]) => (
+            <div key={label} className="rounded-lg bg-paper px-2 py-2">
+              <dd className="font-mono text-xl text-ink">{n}</dd>
+              <dt className="text-[11px] leading-tight text-muted">{label}</dt>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-2 text-xs text-muted">Всего исправлено: <span className="font-mono text-ink">{fixed.length}</span></p>
+      </RailCard>
+      {topics.length > 0 && (
+        <RailCard title="Где больше всего ошибок">
+          <ul className="space-y-1.5 text-sm">
+            {topics.map(([t, n]) => (
+              <li key={t} className="flex items-baseline justify-between gap-2">
+                <span className="min-w-0 truncate text-ink">{t}</span><span className="font-mono text-xs text-muted">{n}</span>
+              </li>
+            ))}
+          </ul>
+        </RailCard>
+      )}
+      {kinds.length > 0 && (
+        <RailCard title="Частые типовые ошибки">
+          <ul className="space-y-1.5 text-sm text-ink">
+            {kinds.map(([k, n]) => <li key={k} className="flex justify-between gap-2"><span>{k}</span><span className="font-mono text-xs text-muted">{n}</span></li>)}
+          </ul>
+        </RailCard>
+      )}
+      <RailCard title="Как закрывается ошибка">
+        <ol className="list-decimal space-y-1 pl-4 text-sm text-ink">
+          <li>Разбери: ответ, решение, типовая ошибка.</li>
+          <li>Не раньше чем через день реши похожее задание.</li>
+          <li>Верно — ошибка исправлена, XP больше, чем за обычный ответ.</li>
+        </ol>
+      </RailCard>
+    </>
   );
 }
 
@@ -204,7 +294,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                     )}
                   </p>
                   {result.mistakes_fixed > 0 ? (
-                    <p className="text-ink">Ошибка исправлена.</p>
+                    <p className="success-pop rounded-lg bg-teal-soft px-3 py-2 font-medium text-teal">Ошибка исправлена — так держать!</p>
                   ) : result.is_correct ? (
                     <p className="text-muted">
                       Ошибка закроется, когда похожее задание будет решено хотя бы через день после неё — так проверяется, что

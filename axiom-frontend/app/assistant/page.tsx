@@ -11,6 +11,8 @@ import { VisualSpec } from "@/components/VisualSpec";
 import { SUBJECT_LABELS } from "@/lib/progress";
 import { ENABLED_SUBJECTS, HAS_SUBJECT_CHOICE, Subject } from "@/lib/subjects";
 import type { Catalogue } from "@/lib/skills";
+import Link from "next/link";
+import { RailCard, WithRail } from "@/components/WithRail";
 
 type Source = { kind: string; title: string };
 type Message = {
@@ -59,6 +61,13 @@ export default function AssistantPage() {
   }, [user]);
   const topics = catalogue?.sections.flatMap((s) => s.topics.map((t) => ({ ...t, section: s.title }))) ?? [];
   const topic = topics.find((t) => t.id === topicId);
+  // Что ассистент знает об ученике — тот же контекст, что уходит модели (GET /assistant/context)
+  const [known, setKnown] = useState<{ weak_topics: string[]; recent_mistakes: string[] } | null>(null);
+  useEffect(() => {
+    if (!user) return;
+    apiFetch<{ weak_topics: string[]; recent_mistakes: string[] }>(`/api/v1/assistant/context?subject=${subject}`)
+      .then(setKnown).catch(() => setKnown(null));
+  }, [user, subject, messages.length]);
   const subtopic = topic?.subtopics.find((s) => s.id === subtopicId);
 
   useEffect(() => {
@@ -153,7 +162,36 @@ export default function AssistantPage() {
         </Notice>
       )}
 
-      <div className="mt-6 max-w-2xl">
+      <WithRail label="Контекст ассистента" mainClassName="mt-6 max-w-2xl xl:max-w-none" rail={
+        <div className="xl:mt-6 space-y-4">
+          <RailCard title="Что ассистент знает о тебе">
+            {known && (known.weak_topics.length || known.recent_mistakes.length) ? (
+              <div className="space-y-2 text-sm text-ink">
+                {known.weak_topics.length > 0 && <p>Слабые темы: {known.weak_topics.join(", ")}</p>}
+                {known.recent_mistakes.length > 0 && <p>Неисправленных ошибок: <span className="font-mono">{known.recent_mistakes.length}</span> — он учтёт их в объяснении</p>}
+              </div>
+            ) : (
+              <p className="text-sm text-muted">Пока ничего: появится после первых ответов в заданиях.</p>
+            )}
+            <p className="mt-2 text-xs text-muted">Только это и выбранная тема. Имя, почта и аккаунт модели не передаются.</p>
+          </RailCard>
+          {subtopic && (
+            <RailCard title="Тема разговора">
+              <p className="text-sm text-ink">{subtopic.title}</p>
+              <Link href="/skills" className="focus-ring mt-2 inline-block text-sm text-sigtext underline-offset-2 hover:underline">
+                Потренировать в «Навыках» →
+              </Link>
+            </RailCard>
+          )}
+          <RailCard title="Как спрашивать">
+            <ul className="list-disc space-y-1 pl-4 text-sm text-ink">
+              <li>Вставь условие задачи целиком.</li>
+              <li>Напиши, что уже получилось и где застрял.</li>
+              <li>Попроси «не решай за меня, дай подсказку».</li>
+            </ul>
+          </RailCard>
+        </div>
+      }>
         {topics.length > 0 && (
           <div className="mb-3 flex flex-wrap items-end gap-2" aria-label="Тема разговора">
             <label className="min-w-0 flex-1 text-xs text-muted">
@@ -176,7 +214,7 @@ export default function AssistantPage() {
             )}
           </div>
         )}
-        <div className="rounded-card border border-hairline bg-card flex flex-col h-[60vh]">
+        <div className="rounded-card border border-hairline bg-card flex flex-col h-[60vh] xl:h-[calc(100vh-13rem)]">
           <div className="flex-1 overflow-y-auto p-5 space-y-5" role="log" aria-live="polite" aria-label="Диалог с ассистентом">
             {messages.length === 0 && (
               <div className="mt-6 text-center">
@@ -249,7 +287,7 @@ export default function AssistantPage() {
             </div>
           </div>
         </div>
-      </div>
+      </WithRail>
     </Shell>
   );
 }

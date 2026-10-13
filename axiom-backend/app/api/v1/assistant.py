@@ -117,6 +117,14 @@ async def chat(
     )
 
 
+@router.get("/context")
+async def context(subject: str = "math", user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Что ассистент знает об ученике — ровно тот контекст, который уходит модели с каждым вопросом
+    (app/core/student_context.py): слабые темы и последние неисправленные ошибки. Без id, email и имени."""
+    require_enabled(subject)
+    return await build_student_context(db, user, subject)
+
+
 @router.get("/sessions/{session_id}/history", response_model=list[ChatMessageOut])
 async def get_history(
     session_id: uuid.UUID,

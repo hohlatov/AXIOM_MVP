@@ -159,7 +159,7 @@ test("навыки: номер → тема → подтема, ответ пр�
   await expect(result.getByText(/Пока неверно|Самопроверка/)).toBeVisible();
   await expect(result.getByText("Ответ и решение")).toBeVisible();
   await expect(card.getByRole("button", { name: "Следующее задание →" })).toBeVisible();
-  await expect(card.getByRole("button", { name: /^Теория:/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Теория:/ })).toBeVisible();   // теория — рядом с заданием (справа или под ним)
 });
 
 test("на телефоне (375 px) страницы не уезжают вбок", async ({ browser }) => {

@@ -132,9 +132,9 @@ export function OgeTaskCard({
       ) : (
         <div className="mt-5">
           {result.is_correct ? (
-            <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-lg bg-teal-soft px-4 py-3 text-sm">
+            <div className="success-pop flex flex-wrap items-baseline justify-between gap-2 rounded-lg bg-teal-soft px-4 py-3 text-sm">
               <span className="font-medium text-teal">Верно</span>
-              {result.xp_awarded > 0 && <span className="font-mono text-teal">+{result.xp_awarded} XP</span>}
+              {result.xp_awarded > 0 && <span className="delta-pop font-mono text-teal">+{result.xp_awarded} XP</span>}
             </div>
           ) : (
             <div className="rounded-lg bg-paper px-4 py-3 text-sm text-ink">Не сошлось. Ошибка записана в журнал.</div>

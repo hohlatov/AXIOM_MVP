@@ -184,3 +184,11 @@ async def test_chosen_subtopic_reaches_the_tutor_and_unknown_is_rejected(client,
     bad = await client.post("/api/v1/assistant/chat", headers=headers,
                             json={"subject": "math", "message": "x", "subtopic_id": "99.9.9"})
     assert bad.status_code == 422
+
+
+async def test_context_endpoint_shows_exactly_what_the_model_gets(client, auth_headers):
+    headers, email = auth_headers
+    await _seed_weak_state_and_mistake(await _user(email))
+    ctx = (await client.get("/api/v1/assistant/context", headers=headers)).json()
+    assert ctx["weak_topics"] == ["Проценты"] and ctx["recent_mistakes"]
+    assert email not in str(ctx)

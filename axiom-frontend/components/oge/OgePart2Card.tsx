@@ -121,7 +121,7 @@ function GradeResult({ result }: { result: OgeGrade }) {
   const full = graded && result.score === result.max_score;
   return (
     <section aria-label="Результат проверки" className="mt-5 space-y-3">
-      <div className={`flex flex-wrap items-baseline justify-between gap-2 rounded-lg px-4 py-3 text-sm ${full ? "bg-teal-soft" : "bg-paper"}`}>
+      <div className={`flex flex-wrap items-baseline justify-between gap-2 rounded-lg px-4 py-3 text-sm ${full ? "success-pop bg-teal-soft" : "bg-paper"}`}>
         <span className={full ? "font-medium text-teal" : "text-ink"}>
           {graded ? <>Предварительно: <span className="font-mono font-semibold">{result.score} из {result.max_score}</span></> : "Без оценки"}
         </span>

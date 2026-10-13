@@ -21,7 +21,7 @@ type Forecast = {
  * Прогноз баллов ОГЭ и готовность (фаза 4, формулы Валентины, считает сервер: app/api/v1/forecast.py).
  * Прогноз показываем только при достаточной выборке — иначе честно пишем, сколько ещё решить.
  */
-export function OgeForecastCard() {
+export function OgeForecastCard({ compact = false }: { compact?: boolean }) {
   const [data, setData] = useState<Forecast | null>(null);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export function OgeForecastCard() {
   if (!data) return null;
   const left = Math.max(0, data.min_sample - data.sample);
   return (
-    <section aria-label="Прогноз ОГЭ" className="mt-5 rounded-card border border-hairline bg-card p-5">
+    <section aria-label="Прогноз ОГЭ" className={`rounded-card border border-hairline bg-card ${compact ? "p-4" : "mt-5 p-5"}`}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs text-muted">Прогноз ОГЭ</p>
@@ -44,13 +44,13 @@ export function OgeForecastCard() {
               : `Первичных баллов по ${data.sample} решениям за 30 дней (номеров: ${data.numbers_tried} из 25). Это оценка по тренировке, не результат экзамена.`}
           </p>
         </div>
-        <div className="text-right">
+        <div className={compact ? "" : "text-right"}>
           <p className="text-xs text-muted">Готовность</p>
           <p className="mt-1 font-mono text-2xl text-ink">{data.readiness}%</p>
           <p className="mt-1 text-xs text-muted">номеров освоено: {data.mastered_numbers} из 25 · тем: {data.mastered_subtopics} из {data.total_subtopics}</p>
         </div>
       </div>
-      <div className="mt-4 grid grid-cols-9 gap-1 sm:grid-cols-[repeat(25,minmax(0,1fr))]" aria-label="Номера ОГЭ">
+      <div className={`mt-4 grid gap-1 ${compact ? "grid-cols-9" : "grid-cols-9 sm:grid-cols-[repeat(25,minmax(0,1fr))]"}`} aria-label="Номера ОГЭ">
         {data.numbers.map((n) => (
           <span key={n.number} title={n.state === "mastered" ? "освоено" : n.state === "learning" ? "в процессе" : "не начато"}
             aria-label={`Задание ${n.number}: ${n.state === "mastered" ? "освоено" : n.state === "learning" ? "в процессе" : "не начато"}`}
