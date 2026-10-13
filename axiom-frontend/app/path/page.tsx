@@ -11,6 +11,7 @@ import { RhythmCard } from "@/components/RhythmCard";
 import { Skeleton } from "@/components/Skeleton";
 import { OgeForecastCard } from "@/components/OgeForecastCard";
 import { DailyCard } from "@/components/DailyCard";
+import { RemindersCard } from "@/components/RemindersCard";
 import { RailCard, WithRail } from "@/components/WithRail";
 import { XpBar } from "@/components/progress";
 import { browserTimezone, Progress, Rhythm } from "@/lib/progress";
@@ -77,6 +78,7 @@ export default function PathPage() {
           <RhythmCard rhythm={rhythm} onChanged={load} />
         </div>
       )}
+      <RemindersCard />
       <RailCard title="Быстро">
         <ul className="space-y-1 text-sm">
           <li>

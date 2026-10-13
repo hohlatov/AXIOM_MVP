@@ -468,6 +468,17 @@ test("пятиминутка: с пути — пять заданий по од�
   await expect(done.getByText(/Серия:/)).toBeVisible();
 });
 
+test("напоминания: включаются на пути и запоминают час", async ({ session: page }) => {
+  await page.goto("/path");
+  const card = page.getByRole("region", { name: "Напоминания" });
+  await card.getByRole("switch").check();
+  await card.getByRole("combobox").selectOption("8");
+  await page.reload();
+  await expect(card.getByRole("switch")).toBeChecked();
+  await expect(card.getByRole("combobox")).toHaveValue("8");
+  await card.getByRole("switch").uncheck();
+});
+
 // --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------
 
 test("удаление аккаунта: защитное слово и пароль, после — данных и входа нет", async ({ session: page }) => {

@@ -59,3 +59,30 @@ async def send_password_reset_email(to_email: str, reset_link: str) -> None:
         # Не роняем запрос пользователя из-за сбоя почтового провайдера —
         # логируем и продолжаем (эндпоинт всё равно всегда отвечает 202).
         logger.exception("Не удалось отправить письмо восстановления пароля для %s", to_email)
+
+
+async def send_email(to_email: str, subject: str, body: str) -> bool:
+    """Письмо через SMTP; без SMTP_HOST — только в лог (без содержимого: в нём бывают персональные ссылки).
+    True — передано почтовому серверу."""
+    if not settings.smtp_host:
+        logger.info("SMTP не настроен — письмо «%s» не отправлено", subject)
+        return False
+    try:
+        await asyncio.to_thread(_send_smtp_sync, to_email, subject, body)
+        return True
+    except Exception:
+        logger.exception("Не удалось отправить письмо «%s»", subject)
+        return False
+
+
+async def send_reminder_email(to_email: str, daily_link: str, unsubscribe_link: str, streak: int) -> bool:
+    """Напоминание о пятиминутке. Без оценок и имени — только приглашение и ссылки."""
+    streak_line = f"Серия: {streak} дн. подряд — не прерывай её.\n\n" if streak else ""
+    body = (
+        "Пятиминутка на сегодня ждёт: 5 заданий, около пяти минут.\n\n"
+        f"{streak_line}"
+        f"Открыть: {daily_link}\n\n"
+        "—\n"
+        f"Не хочешь получать напоминания? Отключить в один клик: {unsubscribe_link}"
+    )
+    return await send_email(to_email, "AXIOM: пятиминутка на сегодня", body)

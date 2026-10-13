@@ -57,6 +57,25 @@ services:
         condition: service_started
     logging: *logging
 
+  # Напоминания о пятиминутке (app/reminders.py): тот же образ, раз в минуту — кому пора написать
+  reminders:
+    image: axiom-backend:${TAG:-latest}
+    restart: unless-stopped
+    command: ["python", "-m", "app.reminders"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://axiom:${DB_PASSWORD}@db:5432/axiom
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET}
+      FRONTEND_URL: ${PUBLIC_URL}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@axiom.local}
+    depends_on:
+      - backend
+    logging: *logging
+
   ai:
     image: axiom-ai:${TAG:-latest}
     restart: unless-stopped

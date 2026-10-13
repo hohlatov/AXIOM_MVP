@@ -1,0 +1,122 @@
+"""
+Напоминания о «Пятиминутке» (функция Б): по согласию ученика, в выбранный местный час, в дни занятий из цели,
+не чаще раза в день и только если пятиминутка на сегодня ещё не решена.
+
+Канал — почта (SMTP из настроек; без него письма не уходят, но расписание считается). Telegram с прод-сервера
+недоступен (проверено 13.10.2026), VK — следующий канал, нужен токен сообщества.
+
+Запуск — отдельным процессом рядом с backend (сервис reminders в docker compose):
+    python -m app.reminders            # раз в минуту, бесконечно
+    python -m app.reminders --once     # один проход (для проверки)
+"""
+import argparse
+import asyncio
+import logging
+import uuid
+from datetime import date, datetime, timedelta, timezone
+from typing import Awaitable, Callable
+from zoneinfo import ZoneInfo
+
+from jose import JWTError, jwt
+from sqlalchemy import select
+
+import app.db.session as db_session
+from app.api.v1.daily import MODE as DAILY_MODE, streak
+from app.core.config import settings
+from app.core.email import send_reminder_email
+from app.models.session import LearningSession
+from app.models.user import User
+
+logger = logging.getLogger("axiom.reminders")
+UNSUB_TTL = timedelta(days=60)
+
+Sender = Callable[[str, str, str, int], Awaitable[bool]]
+
+
+def unsubscribe_token(user_id: uuid.UUID) -> str:
+    exp = datetime.now(timezone.utc) + UNSUB_TTL
+    return jwt.encode({"sub": str(user_id), "typ": "unsubscribe", "exp": exp}, settings.jwt_secret,
+                      algorithm=settings.jwt_algorithm)
+
+
+def read_unsubscribe_token(token: str) -> uuid.UUID | None:
+    try:
+        data = jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])
+    except JWTError:
+        return None
+    if data.get("typ") != "unsubscribe":
+        return None
+    try:
+        return uuid.UUID(data["sub"])
+    except (KeyError, ValueError):
+        return None
+
+
+def _local(now: datetime, tz: str) -> datetime:
+    try:
+        return now.astimezone(ZoneInfo(tz or "Europe/Moscow"))
+    except Exception:
+        return now.astimezone(ZoneInfo("Europe/Moscow"))
+
+
+def is_due(user: User, now: datetime) -> bool:
+    """Пора ли напомнить: включено, есть почта, наступил выбранный час, сегодня день занятий, сегодня ещё не писали."""
+    if not user.reminders_enabled or not user.email:
+        return False
+    local = _local(now, user.timezone)
+    if local.hour != user.reminder_hour or user.last_reminder_date == local.date():
+        return False
+    days = [int(d) for d in (user.study_days or "").split(",") if d.strip().isdigit()]
+    return not days or local.weekday() in days            # дни не выбраны — каждый день
+
+
+async def run_once(now: datetime | None = None, send: Sender = send_reminder_email) -> int:
+    """Один проход: кому пора — пишем. Возвращает число отправленных писем."""
+    now = now or datetime.now(timezone.utc)
+    sent = 0
+    async with db_session.AsyncSessionLocal() as db:
+        users = (await db.scalars(select(User).where(User.reminders_enabled.is_(True), User.email.is_not(None)))).all()
+        for user in users:
+            if not is_due(user, now):
+                continue
+            today = _local(now, user.timezone).date()
+            done = await db.scalar(select(LearningSession.id).where(
+                LearningSession.user_id == user.id, LearningSession.mode == DAILY_MODE,
+                LearningSession.status == "completed", LearningSession.plan["date"].astext == today.isoformat()).limit(1))
+            user.last_reminder_date = today        # и при решённой пятиминутке: сегодня больше не проверяем
+            if done:
+                continue
+            base = settings.frontend_url.rstrip("/")
+            ok = await send(user.email, f"{base}/daily",
+                            f"{base}/api/v1/reminders/unsubscribe?token={unsubscribe_token(user.id)}",
+                            await streak(db, user, today))
+            sent += int(ok)
+        await db.commit()
+    if sent:
+        logger.info("напоминаний отправлено: %d", sent)
+    return sent
+
+
+async def loop() -> None:
+    while True:
+        try:
+            await run_once()
+        except Exception:
+            logger.exception("проход напоминаний упал — следующий через минуту")
+        await asyncio.sleep(60)
+
+
+def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--once", action="store_true")
+    args = ap.parse_args()
+    if args.once:
+        print("отправлено:", asyncio.run(run_once()))
+    else:
+        asyncio.run(loop())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

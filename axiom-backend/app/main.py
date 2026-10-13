@@ -17,6 +17,7 @@ from app.api.v1.feedback import router as feedback_router
 from app.api.v1.progress import router as progress_router
 from app.api.v1.forecast import router as forecast_router
 from app.api.v1.daily import router as daily_router
+from app.api.v1.reminders import router as reminders_router
 from app.api.v1.rhythm import router as rhythm_router
 from app.api.v1.lessons import router as lessons_router
 from app.api.v1.oge import router as oge_router
@@ -53,6 +54,7 @@ app.include_router(feedback_router, prefix="/api/v1")
 app.include_router(progress_router, prefix="/api/v1")
 app.include_router(forecast_router, prefix="/api/v1")
 app.include_router(daily_router, prefix="/api/v1")
+app.include_router(reminders_router, prefix="/api/v1")
 app.include_router(rhythm_router, prefix="/api/v1")
 app.include_router(lessons_router, prefix="/api/v1")
 app.include_router(path_router, prefix="/api/v1")

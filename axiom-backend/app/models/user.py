@@ -1,7 +1,7 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import DateTime, Integer, String, func
+from sqlalchemy import Boolean, Date, DateTime, Integer, String, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -33,4 +33,8 @@ class User(Base):
     target_grade: Mapped[int | None] = mapped_column(Integer, nullable=True)
     study_days: Mapped[str | None] = mapped_column(String(20), nullable=True)
     goal_set_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Напоминание о пятиминутке (по согласию ученика): местный час и дата последнего письма — не чаще раза в день
+    reminders_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    reminder_hour: Mapped[int] = mapped_column(Integer, default=17, server_default="17")
+    last_reminder_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
