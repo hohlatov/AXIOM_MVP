@@ -87,7 +87,8 @@ build_on_server() {
   echo "$name: собираю на сервере (передаю исходный код)…"
   tar -c --exclude='__pycache__' --exclude='.pytest_cache' --exclude='.env' "$dir" | gzip -1 \
     | "${SSH[@]}" "rm -rf $REMOTE_DIR/build/$dir && mkdir -p $REMOTE_DIR/build && tar -xz -C $REMOTE_DIR/build"
-  "${SSH[@]}" "cd $REMOTE_DIR/build && nohup docker build -q -t $name:$TAG $dir > $name-$TAG.log 2>&1 & echo \$! > $name-$TAG.pid"
+  # cd отдельной командой: в «cd … && nohup … &» в фон уходит вся цепочка, и PID-файл писался в домашнюю папку
+  "${SSH[@]}" "cd $REMOTE_DIR/build || exit 1; nohup docker build -q -t $name:$TAG $dir > $name-$TAG.log 2>&1 & echo \$! > $name-$TAG.pid"
   for i in $(seq 1 180); do   # до 90 минут
     sleep 30
     if "${SSH[@]}" "docker image inspect $name:$TAG >/dev/null 2>&1"; then echo "  $name: собран"; return 0; fi
