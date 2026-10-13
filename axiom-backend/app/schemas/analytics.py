@@ -45,6 +45,8 @@ ALLOWED_EVENTS: set[str] = {
     "skill_theory_opened",
     # «Решаем вместе» — пошаговый разбор (гипотеза: после него чаще закрывают ошибку похожим заданием)
     "together_started", "together_step", "together_done",
+    # «Пятиминутка» (гипотеза: ежедневный короткий ритуал поднимает D1/D7)
+    "daily_opened", "daily_completed",
     # Заготовки на будущее — фичи ещё нет, но схема закреплена заранее
     # (см. analytics-spec.md §3), чтобы её не забыли при реализации.
     "onboarding_completed", "hint_used",

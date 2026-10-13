@@ -10,6 +10,7 @@ import { track } from "@/lib/analytics";
 import { RhythmCard } from "@/components/RhythmCard";
 import { Skeleton } from "@/components/Skeleton";
 import { OgeForecastCard } from "@/components/OgeForecastCard";
+import { DailyCard } from "@/components/DailyCard";
 import { RailCard, WithRail } from "@/components/WithRail";
 import { XpBar } from "@/components/progress";
 import { browserTimezone, Progress, Rhythm } from "@/lib/progress";
@@ -126,6 +127,7 @@ export default function PathPage() {
             </Link>
           </section>
         )}
+        <DailyCard />
         {showRhythm && rhythm && (
           <div className="mt-3 xl:hidden">
             <RhythmCard rhythm={rhythm} onChanged={load} />

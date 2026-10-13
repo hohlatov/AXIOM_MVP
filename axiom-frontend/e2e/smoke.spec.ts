@@ -448,6 +448,26 @@ test("решаем вместе: пошаговый разбор задания 
   await expect(together.locator("li")).toHaveCount(3);                    // вопрос, шаг ученика, следующая реплика
 });
 
+test("пятиминутка: с пути — пять заданий по одному, итог и серия", async ({ session: page }) => {
+  await page.goto("/path");
+  await page.getByRole("link", { name: "Пятиминутка" }).click();
+  await expect(page).toHaveURL(/\/daily$/);
+  for (let i = 1; i <= 5; i++) {
+    const card = page.getByRole("article", { name: `Задание ${i} из 5` });
+    await expect(card).toBeVisible();
+    const options = card.getByRole("list", { name: "Варианты ответа" });
+    if (await options.count()) await options.getByRole("button").first().click();
+    else {
+      await card.getByLabel("Ответ").fill("-99999");
+      await card.getByRole("button", { name: "Ответить" }).click();
+    }
+    await card.getByRole("button", { name: i === 5 ? "Готово" : "Дальше →" }).click();
+  }
+  const done = page.getByRole("region", { name: "Итог пятиминутки" });
+  await expect(done).toBeVisible();
+  await expect(done.getByText(/Серия:/)).toBeVisible();
+});
+
 // --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------
 
 test("удаление аккаунта: защитное слово и пароль, после — данных и входа нет", async ({ session: page }) => {
