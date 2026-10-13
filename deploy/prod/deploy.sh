@@ -78,10 +78,33 @@ send_image() {
   rm -f "$file" "$CHUNK_DIR/$name-$TAG.part."*
 }
 
+# Сборка на сервере: передаётся только исходный код (~10 МБ), а тяжёлые зависимости (PyTorch, модель ~1 ГБ) сервер
+# качает сам по каналу дата-центра — на медленном домашнем канале (13.10 — 60 КБ/с) это часы против минут.
+# Сборка идёт в фоне через nohup: обрыв SSH её не прерывает. По умолчанию так собирается образ ИИ.
+REMOTE_BUILD="${REMOTE_BUILD:-axiom-ai}"
+build_on_server() {
+  local name="$1" dir="${1#axiom-}"; dir="axiom-$dir"
+  echo "$name: собираю на сервере (передаю исходный код)…"
+  tar -c --exclude='__pycache__' --exclude='.pytest_cache' --exclude='.env' "$dir" | gzip -1 \
+    | "${SSH[@]}" "rm -rf $REMOTE_DIR/build/$dir && mkdir -p $REMOTE_DIR/build && tar -xz -C $REMOTE_DIR/build"
+  "${SSH[@]}" "cd $REMOTE_DIR/build && nohup docker build -q -t $name:$TAG $dir > $name-$TAG.log 2>&1 & echo \$! > $name-$TAG.pid"
+  for i in $(seq 1 180); do   # до 90 минут
+    sleep 30
+    if "${SSH[@]}" "docker image inspect $name:$TAG >/dev/null 2>&1"; then echo "  $name: собран"; return 0; fi
+    if ! "${SSH[@]}" "kill -0 \$(cat $REMOTE_DIR/build/$name-$TAG.pid) 2>/dev/null"; then
+      echo "  $name: сборка на сервере упала:"; "${SSH[@]}" "tail -20 $REMOTE_DIR/build/$name-$TAG.log"; exit 1
+    fi
+    [ $((i % 10)) = 0 ] && echo "  $name: собирается ($((i / 2)) мин)…"
+  done
+  echo "  $name: сборка не уложилась в 90 минут"; exit 1
+}
+
 echo "== передача изменившихся образов"
 for name in axiom-backend axiom-ai axiom-frontend; do
   if "${SSH[@]}" "docker image inspect $name:$TAG >/dev/null 2>&1"; then
     echo "$name: уже на сервере"
+  elif [[ " $REMOTE_BUILD " == *" $name "* ]]; then
+    build_on_server "$name"
   else
     echo "$name: передаю ($(docker image inspect --format '{{.Size}}' "$name:$TAG" | awk '{printf "%.1f ГБ", $1/1e9}') сжатым)…"
     send_image "$name"
