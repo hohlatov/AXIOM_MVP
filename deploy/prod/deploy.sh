@@ -34,7 +34,22 @@ send_image() {
   local name="$1" file="$CHUNK_DIR/$1-$TAG.tar.gz" remote="$REMOTE_DIR/incoming/$1-$TAG"
   mkdir -p "$CHUNK_DIR"
   if [ ! -f "$file" ]; then
-    docker save "$name:$TAG" | gzip -1 > "$file.tmp" && mv "$file.tmp" "$file"
+    # Только недостающие слои: docker save даёт OCI-архив со слоями по sha256; слои, которые уже лежат в хранилище
+    # containerd на сервере, из архива убираем — сервер подставит их сам. Правка кода — мегабайты, а не гигабайт.
+    local work="$CHUNK_DIR/$name-$TAG.oci"
+    rm -rf "$work" && mkdir -p "$work"
+    docker save "$name:$TAG" | tar -x -C "$work"
+    "${SSH[@]}" "sudo ls /var/lib/containerd/io.containerd.content.v1.content/blobs/sha256 2>/dev/null" > "$work.remote" || true
+    : > "$work/axiom-reuse.txt"
+    while read -r digest; do
+      if [ -f "$work/blobs/sha256/$digest" ] && [ "$(stat -c %s "$work/blobs/sha256/$digest")" -gt 1048576 ]; then
+        rm "$work/blobs/sha256/$digest"
+        echo "$digest" >> "$work/axiom-reuse.txt"
+      fi
+    done < "$work.remote"
+    echo "  слоёв уже на сервере: $(wc -l < "$work/axiom-reuse.txt"), передаю $(du -sm "$work" | cut -f1) МБ до сжатия"
+    tar -c -C "$work" . | gzip -1 > "$file.tmp" && mv "$file.tmp" "$file"
+    rm -rf "$work" "$work.remote"
   fi
   local sum; sum="$(sha256sum "$file" | cut -d' ' -f1)"
   rm -f "$CHUNK_DIR/$name-$TAG.part."*
@@ -54,8 +69,11 @@ send_image() {
     done
     echo "  $name: $i из ${#parts[@]} кусков ($(awk -v i=$i -v n=${#parts[@]} 'BEGIN{printf "%.0f", 100*i/n}') %)"
   done
-  "${SSH[@]}" "cd $remote && cat $name-$TAG.part.* > image.tar.gz && echo '$sum  image.tar.gz' | sha256sum -c --quiet \
-    && gunzip -c image.tar.gz | docker load -q && cd .. && rm -rf $name-$TAG" \
+  # На сервере: проверить сумму, распаковать, вернуть переиспользуемые слои из хранилища containerd, загрузить.
+  "${SSH[@]}" "set -e; cd $remote && cat $name-$TAG.part.* > image.tar.gz && echo '$sum  image.tar.gz' | sha256sum -c --quiet \
+    && mkdir -p oci && tar -xzf image.tar.gz -C oci \
+    && while read -r d; do [ -n \"\$d\" ] && sudo cat /var/lib/containerd/io.containerd.content.v1.content/blobs/sha256/\$d > oci/blobs/sha256/\$d; done < oci/axiom-reuse.txt \
+    && rm oci/axiom-reuse.txt && tar -c -C oci . | docker load -q && cd .. && rm -rf $name-$TAG" \
     || { echo "  $name: контрольная сумма не сошлась или загрузка не удалась"; exit 1; }
   rm -f "$file" "$CHUNK_DIR/$name-$TAG.part."*
 }
