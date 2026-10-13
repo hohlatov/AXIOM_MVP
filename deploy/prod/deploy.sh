@@ -146,5 +146,7 @@ done
 
 echo "== ежедневный бэкап (cron, 03:30) и уборка старых образов"
 "${SSH[@]}" "(crontab -l 2>/dev/null | grep -v axiom/backup.sh; echo '30 3 * * * \$HOME/$REMOTE_DIR/backup.sh >> \$HOME/$REMOTE_DIR/backups/backup.log 2>&1') | crontab -"
-"${SSH[@]}" "docker image prune -f >/dev/null"
+# Все образы, не занятые запущенными контейнерами: прошлые версии копятся по 1–5 ГБ на диске 30 ГБ (13.10 — 73 %).
+# Откат — повторная выкладка нужного коммита: слои передаются только недостающие. Кеш сборки ИИ остаётся.
+"${SSH[@]}" "docker image prune -a -f >/dev/null; rm -rf $REMOTE_DIR/incoming"
 echo "готово: $PUBLIC_URL (тег $TAG)"
