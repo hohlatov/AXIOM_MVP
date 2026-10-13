@@ -5,6 +5,7 @@ import { MathText } from "@/components/MathText";
 import { Button } from "@/components/ui";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
+import { OgeTogether } from "@/components/oge/OgeTogether";
 
 type Hint = { hint: string; level: number; mistakes: number; ai_used: boolean };
 
@@ -61,6 +62,7 @@ export function OgeHintPanel({ taskId, number }: { taskId: string; number: numbe
         </form>
       </div>
       {error && <p className="mt-2 text-brick">Не получилось получить подсказку. Попробуй ещё раз.</p>}
+      <div className="mt-2"><OgeTogether taskId={taskId} number={number} /></div>
     </section>
   );
 }

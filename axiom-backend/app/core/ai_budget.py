@@ -22,7 +22,7 @@ from app.core.redis import get_redis
 
 logger = logging.getLogger("axiom.ai_budget")
 
-KINDS = ("oge_grade", "chat", "skill_check", "theory", "hint")
+KINDS = ("oge_grade", "chat", "skill_check", "theory", "hint", "together")
 TTL_SECONDS = 40 * 24 * 3600
 TZ = ZoneInfo("Europe/Moscow")
 
@@ -34,7 +34,8 @@ def _today() -> date:
 def user_limit(kind: str) -> int:
     return {"oge_grade": settings.ai_daily_limit_oge_grade_per_user, "chat": settings.ai_daily_limit_chat_per_user,
             "skill_check": settings.ai_daily_limit_skill_check_per_user,
-            "theory": settings.ai_daily_limit_theory_per_user, "hint": settings.ai_daily_limit_hint_per_user}[kind]
+            "theory": settings.ai_daily_limit_theory_per_user, "hint": settings.ai_daily_limit_hint_per_user,
+            "together": settings.ai_daily_limit_together_per_user}[kind]
 
 
 def _keys(kind: str, user_id: uuid.UUID | str, day: date) -> tuple[str, str, str]:

@@ -513,3 +513,67 @@ async def test_forecast_endpoint_uses_oge_answers_and_part_two(client, monkeypat
     assert out["sample"] == 11 and out["forecast"] == round(31 * 11 / 12)
     states = {n["number"]: n["state"] for n in out["numbers"]}
     assert states[9] == "mastered" and states[22] == "learning" and out["mastered_numbers"] == 1
+
+
+# --- «Решаем вместе» --------------------------------------------------------------------------------------------------
+
+async def test_together_without_model_gives_growing_template_hints(client):
+    headers = await login(client)
+    t = await oge_task(9)
+    first = (await client.post("/api/v1/oge/together", headers=headers, json={"task_id": str(t.id)})).json()
+    assert first["reply"].startswith("Подсказка:") and first["ai_used"] is False and first["done"] is False
+    later = (await client.post("/api/v1/oge/together", headers=headers, json={"task_id": str(t.id), "dialog": [
+        {"role": "tutor", "text": first["reply"]}, {"role": "student", "text": "2x=4"},
+        {"role": "tutor", "text": "дальше"}, {"role": "student", "text": "x=2"}]})).json()
+    assert later["reply"] != first["reply"]          # шаблон следующего уровня
+    t21 = await oge_task(21)
+    assert (await client.post("/api/v1/oge/together", headers=headers, json={"task_id": str(t21.id)})).status_code == 422
+
+
+async def test_together_passes_dialog_and_never_reveals_the_answer(client, monkeypatch):
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    t = await oge_task(9)
+    calls = []
+    replies = iter([
+        {"reply": "Что перенесёшь вправо?", "step_ok": None, "done": False},
+        {"reply": f"Верно, значит x = {t.correct_answer}.", "step_ok": True, "done": False},   # проскочил ответ
+        {"reply": f"Отлично, ответ {t.correct_answer}! Впиши его в поле.", "step_ok": True, "done": True},
+    ])
+
+    async def fake(task, dialog):
+        calls.append((task, dialog))
+        return next(replies)
+
+    monkeypatch.setattr(ai_client, "together_turn", fake)
+    headers = await login(client)
+    body = {"task_id": str(t.id), "dialog": [{"role": "student", "text": "не знаю с чего начать"}]}
+    first = (await client.post("/api/v1/oge/together", headers=headers, json=body)).json()
+    assert first == {"reply": "Что перенесёшь вправо?", "step_ok": None, "done": False, "ai_used": True}
+    assert calls[0][0]["answer"] == t.correct_answer and calls[0][1][-1]["text"] == "не знаю с чего начать"
+    leaked = (await client.post("/api/v1/oge/together", headers=headers, json=body)).json()
+    assert t.correct_answer not in leaked["reply"] and "почти у цели" in leaked["reply"]
+    done = (await client.post("/api/v1/oge/together", headers=headers, json=body)).json()
+    assert done["done"] is True                       # дошёл сам — ответ можно назвать
+
+
+async def test_together_over_budget_or_on_failure_falls_back(client, monkeypatch):
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    monkeypatch.setattr(settings, "ai_daily_limit_together_per_user", 1)
+    calls = []
+
+    async def down(*a):
+        calls.append(1)
+        raise ai_client.AIServiceError("down")
+
+    async def ok(*a):
+        calls.append(1)
+        return {"reply": "Вопрос", "step_ok": None, "done": False}
+
+    headers = await login(client)
+    t = await oge_task(10)
+    monkeypatch.setattr(ai_client, "together_turn", down)
+    assert (await client.post("/api/v1/oge/together", headers=headers, json={"task_id": str(t.id)})).json()["ai_used"] is False
+    monkeypatch.setattr(ai_client, "together_turn", ok)   # билет вернулся
+    assert (await client.post("/api/v1/oge/together", headers=headers, json={"task_id": str(t.id)})).json()["ai_used"] is True
+    assert (await client.post("/api/v1/oge/together", headers=headers, json={"task_id": str(t.id)})).json()["ai_used"] is False
+    assert len(calls) == 2

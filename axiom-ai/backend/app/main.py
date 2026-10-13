@@ -16,8 +16,9 @@ from .grader import AIGrader
 from .ai_tutor import AITutorService
 from .tutor import ShortTaskTutor
 from .repository import TaskRepository
-from .schemas import GradeRequest, GradeResponse, TaskGradeRequest, ShortAnswerRequest, ShortAnswerResponse, TutorRequest, TutorTaskRequest, TutorResponse, SkillGenerateRequest, SkillTheoryRequest, SkillCheckRequest, SkillTaskCheckRequest, AITutorRequest, AITutorResponse
+from .schemas import GradeRequest, GradeResponse, TaskGradeRequest, ShortAnswerRequest, ShortAnswerResponse, TutorRequest, TutorTaskRequest, TutorResponse, TogetherRequest, TogetherResponse, SkillGenerateRequest, SkillTheoryRequest, SkillCheckRequest, SkillTaskCheckRequest, AITutorRequest, AITutorResponse
 from .skills import SkillsService
+from .together import SolveTogether
 from .structural import structural_check
 from .exam import check_short_answer
 
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 repo = TaskRepository(ROOT/"data"/"tasks_1-25.json")
 grader = AIGrader()
 tutor = ShortTaskTutor()
+together = SolveTogether()
 skills = SkillsService(ROOT/"data"/"kb")
 ai_tutor = AITutorService(ROOT/"data"/"kb")
 
@@ -203,6 +205,22 @@ def tutor_help(req: TutorRequest):
         questions=req.questions,
         question=req.question,
     )
+
+
+@app.post("/api/tutor/together", response_model=TogetherResponse)
+def tutor_together(req: TogetherRequest):
+    """«Решаем вместе» (черновик AXIOM на ревью Валентины): одна реплика пошагового разбора задания 1–19."""
+    n = int(req.task.get("task_number") or 0)
+    if not 1 <= n <= 19:
+        raise HTTPException(400, "Пошаговый разбор — для заданий 1–19.")
+    if not str(req.task.get("condition") or "").strip():
+        raise HTTPException(422, "В задании нет условия.")
+    if not together.enabled:
+        raise HTTPException(503, "Для разбора нужен ключ модели.")
+    try:
+        return together.turn(req.task, [m.model_dump() for m in req.dialog])
+    except Exception as exc:
+        raise HTTPException(502, f"Разбор временно недоступен: {exc}") from exc
 
 
 @app.post("/api/tutor/task", response_model=TutorResponse)

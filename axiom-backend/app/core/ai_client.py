@@ -272,3 +272,22 @@ async def task_hint(task: dict, attempts: list[dict], questions: list[str], ques
         raise AIServiceError("AI-сервис вернул пустую подсказку")
     return {"hint": str(data["hint"]).strip()[:3000], "level": int(data.get("level") or 1),
             "mistakes": int(data.get("mistakes") or 0), "ai_used": bool(data.get("ai_used", True))}
+
+
+# --- «Решаем вместе»: пошаговый разбор 1–19 (фаза «новые функции», А) --------------------------------------------
+
+async def together_turn(task: dict, dialog: list[dict]) -> dict:
+    """Одна реплика пошагового разбора от её сервиса (POST /api/tutor/together): reply, step_ok, done."""
+    async with httpx.AsyncClient(timeout=settings.ai_grade_timeout_seconds) as client:
+        try:
+            resp = await client.post(f"{settings.ai_service_url}/api/tutor/together",
+                                     json={"task": task, "dialog": dialog[-30:]}, headers=_headers())
+            resp.raise_for_status()
+            data = resp.json()
+        except (httpx.HTTPError, ValueError) as e:
+            raise AIServiceError(f"AI-сервис недоступен: {e}") from e
+    reply = str(data.get("reply") or "").strip()
+    if not reply:
+        raise AIServiceError("AI-сервис вернул пустую реплику")
+    step_ok = data.get("step_ok")
+    return {"reply": reply[:1500], "step_ok": step_ok if isinstance(step_ok, bool) else None, "done": bool(data.get("done"))}

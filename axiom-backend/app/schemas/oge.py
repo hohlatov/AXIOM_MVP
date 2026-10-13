@@ -1,6 +1,6 @@
 """Схемы экранов «Варианты ОГЭ» (docs/architecture/valentina-ui-migration.md, фаза 1)."""
 import uuid
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -86,6 +86,23 @@ class OgeHintOut(BaseModel):
     level: int                           # 1–4: направление → шаг → разбор первого шага → полный разбор
     mistakes: int
     ai_used: bool
+
+
+class TogetherMessage(BaseModel):
+    role: Literal["tutor", "student"]
+    text: str = Field(min_length=1, max_length=1000)
+
+
+class OgeTogetherIn(BaseModel):
+    task_id: uuid.UUID
+    dialog: list[TogetherMessage] = Field(default_factory=list, max_length=30)
+
+
+class OgeTogetherOut(BaseModel):
+    reply: str
+    step_ok: bool | None = None          # оценка последнего шага ученика (None — оценивать нечего)
+    done: bool = False                   # ученик дошёл до ответа — пусть впишет его в поле
+    ai_used: bool = False
 
 
 class SolutionStep(BaseModel):

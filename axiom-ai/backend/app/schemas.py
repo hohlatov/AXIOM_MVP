@@ -90,6 +90,23 @@ class TutorRequest(BaseModel):
     question: str | None = None
 
 
+class TogetherMessage(BaseModel):
+    role: Literal["tutor", "student"]
+    text: str = Field(min_length=1, max_length=1500)
+
+
+class TogetherRequest(BaseModel):
+    """«Решаем вместе»: задание целиком (с эталоном) и диалог; ответ — одна реплика репетитора."""
+    task: dict
+    dialog: list[TogetherMessage] = Field(default_factory=list, max_length=40)
+
+
+class TogetherResponse(BaseModel):
+    reply: str
+    step_ok: bool | None = None
+    done: bool = False
+
+
 class TutorTaskRequest(BaseModel):
     """Подсказка к заданию, которое приходит целиком (банк ОГЭ хранится в AXIOM): task_number, condition, topic,
     subtopic, solution, answer и при необходимости _context_block — общее условие заданий 1–5."""

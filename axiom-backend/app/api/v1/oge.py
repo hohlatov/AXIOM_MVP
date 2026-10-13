@@ -7,6 +7,7 @@
 """
 import json
 import logging
+import re
 import random
 import uuid
 from collections import defaultdict
@@ -29,6 +30,7 @@ from app.models.trainer import OgeContext, OgeSubmission, TaskAttempt, TrainerTa
 from app.models.user import User
 from app.schemas.oge import (
     OgeAnswerIn, OgeAnswerOut, OgeBlockOut, OgeCatalogOut, OgeContextOut, OgeGradeIn, OgeGradeOut, OgeHintIn, OgeHintOut,
+    OgeTogetherIn, OgeTogetherOut,
     OgeNumberOut,
     OgeNumberTasksOut, OgeStructural, OgeSubmissionOut, OgeTaskOut, OgeVariantOut, OgeWork,
 )
@@ -277,6 +279,50 @@ async def hint(payload: OgeHintIn, user: User = Depends(get_current_user), db: A
     if not result["ai_used"]:
         await ai_budget.refund("hint", user.id)
     return OgeHintOut(**result)
+
+
+# --- «Решаем вместе»: пошаговый разбор 1–19 ---------------------------------------------------------------------------
+
+SAFE_REPLY = "Ты почти у цели — сделай последний шаг сам и впиши ответ в поле."
+
+
+def reveals_answer(reply: str, correct: str) -> bool:
+    """Предохранитель: модель не должна называть итоговый ответ. Ловим явные формы «ответ: 2», «x = 2», «равно 2»,
+    а не любое вхождение числа — в условии и шагах те же числа встречаются постоянно."""
+    value = re.sub(r"[\s$]", "", correct.replace("{,}", ",")).rstrip(".")
+    if not value:
+        return False
+    text = re.sub(r"[\s$]", "", reply.replace("{,}", ",")).lower()
+    pattern = r"(ответ\w*[:—-]?|=|равн\w*)" + re.escape(value.lower()) + r"(?!\d|[,.]\d)"
+    return re.search(pattern, text) is not None
+
+
+@router.post("/together", response_model=OgeTogetherOut, dependencies=[Depends(require_oge), Depends(user_write_limit)])
+async def together(payload: OgeTogetherIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """«Решаем вместе»: ИИ ведёт к решению вопросами, проверяет каждый шаг ученика, ответ не называет.
+    Каждый шаг — вызов модели в рамках дневного бюджета; без модели — подсказки-шаблоны по числу шагов."""
+    task = await _oge_task(db, payload.task_id)
+    if task.oge_number in PART2:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Пошаговый разбор — для заданий 1–19")
+    task_payload = await _hint_task(db, task)
+    dialog = [m.model_dump() for m in payload.dialog]
+    students = sum(1 for m in dialog if m["role"] == "student")
+    local = OgeTogetherOut(reply="Подсказка: " + ai_client.local_hint(task_payload, students + 1)["hint"])
+    if not ai_client.skills_use_model():
+        return local
+    denied, _ = await ai_budget.take("together", user.id)
+    if denied:
+        return local
+    try:
+        result = await ai_client.together_turn(task_payload, dialog)
+    except ai_client.AIServiceError:
+        await ai_budget.refund("together", user.id)
+        logger.warning("together: AI service unavailable, local hint")
+        return local
+    if not result["done"] and reveals_answer(result["reply"], task.correct_answer):
+        logger.warning("together: reply revealed the answer, replaced")
+        result["reply"] = SAFE_REPLY
+    return OgeTogetherOut(**result, ai_used=True)
 
 
 # --- Часть 2: развёрнутое решение ------------------------------------------------------------------------------------

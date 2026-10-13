@@ -435,6 +435,19 @@ test("фаза 4: подсказка после ошибки, прогноз н�
   await expect(page.getByRole("log", { name: "Диалог с ассистентом" }).getByText("ассистент", { exact: true })).toBeVisible();
 });
 
+test("решаем вместе: пошаговый разбор задания открывается и отвечает на шаг", async ({ session: page }) => {
+  await page.goto("/oge");
+  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Задание 9", exact: true }).click();
+  const task = page.getByRole("article", { name: "Задание 9" });
+  await task.getByRole("button", { name: "Решаем вместе" }).click();
+  const together = task.getByRole("region", { name: "Решаем вместе" });
+  await expect(together.locator("li").first()).toBeVisible();            // первая реплика репетитора
+  await together.getByLabel("Твой шаг").fill("не знаю, с чего начать");
+  await together.getByRole("button", { name: "Дальше" }).click();
+  await expect(together.locator("li")).toHaveCount(3);                    // вопрос, шаг ученика, следующая реплика
+});
+
 // --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------
 
 test("удаление аккаунта: защитное слово и пароль, после — данных и входа нет", async ({ session: page }) => {

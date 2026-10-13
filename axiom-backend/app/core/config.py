@@ -72,6 +72,7 @@ class Settings(BaseSettings):
     ai_daily_limit_skill_check_per_user: int = 40   # проверка моделью заданий навыков с ответом-выражением, текстом
     ai_daily_limit_theory_per_user: int = 10        # новая теория по навыку (готовая из кеша — бесплатно)
     ai_daily_limit_hint_per_user: int = 30          # подсказки 1–4 к заданиям ОГЭ 1–19 (без модели — шаблоны)
+    ai_daily_limit_together_per_user: int = 60      # шаги «Решаем вместе» (каждый шаг — вызов модели)
     ai_service_token: str = ""  # X-Service-Token; должен совпадать с AXIOM_SERVICE_TOKEN у axiom-ai
     ai_service_mock: bool = True  # true = не ходит по сети, отдаёт тестовые данные (см. app/core/ai_client.py)
 
