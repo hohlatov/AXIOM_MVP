@@ -479,6 +479,36 @@ test("напоминания: включаются на пути и запоми
   await card.getByRole("switch").uncheck();
 });
 
+test("кабинет учителя: класс, вступление ученика по коду, тепловая карта без почты", async ({ session: page, browser }) => {
+  const teacherCtx = await browser.newContext();
+  const teacher = await teacherCtx.newPage();
+  const temail = `e2e_teacher_${Date.now().toString(36)}@example.com`;
+  await teacher.request.post("http://localhost:8000/api/v1/auth/register", { data: { email: temail, password: PASSWORD, grade: 9, parental_consent: true } });
+  await teacher.goto("/login");
+  await teacher.getByLabel(/email|почта/i).first().fill(temail);
+  await teacher.getByLabel(/пароль/i).first().fill(PASSWORD);
+  await teacher.getByRole("button", { name: "Войти", exact: true }).click();
+  await teacher.waitForURL(/\/(goal|path)/);
+  await teacher.goto("/teacher");
+  await teacher.getByLabel("Название класса").fill("9Б e2e");
+  await teacher.getByRole("button", { name: "Создать" }).click();
+  const code = (await teacher.getByLabel("Код класса").textContent())!.trim();
+  expect(code).toHaveLength(8);
+
+  await page.goto("/path");
+  const card = page.getByRole("region", { name: "Класс" });
+  await card.getByLabel("Код класса").fill(code);
+  await card.getByLabel("Имя для учителя").fill("Ученик E2E");
+  await card.getByRole("button", { name: "Вступить" }).click();
+  await expect(card.getByText("9Б e2e")).toBeVisible();
+
+  await teacher.reload();
+  const table = teacher.getByRole("table", { name: "Тепловая карта класса" });
+  await expect(table.getByText("Ученик E2E")).toBeVisible();
+  await expect(teacher.getByText(EMAIL)).toHaveCount(0);          // почту ученика учитель не видит
+  await teacherCtx.close();
+});
+
 // --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------
 
 test("удаление аккаунта: защитное слово и пароль, после — данных и входа нет", async ({ session: page }) => {

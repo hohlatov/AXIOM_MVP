@@ -92,20 +92,26 @@ def oge_subtopics_total() -> int:
                if sub.get("oge_task_number"))
 
 
-@router.get("/progress/oge-forecast", response_model=ForecastOut)
-async def oge_forecast(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+async def load_results(db: AsyncSession, user_id) -> list[Result]:
+    """Результаты ученика для прогноза: попытки ОГЭ и навыков с номером + проверенные решения части 2.
+    Общая функция: ту же картину видит и учитель в кабинете (app/api/v1/classes.py)."""
     attempts = (await db.execute(
         select(TrainerTask.oge_number, TrainerTask.source, TrainerTask.subtopic_id, TaskAttempt.is_correct, TaskAttempt.created_at)
         .join(TrainerTask, TrainerTask.id == TaskAttempt.task_id)
-        .where(TaskAttempt.user_id == user.id, TrainerTask.oge_number.is_not(None), TrainerTask.source.in_(("oge", "skills")))
+        .where(TaskAttempt.user_id == user_id, TrainerTask.oge_number.is_not(None), TrainerTask.source.in_(("oge", "skills")))
     )).all()
     # Часть 2: в попытки пишутся только полные баллы (ради XP) — берём сами проверенные решения, с частичным баллом.
     subs = (await db.execute(
         select(TrainerTask.oge_number, OgeSubmission.score, OgeSubmission.max_score, OgeSubmission.created_at)
         .join(TrainerTask, TrainerTask.id == OgeSubmission.task_id)
-        .where(OgeSubmission.user_id == user.id, OgeSubmission.score.is_not(None))
+        .where(OgeSubmission.user_id == user_id, OgeSubmission.score.is_not(None))
     )).all()
     results = [Result(n, sub if src == "skills" else None, int(ok), 1, at)
                for n, src, sub, ok, at in attempts if not (src == "oge" and n >= 20)]
     results += [Result(n, None, score, max_score, at) for n, score, max_score, at in subs]
-    return build(results, oge_subtopics_total(), datetime.now(timezone.utc))
+    return results
+
+
+@router.get("/progress/oge-forecast", response_model=ForecastOut)
+async def oge_forecast(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    return build(await load_results(db, user.id), oge_subtopics_total(), datetime.now(timezone.utc))

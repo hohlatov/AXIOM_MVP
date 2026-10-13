@@ -47,6 +47,8 @@ ALLOWED_EVENTS: set[str] = {
     "together_started", "together_step", "together_done",
     # «Пятиминутка» (гипотеза: ежедневный короткий ритуал поднимает D1/D7)
     "daily_opened", "daily_completed", "reminders_changed",
+    # Кабинет учителя (гипотеза: учитель приводит класс — быстрый путь к пилоту и проверка канала «школы»)
+    "class_created", "class_joined", "class_assignment_created",
     # Заготовки на будущее — фичи ещё нет, но схема закреплена заранее
     # (см. analytics-spec.md §3), чтобы её не забыли при реализации.
     "onboarding_completed", "hint_used",
