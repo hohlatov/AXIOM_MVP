@@ -278,14 +278,14 @@ def test_gigachat_json_fields_retry_when_answer_text_is_empty(giga):
     def post(url, **kw):
         if "completions" in url:
             giga.arguments = next(replies)
-            used.append(kw["json"]["functions"][0]["parameters"]["required"])   # тело меняется между попытками
+            used.append((kw["json"]["functions"][0]["parameters"]["required"], kw["json"]["max_tokens"]))
         return real_post(url, **kw)
 
     giga.post = post
-    out = json.loads(llm.complete(user="u", default_model="m", json_mode=True,
+    out = json.loads(llm.complete(user="u", default_model="m", json_mode=True, max_tokens=700,
                                   json_fields={"answer": "text", "visual_spec": "json"}))
     assert out == {"answer": "Парабола, ветви вверх.", "visual_spec": {"type": "cartesian"}}
-    assert used == [["answer", "visual_spec"], ["json"]]
+    assert used == [(["answer", "visual_spec"], 700), (["json"], 1400)]   # повтору — вдвое больше токенов
 
 
 def test_extract_json_drops_doubled_closing_quote():

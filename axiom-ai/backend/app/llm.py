@@ -326,6 +326,9 @@ def _gigachat_complete(*, user: str, system: str | None, max_tokens: int | None,
             last = i == len(attempts) - 1
             if function:
                 body.update(functions=[function], function_call={"name": function["name"]})
+            if i and max_tokens:
+                # повтор общим способом Pro расписывает подробнее и упирался в лимит (finish_reason=length, 14.10)
+                body["max_tokens"] = max_tokens * 2
             response = _gigachat_post(http, body)
             if response.status_code == 422 and not last:
                 continue
