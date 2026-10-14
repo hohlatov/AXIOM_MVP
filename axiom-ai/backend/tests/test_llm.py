@@ -358,3 +358,16 @@ def test_gigachat_json_fields_missing_field_is_empty(giga):
     out = json.loads(llm.complete(user="u", default_model="m", json_mode=True,
                                   json_fields={"answer": "text", "visual_spec": "json"}))
     assert out == {"answer": "Парабола с вершиной $(0;-4)$.", "visual_spec": None}
+
+
+def test_gigachat_text_field_drops_inlined_service_fields(giga):
+    """14.10: модель вписала описание рисунка прямо в answer — ученик увидел бы «visual_spec = {…}»."""
+    giga.arguments = {"answer": "Парабола, ветви вверх.\n\n    $$\n    \\text{visual\\_spec}=\n    {\"type\": \"cartesian\"",
+                      "visual_spec": ""}
+    out = json.loads(llm.complete(user="u", default_model="m", json_mode=True,
+                                  json_fields={"answer": "text", "visual_spec": "json"}))
+    assert out["answer"] == "Парабола, ветви вверх."
+    giga.arguments = {"answer": "Число $a$ — натуральное.\n\n**visual_spec**: null", "visual_spec": ""}
+    out = json.loads(llm.complete(user="u", default_model="m", json_mode=True,
+                                  json_fields={"answer": "text", "visual_spec": "json"}))
+    assert out["answer"] == "Число $a$ — натуральное."

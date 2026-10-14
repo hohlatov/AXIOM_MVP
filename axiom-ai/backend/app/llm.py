@@ -334,14 +334,26 @@ def _gigachat_complete(*, user: str, system: str | None, max_tokens: int | None,
             return extract_json_object(args)
     if isinstance(args, dict) and json_fields and set(json_fields) & set(args):
         # поле, которое модель не вернула (бывает при рисунке), — пустое, а не повод терять весь ответ
-        return json.dumps({name: _json_field(args.get(name)) if kind == "json" else str(args.get(name) or "")
-                           for name, kind in json_fields.items()}, ensure_ascii=False)
+        result = {name: _json_field(args.get(name)) if kind == "json" else _text_field(args.get(name), json_fields)
+                  for name, kind in json_fields.items()}
+        return json.dumps(result, ensure_ascii=False)
     if isinstance(args, dict):
         inner = args.get("json") if set(args) == {"json"} else None
         if isinstance(inner, str):
             return extract_json_object(inner)
         return json.dumps(inner if isinstance(inner, dict) else args, ensure_ascii=False)
     return extract_json_object(message.get("content") or "")   # модель ответила текстом, а не вызовом
+
+
+def _text_field(value: Any, fields: dict[str, str]) -> str:
+    r"""Текст для ученика без хвоста с полями: GigaChat порой дописывает в answer «$$ \text{visual\_spec}= {…}»
+    (14.10, вопрос с графиком). Обрезаем с первого упоминания любого служебного поля."""
+    text = str(value or "")
+    names = "|".join(re.escape(name).replace("_", r"\\?_") for name in fields)
+    match = re.search(rf"(?:\$\$\s*)?(?:\\text\{{)?\**`?(?:{names})\b", text)
+    if match and match.start() > 0:
+        text = text[:match.start()]
+    return text.rstrip(" \n$:=*`")
 
 
 def _json_field(value: Any) -> Any:
