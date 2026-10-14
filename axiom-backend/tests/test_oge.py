@@ -577,3 +577,21 @@ async def test_together_over_budget_or_on_failure_falls_back(client, monkeypatch
     assert (await client.post("/api/v1/oge/together", headers=headers, json={"task_id": str(t.id)})).json()["ai_used"] is True
     assert (await client.post("/api/v1/oge/together", headers=headers, json={"task_id": str(t.id)})).json()["ai_used"] is False
     assert len(calls) == 2
+
+
+async def test_nul_characters_from_model_or_student_do_not_break_saving(client, monkeypatch):
+    """Postgres не хранит U+0000 в JSONB: 14.10 настоящая модель вернула его в проверке №22 — сохранение падало с 500."""
+    headers = await login(client)
+    nul = chr(0)
+
+    async def grade_extended(task, work):
+        return {"score": 2, "max_score": 2, "ai_used": True, "verdict": f"Верно{nul}", "strengths": [f"ход{nul}"],
+                "issues": [], "next_step": "Дальше", "structural_check": {"status": "ok", "findings": [nul]}}
+
+    monkeypatch.setattr(ai_client, "grade_extended", grade_extended)
+    t = await oge_task(22)
+    work = {**WORK, "steps": [{"id": "s1", "latex": f"x=1{nul}"}]}
+    resp = await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str(t.id), "work": work})
+    assert resp.status_code == 200 and resp.json()["verdict"] == "Верно"
+    saved = (await client.get(f"/api/v1/oge/tasks/{t.id}/submission", headers=headers)).json()
+    assert saved["work"]["steps"][0]["latex"] == "x=1" and saved["result"]["strengths"] == ["ход"]

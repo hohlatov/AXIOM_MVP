@@ -342,7 +342,20 @@ def _grading_task(task: TrainerTask) -> dict:
             "subtopic": task.subtopic_title, "solution": task.explanation}
 
 
+def strip_nul(value):
+    """Postgres не хранит символ U+0000 ни в тексте, ни в JSONB («unsupported Unicode escape sequence») — а он бывает в
+    ответе модели и во вставленном учеником тексте. Без чистки сохранение решения падало с 500 (14.10, №22 в e2e)."""
+    if isinstance(value, str):
+        return value.replace("\x00", "")
+    if isinstance(value, dict):
+        return {k: strip_nul(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [strip_nul(v) for v in value]
+    return value
+
+
 def _grade_out(result: dict, task: TrainerTask) -> OgeGradeOut:
+    result = strip_nul(result)
     structural = result.get("structural_check") or {}
     return OgeGradeOut(
         score=result.get("score"), max_score=int(result.get("max_score") or _max_score(task)),
@@ -363,7 +376,7 @@ async def grade(payload: OgeGradeIn, user: User = Depends(get_current_user), db:
     task = await _oge_task(db, payload.task_id)
     if task.oge_number not in PART2:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Развёрнутое решение — только для 20–25")
-    work = payload.work.model_dump()
+    work = strip_nul(payload.work.model_dump())
     if len(json.dumps(work, ensure_ascii=False).encode("utf-8")) > MAX_WORK_BYTES:
         raise HTTPException(status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail="Решение слишком большое")
     session = None
