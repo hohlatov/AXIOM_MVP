@@ -22,8 +22,9 @@ async def oge_bank(_setup_database):
 
 
 async def _drop_bank():
+    # задания банка ОГЭ и созданные командой (source="custom") — таблица заданий между тестами не очищается
     async with db_session.AsyncSessionLocal() as db:
-        await db.execute(delete(TrainerTask).where(TrainerTask.source == "oge"))
+        await db.execute(delete(TrainerTask).where(TrainerTask.source.in_(("oge", "custom"))))
         await db.execute(delete(OgeContext))
         await db.commit()
 
@@ -151,3 +152,52 @@ async def test_edits_survive_new_bank_version_or_become_conflicts(client, monkey
     detail = (await client.get(url, headers=team)).json()
     assert detail["correct_answer"] == "7" and detail["conflict"] is False
     assert bank_answer != "8"
+
+
+async def test_team_creates_a_draft_task_checks_answer_and_publishes(client, monkeypatch):
+    team, pupil, owner = await team_and_pupil(client, monkeypatch)
+    check = (await client.post("/api/v1/admin/content/check-answer", headers=team,
+                               json={"correct_answer": "0,25", "answer": "1/4"})).json()
+    assert check["correct"] is True                                   # автопроверка примет и дробь
+    assert (await client.post("/api/v1/admin/content/check-answer", headers=team,
+                              json={"correct_answer": "2", "options": ["1", "4", "9"], "answer": "4"})).json()["correct"]
+
+    bad = await client.post("/api/v1/admin/content/tasks", headers=team, json={
+        "oge_number": 9, "topic": "Уравнения", "question": "Решите уравнение $x+1=3$.", "options": ["1", "2"],
+        "correct_answer": "2", "explanation": "Перенесём 1 вправо."})
+    assert bad.status_code == 201                                     # с вариантами ответ — номер варианта: «2» годится
+    wrong = await client.post("/api/v1/admin/content/tasks", headers=team, json={
+        "oge_number": 9, "topic": "Уравнения", "question": "Решите уравнение $x+1=3$.", "options": ["1", "2"],
+        "correct_answer": "x=2", "explanation": "Перенесём 1 вправо."})
+    assert wrong.status_code == 422
+    assert (await client.post("/api/v1/admin/content/tasks", headers=team, json={
+        "oge_number": 22, "topic": "Уравнения", "question": "Решите уравнение.", "correct_answer": "2",
+        "explanation": "Разбор задания."})).status_code == 422       # часть 2 — не через форму
+
+    created = (await client.post("/api/v1/admin/content/tasks", headers=team, json={
+        "oge_number": 9, "topic": "Уравнения", "question": "Решите уравнение $5x=-17,5$.", "correct_answer": "-3,5",
+        "explanation": "Разделим обе части на 5.", "difficulty": 2})).json()
+    tid = created["id"]
+    ids = lambda r: {t["id"] for t in r.json()["tasks"]}  # noqa: E731
+    assert tid not in ids(await client.get("/api/v1/oge/numbers/9", headers=pupil))       # черновик не выдаётся
+    detail = (await client.get(f"/api/v1/admin/content/tasks/{tid}", headers=team)).json()
+    assert detail["disabled"] and detail["source"] == "oge" and detail["external_id"].startswith("custom-")
+    await client.post(f"/api/v1/admin/content/tasks/{tid}/enable", headers=team)
+    assert tid in ids(await client.get("/api/v1/oge/numbers/9", headers=pupil))
+    answer = await client.post("/api/v1/oge/answer", headers=pupil, json={"task_id": tid, "answer": "-3.5"})
+    assert answer.json()["is_correct"] is True
+
+    # импорт банка новое задание не трогает
+    async with db_session.AsyncSessionLocal() as db:
+        await oge_import.import_oge(db)
+    assert (await client.get(f"/api/v1/admin/content/tasks/{tid}", headers=team)).json()["question"] == "Решите уравнение $5x=-17,5$."
+
+    topic_task = (await client.post("/api/v1/admin/content/tasks", headers=team, json={
+        "topic": "Проценты", "question": "Найдите 10% от 250.", "correct_answer": "25",
+        "explanation": "250 · 0,1 = 25."})).json()["id"]
+    assert (await client.get(f"/api/v1/admin/content/tasks/{topic_task}", headers=team)).json()["source"] == "custom"
+    assert "Проценты" not in (await client.get("/api/v1/admin/content/topics", headers=team)).json()   # черновик
+    await client.post(f"/api/v1/admin/content/tasks/{topic_task}/enable", headers=team)
+    assert "Проценты" in (await client.get("/api/v1/admin/content/topics", headers=team)).json()
+    actions = [e["action"] for e in (await client.get("/api/v1/admin/audit", headers=owner)).json()]
+    assert actions.count("content.create") == 3

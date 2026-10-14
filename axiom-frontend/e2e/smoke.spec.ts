@@ -582,7 +582,7 @@ test("админка владельца: найти задание, исправ
   await page.getByRole("navigation", { name: "Разделы админки" }).getByRole("link", { name: "Контент" }).click();
   await page.getByRole("tab", { name: "Все" }).click();
   await page.getByLabel("Номер ОГЭ").selectOption("9");
-  await page.locator('a[href^="/admin/content/"]').first().click();
+  await page.locator('a[href^="/admin/content/"]:not([href$="/new"])').first().click();
   await expect(page.getByRole("heading", { name: "Правильный ответ" })).toBeVisible();
 
   const answer = page.locator("section", { has: page.getByRole("heading", { name: "Правильный ответ" }) });
@@ -602,9 +602,22 @@ test("админка владельца: найти задание, исправ
   await page.getByRole("button", { name: "Вернуть в выдачу" }).click();
   await expect(page.getByText("Задание снова выдаётся.")).toBeVisible();
 
+  // новое задание — черновиком; «Засчитается?» показывает, примет ли автопроверка запись ученика
+  await page.goto("/admin/content/new");
+  await page.getByLabel("Тема (как в банке, например «Уравнения»)").fill("Уравнения");
+  await page.getByLabel("Условие").fill("e2e: решите уравнение $4x=1$.");
+  await page.getByLabel("Правильный ответ").fill("0,25");
+  await page.getByLabel("Проверить: так напишет ученик").fill("1/4");
+  await page.getByRole("button", { name: "Засчитается?" }).click();
+  await expect(page.getByText(/✓ Засчитается/)).toBeVisible();
+  await page.getByLabel("Разбор (виден ученику после ответа)").fill("Разделим обе части на 4.");
+  await page.getByRole("button", { name: "Создать черновик" }).click();
+  await expect(page).toHaveURL(/\/admin\/content\/[0-9a-f-]{36}$/);
+  await expect(page.getByText(/Снято с выдачи: черновик/)).toBeVisible();
+
   await page.goto("/admin/audit");
   const log = page.getByRole("table");
-  for (const action of ["Правка задания", "Откат правки", "Задание снято с выдачи", "Задание возвращено в выдачу"]) {
+  for (const action of ["Создано задание (черновик)", "Правка задания", "Откат правки", "Задание снято с выдачи", "Задание возвращено в выдачу"]) {
     await expect(log.getByText(action).first()).toBeVisible();
   }
 });

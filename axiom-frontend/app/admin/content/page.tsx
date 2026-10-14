@@ -45,6 +45,9 @@ function Tasks() {
 
   return (
     <div className="max-w-4xl">
+      <p className="mb-3 text-sm">
+        <Link href="/admin/content/new" className="text-sigtext underline-offset-2 hover:underline">+ Новое задание</Link>
+      </p>
       <div className="flex flex-wrap gap-2 text-sm" role="tablist">
         {(Object.keys(VIEW_LABEL) as View[]).map((v) => (
           <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)}

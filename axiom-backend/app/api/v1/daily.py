@@ -91,7 +91,7 @@ def eligible():
     return and_(active_task(), or_(
         and_(TrainerTask.source == "skills", TrainerTask.auto_check.is_(True)),
         and_(TrainerTask.source == "oge", TrainerTask.oge_number.between(6, 19), TrainerTask.context_key.is_(None)),
-        TrainerTask.source.in_(("bank", "kb", "generated")),
+        TrainerTask.source.in_(("bank", "kb", "generated", "custom")),
     ))
 
 
@@ -102,7 +102,7 @@ def is_eligible(t: TrainerTask) -> bool:
         return bool(t.auto_check)
     if t.source == "oge":
         return t.oge_number is not None and 6 <= t.oge_number <= 19 and t.context_key is None
-    return t.source in ("bank", "kb", "generated")
+    return t.source in ("bank", "kb", "generated", "custom")
 
 
 async def pick(db: AsyncSession, user: User) -> list[tuple[TrainerTask, str]]:

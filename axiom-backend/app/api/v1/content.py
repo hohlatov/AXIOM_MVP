@@ -275,3 +275,66 @@ async def reapply_edit(edit_id: uuid.UUID, staff: Staff = Depends(can_edit), db:
     edit.status = "active"
     audit(db, staff, "content.reapply", "task", t.id, {"field": edit.field})
     await db.commit()
+
+
+# --- Новые задания от команды (шаг 3б, §6.4) -----------------------------------------------------------------------
+# Новое задание — черновик (снято с выдачи): команда смотрит его как ученик и сама публикует («Вернуть в выдачу»).
+# Номер ОГЭ 6–19 — в банк вариантов (source="oge", external_id «custom-…»: импорт банка трогает только свои
+# external_id); тема — в занятия, тренажёр и «Пятиминутку» (source="custom"). Блоки 1–5, часть 2 и задания с рисунком
+# через форму не создаются: им нужны общее условие, критерии или чертёж.
+CUSTOM_OGE_NUMBERS = range(6, 20)
+DRAFT_REASON = "черновик — проверьте и опубликуйте"
+
+
+class CreateIn(BaseModel):
+    oge_number: int | None = Field(default=None, ge=6, le=19)
+    topic: str = Field(min_length=2, max_length=128)
+    subtopic_title: str | None = Field(default=None, max_length=128)
+    difficulty: int = Field(default=2, ge=1, le=5)
+    question: str = Field(min_length=5, max_length=5000)
+    options: list[str] | None = None
+    correct_answer: str = Field(min_length=1, max_length=255)
+    explanation: str = Field(min_length=5, max_length=10000)
+
+
+class CheckIn(BaseModel):
+    correct_answer: str = Field(min_length=1, max_length=255)
+    options: list[str] | None = None
+    answer: str = Field(min_length=1, max_length=255)
+
+
+@router.get("/topics", response_model=list[str])
+async def topics(_: Staff = Depends(can_edit), db: AsyncSession = Depends(get_db)):
+    """Темы занятий и тренажёра — для нового задания вне номеров ОГЭ."""
+    from app.content.kb_import import visible_clause
+    return sorted(set((await db.scalars(select(TrainerTask.topic).where(TrainerTask.subject == "math", visible_clause()))).all()))
+
+
+@router.post("/check-answer")
+async def check_answer(payload: CheckIn, _: Staff = Depends(can_edit)):
+    """Примет ли автопроверка такой ответ ученика — та же функция, что при решении (app/core/answer_check.py)."""
+    from app.core.answer_check import normalize_answer, task_answer_matches
+    options = _validate("options", payload.options) if payload.options else None
+    return {"correct": task_answer_matches(payload.answer, payload.correct_answer, options),
+            "normalized": normalize_answer(payload.answer), "expected": normalize_answer(payload.correct_answer)}
+
+
+@router.post("/tasks", status_code=status.HTTP_201_CREATED)
+async def create_task(payload: CreateIn, staff: Staff = Depends(can_edit), db: AsyncSession = Depends(get_db)):
+    options = _validate("options", payload.options) if payload.options else None
+    if options and not (payload.correct_answer.strip().isdigit() and 1 <= int(payload.correct_answer) <= len(options)):
+        raise HTTPException(status_code=422, detail="В задании с вариантами ответ — номер верного варианта")
+    is_oge = payload.oge_number is not None
+    task = TrainerTask(
+        subject="math", topic=payload.topic.strip(), difficulty=payload.difficulty, question=payload.question.strip(),
+        options=options, correct_answer=payload.correct_answer.strip(), explanation=payload.explanation.strip(),
+        source="oge" if is_oge else "custom", external_id=f"custom-{uuid.uuid4().hex[:12]}", notation="latex",
+        oge_number=payload.oge_number, subtopic_title=(payload.subtopic_title or "").strip() or None,
+        disabled_at=datetime.now(timezone.utc), disabled_reason=DRAFT_REASON,
+    )
+    db.add(task)
+    await db.flush()
+    audit(db, staff, "content.create", "task", task.id,
+          {"oge_number": payload.oge_number, "topic": task.topic, "source": task.source})
+    await db.commit()
+    return {"id": str(task.id)}
