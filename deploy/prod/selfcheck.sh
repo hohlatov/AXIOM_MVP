@@ -45,13 +45,15 @@ fi
 
 if [ -n "${notify:-}" ]; then
   if [ "$notify" = problem ]; then
-    subject="AXIOM: проблема на сервере"
-    body=$(printf 'Самопроверка %s нашла проблемы:\n\n' "$(date '+%F %T')"; printf -- '- %s\n' "${problems[@]}";
-           printf '\nПодробности: ssh на сервер, cd ~/axiom && docker compose ps && docker compose logs --tail 50 backend\n')
+    # Письмо с ящика самому себе mail.ru кладёт в папку «Письма себе» (INBOX/ToMyself), а не во «Входящие» —
+    # 14.10 оповещения «терялись» именно так. Чтобы они были на виду, задайте ALERT_EMAIL другим ящиком.
+    subject="AXIOM · самопроверка: требует внимания"
+    body=$(printf 'Самопроверка AXIOM, %s. Замечания:\n\n' "$(date '+%F %T')"; printf -- '- %s\n' "${problems[@]}";
+           printf '\nЧто делать — docs/deploy/prod.md, раздел «Мониторинг».\n')
     echo "$signature $now" > "$STATE"
   else
-    subject="AXIOM: на сервере снова всё в порядке"
-    body="Самопроверка $(date '+%F %T'): все проверки проходят."
+    subject="AXIOM · самопроверка: всё в норме"
+    body="Самопроверка AXIOM, $(date '+%F %T'): все проверки проходят."
   fi
   echo "$(date -Is) $subject: ${problems[*]:-}" >> "$LOG"
   SUBJECT="$subject" BODY="$body" python3 - <<'PY' >> "$LOG" 2>&1
