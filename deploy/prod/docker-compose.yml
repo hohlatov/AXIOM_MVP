@@ -42,6 +42,7 @@ services:
       AI_SERVICE_MOCK: ${AI_SERVICE_MOCK:-false}
       OGE_AI_GRADING_ENABLED: ${OGE_AI_GRADING_ENABLED:-true}
       AI_DAILY_LIMIT_GLOBAL: ${AI_DAILY_LIMIT_GLOBAL:-1000}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}   # метрики пилота /admin/metrics (через запятую)
       ENABLED_SUBJECTS: math
       KB_TASKS_ENABLED: "true"
       SMTP_HOST: ${SMTP_HOST:-}
