@@ -51,6 +51,10 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-no-reply@axiom.local}
       PORT: "8000"
+      APP_VERSION: ${TAG:-}                    # версия выкладки — в «Обзоре» админки
+      BACKUPS_DIR: /backups
+    volumes:
+      - ./backups:/backups:ro                 # «Обзор»: последний бэкап и самопроверка (selfcheck.json); только чтение
     depends_on:
       db:
         condition: service_healthy
@@ -73,6 +77,7 @@ services:
       SMTP_USERNAME: ${SMTP_USERNAME:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-no-reply@axiom.local}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}          # получатели ежедневной сводки сообщений (app/digest.py)
     depends_on:
       - backend
     logging: *logging

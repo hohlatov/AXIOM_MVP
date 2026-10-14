@@ -33,6 +33,8 @@ mem=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
 [ "$mem" -gt 250 ] || problems+=("свободной памяти $mem МБ")
 
 now=$(date +%s)
+# Состояние — для «Обзора» админки (backend читает каталог бэкапов только для чтения)
+python3 -c 'import json,sys; print(json.dumps({"checked_at": sys.argv[1], "problems": sys.argv[2:]}, ensure_ascii=False))'   "$(date -Is)" "${problems[@]}" > backups/selfcheck.json.tmp && mv backups/selfcheck.json.tmp backups/selfcheck.json
 signature=$(printf '%s\n' "${problems[@]:-}" | sed 's/[0-9]\+ %/N %/; s/памяти [0-9]\+/памяти N/' | md5sum | cut -c1-12)
 { read -r last_sig last_sent < "$STATE"; } 2>/dev/null || { last_sig=none; last_sent=0; }
 

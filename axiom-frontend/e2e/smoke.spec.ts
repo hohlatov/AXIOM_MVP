@@ -552,7 +552,7 @@ test("админка закрыта для ученика: нет ссылки, 
   await page.goto("/path");
   await expect(page.getByRole("navigation", { name: "Основная" }).getByRole("link", { name: "Путь" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Админка" })).toHaveCount(0);
-  for (const path of ["/admin", "/admin/metrics", "/admin/feedback", "/admin/staff", "/admin/audit"]) {
+  for (const path of ["/admin", "/admin/metrics", "/admin/feedback", "/admin/content", "/admin/users", "/admin/staff", "/admin/audit"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: "Страница не найдена" })).toBeVisible();
   }
@@ -577,6 +577,8 @@ test("админка владельца: найти задание, исправ
 
   await page.goto("/admin");
   await expect(page.getByText("Админка · Владелец")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Новые сообщения" })).toBeVisible();   // обзор
+  await expect(page.getByRole("heading", { name: "Система" })).toBeVisible();
   await page.getByRole("navigation", { name: "Разделы админки" }).getByRole("link", { name: "Контент" }).click();
   await page.getByRole("tab", { name: "Все" }).click();
   await page.getByLabel("Номер ОГЭ").selectOption("9");

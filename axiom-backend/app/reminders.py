@@ -103,6 +103,11 @@ async def loop() -> None:
             await run_once()
         except Exception:
             logger.exception("проход напоминаний упал — следующий через минуту")
+        try:
+            from app.digest import run_digest   # сводка сообщений команде — тем же воркером, раз в день
+            await run_digest()
+        except Exception:
+            logger.exception("сводка сообщений упала — повтор через минуту")
         await asyncio.sleep(60)
 
 

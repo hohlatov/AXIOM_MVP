@@ -76,6 +76,9 @@ class Settings(BaseSettings):
     # Метрики пилота (/admin/metrics): кому доступны и чьи аккаунты не считать (тестовые, e2e, демо)
     admin_emails: str = ""   # через запятую; пусто — страница метрик недоступна никому
     metrics_exclude_email_suffix: str = "@example.com"
+    # Обзор админки: каталог бэкапов и самопроверки (на сервере — ~/axiom/backups, подключён только для чтения)
+    backups_dir: str = "/backups"
+    app_version: str = ""   # тег выкладки (TAG из deploy.sh)
     ai_service_token: str = ""  # X-Service-Token; должен совпадать с AXIOM_SERVICE_TOKEN у axiom-ai
     ai_service_mock: bool = True  # true = не ходит по сети, отдаёт тестовые данные (см. app/core/ai_client.py)
 

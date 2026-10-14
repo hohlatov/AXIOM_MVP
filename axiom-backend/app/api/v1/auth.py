@@ -61,6 +61,7 @@ VK_CALLBACK_PER_IP_HOUR = 60
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
 
 PASSWORD_RESET_TTL_SECONDS = 30 * 60
+BLOCKED_DETAIL = "Вход в аккаунт заблокирован. Напишите на axiom-mvp@mail.ru"
 PASSWORD_RESET_KEY_PREFIX = "pwdreset:"
 
 
@@ -107,6 +108,8 @@ async def login(payload: UserLogin, response: Response, db: AsyncSession = Depen
     user = await db.scalar(select(User).where(User.email == payload.email))
     if not user or not user.password_hash or not verify_password(payload.password, user.password_hash):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Неверный email или пароль")
+    if user.blocked_at:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=BLOCKED_DETAIL)
 
     return _issue_session(response, user)
 
@@ -211,6 +214,8 @@ async def get_current_user(
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Пользователь не найден")
     if not token_is_current(payload, user.token_version):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Сессия отозвана — войдите заново")
+    if user.blocked_at:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=BLOCKED_DETAIL)
     return user
 
 
@@ -238,7 +243,7 @@ async def get_current_user_optional(
     except (JWTError, ValueError, KeyError):
         return None
     user = await db.get(User, user_id)
-    return user if user and token_is_current(payload, user.token_version) else None
+    return user if user and token_is_current(payload, user.token_version) and not user.blocked_at else None
 
 
 @router.get("/me", response_model=UserOut)
@@ -340,6 +345,8 @@ async def vk_callback(
         await db.commit()
         await db.refresh(user)
 
+    if user.blocked_at:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=BLOCKED_DETAIL)
     return _issue_session(response, user)
 
 
