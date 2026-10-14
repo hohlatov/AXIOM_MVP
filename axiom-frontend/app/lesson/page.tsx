@@ -2,6 +2,7 @@
 
 import { MathText } from "@/components/MathText";
 import { ErrorHint } from "@/components/ErrorHint";
+import { ReportProblem } from "@/components/ReportProblem";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -557,6 +558,7 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
           </div>
         </div>
       )}
+      <ReportProblem kind="task" taskId={task.id} context={result ? { student_answer: answer || "не знаю" } : undefined} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { Shell } from "@/components/Shell";
 import { Skeleton } from "@/components/Skeleton";
@@ -41,7 +42,8 @@ export default function MetricsPage() {
       <div className="min-w-0 max-w-4xl">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Метрики пилота</h1>
         <p className="mt-1 text-sm text-muted">
-          Только реальные ученики: тестовые аккаунты и администраторы не считаются. Без почт и имён.
+          Только реальные ученики: тестовые аккаунты и администраторы не считаются. Без почт и имён.{" "}
+          <Link href="/admin/feedback" className="underline">Сообщения об ошибках</Link>
         </p>
         <label className="mt-3 flex items-center gap-2 text-sm text-ink">
           Ученики, зарегистрированные с

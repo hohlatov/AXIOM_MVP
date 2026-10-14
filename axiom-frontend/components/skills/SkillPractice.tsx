@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorHint } from "@/components/ErrorHint";
 import { MathText } from "@/components/MathText";
+import { ReportProblem } from "@/components/ReportProblem";
 import { VisualSpec } from "@/components/VisualSpec";
 import { Button } from "@/components/ui";
 import { WithRail } from "@/components/WithRail";
@@ -163,6 +164,8 @@ function SkillTaskCard({ task, onNext }: { task: SkillTask; onNext: () => void }
 
       {result && <AnswerResult result={result} />}
       {result && <div className="mt-4"><Button onClick={onNext}>Следующее задание →</Button></div>}
+      <ReportProblem kind="task" taskId={task.id}
+                     context={result ? { student_answer: answer || solution.slice(0, 300) } : undefined} />
     </article>
   );
 }

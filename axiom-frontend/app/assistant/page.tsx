@@ -8,6 +8,7 @@ import { track } from "@/lib/analytics";
 import { Notice } from "@/components/ui";
 import { MathText } from "@/components/MathText";
 import { VisualSpec } from "@/components/VisualSpec";
+import { ReportProblem } from "@/components/ReportProblem";
 import { SUBJECT_LABELS } from "@/lib/progress";
 import { ENABLED_SUBJECTS, HAS_SUBJECT_CHOICE, Subject } from "@/lib/subjects";
 import type { Catalogue } from "@/lib/skills";
@@ -257,6 +258,10 @@ export default function AssistantPage() {
                     <p className="mt-2 font-mono text-xs text-muted">
                       {studentSources(m.sources).map((s) => `${SOURCE_KIND[s.kind] ?? "Источник"}: ${s.title}`).join(" · ")}
                     </p>
+                  )}
+                  {i > 0 && (
+                    <ReportProblem kind="assistant"
+                                   context={{ question: messages[i - 1]?.content ?? "", answer: m.content }} />
                   )}
                 </div>
               )

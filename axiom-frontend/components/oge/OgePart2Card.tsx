@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { MathText } from "@/components/MathText";
+import { ReportProblem } from "@/components/ReportProblem";
 import { Button } from "@/components/ui";
 import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
@@ -112,6 +113,8 @@ export function OgePart2Card({
       </div>
 
       {result && <GradeResult result={result} />}
+      <ReportProblem kind="task" taskId={task.id}
+                     context={result ? { score: result.score === null ? "без оценки" : `${result.score} из ${result.max_score}` } : undefined} />
     </article>
   );
 }

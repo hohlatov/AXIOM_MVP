@@ -6,6 +6,7 @@ import { MathText } from "@/components/MathText";
 import { Button } from "@/components/ui";
 import { OgeTableView } from "@/components/oge/OgeContextBlock";
 import { OgeHintPanel } from "@/components/oge/OgeHintPanel";
+import { ReportProblem } from "@/components/ReportProblem";
 import { TaskVisual } from "@/components/oge/TaskVisual";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
@@ -29,6 +30,7 @@ export function OgeTaskCard({
   const [showSolution, setShowSolution] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState("");   // отправленный ответ — для «Сообщить об ошибке»
   const input = useRef<HTMLInputElement>(null);
   const table = taskTable(task);
 
@@ -39,6 +41,7 @@ export function OgeTaskCard({
     }
     setBusy(true);
     setError(null);
+    setSent(value);
     try {
       const r = await apiFetch<OgeAnswer>("/api/v1/oge/answer", {
         method: "POST",
@@ -163,6 +166,7 @@ export function OgeTaskCard({
         </div>
       )}
       {!result?.is_correct && <OgeHintPanel taskId={task.id} number={task.number} />}
+      <ReportProblem kind="task" taskId={task.id} context={result ? { student_answer: sent } : undefined} />
     </article>
   );
 }

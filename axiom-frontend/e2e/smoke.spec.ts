@@ -340,6 +340,14 @@ test("варианты ОГЭ: вариант с общим условием 1�
   await task9.getByRole("button", { name: "Показать решение" }).click();
   await expect(task9.getByText(/^Ответ:/)).toBeVisible();
 
+  // «Сообщить об ошибке»: достаточно выбрать категорию, сообщение уходит с заданием и ответом ученика
+  await task9.getByRole("button", { name: "Сообщить об ошибке в задании" }).click();
+  const send = task9.getByRole("button", { name: "Отправить" });
+  await expect(send).toBeDisabled();
+  await task9.getByLabel("Непонятное или ошибочное условие").check();
+  await send.click();
+  await expect(task9.getByText("Спасибо! Сообщение получено — разберёмся.")).toBeVisible();
+
   await page.reload(); // вариант продолжается с того же места: он хранится на сервере
   await expect(page.getByRole("button", { name: "Завершить" })).toBeVisible();
   await expect(page.getByText(/0 из 31/)).toBeVisible(); // 19 заданий части 1 по баллу + 6 × 2 за часть 2

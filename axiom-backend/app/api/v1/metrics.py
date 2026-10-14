@@ -14,12 +14,12 @@ from datetime import date, datetime, timedelta, timezone
 from statistics import median
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.v1.auth import get_current_user
 from app.core import progress as rules
+from app.core.admin import admin_emails, require_admin
 from app.core.config import settings
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
@@ -63,16 +63,6 @@ class Knowledge:
     topic: str
     ability: float
     attempts: int
-
-
-def admin_emails() -> set[str]:
-    return {e.strip().lower() for e in settings.admin_emails.split(",") if e.strip()}
-
-
-async def require_admin(user: User = Depends(get_current_user)) -> User:
-    if not user.email or user.email.lower() not in admin_emails():
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not Found")
-    return user
 
 
 def is_excluded(email: str | None) -> bool:

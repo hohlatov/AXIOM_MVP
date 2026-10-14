@@ -13,6 +13,7 @@ from app.api.v1.assistant import router as assistant_router
 from app.api.v1.dashboard import router as dashboard_router
 from app.api.v1.diagnostics import router as diagnostics_router
 from app.api.v1.events import router as events_router
+from app.api.v1.feedback import admin_router as feedback_admin_router
 from app.api.v1.feedback import router as feedback_router
 from app.api.v1.progress import router as progress_router
 from app.api.v1.forecast import router as forecast_router
@@ -53,6 +54,7 @@ app.include_router(dashboard_router, prefix="/api/v1")
 app.include_router(diagnostics_router, prefix="/api/v1")
 app.include_router(events_router, prefix="/api/v1")
 app.include_router(feedback_router, prefix="/api/v1")
+app.include_router(feedback_admin_router, prefix="/api/v1")
 app.include_router(progress_router, prefix="/api/v1")
 app.include_router(forecast_router, prefix="/api/v1")
 app.include_router(daily_router, prefix="/api/v1")

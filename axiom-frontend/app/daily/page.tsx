@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MathText } from "@/components/MathText";
+import { ReportProblem } from "@/components/ReportProblem";
 import { Shell } from "@/components/Shell";
 import { Skeleton } from "@/components/Skeleton";
 import { VisualSpec } from "@/components/VisualSpec";
@@ -87,11 +88,13 @@ function DailyCard({ task, index, onAnswered }: { task: DailyTask; index: number
   const [result, setResult] = useState<DailyAnswer | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState("");   // отправленный ответ — для «Сообщить об ошибке»
 
   async function submit(value: string) {
     if (!value.trim()) { setError("Введи ответ"); return; }
     setBusy(true);
     setError(null);
+    setSent(value);
     try {
       const r = await apiFetch<DailyAnswer>("/api/v1/daily/answer", { method: "POST", body: JSON.stringify({ task_id: task.id, answer: value }) });
       setResult(r);
@@ -152,6 +155,7 @@ function DailyCard({ task, index, onAnswered }: { task: DailyTask; index: number
           <Button onClick={() => onAnswered(result)}>{result.completed ? "Готово" : "Дальше →"}</Button>
         </div>
       )}
+      <ReportProblem kind="task" taskId={task.id} context={result ? { student_answer: sent } : undefined} />
     </article>
   );
 }
