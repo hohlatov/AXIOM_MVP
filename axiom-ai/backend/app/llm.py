@@ -187,13 +187,52 @@ def _gigachat_access_token(http, *, force: bool = False) -> str:
         return _gigachat_token["value"]
 
 
+_TYPE_NAMES = {"string": "строка", "integer": "целое число", "number": "число", "boolean": "true или false",
+               "null": "null", "array": "массив", "object": "объект"}
+_TYPE_EXAMPLES = {"string": "…", "integer": 0, "number": 0, "boolean": False, "null": None, "array": [], "object": {}}
+
+
+def _field_type(spec: dict[str, Any]) -> tuple[str, Any]:
+    types = spec.get("type", "string")
+    types = types if isinstance(types, list) else [types]
+    name = " или ".join(_TYPE_NAMES.get(x, x) for x in types)
+    if "array" in types and isinstance(spec.get("items"), dict):
+        name = f"массив, элементы — {_field_type(spec['items'])[0]}"
+        if spec.get("maxItems"):
+            name += f", не больше {spec['maxItems']}"
+    if "minimum" in spec and "maximum" in spec:
+        name += f" от {spec['minimum']} до {spec['maximum']}"
+    if spec.get("enum"):
+        name = "одно из: " + ", ".join(json.dumps(v, ensure_ascii=False) for v in spec["enum"])
+    example = spec["enum"][0] if spec.get("enum") else _TYPE_EXAMPLES.get(types[0], "…")
+    if "minimum" in spec and isinstance(example, (int, float)) and not isinstance(example, bool):
+        example = spec["minimum"]
+    return name, example
+
+
+def schema_hint(schema: dict[str, Any]) -> str:
+    """JSON Schema словами и примером. GigaChat, получив саму схему, отвечает ею же (14.10, проверено на сервере):
+    просим объект с перечисленными полями и показываем образец формы."""
+    props = schema.get("properties") or {}
+    lines, example = [], {}
+    for key, spec in props.items():
+        name, sample = _field_type(spec)
+        lines.append(f"- {key}: {name}")
+        example[key] = sample
+    return ("Ответ — только один JSON-объект с данными (не схема, без пояснений и без Markdown-ограждения) с полями:\n"
+            + "\n".join(lines) + "\nФорма ответа (значения замени своими): " + json.dumps(example, ensure_ascii=False))
+
+
 def extract_json_object(text: str) -> str:
     """Модель без response_format часто оборачивает JSON в ```json … ``` или добавляет фразу до/после.
     Возвращаем сам объект, если он разбирается; иначе исходный текст — решает вызывающий."""
     cleaned = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.MULTILINE).strip()
     start, end = cleaned.find("{"), cleaned.rfind("}")
-    if start >= 0 and end > start:
-        candidate = cleaned[start:end + 1]
+    if start < 0:
+        return text
+    for candidate in (cleaned[start:end + 1] if end > start else None, _balance_brackets(cleaned[start:])):
+        if not candidate:
+            continue
         try:
             json.loads(candidate)
             return candidate
@@ -202,12 +241,42 @@ def extract_json_object(text: str) -> str:
     return text
 
 
+def _balance_brackets(text: str) -> str:
+    """Чинит скобки вне строк: лишнюю закрывающую выбрасывает, недостающие дописывает в конце.
+    GigaChat-2 иногда ставит лишнюю «]» перед «}» (14.10, проверка части 2), а при обрыве по max_tokens не закрывает объект."""
+    out, stack, in_string, escaped = [], [], False, False
+    for ch in text:
+        if in_string:
+            out.append(ch)
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]":
+            if not stack or stack[-1] != ch:
+                continue   # лишняя или не та закрывающая скобка
+            stack.pop()
+            if not stack:
+                out.append(ch)
+                break      # объект закрыт — хвост после него не нужен
+        out.append(ch)
+    if in_string:
+        out.append('"')
+    return "".join(out) + "".join(reversed(stack))
+
+
 def _gigachat_complete(*, user: str, system: str | None, max_tokens: int | None, temperature: float | None,
                        want_json: bool, json_schema: dict[str, Any] | None) -> str:
     sys_text = system
     if want_json:
-        hint = ("Верни только JSON-объект строго по схеме: " + json.dumps(json_schema, ensure_ascii=False)
-                if json_schema else "Верни только JSON-объект, без пояснений и без Markdown-ограждения.")
+        hint = schema_hint(json_schema) if json_schema else             "Верни только JSON-объект, без пояснений и без Markdown-ограждения."
         sys_text = f"{system}\n\n{hint}" if system else hint
     body: dict[str, Any] = {
         "model": os.getenv("GIGACHAT_MODEL") or "GigaChat-2",

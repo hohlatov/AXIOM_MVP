@@ -258,7 +258,20 @@ def test_gigachat_json_schema_goes_to_prompt_and_json_is_extracted(giga):
     out = llm.complete(system="sys", user="u", default_model="m", json_schema=schema)
     assert json.loads(out) == {"score": 2, "verdict": "ок"}
     body = giga.calls[-1][1]["json"]
-    assert "score" in body["messages"][0]["content"] and "response_format" not in body
+    assert "- score: целое число" in body["messages"][0]["content"] and "response_format" not in body
+    assert '"type": "object"' not in body["messages"][0]["content"]   # саму схему не шлём — модель отвечала ею же
+
+
+def test_schema_hint_describes_fields_of_real_schemas():
+    from app.grader import GRADE_SCHEMA
+    from app.together import SCHEMA
+
+    grade = llm.schema_hint(GRADE_SCHEMA)
+    assert "- score: целое число от 0 до 2" in grade
+    assert "- strengths: массив, элементы — строка, не больше 4" in grade
+    assert '"score": 0' in grade
+    together = llm.schema_hint(SCHEMA)
+    assert "- step_ok: true или false или null" in together and '"done": false' in together
 
 
 def test_gigachat_refreshes_revoked_token_once(giga):
@@ -282,3 +295,12 @@ def test_extract_json_object_keeps_text_when_no_json():
 def test_gigachat_ca_bundle_is_shipped():
     assert llm.GIGACHAT_CA_DEFAULT.is_file()
     llm._gigachat_http().close()   # контекст TLS собирается с нашим корневым сертификатом
+
+
+def test_extract_json_repairs_gigachat_brackets():
+    # реальный ответ GigaChat-2 на проверку части 2 (14.10): лишняя «]» перед «}»
+    stray = '{"score": 1, "issues": ["пропущено второе решение"], "next_step": "проверить знак"]}'
+    assert json.loads(llm.extract_json_object(stray))["next_step"] == "проверить знак"
+    cut = 'Ответ: {"reply": "Что перенести в правую часть [слагаемое'
+    assert json.loads(llm.extract_json_object(cut)) == {"reply": "Что перенести в правую часть [слагаемое"}
+    assert json.loads(llm.extract_json_object('{"a": "}{]"} хвост {"b": 2}')) == {"a": "}{]"}
