@@ -1,0 +1,2 @@
+# Скрипты выполняются на Linux-сервере и в Git Bash: CRLF ломает shebang (14.10 — selfcheck.sh на сервере)
+*.sh text eol=lf

@@ -114,10 +114,10 @@ done
 
 echo "== файлы конфигурации"
 "${SSH[@]}" "mkdir -p $REMOTE_DIR/backups"
-for f in docker-compose.yml Caddyfile backup.sh; do
+for f in docker-compose.yml Caddyfile backup.sh selfcheck.sh restore-check.sh; do
   "${SSH[@]}" "cat > $REMOTE_DIR/$f" < "deploy/prod/$f"
 done
-"${SSH[@]}" "chmod +x $REMOTE_DIR/backup.sh"
+"${SSH[@]}" "chmod +x $REMOTE_DIR/backup.sh $REMOTE_DIR/selfcheck.sh $REMOTE_DIR/restore-check.sh"
 
 echo "== .env на сервере"
 if "${SSH[@]}" "test -f $REMOTE_DIR/.env"; then
@@ -144,8 +144,8 @@ for i in $(seq 1 60); do
   if [ "$i" = 60 ]; then echo " — не дождался, смотрите: docker compose logs backend"; exit 1; fi
 done
 
-echo "== ежедневный бэкап (cron, 03:30) и уборка старых образов"
-"${SSH[@]}" "(crontab -l 2>/dev/null | grep -v axiom/backup.sh; echo '30 3 * * * \$HOME/$REMOTE_DIR/backup.sh >> \$HOME/$REMOTE_DIR/backups/backup.log 2>&1') | crontab -"
+echo "== ежедневный бэкап (cron, 03:30), самопроверка (каждые 10 мин) и уборка старых образов"
+"${SSH[@]}" "(crontab -l 2>/dev/null | grep -v -e axiom/backup.sh -e axiom/selfcheck.sh; echo '30 3 * * * \$HOME/$REMOTE_DIR/backup.sh >> \$HOME/$REMOTE_DIR/backups/backup.log 2>&1'; echo '*/10 * * * * \$HOME/$REMOTE_DIR/selfcheck.sh >/dev/null 2>&1') | crontab -"
 # Все образы, не занятые запущенными контейнерами: прошлые версии копятся по 1–5 ГБ на диске 30 ГБ (13.10 — 73 %).
 # Откат — повторная выкладка нужного коммита: слои передаются только недостающие. Кеш сборки ИИ остаётся.
 "${SSH[@]}" "docker image prune -a -f >/dev/null; rm -rf $REMOTE_DIR/incoming"
