@@ -12,7 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
-from app.core.admin import require_admin
+from app.core.admin import Staff, audit, require_permission
 from app.core.rate_limit import rate_limit_by_key
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
@@ -45,7 +45,7 @@ async def submit_feedback(
 @admin_router.get("", response_model=list[FeedbackItem])
 async def list_feedback(
     status_filter: str = Query("new", alias="status", pattern="^(new|done|all)$"),
-    _: User = Depends(require_admin),
+    _: Staff = Depends(require_permission("feedback.read")),
     db: AsyncSession = Depends(get_db),
 ):
     query = select(Feedback).order_by(Feedback.created_at.desc()).limit(ADMIN_PAGE)
@@ -71,11 +71,13 @@ async def list_feedback(
 async def set_feedback_status(
     feedback_id: uuid.UUID,
     payload: FeedbackStatusIn,
-    _: User = Depends(require_admin),
+    staff: Staff = Depends(require_permission("feedback.triage")),
     db: AsyncSession = Depends(get_db),
 ):
     row = await db.get(Feedback, feedback_id)
     if not row:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Сообщение не найдено")
-    row.status = payload.status
+    if row.status != payload.status:
+        audit(db, staff, "feedback.status", "feedback", row.id, {"from": row.status, "to": payload.status})
+        row.status = payload.status
     await db.commit()

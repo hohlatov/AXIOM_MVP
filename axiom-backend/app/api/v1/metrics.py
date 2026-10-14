@@ -19,7 +19,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import progress as rules
-from app.core.admin import admin_emails, require_admin
+from app.core.admin import Staff, require_permission, staff_ids
 from app.core.config import settings
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
@@ -66,8 +66,7 @@ class Knowledge:
 
 
 def is_excluded(email: str | None) -> bool:
-    if email and email.lower() in admin_emails():
-        return True
+    """Тестовые аккаунты (e2e, демо, нагрузочный тест). Сотрудники исключаются отдельно — по роли (staff_ids)."""
     suffix = settings.metrics_exclude_email_suffix.strip().lower()
     return bool(email and suffix and email.lower().endswith(suffix))
 
@@ -192,7 +191,7 @@ def build_metrics(students: list[Student], attempts: list[Attempt], mistakes: li
 @router.get("/metrics")
 async def pilot_metrics(
     since: date | None = Query(None, description="Только ученики, зарегистрированные с этой даты (когорта пилота)"),
-    _: User = Depends(require_admin),
+    _: Staff = Depends(require_permission("metrics.read")),
     db: AsyncSession = Depends(get_db),
 ):
     now = datetime.now(timezone.utc)
@@ -200,7 +199,9 @@ async def pilot_metrics(
     if since:
         cutoff = datetime.combine(since, datetime.min.time(), tzinfo=timezone.utc)
         rows = [r for r in rows if r.created_at >= cutoff]
-    students = [Student(r.id, r.created_at, r.goal_set_at) for r in rows if not is_excluded(r.email)]
+    staff = await staff_ids(db)
+    students = [Student(r.id, r.created_at, r.goal_set_at) for r in rows
+                if not is_excluded(r.email) and r.id not in staff]
     excluded = len(rows) - len(students)
     ids = [s.id for s in students]
 

@@ -1,49 +1,38 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { Shell } from "@/components/Shell";
+import { AdminShell } from "@/components/AdminShell";
 import { Skeleton } from "@/components/Skeleton";
-import { ApiError, apiFetch } from "@/lib/api";
-import { useRequireAuth } from "@/lib/auth";
+import { apiFetch } from "@/lib/api";
 import { BLOCK_LABEL, FUNNEL_LABEL, STATE_LABEL, pct, type PilotMetrics } from "@/lib/metrics";
 
 /**
  * Метрики пилота для оператора: дошли ли ученики до практики, возвращаются ли, растёт ли точность в теме,
- * закрываются ли ошибки. Только агрегаты; доступ — почтам из ADMIN_EMAILS (остальным API отвечает 404).
+ * закрываются ли ошибки. Только агрегаты; доступ — право metrics.read (app/core/admin.py).
  * Определения — docs/product/pilot-metrics.md.
  */
 export default function MetricsPage() {
-  const { user, loading } = useRequireAuth();
+  return (
+    <AdminShell title="Метрики пилота" permission="metrics.read">
+      <Metrics />
+    </AdminShell>
+  );
+}
+
+function Metrics() {
   const [since, setSince] = useState("");
   const [data, setData] = useState<PilotMetrics | null>(null);
-  const [denied, setDenied] = useState(false);
 
   useEffect(() => {
-    if (!user) return;
     setData(null);
-    apiFetch<PilotMetrics>(`/api/v1/admin/metrics${since ? `?since=${since}` : ""}`)
-      .then(setData)
-      .catch((e) => { if (e instanceof ApiError && e.status === 404) setDenied(true); });
-  }, [user, since]);
-
-  if (loading || !user) return null;
-  if (denied) {
-    return (
-      <Shell>
-        <h1 className="font-display text-2xl font-semibold text-ink">Страница не найдена</h1>
-      </Shell>
-    );
-  }
+    apiFetch<PilotMetrics>(`/api/v1/admin/metrics${since ? `?since=${since}` : ""}`).then(setData).catch(() => {});
+  }, [since]);
 
   const funnelTop = data?.funnel[0]?.count || 0;
   return (
-    <Shell>
       <div className="min-w-0 max-w-4xl">
-        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Метрики пилота</h1>
-        <p className="mt-1 text-sm text-muted">
-          Только реальные ученики: тестовые аккаунты и администраторы не считаются. Без почт и имён.{" "}
-          <Link href="/admin/feedback" className="underline">Сообщения об ошибках</Link>
+        <p className="text-sm text-muted">
+          Только реальные ученики: тестовые аккаунты и сотрудники не считаются. Без почт и имён.
         </p>
         <label className="mt-3 flex items-center gap-2 text-sm text-ink">
           Ученики, зарегистрированные с
@@ -133,7 +122,6 @@ export default function MetricsPage() {
           </div>
         )}
       </div>
-    </Shell>
   );
 }
 

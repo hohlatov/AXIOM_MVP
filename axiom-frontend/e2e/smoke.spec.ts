@@ -549,6 +549,16 @@ test("кабинет учителя: класс, вступление учени
 
 // --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------
 
+test("админка закрыта для ученика: нет ссылки, разделы отвечают «не найдена»", async ({ session: page }) => {
+  await page.goto("/path");
+  await expect(page.getByRole("navigation", { name: "Основная" }).getByRole("link", { name: "Путь" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Админка" })).toHaveCount(0);
+  for (const path of ["/admin", "/admin/metrics", "/admin/feedback", "/admin/staff", "/admin/audit"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { name: "Страница не найдена" })).toBeVisible();
+  }
+});
+
 test("удаление аккаунта: защитное слово и пароль, после — данных и входа нет", async ({ session: page }) => {
   await page.goto("/path");
   await page.getByRole("link", { name: EMAIL }).click(); // адрес в меню ведёт на страницу аккаунта

@@ -11,6 +11,7 @@ type User = {
   grade: number | null;
   parental_consent_given: boolean;
   has_password: boolean;
+  staff_role: "owner" | "team" | "viewer" | null;   // сотрудник — в шапке ссылка «Админка»
 };
 
 type AuthContextValue = {

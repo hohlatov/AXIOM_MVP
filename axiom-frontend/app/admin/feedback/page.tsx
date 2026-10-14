@@ -1,13 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { MathText } from "@/components/MathText";
-import { Shell } from "@/components/Shell";
+import { AdminShell } from "@/components/AdminShell";
 import { Skeleton } from "@/components/Skeleton";
 import { Button } from "@/components/ui";
-import { ApiError, apiFetch } from "@/lib/api";
-import { useRequireAuth } from "@/lib/auth";
+import { apiFetch } from "@/lib/api";
 
 type Item = {
   id: string;
@@ -37,43 +35,36 @@ const CONTEXT: Record<string, string> = {
 };
 
 /**
- * Разбор сообщений об ошибках (оператор пилота, доступ — ADMIN_EMAILS). У сообщения из задания сервер подставляет
- * условие и правильный ответ; почту автора не показываем — для разбора она не нужна.
+ * Разбор сообщений об ошибках (право feedback.read; «Разобрано» — feedback.triage, пишется в журнал). У сообщения из
+ * задания сервер подставляет условие и правильный ответ; почту автора не показываем — для разбора она не нужна.
  */
 export default function FeedbackAdminPage() {
-  const { user, loading } = useRequireAuth();
+  return (
+    <AdminShell title="Сообщения об ошибках" permission="feedback.read">
+      <Reports />
+    </AdminShell>
+  );
+}
+
+function Reports() {
   const [status, setStatus] = useState<"new" | "done" | "all">("new");
   const [items, setItems] = useState<Item[] | null>(null);
-  const [denied, setDenied] = useState(false);
 
   const load = useCallback(async () => {
     setItems(null);
-    try {
-      setItems(await apiFetch<Item[]>(`/api/v1/admin/feedback?status=${status}`));
-    } catch (e) {
-      if (e instanceof ApiError && e.status === 404) setDenied(true);
-    }
+    setItems(await apiFetch<Item[]>(`/api/v1/admin/feedback?status=${status}`).catch(() => []));
   }, [status]);
 
-  useEffect(() => { if (user) void load(); }, [user, load]);
+  useEffect(() => { void load(); }, [load]);
 
   async function mark(item: Item, next: "new" | "done") {
     await apiFetch(`/api/v1/admin/feedback/${item.id}`, { method: "PATCH", body: JSON.stringify({ status: next }) });
     setItems((list) => (status === "all" ? list?.map((i) => (i.id === item.id ? { ...i, status: next } : i)) : list?.filter((i) => i.id !== item.id)) ?? null);
   }
 
-  if (loading || !user) return null;
-  if (denied) {
-    return <Shell><h1 className="font-display text-2xl font-semibold text-ink">Страница не найдена</h1></Shell>;
-  }
   return (
-    <Shell>
       <div className="min-w-0 max-w-3xl">
-        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Сообщения об ошибках</h1>
-        <p className="mt-1 text-sm text-muted">
-          Последние 100. Ошибки в заданиях — в банк, ответы ассистента — Валентине.{" "}
-          <Link href="/admin/metrics" className="underline">Метрики пилота</Link>
-        </p>
+        <p className="text-sm text-muted">Последние 100: ошибки в заданиях и в ответах ассистента.</p>
         <div className="mt-3 flex gap-2 text-sm" role="tablist">
           {(["new", "done", "all"] as const).map((s) => (
             <button key={s} type="button" role="tab" aria-selected={status === s} onClick={() => setStatus(s)}
@@ -118,6 +109,5 @@ export default function FeedbackAdminPage() {
           ))}
         </ul>
       </div>
-    </Shell>
   );
 }

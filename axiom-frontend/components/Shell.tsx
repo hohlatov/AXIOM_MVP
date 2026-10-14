@@ -28,7 +28,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <ThemeToggle className="md:hidden" />
         </div>
         <nav aria-label="Основная" className="flex md:flex-col px-3 pb-3 md:pb-0 gap-1 overflow-x-auto">
-          {NAV_ITEMS.map((item) => {
+          {[...NAV_ITEMS, ...(user?.staff_role ? [{ href: "/admin", label: "Админка" }] : [])].map((item) => {
             const active = pathname?.startsWith(item.href);
             return (
               <Link

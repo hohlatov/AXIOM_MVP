@@ -21,6 +21,7 @@ from app.core.auth_cookies import (
 from app.core.config import settings
 from app.core.email import send_password_reset_email
 from app.core.legal import CONSENT_VERSION
+from app.core.staff import staff_role
 from app.core.rate_limit import rate_limit_by_ip, rate_limit_by_key
 from app.core.redis import get_redis
 from app.core.security import (
@@ -241,8 +242,9 @@ async def get_current_user_optional(
 
 
 @router.get("/me", response_model=UserOut)
-async def read_current_user(user: User = Depends(get_current_user)):
-    return UserOut.model_validate(user).model_copy(update={"has_password": bool(user.password_hash)})
+async def read_current_user(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    return UserOut.model_validate(user).model_copy(update={"has_password": bool(user.password_hash),
+                                                           "staff_role": await staff_role(db, user)})
 
 
 @router.post("/delete-account", status_code=status.HTTP_204_NO_CONTENT)
