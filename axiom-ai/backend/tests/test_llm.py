@@ -199,6 +199,7 @@ class FakeGigaHTTP:
         self.calls = []
         self.text = text
         self.chat_statuses = list(chat_statuses)
+        self.arguments = None
 
     def __enter__(self):
         return self
@@ -213,7 +214,12 @@ class FakeGigaHTTP:
             payload = {"access_token": f"tok{n}", "expires_at": (time.time() + 1800) * 1000}
             return SimpleNamespace(status_code=200, json=lambda: payload)
         status = self.chat_statuses.pop(0) if self.chat_statuses else 200
-        payload = {"choices": [{"message": {"content": self.text}}]}
+        functions = kw["json"].get("functions")
+        if functions and self.arguments is not None:   # ответ вызовом функции
+            message = {"content": "", "function_call": {"name": functions[0]["name"], "arguments": self.arguments}}
+        else:
+            message = {"content": self.text}
+        payload = {"choices": [{"message": message}]}
         return SimpleNamespace(status_code=status, json=lambda: payload)
 
 
@@ -252,14 +258,36 @@ def test_gigachat_token_then_chat_and_token_is_cached(giga):
     assert sum("oauth" in c[0] for c in giga.calls) == 1   # второй вызов — с тем же токеном
 
 
-def test_gigachat_json_schema_goes_to_prompt_and_json_is_extracted(giga):
-    giga.text = 'Вот оценка:\n```json\n{"score": 2, "verdict": "ок"}\n```'
+def test_gigachat_json_schema_goes_as_function(giga):
+    giga.arguments = {"score": 2, "verdict": "ок"}
     schema = {"type": "object", "properties": {"score": {"type": "integer"}}}
     out = llm.complete(system="sys", user="u", default_model="m", json_schema=schema)
     assert json.loads(out) == {"score": 2, "verdict": "ок"}
     body = giga.calls[-1][1]["json"]
+    assert body["functions"][0]["parameters"] == schema and body["function_call"] == {"name": "result"}
     assert "- score: целое число" in body["messages"][0]["content"] and "response_format" not in body
-    assert '"type": "object"' not in body["messages"][0]["content"]   # саму схему не шлём — модель отвечала ею же
+
+
+def test_gigachat_schema_rejected_falls_back_to_json_string_function(giga):
+    giga.chat_statuses = [422, 200]
+    giga.arguments = {"json": '```json\n{"reply": "Что дальше?", "step_ok": null, "done": false}\n```'}
+    out = llm.complete(user="u", default_model="m", json_schema={"type": "object", "properties": {}})
+    assert json.loads(out) == {"reply": "Что дальше?", "step_ok": None, "done": False}
+    assert giga.calls[-1][1]["json"]["functions"][0]["parameters"]["required"] == ["json"]
+
+
+def test_gigachat_json_mode_uses_function_not_raw_text(giga):
+    """Регрессия 14.10: ассистент показывал ученику «answer: … visual_spec:null» — текст модели без JSON."""
+    giga.text = "answer: Натуральные числа…\n\nvisual_spec: null"
+    giga.arguments = {"json": '{"answer": "Натуральные числа…", "visual_spec": null}'}
+    out = llm.complete(user="u", default_model="m", json_mode=True)
+    assert json.loads(out) == {"answer": "Натуральные числа…", "visual_spec": None}
+    assert len(giga.calls[-1][1]["json"]["functions"]) == 1
+
+
+def test_gigachat_plain_text_has_no_functions(giga):
+    llm.complete(user="u", default_model="m")
+    assert "functions" not in giga.calls[-1][1]["json"]
 
 
 def test_schema_hint_describes_fields_of_real_schemas():
@@ -304,3 +332,29 @@ def test_extract_json_repairs_gigachat_brackets():
     cut = 'Ответ: {"reply": "Что перенести в правую часть [слагаемое'
     assert json.loads(llm.extract_json_object(cut)) == {"reply": "Что перенести в правую часть [слагаемое"}
     assert json.loads(llm.extract_json_object('{"a": "}{]"} хвост {"b": 2}')) == {"a": "}{]"}
+
+
+def test_gigachat_json_fields_become_function_params(giga):
+    """Ассистент: поля answer/visual_spec — параметрами функции, рисунок строкой (14.10, живая проверка)."""
+    giga.arguments = {"answer": "Натуральные числа — числа для счёта.", "visual_spec": "$[]$"}
+    out = json.loads(llm.complete(user="u", default_model="m", json_mode=True,
+                                  json_fields={"answer": "text", "visual_spec": "json"}))
+    assert out == {"answer": "Натуральные числа — числа для счёта.", "visual_spec": None}
+    params = giga.calls[-1][1]["json"]["functions"][0]["parameters"]
+    assert params["required"] == ["answer", "visual_spec"] and params["properties"]["visual_spec"]["type"] == "string"
+    giga.arguments = {"answer": "Парабола", "visual_spec": '{"type": "cartesian", "elements": []}'}
+    out = json.loads(llm.complete(user="u", default_model="m", json_mode=True,
+                                  json_fields={"answer": "text", "visual_spec": "json"}))
+    assert out["visual_spec"] == {"type": "cartesian", "elements": []}
+
+
+def test_openai_ignores_json_fields(fake):
+    llm.complete(user="u", default_model="m", json_mode=True, api="chat", json_fields={"answer": "text"})
+    assert "functions" not in fake.calls[-1][1] and fake.calls[-1][1]["response_format"] == {"type": "json_object"}
+
+
+def test_gigachat_json_fields_missing_field_is_empty(giga):
+    giga.arguments = {"answer": "Парабола с вершиной $(0;-4)$."}
+    out = json.loads(llm.complete(user="u", default_model="m", json_mode=True,
+                                  json_fields={"answer": "text", "visual_spec": "json"}))
+    assert out == {"answer": "Парабола с вершиной $(0;-4)$.", "visual_spec": None}

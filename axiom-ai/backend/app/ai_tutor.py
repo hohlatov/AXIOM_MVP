@@ -196,7 +196,8 @@ class AITutorService:
 - закончи одним коротким вопросом для проверки понимания, если это уместно;
 - верни только JSON с полями answer (строка) и visual_spec (объект или null), без Markdown-ограждения.
 """.strip()
-        text = llm.complete(user=prompt, default_model="gpt-5.6-luna", max_tokens=700, json_mode=True)
+        text = llm.complete(user=prompt, default_model="gpt-5.6-luna", max_tokens=700, json_mode=True,
+                            json_fields={"answer": "text", "visual_spec": "json"})
         raw = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.MULTILINE).strip()
         visual_spec = None
         try:

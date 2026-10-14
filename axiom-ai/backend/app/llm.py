@@ -97,16 +97,21 @@ def complete(
     json_schema: dict[str, Any] | None = None,
     schema_name: str = "result",
     api: str = "responses",
+    json_fields: dict[str, str] | None = None,
 ) -> str:
     """Один запрос к модели, возвращает текст ответа.
 
     json_mode — просим JSON-объект; json_schema — строгая схема (где провайдер умеет).
+    json_fields — поля ответа при json_mode: {"answer": "text", "visual_spec": "json"} — для провайдеров без
+    структурного вывода (GigaChat): поля уходят параметрами функции, "json"-поле модель отдаёт строкой, адаптер
+    превращает её в объект (или null). OpenAI их не использует.
     api — какой вызов предпочитает вызывающий; AXIOM_LLM_API его перекрывает."""
     if not has_key():
         raise LLMError("Не задан ключ LLM (AXIOM_LLM_API_KEY, OPENAI_API_KEY или GIGACHAT_AUTH_KEY).")
     if provider() == "gigachat":
         return _gigachat_complete(user=user, system=system, max_tokens=max_tokens, temperature=temperature,
-                                  want_json=json_mode or bool(json_schema), json_schema=json_schema)
+                                  want_json=json_mode or bool(json_schema), json_schema=json_schema,
+                                  json_fields=json_fields)
     client = _make_client()
     model = resolve_model(default_model)
     style = _resolve_api(api)
@@ -272,12 +277,24 @@ def _balance_brackets(text: str) -> str:
     return "".join(out) + "".join(reversed(stack))
 
 
+# Структурный ответ GigaChat — через вызов функции: описанием в промпте Lite-модель к JSON не приводится
+# (14.10 на сервере: «**answer**|…», «answer::…», «answer:$$…» — ассистент показывал это ученику как есть).
+# Схема вызывающего идёт параметрами функции; если GigaChat её не принимает (422: у вложенных объектов он требует
+# properties, не любит списки типов), — общая функция с одной строкой, в которую модель кладёт весь JSON.
+_GIGACHAT_JSON_FUNCTION = {
+    "name": "result",
+    "description": "Передать ответ",
+    "parameters": {"type": "object", "required": ["json"],
+                   "properties": {"json": {"type": "string", "description": "весь ответ — JSON-объект строкой"}}},
+}
+
+
 def _gigachat_complete(*, user: str, system: str | None, max_tokens: int | None, temperature: float | None,
-                       want_json: bool, json_schema: dict[str, Any] | None) -> str:
+                       want_json: bool, json_schema: dict[str, Any] | None,
+                       json_fields: dict[str, str] | None = None) -> str:
     sys_text = system
-    if want_json:
-        hint = schema_hint(json_schema) if json_schema else             "Верни только JSON-объект, без пояснений и без Markdown-ограждения."
-        sys_text = f"{system}\n\n{hint}" if system else hint
+    if json_schema:
+        sys_text = f"{system}\n\n{schema_hint(json_schema)}" if system else schema_hint(json_schema)
     body: dict[str, Any] = {
         "model": os.getenv("GIGACHAT_MODEL") or "GigaChat-2",
         "messages": ([{"role": "system", "content": sys_text}] if sys_text else []) + [{"role": "user", "content": user}],
@@ -286,15 +303,63 @@ def _gigachat_complete(*, user: str, system: str | None, max_tokens: int | None,
         body["max_tokens"] = max_tokens
     if temperature is not None:
         body["temperature"] = temperature
+    functions = []
+    if json_schema:
+        functions.append({"name": "result", "description": "Передать ответ", "parameters": json_schema})
+    elif json_fields:
+        functions.append({"name": "result", "description": "Передать ответ", "parameters": {
+            "type": "object", "required": list(json_fields),
+            "properties": {name: {"type": "string", "description": "JSON-объект строкой; пустая строка, если не нужен"}
+                           if kind == "json" else {"type": "string"} for name, kind in json_fields.items()}}})
+    if want_json:
+        functions.append(_GIGACHAT_JSON_FUNCTION)
     with _gigachat_http() as http:
-        response = None
-        for attempt in range(2):
-            token = _gigachat_access_token(http, force=attempt > 0)
-            response = http.post(f"{GIGACHAT_API_URL}/chat/completions", json=body,
-                                 headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
-            if response.status_code != 401:   # 401 — токен отозван раньше срока: один раз берём новый
-                break
+        for function in functions or [None]:
+            if function:
+                body.update(functions=[function], function_call={"name": function["name"]})
+            response = _gigachat_post(http, body)
+            if response.status_code == 422 and function is not functions[-1]:
+                continue   # схему не приняли — пробуем общую функцию
+            break
         if response.status_code != 200:
             raise LLMError(f"GigaChat: HTTP {response.status_code}.")
-        text = response.json()["choices"][0]["message"]["content"] or ""
-    return extract_json_object(text) if want_json else text
+        message = response.json()["choices"][0]["message"]
+    if not want_json:
+        return message.get("content") or ""
+    args = (message.get("function_call") or {}).get("arguments")
+    if isinstance(args, str):
+        try:
+            args = json.loads(args)
+        except json.JSONDecodeError:
+            return extract_json_object(args)
+    if isinstance(args, dict) and json_fields and set(json_fields) & set(args):
+        # поле, которое модель не вернула (бывает при рисунке), — пустое, а не повод терять весь ответ
+        return json.dumps({name: _json_field(args.get(name)) if kind == "json" else str(args.get(name) or "")
+                           for name, kind in json_fields.items()}, ensure_ascii=False)
+    if isinstance(args, dict):
+        inner = args.get("json") if set(args) == {"json"} else None
+        if isinstance(inner, str):
+            return extract_json_object(inner)
+        return json.dumps(inner if isinstance(inner, dict) else args, ensure_ascii=False)
+    return extract_json_object(message.get("content") or "")   # модель ответила текстом, а не вызовом
+
+
+def _json_field(value: Any) -> Any:
+    if not isinstance(value, str):
+        return value if isinstance(value, dict) else None
+    try:
+        parsed = json.loads(extract_json_object(value))
+    except json.JSONDecodeError:
+        return None   # «», «null», «$[]$» и прочее — рисунка нет
+    return parsed if isinstance(parsed, dict) else None
+
+
+def _gigachat_post(http, body: dict[str, Any]):
+    response = None
+    for attempt in range(2):
+        token = _gigachat_access_token(http, force=attempt > 0)
+        response = http.post(f"{GIGACHAT_API_URL}/chat/completions", json=body,
+                             headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
+        if response.status_code != 401:   # 401 — токен отозван раньше срока: один раз берём новый
+            break
+    return response
