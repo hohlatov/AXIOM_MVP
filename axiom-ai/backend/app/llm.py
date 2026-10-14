@@ -235,7 +235,9 @@ def extract_json_object(text: str) -> str:
     start, end = cleaned.find("{"), cleaned.rfind("}")
     if start < 0:
         return text
-    for candidate in (cleaned[start:end + 1] if end > start else None, _balance_brackets(cleaned[start:])):
+    body = cleaned[start:end + 1] if end > start else None
+    dequoted = re.sub(r'(?<=[^:\s\[,{\\])""(?=\s*[,}\]])', '"', body) if body else None
+    for candidate in (body, dequoted, _balance_brackets(cleaned[start:])):
         if not candidate:
             continue
         try:
@@ -277,16 +279,25 @@ def _balance_brackets(text: str) -> str:
     return "".join(out) + "".join(reversed(stack))
 
 
-# Структурный ответ GigaChat — через вызов функции: описанием в промпте Lite-модель к JSON не приводится
+# Структурный ответ GigaChat — через вызов функции: описанием в промпте модель к JSON не приводится
 # (14.10 на сервере: «**answer**|…», «answer::…», «answer:$$…» — ассистент показывал это ученику как есть).
-# Схема вызывающего идёт параметрами функции; если GigaChat её не принимает (422: у вложенных объектов он требует
-# properties, не любит списки типов), — общая функция с одной строкой, в которую модель кладёт весь JSON.
+# Схему параметрами функции не передаём: GigaChat-2-Pro путает массивы (в issues попадали куски JSON-текста),
+# поэтому модель кладёт весь JSON одной строкой, а схема описана словами в промпте (schema_hint).
+# Исключение — json_fields ассистента: поля «текст» и «рисунок строкой» обе модели заполняют надёжнее,
+# а если текст пустой (Pro порой рисует график и оставляет answer = «,»), повторяем общим способом.
 _GIGACHAT_JSON_FUNCTION = {
     "name": "result",
     "description": "Передать ответ",
     "parameters": {"type": "object", "required": ["json"],
                    "properties": {"json": {"type": "string", "description": "весь ответ — JSON-объект строкой"}}},
 }
+
+
+def _gigachat_fields_function(json_fields: dict[str, str]) -> dict[str, Any]:
+    return {"name": "result", "description": "Передать ответ", "parameters": {
+        "type": "object", "required": list(json_fields),
+        "properties": {name: {"type": "string", "description": "JSON-объект строкой; пустая строка, если не нужен"}
+                       if kind == "json" else {"type": "string"} for name, kind in json_fields.items()}}}
 
 
 def _gigachat_complete(*, user: str, system: str | None, max_tokens: int | None, temperature: float | None,
@@ -303,46 +314,62 @@ def _gigachat_complete(*, user: str, system: str | None, max_tokens: int | None,
         body["max_tokens"] = max_tokens
     if temperature is not None:
         body["temperature"] = temperature
-    functions = []
-    if json_schema:
-        functions.append({"name": "result", "description": "Передать ответ", "parameters": json_schema})
-    elif json_fields:
-        functions.append({"name": "result", "description": "Передать ответ", "parameters": {
-            "type": "object", "required": list(json_fields),
-            "properties": {name: {"type": "string", "description": "JSON-объект строкой; пустая строка, если не нужен"}
-                           if kind == "json" else {"type": "string"} for name, kind in json_fields.items()}}})
-    if want_json:
-        functions.append(_GIGACHAT_JSON_FUNCTION)
+    if not want_json:
+        attempts: list[dict[str, Any] | None] = [None]
+    elif json_fields and not json_schema:
+        attempts = [_gigachat_fields_function(json_fields), _GIGACHAT_JSON_FUNCTION]
+    else:
+        attempts = [_GIGACHAT_JSON_FUNCTION]
+    result = ""
     with _gigachat_http() as http:
-        for function in functions or [None]:
+        for i, function in enumerate(attempts):
+            last = i == len(attempts) - 1
             if function:
                 body.update(functions=[function], function_call={"name": function["name"]})
             response = _gigachat_post(http, body)
-            if response.status_code == 422 and function is not functions[-1]:
-                continue   # схему не приняли — пробуем общую функцию
-            break
-        if response.status_code != 200:
-            raise LLMError(f"GigaChat: HTTP {response.status_code}.")
-        message = response.json()["choices"][0]["message"]
-    if not want_json:
-        return message.get("content") or ""
+            if response.status_code == 422 and not last:
+                continue
+            if response.status_code != 200:
+                raise LLMError(f"GigaChat: HTTP {response.status_code}.")
+            message = response.json()["choices"][0]["message"]
+            if not want_json:
+                return message.get("content") or ""
+            result, ok = _gigachat_json_result(message, json_fields)
+            if ok:
+                break
+    return result
+
+
+def _gigachat_json_result(message: dict[str, Any], json_fields: dict[str, str] | None) -> tuple[str, bool]:
+    """JSON-строка ответа и признак, что он годится (иначе — пробуем следующий способ)."""
     args = (message.get("function_call") or {}).get("arguments")
     if isinstance(args, str):
         try:
             args = json.loads(args)
         except json.JSONDecodeError:
-            return extract_json_object(args)
-    if isinstance(args, dict) and json_fields and set(json_fields) & set(args):
-        # поле, которое модель не вернула (бывает при рисунке), — пустое, а не повод терять весь ответ
-        result = {name: _json_field(args.get(name)) if kind == "json" else _text_field(args.get(name), json_fields)
-                  for name, kind in json_fields.items()}
-        return json.dumps(result, ensure_ascii=False)
-    if isinstance(args, dict):
-        inner = args.get("json") if set(args) == {"json"} else None
-        if isinstance(inner, str):
-            return extract_json_object(inner)
-        return json.dumps(inner if isinstance(inner, dict) else args, ensure_ascii=False)
-    return extract_json_object(message.get("content") or "")   # модель ответила текстом, а не вызовом
+            args = None
+    if isinstance(args, dict) and set(args) == {"json"}:
+        inner = args["json"]
+        args = inner if isinstance(inner, dict) else _loads_object(extract_json_object(str(inner or "")))
+    elif not isinstance(args, dict):
+        args = _loads_object(extract_json_object(message.get("content") or ""))   # ответил текстом, а не вызовом
+    if args is None:
+        return extract_json_object(message.get("content") or ""), False
+    if not json_fields:
+        return json.dumps(args, ensure_ascii=False), True
+    # поле, которое модель не вернула (бывает при рисунке), — пустое, а не повод терять весь ответ
+    result = {name: _json_field(args.get(name)) if kind == "json" else _text_field(args.get(name), json_fields)
+              for name, kind in json_fields.items()}
+    has_text = any(re.search(r"\w\w", result[name]) for name, kind in json_fields.items() if kind != "json")
+    return json.dumps(result, ensure_ascii=False), has_text
+
+
+def _loads_object(text: str) -> dict[str, Any] | None:
+    try:
+        value = json.loads(text)
+    except json.JSONDecodeError:
+        return None
+    return value if isinstance(value, dict) else None
 
 
 def _text_field(value: Any, fields: dict[str, str]) -> str:

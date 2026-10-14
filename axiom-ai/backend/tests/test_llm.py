@@ -258,22 +258,40 @@ def test_gigachat_token_then_chat_and_token_is_cached(giga):
     assert sum("oauth" in c[0] for c in giga.calls) == 1   # второй вызов — с тем же токеном
 
 
-def test_gigachat_json_schema_goes_as_function(giga):
-    giga.arguments = {"score": 2, "verdict": "ок"}
-    schema = {"type": "object", "properties": {"score": {"type": "integer"}}}
-    out = llm.complete(system="sys", user="u", default_model="m", json_schema=schema)
-    assert json.loads(out) == {"score": 2, "verdict": "ок"}
-    body = giga.calls[-1][1]["json"]
-    assert body["functions"][0]["parameters"] == schema and body["function_call"] == {"name": "result"}
-    assert "- score: целое число" in body["messages"][0]["content"] and "response_format" not in body
-
-
-def test_gigachat_schema_rejected_falls_back_to_json_string_function(giga):
-    giga.chat_statuses = [422, 200]
+def test_gigachat_json_schema_goes_as_json_string_with_hint(giga):
+    """Схема — словами в промпте, ответ — одной строкой: параметрами функции Pro путал массивы (14.10)."""
     giga.arguments = {"json": '```json\n{"reply": "Что дальше?", "step_ok": null, "done": false}\n```'}
-    out = llm.complete(user="u", default_model="m", json_schema={"type": "object", "properties": {}})
+    schema = {"type": "object", "properties": {"reply": {"type": "string"}}}
+    out = llm.complete(system="sys", user="u", default_model="m", json_schema=schema)
     assert json.loads(out) == {"reply": "Что дальше?", "step_ok": None, "done": False}
-    assert giga.calls[-1][1]["json"]["functions"][0]["parameters"]["required"] == ["json"]
+    body = giga.calls[-1][1]["json"]
+    assert body["functions"][0]["parameters"]["required"] == ["json"] and body["function_call"] == {"name": "result"}
+    assert "- reply: строка" in body["messages"][0]["content"] and "response_format" not in body
+
+
+def test_gigachat_json_fields_retry_when_answer_text_is_empty(giga):
+    """GigaChat-2-Pro нарисовал график и оставил answer = «,» — повторяем общим способом."""
+    replies = iter([{"answer": ",\n    ", "visual_spec": '{"type": "cartesian", "elements": []}'},
+                    {"json": '{"answer": "Парабола, ветви вверх.", "visual_spec": {"type": "cartesian"}}'}])
+    real_post, used = giga.post, []
+
+    def post(url, **kw):
+        if "completions" in url:
+            giga.arguments = next(replies)
+            used.append(kw["json"]["functions"][0]["parameters"]["required"])   # тело меняется между попытками
+        return real_post(url, **kw)
+
+    giga.post = post
+    out = json.loads(llm.complete(user="u", default_model="m", json_mode=True,
+                                  json_fields={"answer": "text", "visual_spec": "json"}))
+    assert out == {"answer": "Парабола, ветви вверх.", "visual_spec": {"type": "cartesian"}}
+    assert used == [["answer", "visual_spec"], ["json"]]
+
+
+def test_extract_json_drops_doubled_closing_quote():
+    # GigaChat-2-Pro, проверка части 2 (14.10): «…корня.""}»
+    raw = '{"next_step": "Рассмотреть оба корня."", "score": 1, "empty": ""}'
+    assert json.loads(llm.extract_json_object(raw)) == {"next_step": "Рассмотреть оба корня.", "score": 1, "empty": ""}
 
 
 def test_gigachat_json_mode_uses_function_not_raw_text(giga):

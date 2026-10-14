@@ -29,7 +29,9 @@ type ChatResponse = {
   ai_used: boolean;
 };
 
-const SOURCE_KIND: Record<string, string> = { knowledge: "Тема", pedagogy: "Методика" };
+const SOURCE_KIND: Record<string, string> = { knowledge: "Тема" };
+// Методические карточки — подсказка модели, как объяснять; ученику их названия ни о чём не говорят.
+const studentSources = (sources?: Source[]) => (sources ?? []).filter((s) => s.kind !== "pedagogy");
 
 // Стартовые вопросы — как у репетитора Валентины: с ними легче начать разговор по выбранной теме.
 const STARTERS = [
@@ -251,9 +253,9 @@ export default function AssistantPage() {
                     <MathText text={m.content} />
                     <VisualSpec spec={m.visual_spec} />
                   </div>
-                  {m.sources && m.sources.length > 0 && (
+                  {studentSources(m.sources).length > 0 && (
                     <p className="mt-2 font-mono text-xs text-muted">
-                      {m.sources.map((s) => `${SOURCE_KIND[s.kind] ?? "Источник"}: ${s.title}`).join(" · ")}
+                      {studentSources(m.sources).map((s) => `${SOURCE_KIND[s.kind] ?? "Источник"}: ${s.title}`).join(" · ")}
                     </p>
                   )}
                 </div>
