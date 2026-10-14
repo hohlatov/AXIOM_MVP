@@ -20,6 +20,7 @@ import asyncio
 import logging
 import smtplib
 from email.mime.text import MIMEText
+from email.utils import formatdate, make_msgid
 
 from app.core.config import settings
 
@@ -31,6 +32,9 @@ def _send_smtp_sync(to_email: str, subject: str, body: str) -> None:
     msg["Subject"] = subject
     msg["From"] = settings.mail_from
     msg["To"] = to_email
+    # Date и Message-ID ставим сами: без них почтовые фильтры (mail.ru) охотнее прячут письмо в спам
+    msg["Date"] = formatdate(localtime=True)
+    msg["Message-ID"] = make_msgid(domain=settings.mail_from.rsplit("@", 1)[-1] or None)
 
     with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=10) as server:
         if settings.smtp_use_tls:

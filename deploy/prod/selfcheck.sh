@@ -57,6 +57,7 @@ if [ -n "${notify:-}" ]; then
   SUBJECT="$subject" BODY="$body" python3 - <<'PY' >> "$LOG" 2>&1
 import os, smtplib, ssl
 from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
 
 env = {}
 for line in open(".env", encoding="utf-8"):
@@ -70,7 +71,9 @@ if not host or not to:
     raise SystemExit
 msg = EmailMessage()
 msg["Subject"], msg["To"] = os.environ["SUBJECT"], to
+msg["Date"] = formatdate(localtime=True)   # без Date и Message-ID mail.ru прятал оповещения (14.10)
 msg["From"] = env.get("MAIL_FROM") or env.get("SMTP_USERNAME")
+msg["Message-ID"] = make_msgid(domain=msg["From"].rsplit("@", 1)[-1])
 msg.set_content(os.environ["BODY"])
 port = int(env.get("SMTP_PORT") or 587)
 if port == 465:
