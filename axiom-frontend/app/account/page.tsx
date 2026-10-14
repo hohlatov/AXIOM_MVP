@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { Button, TextField } from "@/components/ui";
 import { ApiError } from "@/lib/api";
@@ -64,7 +65,9 @@ export default function AccountPage() {
           </dl>
           <p className="mt-4 text-muted leading-relaxed">
             Мы храним только то, что нужно для занятий: адрес для входа, класс, цель и историю ответов.
-            Данные хранятся в России и никому не передаются.
+            Данные хранятся в России. Вопросы ассистенту и решения проверяет языковая модель GigaChat (Сбер) —
+            без адреса почты и других данных аккаунта. Подробнее — в{" "}
+            <Link href="/privacy" className="underline">политике обработки персональных данных</Link>.
           </p>
         </section>
 

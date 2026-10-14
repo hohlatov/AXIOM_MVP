@@ -18,6 +18,8 @@ class User(Base):
     grade: Mapped[int | None] = mapped_column(nullable=True)  # класс ученика, напр. 9
     parental_consent_given: Mapped[bool] = mapped_column(default=False)
     parental_consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # редакция /consent и /privacy, с которой согласились (app/core/legal.py); NULL — до публикации документов
+    consent_version: Mapped[str | None] = mapped_column(String(16), nullable=True)
     # IANA-пояс ученика: граница «дня» для дневного лимита XP и недели ритма.
     # В РФ 11 часовых поясов — считать всех по Москве нельзя.
     timezone: Mapped[str] = mapped_column(String(64), default="Europe/Moscow", server_default="Europe/Moscow")

@@ -20,6 +20,7 @@ from app.core.auth_cookies import (
 )
 from app.core.config import settings
 from app.core.email import send_password_reset_email
+from app.core.legal import CONSENT_VERSION
 from app.core.rate_limit import rate_limit_by_ip, rate_limit_by_key
 from app.core.redis import get_redis
 from app.core.security import (
@@ -79,6 +80,7 @@ async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
         grade=payload.grade,
         parental_consent_given=True,
         parental_consent_at=datetime.now(timezone.utc),
+        consent_version=CONSENT_VERSION,
     )
     db.add(user)
     try:
@@ -328,6 +330,7 @@ async def vk_callback(
             user = User(
                 vk_id=vk_id, email=email,
                 parental_consent_given=True, parental_consent_at=datetime.now(timezone.utc),
+                consent_version=CONSENT_VERSION,
             )
             db.add(user)
         else:

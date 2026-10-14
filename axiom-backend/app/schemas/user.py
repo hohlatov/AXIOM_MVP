@@ -42,6 +42,7 @@ class UserOut(BaseModel):
     email: EmailStr | None
     grade: int | None
     parental_consent_given: bool
+    consent_version: str | None = None   # редакция /consent, с которой согласились (None — до публикации)
     has_password: bool = False   # вход через VK без пароля: при удалении аккаунта пароль не спрашиваем
 
     class Config:

@@ -156,9 +156,11 @@ export default function Home() {
 
       <footer className="border-t border-hairline">
         <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted">
-          AXIOM — учебный проект, подготовка к ОГЭ. Персональные данные обрабатываются
-          в соответствии с 152-ФЗ; для учеников младше 14 лет требуется согласие
-          родителя или законного представителя.
+          AXIOM — учебный проект, подготовка к ОГЭ. Для учеников младше 14 лет требуется согласие
+          родителя или законного представителя.{" "}
+          <Link href="/privacy" className="underline">Политика обработки персональных данных</Link>
+          {" · "}
+          <Link href="/consent" className="underline">Согласие на обработку данных</Link>
         </div>
       </footer>
     </div>

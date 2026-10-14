@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth, ApiError } from "@/lib/auth";
 import { Button, TextField } from "@/components/ui";
+import { ConsentText } from "@/components/ConsentText";
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -87,11 +88,7 @@ export default function RegisterPage() {
               onChange={(e) => setConsent(e.target.checked)}
               className="mt-0.5 focus-ring"
             />
-            <span>
-              Я родитель/законный представитель ученика и даю согласие на обработку
-              его персональных данных в соответствии с 152-ФЗ, либо ученику уже
-              исполнилось 14 лет и он действует с согласия родителя.
-            </span>
+            <ConsentText />
           </label>
           {error && <p className="text-sm text-brick">{error}</p>}
           <Button type="submit" disabled={submitting} className="w-full">

@@ -6,6 +6,7 @@ import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
+import { ConsentText } from "@/components/ConsentText";
 
 function VkCallbackInner() {
   const router = useRouter();
@@ -75,11 +76,7 @@ function VkCallbackInner() {
           onChange={(e) => setConsent(e.target.checked)}
           className="mt-0.5 focus-ring"
         />
-        <span>
-          Я родитель/законный представитель ученика и даю согласие на обработку его
-          персональных данных в соответствии с 152-ФЗ, либо ученику уже исполнилось
-          14 лет и он действует с согласия родителя.
-        </span>
+        <ConsentText />
       </label>
       <Button onClick={finish} disabled={!consent || submitting} className="w-full">
         {submitting ? "Входим…" : "Продолжить"}

@@ -63,6 +63,20 @@ test("регистрация требует согласия родителя", 
   await expect(page.locator("p.text-brick")).toBeVisible();
 });
 
+test("согласие и политика: ссылки из регистрации, открываются без входа", async ({ page }) => {
+  await page.goto("/register");
+  await expect(page.getByRole("link", { name: "согласие на обработку его персональных данных" }))
+    .toHaveAttribute("href", "/consent");
+  await expect(page.getByRole("link", { name: "политикой обработки персональных данных" }))
+    .toHaveAttribute("href", "/privacy");
+  await page.goto("/consent");
+  await expect(page.getByRole("heading", { name: "Согласие на обработку персональных данных" })).toBeVisible();
+  await expect(page.getByText("Срок и отзыв")).toBeVisible();
+  await page.goto("/privacy");
+  await expect(page.getByRole("heading", { name: "Политика обработки персональных данных" })).toBeVisible();
+  await expect(page.getByText("GigaChat API", { exact: false }).first()).toBeVisible();   // получатели названы
+});
+
 test("регистрация → цель → путь математики", async ({ page }) => {
   await page.goto("/register");
   await page.getByLabel("Email").fill(EMAIL);

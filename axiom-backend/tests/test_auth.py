@@ -1,3 +1,4 @@
+from app.core.legal import CONSENT_VERSION
 from app.core.redis import get_redis
 
 
@@ -124,6 +125,20 @@ async def test_register_records_consent_timestamp(client):
     assert resp.status_code == 201
     body = resp.json()
     assert body["parental_consent_given"] is True
+    assert body["consent_version"] == CONSENT_VERSION   # видно, с какой редакцией /consent согласились
+
+
+async def test_vk_registration_records_consent_version(client, monkeypatch):
+    async def _fake_exchange_code(code):
+        return {"user_id": 777001, "email": None}
+
+    monkeypatch.setattr("app.api.v1.auth.exchange_code", _fake_exchange_code)
+    state = (await client.get("/api/v1/auth/vk/login")).json()["state"]
+    resp = await client.get("/api/v1/auth/vk/callback",
+                            params={"code": "c", "state": state, "parental_consent": "true"})
+    assert resp.status_code == 200
+    me = await client.get("/api/v1/auth/me")
+    assert me.json()["consent_version"] == CONSENT_VERSION
 
 
 async def test_vk_login_issues_and_stores_state(client):
