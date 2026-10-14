@@ -50,6 +50,7 @@ class FeedbackTask(BaseModel):
 
 class FeedbackItem(BaseModel):
     id: uuid.UUID
+    task_id: str | None = None   # ссылка «Открыть задание» в контенте
     created_at: datetime
     page: str | None
     category: str | None

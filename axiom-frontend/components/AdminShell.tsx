@@ -14,6 +14,7 @@ export type StaffMe = { role: "owner" | "team" | "viewer"; permissions: string[]
 export const ADMIN_SECTIONS = [
   { href: "/admin/metrics", label: "Метрики", permission: "metrics.read" },
   { href: "/admin/feedback", label: "Сообщения", permission: "feedback.read" },
+  { href: "/admin/content", label: "Контент", permission: "content.edit" },
   { href: "/admin/staff", label: "Сотрудники", permission: "staff.manage" },
   { href: "/admin/audit", label: "Журнал", permission: "audit.read" },
 ];
@@ -56,7 +57,7 @@ export function AdminShell({ permission, title, children }: { permission?: strin
         </div>
         <nav aria-label="Разделы админки" className="mt-3 flex gap-1 overflow-x-auto border-b border-hairline">
           {sections.map((s) => {
-            const active = pathname === s.href;
+            const active = pathname === s.href || pathname?.startsWith(`${s.href}/`);
             return (
               <Link key={s.href} href={s.href} aria-current={active ? "page" : undefined}
                     className={`focus-ring -mb-px shrink-0 border-b-2 px-3 py-2 text-sm font-medium ${

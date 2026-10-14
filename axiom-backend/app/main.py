@@ -25,6 +25,7 @@ from app.api.v1.lessons import router as lessons_router
 from app.api.v1.oge import router as oge_router
 from app.api.v1.skills import router as skills_router
 from app.api.v1.admin import router as admin_router
+from app.api.v1.content import router as content_router
 from app.api.v1.staff import invite_router as staff_invite_router
 from app.api.v1.staff import router as staff_router
 from app.api.v1.metrics import router as metrics_router
@@ -71,6 +72,7 @@ app.include_router(oge_router, prefix="/api/v1")
 app.include_router(skills_router, prefix="/api/v1")
 app.include_router(metrics_router, prefix="/api/v1")
 app.include_router(admin_router, prefix="/api/v1")
+app.include_router(content_router, prefix="/api/v1")
 app.include_router(staff_router, prefix="/api/v1")
 app.include_router(staff_invite_router, prefix="/api/v1")
 

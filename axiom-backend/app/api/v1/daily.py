@@ -21,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.auth import get_current_user
 from app.api.v1.progress import pick_analog_task
 from app.api.v1.skills import solution_visual
+from app.content.task_edits import active_task
 from app.api.v1.trainer import record_answer
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
@@ -87,14 +88,16 @@ def local_today(user: User) -> date:
 
 def eligible():
     """Задания, которые проверяем сами и решаем без общего контекста: краткий ответ, без развёрнутого решения."""
-    return or_(
+    return and_(active_task(), or_(
         and_(TrainerTask.source == "skills", TrainerTask.auto_check.is_(True)),
         and_(TrainerTask.source == "oge", TrainerTask.oge_number.between(6, 19), TrainerTask.context_key.is_(None)),
         TrainerTask.source.in_(("bank", "kb", "generated")),
-    )
+    ))
 
 
 def is_eligible(t: TrainerTask) -> bool:
+    if t.disabled_at is not None:   # снято с выдачи командой
+        return False
     if t.source == "skills":
         return bool(t.auto_check)
     if t.source == "oge":

@@ -559,6 +559,55 @@ test("админка закрыта для ученика: нет ссылки, 
   }
 });
 
+test("админка владельца: найти задание, исправить ответ, откатить, снять с выдачи — всё в журнале", async ({ browser }) => {
+  // Владелец — ADMIN_EMAILS стенда (CI и локальный .env): e2e_owner@example.com. На свежей базе — регистрация.
+  const page = await (await browser.newContext()).newPage();
+  const OWNER = "e2e_owner@example.com";
+  await page.goto("/login");
+  await page.getByLabel("Email").fill(OWNER);
+  await page.getByLabel("Пароль").fill(PASSWORD);
+  await page.getByRole("button", { name: "Войти", exact: true }).click();
+  if (!(await page.waitForURL(/\/(path|goal)$/, { timeout: 5_000 }).then(() => true, () => false))) {
+    await page.goto("/register");
+    await page.getByLabel("Email").fill(OWNER);
+    await page.getByLabel("Пароль").fill(PASSWORD);
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Создать аккаунт" }).click();
+    await expect(page).toHaveURL(/\/goal$/);
+  }
+
+  await page.goto("/admin");
+  await expect(page.getByText("Админка · Владелец")).toBeVisible();
+  await page.getByRole("navigation", { name: "Разделы админки" }).getByRole("link", { name: "Контент" }).click();
+  await page.getByRole("tab", { name: "Все" }).click();
+  await page.getByLabel("Номер ОГЭ").selectOption("9");
+  await page.locator('a[href^="/admin/content/"]').first().click();
+  await expect(page.getByRole("heading", { name: "Правильный ответ" })).toBeVisible();
+
+  const answer = page.locator("section", { has: page.getByRole("heading", { name: "Правильный ответ" }) });
+  await answer.getByRole("button", { name: "Исправить" }).click();
+  await answer.getByLabel("Правильный ответ").fill("12345");
+  await answer.getByLabel("Причина правки").fill("e2e: проверка правки");
+  await answer.getByRole("button", { name: "Сохранить" }).click();
+  await expect(page.getByText("Правильный ответ: исправлено.")).toBeVisible();
+  await expect(answer.getByText("12345")).toBeVisible();
+  await page.getByRole("button", { name: "Откатить" }).click();
+  await expect(page.getByText("Правка откачена: снова как в банке.")).toBeVisible();
+  await expect(answer.getByText("12345")).toHaveCount(0);
+
+  await page.getByLabel("Причина снятия").fill("e2e: проверка снятия");
+  await page.getByRole("button", { name: "Снять с выдачи" }).click();
+  await expect(page.getByText("Снято с выдачи: e2e: проверка снятия")).toBeVisible();
+  await page.getByRole("button", { name: "Вернуть в выдачу" }).click();
+  await expect(page.getByText("Задание снова выдаётся.")).toBeVisible();
+
+  await page.goto("/admin/audit");
+  const log = page.getByRole("table");
+  for (const action of ["Правка задания", "Откат правки", "Задание снято с выдачи", "Задание возвращено в выдачу"]) {
+    await expect(log.getByText(action).first()).toBeVisible();
+  }
+});
+
 test("удаление аккаунта: защитное слово и пароль, после — данных и входа нет", async ({ session: page }) => {
   await page.goto("/path");
   await page.getByRole("link", { name: EMAIL }).click(); // адрес в меню ведёт на страницу аккаунта

@@ -59,7 +59,7 @@ async def list_feedback(
     for r in rows:
         t = tasks.get(r.task_id or "")
         out.append(FeedbackItem(
-            id=r.id, created_at=r.created_at, page=r.page, category=r.category, message=r.message, context=r.context,
+            id=r.id, task_id=r.task_id, created_at=r.created_at, page=r.page, category=r.category, message=r.message, context=r.context,
             status=r.status,
             task=FeedbackTask(source=t.source, topic=t.topic, oge_number=t.oge_number, question=t.question,
                               correct_answer=t.correct_answer) if t else None,

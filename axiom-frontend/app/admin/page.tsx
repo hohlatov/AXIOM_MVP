@@ -6,6 +6,7 @@ import { ADMIN_SECTIONS, AdminShell, useStaff } from "@/components/AdminShell";
 const DESCRIPTION: Record<string, string> = {
   "/admin/metrics": "Воронка, возврат, кривая обучения, ошибки и темы — только агрегаты.",
   "/admin/feedback": "Сообщения учеников об ошибках в заданиях и в ответах ассистента.",
+  "/admin/content": "Найти задание, исправить ответ, условие или разбор, снять с выдачи.",
   "/admin/staff": "Пригласить сотрудника, сменить или снять роль.",
   "/admin/audit": "Кто из сотрудников что и когда сделал.",
 };

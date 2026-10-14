@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { MathText } from "@/components/MathText";
 import { AdminShell } from "@/components/AdminShell";
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui";
 import { apiFetch } from "@/lib/api";
 
 type Item = {
+  task_id: string | null;
   id: string;
   created_at: string;
   page: string | null;
@@ -93,6 +95,11 @@ function Reports() {
                   </p>
                   <p className="mt-1 text-ink"><MathText text={item.task.question} /></p>
                   <p className="mt-1 text-ink">Ответ в банке: <b><MathText text={item.task.correct_answer} /></b></p>
+                  {item.task_id && (
+                    <Link href={`/admin/content/${item.task_id}`} className="mt-2 inline-block text-sm text-sigtext underline-offset-2 hover:underline">
+                      Открыть задание — исправить или снять с выдачи
+                    </Link>
+                  )}
                 </div>
               )}
               {item.context && Object.entries(item.context).map(([k, v]) => (

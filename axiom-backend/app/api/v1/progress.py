@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
 from app.content.kb_import import visible_clause
+from app.content.task_edits import active_task
 from app.core.error_match import find_by_code
 from app.core import progress as rules
 from app.core.write_limit import user_write_limit
@@ -253,7 +254,7 @@ async def pick_analog_task(db: AsyncSession, user: User, task: TrainerTask) -> T
     else:
         same = [TrainerTask.subject == task.subject, TrainerTask.topic == task.topic, TrainerTask.id != task.id,
                 visible_clause()]
-    candidates = (await db.scalars(select(TrainerTask).where(*same))).all()
+    candidates = (await db.scalars(select(TrainerTask).where(*same, active_task()))).all()
     if task.source == "skills":   # координатная прямая в банке навыков рисует ответ — такое задание аналогом не даём
         candidates = [c for c in candidates if not (c.visual and c.visual.get("type") == "number_line")]
     if not candidates:

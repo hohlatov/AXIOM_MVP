@@ -116,6 +116,7 @@ jobs:
       DATABASE_URL: postgresql+asyncpg://axiom:axiom@localhost:5432/axiom_e2e
       REDIS_URL: redis://localhost:6379/3
       JWT_SECRET: ci-e2e-secret
+      ADMIN_EMAILS: e2e_owner@example.com   # владелец для e2e админки (e2e/smoke.spec.ts)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

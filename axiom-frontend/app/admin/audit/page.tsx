@@ -21,6 +21,11 @@ const ACTION: Record<string, string> = {
   "staff.grant": "Выдана роль",
   "staff.role": "Изменена роль",
   "staff.revoke": "Снята роль",
+  "content.edit": "Правка задания",
+  "content.revert": "Откат правки",
+  "content.reapply": "Правка возвращена поверх банка",
+  "content.disable": "Задание снято с выдачи",
+  "content.enable": "Задание возвращено в выдачу",
 };
 
 /** Журнал действий сотрудников (только владелец). Записи не правятся и не удаляются. */

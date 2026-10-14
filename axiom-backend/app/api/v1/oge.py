@@ -21,6 +21,7 @@ from app.api.v1.auth import get_current_user
 from app.api.v1.progress import xp_total
 from app.api.v1.trainer import record_answer
 from app.core import ai_budget, ai_client
+from app.content.task_edits import active_task
 from app.core import progress as rules
 from app.core.config import settings
 from app.core.write_limit import user_write_limit
@@ -85,7 +86,7 @@ async def _oge_task(db: AsyncSession, task_id: uuid.UUID) -> TrainerTask:
 async def catalog(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     rows = (await db.execute(
         select(TrainerTask.oge_number, func.min(TrainerTask.topic), func.count())
-        .where(TrainerTask.source == SOURCE).group_by(TrainerTask.oge_number).order_by(TrainerTask.oge_number)
+        .where(TrainerTask.source == SOURCE, active_task()).group_by(TrainerTask.oge_number).order_by(TrainerTask.oge_number)
     )).all()
     numbers = [OgeNumberOut(number=n, title=title, count=count) for n, title, count in rows if n in VARIANT]
     return OgeCatalogOut(numbers=numbers, part2_available=any(n.number in PART2 for n in numbers))
@@ -98,7 +99,7 @@ async def tasks_by_number(number: int, user: User = Depends(get_current_user), d
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                             detail="Задания 1–5 решаются блоком с общим условием")
     tasks = (await db.scalars(
-        select(TrainerTask).where(TrainerTask.source == SOURCE, TrainerTask.oge_number == number)
+        select(TrainerTask).where(TrainerTask.source == SOURCE, TrainerTask.oge_number == number, active_task())
         .order_by(TrainerTask.difficulty, TrainerTask.external_id)
     )).all()
     return OgeNumberTasksOut(number=number, tasks=[task_out(t) for t in tasks])
@@ -109,7 +110,7 @@ async def blocks(user: User = Depends(get_current_user), db: AsyncSession = Depe
     """Задания 1–5: практико-ориентированные блоки с общим условием (все задания блока)."""
     contexts = (await db.scalars(select(OgeContext).order_by(OgeContext.subtopic, OgeContext.key))).all()
     tasks = (await db.scalars(
-        select(TrainerTask).where(TrainerTask.source == SOURCE, TrainerTask.context_key.is_not(None))
+        select(TrainerTask).where(TrainerTask.source == SOURCE, TrainerTask.context_key.is_not(None), active_task())
         .order_by(TrainerTask.oge_number, TrainerTask.external_id)
     )).all()
     by_ctx = defaultdict(list)
@@ -153,12 +154,16 @@ async def _active_variant(db: AsyncSession, user: User) -> LearningSession | Non
 async def new_variant(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """Новый вариант ОГЭ: случайный полный блок 1–5 и по одному случайному заданию 6–25.
     Незаконченный прошлый вариант закрывается — одновременно идёт только один."""
-    contexts = (await db.scalars(select(OgeContext).where(OgeContext.complete.is_(True)))).all()
+    # блок 1–5 со снятым с выдачи заданием в новый вариант не берём: в варианте не хватило бы номера
+    broken = set((await db.scalars(select(TrainerTask.context_key).where(
+        TrainerTask.source == SOURCE, TrainerTask.context_key.is_not(None), TrainerTask.disabled_at.is_not(None)))).all())
+    contexts = [c for c in (await db.scalars(select(OgeContext).where(OgeContext.complete.is_(True)))).all()
+                if c.key not in broken]
     if not contexts:
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Банк вариантов не загружен")
     context = random.choice(contexts)
     pool = defaultdict(list)
-    for t in (await db.scalars(select(TrainerTask).where(TrainerTask.source == SOURCE))).all():
+    for t in (await db.scalars(select(TrainerTask).where(TrainerTask.source == SOURCE, active_task()))).all():
         if t.oge_number in VARIANT and (t.oge_number > 5 or t.context_key == context.key):
             pool[t.oge_number].append(t)
     missing = [n for n in VARIANT if not pool[n]]

@@ -24,6 +24,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.auth import get_current_user
 from app.api.v1.trainer import record_answer
 from app.content.skills_import import SOURCE, load_bank
+from app.content.task_edits import active_task
 from app.core import ai_budget, ai_client
 from app.core.config import settings
 from app.core.write_limit import user_write_limit
@@ -124,7 +125,7 @@ async def next_task(
     else:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Укажите тему или подтему")
 
-    tasks = (await db.scalars(select(TrainerTask).where(TrainerTask.source == SOURCE,
+    tasks = (await db.scalars(select(TrainerTask).where(TrainerTask.source == SOURCE, active_task(),
                                                          TrainerTask.subtopic_id.in_(scope)))).all()
     if not tasks:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="В этой теме пока нет заданий")

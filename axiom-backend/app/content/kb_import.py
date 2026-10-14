@@ -25,7 +25,7 @@ def visible_clause():
     """Условие для выдачи заданий в занятиях и практике: задания KB видны, только если включён KB_TASKS_ENABLED;
     задания вариантов ОГЭ (source="oge") и банка навыков (source="skills") сюда не попадают никогда — у них свои экраны
     и свой порядок выдачи."""
-    not_oge = TrainerTask.source.not_in(("oge", "skills"))
+    not_oge = and_(TrainerTask.source.not_in(("oge", "skills")), TrainerTask.disabled_at.is_(None))   # снятые — нигде
     return not_oge if settings.kb_tasks_enabled else and_(not_oge, TrainerTask.source != SOURCE)
 
 

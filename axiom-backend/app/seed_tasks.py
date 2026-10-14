@@ -20,8 +20,10 @@ from app.content.generators import GENERATORS, generate_pool
 from app.content.kb_import import import_kb
 from app.content.oge_import import import_oge
 from app.content.skills_import import import_skills
+from app.content.task_edits import apply_task_edits
 from app.core.config import settings
 from app.db.session import AsyncSessionLocal
+from app.models.content import TaskEdit
 from app.models.trainer import TrainerTask
 
 MATH_TASKS = [
@@ -254,6 +256,10 @@ async def seed():
         existing = set(
             (await db.execute(select(TrainerTask.subject, TrainerTask.question))).all()
         )
+        # Условие, исправленное командой в админке, тоже «уже есть»: иначе исходный текст добавился бы заново дублем
+        existing |= set((await db.execute(
+            select(TrainerTask.subject, TaskEdit.bank_value).join(TaskEdit, TaskEdit.task_id == TrainerTask.id)
+            .where(TaskEdit.field == "question"))).all())
         added = 0
         for data in ALL_TASKS:
             key = (data["subject"], data["question"])
@@ -272,6 +278,8 @@ async def seed():
         if settings.skills_enabled:
             stats = await import_skills(db)
             print(f"Банк навыков: добавлено {stats['added']}, обновлено {stats['updated']}, без изменений {stats['unchanged']}")
+        stats = await apply_task_edits(db)
+        print(f"Правки команды: возвращено после импорта {stats['reapplied']}, конфликтов с новой версией банка {stats['conflicts']}")
 
 
 if __name__ == "__main__":
