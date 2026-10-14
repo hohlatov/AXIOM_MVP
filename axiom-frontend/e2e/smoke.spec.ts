@@ -40,6 +40,9 @@ async function signIn(page: Page) {
   await expect(page).toHaveURL(/\/path$/);
 }
 
+// Проверка части 2 настоящей моделью (единый стенд) идёт 5–15 с и дольше; в CI (демо-режим) — мгновенно.
+const AI_GRADE_TIMEOUT = 60_000;
+
 test("без входа защищённая страница ведёт на /login", async ({ page }) => {
   await page.goto("/path");
   await expect(page).toHaveURL(/\/login$/);
@@ -368,6 +371,7 @@ test("варианты ОГЭ: тренировка по номерам рису
 });
 
 test("варианты ОГЭ, часть 2: решение №20 в редакторе формул проверяется, сохраняется на сервере, CSP не нарушен", async ({ session: page }) => {
+  test.slow(); // проверка решения настоящей моделью — до AI_GRADE_TIMEOUT
   const violations = trackCspViolations(page);
   await page.goto("/oge");
   await page.getByRole("tab", { name: "По номерам" }).click();
@@ -386,7 +390,8 @@ test("варианты ОГЭ, часть 2: решение №20 в редак�
   await expect.poll(() => field.evaluate((el) => (el as HTMLElement & { value: string }).value)).toBe(String.raw`\pm`);
   await task.getByRole("button", { name: "Проверить решение" }).click();
   const result = task.getByRole("region", { name: "Результат проверки" });
-  await expect(result.getByText("Без оценки")).toBeVisible(); // в dev и CI проверка в демо-режиме (без модели)
+  // CI — демо-режим («Без оценки»), единый стенд — настоящая модель («Предварительно: N из 2», 5–15 с и дольше)
+  await expect(result.getByText(/^(Без оценки|Предварительно:)/)).toBeVisible({ timeout: AI_GRADE_TIMEOUT });
   await expect(result.getByText(/Образец решения/)).toBeVisible();
 
   await page.reload(); // решение и результат подтягиваются с сервера
@@ -397,6 +402,7 @@ test("варианты ОГЭ, часть 2: решение №20 в редак�
 });
 
 test("варианты ОГЭ, часть 2: в №22 есть редактор графика, в №23 — чертёжный редактор", async ({ session: page }) => {
+  test.slow(); // проверка решения настоящей моделью — до AI_GRADE_TIMEOUT
   const violations = trackCspViolations(page);
   await page.goto("/oge");
   await page.getByRole("tab", { name: "По номерам" }).click();
@@ -407,7 +413,7 @@ test("варианты ОГЭ, часть 2: в №22 есть редактор 
   await t22.locator("svg.plane").click({ position: { x: 200, y: 120 } });
   await expect(t22.locator("svg.plane .graphPointClosed")).toHaveCount(1);
   await t22.getByRole("button", { name: "Проверить решение" }).click(); // одна точка на графике — уже решение
-  await expect(t22.getByRole("region", { name: "Результат проверки" })).toBeVisible();
+  await expect(t22.getByRole("region", { name: "Результат проверки" })).toBeVisible({ timeout: AI_GRADE_TIMEOUT });
 
   await page.getByRole("button", { name: "Задание 23", exact: true }).click();
   const t23 = page.getByRole("article", { name: "Задание 23" });
@@ -447,8 +453,18 @@ test("фаза 4: подсказка после ошибки, прогноз н�
   await page.goto("/path");
   const forecast = page.getByRole("region", { name: "Прогноз ОГЭ" });
   await expect(forecast).toBeVisible();
+  // свёрнут в строку с главными цифрами; «Подробнее» раскрывает, выбор переживает перезагрузку
+  const toggle = forecast.getByRole("button", { name: /Прогноз ОГЭ/ });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toContainText("готовность");
+  await expect(forecast.getByLabel(/Задание 25:/)).toBeHidden();
+  await toggle.click();
   await expect(forecast.getByText("Готовность")).toBeVisible();
   await expect(forecast.getByLabel(/Задание 25:/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("region", { name: "Прогноз ОГЭ" }).getByText("Готовность")).toBeVisible();
+  await page.getByRole("region", { name: "Прогноз ОГЭ" }).getByRole("button", { name: /Прогноз ОГЭ/ }).click();
+  await expect(page.getByRole("region", { name: "Прогноз ОГЭ" }).getByLabel(/Задание 25:/)).toBeHidden();
 
   await page.goto("/assistant");
   await page.getByLabel("Тема", { exact: true }).selectOption({ index: 1 });
