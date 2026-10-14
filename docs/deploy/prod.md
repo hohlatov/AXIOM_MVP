@@ -48,6 +48,21 @@ deploy/prod/deploy.sh sal1ver@176.123.160.47 http://176.123.160.47
   контейнерами (откат — выкладка нужного коммита).
 Миграции БД и импорт банков заданий выполняются при старте backend (идемпотентно).
 
+## Модель (GigaChat)
+
+OpenAI отвечает 403 `unsupported_country_region_territory` на запросы с российского сервера (14.10), поэтому
+на сервере сервис ИИ ходит в GigaChat (`axiom-ai/backend/app/llm.py`, `AXIOM_LLM_PROVIDER=gigachat`).
+
+- Ключ: developers.sber.ru → проект GigaChat API (физлицо, freemium) → «Ключ авторизации». В `~/axiom/.env` на
+  сервере: `AXIOM_LLM_PROVIDER=gigachat`, `GIGACHAT_AUTH_KEY=…`, при необходимости `GIGACHAT_MODEL`
+  (по умолчанию `GigaChat-2`, Lite) и `GIGACHAT_SCOPE` (по умолчанию `GIGACHAT_API_PERS`). Затем
+  `docker compose up -d ai`.
+- Сертификаты GigaChat выпущены УЦ Минцифры. Корневой сертификат лежит в `axiom-ai/backend/certs/`
+  (SHA-256 `D2:6D:2D:02:31:B7:C3:9F:92:CC:73:85:12:BA:54:10:35:19:E4:40:5D:68:B5:BD:70:3E:97:88:CA:8E:CF:31`, до 2032 г.)
+  и добавляется только к запросам в GigaChat, а не в систему.
+- JSON-ответы: строгой схемы у GigaChat нет — схема дописывается в промпт, JSON вырезается из ответа.
+  Качество ответов другой модели — на проверку Валентине.
+
 ## Домен и HTTPS
 
 1. Купить домен (`.ru` ≈ 200–900 ₽/год), A-запись → 176.123.160.47.

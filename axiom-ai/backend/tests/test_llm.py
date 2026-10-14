@@ -1,4 +1,5 @@
 import json
+import time
 from types import SimpleNamespace
 
 import pytest
@@ -189,3 +190,95 @@ def test_chat_other_errors_are_not_retried(fake):
     with pytest.raises(RuntimeError):
         llm.complete(user="u", default_model="m", temperature=0.2, api="chat")
     assert len(fake.calls) == 1
+
+
+class FakeGigaHTTP:
+    """Подменяет httpx.Client для GigaChat: токен по OAuth, затем chat/completions."""
+
+    def __init__(self, text="Ответ", chat_statuses=(200,)):
+        self.calls = []
+        self.text = text
+        self.chat_statuses = list(chat_statuses)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def post(self, url, **kw):
+        self.calls.append((url, kw))
+        if "oauth" in url:
+            n = sum("oauth" in c[0] for c in self.calls)
+            payload = {"access_token": f"tok{n}", "expires_at": (time.time() + 1800) * 1000}
+            return SimpleNamespace(status_code=200, json=lambda: payload)
+        status = self.chat_statuses.pop(0) if self.chat_statuses else 200
+        payload = {"choices": [{"message": {"content": self.text}}]}
+        return SimpleNamespace(status_code=status, json=lambda: payload)
+
+
+@pytest.fixture
+def giga(monkeypatch):
+    for name in ("AXIOM_LLM_API_KEY", "OPENAI_API_KEY", "GIGACHAT_MODEL", "GIGACHAT_SCOPE"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("AXIOM_LLM_PROVIDER", "gigachat")
+    monkeypatch.setenv("GIGACHAT_AUTH_KEY", "base64-auth-key")
+    monkeypatch.setattr(llm, "_gigachat_token", {"value": None, "expires": 0.0})
+    http = FakeGigaHTTP()
+    monkeypatch.setattr(llm, "_gigachat_http", lambda: http)
+    return http
+
+
+def test_gigachat_key_is_separate_from_openai(monkeypatch):
+    monkeypatch.setenv("AXIOM_LLM_PROVIDER", "gigachat")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.delenv("GIGACHAT_AUTH_KEY", raising=False)
+    assert not llm.has_key()   # ключ OpenAI не подходит GigaChat
+    monkeypatch.setenv("GIGACHAT_AUTH_KEY", "k")
+    assert llm.has_key()
+
+
+def test_gigachat_token_then_chat_and_token_is_cached(giga):
+    assert llm.complete(system="sys", user="u", default_model="gpt-x", max_tokens=300, temperature=0.2) == "Ответ"
+    oauth_url, oauth = giga.calls[0]
+    assert "oauth" in oauth_url and oauth["headers"]["Authorization"] == "Basic base64-auth-key"
+    assert oauth["data"] == {"scope": "GIGACHAT_API_PERS"} and oauth["headers"]["RqUID"]
+    chat_url, chat = giga.calls[1]
+    assert chat_url.endswith("/chat/completions") and chat["headers"]["Authorization"] == "Bearer tok1"
+    body = chat["json"]
+    assert body["model"] == "GigaChat-2"   # модель OpenAI вызывающего не уходит в GigaChat
+    assert body["messages"][0] == {"role": "system", "content": "sys"} and body["max_tokens"] == 300
+    llm.complete(user="u2", default_model="m")
+    assert sum("oauth" in c[0] for c in giga.calls) == 1   # второй вызов — с тем же токеном
+
+
+def test_gigachat_json_schema_goes_to_prompt_and_json_is_extracted(giga):
+    giga.text = 'Вот оценка:\n```json\n{"score": 2, "verdict": "ок"}\n```'
+    schema = {"type": "object", "properties": {"score": {"type": "integer"}}}
+    out = llm.complete(system="sys", user="u", default_model="m", json_schema=schema)
+    assert json.loads(out) == {"score": 2, "verdict": "ок"}
+    body = giga.calls[-1][1]["json"]
+    assert "score" in body["messages"][0]["content"] and "response_format" not in body
+
+
+def test_gigachat_refreshes_revoked_token_once(giga):
+    giga.chat_statuses = [401, 200]
+    assert llm.complete(user="u", default_model="m") == "Ответ"
+    assert [c[0].rsplit("/", 1)[-1] for c in giga.calls] == ["oauth", "completions", "oauth", "completions"]
+    assert giga.calls[-1][1]["headers"]["Authorization"] == "Bearer tok2"
+
+
+def test_gigachat_errors_raise_llm_error_without_body(giga):
+    giga.chat_statuses = [429]
+    with pytest.raises(llm.LLMError, match="429"):
+        llm.complete(user="u", default_model="m")
+
+
+def test_extract_json_object_keeps_text_when_no_json():
+    assert llm.extract_json_object("просто текст") == "просто текст"
+    assert llm.extract_json_object('{"a": 1}') == '{"a": 1}'
+
+
+def test_gigachat_ca_bundle_is_shipped():
+    assert llm.GIGACHAT_CA_DEFAULT.is_file()
+    llm._gigachat_http().close()   # контекст TLS собирается с нашим корневым сертификатом
