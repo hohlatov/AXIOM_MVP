@@ -16,6 +16,7 @@ export const ADMIN_SECTIONS = [
   { href: "/admin/metrics", label: "Метрики", permission: "metrics.read" },
   { href: "/admin/feedback", label: "Сообщения", permission: "feedback.read" },
   { href: "/admin/content", label: "Контент", permission: "content.edit" },
+  { href: "/admin/ai", label: "ИИ", permission: "ai.settings" },
   { href: "/admin/users", label: "Ученики", permission: "users.manage" },
   { href: "/admin/staff", label: "Сотрудники", permission: "staff.manage" },
   { href: "/admin/audit", label: "Журнал", permission: "audit.read" },

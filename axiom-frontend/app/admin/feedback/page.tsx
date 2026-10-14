@@ -6,7 +6,7 @@ import { MathText } from "@/components/MathText";
 import { AdminShell } from "@/components/AdminShell";
 import { Skeleton } from "@/components/Skeleton";
 import { Button } from "@/components/ui";
-import { apiFetch } from "@/lib/api";
+import { apiDownload, apiFetch } from "@/lib/api";
 
 type Item = {
   task_id: string | null;
@@ -19,6 +19,9 @@ type Item = {
   status: "new" | "done";
   task: { source: string; topic: string; oge_number: number | null; question: string; correct_answer: string } | null;
 };
+
+type Kind = "all" | "tasks" | "ai" | "general";
+const KIND_LABEL: Record<Kind, string> = { all: "Все", tasks: "Задания", ai: "Ассистент", general: "Общие" };
 
 const CATEGORY: Record<string, string> = {
   wrong_check: "Неверная проверка ответа",
@@ -50,12 +53,18 @@ export default function FeedbackAdminPage() {
 
 function Reports() {
   const [status, setStatus] = useState<"new" | "done" | "all">("new");
+  const [kind, setKind] = useState<Kind>("all");
   const [items, setItems] = useState<Item[] | null>(null);
+
+  useEffect(() => {   // ссылка «Открыть» из раздела ИИ ведёт сюда с ?type=ai
+    const fromUrl = new URLSearchParams(window.location.search).get("type");
+    if (fromUrl && fromUrl in KIND_LABEL) setKind(fromUrl as Kind);
+  }, []);
 
   const load = useCallback(async () => {
     setItems(null);
-    setItems(await apiFetch<Item[]>(`/api/v1/admin/feedback?status=${status}`).catch(() => []));
-  }, [status]);
+    setItems(await apiFetch<Item[]>(`/api/v1/admin/feedback?status=${status}&type=${kind}`).catch(() => []));
+  }, [status, kind]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -74,6 +83,16 @@ function Reports() {
               {{ new: "Новые", done: "Разобранные", all: "Все" }[s]}
             </button>
           ))}
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+          {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (
+            <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}
+                    className={`focus-ring rounded-md px-2 py-0.5 ${kind === k ? "bg-indigo-soft text-sigtext" : "text-muted hover:text-ink"}`}>
+              {KIND_LABEL[k]}
+            </button>
+          ))}
+          <button type="button" onClick={() => void apiDownload(`/api/v1/admin/feedback/export.csv?status=${status}&type=${kind}`, `axiom-feedback-${kind}.csv`)}
+                  className="focus-ring ml-auto text-xs text-sigtext hover:underline">Скачать CSV</button>
         </div>
 
         {!items && <div className="mt-6"><Skeleton lines={4} /></div>}

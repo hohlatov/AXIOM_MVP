@@ -5,10 +5,12 @@
 
 Оператору не показываем почту автора: для разбора ошибки в задании она не нужна.
 """
+import csv
+import io
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
@@ -42,16 +44,31 @@ async def submit_feedback(
     return FeedbackOut(detail="Спасибо! Мы получили ваше сообщение.")
 
 
+AI_CATEGORIES = ("ai_wrong", "ai_unclear")
+
+
+def _filtered(status_filter: str, kind: str):
+    """kind: tasks — об ошибках в заданиях, ai — об ответах ассистента, general — общие отзывы."""
+    query = select(Feedback).order_by(Feedback.created_at.desc())
+    if status_filter != "all":
+        query = query.where(Feedback.status == status_filter)
+    if kind == "ai":
+        query = query.where(Feedback.category.in_(AI_CATEGORIES))
+    elif kind == "tasks":
+        query = query.where(Feedback.task_id.is_not(None))
+    elif kind == "general":
+        query = query.where(Feedback.task_id.is_(None), or_(Feedback.category.is_(None), Feedback.category.not_in(AI_CATEGORIES)))
+    return query
+
+
 @admin_router.get("", response_model=list[FeedbackItem])
 async def list_feedback(
     status_filter: str = Query("new", alias="status", pattern="^(new|done|all)$"),
+    kind: str = Query("all", alias="type", pattern="^(all|tasks|ai|general)$"),
     _: Staff = Depends(require_permission("feedback.read")),
     db: AsyncSession = Depends(get_db),
 ):
-    query = select(Feedback).order_by(Feedback.created_at.desc()).limit(ADMIN_PAGE)
-    if status_filter != "all":
-        query = query.where(Feedback.status == status_filter)
-    rows = (await db.scalars(query)).all()
+    rows = (await db.scalars(_filtered(status_filter, kind).limit(ADMIN_PAGE))).all()
 
     ids = {uuid.UUID(r.task_id) for r in rows if r.task_id}
     tasks = {str(t.id): t for t in (await db.scalars(select(TrainerTask).where(TrainerTask.id.in_(ids)))).all()} if ids else {}
@@ -81,3 +98,24 @@ async def set_feedback_status(
         audit(db, staff, "feedback.status", "feedback", row.id, {"from": row.status, "to": payload.status})
         row.status = payload.status
     await db.commit()
+
+
+@admin_router.get("/export.csv")
+async def export_feedback(
+    status_filter: str = Query("all", alias="status", pattern="^(new|done|all)$"),
+    kind: str = Query("ai", alias="type", pattern="^(all|tasks|ai|general)$"),
+    _: Staff = Depends(require_permission("feedback.read")),
+    db: AsyncSession = Depends(get_db),
+):
+    """CSV для оценки качества (ответы ассистента — Валентине). Без автора: почты и id ученика здесь нет."""
+    rows = (await db.scalars(_filtered(status_filter, kind))).all()
+    out = io.StringIO()
+    writer = csv.writer(out, delimiter=";")
+    writer.writerow(["дата", "категория", "статус", "страница", "задание", "вопрос ученика", "ответ / ответ ученика", "комментарий"])
+    for r in rows:
+        ctx = r.context or {}
+        writer.writerow([r.created_at.isoformat(timespec="minutes"), r.category or "", r.status, r.page or "", r.task_id or "",
+                         ctx.get("question", ""), ctx.get("answer") or ctx.get("student_answer", ""), r.message])
+    # BOM — чтобы Excel открыл кириллицу без перекодировки
+    return Response("\ufeff" + out.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="axiom-feedback-{kind}.csv"'})

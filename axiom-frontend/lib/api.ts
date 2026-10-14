@@ -110,4 +110,16 @@ export async function apiFetch<T>(
   return res.json() as Promise<T>;
 }
 
+/** Скачать файл с сервера (выгрузки админки) с той же сессией: cookie + защитный заголовок, обновление по 401. */
+export async function apiDownload(path: string, filename: string): Promise<void> {
+  const get = () => fetch(`${API_URL}${path}`, { credentials: "include", headers: { ...CSRF_HEADERS } });
+  let res = await get();
+  if (res.status === 401 && (await tryRefreshSession())) res = await get();
+  if (!res.ok) throw new ApiError(res.status, "Не удалось скачать файл");
+  const url = URL.createObjectURL(await res.blob());
+  const link = Object.assign(document.createElement("a"), { href: url, download: filename });
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 export { API_URL, CSRF_HEADERS };

@@ -1,5 +1,6 @@
 import asyncio
 import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -7,6 +8,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
 import app.db.session as db_session
+from app.core import runtime_settings
 
 from app.api.v1.auth import router as auth_router
 from app.api.v1.assistant import router as assistant_router
@@ -28,6 +30,7 @@ from app.api.v1.admin import router as admin_router
 from app.api.v1.content import router as content_router
 from app.api.v1.users_admin import router as users_admin_router
 from app.api.v1.overview import router as overview_router
+from app.api.v1.ai_admin import router as ai_admin_router
 from app.api.v1.staff import invite_router as staff_invite_router
 from app.api.v1.staff import router as staff_router
 from app.api.v1.metrics import router as metrics_router
@@ -44,7 +47,18 @@ def docs_kwargs(enabled: bool) -> dict:
     return {} if enabled else {"docs_url": None, "redoc_url": None, "openapi_url": None}
 
 
-app = FastAPI(title="AXIOM API", version="0.1.0", **docs_kwargs(settings.docs_enabled))
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """При запуске — настройки ИИ, изменённые в админке (app/core/runtime_settings.py), поверх .env."""
+    try:
+        async with db_session.AsyncSessionLocal() as db:
+            await runtime_settings.load(db)
+    except Exception:   # база ещё не готова или нет таблицы — остаются значения из .env
+        logging.getLogger("axiom.settings").exception("настройки из админки не загружены")
+    yield
+
+
+app = FastAPI(title="AXIOM API", version="0.1.0", lifespan=lifespan, **docs_kwargs(settings.docs_enabled))
 
 app.add_middleware(
     CORSMiddleware,
@@ -77,6 +91,7 @@ app.include_router(admin_router, prefix="/api/v1")
 app.include_router(content_router, prefix="/api/v1")
 app.include_router(users_admin_router, prefix="/api/v1")
 app.include_router(overview_router, prefix="/api/v1")
+app.include_router(ai_admin_router, prefix="/api/v1")
 app.include_router(staff_router, prefix="/api/v1")
 app.include_router(staff_invite_router, prefix="/api/v1")
 

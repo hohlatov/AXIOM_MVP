@@ -615,9 +615,20 @@ test("админка владельца: найти задание, исправ
   await expect(page).toHaveURL(/\/admin\/content\/[0-9a-f-]{36}$/);
   await expect(page.getByText(/Снято с выдачи: черновик/)).toBeVisible();
 
+  // ИИ: лимит меняется кнопкой и возвращается «по умолчанию» (значение из .env)
+  await page.goto("/admin/ai");
+  const chatLimit = page.getByLabel("Сообщений ассистенту на ученика в день");
+  const before = Number(await chatLimit.inputValue());
+  await chatLimit.fill(String(before + 1));
+  await chatLimit.locator("xpath=..").getByRole("button", { name: "Сохранить" }).click();
+  await expect(page.getByText(`Сообщений ассистенту на ученика в день: ${before + 1}.`)).toBeVisible();
+  await page.getByRole("button", { name: "по умолчанию" }).click();
+  await expect(page.getByText("Сообщений ассистенту на ученика в день: как в .env.")).toBeVisible();
+  await expect(chatLimit).toHaveValue(String(before));
+
   await page.goto("/admin/audit");
   const log = page.getByRole("table");
-  for (const action of ["Создано задание (черновик)", "Правка задания", "Откат правки", "Задание снято с выдачи", "Задание возвращено в выдачу"]) {
+  for (const action of ["Настройка ИИ", "Создано задание (черновик)", "Правка задания", "Откат правки", "Задание снято с выдачи", "Задание возвращено в выдачу"]) {
     await expect(log.getByText(action).first()).toBeVisible();
   }
 });

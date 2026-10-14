@@ -23,6 +23,7 @@ const ACTION: Record<string, string> = {
   "staff.revoke": "Снята роль",
   "content.edit": "Правка задания",
   "content.create": "Создано задание (черновик)",
+  "ai.setting": "Настройка ИИ",
   "content.revert": "Откат правки",
   "content.reapply": "Правка возвращена поверх банка",
   "content.disable": "Задание снято с выдачи",
