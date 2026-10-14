@@ -453,18 +453,17 @@ test("фаза 4: подсказка после ошибки, прогноз н�
   await page.goto("/path");
   const forecast = page.getByRole("region", { name: "Прогноз ОГЭ" });
   await expect(forecast).toBeVisible();
-  // свёрнут в строку с главными цифрами; «Подробнее» раскрывает, выбор переживает перезагрузку
-  const toggle = forecast.getByRole("button", { name: /Прогноз ОГЭ/ });
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(toggle).toContainText("готовность");
-  await expect(forecast.getByLabel(/Задание 25:/)).toBeHidden();
-  await toggle.click();
   await expect(forecast.getByText("Готовность")).toBeVisible();
   await expect(forecast.getByLabel(/Задание 25:/)).toBeVisible();
+
+  // правую панель можно убрать вбок — рабочая зона во всю ширину; выбор переживает перезагрузку; вкладка возвращает
+  await page.getByRole("button", { name: "Скрыть панель «Панель пути»" }).click();
+  await expect(page.getByRole("region", { name: "Прогноз ОГЭ" })).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole("region", { name: "Прогноз ОГЭ" }).getByText("Готовность")).toBeVisible();
-  await page.getByRole("region", { name: "Прогноз ОГЭ" }).getByRole("button", { name: /Прогноз ОГЭ/ }).click();
-  await expect(page.getByRole("region", { name: "Прогноз ОГЭ" }).getByLabel(/Задание 25:/)).toBeHidden();
+  await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Прогноз ОГЭ" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Показать панель «Панель пути»" }).click();
+  await expect(page.getByRole("region", { name: "Прогноз ОГЭ" })).toBeVisible();
 
   await page.goto("/assistant");
   await page.getByLabel("Тема", { exact: true }).selectOption({ index: 1 });

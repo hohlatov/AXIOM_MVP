@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 
 type Forecast = {
@@ -20,58 +20,22 @@ type Forecast = {
 /**
  * Прогноз баллов ОГЭ и готовность (фаза 4, формулы Валентины, считает сервер: app/api/v1/forecast.py).
  * Прогноз показываем только при достаточной выборке — иначе честно пишем, сколько ещё решить.
- * По умолчанию свёрнут в одну строку с главными цифрами: на телефоне, планшете и ноутбуке полная карточка занимает
- * много места. Развернуть можно всегда; выбор ученика браузер запоминает.
  */
-const OPEN_KEY = "axiom_forecast_open";
-
-function savedOpen(): boolean {
-  try {
-    return localStorage.getItem(OPEN_KEY) === "1";
-  } catch {
-    return false;   // приватный режим или запрет хранилища — просто свёрнут
-  }
-}
 export function OgeForecastCard({ compact = false }: { compact?: boolean }) {
   const [data, setData] = useState<Forecast | null>(null);
-  const [open, setOpen] = useState(false);
-  const bodyId = useId();
 
   useEffect(() => {
-    setOpen(savedOpen());
     apiFetch<Forecast>("/api/v1/progress/oge-forecast").then(setData).catch(() => setData(null));
   }, []);
 
-  function toggle() {
-    setOpen((was) => {
-      try { localStorage.setItem(OPEN_KEY, was ? "0" : "1"); } catch { /* не запомним — не страшно */ }
-      return !was;
-    });
-  }
-
   if (!data) return null;
   const left = Math.max(0, data.min_sample - data.sample);
-  const pad = compact ? "p-4" : "p-5";
   return (
-    <section aria-label="Прогноз ОГЭ" className={`rounded-card border border-hairline bg-card ${compact ? "" : "mt-5"}`}>
-      <button type="button" onClick={toggle} aria-expanded={open} aria-controls={bodyId}
-              className={`focus-ring flex w-full items-center justify-between gap-3 rounded-card text-left ${open ? `${pad} pb-0` : pad}`}>
-        <span className="min-w-0 text-sm text-ink">
-          <span className="font-medium">Прогноз ОГЭ</span>
-          {!open && (
-            <span className="text-muted">
-              {" · "}{data.forecast === null ? "пока нет" : <><span className="font-mono text-ink">{data.forecast}</span> из {data.max_points}</>}
-              {" · "}готовность <span className="font-mono text-ink">{data.readiness}%</span>
-            </span>
-          )}
-        </span>
-        <span className="shrink-0 text-xs text-sigtext">{open ? "Свернуть ▴" : "Подробнее ▾"}</span>
-      </button>
-      {open && (
-      <div id={bodyId} className={`${pad} pt-3`}>
+    <section aria-label="Прогноз ОГЭ" className={`rounded-card border border-hairline bg-card ${compact ? "p-4" : "mt-5 p-5"}`}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="font-display text-3xl font-semibold text-ink">
+          <p className="text-xs text-muted">Прогноз ОГЭ</p>
+          <p className="mt-1 font-display text-3xl font-semibold text-ink">
             {data.forecast === null ? "—" : <><span className="font-mono">{data.forecast}</span> <span className="text-lg text-muted">из {data.max_points}</span></>}
           </p>
           <p className="mt-1 max-w-sm text-xs text-muted">
@@ -100,8 +64,6 @@ export function OgeForecastCard({ compact = false }: { compact?: boolean }) {
         Освоено — последний ответ верный и не меньше 70 % верных из пяти последних.{" "}
         <Link href="/oge" className="text-sigtext underline-offset-2 hover:underline">Решить вариант</Link>
       </p>
-      </div>
-      )}
     </section>
   );
 }
