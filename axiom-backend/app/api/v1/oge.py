@@ -11,9 +11,10 @@ import re
 import random
 import uuid
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -188,6 +189,46 @@ async def new_variant(user: User = Depends(get_current_user), db: AsyncSession =
 async def current_variant(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     session = await _active_variant(db, user)
     return await _variant_out(db, session) if session else None
+
+
+class VariantSummary(BaseModel):
+    id: uuid.UUID
+    finished_at: datetime | None
+    points: int
+    solved: list[int]
+
+
+class VariantHistoryOut(BaseModel):
+    variants: list[VariantSummary]          # завершённые, новые сверху (до 12)
+    delta: int | None                       # последний минус предыдущий
+    gained: list[int]                       # номера, решённые в последнем и не решённые в предыдущем
+    lost: list[int]
+    mock_due: bool                          # месяц без завершённого варианта — пора на пробник (growth-features R2)
+
+
+def _summary(s: LearningSession) -> VariantSummary:
+    answers = s.plan.get("answers", {})
+    part2 = s.plan.get("part2", {})
+    solved = sorted([int(n) for n, ok in answers.items() if ok] + [int(n) for n, sc in part2.items() if sc and sc >= 2])
+    return VariantSummary(id=s.id, finished_at=s.finished_at, solved=solved,
+                          points=sum(1 for ok in answers.values() if ok) + sum(sc for sc in part2.values() if sc))
+
+
+@router.get("/variants/history", response_model=VariantHistoryOut, dependencies=[Depends(require_oge)])
+async def variant_history(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """«Было → стало» по пробникам (growth-features R2): рост баллов и номеров между двумя последними вариантами."""
+    sessions = (await db.scalars(select(LearningSession).where(
+        LearningSession.user_id == user.id, LearningSession.mode == MODE, LearningSession.status == "completed")
+        .order_by(LearningSession.finished_at.desc()).limit(12))).all()
+    items = [_summary(s) for s in sessions]
+    last, prev = (items + [None, None])[:2]
+    now = datetime.now(timezone.utc)
+    return VariantHistoryOut(
+        variants=items, delta=last.points - prev.points if last and prev else None,
+        gained=sorted(set(last.solved) - set(prev.solved)) if last and prev else [],
+        lost=sorted(set(prev.solved) - set(last.solved)) if last and prev else [],
+        mock_due=not last or not last.finished_at or now - last.finished_at > timedelta(days=30),
+    )
 
 
 @router.post("/variants/{variant_id}/finish", response_model=OgeVariantOut,

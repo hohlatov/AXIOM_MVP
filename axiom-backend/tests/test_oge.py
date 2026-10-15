@@ -595,3 +595,27 @@ async def test_nul_characters_from_model_or_student_do_not_break_saving(client, 
     assert resp.status_code == 200 and resp.json()["verdict"] == "Верно"
     saved = (await client.get(f"/api/v1/oge/tasks/{t.id}/submission", headers=headers)).json()
     assert saved["work"]["steps"][0]["latex"] == "x=1" and saved["result"]["strengths"] == ["ход"]
+
+
+async def test_variant_history_shows_growth_between_mocks(client):
+    """«Было → стало» (growth-features R2): рост баллов и новые номера между двумя последними пробниками."""
+    headers = await login(client)
+    assert (await client.get("/api/v1/oge/variants/history", headers=headers)).json()["mock_due"] is True
+
+    async def solve(numbers_right):
+        v = (await client.post("/api/v1/oge/variants", headers=headers)).json()
+        async with db_session.AsyncSessionLocal() as db:
+            answers = {str(t.id): t.correct_answer for t in (await db.scalars(select(TrainerTask).where(
+                TrainerTask.id.in_([t["id"] for t in v["tasks"]])))).all()}
+        for t in v["tasks"]:
+            if t["number"] in numbers_right:
+                await client.post("/api/v1/oge/answer", headers=headers,
+                                  json={"task_id": t["id"], "answer": answers[t["id"]], "variant_id": v["id"]})
+        await client.post(f"/api/v1/oge/variants/{v['id']}/finish", headers=headers)
+
+    await solve({6, 7, 8})
+    await solve({6, 7, 9, 10})
+    history = (await client.get("/api/v1/oge/variants/history", headers=headers)).json()
+    assert [v["points"] for v in history["variants"]] == [4, 3]
+    assert history["delta"] == 1 and history["gained"] == [9, 10] and history["lost"] == [8]
+    assert history["mock_due"] is False

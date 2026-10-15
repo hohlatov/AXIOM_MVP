@@ -12,7 +12,7 @@ import { RailCard, WithRail } from "@/components/WithRail";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { useRequireAuth } from "@/lib/auth";
-import { STANDALONE_NUMBERS, isPart2, type OgeBlock, type OgeGrade, type OgeTask, type OgeVariant } from "@/lib/oge";
+import { STANDALONE_NUMBERS, isPart2, type OgeBlock, type OgeGrade, type OgeTask, type OgeVariant, type VariantHistory } from "@/lib/oge";
 
 type Mode = "variant" | "numbers";
 
@@ -75,6 +75,24 @@ export default function OgePage() {
 }
 
 // --- Вариант -----------------------------------------------------------------------------------------------------------
+
+/** «Было → стало» с прошлым пробником (growth-features R2) — под итогом завершённого варианта. */
+function Comparison({ variantId }: { variantId: string }) {
+  const [h, setH] = useState<VariantHistory | null>(null);
+  useEffect(() => { apiFetch<VariantHistory>("/api/v1/oge/variants/history").then(setH).catch(() => setH(null)); }, [variantId]);
+  if (!h || h.delta === null || h.variants[0]?.id !== variantId) return null;
+  const before = h.variants[0].points - h.delta;
+  return (
+    <div aria-label="Сравнение с прошлым пробником" className="mt-4 rounded-lg bg-paper px-4 py-3 text-sm text-ink">
+      <p>
+        Прошлый пробник — <span className="font-mono">{before}</span>, сейчас — <span className="font-mono">{h.variants[0].points}</span>
+        {h.delta > 0 ? <span className="ml-1 font-mono text-teal">(+{h.delta})</span> : h.delta < 0 ? <span className="ml-1 font-mono text-brick">({h.delta})</span> : " — так же"}.
+      </p>
+      {h.gained.length > 0 && <p className="mt-1">Стали твоими: <span className="font-mono">{h.gained.map((n) => `№${n}`).join(", ")}</span>.</p>}
+      {h.lost.length > 0 && <p className="mt-1 text-muted">Не сошлись в этот раз: <span className="font-mono">{h.lost.map((n) => `№${n}`).join(", ")}</span> — их стоит повторить.</p>}
+    </div>
+  );
+}
 
 function VariantMode() {
   const [variant, setVariant] = useState<OgeVariant | null>(null);
@@ -161,6 +179,7 @@ function VariantMode() {
         <p className="mt-1 text-sm text-muted">
           баллов · решено полностью {variant.solved.length} из {variant.total}. Баллы за часть 2 предварительные.
         </p>
+        <Comparison variantId={variant.id} />
         <Button className="mt-5" onClick={start} disabled={busy}>Новый вариант</Button>
       </section>
     );

@@ -99,3 +99,12 @@ export function taskTable(task: OgeTask): OgeTable | null {
 export const STANDALONE_NUMBERS = Array.from({ length: 20 }, (_, i) => i + 6);
 export const VARIANT_NUMBERS = Array.from({ length: 25 }, (_, i) => i + 1);
 export const isPart2 = (n: number) => n >= 20;
+
+/** «Было → стало» по пробникам (axiom-backend/app/api/v1/oge.py, variant_history; growth-features R2). */
+export type VariantHistory = {
+  variants: { id: string; finished_at: string | null; points: number; solved: number[] }[];
+  delta: number | null;
+  gained: number[];
+  lost: number[];
+  mock_due: boolean;
+};
