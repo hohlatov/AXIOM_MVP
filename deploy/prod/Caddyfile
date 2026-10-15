@@ -11,6 +11,8 @@
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
 		X-Robots-Tag "noindex, nofollow"
+		# HSTS: после первого захода браузер открывает сайт только по HTTPS (по HTTP браузеры заголовок игнорируют)
+		Strict-Transport-Security "max-age=31536000"
 		-Server
 	}
 
@@ -37,3 +39,6 @@
 		reverse_proxy frontend:3000
 	}
 }
+
+# www.домен → домен: файл пишет deploy.sh (по IP — пустой), чтобы адреса без www и с www не жили отдельно
+import sites.caddy

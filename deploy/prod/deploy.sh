@@ -114,6 +114,14 @@ done
 
 echo "== файлы конфигурации"
 "${SSH[@]}" "mkdir -p $REMOTE_DIR/backups"
+# Переадресация www.домен → домен (импортируется Caddyfile); по IP — только комментарий
+case "$PUBLIC_URL" in
+  https://*) printf 'www.%s {
+	redir https://%s{uri} permanent
+}
+' "$SITE_ADDRESS" "$SITE_ADDRESS" ;;
+  *) echo "# сайт по IP — переадресации www нет" ;;
+esac | "${SSH[@]}" "cat > $REMOTE_DIR/sites.caddy"
 for f in docker-compose.yml Caddyfile backup.sh selfcheck.sh restore-check.sh; do
   "${SSH[@]}" "cat > $REMOTE_DIR/$f" < "deploy/prod/$f"
 done

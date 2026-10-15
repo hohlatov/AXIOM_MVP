@@ -111,6 +111,7 @@ services:
       SITE_ADDRESS: ${SITE_ADDRESS:-:80}      # :80 — по IP без HTTPS; домен (axiom.example.ru) — HTTPS сам
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites.caddy:/etc/caddy/sites.caddy:ro   # переадресация www (пишет deploy.sh)
       - caddy_data:/data                       # сертификаты Let's Encrypt переживают перезапуск
     ports:
       - "80:80"
