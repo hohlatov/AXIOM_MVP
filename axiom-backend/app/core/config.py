@@ -1,3 +1,4 @@
+from datetime import date
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -79,6 +80,8 @@ class Settings(BaseSettings):
     # Обзор админки: каталог бэкапов и самопроверки (на сервере — ~/axiom/backups, подключён только для чтения)
     backups_dir: str = "/backups"
     app_version: str = ""   # тег выкладки (TAG из deploy.sh)
+    # План до экзамена (app/api/v1/plan.py): ориентир даты ОГЭ по математике; точную дату объявляет расписание
+    oge_exam_date: date = date(2027, 5, 27)
     ai_service_token: str = ""  # X-Service-Token; должен совпадать с AXIOM_SERVICE_TOKEN у axiom-ai
     ai_service_mock: bool = True  # true = не ходит по сети, отдаёт тестовые данные (см. app/core/ai_client.py)
 

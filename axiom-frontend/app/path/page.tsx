@@ -11,6 +11,7 @@ import { RhythmCard } from "@/components/RhythmCard";
 import { Skeleton } from "@/components/Skeleton";
 import { OgeForecastCard } from "@/components/OgeForecastCard";
 import { DailyCard } from "@/components/DailyCard";
+import { PlanCard } from "@/components/PlanCard";
 import { RemindersCard } from "@/components/RemindersCard";
 import { ParentCard } from "@/components/ParentCard";
 import { ClassCard } from "@/components/ClassCard";
@@ -134,6 +135,7 @@ export default function PathPage() {
           </section>
         )}
         <DailyCard />
+        <PlanCard />
         {showRhythm && rhythm && (
           <div className="mt-3 xl:hidden">
             <RhythmCard rhythm={rhythm} onChanged={load} />

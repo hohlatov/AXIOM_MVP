@@ -23,6 +23,14 @@ type Mode = "variant" | "numbers";
 export default function OgePage() {
   const { user, loading } = useRequireAuth();
   const [mode, setMode] = useState<Mode>("variant");
+  const [startNumber, setStartNumber] = useState<number | null>(null);
+  useEffect(() => {   // /oge?number=9 — сразу тренировка нужного номера (ссылки из плана недели)
+    const n = Number(new URLSearchParams(window.location.search).get("number"));
+    if (Number.isInteger(n) && n >= 1 && n <= 25) {
+      setStartNumber(n <= 5 ? BLOCK : n);
+      setMode("numbers");
+    }
+  }, []);
   if (loading || !user) return null;
   return (
     <Shell>
@@ -58,7 +66,7 @@ export default function OgePage() {
               </RailCard>
             </>
           }>
-            {mode === "variant" ? <VariantMode /> : <NumbersMode />}
+            {mode === "variant" ? <VariantMode /> : <NumbersMode initial={startNumber ?? 9} />}
           </WithRail>
         </div>
       </div>
@@ -229,8 +237,8 @@ function NumberGrid({ numbers, current, done, onPick, label }: {
 
 const BLOCK = 0; // «задания 1–5» — один пункт: они решаются блоком с общим условием
 
-function NumbersMode() {
-  const [number, setNumber] = useState<number>(9);
+function NumbersMode({ initial }: { initial: number }) {
+  const [number, setNumber] = useState<number>(initial);
   const [tasks, setTasks] = useState<OgeTask[] | null>(null);
   const [blocks, setBlocks] = useState<OgeBlock[] | null>(null);
   const [index, setIndex] = useState(0);
