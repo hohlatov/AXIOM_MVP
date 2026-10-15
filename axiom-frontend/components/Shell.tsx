@@ -62,6 +62,7 @@ export function Shell({ children }: { children: ReactNode }) {
               Выйти
             </button>
             <FeedbackButton />
+            <Link href="/help" className="focus-ring text-sm font-medium text-muted hover:text-ink">Помощь</Link>
             <ThemeToggle className="hidden md:grid ml-auto" />
           </div>
         </div>

@@ -189,6 +189,8 @@ export default function Home() {
           <Link href="/privacy" className="underline">Политика обработки персональных данных</Link>
           {" · "}
           <Link href="/consent" className="underline">Согласие на обработку данных</Link>
+          {" · "}
+          <Link href="/help" className="underline">Помощь</Link>
         </div>
       </footer>
     </div>
