@@ -1,2 +1,4 @@
 # Скрипты выполняются на Linux-сервере и в Git Bash: CRLF ломает shebang (14.10 — selfcheck.sh на сервере)
 *.sh text eol=lf
+# Файлы выкладки уходят на Linux-сервер как есть: CRLF ломает shebang и конфиги
+deploy/prod/** text eol=lf
