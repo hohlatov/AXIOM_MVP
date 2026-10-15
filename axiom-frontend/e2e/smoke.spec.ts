@@ -579,6 +579,16 @@ test("план недели: три номера ОГЭ, клик открыва
   await expect(page.getByRole("article", { name: `Задание ${number}` })).toBeVisible();
 });
 
+test("позови друга: своя ссылка, счётчики, ссылка /r/… ведёт вошедшего на путь", async ({ session: page }) => {
+  await page.goto("/path");
+  const card = page.getByRole("region", { name: "Позови друга" });
+  const link = (await card.getByText(/\/r\/[A-Z0-9]{8}$/).textContent())!.trim();
+  await expect(card.getByText(/Пришло друзей: 0/)).toBeVisible();
+  await expect(card.getByRole("link", { name: "Поделиться ВКонтакте" })).toHaveAttribute("href", /vk\.com\/share\.php/);
+  await page.goto(new URL(link).pathname);
+  await expect(page).toHaveURL(/\/path$/);
+});
+
 test("отчёт родителю: почта отправлена на подтверждение, без подтверждения — ждём", async ({ session: page }) => {
   await page.goto("/path");
   const card = page.getByRole("region", { name: "Отчёт родителю" });

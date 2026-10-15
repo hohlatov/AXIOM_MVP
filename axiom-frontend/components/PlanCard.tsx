@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
-import { QUIZ_KEY } from "@/lib/quiz";
+import { QUIZ_KEY, REF_KEY } from "@/lib/quiz";
 
 type Plan = {
   exam_date: string;
@@ -39,6 +39,16 @@ export function PlanCard() {
           if (r.claimed) track("quiz_claimed", { answers: r.claimed });
         } catch { /* тест устарел — ничего страшного */ }
         try { localStorage.removeItem(QUIZ_KEY); } catch { /* — */ }
+      }
+      // пришёл по ссылке друга (/r/<код>) — привязать приглашение (один раз, в первую неделю после регистрации)
+      let ref: string | null = null;
+      try { ref = localStorage.getItem(REF_KEY); } catch { /* — */ }
+      if (ref) {
+        try {
+          const r = await apiFetch<{ linked: boolean }>("/api/v1/referral/claim", { method: "POST", body: JSON.stringify({ code: ref }) });
+          if (r.linked) track("referral_linked", {});
+        } catch { /* неверный код — не страшно */ }
+        try { localStorage.removeItem(REF_KEY); } catch { /* — */ }
       }
       setPlan(await apiFetch<Plan>("/api/v1/progress/plan").catch(() => null));
     })();

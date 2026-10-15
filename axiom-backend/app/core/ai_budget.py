@@ -50,6 +50,29 @@ async def _incr(redis, key: str) -> int:
     return value
 
 
+BONUS_KEY = "ai-bonus:{user_id}:{kind}"
+
+
+async def bonus(kind: str, user_id: uuid.UUID | str) -> int:
+    """Временная добавка к дневному лимиту ученика (награда «Позови друга», app/referral_rewards.py)."""
+    try:
+        return int(await get_redis().get(BONUS_KEY.format(user_id=user_id, kind=kind)) or 0)
+    except Exception:
+        return 0
+
+
+async def grant_bonus(user_id: uuid.UUID | str, amounts: dict[str, int], days: int = 7) -> None:
+    redis = get_redis()
+    for kind, n in amounts.items():
+        key = BONUS_KEY.format(user_id=user_id, kind=kind)
+        await redis.incrby(key, n)
+        await redis.expire(key, days * 24 * 3600)   # новая награда продлевает неделю
+
+
+async def limit_for(kind: str, user_id: uuid.UUID | str) -> int:
+    return user_limit(kind) + await bonus(kind, user_id)
+
+
 async def take(kind: str, user_id: uuid.UUID | str) -> tuple[str | None, int]:
     """Берёт билет на один вызов модели. Возвращает (отказ, использовано учеником сегодня):
     отказ None — можно звать модель; "user" — ученик исчерпал дневной лимит; "global" — исчерпан общий;
@@ -58,7 +81,7 @@ async def take(kind: str, user_id: uuid.UUID | str) -> tuple[str | None, int]:
     redis = get_redis()
     try:
         used = await _incr(redis, user_key)
-        if used > user_limit(kind):
+        if used > await limit_for(kind, user_id):
             await redis.decr(user_key)
             return "user", used - 1
         if await _incr(redis, all_key) > settings.ai_daily_limit_global:

@@ -415,7 +415,7 @@ async def grade(payload: OgeGradeIn, user: User = Depends(get_current_user), db:
             used -= 1
     out = _grade_out(result, task)
     if paid and denied != "unavailable":
-        out.ai_checks_left = max(0, ai_budget.user_limit("oge_grade") - used)
+        out.ai_checks_left = max(0, await ai_budget.limit_for("oge_grade", user.id) - used)
 
     db.add(OgeSubmission(user_id=user.id, task_id=task.id, session_id=session.id if session else None, work=work,
                          result=out.model_dump(mode="json", exclude={"ai_checks_left"}), score=out.score, max_score=out.max_score, ai_used=out.ai_used))

@@ -14,6 +14,7 @@ import { DailyCard } from "@/components/DailyCard";
 import { PlanCard } from "@/components/PlanCard";
 import { RemindersCard } from "@/components/RemindersCard";
 import { ParentCard } from "@/components/ParentCard";
+import { InviteCard } from "@/components/InviteCard";
 import { ClassCard } from "@/components/ClassCard";
 import { RailCard, WithRail } from "@/components/WithRail";
 import { XpBar } from "@/components/progress";
@@ -84,6 +85,7 @@ export default function PathPage() {
       <ClassCard />
       <RemindersCard />
       <ParentCard />
+      <InviteCard />
       <RailCard title="Быстро">
         <ul className="space-y-1 text-sm">
           <li>

@@ -1,7 +1,7 @@
 import uuid
 from datetime import date, datetime
 
-from sqlalchemy import Boolean, Date, DateTime, Integer, String, func
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -26,6 +26,10 @@ class User(Base):
     parent_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
     parent_confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     parent_report_last_sent: Mapped[date | None] = mapped_column(Date, nullable=True)
+    # «Позови друга» (growth-features A4): свой код ссылки, кто пригласил, когда выдана награда за друга
+    ref_code: Mapped[str | None] = mapped_column(String(12), unique=True, index=True, nullable=True)
+    referred_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    referral_rewarded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # IANA-пояс ученика: граница «дня» для дневного лимита XP и недели ритма.
     # В РФ 11 часовых поясов — считать всех по Москве нельзя.
     timezone: Mapped[str] = mapped_column(String(64), default="Europe/Moscow", server_default="Europe/Moscow")

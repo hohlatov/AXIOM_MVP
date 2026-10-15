@@ -118,6 +118,11 @@ async def loop() -> None:
             await run_teacher_reports()
         except Exception:
             logger.exception("сводки учителям упали — повтор через минуту")
+        try:
+            from app.referral_rewards import run_referral_rewards   # награды «Позови друга»
+            await run_referral_rewards()
+        except Exception:
+            logger.exception("награды за друзей упали — повтор через минуту")
         await asyncio.sleep(60)
 
 
