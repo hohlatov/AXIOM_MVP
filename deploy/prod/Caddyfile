@@ -40,5 +40,16 @@
 	}
 }
 
+# Служебный адрес для проверок на самом сервере (deploy.sh, selfcheck.sh): при сайте на домене запрос к localhost
+# не совпал бы ни с одним сайтом. Отдаёт только /health.
+http://localhost, http://127.0.0.1 {
+	handle /health {
+		reverse_proxy backend:8000
+	}
+	handle {
+		respond 404
+	}
+}
+
 # www.домен → домен: файл пишет deploy.sh (по IP — пустой), чтобы адреса без www и с www не жили отдельно
 import sites.caddy
