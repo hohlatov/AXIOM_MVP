@@ -35,7 +35,7 @@
 Из корня репозитория (Git Bash):
 
 ```
-deploy/prod/deploy.sh sal1ver@176.123.160.47 http://176.123.160.47
+deploy/prod/deploy.sh sal1ver@176.123.160.47 https://goaxiom.ru
 ```
 
 Скрипт:
@@ -69,9 +69,15 @@ OpenAI отвечает 403 `unsupported_country_region_territory` на запр
 
 ## Домен и HTTPS
 
-1. Купить домен (`.ru` ≈ 200–900 ₽/год), A-запись → 176.123.160.47.
-2. `deploy/prod/deploy.sh sal1ver@176.123.160.47 https://ДОМЕН` — Caddy сам получит сертификат Let's Encrypt,
-   включит HTTPS и редирект; cookie станут Secure автоматически (по схеме адреса).
+Сайт: **https://goaxiom.ru** (домен куплен 15.10.2026 на reg.ru, DNS — ns1/ns2.reg.ru; A-записи `@` и `www` →
+176.123.160.47; в группе безопасности Cloud.ru открыты 80 и 443).
+
+- `deploy/prod/deploy.sh sal1ver@176.123.160.47 https://goaxiom.ru` — Caddy сам получает и продлевает сертификаты
+  Let's Encrypt, переадресует http → https и `www.goaxiom.ru` → `goaxiom.ru` (файл `sites.caddy` пишет deploy.sh);
+  cookie — Secure автоматически (по схеме адреса), заголовок HSTS — на год.
+- Проверки на самом сервере (`deploy.sh`, `selfcheck.sh`) ходят на `http://localhost/health` — для них в Caddyfile
+  отдельный служебный адрес, отдающий только `/health`.
+- По IP сайт больше не открывается (Caddy обслуживает только домен).
 
 ## Бэкапы
 
@@ -101,8 +107,7 @@ scp -i ~/.ssh/axiom_deploy sal1ver@176.123.160.47:axiom/backups/axiom-$(date +%F
 - **Обзор админки** (`/admin`) показывает последний бэкап и самопроверку: `selfcheck.sh` пишет `backups/selfcheck.json`, каталог `backups` подключён к backend только для чтения (`BACKUPS_DIR`).
 - **Сводка сообщений** — раз в день в 09:00 МСК воркер напоминаний пишет владельцу и команде, если есть новые сообщения учеников (`app/digest.py`; получатели — `ADMIN_EMAILS` и роли «Владелец»/«Команда»).
 - **Внешний сторож** — если недоступен весь сервер, самопроверка не сработает. Бесплатный UptimeRobot:
-  монитор HTTP `http://176.123.160.47/health` раз в 5 мин, оповещение на axiom-mvp@mail.ru (после домена —
-  `https://домен/health`).
+  монитор HTTP `https://goaxiom.ru/health` раз в 5 мин, оповещение на axiom-mvp@mail.ru.
 
 ## Нагрузка
 
