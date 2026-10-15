@@ -531,10 +531,15 @@ test("кабинет учителя: класс, вступление учени
   await teacher.getByRole("button", { name: "Создать" }).click();
   const code = (await teacher.getByLabel("Код класса").textContent())!.trim();
   expect(code).toHaveLength(8);
+  // приглашение ссылкой: QR и ссылка /join?code=… — ученику не нужно вводить код
+  await expect(teacher.getByRole("img", { name: "QR-код приглашения в класс" })).toBeVisible();
+  await expect(teacher.getByText(`/join?code=${code}`)).toBeVisible();
 
-  await page.goto("/path");
+  await page.goto(`/join?code=${code}`);
+  await expect(page).toHaveURL(/\/path$/);                          // вошедший ученик — сразу на путь
   const card = page.getByRole("region", { name: "Класс" });
-  await card.getByLabel("Код класса").fill(code);
+  await expect(card.getByText("Тебя пригласили в класс")).toBeVisible();
+  await expect(card.getByLabel("Код класса")).toHaveValue(code);
   await card.getByLabel("Имя для учителя").fill("Ученик E2E");
   await card.getByRole("button", { name: "Вступить" }).click();
   await expect(card.getByText("9Б e2e")).toBeVisible();
@@ -547,6 +552,20 @@ test("кабинет учителя: класс, вступление учени
 });
 
 // --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------
+
+test("отчёт родителю: почта отправлена на подтверждение, без подтверждения — ждём", async ({ session: page }) => {
+  await page.goto("/path");
+  const card = page.getByRole("region", { name: "Отчёт родителю" });
+  await card.getByLabel("Почта родителя").fill(`parent_${stamp}@example.com`);
+  await card.getByRole("button", { name: "Отправить приглашение" }).click();
+  await expect(card.getByText("Ждём, когда родитель подтвердит почту")).toBeVisible();
+  await card.getByRole("button", { name: "Убрать" }).click();
+  await expect(card.getByLabel("Почта родителя")).toBeVisible();
+
+  await page.goto("/parent/confirm?token=" + "x".repeat(40));   // страница открыта без входа; неверный код — отказ
+  await page.getByRole("button", { name: "Подтвердить и получать отчёты" }).click();
+  await expect(page.getByText("Ссылка недействительна или устарела")).toBeVisible();
+});
 
 test("админка закрыта для ученика: нет ссылки, разделы отвечают «не найдена»", async ({ session: page }) => {
   await page.goto("/path");

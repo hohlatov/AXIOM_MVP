@@ -108,6 +108,16 @@ async def loop() -> None:
             await run_digest()
         except Exception:
             logger.exception("сводка сообщений упала — повтор через минуту")
+        try:
+            from app.parent_report import run_parent_reports   # отчёт родителям — по воскресеньям
+            await run_parent_reports()
+        except Exception:
+            logger.exception("отчёты родителям упали — повтор через минуту")
+        try:
+            from app.teacher_report import run_teacher_reports   # сводка учителям — по понедельникам
+            await run_teacher_reports()
+        except Exception:
+            logger.exception("сводки учителям упали — повтор через минуту")
         await asyncio.sleep(60)
 
 

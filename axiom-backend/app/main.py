@@ -31,6 +31,7 @@ from app.api.v1.content import router as content_router
 from app.api.v1.users_admin import router as users_admin_router
 from app.api.v1.overview import router as overview_router
 from app.api.v1.ai_admin import router as ai_admin_router
+from app.api.v1.parent import router as parent_router
 from app.api.v1.staff import invite_router as staff_invite_router
 from app.api.v1.staff import router as staff_router
 from app.api.v1.metrics import router as metrics_router
@@ -92,6 +93,7 @@ app.include_router(content_router, prefix="/api/v1")
 app.include_router(users_admin_router, prefix="/api/v1")
 app.include_router(overview_router, prefix="/api/v1")
 app.include_router(ai_admin_router, prefix="/api/v1")
+app.include_router(parent_router, prefix="/api/v1")
 app.include_router(staff_router, prefix="/api/v1")
 app.include_router(staff_invite_router, prefix="/api/v1")
 

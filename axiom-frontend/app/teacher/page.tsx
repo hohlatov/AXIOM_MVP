@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { Skeleton } from "@/components/Skeleton";
 import { Button } from "@/components/ui";
+import { ClassInvite } from "@/components/ClassInvite";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { useRequireAuth } from "@/lib/auth";
@@ -115,6 +116,7 @@ function ClassView({ id, onChanged }: { id: string; onChanged: () => void }) {
         <Button variant="secondary" onClick={() => navigator.clipboard?.writeText(c.code)}>Копировать</Button>
         <Button variant="secondary" onClick={() => call(`/api/v1/classes/${c.id}/code`, "POST")}>Новый код</Button>
       </div>
+      <ClassInvite code={c.code} className={c.name} />
 
       {c.students.length === 0 ? (
         <p className="rounded-card border border-dashed border-hairline px-6 py-8 text-center text-sm text-muted">

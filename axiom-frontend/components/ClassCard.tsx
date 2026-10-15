@@ -12,6 +12,20 @@ import type { MyClasses } from "@/lib/classes";
  * Класс на «Пути» у ученика: вступить по коду учителя (это согласие показывать ему сводку), задания от учителя,
  * выйти из класса. И вход в кабинет учителя для тех, кто ведёт свои классы.
  */
+export const PENDING_JOIN_KEY = "axiom_join_code";
+
+function readPendingCode(): string | null {
+  try {
+    return localStorage.getItem(PENDING_JOIN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function clearPendingCode() {
+  try { localStorage.removeItem(PENDING_JOIN_KEY); } catch { /* приватный режим — нечего чистить */ }
+}
+
 export function ClassCard() {
   const [mine, setMine] = useState<MyClasses | null>(null);
   const [code, setCode] = useState("");
@@ -19,17 +33,25 @@ export function ClassCard() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const [invited, setInvited] = useState(false);
+
   const load = useCallback(() => {
     apiFetch<MyClasses>("/api/v1/classes").then(setMine).catch(() => setMine(null));
   }, []);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {   // пришёл по ссылке-приглашению учителя (/join) — код уже известен
+    const pending = readPendingCode();
+    if (pending) { setCode(pending); setInvited(true); }
+  }, []);
 
   async function join() {
     setBusy(true);
     setError(null);
     try {
       await apiFetch("/api/v1/classes/join", { method: "POST", body: JSON.stringify({ code, display_name: name }) });
-      track("class_joined", {});
+      track("class_joined", { via_link: invited });
+      clearPendingCode();
+      setInvited(false);
       setCode("");
       setName("");
       load();
@@ -74,7 +96,14 @@ export function ClassCard() {
         </ul>
       )}
       <form className="mt-3 space-y-2" onSubmit={(e) => { e.preventDefault(); void join(); }}>
-        <p className="text-xs text-muted">Учитель дал код? Вступи — он увидит только сводку по номерам ОГЭ, без твоей почты и ответов.</p>
+        {invited ? (
+          <p className="rounded-md bg-indigo-soft px-2 py-1.5 text-xs text-sigtext">
+            Тебя пригласили в класс — напиши, как тебя показать учителю, и нажми «Вступить». Учитель увидит только сводку
+            по номерам ОГЭ, без твоей почты и ответов.
+          </p>
+        ) : (
+          <p className="text-xs text-muted">Учитель дал код? Вступи — он увидит только сводку по номерам ОГЭ, без твоей почты и ответов.</p>
+        )}
         <div className="flex gap-2">
           <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={12} placeholder="Код класса"
             aria-label="Код класса" className="focus-ring w-28 rounded-lg border border-hairline bg-card px-2 py-1.5 font-mono text-sm uppercase text-ink" />

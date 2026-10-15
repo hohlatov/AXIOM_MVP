@@ -144,11 +144,33 @@ export default function Home() {
             </ol>
           </section>
 
+          <section aria-labelledby="who-h" className="mt-10">
+            <h2 id="who-h" className="font-display font-semibold tracking-tight text-xl text-ink">Родителям и учителям</h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-card border border-hairline bg-card p-5">
+                <p className="text-sm font-semibold text-ink">Родителям — отчёт раз в неделю</p>
+                <p className="mt-1.5 text-sm text-muted leading-relaxed">
+                  Ребёнок указывает вашу почту, вы подтверждаете — и по воскресеньям получаете короткое письмо: сколько
+                  занимался, что освоил, прогноз ОГЭ и на что обратить внимание. Только учебные числа: ответы и переписку
+                  ребёнка мы не пересылаем. Данные хранятся в России.
+                </p>
+              </div>
+              <div className="rounded-card border border-hairline bg-card p-5">
+                <p className="text-sm font-semibold text-ink">Учителям и репетиторам — бесплатный кабинет</p>
+                <p className="mt-1.5 text-sm text-muted leading-relaxed">
+                  Создайте класс (или группу из одного-трёх учеников), раздайте ссылку или QR — ученики подключатся сами.
+                  Тепловая карта по 25 номерам ОГЭ, задания на дом со сроком и сводка на почту по понедельникам.
+                  Кабинет откроется после регистрации — раздел «Путь» → «Класс».
+                </p>
+              </div>
+            </div>
+          </section>
+
           <section className="mt-8">
             <Notice>
-              Честно о статусе: ИИ-ассистент пока работает в упрощённом режиме — мы его
-              дорабатываем. Путь, занятия, карта навыков и разбор ошибок работают по-настоящему
-              и обновляются от твоих реальных ответов.
+              Честно о статусе: AXIOM в пилоте. Путь, занятия, карта навыков и разбор ошибок работают от твоих реальных
+              ответов. ИИ-ассистент и предварительная проверка решений части 2 работают на модели GigaChat — это
+              подсказка, а не оценка экзамена: модель может ошибаться.
             </Notice>
           </section>
         </div>

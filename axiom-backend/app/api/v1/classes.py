@@ -188,7 +188,11 @@ async def leave(class_id: uuid.UUID, user: User = Depends(get_current_user), db:
 
 @router.get("/{class_id}", response_model=ClassDetail)
 async def class_detail(class_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
-    c = await _owned(db, user, class_id)
+    return await build_detail(db, await _owned(db, user, class_id))
+
+
+async def build_detail(db: AsyncSession, c: Classroom) -> ClassDetail:
+    """Сводка класса — для кабинета учителя и его еженедельного письма (app/teacher_report.py)."""
     members = (await db.execute(select(ClassMember, User).join(User, User.id == ClassMember.user_id)
                                 .where(ClassMember.class_id == c.id).order_by(ClassMember.display_name))).all()
     assignments = (await db.scalars(select(ClassAssignment).where(ClassAssignment.class_id == c.id)

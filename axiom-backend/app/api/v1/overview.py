@@ -39,8 +39,10 @@ async def _students(db: AsyncSession, now: datetime) -> dict:
     ids = {uid for uid, _ in users}
     active = set((await db.scalars(select(TaskAttempt.user_id).where(
         TaskAttempt.created_at >= now - timedelta(days=7)).distinct())).all()) & ids
+    parents = set((await db.scalars(select(User.id).where(User.parent_confirmed_at.is_not(None)))).all()) & ids
     return {"total": len(users), "new_24h": sum(1 for _, c in users if c >= now - timedelta(days=1)),
-            "new_7d": sum(1 for _, c in users if c >= now - timedelta(days=7)), "active_7d": len(active)}
+            "new_7d": sum(1 for _, c in users if c >= now - timedelta(days=7)), "active_7d": len(active),
+            "parents_confirmed": len(parents)}
 
 
 async def _feedback(db: AsyncSession) -> dict:

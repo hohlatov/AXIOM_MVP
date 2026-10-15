@@ -22,6 +22,10 @@ class User(Base):
     consent_version: Mapped[str | None] = mapped_column(String(16), nullable=True)
     # вход заблокирован владельцем (админка §6.5); данные не удаляются
     blocked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Отчёт родителю раз в неделю (growth-features A2): почта родителя, его подтверждение, последняя отправка
+    parent_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    parent_confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    parent_report_last_sent: Mapped[date | None] = mapped_column(Date, nullable=True)
     # IANA-пояс ученика: граница «дня» для дневного лимита XP и недели ритма.
     # В РФ 11 часовых поясов — считать всех по Москве нельзя.
     timezone: Mapped[str] = mapped_column(String(64), default="Europe/Moscow", server_default="Europe/Moscow")

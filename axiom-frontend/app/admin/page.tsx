@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/Skeleton";
 import { apiFetch } from "@/lib/api";
 
 type Overview = {
-  students?: { total: number; new_24h: number; new_7d: number; active_7d: number };
+  students?: { total: number; new_24h: number; new_7d: number; active_7d: number; parents_confirmed: number };
   feedback_new?: { tasks: number; ai: number; general: number };
   ai_today?: { all: number; limit: number } & Record<string, number>;
   system?: {
@@ -49,6 +49,7 @@ function OverviewBody() {
             <Row label="Всего" value={data.students.total} />
             <Row label="Новых за сутки / неделю" value={`${data.students.new_24h} / ${data.students.new_7d}`} />
             <Row label="Занимались за неделю" value={data.students.active_7d} />
+            <Row label="Родитель получает отчёт" value={data.students.parents_confirmed} />
           </Card>
         )}
         {fb && (

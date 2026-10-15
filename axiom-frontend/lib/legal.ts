@@ -11,5 +11,5 @@ export const OPERATOR = {
   email: "axiom-mvp@mail.ru",
 };
 
-export const CONSENT_VERSION = "2026-10-14";
-export const LEGAL_UPDATED = "14 октября 2026 г.";
+export const CONSENT_VERSION = "2026-10-15";
+export const LEGAL_UPDATED = "15 октября 2026 г.";

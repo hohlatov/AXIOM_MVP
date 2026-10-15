@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/Skeleton";
 import { OgeForecastCard } from "@/components/OgeForecastCard";
 import { DailyCard } from "@/components/DailyCard";
 import { RemindersCard } from "@/components/RemindersCard";
+import { ParentCard } from "@/components/ParentCard";
 import { ClassCard } from "@/components/ClassCard";
 import { RailCard, WithRail } from "@/components/WithRail";
 import { XpBar } from "@/components/progress";
@@ -81,6 +82,7 @@ export default function PathPage() {
       )}
       <ClassCard />
       <RemindersCard />
+      <ParentCard />
       <RailCard title="Быстро">
         <ul className="space-y-1 text-sm">
           <li>
