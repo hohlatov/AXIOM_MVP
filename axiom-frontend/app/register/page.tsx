@@ -15,6 +15,8 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [grade, setGrade] = useState("9");
   const [consent, setConsent] = useState(false);
+  const [asParent, setAsParent] = useState(false);   // «Я родитель — регистрирую ребёнка» (growth-features A7)
+  const [parentEmail, setParentEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -25,13 +27,17 @@ export default function RegisterPage() {
       setError("Email обязателен, пароль — от 8 символов");
       return;
     }
+    if (asParent && !parentEmail.trim()) {
+      setError("Укажите свою почту — на неё придёт еженедельный отчёт");
+      return;
+    }
     if (!consent) {
       setError("Нужно согласие родителя/законного представителя, чтобы продолжить");
       return;
     }
     setSubmitting(true);
     try {
-      await register(email, password, grade ? Number(grade) : null, consent);
+      await register(email, password, grade ? Number(grade) : null, consent, asParent ? parentEmail.trim() : undefined);
       router.replace("/goal");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Не удалось зарегистрироваться");
@@ -52,8 +58,18 @@ export default function RegisterPage() {
           onSubmit={handleSubmit}
           className="bg-card border border-hairline rounded-card p-6 space-y-4"
         >
+          <label className="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
+            <input type="checkbox" checked={asParent} onChange={(e) => setAsParent(e.target.checked)} className="focus-ring" />
+            Я родитель — регистрирую ребёнка
+          </label>
+          {asParent && (
+            <p className="text-xs text-muted leading-relaxed">
+              Укажите почту ребёнка — это его логин — и придумайте пароль: ребёнок будет входить с ними. На вашу почту придёт
+              письмо с подтверждением, и по воскресеньям — отчёт о подготовке.
+            </p>
+          )}
           <TextField
-            label="Email"
+            label={asParent ? "Почта ребёнка (логин)" : "Email"}
             type="email"
             autoComplete="email"
             placeholder="you@example.com"
@@ -61,13 +77,22 @@ export default function RegisterPage() {
             onChange={(e) => setEmail(e.target.value)}
           />
           <TextField
-            label="Пароль"
+            label={asParent ? "Пароль для ребёнка" : "Пароль"}
             type="password"
             autoComplete="new-password"
             placeholder="Минимум 8 символов"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+          {asParent && (
+            <TextField
+              label="Ваша почта — для еженедельного отчёта"
+              type="email"
+              autoComplete="off"
+              value={parentEmail}
+              onChange={(e) => setParentEmail(e.target.value)}
+            />
+          )}
           <label className="block">
             <span className="block text-sm font-medium text-ink mb-1.5">Класс</span>
             <select

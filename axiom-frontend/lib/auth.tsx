@@ -18,7 +18,7 @@ type AuthContextValue = {
   user: User | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string, grade: number | null, parentalConsent: boolean) => Promise<void>;
+  register: (email: string, password: string, grade: number | null, parentalConsent: boolean, parentEmail?: string) => Promise<void>;
   logout: () => Promise<void>;
   /** Удалить аккаунт и все данные. Ошибки (неверный пароль, лимит) пробрасываются в форму.
    * Пользователя в контексте не обнуляет: страница сама уходит полной перезагрузкой, иначе защита страницы
@@ -64,11 +64,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  async function register(email: string, password: string, grade: number | null, parentalConsent: boolean) {
+  async function register(email: string, password: string, grade: number | null, parentalConsent: boolean, parentEmail?: string) {
     try {
       await apiFetch("/api/v1/auth/register", {
         method: "POST",
-        body: JSON.stringify({ email, password, grade, parental_consent: parentalConsent }),
+        body: JSON.stringify({ email, password, grade, parental_consent: parentalConsent, parent_email: parentEmail || undefined }),
       });
     } catch (err) {
       track("signup_failed", {
@@ -77,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
       throw err;
     }
-    track("signup", { grade, parental_consent: parentalConsent, method: "email", ...getUtm() });
+    track("signup", { grade, parental_consent: parentalConsent, method: "email", by_parent: !!parentEmail, ...getUtm() });
     await login(email, password);
   }
 

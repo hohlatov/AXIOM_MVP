@@ -75,6 +75,10 @@ async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
     existing = await db.scalar(select(User).where(User.email == payload.email))
     if existing:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email уже зарегистрирован")
+    parent_email = payload.parent_email.lower() if payload.parent_email else None
+    if parent_email and parent_email == payload.email.lower():
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                            detail="Почта родителя должна отличаться от почты ребёнка (логина)")
 
     user = User(
         email=payload.email,
@@ -83,6 +87,7 @@ async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
         parental_consent_given=True,
         parental_consent_at=datetime.now(timezone.utc),
         consent_version=CONSENT_VERSION,
+        parent_email=parent_email,
     )
     db.add(user)
     try:
@@ -92,6 +97,10 @@ async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
         await db.rollback()
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email уже зарегистрирован")
     await db.refresh(user)
+    if parent_email:
+        # родитель регистрировал сам, но почту всё равно подтверждает по ссылке — опечатка не уведёт отчёты чужому
+        from app.parent_report import send_confirmation
+        await send_confirmation(user, parent_email)
     return user
 
 

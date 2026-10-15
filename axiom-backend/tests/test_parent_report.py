@@ -90,3 +90,19 @@ async def test_report_without_activity_suggests_starting(client, monkeypatch):
     await client.post("/api/v1/parent/confirm", json={"token": token_from(sent[-1][2])})
     assert await parent_report.run_parent_reports(SUNDAY_EVENING) == 1
     assert "занятий не было" in sent[-1][1] and "Пятиминутк" in sent[-1][2]
+
+
+async def test_parent_registers_child_and_confirms_report(client, monkeypatch):
+    """«Я родитель» (growth-features A7): регистрация ребёнка родителем — почта родителя ждёт подтверждения."""
+    sent = capture(monkeypatch)
+    same = await client.post("/api/v1/auth/register", json={"email": "kid@school.ru", "password": PASSWORD, "grade": 9,
+                                                          "parental_consent": True, "parent_email": "KID@school.ru"})
+    assert same.status_code == 422
+    resp = await client.post("/api/v1/auth/register", json={"email": "kid@school.ru", "password": PASSWORD, "grade": 9,
+                                                          "parental_consent": True, "parent_email": "Mama@Mail.ru"})
+    assert resp.status_code == 201
+    assert sent[-1][0] == "mama@mail.ru" and "/parent/confirm?token=" in sent[-1][2]
+    kid = await login(client, "kid@school.ru")
+    assert (await client.get("/api/v1/parent", headers=kid)).json() == {"email": "mama@mail.ru", "confirmed": False}
+    assert (await client.post("/api/v1/parent/confirm", json={"token": token_from(sent[-1][2])})).status_code == 200
+    assert (await client.get("/api/v1/parent", headers=kid)).json()["confirmed"] is True

@@ -94,11 +94,23 @@ test("прогноз ОГЭ без регистрации: с главной —
   await expect(result.getByRole("link", { name: "Сохранить результат и получить план" })).toBeVisible();
 });
 
+test("я родитель: форма регистрации ребёнка с почтой для отчёта", async ({ page }) => {
+  await page.goto("/register");
+  await page.getByRole("checkbox", { name: "Я родитель — регистрирую ребёнка" }).check();
+  await expect(page.getByLabel("Почта ребёнка (логин)")).toBeVisible();
+  await expect(page.getByLabel("Пароль для ребёнка")).toBeVisible();
+  await page.getByLabel("Почта ребёнка (логин)").fill(`e2e_kid_${stamp}@example.com`);
+  await page.getByLabel("Пароль для ребёнка").fill(PASSWORD);
+  await page.getByRole("checkbox", { name: /согласие на обработку/ }).check();
+  await page.getByRole("button", { name: "Создать аккаунт" }).click();
+  await expect(page.getByText("Укажите свою почту — на неё придёт еженедельный отчёт")).toBeVisible();   // без почты родителя — нет
+});
+
 test("регистрация → цель → путь математики", async ({ page }) => {
   await page.goto("/register");
   await page.getByLabel("Email").fill(EMAIL);
   await page.getByLabel("Пароль").fill(PASSWORD);
-  await page.getByRole("checkbox").check();
+  await page.getByRole("checkbox", { name: /согласие на обработку/ }).check();
   await page.getByRole("button", { name: "Создать аккаунт" }).click();
 
   await expect(page).toHaveURL(/\/goal$/);
@@ -483,7 +495,8 @@ test("фаза 4: подсказка после ошибки, прогноз н�
   await page.getByLabel("Тема", { exact: true }).selectOption({ index: 1 });
   await page.getByLabel("Подтема").selectOption({ index: 1 });
   await page.getByRole("button", { name: "Покажи алгоритм решения по шагам" }).click();
-  await expect(page.getByRole("log", { name: "Диалог с ассистентом" }).getByText("ассистент", { exact: true })).toBeVisible();
+  await expect(page.getByRole("log", { name: "Диалог с ассистентом" }).getByText("ассистент", { exact: true }))
+    .toBeVisible({ timeout: 30_000 });   // ответ настоящей модели — до 30 с
 });
 
 test("решаем вместе: пошаговый разбор задания открывается и отвечает на шаг", async ({ session: page }) => {
@@ -493,10 +506,10 @@ test("решаем вместе: пошаговый разбор задания 
   const task = page.getByRole("article", { name: "Задание 9" });
   await task.getByRole("button", { name: "Решаем вместе" }).click();
   const together = task.getByRole("region", { name: "Решаем вместе" });
-  await expect(together.locator("li").first()).toBeVisible();            // первая реплика репетитора
+  await expect(together.locator("li").first()).toBeVisible({ timeout: 30_000 });   // первая реплика (модель — до 30 с)
   await together.getByLabel("Твой шаг").fill("не знаю, с чего начать");
   await together.getByRole("button", { name: "Дальше" }).click();
-  await expect(together.locator("li")).toHaveCount(3);                    // вопрос, шаг ученика, следующая реплика
+  await expect(together.locator("li")).toHaveCount(3, { timeout: 30_000 });   // вопрос, шаг ученика, следующая реплика
 });
 
 test("пятиминутка: с пути — пять заданий по одному, итог и серия", async ({ session: page }) => {
@@ -569,6 +582,7 @@ test("кабинет учителя: класс, вступление учени
 
 test("план недели: три номера ОГЭ, клик открывает тренировку этого номера", async ({ session: page }) => {
   await page.goto("/path");
+  await expect(page.getByRole("link", { name: "Пробник месяца" })).toBeVisible();   // R2: напоминание или «было → стало»
   const plan = page.getByRole("region", { name: "План на неделю" });
   await expect(plan.getByText(/до ОГЭ \d+ дн\./)).toBeVisible();
   const first = plan.getByRole("link").filter({ hasText: /№\d+/ }).first();
@@ -625,7 +639,7 @@ test("админка владельца: найти задание, исправ
     await page.goto("/register");
     await page.getByLabel("Email").fill(OWNER);
     await page.getByLabel("Пароль").fill(PASSWORD);
-    await page.getByRole("checkbox").check();
+    await page.getByRole("checkbox", { name: /согласие на обработку/ }).check();
     await page.getByRole("button", { name: "Создать аккаунт" }).click();
     await expect(page).toHaveURL(/\/goal$/);
   }

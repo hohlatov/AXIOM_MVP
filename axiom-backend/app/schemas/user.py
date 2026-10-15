@@ -7,6 +7,8 @@ class UserRegister(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8)
     grade: int | None = None
+    # Регистрирует родитель («Я родитель», growth-features A7): его почта — для еженедельного отчёта, с подтверждением
+    parent_email: EmailStr | None = None
     parental_consent: bool = Field(
         description="Согласие родителя/законного представителя на обработку персональных данных "
                     "несовершеннолетнего (152-ФЗ). Обязательно — должно быть true."
