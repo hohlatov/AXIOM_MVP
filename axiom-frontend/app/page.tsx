@@ -94,8 +94,14 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <Link
-                  href="/register"
+                  href="/quiz"
                   className="focus-ring grid min-h-12 place-items-center rounded-lg bg-indigo px-6 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
+                >
+                  Узнать прогноз ОГЭ за 10 минут
+                </Link>
+                <Link
+                  href="/register"
+                  className="focus-ring grid min-h-12 place-items-center rounded-lg border border-hairline bg-card px-6 text-sm font-semibold text-ink hover:bg-raised"
                 >
                   Начать бесплатно
                 </Link>

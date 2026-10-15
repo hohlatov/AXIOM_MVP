@@ -80,6 +80,20 @@ test("согласие и политика: ссылки из регистрац
   await expect(page.getByText("GigaChat API", { exact: false }).first()).toBeVisible();   // получатели названы
 });
 
+test("прогноз ОГЭ без регистрации: с главной — 12 заданий и результат", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Узнать прогноз ОГЭ за 10 минут" }).click();
+  await expect(page).toHaveURL(/\/quiz$/);
+  await page.getByRole("button", { name: "Начать" }).click();
+  await expect(page.getByText("Задание 1 из 12")).toBeVisible();
+  for (let i = 0; i < 12; i++) {
+    await page.getByRole("button", { name: "Не знаю, дальше →" }).click();
+  }
+  const result = page.getByRole("region", { name: "Результат" });
+  await expect(result.getByText(/Часть 1: около/)).toBeVisible();
+  await expect(result.getByRole("link", { name: "Сохранить результат и получить план" })).toBeVisible();
+});
+
 test("регистрация → цель → путь математики", async ({ page }) => {
   await page.goto("/register");
   await page.getByLabel("Email").fill(EMAIL);
@@ -448,7 +462,7 @@ test("фаза 4: подсказка после ошибки, прогноз н�
   }
   const hint = task.getByRole("region", { name: "Подсказка" });
   await hint.getByRole("button", { name: "Подсказка" }).click();
-  await expect(hint.getByText(/подсказка [1-4]\/4/)).toBeVisible();
+  await expect(hint.getByText(/подсказка [1-4]\/4/)).toBeVisible({ timeout: 30_000 });   // настоящая модель — бывает дольше 10 с
 
   await page.goto("/path");
   const forecast = page.getByRole("region", { name: "Прогноз ОГЭ" });
@@ -552,6 +566,18 @@ test("кабинет учителя: класс, вступление учени
 });
 
 // --- Удаление аккаунта (152-ФЗ). Последний тест файла: удаляет общего ученика ---------------------------------------
+
+test("план недели: три номера ОГЭ, клик открывает тренировку этого номера", async ({ session: page }) => {
+  await page.goto("/path");
+  const plan = page.getByRole("region", { name: "План на неделю" });
+  await expect(plan.getByText(/до ОГЭ \d+ дн\./)).toBeVisible();
+  const first = plan.getByRole("link").filter({ hasText: /№\d+/ }).first();
+  const number = (await first.locator("span.font-mono").first().textContent())!.replace("№", "").trim();
+  await first.click();
+  await expect(page).toHaveURL(new RegExp(`/oge\\?number=${number}$`));
+  await expect(page.getByRole("tab", { name: "По номерам" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("article", { name: `Задание ${number}` })).toBeVisible();
+});
 
 test("отчёт родителю: почта отправлена на подтверждение, без подтверждения — ждём", async ({ session: page }) => {
   await page.goto("/path");
