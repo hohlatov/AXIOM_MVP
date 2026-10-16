@@ -46,6 +46,7 @@ export type Progress = {
   xp_for_next_level: number;
   open_mistakes: number;
   timezone: string;
+  has_answers: boolean;          // решал хоть что-то — экран новичка на главной больше не нужен
 };
 
 export type RhythmDay = { date: string; counted: boolean; paused: boolean; is_today: boolean };

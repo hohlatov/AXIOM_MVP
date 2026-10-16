@@ -54,7 +54,7 @@ export default function TeacherPage() {
           <summary className="cursor-pointer font-medium text-ink">Как это работает и что видит учитель</summary>
           <ol className="mt-2 list-decimal space-y-1 pl-4 text-ink">
             <li>Создай класс и продиктуй ученикам код.</li>
-            <li>Ученик вводит код на «Пути» и пишет, как его показывать (например, «Аня К.»).</li>
+            <li>Ученик вводит код в «Профиле» и пишет, как его показывать (например, «Аня К.»).</li>
             <li>Ты видишь долю верных по каждому номеру ОГЭ за 30 дней, прогноз, серию пятиминуток и задания.</li>
           </ol>
           <p className="mt-2 text-xs text-muted">Почту, ответы, ошибки и переписку с ассистентом учитель не видит. Ученик может выйти из класса в любой момент.</p>
@@ -124,7 +124,7 @@ function ClassView({ id, onChanged }: { id: string; onChanged: () => void }) {
 
       {c.students.length === 0 ? (
         <p className="rounded-card border border-dashed border-hairline px-6 py-8 text-center text-sm text-muted">
-          В классе пока никого. Продиктуй код — ученики введут его на экране «Путь».
+          В классе пока никого. Продиктуй код — ученики введут его в «Профиле», в карточке «Класс».
         </p>
       ) : (
         <div className="overflow-x-auto rounded-card border border-hairline bg-card">

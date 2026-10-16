@@ -4,9 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
-import { QUIZ_KEY, REF_KEY } from "@/lib/quiz";
 
-type Plan = {
+export type Plan = {
   exam_date: string;
   days_left: number;
   weeks_left: number;
@@ -26,33 +25,12 @@ const STATE: Record<string, string> = { new: "ещё не решал", learning:
  * План недели «где лежат баллы» (growth-features R1): до ОГЭ — N недель, цель в баллах, три номера на эту неделю,
  * где баллы прибавятся быстрее. План фиксирован с понедельника, освоенные номера отмечаются сразу.
  */
-export function PlanCard() {
-  const [plan, setPlan] = useState<Plan | null>(null);
+export function PlanCard({ plan: given }: { plan?: Plan | null } = {}) {
+  const [loaded, setLoaded] = useState<Plan | null>(null);
   useEffect(() => {
-    (async () => {
-      // после регистрации: ответы теста «прогноз за 10 минут» (до входа) — в аккаунт, и план считается уже по ним
-      let quizId: string | null = null;
-      try { quizId = localStorage.getItem(QUIZ_KEY); } catch { /* без хранилища — переносить нечего */ }
-      if (quizId) {
-        try {
-          const r = await apiFetch<{ claimed: number }>(`/api/v1/quiz/${quizId}/claim`, { method: "POST" });
-          if (r.claimed) track("quiz_claimed", { answers: r.claimed });
-        } catch { /* тест устарел — ничего страшного */ }
-        try { localStorage.removeItem(QUIZ_KEY); } catch { /* — */ }
-      }
-      // пришёл по ссылке друга (/r/<код>) — привязать приглашение (один раз, в первую неделю после регистрации)
-      let ref: string | null = null;
-      try { ref = localStorage.getItem(REF_KEY); } catch { /* — */ }
-      if (ref) {
-        try {
-          const r = await apiFetch<{ linked: boolean }>("/api/v1/referral/claim", { method: "POST", body: JSON.stringify({ code: ref }) });
-          if (r.linked) track("referral_linked", {});
-        } catch { /* неверный код — не страшно */ }
-        try { localStorage.removeItem(REF_KEY); } catch { /* — */ }
-      }
-      setPlan(await apiFetch<Plan>("/api/v1/progress/plan").catch(() => null));
-    })();
-  }, []);
+    if (given === undefined) apiFetch<Plan>("/api/v1/progress/plan").then(setLoaded).catch(() => setLoaded(null));
+  }, [given]);
+  const plan = given ?? loaded;
   if (!plan) return null;
   const done = plan.focus.filter((f) => f.done).length;
   return (

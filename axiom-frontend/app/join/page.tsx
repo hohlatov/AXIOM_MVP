@@ -9,7 +9,7 @@ import { useAuth } from "@/lib/auth";
 
 /**
  * Ссылка-приглашение учителя (growth-features A3): /join?code=…. Код запоминаем в браузере; вошедшего ученика
- * сразу ведём на путь — карточка класса подставит код. Новичок регистрируется и попадает туда же.
+ * сразу ведём в профиль — карточка класса подставит код. Новичок регистрируется, а главная покажет приглашение.
  */
 function Join() {
   const code = (useSearchParams().get("code") ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
@@ -24,7 +24,7 @@ function Join() {
   }, [code]);
 
   useEffect(() => {
-    if (saved && !loading && user) router.replace("/path");
+    if (saved && !loading && user) router.replace("/account#class")   // карточка «Класс» — в профиле;
   }, [saved, loading, user, router]);
 
   if (!code) return <p className="text-sm text-ink">В ссылке нет кода класса — попросите учителя прислать её ещё раз.</p>;

@@ -130,11 +130,16 @@ test("регистрация → цель → путь математики", as
   await page.getByRole("button", { name: "Пропустить" }).click();
 
   await expect(page).toHaveURL(/\/path$/);
-  await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
-  await expect(page.getByText("Начать здесь")).toBeVisible();
-  await expect(page.getByRole("img", { name: /Освоено тем: 0 из \d+/ })).toBeVisible(); // сводка освоения пути
-  for (const topic of ["Проценты", "Уравнения", "Прогрессии", "Вероятность"]) {
-    await expect(page.getByText(topic).first()).toBeVisible();
+  // новичок: одна кнопка «Узнать свой уровень», без плана, прогноза и карточек
+  await expect(page.getByRole("heading", { name: "Привет! Давай знакомиться" })).toBeVisible();
+  const first = page.getByRole("region", { name: "Первый шаг" });
+  await expect(first.getByRole("link", { name: "Начать" })).toHaveAttribute("href", "/placement");
+  await expect(page.getByRole("link", { name: "Пропустить проверку" })).toHaveAttribute("href", /\/lesson\?topic=/);
+  await expect(page.getByRole("region", { name: "Мой прогресс" })).toHaveCount(0);
+  // меню из четырёх разделов
+  const nav = page.getByRole("navigation", { name: "Основная" });
+  for (const item of ["Главная", "Тренировка", "Мои ошибки", "Помощник"]) {
+    await expect(nav.getByRole("link", { name: item })).toBeVisible();
   }
 
   mkdirSync(dirname(STATE_FILE), { recursive: true }); // в CI каталога ещё нет
@@ -148,15 +153,15 @@ test("выход и повторный вход возвращают на пут
   await page.goto("/path");
   await expect(page).toHaveURL(/\/login$/); // после выхода сессии нет
   await signIn(page);
-  await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Привет!/ })).toBeVisible();
 });
 
 test("занятие: неверный ответ в тренировке попадает в журнал ошибок", async ({ session: page }) => {
   await page.goto("/path");
-  const topic = (await page.locator("section", { hasText: "Начать здесь" }).locator("p.font-display").innerText()).trim();
-
-  await page.getByRole("link", { name: "Открыть занятие" }).click();
+  // новичок может сразу к первой теме — без проверки уровня
+  await page.getByRole("link", { name: "Пропустить проверку" }).click();
   await expect(page).toHaveURL(/\/lesson\?/);
+  const topic = new URL(page.url()).searchParams.get("topic")!;
   await page.getByRole("button", { name: "Начать", exact: true }).click();
 
   // Чек — разведка (ответы там не засчитываются как ошибки): выбираем «тему совсем не знаю», чтобы дойти до тренировки.
@@ -188,7 +193,7 @@ test("занятие: неверный ответ в тренировке поп
   await page.getByRole("button", { name: "Разобрать" }).click();
   await expect(page.getByText(/^Ответ:/).first()).toBeVisible();
 
-  await page.getByRole("navigation").getByRole("link", { name: "Ошибки" }).click();
+  await page.getByRole("navigation", { name: "Основная" }).getByRole("link", { name: "Мои ошибки" }).click();
   await expect(page).toHaveURL(/\/mistakes$/);
   await expect(page.getByRole("heading", { name: "Журнал ошибок" })).toBeVisible();
   await expect(page.getByText(new RegExp(`Математика · ${topic}`)).first()).toBeVisible();
@@ -198,7 +203,9 @@ test("навыки: номер → тема → подтема, ответ пр�
   await page.goto("/trainer");
   await expect(page).toHaveURL(/\/skills$/);
   await page.goto("/path");
-  await page.getByRole("navigation").getByRole("link", { name: "Навыки" }).click(); // в меню; на экране пути есть ещё карточка-ссылка
+  await page.getByRole("navigation", { name: "Основная" }).getByRole("link", { name: "Тренировка" }).click();
+  await expect(page).toHaveURL(/\/training$/);
+  await page.getByRole("link", { name: /Темы и теория/ }).click();
   await expect(page.getByRole("heading", { name: "Навыки" })).toBeVisible();
   await page.getByRole("button", { name: "Задание 9", exact: true }).click();
   await page.getByRole("region", { name: "Темы" }).getByRole("button").first().click();
@@ -270,12 +277,13 @@ test("CSP режет внешний скрипт, подсунутый в стр
 
 test("CSP: экраны ученика (путь, практика, ошибки, занятие) работают без нарушений", async ({ session: page }) => {
   const violations = trackCspViolations(page);
-  for (const path of ["/path", "/oge", "/skills", "/mistakes", "/assistant"]) {
+  for (const path of ["/path", "/training", "/oge", "/skills", "/mistakes", "/assistant", "/account"]) {
     await page.goto(path);
     await expect(page.getByRole("navigation").first()).toBeVisible();
   }
   await page.goto("/path");
-  await page.locator('a[href^="/lesson?"]').first().click(); // «Открыть занятие» или «Продолжить»: зависит от прошлых тестов
+  const lesson = await page.locator('a[href^="/lesson?"]').first().getAttribute("href");   // темы — в свёрнутой строке
+  await page.goto(lesson!);
   await expect(page).toHaveURL(/\/lesson\?/);
   await expect(page.getByRole("button", { name: /^(Начать|Продолжить)$/ })).toBeVisible();
   expect(violations, "формулы (KaTeX), шрифты и запросы к API не должны нарушать политику").toEqual([]);
@@ -307,7 +315,7 @@ test("сессия переживает перезагрузку страниц�
   await page.goto("/path");
   await page.reload();
   await expect(page).toHaveURL(/\/path$/);
-  await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Привет!/ })).toBeVisible();
 });
 
 test("ссылка из письма без входа: после входа — на ту же страницу", async ({ session: page, browser }) => {
@@ -331,7 +339,7 @@ test("истёкший access-токен тихо восстанавливает
 
   await page.reload(); // /auth/me → 401 → маркер сессии есть → /auth/refresh по refresh-cookie → повтор
   await expect(page).toHaveURL(/\/path$/);
-  await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Привет!/ })).toBeVisible();
   expect((await context.cookies()).some((c) => c.name === "axiom_access")).toBe(true);
 });
 
@@ -502,20 +510,24 @@ test("фаза 4: подсказка после ошибки, прогноз н�
   await hint.getByRole("button", { name: "Подсказка" }).click();
   await expect(hint.getByText(/подсказка [1-4]\/4/)).toBeVisible({ timeout: 30_000 });   // настоящая модель — бывает дольше 10 с
 
+  // прогноз: число на главной, состояние 25 номеров — в «Тренировке»
   await page.goto("/path");
-  const forecast = page.getByRole("region", { name: "Прогноз ОГЭ" });
-  await expect(forecast).toBeVisible();
-  await expect(forecast.getByText("Готовность")).toBeVisible();
-  await expect(forecast.getByLabel(/Задание 25:/)).toBeVisible();
+  await expect(page.getByRole("region", { name: "Мой прогресс" }).getByText(/баллов ОГЭ из 31|прогноз — после 10 заданий/)).toBeVisible();
+  await page.goto("/training");
+  await expect(page.getByRole("link", { name: /^Задание 25:/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Задание 10: (в процессе|освоено)/ })).toBeVisible();   // только что решали
 
   // правую панель можно убрать вбок — рабочая зона во всю ширину; выбор переживает перезагрузку; вкладка возвращает
-  await page.getByRole("button", { name: "Скрыть панель «Панель пути»" }).click();
-  await expect(page.getByRole("region", { name: "Прогноз ОГЭ" })).toHaveCount(0);
+  await page.goto("/mistakes");
+  const rail = page.getByRole("complementary", { name: "Сводка по ошибкам" });
+  await expect(rail).toBeVisible();
+  await page.getByRole("button", { name: "Скрыть панель «Сводка по ошибкам»" }).click();
+  await expect(rail).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Прогноз ОГЭ" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Показать панель «Панель пути»" }).click();
-  await expect(page.getByRole("region", { name: "Прогноз ОГЭ" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Журнал ошибок" })).toBeVisible();
+  await expect(rail).toHaveCount(0);
+  await page.getByRole("button", { name: "Показать панель «Сводка по ошибкам»" }).click();
+  await expect(rail).toBeVisible();
 
   await page.goto("/assistant");
   await page.getByLabel("Тема", { exact: true }).selectOption({ index: 1 });
@@ -538,9 +550,11 @@ test("решаем вместе: пошаговый разбор задания 
   await expect(together.locator("li")).toHaveCount(3, { timeout: 30_000 });   // вопрос, шаг ученика, следующая реплика
 });
 
-test("пятиминутка: с пути — пять заданий по одному, итог и серия", async ({ session: page }) => {
+test("пятиминутка: с главной одной кнопкой — пять заданий по одному, итог и серия", async ({ session: page }) => {
   await page.goto("/path");
-  await page.getByRole("link", { name: "Пятиминутка" }).click();
+  const today = page.getByRole("region", { name: "На сегодня" });
+  await expect(today.getByText("Пятиминутка", { exact: true })).toBeVisible();
+  await today.getByRole("link", { name: /Начать занятие|Продолжить/ }).click();
   await expect(page).toHaveURL(/\/daily$/);
   for (let i = 1; i <= 5; i++) {
     const card = page.getByRole("article", { name: `Задание ${i} из 5` });
@@ -558,8 +572,10 @@ test("пятиминутка: с пути — пять заданий по од�
   await expect(done.getByText(/Серия:/)).toBeVisible();
 });
 
-test("напоминания: включаются на пути и запоминают час", async ({ session: page }) => {
+test("напоминания: включаются в профиле и запоминают час", async ({ session: page }) => {
   await page.goto("/path");
+  await page.getByRole("link", { name: "Профиль" }).click();
+  await expect(page).toHaveURL(/\/account$/);
   const card = page.getByRole("region", { name: "Напоминания" });
   await card.getByRole("switch").check();
   await card.getByRole("combobox").selectOption("8");
@@ -589,7 +605,7 @@ test("кабинет учителя: класс, вступление учени
   await expect(teacher.getByText(`/join?code=${code}`)).toBeVisible();
 
   await page.goto(`/join?code=${code}`);
-  await expect(page).toHaveURL(/\/path$/);                          // вошедший ученик — сразу на путь
+  await expect(page).toHaveURL(/\/account#class$/);                 // вошедший ученик — сразу к карточке класса в профиле
   const card = page.getByRole("region", { name: "Класс" });
   await expect(card.getByText("Тебя пригласили в класс")).toBeVisible();
   await expect(card.getByLabel("Код класса")).toHaveValue(code);
@@ -620,6 +636,8 @@ test("план недели: три номера ОГЭ, клик открыва
   await page.goto("/path");
   await expect(page.getByRole("link", { name: "Пробник месяца" })).toBeVisible();   // R2: напоминание или «было → стало»
   const plan = page.getByRole("region", { name: "План на неделю" });
+  await expect(plan).toBeHidden();                                   // строка свёрнута: главная не перегружена
+  await page.getByText("Мой план на неделю").click();
   await expect(plan.getByText(/до ОГЭ \d+ дн\./)).toBeVisible();
   const first = plan.getByRole("link").filter({ hasText: /№\d+/ }).first();
   const number = (await first.locator("span.font-mono").first().textContent())!.replace("№", "").trim();
@@ -629,8 +647,8 @@ test("план недели: три номера ОГЭ, клик открыва
   await expect(page.getByRole("article", { name: `Задание ${number}` })).toBeVisible();
 });
 
-test("позови друга: своя ссылка, счётчики, ссылка /r/… ведёт вошедшего на путь", async ({ session: page }) => {
-  await page.goto("/path");
+test("позови друга: своя ссылка в профиле, счётчики, ссылка /r/… ведёт вошедшего на главную", async ({ session: page }) => {
+  await page.goto("/account");
   const card = page.getByRole("region", { name: "Позови друга" });
   const link = (await card.getByText(/\/r\/[A-Z0-9]{8}$/).textContent())!.trim();
   await expect(card.getByText(/Пришло друзей: 0/)).toBeVisible();
@@ -640,7 +658,7 @@ test("позови друга: своя ссылка, счётчики, ссыл
 });
 
 test("отчёт родителю: почта отправлена на подтверждение, без подтверждения — ждём", async ({ session: page }) => {
-  await page.goto("/path");
+  await page.goto("/account");
   const card = page.getByRole("region", { name: "Отчёт родителю" });
   await card.getByLabel("Почта родителя").fill(`parent_${stamp}@example.com`);
   await card.getByRole("button", { name: "Отправить приглашение" }).click();
@@ -655,7 +673,7 @@ test("отчёт родителю: почта отправлена на подт
 
 test("админка закрыта для ученика: нет ссылки, разделы отвечают «не найдена»", async ({ session: page }) => {
   await page.goto("/path");
-  await expect(page.getByRole("navigation", { name: "Основная" }).getByRole("link", { name: "Путь" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Основная" }).getByRole("link", { name: "Главная" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Админка" })).toHaveCount(0);
   for (const path of ["/admin", "/admin/metrics", "/admin/feedback", "/admin/content", "/admin/users", "/admin/staff", "/admin/audit"]) {
     await page.goto(path);
@@ -740,7 +758,7 @@ test("админка владельца: найти задание, исправ
 
 test("удаление аккаунта: защитное слово и пароль, после — данных и входа нет", async ({ session: page }) => {
   await page.goto("/path");
-  await page.getByRole("link", { name: EMAIL }).click(); // адрес в меню ведёт на страницу аккаунта
+  await page.getByRole("link", { name: "Профиль" }).click(); // «Профиль» в меню; внизу — аккаунт и удаление
   await expect(page).toHaveURL(/\/account$/);
 
   const submit = page.getByRole("button", { name: "Удалить аккаунт навсегда" });

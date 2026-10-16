@@ -12,9 +12,9 @@ type Achievements = { total: number; earned: Achievement[] };
 /**
  * Достижения «№N ОГЭ освоен» (growth-features R6 + A6). Номер, освоенный хоть раз, остаётся достижением (сервер:
  * app/api/v1/achievements.py); текущее состояние номеров — в прогнозе. Новое — с поздравлением и «поделиться».
- * Пока нет ни одного — карточку не показываем: 25 номеров и так видно в прогнозе.
+ * Пока нет ни одного — карточку не показываем. На главной (onlyNew) — только когда есть новое; весь список — в профиле.
  */
-export function AchievementsCard() {
+export function AchievementsCard({ onlyNew = false }: { onlyNew?: boolean }) {
   const [data, setData] = useState<Achievements | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   useEffect(() => {
@@ -27,6 +27,7 @@ export function AchievementsCard() {
   if (!data || !data.earned.length) return null;
 
   const fresh = data.earned.filter((a) => a.new);
+  if (onlyNew && !fresh.length) return null;   // на главной — только поздравление; весь список в профиле
   const current = data.earned.find((a) => a.number === picked) ?? null;
 
   function seen() {

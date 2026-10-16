@@ -89,10 +89,11 @@ async def run_once(now: datetime | None = None, send: Sender = send_reminder_ema
     async with db_session.AsyncSessionLocal() as db:
         users = (await db.scalars(select(User).where(User.reminders_enabled.is_(True), User.email.is_not(None)))).all()
         for user in users:
-            if recap_due(user, now):
+            recap = await collect_recap(db, user, now) if recap_due(user, now) else None
+            if recap and not recap.empty:      # пустой итог (новичок этой недели) — обычное напоминание ниже
                 user.last_reminder_date = _local(now, user.timezone).date()
                 base = settings.frontend_url.rstrip("/")
-                subject, body = render_email(await collect_recap(db, user, now), f"{base}/daily", f"{base}/mistakes",
+                subject, body = render_email(recap, f"{base}/daily", f"{base}/mistakes",
                                              f"{base}/api/v1/reminders/unsubscribe?token={unsubscribe_token(user.id)}")
                 sent += int(await send_recap(user.email, subject, body))
                 continue

@@ -181,9 +181,11 @@ async def _progress_out(db: AsyncSession, user: User) -> ProgressOut:
     open_mistakes = await db.scalar(
         select(func.count()).select_from(Mistake).where(Mistake.user_id == user.id, Mistake.status != "fixed")
     )
+    has_answers = await db.scalar(select(TaskAttempt.id).where(TaskAttempt.user_id == user.id).limit(1)) is not None
     return ProgressOut(
         level=info.level, xp_total=info.xp_total, xp_into_level=info.xp_into_level,
         xp_for_next_level=info.xp_for_next_level, open_mistakes=open_mistakes or 0, timezone=user.timezone,
+        has_answers=has_answers,
     )
 
 

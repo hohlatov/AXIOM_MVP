@@ -48,6 +48,7 @@ async def test_recap_endpoint_and_monday_email_instead_of_reminder(client):
     await client.patch("/api/v1/reminders", headers=headers, json={"enabled": True, "hour": 17})
     async with db_session.AsyncSessionLocal() as db:
         user = await db.scalar(select(User).where(User.email == "recap@example.com"))
+        user.created_at = datetime(2026, 10, 1, tzinfo=timezone.utc)     # с нами не первую неделю
         task = await db.scalar(select(TrainerTask).limit(1))
         for ok in (True, True, False):
             a = TaskAttempt(user_id=user.id, task_id=task.id, submitted_answer="1", is_correct=ok, created_at=LAST_WEEK)
@@ -75,3 +76,25 @@ async def test_recap_endpoint_and_monday_email_instead_of_reminder(client):
     assert await reminders.run_once(MONDAY_17_MSK, fake_reminder, fake_recap) == 0         # одно письмо в день
     assert await reminders.run_once(MONDAY_17_MSK + timedelta(days=1), fake_reminder, fake_recap) == 1   # вторник — обычное
     assert len(reminders_sent) == 1 and len(recaps) == 1
+
+
+async def test_new_this_week_gets_no_recap_but_the_usual_reminder(client):
+    headers = await login(client, "fresh@example.com")
+    await client.patch("/api/v1/reminders", headers=headers, json={"enabled": True, "hour": 17})
+    async with db_session.AsyncSessionLocal() as db:
+        user = await db.scalar(select(User).where(User.email == "fresh@example.com"))
+        user.created_at = datetime(2026, 10, 19, 8, 0, tzinfo=timezone.utc)   # зарегистрировался в понедельник утром
+        await db.commit()
+    reminders_sent, recaps = [], []
+
+    async def fake_reminder(*args):
+        reminders_sent.append(args)
+        return True
+
+    async def fake_recap(*args):
+        recaps.append(args)
+        return True
+
+    assert await reminders.run_once(MONDAY_17_MSK, fake_reminder, fake_recap) == 1
+    assert len(reminders_sent) == 1 and recaps == []
+    assert (await client.get("/api/v1/progress/recap", headers=headers)).json()["empty"] is True

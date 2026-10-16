@@ -1,21 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { Button, TextField } from "@/components/ui";
-import { ApiError } from "@/lib/api";
+import { AchievementsCard } from "@/components/AchievementsCard";
+import { ClassCard } from "@/components/ClassCard";
+import { FeedbackButton } from "@/components/FeedbackButton";
+import { InviteCard } from "@/components/InviteCard";
+import { ParentCard } from "@/components/ParentCard";
+import { RemindersCard } from "@/components/RemindersCard";
+import { RhythmCard } from "@/components/RhythmCard";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { XpBar } from "@/components/progress";
+import { ApiError, apiFetch } from "@/lib/api";
 import { useAuth, useRequireAuth } from "@/lib/auth";
+import type { Progress, Rhythm } from "@/lib/progress";
 
 const CONFIRM_WORD = "УДАЛИТЬ";
 
 /**
- * Аккаунт и данные ученика. Главное здесь — удаление аккаунта по запросу (152-ФЗ, отзыв согласия):
- * защитное слово от случайного нажатия и пароль от чужих рук; без пароля — только у вошедших через VK ID.
+ * Профиль (макет «новая главная», 16.10.2026): всё, что нужно один раз или изредка, — уровень и достижения, класс,
+ * отчёт родителю, напоминания, ритм недели, «пригласить друга», а ещё выход, помощь и тема (на телефоне меню слева нет).
+ * Внизу — аккаунт и удаление по запросу (152-ФЗ, отзыв согласия): защитное слово от случайного нажатия и пароль от
+ * чужих рук; без пароля — только у вошедших через VK ID.
  */
 export default function AccountPage() {
   const { user, loading } = useRequireAuth();
-  const { deleteAccount } = useAuth();
+  const { deleteAccount, logout } = useAuth();
+  const [progress, setProgress] = useState<Progress | null>(null);
+  const [rhythm, setRhythm] = useState<Rhythm | null>(null);
+  const loadProgress = useCallback(() => {
+    apiFetch<Progress>("/api/v1/progress/me").then(setProgress).catch(() => setProgress(null));
+    apiFetch<Rhythm>("/api/v1/progress/rhythm").then(setRhythm).catch(() => setRhythm(null));
+  }, []);
+  useEffect(() => { if (user) loadProgress(); }, [user, loadProgress]);
   const [confirm, setConfirm] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -47,10 +66,50 @@ export default function AccountPage() {
 
   return (
     <Shell>
-      <div className="max-w-xl">
-        <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">Аккаунт</h1>
+      <div className="mx-auto max-w-2xl">
+        <h1 className="font-display text-[28px] font-bold leading-tight text-ink">Профиль</h1>
 
-        <section className="mt-5 rounded-card border border-hairline bg-card p-5 text-sm">
+        {progress && (
+          <section aria-label="Уровень" className="mt-5 flex items-center gap-4 rounded-card border border-hairline bg-card p-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-indigo-soft font-mono text-xl font-semibold text-sigtext">
+              {progress.level}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-base font-semibold text-ink">Уровень {progress.level}{user.grade ? ` · ${user.grade} класс` : ""}</p>
+              <div className="mt-1.5"><XpBar into={progress.xp_into_level} next={progress.xp_for_next_level} /></div>
+            </div>
+          </section>
+        )}
+        <AchievementsCard />
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div id="class" className="scroll-mt-20"><ClassCard /></div>
+          <ParentCard />
+          <RemindersCard />
+          <InviteCard />
+        </div>
+        {rhythm && <div className="mt-3"><RhythmCard rhythm={rhythm} onChanged={loadProgress} /></div>}
+        <p className="mt-3">
+          <Link href="/goal" className="focus-ring inline-block rounded-md py-2 text-base text-sigtext underline-offset-4 hover:underline">
+            Изменить цель: оценку и дни занятий
+          </Link>
+        </p>
+
+        <section aria-label="Ещё" className="mt-6 overflow-hidden rounded-card border border-hairline bg-card">
+          {user.staff_role && (
+            <Link href="/admin" className="focus-ring flex min-h-14 items-center border-b border-hairline px-4 text-base text-ink hover:bg-paper">Админка</Link>
+          )}
+          <Link href="/help" className="focus-ring flex min-h-14 items-center border-b border-hairline px-4 text-base text-ink hover:bg-paper">Помощь и вопросы</Link>
+          <div className="flex min-h-14 items-center justify-between gap-3 border-b border-hairline px-4">
+            <span className="text-base text-ink">Тема оформления</span>
+            <ThemeToggle />
+          </div>
+          <div className="flex min-h-14 items-center border-b border-hairline px-4"><FeedbackButton /></div>
+          <button onClick={logout} className="focus-ring flex min-h-14 w-full items-center px-4 text-left text-base text-brick hover:bg-paper">Выйти</button>
+        </section>
+
+        <h2 className="mt-8 text-lg font-semibold text-ink">Аккаунт и данные</h2>
+        <section className="mt-3 rounded-card border border-hairline bg-card p-5 text-sm">
           <dl className="space-y-2">
             <div className="flex gap-2">
               <dt className="text-muted">Вход:</dt>

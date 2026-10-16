@@ -13,6 +13,7 @@ class ProgressOut(BaseModel):
     xp_for_next_level: int
     open_mistakes: int
     timezone: str
+    has_answers: bool = False      # решал хоть что-то (верно или нет) — главная больше не показывает экран новичка
 
 
 class ProgressSettingsIn(BaseModel):

@@ -254,7 +254,7 @@ function Cover({ topic, mode, cover, busy, error, onStart }: {
           {inProgress ? "Продолжить" : "Начать"}
         </Button>
         <Link href="/path" className="focus-ring rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
-          На путь
+          На главную
         </Link>
       </div>
     </div>
@@ -638,7 +638,7 @@ function Summary({ summary }: { summary: LessonSummary }) {
           </Link>
         )}
         <Link href="/path" className="focus-ring rounded-lg border border-hairline bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
-          На путь
+          На главную
         </Link>
         {summary.mistakes_opened > 0 && (
           <Link href="/mistakes" className="focus-ring rounded-lg border border-hairline bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">

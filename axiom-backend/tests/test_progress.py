@@ -48,7 +48,10 @@ async def test_resolving_same_task_again_gives_no_xp(client, auth_headers):
 async def test_wrong_answer_opens_single_mistake_per_task(client, auth_headers):
     headers, _ = auth_headers
     task, _ = await _tasks()
+    assert (await client.get("/api/v1/progress/me", headers=headers)).json()["has_answers"] is False
     first = await _submit(client, headers, task.id, "5")
+    # только неверные ответы, XP ноль — но ученик уже не новичок: главная не показывает экран знакомства
+    assert (await client.get("/api/v1/progress/me", headers=headers)).json()["has_answers"] is True
     assert first["xp_awarded"] == 0 and first["mistake_id"]
     second = await _submit(client, headers, task.id, "7")
     assert second["mistake_id"] == first["mistake_id"]

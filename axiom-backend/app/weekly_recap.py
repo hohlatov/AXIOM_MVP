@@ -49,6 +49,10 @@ def week_bounds(user: User, now: datetime) -> tuple[datetime, datetime]:
 
 async def collect_recap(db: AsyncSession, user: User, now: datetime) -> Recap:
     start, end = week_bounds(user, now)
+    if user.created_at and user.created_at >= end:
+        # зарегистрировался уже на этой неделе — прошлая неделя не его, итога нет (empty)
+        return Recap(week_start=start.date(), active_days=0, goal_days=None, answers=0, correct=0,
+                     forecast=None, forecast_before=None)
     rows = (await db.execute(select(TaskAttempt.created_at, TaskAttempt.is_correct).where(
         TaskAttempt.user_id == user.id, TaskAttempt.created_at >= start, TaskAttempt.created_at < end))).all()
     results = await load_results(db, user.id)
