@@ -49,6 +49,11 @@ ALLOWED_EVENTS: set[str] = {
     "daily_opened", "daily_completed", "reminders_changed",
     # Кабинет учителя (гипотеза: учитель приводит класс — быстрый путь к пилоту и проверка канала «школы»)
     "class_created", "class_joined", "class_assignment_created",
+    # Фичи роста (docs/product/growth-features.md): A1 прогноз без регистрации, A2 отчёт родителю, A4 «позови друга»,
+    # R1 план недели, R6 + A6 карточки «поделиться», «Сообщить об ошибке»
+    "quiz_started", "quiz_finished", "quiz_register_clicked", "quiz_claimed",
+    "parent_link_requested", "invite_copied", "invite_vk_shared", "referral_linked",
+    "plan_number_opened", "share_clicked", "achievement_seen", "problem_reported",
     # Заготовки на будущее — фичи ещё нет, но схема закреплена заранее
     # (см. analytics-spec.md §3), чтобы её не забыли при реализации.
     "onboarding_completed", "hint_used",

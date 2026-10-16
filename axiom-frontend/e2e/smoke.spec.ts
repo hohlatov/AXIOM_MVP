@@ -94,6 +94,19 @@ test("прогноз ОГЭ без регистрации: с главной —
   await expect(result.getByRole("link", { name: "Сохранить результат и получить план" })).toBeVisible();
 });
 
+test("карточка «поделиться»: открыта без входа, картинка для ВКонтакте, приглашение ведёт в прогноз", async ({ page, request }) => {
+  await page.goto("/s/n/15?r=ABCD2345");
+  await expect(page.getByRole("heading", { name: "Задание №15 ОГЭ освоено" })).toBeVisible();
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/s\/n\/15\/card\.png$/);
+  const image = await request.get("/s/n/15/card.png");
+  expect(image.status()).toBe(200);
+  expect(image.headers()["content-type"]).toBe("image/png");
+  expect((await request.get("/s/m/19-14/card.png")).status()).toBe(404);    // делимся только ростом
+  await page.getByRole("link", { name: "Узнать свой прогноз ОГЭ за 10 минут" }).click();
+  await expect(page).toHaveURL(/\/quiz$/);
+  expect(await page.evaluate(() => localStorage.getItem("axiom_ref_code"))).toBe("ABCD2345");
+});
+
 test("я родитель: форма регистрации ребёнка с почтой для отчёта", async ({ page }) => {
   await page.goto("/register");
   await page.getByRole("checkbox", { name: "Я родитель — регистрирую ребёнка" }).check();

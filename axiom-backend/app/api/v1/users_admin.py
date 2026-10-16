@@ -33,7 +33,7 @@ from app.models.classroom import ClassMember, Classroom
 from app.models.diagnostics import DiagnosticAnswer, DiagnosticResult, DiagnosticSession
 from app.models.feedback import Feedback
 from app.models.knowledge import KnowledgeState
-from app.models.progress import Mistake, XpEvent
+from app.models.progress import Achievement, Mistake, XpEvent
 from app.models.session import LearningSession, RhythmPause
 from app.models.trainer import OgeSubmission, TaskAttempt, TrainerTask
 from app.models.user import User
@@ -46,7 +46,7 @@ USER_TABLES = {
     "attempts": TaskAttempt, "mistakes": Mistake, "knowledge": KnowledgeState, "learning_sessions": LearningSession,
     "rhythm_pauses": RhythmPause, "xp_events": XpEvent, "oge_submissions": OgeSubmission, "chat_sessions": ChatSession,
     "diagnostic_sessions": DiagnosticSession, "feedback": Feedback, "class_memberships": ClassMember,
-    "analytics_events": AnalyticsEvent,
+    "analytics_events": AnalyticsEvent, "achievements": Achievement,
 }
 USER_FIELDS_HIDDEN = {"password_hash", "token_version"}
 

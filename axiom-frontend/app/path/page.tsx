@@ -13,6 +13,7 @@ import { OgeForecastCard } from "@/components/OgeForecastCard";
 import { DailyCard } from "@/components/DailyCard";
 import { PlanCard } from "@/components/PlanCard";
 import { MockCard } from "@/components/MockCard";
+import { AchievementsCard } from "@/components/AchievementsCard";
 import { RemindersCard } from "@/components/RemindersCard";
 import { ParentCard } from "@/components/ParentCard";
 import { InviteCard } from "@/components/InviteCard";
@@ -139,6 +140,7 @@ export default function PathPage() {
         )}
         <DailyCard />
         <PlanCard />
+        <AchievementsCard />
         <MockCard />
         {showRhythm && rhythm && (
           <div className="mt-3 xl:hidden">

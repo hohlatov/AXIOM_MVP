@@ -107,6 +107,13 @@ def choose_focus(results, week_start: datetime, total_subtopics: int, target: in
     return [(n, acc) for _, n, acc in sorted(scored)[:FOCUS_SIZE]]
 
 
+async def number_titles(db: AsyncSession) -> dict[int, str]:
+    """Название номера ОГЭ — тема его заданий в банке (как в плане и достижениях)."""
+    return dict((await db.execute(select(TrainerTask.oge_number, func.min(TrainerTask.topic))
+                                  .where(TrainerTask.source == "oge", TrainerTask.oge_number.is_not(None))
+                                  .group_by(TrainerTask.oge_number))).all())
+
+
 @router.get("/progress/plan", response_model=PlanOut)
 async def exam_plan(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     now = datetime.now(timezone.utc)
@@ -115,9 +122,7 @@ async def exam_plan(user: User = Depends(get_current_user), db: AsyncSession = D
     current = build(results, total_subtopics, now)
     week_start = _week_start(now, user.timezone)
     focus = choose_focus(results, week_start, total_subtopics, user.target_grade)
-    titles = dict((await db.execute(select(TrainerTask.oge_number, func.min(TrainerTask.topic))
-                                    .where(TrainerTask.source == "oge", TrainerTask.oge_number.is_not(None))
-                                    .group_by(TrainerTask.oge_number))).all())
+    titles = await number_titles(db)
     now_state = {n.number: n.state for n in current.numbers}
     exam = settings.oge_exam_date
     days_left = max(0, (exam - now.date()).days)

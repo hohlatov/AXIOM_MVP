@@ -9,9 +9,11 @@ import { OgeTaskCard } from "@/components/oge/OgeTaskCard";
 import { OgeForecastCard } from "@/components/OgeForecastCard";
 import { Skeleton } from "@/components/Skeleton";
 import { RailCard, WithRail } from "@/components/WithRail";
+import { ShareButtons } from "@/components/ShareButtons";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { useRequireAuth } from "@/lib/auth";
+import { sharePath } from "@/lib/share";
 import { STANDALONE_NUMBERS, isPart2, type OgeBlock, type OgeGrade, type OgeTask, type OgeVariant, type VariantHistory } from "@/lib/oge";
 
 type Mode = "variant" | "numbers";
@@ -90,6 +92,15 @@ function Comparison({ variantId }: { variantId: string }) {
       </p>
       {h.gained.length > 0 && <p className="mt-1">Стали твоими: <span className="font-mono">{h.gained.map((n) => `№${n}`).join(", ")}</span>.</p>}
       {h.lost.length > 0 && <p className="mt-1 text-muted">Не сошлись в этот раз: <span className="font-mono">{h.lost.map((n) => `№${n}`).join(", ")}</span> — их стоит повторить.</p>}
+      {h.delta > 0 && before >= 0 && (
+        <div className="mt-2">
+          <p className="text-xs text-muted">Поделись ростом — в карточке только баллы, без имени и почты:</p>
+          <div className="mt-1">
+            <ShareButtons path={sharePath.mock(before, h.variants[0].points)} what="mock"
+                          text={`Пробник ОГЭ по математике: ${before} → ${h.variants[0].points}`} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

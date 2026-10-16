@@ -13,6 +13,7 @@
     "test:editors": "node --test components/oge/editors/graph/engine.test.mjs components/oge/editors/geometry/engine.test.mjs"
   },
   "dependencies": {
+    "@fontsource/inter": "5.2.8",
     "katex": "0.19.0",
     "lucide-react": "1.54.0",
     "mathlive": "0.111.1",

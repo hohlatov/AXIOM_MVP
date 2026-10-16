@@ -64,3 +64,17 @@ class Mistake(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     fixed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class Achievement(Base):
+    """Достижение «№N ОГЭ освоен» (growth-features R6): фиксируется в момент первого освоения номера и не пропадает,
+    если потом ответ не сошёлся, — текущее состояние номера показывает прогноз, а здесь — заработанное.
+    seen_at — ученик уже видел поздравление (на любом устройстве)."""
+    __tablename__ = "achievements"
+    __table_args__ = (Index("uq_achievements_user_number", "user_id", "number", unique=True),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"))
+    number: Mapped[int] = mapped_column(Integer)
+    earned_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
