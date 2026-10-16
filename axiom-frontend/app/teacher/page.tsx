@@ -5,6 +5,7 @@ import { Shell } from "@/components/Shell";
 import { Skeleton } from "@/components/Skeleton";
 import { Button } from "@/components/ui";
 import { ClassInvite } from "@/components/ClassInvite";
+import { ChallengeBar } from "@/components/ChallengeBar";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { useRequireAuth } from "@/lib/auth";
@@ -89,6 +90,8 @@ function ClassView({ id, onChanged }: { id: string; onChanged: () => void }) {
   const [error, setError] = useState(false);
   const [title, setTitle] = useState("Вариант ОГЭ");
   const [due, setDue] = useState("");
+  const [goal, setGoal] = useState("");
+  const [days, setDays] = useState("7");
 
   const load = useCallback(() => {
     apiFetch<ClassDetail>(`/api/v1/classes/${id}`).then(setC).catch(() => setError(true));
@@ -108,6 +111,7 @@ function ClassView({ id, onChanged }: { id: string; onChanged: () => void }) {
 
   if (error) return <p className="mt-6 text-sm text-brick">Не получилось загрузить класс.</p>;
   if (!c) return <div className="mt-6"><Skeleton lines={5} /></div>;
+  const suggested = Math.max(20, c.students.length * 15);     // ~15 верных ответов на ученика за неделю
   return (
     <section aria-label={`Класс ${c.name}`} className="mt-6 space-y-5">
       <div className="flex flex-wrap items-center gap-3 rounded-card border border-hairline bg-card p-4">
@@ -174,6 +178,42 @@ function ClassView({ id, onChanged }: { id: string; onChanged: () => void }) {
           </table>
         </div>
       )}
+
+      <div className="rounded-card border border-hairline bg-card p-4" aria-label="Челлендж класса" role="region">
+        <p className="text-xs font-medium uppercase tracking-wide text-muted">Челлендж класса</p>
+        {c.challenge ? (
+          <div className="mt-2">
+            <ChallengeBar ch={c.challenge} />
+            {c.challenge.active && (
+              <button onClick={() => { if (confirm("Остановить челлендж? Счёт пропадёт.")) void call(`/api/v1/classes/${c.id}/challenge`, "DELETE"); }}
+                className="focus-ring mt-2 text-xs text-muted hover:text-brick">остановить</button>
+            )}
+          </div>
+        ) : null}
+        {!c.challenge?.active && (
+          <form className="mt-2 flex flex-wrap items-center gap-2" onSubmit={(e) => {
+            e.preventDefault();
+            void call(`/api/v1/classes/${c.id}/challenge`, "POST", { goal: Number(goal || suggested), days: Number(days) });
+            track("class_challenge_started", { goal: Number(goal || suggested), days: Number(days), students: c.students.length });
+          }}>
+            <span className="text-sm text-ink">Класс решает верно</span>
+            <input type="number" min={10} max={5000} value={goal} placeholder={String(suggested)} onChange={(e) => setGoal(e.target.value)}
+              aria-label="Цель: верных ответов" className="focus-ring w-24 rounded-lg border border-hairline bg-card px-3 py-2 font-mono text-sm text-ink" />
+            <span className="text-sm text-ink">заданий за</span>
+            <select value={days} onChange={(e) => setDays(e.target.value)} aria-label="Срок челленджа"
+              className="focus-ring rounded-lg border border-hairline bg-card px-3 py-2 text-sm text-ink">
+              <option value="7">неделю</option>
+              <option value="14">две недели</option>
+              <option value="3">три дня</option>
+            </select>
+            <Button type="submit">Запустить</Button>
+          </form>
+        )}
+        <p className="mt-2 text-xs text-muted">
+          Общая цель без рейтинга: ученики видят счёт класса и свой вклад, но не чужой. Считаются верные ответы в
+          любых заданиях — пятиминутке, навыках, вариантах ОГЭ.
+        </p>
+      </div>
 
       <div className="rounded-card border border-hairline bg-card p-4">
         <p className="text-xs font-medium uppercase tracking-wide text-muted">Задание классу</p>

@@ -4,7 +4,7 @@ import { Logo } from "@/components/Logo";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useAuth, ApiError } from "@/lib/auth";
+import { useAuth, ApiError, safeNext } from "@/lib/auth";
 import { apiFetch, API_URL } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Button, TextField } from "@/components/ui";
@@ -27,7 +27,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       await login(email, password);
-      router.replace("/path");
+      router.replace(safeNext(new URLSearchParams(window.location.search).get("next")));
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Не удалось войти");
     } finally {

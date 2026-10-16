@@ -110,13 +110,25 @@ export function useAuth() {
   return ctx;
 }
 
-/** Редиректит на /login, если пользователь не авторизован. Использовать в защищённых страницах. */
+/**
+ * Куда вернуть после входа (?next= у /login): только наш же путь — «/…», не «//host» и не «/\host»,
+ * иначе ссылка «войти» превращается в переадресацию на чужой сайт.
+ */
+export function safeNext(next: string | null | undefined, fallback = "/path"): string {
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\") || next.startsWith("/login")) return fallback;
+  return next;
+}
+
+/** Редиректит на /login, если пользователь не авторизован; после входа вернёт сюда же (ссылки из писем). */
 export function useRequireAuth() {
   const { user, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && !user) router.replace("/login");
+    if (!loading && !user) {
+      const here = window.location.pathname + window.location.search;
+      router.replace(here === "/" || here.startsWith("/path") ? "/login" : `/login?next=${encodeURIComponent(here)}`);
+    }
   }, [loading, user, router]);
 
   return { user, loading };

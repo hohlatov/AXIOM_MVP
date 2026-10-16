@@ -6,7 +6,12 @@ export type Assignment = { id: string; title: string; due_date: string | null; c
 
 export type StudentAssignment = Assignment & { class_name: string; points: number | null; max_points: number | null };
 
-export type MyClasses = { owned: ClassBrief[]; joined: ClassBrief[]; assignments: StudentAssignment[] };
+/** Классный челлендж (R7): общий счёт верных ответов за срок; mine — вклад самого ученика (только ему). */
+export type Challenge = { id: string; goal: number; done: number; starts_at: string; ends_at: string; active: boolean; mine?: number | null };
+
+export type StudentChallenge = Challenge & { class_name: string };
+
+export type MyClasses = { owned: ClassBrief[]; joined: ClassBrief[]; assignments: StudentAssignment[]; challenges: StudentChallenge[] };
 
 export type StudentRow = {
   user_id: string;
@@ -26,6 +31,7 @@ export type ClassDetail = {
   students: StudentRow[];
   average: Record<string, number | null>;
   assignments: Assignment[];
+  challenge: Challenge | null;
 };
 
 export const NUMBERS = Array.from({ length: 25 }, (_, i) => String(i + 1));

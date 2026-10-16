@@ -1,6 +1,7 @@
 """«Кабинет учителя» (app/api/v1/classes.py): права доступа, вступление по коду, сводки без лишних данных."""
 import asyncio
 import uuid
+from datetime import datetime
 
 import pytest_asyncio
 from sqlalchemy import delete, func, select
@@ -8,7 +9,7 @@ from sqlalchemy import delete, func, select
 import app.db.session as db_session
 from app.content import oge_import
 from app.models.classroom import ClassMember
-from app.models.trainer import OgeContext, TrainerTask
+from app.models.trainer import OgeContext, TaskAttempt, TrainerTask
 from app.models.user import User
 
 PASSWORD = "testpassword123"
@@ -137,3 +138,37 @@ async def test_memberships_disappear_with_the_student_and_the_class(client):
     assert (await client.delete(f"/api/v1/classes/{c['id']}", headers=teacher)).status_code == 204
     async with db_session.AsyncSessionLocal() as db:
         assert await db.scalar(select(func.count()).select_from(ClassMember)) == 0
+
+
+async def test_class_challenge_shared_goal_without_ranking(client):
+    """Классный челлендж (growth-features R7): общий счёт верных ответов, ученик видит только свой вклад."""
+    teacher, c = await make_class(client)
+    anya = await login(client, "anya@example.com")
+    boris = await login(client, "boris@example.com")
+    for h, name in ((anya, "Аня"), (boris, "Борис")):
+        await client.post("/api/v1/classes/join", headers=h, json={"code": c["code"], "display_name": name})
+
+    assert (await client.post(f"/api/v1/classes/{c['id']}/challenge", headers=anya, json={"goal": 20})).status_code == 404
+    assert (await client.post(f"/api/v1/classes/{c['id']}/challenge", headers=teacher, json={"goal": 5})).status_code == 422
+    ch = (await client.post(f"/api/v1/classes/{c['id']}/challenge", headers=teacher, json={"goal": 20})).json()
+    assert ch["done"] == 0 and ch["active"]
+    assert (await client.post(f"/api/v1/classes/{c['id']}/challenge", headers=teacher, json={"goal": 30})).status_code == 409
+
+    async with db_session.AsyncSessionLocal() as db:
+        task = await db.scalar(select(TrainerTask).limit(1))
+        later = datetime.fromisoformat(ch["starts_at"])        # в начале челленджа (счёт идёт до «сейчас»)
+        for email, oks in (("anya@example.com", (True, True, True, False)), ("boris@example.com", (True,)),
+                           ("teacher@example.com", (True, True))):          # учитель не в классе — не считается
+            u = await db.scalar(select(User).where(User.email == email))
+            for ok in oks:
+                db.add(TaskAttempt(user_id=u.id, task_id=task.id, submitted_answer="1", is_correct=ok, created_at=later))
+        await db.commit()
+
+    detail = (await client.get(f"/api/v1/classes/{c['id']}", headers=teacher)).json()
+    assert detail["challenge"]["done"] == 4 and detail["challenge"]["mine"] is None
+    mine = (await client.get("/api/v1/classes", headers=anya)).json()["challenges"]
+    assert [(x["class_name"], x["done"], x["goal"], x["mine"]) for x in mine] == [("9А", 4, 20, 3)]
+    assert "students" not in mine[0]                                            # без списка «кто сколько»
+
+    assert (await client.delete(f"/api/v1/classes/{c['id']}/challenge", headers=teacher)).status_code == 204
+    assert (await client.get("/api/v1/classes", headers=anya)).json()["challenges"] == []

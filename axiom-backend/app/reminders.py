@@ -23,7 +23,7 @@ from sqlalchemy import select
 import app.db.session as db_session
 from app.api.v1.daily import MODE as DAILY_MODE, streak
 from app.core.config import settings
-from app.core.email import send_reminder_email
+from app.core.email import send_email, send_reminder_email
 from app.models.session import LearningSession
 from app.models.user import User
 
@@ -70,13 +70,32 @@ def is_due(user: User, now: datetime) -> bool:
     return not days or local.weekday() in days            # дни не выбраны — каждый день
 
 
-async def run_once(now: datetime | None = None, send: Sender = send_reminder_email) -> int:
+RECAP_WEEKDAY = 0     # понедельник: итог прошлой недели (app/weekly_recap.py) вместо обычного напоминания
+
+
+def recap_due(user: User, now: datetime) -> bool:
+    """Итог недели — в понедельник в час напоминаний, даже если понедельник не день занятий по цели."""
+    if not user.reminders_enabled or not user.email:
+        return False
+    local = _local(now, user.timezone)
+    return local.weekday() == RECAP_WEEKDAY and local.hour == user.reminder_hour and user.last_reminder_date != local.date()
+
+
+async def run_once(now: datetime | None = None, send: Sender = send_reminder_email, send_recap=send_email) -> int:
     """Один проход: кому пора — пишем. Возвращает число отправленных писем."""
+    from app.weekly_recap import collect_recap, render_email   # здесь: weekly_recap сам импортирует этот модуль
     now = now or datetime.now(timezone.utc)
     sent = 0
     async with db_session.AsyncSessionLocal() as db:
         users = (await db.scalars(select(User).where(User.reminders_enabled.is_(True), User.email.is_not(None)))).all()
         for user in users:
+            if recap_due(user, now):
+                user.last_reminder_date = _local(now, user.timezone).date()
+                base = settings.frontend_url.rstrip("/")
+                subject, body = render_email(await collect_recap(db, user, now), f"{base}/daily", f"{base}/mistakes",
+                                             f"{base}/api/v1/reminders/unsubscribe?token={unsubscribe_token(user.id)}")
+                sent += int(await send_recap(user.email, subject, body))
+                continue
             if not is_due(user, now):
                 continue
             today = _local(now, user.timezone).date()

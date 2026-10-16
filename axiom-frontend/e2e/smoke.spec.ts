@@ -310,6 +310,19 @@ test("сессия переживает перезагрузку страниц�
   await expect(page.getByRole("heading", { name: "Путь · математика" })).toBeVisible();
 });
 
+test("ссылка из письма без входа: после входа — на ту же страницу", async ({ session: page, browser }) => {
+  await page.goto("/path");                                    // общий ученик уже зарегистрирован фикстурой
+  const ctx = await browser.newContext();
+  const guest = await ctx.newPage();
+  await guest.goto("/mistakes");
+  await expect(guest).toHaveURL(/\/login\?next=%2Fmistakes$/);
+  await guest.getByLabel(/email|почта/i).first().fill(EMAIL);
+  await guest.getByLabel(/пароль/i).first().fill(PASSWORD);
+  await guest.getByRole("button", { name: "Войти", exact: true }).click();
+  await expect(guest).toHaveURL(/\/mistakes$/);
+  await ctx.close();
+});
+
 test("истёкший access-токен тихо восстанавливается через refresh", async ({ session: page }) => {
   const context = page.context();
   await page.goto("/path");
@@ -588,6 +601,16 @@ test("кабинет учителя: класс, вступление учени
   const table = teacher.getByRole("table", { name: "Тепловая карта класса" });
   await expect(table.getByText("Ученик E2E")).toBeVisible();
   await expect(teacher.getByText(EMAIL)).toHaveCount(0);          // почту ученика учитель не видит
+
+  // классный челлендж (R7): общая цель, ученик видит счёт класса и свой вклад
+  const challenge = teacher.getByRole("region", { name: "Челлендж класса" });
+  await challenge.getByLabel("Цель: верных ответов").fill("30");
+  await challenge.getByRole("button", { name: "Запустить" }).click();
+  await expect(challenge.getByText(/из 30 верных ответов/)).toBeVisible();
+  await page.reload();
+  const mine = page.getByRole("region", { name: "Челлендж класса 9Б e2e" });
+  await expect(mine.getByText(/из 30 верных ответов/)).toBeVisible();
+  await expect(mine.getByText(/Твой вклад/)).toBeVisible();
   await teacherCtx.close();
 });
 

@@ -14,6 +14,7 @@ import { DailyCard } from "@/components/DailyCard";
 import { PlanCard } from "@/components/PlanCard";
 import { MockCard } from "@/components/MockCard";
 import { AchievementsCard } from "@/components/AchievementsCard";
+import { RecapCard } from "@/components/RecapCard";
 import { RemindersCard } from "@/components/RemindersCard";
 import { ParentCard } from "@/components/ParentCard";
 import { InviteCard } from "@/components/InviteCard";
@@ -140,6 +141,7 @@ export default function PathPage() {
         )}
         <DailyCard />
         <PlanCard />
+        <RecapCard />
         <AchievementsCard />
         <MockCard />
         {showRhythm && rhythm && (

@@ -8,6 +8,10 @@
     за 30 дней, прогноз, последнюю активность, серию пятиминуток, результат заданий. Ни почты, ни отдельных ответов,
     ни ошибок, ни переписки с ассистентом;
   - ученик в любой момент выходит из класса, учитель может удалить ученика; всё каскадно удаляется с аккаунтами.
+
+Классный челлендж (growth-features R7): общая цель — N верно решённых заданий за срок (по умолчанию неделя). Считаем
+верные ответы нынешних участников класса за срок челленджа. Без рейтинга: учитель и ученики видят общий счёт,
+ученик — ещё и свой вклад; списка «кто сколько» нет нигде.
 """
 import secrets
 import uuid
@@ -26,7 +30,7 @@ from app.api.v1.oge import MODE as VARIANT_MODE, _variant_out
 from app.core.rate_limit import rate_limit_by_key
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
-from app.models.classroom import ClassAssignment, ClassMember, Classroom
+from app.models.classroom import ClassAssignment, ClassChallenge, ClassMember, Classroom
 from app.models.session import LearningSession
 from app.models.trainer import TaskAttempt
 from app.models.user import User
@@ -38,6 +42,7 @@ CODE_LEN = 8
 MAX_CLASSES = 10
 MAX_MEMBERS = 60
 WINDOW = timedelta(days=30)
+CHALLENGE_SHOWN_AFTER = timedelta(days=7)     # закончившийся челлендж ещё неделю виден с итогом
 
 
 def new_code() -> str:
@@ -56,6 +61,25 @@ class JoinIn(BaseModel):
 class AssignmentIn(BaseModel):
     title: str = Field(default="Вариант ОГЭ", min_length=1, max_length=120)
     due_date: date | None = None
+
+
+class ChallengeIn(BaseModel):
+    goal: int = Field(ge=10, le=5000)
+    days: int = Field(default=7, ge=3, le=14)
+
+
+class ChallengeOut(BaseModel):
+    id: uuid.UUID
+    goal: int
+    done: int                          # верных ответов класса за срок
+    starts_at: datetime
+    ends_at: datetime
+    active: bool
+    mine: int | None = None            # вклад этого ученика (только ему самому)
+
+
+class StudentChallenge(ChallengeOut):
+    class_name: str
 
 
 class ClassBrief(BaseModel):
@@ -82,6 +106,7 @@ class MineOut(BaseModel):
     owned: list[ClassBrief]
     joined: list[ClassBrief]
     assignments: list[StudentAssignment]
+    challenges: list[StudentChallenge] = []
 
 
 class StudentRow(BaseModel):
@@ -102,6 +127,7 @@ class ClassDetail(BaseModel):
     students: list[StudentRow]
     average: dict[str, float | None]   # по классу
     assignments: list[AssignmentOut]
+    challenge: ChallengeOut | None = None
 
 
 async def _owned(db: AsyncSession, user: User, class_id: uuid.UUID) -> Classroom:
@@ -121,6 +147,24 @@ async def _variant_points(db: AsyncSession, user_id: uuid.UUID, since: datetime)
         if best is None or v.points > best[0]:
             best = (v.points, v.max_points)
     return best
+
+
+async def current_challenge(db: AsyncSession, class_id: uuid.UUID, now: datetime) -> ClassChallenge | None:
+    """Последний челлендж класса — пока идёт и ещё неделю после (с итогом)."""
+    ch = await db.scalar(select(ClassChallenge).where(ClassChallenge.class_id == class_id)
+                         .order_by(ClassChallenge.created_at.desc()).limit(1))
+    return ch if ch and ch.ends_at + CHALLENGE_SHOWN_AFTER > now else None
+
+
+async def challenge_out(db: AsyncSession, ch: ClassChallenge, now: datetime, me: uuid.UUID | None = None) -> ChallengeOut:
+    until = min(ch.ends_at, now)
+    rows = dict((await db.execute(
+        select(TaskAttempt.user_id, func.count())
+        .join(ClassMember, (ClassMember.user_id == TaskAttempt.user_id) & (ClassMember.class_id == ch.class_id))
+        .where(TaskAttempt.is_correct.is_(True), TaskAttempt.created_at >= ch.starts_at, TaskAttempt.created_at < until)
+        .group_by(TaskAttempt.user_id))).all())
+    return ChallengeOut(id=ch.id, goal=ch.goal, done=sum(rows.values()), starts_at=ch.starts_at, ends_at=ch.ends_at,
+                        active=ch.ends_at > now, mine=rows.get(me, 0) if me else None)
 
 
 @router.post("", response_model=ClassBrief, dependencies=[Depends(user_write_limit)])
@@ -148,10 +192,15 @@ async def my_classes(user: User = Depends(get_current_user), db: AsyncSession = 
             assignments.append(StudentAssignment(id=a.id, title=a.title, due_date=a.due_date, created_at=a.created_at,
                                                  class_name=c.name, points=best[0] if best else None,
                                                  max_points=best[1] if best else None))
+    now = datetime.now(timezone.utc)
+    challenges: list[StudentChallenge] = []
+    for c in joined:
+        if ch := await current_challenge(db, c.id, now):
+            challenges.append(StudentChallenge(class_name=c.name, **(await challenge_out(db, ch, now, user.id)).model_dump()))
     return MineOut(
         owned=[ClassBrief(id=c.id, name=c.name, code=c.code, members=counts.get(c.id, 0)) for c in owned],
         joined=[ClassBrief(id=c.id, name=c.name) for c in joined],
-        assignments=assignments,
+        assignments=assignments, challenges=challenges,
     )
 
 
@@ -220,9 +269,36 @@ async def build_detail(db: AsyncSession, c: Classroom) -> ClassDetail:
     for n in range(1, 26):
         vals = [r.numbers[str(n)] for r in rows if r.numbers[str(n)] is not None]
         average[str(n)] = round(sum(vals) / len(vals), 2) if vals else None
+    ch = await current_challenge(db, c.id, now)
     return ClassDetail(id=c.id, name=c.name, code=c.code, students=rows, average=average,
                        assignments=[AssignmentOut(id=a.id, title=a.title, due_date=a.due_date, created_at=a.created_at)
-                                    for a in assignments])
+                                    for a in assignments],
+                       challenge=await challenge_out(db, ch, now) if ch else None)
+
+
+@router.post("/{class_id}/challenge", response_model=ChallengeOut, dependencies=[Depends(user_write_limit)])
+async def start_challenge(class_id: uuid.UUID, payload: ChallengeIn, user: User = Depends(get_current_user),
+                          db: AsyncSession = Depends(get_db)):
+    c = await _owned(db, user, class_id)
+    now = datetime.now(timezone.utc)
+    ch = await current_challenge(db, c.id, now)
+    if ch and ch.ends_at > now:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Челлендж уже идёт — дождитесь конца или остановите его")
+    ch = ClassChallenge(class_id=c.id, goal=payload.goal, starts_at=now, ends_at=now + timedelta(days=payload.days))
+    db.add(ch)
+    await db.commit()
+    return await challenge_out(db, ch, now)
+
+
+@router.delete("/{class_id}/challenge", status_code=204, dependencies=[Depends(user_write_limit)])
+async def stop_challenge(class_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    c = await _owned(db, user, class_id)
+    ch = await current_challenge(db, c.id, datetime.now(timezone.utc))
+    if not ch:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Челленджа нет")
+    await db.delete(ch)
+    await db.commit()
+    return Response(status_code=204)
 
 
 @router.post("/{class_id}/code", response_model=ClassBrief, dependencies=[Depends(user_write_limit)])

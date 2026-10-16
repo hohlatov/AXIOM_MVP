@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { ChallengeBar } from "@/components/ChallengeBar";
 import { RailCard } from "@/components/WithRail";
 import { Button } from "@/components/ui";
 import { ApiError, apiFetch } from "@/lib/api";
@@ -81,6 +82,12 @@ export function ClassCard() {
           ))}
         </ul>
       )}
+      {mine.challenges.map((ch) => (
+        <div key={ch.id} className="mt-2 rounded-lg bg-paper px-3 py-2" aria-label={`Челлендж класса ${ch.class_name}`} role="region">
+          <p className="mb-1 text-xs text-muted">Челлендж · {ch.class_name}</p>
+          <ChallengeBar ch={ch} />
+        </div>
+      ))}
       {mine.assignments.length > 0 && (
         <ul className="mt-2 space-y-1.5 text-sm" aria-label="Задания от учителя">
           {mine.assignments.map((a) => (
