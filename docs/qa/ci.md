@@ -11,7 +11,7 @@ Workflow — [.github/workflows/ci.yml](../../.github/workflows/ci.yml). Зап�
 | **frontend — типы, линтер, юнит-тесты, сборка** | ошибки типов, правила ESLint, регрессии в чистой логике (`apiFetch`, формулы), падение `next build` | `cd axiom-frontend && npm ci && npx tsc --noEmit && npx eslint . && npm test && npm run build` |
 | **e2e — ключевой путь в браузере** | поломку реального пути ученика: регистрация, вход/выход, занятие, журнал ошибок, практика | [e2e.md](e2e.md) |
 | **зависимости frontend** | уязвимости уровня high и выше в рабочих зависимостях | `cd axiom-frontend && npm audit --omit=dev --audit-level=high` |
-| **docker compose** | опечатки в `docker-compose.yml` и `deploy/share/docker-compose.yml` | `cp .env.example .env && docker compose config -q` |
+| **docker compose** | опечатки в `docker-compose.yml` | `cp .env.example .env && docker compose config -q` |
 | **образ backend / frontend** | поломку `Dockerfile` (то, что тесты не видят) | `docker build axiom-backend`, `docker build axiom-frontend` |
 
 Красный `audit` не означает сломанный код: он краснеет, когда появилась новая публикация об уязвимости. Реакция — обновить

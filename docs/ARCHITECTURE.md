@@ -100,7 +100,7 @@
 | Dev | `docker compose up` (db, redis, backend с `--reload` и миграциями при старте, ai, frontend) | работает |
 | Метрики | `python -m app.metrics_report` (в контейнере backend): воронка, активация, D1/D7, WAPS10 | по запросу |
 | Демо-данные | `DEMO_PASSWORD=... python -m app.demo_seed` (в контейнере backend): пересоздаёт `demo_masha@example.com` и `demo_dima@example.com` | для показа |
-| Стенд для коллег | `deploy/share/` — отдельный compose-проект за Caddy | работает локально; туннель из нашей сети не подключается |
+| Прод | `deploy/prod/` — compose за Caddy с HTTPS, https://goaxiom.ru | см. [deploy/prod.md](deploy/prod.md); стенд для коллег `deploy/share` удалён 16.10.2026 |
 | Production | VPS в РФ (2 vCPU / 4 ГБ), Caddy с HTTPS, бэкапы, мониторинг | **нет**, P0 — [TASKS.md](TASKS.md) |
 
 ## 8. Качество
