@@ -83,14 +83,10 @@ export default function PlacementPage() {
           <Result result={result} />
         ) : !step ? (
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Входная диагностика</p>
-            <h1 className="mt-2 font-display font-semibold tracking-tight text-2xl text-ink">Разметим путь</h1>
-            <div className="mt-5 rounded-card border border-hairline bg-card p-5 text-sm text-ink leading-relaxed">
-              <p>Это не контрольная. Оценки не будет.</p>
-              <p className="mt-2">По два задания на каждую тему, около 10 минут.</p>
-              <p className="mt-2">Не знаешь ответ, жми «Не знаю».</p>
-              <p className="mt-2 text-muted">Можно прерваться и потом продолжить с того же задания.</p>
-            </div>
+            <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Проверка уровня</p>
+            <h1 className="mt-2 font-display font-semibold tracking-tight text-2xl text-ink">Узнаем, что ты уже умеешь</h1>
+            <p className="mt-3 text-base text-ink">14 заданий · ~10 минут · без оценок</p>
+            <p className="mt-1 text-base text-muted">Не знаешь ответ, жми «Не знаю».</p>
             {error && <p className="mt-3 text-sm text-brick">{error}</p>}
             <div className="mt-5 flex gap-3">
               <Button onClick={start} disabled={busy}>
@@ -182,12 +178,12 @@ function Result({ result }: { result: PlacementResult }) {
   const start = result.growth[0] ?? null;
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Итог диагностики</p>
-      <h1 className="mt-2 font-display font-semibold tracking-tight text-2xl text-ink">Путь размечен</h1>
+      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Проверка пройдена</p>
+      <h1 className="mt-2 font-display font-semibold tracking-tight text-2xl text-ink">Вот что мы узнали</h1>
 
       {result.strong.length > 0 && (
         <section className="mt-5 rounded-card border border-hairline bg-card p-5">
-          <p className="text-sm font-medium text-ink">Это у тебя есть</p>
+          <p className="text-sm font-medium text-ink">Уже умеешь</p>
           <ul className="mt-2 space-y-1 text-sm text-ink">
             {result.strong.map((t) => (
               <li key={t}>✓ {t}</li>
@@ -197,7 +193,7 @@ function Result({ result }: { result: PlacementResult }) {
       )}
       {result.growth.length > 0 && (
         <section className="mt-3 rounded-card border border-hairline bg-card p-5">
-          <p className="text-sm font-medium text-ink">Здесь быстрее всего появятся баллы</p>
+          <p className="text-sm font-medium text-ink">Подтянуть</p>
           <ul className="mt-2 space-y-1 text-sm text-ink">
             {result.growth.map((t) => (
               <li key={t}>→ {t}</li>
@@ -205,7 +201,6 @@ function Result({ result }: { result: PlacementResult }) {
           </ul>
         </section>
       )}
-      <p className="mt-4 rounded-lg bg-paper px-4 py-3 text-sm text-ink">{result.comment}</p>
       {result.xp_awarded > 0 && <p className="mt-2 font-mono text-sm text-muted">+{result.xp_awarded} XP</p>}
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -221,7 +216,7 @@ function Result({ result }: { result: PlacementResult }) {
           href="/path"
           className="focus-ring rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper"
         >
-          Открыть путь
+          На главную
         </Link>
       </div>
     </div>

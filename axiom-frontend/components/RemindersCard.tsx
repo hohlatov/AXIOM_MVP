@@ -36,7 +36,7 @@ export function RemindersCard() {
   return (
     <RailCard title="Напоминания">
       {!r.has_email ? (
-        <p className="text-sm text-muted">Напоминания приходят на почту, а в аккаунте её нет (вход через VK).</p>
+        <p className="text-sm text-muted">Напоминания приходят на почту, а у тебя вход через VK.</p>
       ) : (
         <>
           <label className="flex items-center justify-between gap-3 text-sm text-ink">
@@ -54,8 +54,8 @@ export function RemindersCard() {
             </label>
           )}
           <p className="mt-2 text-xs text-muted">
-            В дни занятий из твоей цели и только если пятиминутка ещё не решена. Отключить можно здесь или по ссылке в письме.
-            {r.enabled && !r.mail_ready && " Письма начнут приходить, как только подключим почту сервиса."}
+            Только в дни занятий, если пятиминутка не решена.
+            {r.enabled && !r.mail_ready && " Письма скоро заработают."}
           </p>
         </>
       )}

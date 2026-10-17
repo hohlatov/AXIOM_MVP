@@ -4,6 +4,7 @@ import { MathText } from "@/components/MathText";
 import { ErrorHint } from "@/components/ErrorHint";
 import { useCallback, useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
+import { Info } from "@/components/Info";
 import { useRequireAuth } from "@/lib/auth";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
@@ -56,9 +57,12 @@ export default function MistakesPage() {
     <Shell>
       <WithRail rail={all && <MistakesRail all={all} />} label="Сводка по ошибкам" mainClassName="max-w-2xl xl:max-w-3xl">
         <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">Журнал ошибок</h1>
-        <p className="mt-1 text-sm text-muted">
-          Разбери ошибку, а через день реши похожее задание. Тогда она закроется.
-          За исправленную ошибку XP больше, чем за лёгкий верный ответ.
+        <p className="mt-1 flex items-center gap-2 text-base text-muted">
+          Разбери ошибку, через день реши похожее.
+          <Info label="Как закрывается ошибка">
+            Нажми «Разобрать»: увидишь ответ и решение. Не раньше чем через день реши похожее задание верно, и ошибка
+            закроется. За это дают больше XP, чем за обычный ответ.
+          </Info>
         </p>
 
         <div className="mt-5 flex gap-1 rounded-lg border border-hairline bg-card p-1 w-fit" role="tablist">
@@ -165,13 +169,6 @@ function MistakesRail({ all }: { all: Mistake[] }) {
           </ul>
         </RailCard>
       )}
-      <RailCard title="Как закрывается ошибка">
-        <ol className="list-decimal space-y-1 pl-4 text-sm text-ink">
-          <li>Разбери: ответ, решение, типовая ошибка.</li>
-          <li>Не раньше чем через день реши похожее задание.</li>
-          <li>Решил верно, и ошибка исправлена.</li>
-        </ol>
-      </RailCard>
     </>
   );
 }

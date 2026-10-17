@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
+import { Info } from "@/components/Info";
 
 export type Plan = {
   exam_date: string;
@@ -39,18 +40,11 @@ export function PlanCard({ plan: given }: { plan?: Plan | null } = {}) {
         <p className="text-sm font-semibold text-ink">План на неделю · {done} из {plan.focus.length}</p>
         <p className="font-mono text-xs text-muted">до ОГЭ {plan.days_left} дн.</p>
       </div>
-      <p className="mt-1 text-sm text-muted">
-        {plan.target_points !== null ? (
-          <>
-            Цель «{plan.target_grade}»: от <span className="font-mono text-ink">{plan.target_points}</span> баллов
-            {plan.forecast !== null && <>, прогноз сейчас <span className="font-mono text-ink">{plan.forecast}</span>
-              {plan.points_gap ? <>, не хватает <span className="font-mono text-ink">{plan.points_gap}</span></> : ", цель достигнута"}</>}
-            <span className="text-xs"> ({plan.scale_note})</span>.
-          </>
-        ) : (
-          <><Link href="/goal" className="text-sigtext underline-offset-2 hover:underline">Задай цель</Link>, и план покажет, сколько баллов не хватает.</>
-        )}
-      </p>
+      {plan.target_points !== null && plan.forecast !== null && (
+        <p className="mt-1 text-sm text-muted">
+          Цель «{plan.target_grade}»: {plan.points_gap ? <>не хватает <span className="font-mono text-ink">{plan.points_gap}</span> баллов</> : "достигнута!"}
+        </p>
+      )}
       <ul className="mt-3 grid gap-2 sm:grid-cols-3">
         {plan.focus.map((f) => (
           <li key={f.number}>
@@ -68,7 +62,14 @@ export function PlanCard({ plan: given }: { plan?: Plan | null } = {}) {
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-xs text-muted">Номера выбраны там, где баллы прибавятся быстрее всего. План обновляется по понедельникам.</p>
+      <p className="mt-2 flex items-center gap-2 text-xs text-muted">
+        Здесь баллы прибавятся быстрее всего
+        <Info label="Как выбран план">
+          Три номера, где ты ближе всего к освоению. План обновляется по понедельникам.
+          {plan.target_points !== null && ` Цель «${plan.target_grade}» это от ${plan.target_points} баллов (${plan.scale_note}).`}
+          {plan.target_points === null && " Задай цель в «Профиле», и план покажет, сколько баллов не хватает."}
+        </Info>
+      </p>
     </section>
   );
 }

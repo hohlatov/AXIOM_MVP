@@ -25,8 +25,7 @@ export function InviteCard() {
   return (
     <RailCard title="Позови друга">
       <p className="text-sm text-ink">
-        Когда друг решит {r.friend_min_answers} заданий, вам обоим на неделю: +{r.reward.oge_grade} проверок решений части 2
-        и +{r.reward.hint} подсказок.
+        Друг решит {r.friend_min_answers} заданий, и вам обоим неделя бонусов: +{r.reward.hint} подсказок и +{r.reward.oge_grade} проверок.
       </p>
       <p className="mt-2 break-all font-mono text-xs text-muted">{link}</p>
       <div className="mt-2 flex flex-wrap gap-3 text-sm">

@@ -49,7 +49,7 @@ export function ParentCard() {
     <RailCard title="Отчёт родителю">
       {!p.email ? (
         <form onSubmit={(e) => { e.preventDefault(); if (email.trim()) void link(email.trim()); }} className="space-y-2">
-          <p className="text-sm text-ink">Раз в неделю родитель получит короткое письмо: сколько занимался, что освоил, прогноз.</p>
+          <p className="text-sm text-ink">Родитель будет получать отчёт раз в неделю.</p>
           <input type="email" aria-label="Почта родителя" placeholder="почта родителя" value={email} onChange={(e) => setEmail(e.target.value)}
                  className="focus-ring w-full rounded-lg border border-hairline bg-card px-2 py-1.5 text-sm text-ink" />
           <button type="submit" disabled={busy || !email.trim()}
@@ -71,7 +71,7 @@ export function ParentCard() {
         </div>
       )}
       {note && <p role="status" className="mt-2 text-xs text-muted">{note}</p>}
-      <p className="mt-2 text-xs text-muted">В отчёте только числа. Твои ответы и сообщения родитель не увидит.</p>
+      <p className="mt-2 text-xs text-muted">Только числа, без твоих ответов.</p>
     </RailCard>
   );
 }

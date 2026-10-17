@@ -7,7 +7,7 @@ import { ReportProblem } from "@/components/ReportProblem";
 import { Shell } from "@/components/Shell";
 import { Skeleton } from "@/components/Skeleton";
 import { VisualSpec } from "@/components/VisualSpec";
-import { RailCard, WithRail } from "@/components/WithRail";
+import { Info } from "@/components/Info";
 import { TaskVisual } from "@/components/oge/TaskVisual";
 import { Button } from "@/components/ui";
 import { apiFetch } from "@/lib/api";
@@ -36,23 +36,15 @@ export default function DailyPage() {
   const current = daily?.tasks.find((t) => t.answered === null);
   return (
     <Shell>
-      <WithRail label="О пятиминутке" mainClassName="max-w-2xl xl:max-w-3xl" rail={daily && (
-        <>
-          <RailCard title="Серия">
-            <p className="font-mono text-3xl text-ink">{daily.streak} <span className="text-base text-muted">{days(daily.streak)} подряд</span></p>
-            <p className="mt-1 text-xs text-muted">Засчитывается, когда решены все 5 заданий. Серия держится до конца дня.</p>
-          </RailCard>
-          <RailCard title="Из чего набор">
-            <ul className="space-y-1.5 text-sm text-ink">
-              <li><span className="text-sigtext">●</span> похожие на твои ошибки</li>
-              <li><span className="text-ai">●</span> повторение тем, которые давно не трогал</li>
-              <li><span className="text-muted">●</span> номера ОГЭ, где пока меньше всего верных</li>
-            </ul>
-          </RailCard>
-        </>
-      )}>
+      <div className="mx-auto max-w-2xl">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Пятиминутка</h1>
-        <p className="mt-1 text-sm text-muted">5 заданий на сегодня, около пяти минут.</p>
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-base text-muted">
+          5 заданий, около 5 минут{daily && daily.streak > 0 && <> · серия <span className="font-mono text-amber">{daily.streak}</span> {days(daily.streak)}</>}
+          <Info label="Из чего набор">
+            Задания похожи на твои ошибки, повторяют давние темы и номера, где пока меньше всего верных. Серия растёт, когда
+            решены все 5 заданий за день.
+          </Info>
+        </p>
         {error && <p className="mt-6 text-sm text-brick">Не получилось собрать пятиминутку. Обнови страницу через минуту.</p>}
         {!daily && !error && <div className="mt-6"><Skeleton lines={4} /></div>}
         {daily && (
@@ -73,7 +65,7 @@ export default function DailyPage() {
             )}
           </>
         )}
-      </WithRail>
+      </div>
     </Shell>
   );
 }

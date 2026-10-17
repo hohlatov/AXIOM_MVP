@@ -6,9 +6,8 @@ import { Button } from "@/components/ui";
 import { OgeContextBlock } from "@/components/oge/OgeContextBlock";
 import { OgePart2Card } from "@/components/oge/OgePart2Card";
 import { OgeTaskCard } from "@/components/oge/OgeTaskCard";
-import { OgeForecastCard } from "@/components/OgeForecastCard";
 import { Skeleton } from "@/components/Skeleton";
-import { RailCard, WithRail } from "@/components/WithRail";
+import { Info } from "@/components/Info";
 import { ShareButtons } from "@/components/ShareButtons";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
@@ -38,8 +37,12 @@ export default function OgePage() {
     <Shell>
       <div className="max-w-5xl 2xl:max-w-none">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Варианты ОГЭ</h1>
-        <p className="mt-1 text-sm text-muted">
-          Задания 1–25 в формате ОГЭ: часть 1 с кратким ответом и часть 2 с развёрнутым решением.
+        <p className="mt-1 flex items-center gap-2 text-base text-muted">
+          25 заданий, как на экзамене, максимум 31 балл.
+          <Info label="Как устроен ОГЭ">
+            Задания 1–5: блок с общим условием. 6–19: краткий ответ, по 1 баллу. 20–25: развёрнутое решение, до 2 баллов.
+            На экзамен дают 3 ч 55 мин.
+          </Info>
         </p>
         <div role="tablist" aria-label="Режим" className="mt-5 inline-flex gap-1 rounded-lg border border-hairline bg-card p-1">
           {([["variant", "Вариант"], ["numbers", "По номерам"]] as const).map(([key, label]) => (
@@ -55,21 +58,7 @@ export default function OgePage() {
           ))}
         </div>
         <div className="mt-6">
-          <WithRail from="2xl" label="Прогноз и устройство экзамена" rail={
-            <>
-              <OgeForecastCard compact />
-              <RailCard title="Как устроен ОГЭ">
-                <ul className="space-y-1.5 text-sm text-ink">
-                  <li><span className="font-mono">1–5</span>: блок с общим условием</li>
-                  <li><span className="font-mono">6–19</span>: краткий ответ, по 1 баллу</li>
-                  <li><span className="font-mono">20–25</span>: развёрнутое решение, до 2 баллов</li>
-                  <li>Максимум <span className="font-mono">31</span> балл, время 3 ч 55 мин</li>
-                </ul>
-              </RailCard>
-            </>
-          }>
             {mode === "variant" ? <VariantMode /> : <NumbersMode initial={startNumber ?? 9} />}
-          </WithRail>
         </div>
       </div>
     </Shell>
@@ -151,7 +140,7 @@ function VariantMode() {
       <section className="max-w-xl rounded-card border border-hairline bg-card p-6">
         <p className="font-display text-lg font-semibold text-ink">Вариант ОГЭ</p>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          25 заданий, как на экзамене. Решай в любом порядке, прогресс сохраняется. Максимум 31 балл.
+          Решай в любом порядке, прогресс сохраняется.
         </p>
         <Button className="mt-5" onClick={start} disabled={busy}>Начать вариант</Button>
       </section>
