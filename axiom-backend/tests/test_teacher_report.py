@@ -46,6 +46,6 @@ async def test_weekly_summary_to_teacher(client):
     assert await teacher_report.run_teacher_reports(monday + timedelta(hours=2), send=fake_send) == 0   # раз в неделю
     to, subject, body = sent[0]
     assert to == "teacher@school.ru" and "9А" in body
-    assert "занимались на неделе — 1" in body and "Не занимались: Борис." in body
+    assert "занимались на неделе: 1" in body and "Не занимались: Борис." in body
     assert "Задание «Вариант на дом»: сделали 0 из 2" in body
     assert "anya@school.ru" not in body and "/teacher" in body

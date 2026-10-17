@@ -7,8 +7,8 @@ const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", 
 const mono = JetBrains_Mono({ subsets: ["latin", "cyrillic"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "AXIOM — тренажёр для подготовки к ОГЭ",
-  description: "Тренажёр по математике и русскому языку с живой картой навыков для подготовки к ОГЭ",
+  title: "AXIOM · подготовка к ОГЭ по математике",
+  description: "Подготовка к ОГЭ по математике: план на неделю, занятия по 5 минут, разбор ошибок и прогноз баллов",
 };
 
 // Применяем сохранённую тему до отрисовки, чтобы не было вспышки не той темы.

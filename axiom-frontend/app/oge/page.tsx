@@ -60,10 +60,10 @@ export default function OgePage() {
               <OgeForecastCard compact />
               <RailCard title="Как устроен ОГЭ">
                 <ul className="space-y-1.5 text-sm text-ink">
-                  <li><span className="font-mono">1–5</span> — блок с общим условием (практическая задача)</li>
-                  <li><span className="font-mono">6–19</span> — краткий ответ, по 1 баллу</li>
-                  <li><span className="font-mono">20–25</span> — развёрнутое решение, до 2 баллов</li>
-                  <li>Максимум — <span className="font-mono">31</span> балл, время — 3 ч 55 мин</li>
+                  <li><span className="font-mono">1–5</span>: блок с общим условием</li>
+                  <li><span className="font-mono">6–19</span>: краткий ответ, по 1 баллу</li>
+                  <li><span className="font-mono">20–25</span>: развёрнутое решение, до 2 баллов</li>
+                  <li>Максимум <span className="font-mono">31</span> балл, время 3 ч 55 мин</li>
                 </ul>
               </RailCard>
             </>
@@ -87,14 +87,14 @@ function Comparison({ variantId }: { variantId: string }) {
   return (
     <div aria-label="Сравнение с прошлым пробником" className="mt-4 rounded-lg bg-paper px-4 py-3 text-sm text-ink">
       <p>
-        Прошлый пробник — <span className="font-mono">{before}</span>, сейчас — <span className="font-mono">{h.variants[0].points}</span>
-        {h.delta > 0 ? <span className="ml-1 font-mono text-teal">(+{h.delta})</span> : h.delta < 0 ? <span className="ml-1 font-mono text-brick">({h.delta})</span> : " — так же"}.
+        Прошлый пробник: <span className="font-mono">{before}</span>, сейчас: <span className="font-mono">{h.variants[0].points}</span>
+        {h.delta > 0 ? <span className="ml-1 font-mono text-teal">(+{h.delta})</span> : h.delta < 0 ? <span className="ml-1 font-mono text-brick">({h.delta})</span> : ", так же"}.
       </p>
       {h.gained.length > 0 && <p className="mt-1">Стали твоими: <span className="font-mono">{h.gained.map((n) => `№${n}`).join(", ")}</span>.</p>}
-      {h.lost.length > 0 && <p className="mt-1 text-muted">Не сошлись в этот раз: <span className="font-mono">{h.lost.map((n) => `№${n}`).join(", ")}</span> — их стоит повторить.</p>}
+      {h.lost.length > 0 && <p className="mt-1 text-muted">Не сошлись в этот раз: <span className="font-mono">{h.lost.map((n) => `№${n}`).join(", ")}</span>. Их стоит повторить.</p>}
       {h.delta > 0 && before >= 0 && (
         <div className="mt-2">
-          <p className="text-xs text-muted">Поделись ростом — в карточке только баллы, без имени и почты:</p>
+          <p className="text-xs text-muted">Поделись ростом. В карточке только баллы, без имени и почты:</p>
           <div className="mt-1">
             <ShareButtons path={sharePath.mock(before, h.variants[0].points)} what="mock"
                           text={`Пробник ОГЭ по математике: ${before} → ${h.variants[0].points}`} />
@@ -151,8 +151,7 @@ function VariantMode() {
       <section className="max-w-xl rounded-card border border-hairline bg-card p-6">
         <p className="font-display text-lg font-semibold text-ink">Вариант ОГЭ</p>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          25 заданий как на экзамене: блок 1–5 с общим условием, задания 6–19 с кратким ответом (по 1 баллу) и 20–25
-          с развёрнутым решением (до 2 баллов). Решай в любом порядке, прогресс сохраняется. Максимум — 31 балл.
+          25 заданий, как на экзамене. Решай в любом порядке, прогресс сохраняется. Максимум 31 балл.
         </p>
         <Button className="mt-5" onClick={start} disabled={busy}>Начать вариант</Button>
       </section>

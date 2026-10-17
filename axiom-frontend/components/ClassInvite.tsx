@@ -23,7 +23,7 @@ export function ClassInvite({ code, className }: { code: string; className: stri
     const w = window.open("", "_blank", "width=700,height=900");
     if (!w || !svg) return;
     // Отдельный документ для печати: крупный QR, ссылка и код — для доски или раздачи ученикам
-    w.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Класс ${escapeHtml(className)} — AXIOM</title>
+    w.document.write(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Класс ${escapeHtml(className)} · AXIOM</title>
       <style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px;color:#111}h1{font-size:28px;margin:0 0 8px}
       .qr{width:360px;margin:24px auto}.code{font:700 40px/1 monospace;letter-spacing:.2em;margin:16px 0}p{font-size:18px}</style>
       </head><body><h1>Подготовка к ОГЭ в AXIOM</h1><p>Класс «${escapeHtml(className)}»</p>
@@ -39,7 +39,7 @@ export function ClassInvite({ code, className }: { code: string; className: stri
       {svg && <div className="h-28 w-28 shrink-0 bg-white p-1" aria-label="QR-код приглашения в класс" role="img"
                    dangerouslySetInnerHTML={{ __html: svg }} />}
       <div className="min-w-0 flex-1 space-y-2 text-sm">
-        <p className="text-ink">Ссылка-приглашение: ученик откроет — и класс подключится без ввода кода.</p>
+        <p className="text-ink">По этой ссылке ученик вступит в класс без ввода кода.</p>
         <p className="break-all font-mono text-xs text-muted">{link}</p>
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={() => { void navigator.clipboard?.writeText(link); setCopied(true); }}>

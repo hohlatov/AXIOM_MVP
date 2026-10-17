@@ -31,7 +31,7 @@ export default function GoalPage() {
         setRhythm(g.rhythm_goal);
         setDays(g.study_days);
       })
-      .catch(() => setError("Не получилось загрузить настройки — можно просто пропустить этот шаг"));
+      .catch(() => setError("Не получилось загрузить настройки. Этот шаг можно пропустить"));
   }, [user]);
 
   async function save(skipped: boolean) {
@@ -70,8 +70,8 @@ export default function GoalPage() {
           </button>
         </div>
 
-        <h1 className="mt-8 font-display font-semibold tracking-tight text-2xl text-ink">Пара вопросов — и начнём</h1>
-        <p className="mt-1 text-sm text-muted">Меняется в любой момент. Если не знаешь — пропускай.</p>
+        <h1 className="mt-8 font-display font-semibold tracking-tight text-2xl text-ink">Пара вопросов, и начнём</h1>
+        <p className="mt-1 text-sm text-muted">Можно поменять в любой момент. Не знаешь, пропускай.</p>
 
         <section className="mt-8 rounded-card border border-hairline bg-card p-5">
           <p className="text-sm font-medium text-ink">Экзамен</p>
@@ -109,7 +109,7 @@ export default function GoalPage() {
 
         <section className="mt-4 rounded-card border border-hairline bg-card p-5">
           <p className="text-sm font-medium text-ink">Сколько раз в неделю заниматься?</p>
-          <p className="mt-1 text-xs text-muted">Одно занятие — 20–30 минут. Лучше 2 стабильно, чем 4 на бумаге.</p>
+          <p className="mt-1 text-xs text-muted">Одно занятие 20–30 минут. Лучше 2 раза, но каждую неделю.</p>
           <div className="mt-3 flex gap-2" role="radiogroup" aria-label="Занятий в неделю">
             {[2, 3, 4].map((r) => (
               <button
@@ -140,7 +140,7 @@ export default function GoalPage() {
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted">Напоминания появятся позже — дни сохраним заранее.</p>
+          <p className="mt-2 text-xs text-muted">Напоминания включаются в «Профиле».</p>
         </section>
 
         {error && <p className="mt-4 text-sm text-brick">{error}</p>}

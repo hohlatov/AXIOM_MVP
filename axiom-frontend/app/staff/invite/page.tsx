@@ -29,20 +29,20 @@ function Invite() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (password.length < 12) { setError("Пароль — не короче 12 символов"); return; }
+    if (password.length < 12) { setError("Пароль не короче 12 символов"); return; }
     if (password !== confirm) { setError("Пароли не совпадают"); return; }
     setBusy(true);
     try {
       await apiFetch("/api/v1/staff/invite/accept", { method: "POST", body: JSON.stringify({ token, password }) });
       setDone(true);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Не получилось — попробуйте ещё раз");
+      setError(err instanceof ApiError ? err.message : "Не получилось. Попробуйте ещё раз");
     } finally {
       setBusy(false);
     }
   }
 
-  if (invalid) return <p className="text-sm text-ink">Приглашение недействительно или истекло — попросите прислать новое.</p>;
+  if (invalid) return <p className="text-sm text-ink">Приглашение недействительно или истекло. Попросите прислать новое.</p>;
   if (!info) return null;
   if (done) {
     return (
@@ -55,7 +55,7 @@ function Invite() {
   return (
     <form onSubmit={submit} className="space-y-4">
       <p className="text-sm text-ink">
-        Приглашение для <b>{info.email}</b>, роль — «{ROLE_LABEL[info.role] ?? info.role}». Задайте пароль для входа.
+        Приглашение для <b>{info.email}</b>, роль «{ROLE_LABEL[info.role] ?? info.role}». Задайте пароль для входа.
       </p>
       <TextField label="Пароль (от 12 символов)" type="password" autoComplete="new-password" value={password}
                  onChange={(e) => setPassword(e.target.value)} />

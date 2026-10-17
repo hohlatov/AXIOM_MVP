@@ -94,7 +94,7 @@ function Lesson() {
       track("lesson_finished", { topic: s.topic, mode: s.mode, outcome: s.outcome, counted: s.counted, xp: s.xp_earned });
       setSummary(s);
     } catch {
-      setError("Не получилось завершить занятие. Ответы сохранены — попробуй ещё раз");
+      setError("Не получилось завершить занятие. Ответы сохранены, попробуй ещё раз");
     } finally {
       setBusy(false);
     }
@@ -235,17 +235,17 @@ function Cover({ topic, mode, cover, busy, error, onStart }: {
       {cover && <p className="mt-1 text-sm text-muted">{cover.blurb}</p>}
       <div className="mt-5 rounded-card border border-hairline bg-card p-5 text-sm text-ink">
         {mode === "review" ? (
-          <p>5 заданий, около 5 минут. Проверим, что тема держится: 4 верных — и следующее повторение отодвинется.</p>
+          <p>5 заданий, около 5 минут. Проверим, что тема держится: 4 верных, и следующее повторение будет нескоро.</p>
         ) : (
           <ol className="space-y-2">
-            <li><span className="font-mono text-sigtext">1</span> · Короткий чек — 4 задания, чтобы понять, с чего начинать</li>
-            <li><span className="font-mono text-sigtext">2</span> · Тренировка — 3 блока по 5 заданий, сложность подстраивается</li>
-            <li><span className="font-mono text-sigtext">3</span> · Контроль — 3 задания без подсказок, нужно 2 верных</li>
+            <li><span className="font-mono text-sigtext">1</span> · Короткий чек: 4 задания, чтобы понять, с чего начать</li>
+            <li><span className="font-mono text-sigtext">2</span> · Тренировка: 3 блока по 5 заданий</li>
+            <li><span className="font-mono text-sigtext">3</span> · Контроль: 3 задания без подсказок, нужно 2 верных</li>
           </ol>
         )}
         {cover && <p className="mt-4 text-muted">Около {cover.minutes} минут · закончить можно в любой момент</p>}
         {cover?.status === "locked" && (
-          <p className="mt-3 text-amber">{cover.reason}. Открыть можно и так — но будет труднее.</p>
+          <p className="mt-3 text-amber">{cover.reason}. Открыть можно, но будет труднее.</p>
         )}
       </div>
       {error && <p className="mt-3 text-sm text-brick">{error}</p>}
@@ -340,10 +340,10 @@ function BlockBreak({ info, busy, onContinue, onFinish }: {
         {info.correct} из {info.total}
       </p>
       <p className="mt-1 text-sm text-muted">
-        {info.blocks_left > 0 ? `Осталось блоков: ${info.blocks_left}, потом короткий контроль.` : "Дальше — контроль."}
+        {info.blocks_left > 0 ? `Осталось блоков: ${info.blocks_left}, потом короткий контроль.` : "Дальше контроль."}
       </p>
       {info.suggest_finish && (
-        <p className="mt-3 text-sm text-ink">Ты занимаешься уже полчаса. Можно остановиться — продолжишь с этого места.</p>
+        <p className="mt-3 text-sm text-ink">Ты занимаешься уже полчаса. Можно остановиться и продолжить потом с этого места.</p>
       )}
       <div className="mt-5 flex flex-wrap gap-2">
         <Button onClick={onContinue} disabled={busy}>Дальше</Button>
@@ -359,7 +359,7 @@ function Stuck({ info, busy, onAct }: {
   return (
     <div className="mt-6 rounded-card border border-hairline bg-card p-6">
       <p className="text-sm text-ink leading-relaxed">
-        Три подряд не сошлись. Скорее всего, не хватает одного шага — это нормально.
+        Три подряд не сошлись. Скорее всего, не хватает одного шага. Так бывает.
       </p>
       {info.example && <Example title="Посмотри на пример, потом попробуем проще" example={info.example} />}
       <div className="mt-5 flex flex-wrap gap-2">
@@ -375,7 +375,7 @@ function Stuck({ info, busy, onAct }: {
       </div>
       {info.prereq && (
         <p className="mt-3 text-sm text-muted">
-          Если отложим — сначала пройдём «{info.prereq}»: без неё эта тема не встанет.
+          Если отложим, сначала пройдём «{info.prereq}», без неё эта тема не получится.
         </p>
       )}
     </div>
@@ -450,7 +450,7 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
 
   const headline =
     phase === "check"
-      ? "Короткий чек — пойму, с чего начинать. Это не оценка 🔍"
+      ? "Короткий чек, чтобы понять, с чего начать. Это не оценка"
       : phase === "control"
       ? "Контроль: без подсказок"
       : phase === "review"
@@ -518,9 +518,9 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
             {result.xp_awarded > 0 && <span className="font-mono text-teal">+{result.xp_awarded} XP</span>}
           </div>
           {result.mistakes_fixed > 0 && (
-            <p className="mt-3 text-sm text-ink">Старая ошибка по этой теме исправлена — самое ценное действие.</p>
+            <p className="mt-3 text-sm text-ink">Старая ошибка по этой теме исправлена.</p>
           )}
-          {retried && <p className="mt-3 text-sm text-muted">Со второй попытки — засчитано, но без бонуса первой.</p>}
+          {retried && <p className="mt-3 text-sm text-muted">Со второй попытки: засчитано, но без бонуса.</p>}
           <Button onClick={onNext} className="mt-4">Дальше</Button>
         </div>
       ) : (
@@ -533,7 +533,7 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
                 Ответ: <span className="font-semibold"><MathText text={result.correct_answer ?? ""} /></span>
               </p>
               <p className="text-ink leading-relaxed"><MathText text={result.explanation ?? ""} /></p>
-              <p className="text-muted">Ошибка в журнале. Через день попадётся похожее задание — решишь, и она закроется.</p>
+              <p className="text-muted">Ошибка в журнале. Через день дадим похожее задание. Решишь, и она закроется.</p>
             </div>
           )}
           <div className="mt-4 flex flex-wrap gap-2">
@@ -564,18 +564,18 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
 }
 
 const OUTCOME_TEXT: Record<LessonSummary["outcome"], { title: string; text: string }> = {
-  passed: { title: "Тема освоена", text: "Тренировка и контроль пройдены. Через неделю попросим коротко повторить — так знание закрепится." },
-  control_failed: { title: "Почти", text: "Контроль пока не сдался. Тема остаётся доступной — попробуй ещё раз в следующий заход." },
-  partial: { title: "Занятие сохранено", text: "Продолжишь с того же места — ступень на пути отмечена «в работе»." },
+  passed: { title: "Тема освоена", text: "Тренировка и контроль пройдены. Через неделю попросим коротко повторить." },
+  control_failed: { title: "Почти", text: "Контроль пока не пройден. Попробуй ещё раз в следующий раз." },
+  partial: { title: "Занятие сохранено", text: "Продолжишь с того же места." },
   abandoned: { title: "Занятие сохранено", text: "Продолжишь с того же места." },
   stuck: { title: "Отложим до завтра", text: "Это не провал: тема просто требует опоры. Вернёмся к ней, когда опора будет." },
-  review_ok: { title: "Тема держится", text: "Повторение пройдено — следующее не скоро." },
+  review_ok: { title: "Тема держится", text: "Повторение пройдено, следующее нескоро." },
   review_weak: { title: "Стоит освежить", text: "Часть заданий не сошлась. Можно пройти занятие по теме ещё раз." },
 };
 
 const NOT_COUNTED: Record<string, string> = {
   too_short: "В ритм недели не попало: засчитываются 20 минут работы или занятие, пройденное целиком, но не быстрее 8 минут.",
-  already_counted_today: "Сегодня занятие уже засчитано — в ритм идёт одно в день.",
+  already_counted_today: "Сегодня занятие уже засчитано. В ритм идёт одно в день.",
   empty: "В этом занятии не было ответов.",
 };
 
@@ -619,12 +619,12 @@ function Summary({ summary }: { summary: LessonSummary }) {
         <p className="mt-4 border-t border-hairline pt-4 text-sm text-ink">
           {summary.counted
             ? left > 0
-              ? `Неделя: ${summary.rhythm.done_this_week} из ${summary.rhythm.goal}. Ещё ${pluralSessions(left)} — и неделя в ритме.`
+              ? `Неделя: ${summary.rhythm.done_this_week} из ${summary.rhythm.goal}. Ещё ${pluralSessions(left)}, и неделя выполнена.`
               : "Неделя в ритме."
             : NOT_COUNTED[summary.not_counted_reason ?? "too_short"] ?? ""}
         </p>
         {summary.postpone_to && (
-          <p className="mt-3 text-sm text-ink">Следующим лучше пройти «{summary.postpone_to}» — это опора для этой темы.</p>
+          <p className="mt-3 text-sm text-ink">Следующим лучше пройти «{summary.postpone_to}», без неё эта тема не получится.</p>
         )}
       </section>
 

@@ -82,7 +82,7 @@ def set_rhythm_goal(user: User, goal: int) -> None:
     одной фразой, а «цель со следующего понедельника» ею не объясняется."""
     if goal not in rules.ALLOWED_GOALS:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                            detail="Цель ритма — 2, 3 или 4 сессии в неделю")
+                            detail="Цель: 2, 3 или 4 занятия в неделю")
     user.rhythm_goal = goal
 
 

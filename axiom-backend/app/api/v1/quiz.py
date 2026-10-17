@@ -63,7 +63,7 @@ class QuizResult(BaseModel):
 async def _load(quiz_id: str) -> dict:
     raw = await get_redis().get(f"{PREFIX}{quiz_id}")
     if not raw:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Тест устарел — начните заново")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Тест устарел. Начните заново")
     return json.loads(raw)
 
 
@@ -117,7 +117,7 @@ async def result(quiz_id: str, db: AsyncSession = Depends(get_db)):
         answered=len(answers), correct=correct, part1_estimate=estimate, grade_hint=grade,
         strong=sorted(numbers[i] for i, a in answers.items() if a["correct"] and i in numbers),
         weak=sorted(numbers[i] for i in data["tasks"] if i in numbers and not answers.get(i, {}).get("correct")),
-        note="Ориентир по 12 заданиям части 1 — не результат экзамена. Точный прогноз и план — после регистрации.",
+        note="Это ориентир по 12 заданиям части 1, а не результат экзамена. Точный прогноз и план будут после регистрации.",
     )
 
 

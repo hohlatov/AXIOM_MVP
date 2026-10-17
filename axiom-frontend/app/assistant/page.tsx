@@ -159,9 +159,7 @@ export default function AssistantPage() {
 
       {aiUsed === false && (
         <Notice className="mt-4 max-w-2xl">
-          Сейчас ассистент отвечает заготовленными объяснениями, а не полноценной ИИ-моделью —
-          мы в процессе подключения настоящей модели. Тренажёр и проверка ответов уже работают
-          по-настоящему.
+          Помощник сейчас отвечает готовыми объяснениями. Тренажёр и проверка ответов работают как обычно.
         </Notice>
       )}
 
@@ -171,7 +169,7 @@ export default function AssistantPage() {
             {known && (known.weak_topics.length || known.recent_mistakes.length) ? (
               <div className="space-y-2 text-sm text-ink">
                 {known.weak_topics.length > 0 && <p>Слабые темы: {known.weak_topics.join(", ")}</p>}
-                {known.recent_mistakes.length > 0 && <p>Неисправленных ошибок: <span className="font-mono">{known.recent_mistakes.length}</span> — он учтёт их в объяснении</p>}
+                {known.recent_mistakes.length > 0 && <p>Неисправленных ошибок: <span className="font-mono">{known.recent_mistakes.length}</span>, он учтёт их в объяснении</p>}
               </div>
             ) : (
               <p className="text-sm text-muted">Пока ничего: появится после первых ответов в заданиях.</p>
@@ -223,7 +221,7 @@ export default function AssistantPage() {
               <div className="mt-6 text-center">
                 <p className="text-sm text-muted">
                   {subtopic ? <>Тема: «{subtopic.title}». Спроси что угодно или начни с готового вопроса.</>
-                    : <>Задайте вопрос по теме «{SUBJECT_LABELS[subject]}» — объясним «на пальцах». Можно выбрать тему выше.</>}
+                    : <>Задайте вопрос по теме «{SUBJECT_LABELS[subject]}», объясним простыми словами. Тему можно выбрать выше.</>}
                 </p>
                 {subtopic && (
                   <div className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Готовые вопросы">

@@ -102,7 +102,7 @@ function Task() {
 
       <section>
         <h2 className="font-semibold text-ink">История правок</h2>
-        {task.edits.length === 0 && <p className="mt-2 text-sm text-muted">Правок не было — задание как в банке.</p>}
+        {task.edits.length === 0 && <p className="mt-2 text-sm text-muted">Правок не было, задание как в банке.</p>}
         <ul className="mt-2 space-y-2">
           {task.edits.map((e) => (
             <li key={e.id} className="rounded-card border border-hairline bg-card p-3 text-sm">
@@ -144,13 +144,13 @@ function Task() {
           {task.reports.map((r) => (
             <li key={r.id} className="rounded-card border border-hairline bg-card p-3 text-sm text-ink">
               <span className="text-xs text-muted">{new Date(r.created_at).toLocaleString("ru-RU")} · {r.status === "new" ? "новое" : "разобрано"}</span>
-              <p>{r.category ?? "отзыв"}{r.message ? ` — ${r.message}` : ""}</p>
+              <p>{r.category ?? "отзыв"}{r.message ? `: ${r.message}` : ""}</p>
               {r.context?.student_answer && <p className="text-muted">Ответ ученика: <MathText text={r.context.student_answer} /></p>}
             </li>
           ))}
         </ul>
         {task.reports.some((r) => r.status === "new") && (
-          <p className="mt-2 text-xs text-muted">Отметить сообщения разобранными — в разделе <Link href="/admin/feedback" className="underline">Сообщения</Link>.</p>
+          <p className="mt-2 text-xs text-muted">Отметить сообщения разобранными можно в разделе <Link href="/admin/feedback" className="underline">Сообщения</Link>.</p>
         )}
       </section>
     </div>
@@ -194,8 +194,8 @@ function FieldEditor({ field, value, busy, onSave }: {
           <textarea aria-label={FIELD_LABEL[field]} value={draft} onChange={(e) => setDraft(e.target.value)}
                     rows={field === "correct_answer" ? 1 : field === "options" ? 5 : 6}
                     className="w-full rounded-md border border-hairline bg-paper px-2 py-1.5 font-mono text-sm text-ink focus-ring" />
-          {field === "options" && <p className="text-xs text-muted">Каждый вариант — с новой строки. Пусто — задание без вариантов.</p>}
-          {field === "correct_answer" && <p className="text-xs text-muted">В задании с вариантами ответ — номер варианта (как в бланке ОГЭ).</p>}
+          {field === "options" && <p className="text-xs text-muted">Каждый вариант с новой строки. Пусто: задание без вариантов.</p>}
+          {field === "correct_answer" && <p className="text-xs text-muted">В задании с вариантами ответ это номер варианта, как в бланке ОГЭ.</p>}
           {draft && (field === "question" || field === "explanation") && (
             <div className="rounded-md border border-hairline p-2 text-sm text-ink"><span className="text-xs text-muted">Как увидит ученик: </span><MathText text={draft} /></div>
           )}

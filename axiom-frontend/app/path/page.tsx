@@ -99,7 +99,7 @@ export default function HomePage() {
 
         {classInvite && (
           <Link href="/account#class" className="focus-ring mt-4 flex min-h-14 items-center justify-between gap-3 rounded-card border border-indigo/40 bg-indigo-soft px-4 py-3 text-base text-sigtext">
-            <span>Тебя пригласили в класс — нажми, чтобы вступить</span>
+            <span>Тебя пригласили в класс. Нажми, чтобы вступить</span>
             <span aria-hidden="true">→</span>
           </Link>
         )}
@@ -116,7 +116,7 @@ export default function HomePage() {
               <Tile value={rhythm ? `${rhythm.done_this_week} из ${rhythm.goal}` : "—"} label="занятий на неделе" />
               <Link href="/training" className="focus-ring rounded-card">
                 <Tile value={forecast?.forecast != null ? String(forecast.forecast) : "—"} tone="text-sigtext"
-                      label={forecast?.forecast != null ? `баллов ОГЭ из ${forecast.max_points}` : "прогноз — после 10 заданий"} />
+                      label={forecast?.forecast != null ? `баллов ОГЭ из ${forecast.max_points}` : "прогноз после 10 заданий"} />
               </Link>
             </section>
 
@@ -153,13 +153,13 @@ function Newcomer({ skipHref }: { skipHref: string }) {
   return (
     <>
       <p className="mt-3 text-[17px] leading-relaxed text-muted">
-        Сначала короткая проверка — узнаем, что ты уже умеешь. Оценок за неё нет.
+        Начнём с короткой проверки: узнаем, что ты уже умеешь. Оценок за неё нет.
       </p>
       <section aria-label="Первый шаг" className="mt-6 rounded-[20px] border border-indigo/40 bg-card p-5 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-wider text-sigtext">Твой первый шаг</p>
         <p className="mt-2 text-[22px] font-bold text-ink">Узнать свой уровень</p>
         <p className="mt-1.5 text-base leading-relaxed text-muted">
-          10 минут · 14 заданий. Не знаешь ответ — жми «Не знаю», это нормально.
+          10 минут, 14 заданий. Не знаешь ответ, жми «Не знаю».
         </p>
         <Link href="/placement" onClick={() => track("recommendation_clicked", { action: "placement", newcomer: true })}
               className="focus-ring mt-5 grid min-h-14 place-items-center rounded-xl bg-indigo text-lg font-bold text-onprimary hover:bg-indigo-hover">
@@ -169,8 +169,8 @@ function Newcomer({ skipHref }: { skipHref: string }) {
       <section aria-labelledby="how-h" className="mt-7">
         <h2 id="how-h" className="text-[17px] font-semibold text-ink">Как это работает</h2>
         <ol className="mt-3 space-y-3">
-          {["Проверяем уровень — и строим план именно для тебя", "Каждый день — одно занятие на 5 минут",
-            "Ошибся — объясним и напомним повторить"].map((t, i) => (
+          {["Проверяем уровень и строим план для тебя", "Каждый день одно занятие на 5 минут",
+            "Ошибся? Объясним и напомним повторить"].map((t, i) => (
             <li key={t} className="flex items-start gap-3.5">
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-raised font-mono text-sm text-sigtext">{i + 1}</span>
               <span className="pt-1 text-base leading-snug text-ink">{t}</span>
@@ -196,16 +196,16 @@ function TodayCard({ path, daily, recommended }: { path: PathData; daily: Daily 
                hint: `осталось заданий: ${path.placement.total - path.placement.answered}` };
   } else if (daily && !daily.completed) {
     action = { kind: "daily", title: "Пятиминутка", href: "/daily", button: daily.done ? "Продолжить" : "Начать занятие",
-               hint: daily.done ? `решено ${daily.done} из ${daily.tasks.length} — осталось немного` : "5 заданий · около 5 минут" };
+               hint: daily.done ? `решено ${daily.done} из ${daily.tasks.length}, осталось немного` : "5 заданий · около 5 минут" };
   } else if (review) {
     action = { kind: "review", title: `Повторение: ${review.topic}`, href: lessonHref(review.topic, "review"),
-               button: "Повторить", hint: "около 5 минут — чтобы тема не забылась" };
+               button: "Повторить", hint: "около 5 минут, чтобы тема не забылась" };
   } else if (recommended) {
     action = { kind: "lesson", title: recommended.topic, href: lessonHref(recommended.topic, "lesson"),
                button: recommended.status === "in_progress" ? "Продолжить" : "Начать занятие", hint: `${recommended.reason} · ~${recommended.minutes} мин` };
   } else {
     action = { kind: "variant", title: "Полный вариант ОГЭ", href: "/oge", button: "Начать вариант",
-               hint: "все темы пройдены — проверь себя на экзамене целиком" };
+               hint: "все темы пройдены, проверь себя на полном варианте" };
   }
   return (
     <section aria-label="На сегодня" className="mt-5 rounded-[20px] border border-indigo/40 bg-card p-5 sm:p-6">

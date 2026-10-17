@@ -59,9 +59,9 @@ export function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: (
   }
 
   const note = rhythm.streak_ended_last_week
-    ? `Серия завершилась. Лучший результат — ${pluralWeeks(rhythm.best_streak)} — сохранён.`
+    ? `Серия завершилась. Лучший результат сохранён: ${pluralWeeks(rhythm.best_streak)}.`
     : rhythm.paused_now
-    ? "Сейчас пауза — серия в безопасности."
+    ? "Сейчас пауза, серия сохранится."
     : null;
 
   return (
@@ -142,7 +142,7 @@ export function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: (
             Поставить паузу
           </Button>
           <p className="basis-full text-xs text-muted">
-            Каникулы, болезнь, соревнования — причину объяснять не нужно. До 14 дней.
+            Каникулы, болезнь, соревнования. Причину объяснять не нужно. До 14 дней.
           </p>
         </div>
       )}
@@ -151,7 +151,7 @@ export function RhythmCard({ rhythm, onChanged }: { rhythm: Rhythm; onChanged: (
         <ul className="mt-3 space-y-1 text-sm">
           {rhythm.pauses.map((p) => (
             <li key={p.id} className="flex items-center gap-3 text-muted">
-              Пауза {p.start_date} — {p.end_date}
+              Пауза {p.start_date}–{p.end_date}
               {new Date(p.start_date) > new Date() && (
                 <button onClick={() => removePause(p.id)} className="focus-ring text-sigtext hover:underline">
                   отменить

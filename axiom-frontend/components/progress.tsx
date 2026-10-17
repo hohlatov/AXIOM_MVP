@@ -24,7 +24,7 @@ export function StateBadge({ state }: { state: SkillState }) {
 
 export function ReviewDot() {
   return (
-    <span className="inline-flex items-center gap-1 text-xs text-amber" title="Давно не повторял — разминка займёт пару минут">
+    <span className="inline-flex items-center gap-1 text-xs text-amber" title="Давно не повторял. Разминка займёт пару минут">
       <span className="h-1.5 w-1.5 rounded-full bg-amber motion-safe:animate-pulse" aria-hidden="true" />
       повторить
     </span>

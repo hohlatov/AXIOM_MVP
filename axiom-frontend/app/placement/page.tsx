@@ -42,7 +42,7 @@ export default function PlacementPage() {
       track("placement_completed", { strong: r.strong.length, growth: r.growth.length });
       setResult(r);
     } catch {
-      setError("Не получилось подвести итог. Ответы сохранены — попробуй ещё раз");
+      setError("Не получилось подвести итог. Ответы сохранены, попробуй ещё раз");
     } finally {
       setBusy(false);
     }
@@ -87,9 +87,9 @@ export default function PlacementPage() {
             <h1 className="mt-2 font-display font-semibold tracking-tight text-2xl text-ink">Разметим путь</h1>
             <div className="mt-5 rounded-card border border-hairline bg-card p-5 text-sm text-ink leading-relaxed">
               <p>Это не контрольная. Оценки не будет.</p>
-              <p className="mt-2">По два задания на каждую тему пути — около 10 минут.</p>
-              <p className="mt-2">Не знаешь — так и жми «Не знаю»: это честный ответ, и он экономит время 👌</p>
-              <p className="mt-2 text-muted">Прерваться можно в любой момент — продолжишь с того же задания.</p>
+              <p className="mt-2">По два задания на каждую тему, около 10 минут.</p>
+              <p className="mt-2">Не знаешь ответ, жми «Не знаю».</p>
+              <p className="mt-2 text-muted">Можно прерваться и потом продолжить с того же задания.</p>
             </div>
             {error && <p className="mt-3 text-sm text-brick">{error}</p>}
             <div className="mt-5 flex gap-3">

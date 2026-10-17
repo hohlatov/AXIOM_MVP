@@ -95,24 +95,24 @@ def render(week: Week, unsubscribe_link: str) -> tuple[str, str]:
     if week.answers == 0:
         subject = "AXIOM: на этой неделе занятий не было"
         lines.append("На этой неделе ваш ребёнок не занимался в AXIOM. Пятнадцати минут три раза в неделю хватает, "
-                     "чтобы прогноз ОГЭ рос — можно предложить начать с «Пятиминутки».")
+                     "чтобы прогноз ОГЭ рос. Можно начать с «Пятиминутки».")
     else:
-        subject = f"AXIOM: неделя подготовки — {week.active_days} дн. занятий"
+        subject = f"AXIOM: неделя подготовки, {week.active_days} дн. занятий"
         accuracy = round(100 * week.correct / week.answers)
-        lines.append(f"Занимался дней: {week.active_days} из 7, решено заданий: {week.answers}, верно — {accuracy} %.")
+        lines.append(f"Занимался дней: {week.active_days} из 7, решено заданий: {week.answers}, верно {accuracy} %.")
         if week.streak:
-            lines.append(f"«Пятиминутка» — {week.streak} дн. подряд.")
-    lines.append(f"Освоено номеров ОГЭ: {week.mastered_numbers} из 25, готовность — {week.readiness} %.")
+            lines.append(f"«Пятиминутка» {week.streak} дн. подряд.")
+    lines.append(f"Освоено номеров ОГЭ: {week.mastered_numbers} из 25, готовность {week.readiness} %.")
     if week.forecast is not None:
         delta = "" if week.forecast_before is None else (
-            f" (неделю назад — {week.forecast_before})" if week.forecast != week.forecast_before else " (без изменений)")
+            f" (неделю назад {week.forecast_before})" if week.forecast != week.forecast_before else " (без изменений)")
         lines.append(f"Прогноз по тренировкам: {week.forecast} из 31 первичного балла{delta}. Это оценка по тренировке, "
                      "не результат экзамена.")
     if week.focus_number:
-        lines.append(f"На что обратить внимание: задание №{week.focus_number} — по нему больше всего неверных ответов, "
+        lines.append(f"На что обратить внимание: задание №{week.focus_number}. По нему больше всего неверных ответов, "
                      "здесь быстрее всего прибавятся баллы.")
     body = ("Здравствуйте!\n\nКоротко о подготовке к ОГЭ по математике за неделю.\n\n" + "\n".join(lines) +
-            "\n\nВ отчёте только учебные числа — ответы и сообщения ребёнка мы не пересылаем.\n"
+            "\n\nВ отчёте только учебные числа. Ответы и сообщения ребёнка мы не пересылаем.\n"
             f"Не получать отчёты: {unsubscribe_link}\n\nAXIOM")
     return subject, body
 
@@ -153,7 +153,7 @@ async def send_confirmation(user: User, email: str, send=None) -> bool:
             f"Ваш ребёнок ({who}) готовится к ОГЭ по математике в AXIOM и хочет, чтобы вы раз в неделю получали короткий "
             "отчёт: сколько занимался, что освоил, прогноз и на что обратить внимание.\n\n"
             f"Подтвердить и получать отчёты: {link}\n\n"
-            "Ссылка действует 7 дней. Если вы не ждали этого письма — просто не нажимайте: отчёты без подтверждения не придут.\n\n"
+            "Ссылка действует 7 дней. Если вы не ждали этого письма, просто не нажимайте: без подтверждения отчёты не придут.\n\n"
             "AXIOM")
     return await send(email, "AXIOM: подтвердите отчёты о подготовке к ОГЭ", body)
 

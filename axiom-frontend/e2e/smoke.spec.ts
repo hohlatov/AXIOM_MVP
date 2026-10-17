@@ -109,14 +109,14 @@ test("карточка «поделиться»: открыта без вход�
 
 test("я родитель: форма регистрации ребёнка с почтой для отчёта", async ({ page }) => {
   await page.goto("/register");
-  await page.getByRole("checkbox", { name: "Я родитель — регистрирую ребёнка" }).check();
+  await page.getByRole("checkbox", { name: "Я родитель, регистрирую ребёнка" }).check();
   await expect(page.getByLabel("Почта ребёнка (логин)")).toBeVisible();
   await expect(page.getByLabel("Пароль для ребёнка")).toBeVisible();
   await page.getByLabel("Почта ребёнка (логин)").fill(`e2e_kid_${stamp}@example.com`);
   await page.getByLabel("Пароль для ребёнка").fill(PASSWORD);
   await page.getByRole("checkbox", { name: /согласие на обработку/ }).check();
   await page.getByRole("button", { name: "Создать аккаунт" }).click();
-  await expect(page.getByText("Укажите свою почту — на неё придёт еженедельный отчёт")).toBeVisible();   // без почты родителя — нет
+  await expect(page.getByText("Укажите свою почту для еженедельного отчёта")).toBeVisible();   // без почты родителя — нет
 });
 
 test("регистрация → цель → путь математики", async ({ page }) => {
@@ -409,7 +409,7 @@ test("варианты ОГЭ: вариант с общим условием 1�
   await expect(send).toBeDisabled();
   await task9.getByLabel("Непонятное или ошибочное условие").check();
   await send.click();
-  await expect(task9.getByText("Спасибо! Сообщение получено — разберёмся.")).toBeVisible();
+  await expect(task9.getByText("Спасибо! Сообщение получено.")).toBeVisible();
 
   await page.reload(); // вариант продолжается с того же места: он хранится на сервере
   await expect(page.getByRole("button", { name: "Завершить" })).toBeVisible();
@@ -512,7 +512,7 @@ test("фаза 4: подсказка после ошибки, прогноз н�
 
   // прогноз: число на главной, состояние 25 номеров — в «Тренировке»
   await page.goto("/path");
-  await expect(page.getByRole("region", { name: "Мой прогресс" }).getByText(/баллов ОГЭ из 31|прогноз — после 10 заданий/)).toBeVisible();
+  await expect(page.getByRole("region", { name: "Мой прогресс" }).getByText(/баллов ОГЭ из 31|прогноз после 10 заданий/)).toBeVisible();
   await page.goto("/training");
   await expect(page.getByRole("link", { name: /^Задание 25:/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /^Задание 10: (в процессе|освоено)/ })).toBeVisible();   // только что решали

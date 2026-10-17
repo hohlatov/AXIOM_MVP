@@ -60,7 +60,7 @@ export const EDIT_STATUS: Record<TaskEdit["status"], string> = {
   active: "действует",
   superseded: "заменена следующей",
   reverted: "откачена",
-  conflict: "банк обновился — проверить",
+  conflict: "банк обновился, проверить",
 };
 
 export const showValue = (v: string | string[] | null) => (v === null ? "—" : Array.isArray(v) ? v.join(" · ") : v);

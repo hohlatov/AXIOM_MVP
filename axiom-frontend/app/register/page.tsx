@@ -24,11 +24,11 @@ export default function RegisterPage() {
     e.preventDefault();
     setError(null);
     if (!email || password.length < 8) {
-      setError("Email обязателен, пароль — от 8 символов");
+      setError("Укажите почту и пароль от 8 символов");
       return;
     }
     if (asParent && !parentEmail.trim()) {
-      setError("Укажите свою почту — на неё придёт еженедельный отчёт");
+      setError("Укажите свою почту для еженедельного отчёта");
       return;
     }
     if (!consent) {
@@ -60,12 +60,12 @@ export default function RegisterPage() {
         >
           <label className="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
             <input type="checkbox" checked={asParent} onChange={(e) => setAsParent(e.target.checked)} className="focus-ring" />
-            Я родитель — регистрирую ребёнка
+            Я родитель, регистрирую ребёнка
           </label>
           {asParent && (
             <p className="text-xs text-muted leading-relaxed">
-              Укажите почту ребёнка — это его логин — и придумайте пароль: ребёнок будет входить с ними. На вашу почту придёт
-              письмо с подтверждением, и по воскресеньям — отчёт о подготовке.
+              Почта ребёнка будет его логином, пароль придумайте сами. На вашу почту придёт письмо с подтверждением,
+              потом по воскресеньям отчёт о подготовке.
             </p>
           )}
           <TextField
@@ -86,7 +86,7 @@ export default function RegisterPage() {
           />
           {asParent && (
             <TextField
-              label="Ваша почта — для еженедельного отчёта"
+              label="Ваша почта для еженедельного отчёта"
               type="email"
               autoComplete="off"
               value={parentEmail}

@@ -17,11 +17,11 @@ const STEPS = [
   },
   {
     title: "Занимайся по 20 минут",
-    body: "Занятие подстраивается под твои ответы: не знаешь тему — начнём с разобранного примера, знаешь — подтвердишь за 3 задания.",
+    body: "Занятие подстраивается под тебя. Не знаешь тему, начнём с примера. Знаешь, подтвердишь за 3 задания.",
   },
   {
     title: "Разбирай ошибки сразу",
-    body: "Если ошибка типичная, сразу скажем, в чём она. Через день дадим похожее задание, а через неделю — повторение темы.",
+    body: "Сразу покажем, в чём ошибка. Через день дадим похожее задание, через неделю повторим тему.",
   },
 ];
 
@@ -58,7 +58,7 @@ export default function Home() {
     <div className="min-h-screen bg-paper">
       <header className="sticky top-0 z-40 border-b border-hairline bg-paper/90 backdrop-blur">
         <div className="mx-auto max-w-6xl px-4 h-14 flex items-center justify-between">
-          <Link href="/" aria-label="AXIOM — на главную" className="focus-ring rounded-md">
+          <Link href="/" aria-label="AXIOM, на главную" className="focus-ring rounded-md">
             <Logo />
           </Link>
           <nav aria-label="Основная" className="flex items-center gap-1 sm:gap-2">
@@ -76,7 +76,7 @@ export default function Home() {
       <main>
         {deleted && (
           <div role="status" className="mx-auto max-w-6xl px-4 pt-4">
-            <Notice>Аккаунт и все данные удалены. Если захочешь вернуться — просто зарегистрируйся заново.</Notice>
+            <Notice>Аккаунт и все данные удалены. Захочешь вернуться, просто зарегистрируйся заново.</Notice>
           </div>
         )}
         <section className="border-b border-hairline bg-dot-grid bg-[length:22px_22px]">
@@ -89,8 +89,8 @@ export default function Home() {
                 <span className="text-sigtext">С точностью до навыка.</span>
               </h1>
               <p className="mt-5 text-lg text-muted max-w-xl leading-relaxed">
-                Каждая попытка двигает твою карту навыков. AXIOM видит, что получается, а что нет, и
-                ведёт по пути: что решать сегодня и что повторить.
+                AXIOM видит, что у тебя получается, а что нет, и подсказывает, что решать сегодня
+                и что повторить.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <Link
@@ -154,37 +154,28 @@ export default function Home() {
             <h2 id="who-h" className="font-display font-semibold tracking-tight text-xl text-ink">Родителям и учителям</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div className="rounded-card border border-hairline bg-card p-5">
-                <p className="text-sm font-semibold text-ink">Родителям — отчёт раз в неделю</p>
+                <p className="text-sm font-semibold text-ink">Родителям: отчёт раз в неделю</p>
                 <p className="mt-1.5 text-sm text-muted leading-relaxed">
-                  Ребёнок указывает вашу почту, вы подтверждаете — и по воскресеньям получаете короткое письмо: сколько
-                  занимался, что освоил, прогноз ОГЭ и на что обратить внимание. Только учебные числа: ответы и переписку
-                  ребёнка мы не пересылаем. Данные хранятся в России.
+                  Ребёнок указывает вашу почту. По воскресеньям вы получаете короткое письмо: сколько занимался, что
+                  освоил и какой прогноз. Ответы и переписку ребёнка мы не пересылаем.
                 </p>
               </div>
               <div className="rounded-card border border-hairline bg-card p-5">
-                <p className="text-sm font-semibold text-ink">Учителям и репетиторам — бесплатный кабинет</p>
+                <p className="text-sm font-semibold text-ink">Учителям и репетиторам: бесплатный кабинет</p>
                 <p className="mt-1.5 text-sm text-muted leading-relaxed">
-                  Создайте класс (или группу из одного-трёх учеников), раздайте ссылку или QR — ученики подключатся сами.
-                  Тепловая карта по 25 номерам ОГЭ, задания на дом со сроком и сводка на почту по понедельникам.
-                  Кабинет откроется после регистрации — «Профиль» → «Класс».
+                  Создайте класс и раздайте ссылку или QR-код. Вы увидите, какие номера ОГЭ даются классу, выдадите
+                  вариант на дом и получите сводку по понедельникам. Кабинет в «Профиле» после регистрации.
                 </p>
               </div>
             </div>
           </section>
 
-          <section className="mt-8">
-            <Notice>
-              Честно о статусе: AXIOM в пилоте. Путь, занятия, карта навыков и разбор ошибок работают от твоих реальных
-              ответов. ИИ-ассистент и предварительная проверка решений части 2 работают на модели GigaChat — это
-              подсказка, а не оценка экзамена: модель может ошибаться.
-            </Notice>
-          </section>
         </div>
       </main>
 
       <footer className="border-t border-hairline">
         <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-muted">
-          AXIOM — учебный проект, подготовка к ОГЭ. Для учеников младше 14 лет требуется согласие
+          AXIOM: подготовка к ОГЭ по математике. Для учеников младше 14 лет нужно согласие
           родителя или законного представителя.{" "}
           <Link href="/privacy" className="underline">Политика обработки персональных данных</Link>
           {" · "}

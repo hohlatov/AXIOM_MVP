@@ -69,7 +69,7 @@ export function OgePart2Card({
       setError(
         status === 422 ? (e as ApiError).message
           : status === 413 ? "Решение получилось слишком большим. Убери лишние построения и попробуй ещё раз."
-          : status === 503 ? "Проверка сейчас недоступна. Решение не потеряно — попробуй через минуту."
+          : status === 503 ? "Проверка сейчас недоступна. Решение сохранено, попробуй через минуту."
           : "Не получилось отправить решение. Проверь соединение и попробуй ещё раз.",
       );
     } finally {
@@ -139,7 +139,7 @@ function GradeResult({ result }: { result: OgeGrade }) {
       )}
       {result.reference_solution && (
         <details className="rounded-lg border border-hairline px-4 py-3 text-sm" open={!graded}>
-          <summary className="cursor-pointer font-medium text-ink">Образец решения{graded ? "" : " — сверь своё решение по критериям"}</summary>
+          <summary className="cursor-pointer font-medium text-ink">Образец решения{graded ? "" : ": сверь своё решение по критериям"}</summary>
           <div className="mt-2 whitespace-pre-line leading-relaxed text-ink"><MathText text={result.reference_solution} /></div>
         </details>
       )}

@@ -76,7 +76,7 @@ export default function TeacherPage() {
               </form>
             </div>
             {selected ? <ClassView key={selected} id={selected} onChanged={load} /> : (
-              <p className="mt-6 text-sm text-muted">Создай первый класс — появится код, который ученики введут на «Пути».</p>
+              <p className="mt-6 text-sm text-muted">Создай первый класс, и появится код для учеников.</p>
             )}
           </>
         )}
@@ -124,7 +124,7 @@ function ClassView({ id, onChanged }: { id: string; onChanged: () => void }) {
 
       {c.students.length === 0 ? (
         <p className="rounded-card border border-dashed border-hairline px-6 py-8 text-center text-sm text-muted">
-          В классе пока никого. Продиктуй код — ученики введут его в «Профиле», в карточке «Класс».
+          В классе пока никого. Продиктуй код, ученики введут его в «Профиле», в карточке «Класс».
         </p>
       ) : (
         <div className="overflow-x-auto rounded-card border border-hairline bg-card">
@@ -211,7 +211,7 @@ function ClassView({ id, onChanged }: { id: string; onChanged: () => void }) {
         )}
         <p className="mt-2 text-xs text-muted">
           Общая цель без рейтинга: ученики видят счёт класса и свой вклад, но не чужой. Считаются верные ответы в
-          любых заданиях — пятиминутке, навыках, вариантах ОГЭ.
+          любых заданиях.
         </p>
       </div>
 
@@ -228,7 +228,7 @@ function ClassView({ id, onChanged }: { id: string; onChanged: () => void }) {
             className="focus-ring rounded-lg border border-hairline bg-card px-3 py-2 text-sm text-ink" />
           <Button type="submit">Выдать вариант ОГЭ</Button>
         </form>
-        <p className="mt-2 text-xs text-muted">Результат — лучший вариант ОГЭ, который ученик начал после выдачи задания.</p>
+        <p className="mt-2 text-xs text-muted">Результат: лучший вариант, начатый после выдачи задания.</p>
       </div>
 
       <button onClick={() => { if (confirm(`Удалить класс «${c.name}»? Ученики останутся, но выйдут из класса.`)) void call(`/api/v1/classes/${c.id}`, "DELETE"); }}

@@ -147,7 +147,7 @@ async def grant_or_invite(payload: GrantIn, staff: Staff = Depends(require_permi
                             json.dumps({"email": email, "role": payload.role, "invited_by": str(staff.user.id)}))
     link = f"{settings.frontend_url}/staff/invite?token={token}"
     sent = await send_email(email, "Приглашение в команду AXIOM",
-                            f"Вас пригласили в команду AXIOM, роль — «{ROLE_TITLE[payload.role]}».\n\n"
+                            f"Вас пригласили в команду AXIOM, роль «{ROLE_TITLE[payload.role]}».\n\n"
                             f"Задайте пароль по ссылке (действует 48 часов):\n{link}\n\n"
                             "Если вы не ждали этого письма, просто удалите его.")
     audit(db, staff, "staff.invite", "email", email, {"role": payload.role, "mail_sent": sent})
@@ -217,4 +217,4 @@ async def accept_invite(payload: AcceptIn, db: AsyncSession = Depends(get_db)):
                          target_id=str(user.id), details={"role": item["role"], "invited_by": item.get("invited_by")}))
     await db.commit()
     await get_redis().delete(f"{INVITE_PREFIX}{payload.token}")   # одноразовое
-    return {"detail": "Пароль задан — войдите с этой почтой"}
+    return {"detail": "Пароль задан. Войдите с этой почтой"}

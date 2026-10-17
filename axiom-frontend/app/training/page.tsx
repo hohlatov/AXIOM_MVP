@@ -47,14 +47,14 @@ export default function TrainingPage() {
               className="focus-ring mt-5 block rounded-[20px] border border-hairline bg-card p-5 hover:bg-paper">
           <span className="block text-[19px] font-bold text-ink">Полный вариант ОГЭ</span>
           <span className="mt-1.5 block text-base leading-relaxed text-muted">
-            25 заданий, как на экзамене. Раз в месяц — увидишь, как вырос результат.
+            25 заданий, как на экзамене. Решай раз в месяц и смотри, как растёт результат.
           </span>
           <span className="mt-2 block text-base font-semibold text-sigtext">Начать вариант →</span>
         </Link>
 
         <section aria-labelledby="numbers-h" className="mt-7">
           <h2 id="numbers-h" className="text-[19px] font-bold text-ink">Задания по номерам</h2>
-          <p className="mt-1 text-base text-muted">Выбери номер из экзамена — потренируешь только его</p>
+          <p className="mt-1 text-base text-muted">Выбери номер, и потренируешь только его</p>
           <ul aria-label="Номера заданий ОГЭ" className="mt-4 grid grid-cols-5 gap-2">
             {NUMBERS.map((n) => {
               const st = state.get(n) ?? "new";
@@ -72,7 +72,7 @@ export default function TrainingPage() {
               );
             })}
           </ul>
-          <p className="mt-2 text-sm text-muted">Задания 20–25 — с развёрнутым решением, до 2 баллов.</p>
+          <p className="mt-2 text-sm text-muted">Задания 20–25 с развёрнутым решением, до 2 баллов.</p>
           <ul aria-hidden="true" className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-muted">
             <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-indigo" />освоено</li>
             <li className="flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-indigo-soft ring-1 ring-indigo" />в процессе</li>

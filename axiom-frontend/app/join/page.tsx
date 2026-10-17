@@ -27,12 +27,12 @@ function Join() {
     if (saved && !loading && user) router.replace("/account#class")   // карточка «Класс» — в профиле;
   }, [saved, loading, user, router]);
 
-  if (!code) return <p className="text-sm text-ink">В ссылке нет кода класса — попросите учителя прислать её ещё раз.</p>;
+  if (!code) return <p className="text-sm text-ink">В ссылке нет кода класса. Попросите учителя прислать её ещё раз.</p>;
   if (loading || user) return <p className="text-sm text-muted">Открываем…</p>;
   return (
     <div className="space-y-4 text-sm text-ink">
-      <p>Учитель приглашает тебя в класс в AXIOM — подготовка к ОГЭ по математике. Код класса: <b className="font-mono">{code}</b>.</p>
-      <p>Зарегистрируйся или войди — после входа класс подключится сам, останется написать, как тебя показать учителю.</p>
+      <p>Учитель приглашает тебя в класс в AXIOM, это подготовка к ОГЭ по математике. Код класса: <b className="font-mono">{code}</b>.</p>
+      <p>Зарегистрируйся или войди. Потом останется написать, как тебя показать учителю.</p>
       <div className="flex flex-wrap gap-3">
         <Link href="/register" className="focus-ring rounded-lg bg-indigo px-4 py-2 font-medium text-onprimary">Зарегистрироваться</Link>
         <Link href="/login" className="focus-ring rounded-lg border border-hairline px-4 py-2 font-medium text-ink">Войти</Link>

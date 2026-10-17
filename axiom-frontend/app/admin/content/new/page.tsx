@@ -77,8 +77,8 @@ function NewTask() {
   return (
     <form onSubmit={create} className="max-w-3xl space-y-4">
       <p className="text-sm"><Link href="/admin/content" className="text-sigtext hover:underline">← Все задания</Link></p>
-      <Notice>Задание создаётся черновиком — ученики его не увидят, пока вы не нажмёте «Вернуть в выдачу» в его карточке.
-        Формулы — в $…$, как в банке: $x^2$, $\frac{"{1}"}{"{2}"}$.</Notice>
+      <Notice>Задание создаётся черновиком. Ученики его не увидят, пока вы не нажмёте «Вернуть в выдачу» в его карточке.
+        Формулы пишутся в $…$, как в банке: $x^2$, $\frac{"{1}"}{"{2}"}$.</Notice>
 
       <fieldset className="space-y-2 text-sm">
         <legend className="font-medium text-ink">Куда</legend>
@@ -97,7 +97,7 @@ function NewTask() {
       ) : (
         <label className="block text-sm text-ink">Тема
           <select value={topic} onChange={(e) => setTopic(e.target.value)} className={`mt-1 ${input}`} required>
-            <option value="">— выберите —</option>
+            <option value="">выберите</option>
             {topics.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
         </label>
@@ -116,10 +116,10 @@ function NewTask() {
       </label>
       {question && <div className="rounded-md border border-hairline bg-card p-3 text-sm text-ink"><span className="text-xs text-muted">Как увидит ученик: </span><MathText text={question} /></div>}
 
-      <label className="block text-sm text-ink">Варианты ответа — каждый с новой строки (пусто — ответ вводится)
+      <label className="block text-sm text-ink">Варианты ответа, каждый с новой строки (пусто, если ответ вводится)
         <textarea value={options} onChange={(e) => setOptions(e.target.value)} rows={3} className={`mt-1 font-mono ${input}`} />
       </label>
-      <TextField label={optionList.length ? "Правильный ответ — номер верного варианта" : "Правильный ответ"} value={answer}
+      <TextField label={optionList.length ? "Правильный ответ (номер верного варианта)" : "Правильный ответ"} value={answer}
                  onChange={(e) => setAnswer(e.target.value)} />
       <div className="flex flex-wrap items-end gap-2 rounded-md border border-hairline p-3">
         <div className="min-w-0 flex-1"><TextField label="Проверить: так напишет ученик" value={probe} onChange={(e) => setProbe(e.target.value)} /></div>

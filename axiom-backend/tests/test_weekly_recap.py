@@ -40,7 +40,7 @@ def test_email_is_kind_and_lists_mistakes():
     assert "отста" not in body.lower()
     _, body = render_email(Recap(week_start=date(2026, 10, 12), active_days=0, goal_days=None, answers=0, correct=0,
                                  forecast=None, forecast_before=None), "d", "m", "u")
-    assert "ничего страшного" in body and "Журнал ошибок" not in body
+    assert "Начни с пятиминутки" in body and "Журнал ошибок" not in body
 
 
 async def test_recap_endpoint_and_monday_email_instead_of_reminder(client):

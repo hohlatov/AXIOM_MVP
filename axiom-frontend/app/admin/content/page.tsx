@@ -92,7 +92,7 @@ function Tasks() {
               <p className="mt-1 flex flex-wrap gap-2 text-xs">
                 {t.disabled && <span className="rounded bg-brick/10 px-1.5 text-brick">снято с выдачи</span>}
                 {t.edited && <span className="rounded bg-indigo-soft px-1.5 text-sigtext">исправлено</span>}
-                {t.conflict && <span className="rounded bg-brick/10 px-1.5 text-brick">банк обновился — проверить</span>}
+                {t.conflict && <span className="rounded bg-brick/10 px-1.5 text-brick">банк обновился, проверить</span>}
               </p>
             </Link>
           </li>

@@ -75,12 +75,12 @@ function Ai() {
             </Button>
           </div>
         ))}
-        <p className="mt-3 text-xs text-muted">Без проверки моделью ученик сверяет решение части 2 с образцом сам — это бесплатно.</p>
+        <p className="mt-3 text-xs text-muted">Без проверки моделью ученик сам сверяет решение части 2 с образцом. Это бесплатно.</p>
       </section>
 
       <section className="rounded-card border border-hairline bg-card p-4">
         <h2 className="font-semibold text-ink">Лимиты в сутки</h2>
-        <p className="mt-1 text-xs text-muted">Сверх лимита ученик получает ответ без модели (шаблоны, самопроверка); сутки — по Москве.</p>
+        <p className="mt-1 text-xs text-muted">Сверх лимита ученик получает ответ без модели (шаблоны, самопроверка). Сутки считаются по Москве.</p>
         {limits.map((s) => <LimitRow key={s.key} s={s} busy={busy} onSave={save} />)}
       </section>
 

@@ -110,7 +110,7 @@ def inequalities(rng: Random, difficulty: int) -> GeneratedTask:
             "Неравенства", 1,
             f"Найдите наименьшее целое решение неравенства: {linear(a, b)} {sign} {c}", str(answer),
             f"{a}x {sign} {c - b}, значит x {sign} {k}. "
-            + (f"Строгое неравенство: {k} не подходит, наименьшее целое — {answer}."
+            + (f"Строгое неравенство: {k} не подходит, наименьшее целое: {answer}."
                if strict else f"Нестрогое: {k} подходит, это и есть наименьшее целое решение."),
         )
     if difficulty == 2:
@@ -119,8 +119,8 @@ def inequalities(rng: Random, difficulty: int) -> GeneratedTask:
         return GeneratedTask(
             "Неравенства", 2,
             f"Найдите наименьшее целое решение неравенства: {linear(a, b)} < {c}", str(k + 1),
-            f"{a}x < {c - b}. Делим на отрицательное число {a} — знак неравенства меняется: x > {k}. "
-            f"Наименьшее целое решение — {k + 1}.",
+            f"{a}x < {c - b}. Делим на отрицательное число {a}, знак неравенства меняется: x > {k}. "
+            f"Наименьшее целое решение: {k + 1}.",
         )
     r1 = rng.randint(-9, 5)
     r2 = r1 + rng.randint(2, 9)
@@ -180,7 +180,7 @@ def percents(rng: Random, difficulty: int) -> GeneratedTask:
         ans = Fraction(n * p, 100)
         return GeneratedTask(
             "Проценты", 1, f"Найдите {p}% от числа {n}", num(ans),
-            f"{p}% — это {num(Fraction(p, 100))} от числа. {n} · {num(Fraction(p, 100))} = {num(ans)}.",
+            f"{p}% это {num(Fraction(p, 100))} от числа. {n} · {num(Fraction(p, 100))} = {num(ans)}.",
         )
     if difficulty == 2:
         p = rng.choice([10, 15, 20, 25, 30, 40])
@@ -191,7 +191,7 @@ def percents(rng: Random, difficulty: int) -> GeneratedTask:
         return GeneratedTask(
             "Проценты", 2, f"Товар стоил {price} рублей и {word} на {p}%. Сколько рублей он стоит теперь?",
             num(new),
-            f"Новая цена — это {100 + p if up else 100 - p}% от старой: "
+            f"Новая цена составляет {100 + p if up else 100 - p}% от старой: "
             f"{price} · {num(Fraction(100 + p if up else 100 - p, 100))} = {num(new)} рублей.",
         )
     p = rng.choice([5, 10, 12, 15, 20, 25, 30, 40, 50])

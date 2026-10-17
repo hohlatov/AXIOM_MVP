@@ -27,7 +27,7 @@ export function parseShare(kind: string, value: string): ShareCard | null {
     return {
       kicker: "Достижение",
       headline: `Задание №${n} ОГЭ освоено`,
-      sub: "Решаю верно и уверенно — готовлюсь к ОГЭ по математике в AXIOM",
+      sub: "Готовлюсь к ОГЭ по математике в AXIOM",
       alt: `Задание №${n} ОГЭ по математике освоено`,
       number: n,
     };
@@ -39,7 +39,7 @@ export function parseShare(kind: string, value: string): ShareCard | null {
     return {
       kicker: "Пробник ОГЭ",
       headline: `${from} → ${to} ${points(to)}`,
-      sub: `+${to - from} с прошлого пробника — готовлюсь к ОГЭ по математике в AXIOM`,
+      sub: `+${to - from} с прошлого пробника. Готовлюсь к ОГЭ по математике в AXIOM`,
       alt: `Пробник ОГЭ по математике: было ${from}, стало ${to} из ${MAX_POINTS}`,
       from, to,
     };

@@ -83,7 +83,7 @@ function Users() {
 
   return (
     <div className="max-w-3xl space-y-5">
-      <Notice>Запросы ученика или родителя о данных приходят на axiom-mvp@mail.ru — ответить нужно в течение 10 рабочих дней.
+      <Notice>Запросы ученика или родителя о данных приходят на axiom-mvp@mail.ru. Ответить нужно в течение 10 рабочих дней.
         Каждое действие здесь пишется в журнал.</Notice>
       <form onSubmit={search} className="flex flex-wrap items-end gap-2">
         <div className="min-w-0 flex-1">
@@ -92,7 +92,7 @@ function Users() {
         <Button type="submit" disabled={q.trim().length < 3}>Найти</Button>
       </form>
 
-      {rows?.length === 0 && <p className="text-sm text-muted">Не найдено. Поиск — только по точной почте (без общего списка учеников).</p>}
+      {rows?.length === 0 && <p className="text-sm text-muted">Не найдено. Поиск только по точной почте.</p>}
       {rows && rows.length > 0 && !card && (
         <ul className="divide-y divide-hairline rounded-card border border-hairline bg-card">
           {rows.map((u) => (
@@ -120,14 +120,14 @@ function Users() {
               {card.consent_version ? ` · редакция ${card.consent_version}` : " · до публикации документов"}
             </p>
             {card.classes.length > 0 && <p className="text-sm text-muted">Классы: {card.classes.join(", ")}</p>}
-            {card.staff_role && <p className="text-sm text-muted">Сотрудник — роль меняется в разделе «Сотрудники».</p>}
+            {card.staff_role && <p className="text-sm text-muted">Сотрудник. Роль меняется в разделе «Сотрудники».</p>}
             {card.blocked && <p className="text-sm text-brick">Вход заблокирован.</p>}
           </div>
           <p className="text-sm text-ink">
             {Object.entries(card.counts).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${COUNT_LABEL[k] ?? k}`).join(" · ") || "Данных активности нет."}
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button variant="secondary" disabled={busy} onClick={() => run(() => exportData(card), "Файл с данными сохранён — отправьте его заявителю.", false)}>
+            <Button variant="secondary" disabled={busy} onClick={() => run(() => exportData(card), "Файл с данными сохранён. Отправьте его заявителю.", false)}>
               Выгрузить данные
             </Button>
             {card.email && (
@@ -155,7 +155,7 @@ function Users() {
             await apiFetch(`/api/v1/admin/users/${card.id}/delete`, { method: "POST", body: JSON.stringify({ reason, password }) });
             setCard(null);
             setRows(null);
-          }, "Аккаунт и все данные удалены. Из резервных копий данные уйдут в течение 14 дней — сообщите это заявителю.", false)} />}
+          }, "Аккаунт и все данные удалены. Из резервных копий данные уйдут за 14 дней, сообщите это заявителю.", false)} />}
         </section>
       )}
     </div>

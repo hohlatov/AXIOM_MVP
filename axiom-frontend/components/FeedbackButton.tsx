@@ -71,7 +71,7 @@ export function FeedbackButton() {
               <>
                 <p className="text-sm font-medium text-ink">Сообщить о проблеме</p>
                 <p className="mt-1 text-xs text-muted">
-                  Опишите, что пошло не так, — мы читаем каждое сообщение.
+                  Опишите, что пошло не так.
                 </p>
                 <textarea
                   autoFocus

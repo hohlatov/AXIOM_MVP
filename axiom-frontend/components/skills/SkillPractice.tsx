@@ -51,7 +51,7 @@ export function SkillPractice({ scope }: { scope: Scope }) {
   const rail = (
     <>
       <div className="rounded-card border border-hairline bg-card p-4">
-        <p className="text-xs text-muted">Сложность подбирает алгоритм: верные ответы повышают уровень, после ошибки — шаг попроще</p>
+        <p className="text-xs text-muted">Верные ответы повышают сложность, после ошибки задание будет попроще</p>
         <ol className="mt-2 flex flex-wrap items-center gap-2 text-sm" aria-label="Уровень сложности">
           {LEVELS.map(([n, name], i) => (
             <li key={n} className="flex items-center gap-2">
@@ -194,7 +194,7 @@ function AnswerResult({ result }: { result: SkillAnswer }) {
         {result.solution && <div className="mt-2 whitespace-pre-line leading-relaxed text-ink"><MathText text={result.solution} /></div>}
         {result.solution_visual && <VisualSpec spec={result.solution_visual} />}
       </details>
-      {result.ai_used && <p className="text-xs text-muted">Проверял ИИ по эталону — он может ошибаться.</p>}
+      {result.ai_used && <p className="text-xs text-muted">Проверяла модель по эталону, она может ошибаться.</p>}
       {result.ai_checks_left != null && (
         <p className="text-xs text-muted">Автопроверок на сегодня осталось: <span className="font-mono">{result.ai_checks_left}</span></p>
       )}

@@ -84,9 +84,9 @@ def render_email(r: Recap, daily_link: str, mistakes_link: str, unsubscribe_link
     lines: list[str] = []
     if r.answers:
         rhythm = f"{r.active_days} дн. из {r.goal_days} по твоей цели" if r.goal_days else f"{r.active_days} дн."
-        lines.append(f"Занимался: {rhythm}, решено заданий — {r.answers}, верно — {round(100 * r.correct / r.answers)} %.")
+        lines.append(f"Занимался: {rhythm}, решено заданий: {r.answers}, верно {round(100 * r.correct / r.answers)} %.")
     else:
-        lines.append("На прошлой неделе занятий не было — ничего страшного, начать можно с пятиминутки.")
+        lines.append("На прошлой неделе занятий не было. Начни с пятиминутки.")
     if r.new_numbers:
         lines.append("Освоены номера ОГЭ: " + ", ".join(f"№{n}" for n in r.new_numbers) + ".")
     if r.forecast is not None and r.forecast_before is not None and r.forecast > r.forecast_before:
@@ -94,9 +94,9 @@ def render_email(r: Recap, daily_link: str, mistakes_link: str, unsubscribe_link
     if r.fixed_mistakes:
         lines.append(f"Ошибок исправлено: {r.fixed_mistakes}.")
     if r.mistake_topics:
-        lines.append("\nНа эту неделю — разобрать ошибки по темам:\n" + "\n".join(f"• {t}" for t in r.mistake_topics))
+        lines.append("\nНа эту неделю разобрать ошибки по темам:\n" + "\n".join(f"• {t}" for t in r.mistake_topics))
         lines.append(f"Журнал ошибок: {mistakes_link}")
     body = ("Итог недели в AXIOM.\n\n" + "\n".join(lines) + f"\n\nПятиминутка на сегодня: {daily_link}\n\n"
-            f"—\nНе хочешь получать письма? Отключить в один клик: {unsubscribe_link}")
-    subject = f"AXIOM: итог недели — {r.active_days} дн. занятий" if r.answers else "AXIOM: итог недели и план на эту"
+            f"Не хочешь получать письма? Отключить в один клик: {unsubscribe_link}")
+    subject = f"AXIOM: итог недели, {r.active_days} дн. занятий" if r.answers else "AXIOM: план на неделю"
     return subject, body

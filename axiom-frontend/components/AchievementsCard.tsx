@@ -41,7 +41,7 @@ export function AchievementsCard({ onlyNew = false }: { onlyNew?: boolean }) {
     <section aria-label="Достижения" className="mt-3 rounded-card border border-hairline bg-card px-5 py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-sm font-semibold text-ink">Достижения · {data.earned.length} из {data.total}</p>
-        <p className="text-xs text-muted">номер освоен — навсегда в списке</p>
+        <p className="text-xs text-muted">освоенный номер остаётся в списке</p>
       </div>
       {fresh.length > 0 && (
         <p role="status" className="mt-2 text-sm text-ink">
@@ -64,14 +64,14 @@ export function AchievementsCard({ onlyNew = false }: { onlyNew?: boolean }) {
       {current ? (
         <div className="mt-3 rounded-lg bg-paper px-4 py-3">
           <p className="text-sm text-ink">№{current.number} · {current.title}</p>
-          <p className="mt-0.5 text-xs text-muted">Поделись карточкой — в ней нет имени и почты, только номер задания.</p>
+          <p className="mt-0.5 text-xs text-muted">В карточке только номер задания, без имени и почты.</p>
           <div className="mt-2">
             <ShareButtons path={sharePath.number(current.number)} what="achievement" onShare={seen}
                           text={`Задание №${current.number} ОГЭ по математике освоено`} />
           </div>
         </div>
       ) : (
-        <p className="mt-2 text-xs text-muted">Нажми на номер — появится карточка, которой можно поделиться.</p>
+        <p className="mt-2 text-xs text-muted">Нажми на номер, чтобы поделиться.</p>
       )}
     </section>
   );

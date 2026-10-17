@@ -40,7 +40,7 @@ export function OgeForecastCard({ compact = false }: { compact?: boolean }) {
           </p>
           <p className="mt-1 max-w-sm text-xs text-muted">
             {data.forecast === null
-              ? `Реши ещё ${left} ${left === 1 ? "задание" : left < 5 ? "задания" : "заданий"} в «Вариантах ОГЭ» или «Навыках» — и появится прогноз.`
+              ? `Реши ещё ${left} ${left === 1 ? "задание" : left < 5 ? "задания" : "заданий"}, и появится прогноз.`
               : `Первичных баллов по ${data.sample} решениям за 30 дней (номеров: ${data.numbers_tried} из 25). Это оценка по тренировке, не результат экзамена.`}
           </p>
         </div>
@@ -61,7 +61,7 @@ export function OgeForecastCard({ compact = false }: { compact?: boolean }) {
         ))}
       </div>
       <p className="mt-3 text-xs text-muted">
-        Освоено — последний ответ верный и не меньше 70 % верных из пяти последних.{" "}
+        Освоено: последний ответ верный и не меньше 70 % верных из пяти последних.{" "}
         <Link href="/oge" className="text-sigtext underline-offset-2 hover:underline">Решить вариант</Link>
       </p>
     </section>

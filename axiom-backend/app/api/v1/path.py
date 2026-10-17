@@ -56,7 +56,7 @@ async def set_goal(payload: GoalIn, user: User = Depends(get_current_user), db: 
     """Три вопроса после регистрации. «Пропустить» тоже отмечает цель как
     заданную — со значениями по умолчанию, чтобы экран не появлялся снова."""
     if any(d not in range(7) for d in payload.study_days):
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Дни недели — от 0 до 6")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Дни недели задаются числами от 0 до 6")
     if not payload.skipped:
         user.target_grade = payload.target_grade
         if payload.rhythm_goal is not None:

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const card = parseShare(kind, value);
   if (!card) return {};
   const image = `${await origin()}/s/${kind}/${value}/card.png`;
-  const title = `${card.headline} — AXIOM`;
+  const title = `${card.headline} · AXIOM`;
   return {
     title,
     description: card.sub,
@@ -63,7 +63,7 @@ export default async function SharePage({ params, searchParams }: Props) {
             </Link>
           </div>
           <p className="mt-4 text-xs text-muted">
-            AXIOM — бесплатный тренажёр для подготовки к ОГЭ по математике: план на неделю, разбор ошибок и прогноз баллов.
+            AXIOM: бесплатная подготовка к ОГЭ по математике. План на неделю, разбор ошибок, прогноз баллов.
           </p>
         </article>
       </main>

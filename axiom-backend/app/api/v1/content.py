@@ -94,7 +94,7 @@ def _validate(field: str, value: Any) -> Any:
         if value is None:
             return None
         if not isinstance(value, list) or not (2 <= len(value) <= 8) or not all(isinstance(v, str) and v.strip() for v in value):
-            raise HTTPException(status_code=422, detail="Варианты — от 2 до 8 непустых строк (или без вариантов)")
+            raise HTTPException(status_code=422, detail="Нужно от 2 до 8 вариантов (или ни одного)")
         return [v.strip() for v in value]
     if not isinstance(value, str) or not value.strip():
         raise HTTPException(status_code=422, detail="Поле не может быть пустым")
@@ -283,7 +283,7 @@ async def reapply_edit(edit_id: uuid.UUID, staff: Staff = Depends(can_edit), db:
 # external_id); тема — в занятия, тренажёр и «Пятиминутку» (source="custom"). Блоки 1–5, часть 2 и задания с рисунком
 # через форму не создаются: им нужны общее условие, критерии или чертёж.
 CUSTOM_OGE_NUMBERS = range(6, 20)
-DRAFT_REASON = "черновик — проверьте и опубликуйте"
+DRAFT_REASON = "черновик, проверьте и опубликуйте"
 
 
 class CreateIn(BaseModel):
@@ -323,7 +323,7 @@ async def check_answer(payload: CheckIn, _: Staff = Depends(can_edit)):
 async def create_task(payload: CreateIn, staff: Staff = Depends(can_edit), db: AsyncSession = Depends(get_db)):
     options = _validate("options", payload.options) if payload.options else None
     if options and not (payload.correct_answer.strip().isdigit() and 1 <= int(payload.correct_answer) <= len(options)):
-        raise HTTPException(status_code=422, detail="В задании с вариантами ответ — номер верного варианта")
+        raise HTTPException(status_code=422, detail="В задании с вариантами ответ это номер верного варианта")
     is_oge = payload.oge_number is not None
     task = TrainerTask(
         subject="math", topic=payload.topic.strip(), difficulty=payload.difficulty, question=payload.question.strip(),

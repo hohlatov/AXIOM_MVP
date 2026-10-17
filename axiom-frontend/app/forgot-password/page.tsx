@@ -41,7 +41,7 @@ export default function ForgotPasswordPage() {
             <div className="text-center">
               <p className="text-sm text-ink leading-relaxed">
                 Если этот email зарегистрирован, на него отправлена ссылка для
-                сброса пароля. Проверьте почту — ссылка действует 30 минут.
+                сброса пароля. Проверьте почту, ссылка действует 30 минут.
               </p>
               <Link
                 href="/login"
@@ -53,7 +53,7 @@ export default function ForgotPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <p className="text-sm text-muted">
-                Укажите email, указанный при регистрации, — пришлём ссылку для
+                Укажите почту, с которой регистрировались, и мы пришлём ссылку для
                 сброса пароля.
               </p>
               <TextField

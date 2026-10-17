@@ -59,10 +59,10 @@ def answer_format(task: TrainerTask) -> str | None:
         return None
     answer = task.correct_answer
     if "∪" in answer:
-        return "Например: (-∞; -2] ∪ [3; +∞). Границы разделяйте ; или запятой, дробь — 5/2, десятичную — 2,5."
+        return "Например: (-∞; -2] ∪ [3; +∞). Границы разделяйте ; или запятой. Дробь пишите как 5/2, десятичную как 2,5."
     if any(ch in answer for ch in "()[]"):
-        return "Например: (1/2; 3,5). Границы разделяйте ; или запятой, дробь — через /, десятичную — через запятую."
-    return "Введите ответ числом. Если значений несколько — через ; или запятую. Дробь — 5/2, десятичная — 2,5."
+        return "Например: (1/2; 3,5). Границы разделяйте ; или запятой. Дробь через /, десятичную через запятую."
+    return "Введите ответ числом. Несколько значений разделяйте ; или запятой. Дробь пишите как 5/2, десятичную как 2,5."
 
 
 def task_out(t: TrainerTask) -> OgeTaskOut:
@@ -303,7 +303,7 @@ async def hint(payload: OgeHintIn, user: User = Depends(get_current_user), db: A
     вопрос. Модель — в рамках дневного бюджета; без неё или сверх лимита — её шаблонные подсказки того же уровня."""
     task = await _oge_task(db, payload.task_id)
     if task.oge_number in PART2:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Подсказки — для заданий 1–19")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Подсказки есть только для заданий 1–19")
     rows = (await db.execute(select(TaskAttempt.submitted_answer, TaskAttempt.is_correct)
                              .where(TaskAttempt.user_id == user.id, TaskAttempt.task_id == task.id)
                              .order_by(TaskAttempt.created_at))).all()
@@ -329,7 +329,7 @@ async def hint(payload: OgeHintIn, user: User = Depends(get_current_user), db: A
 
 # --- «Решаем вместе»: пошаговый разбор 1–19 ---------------------------------------------------------------------------
 
-SAFE_REPLY = "Ты почти у цели — сделай последний шаг сам и впиши ответ в поле."
+SAFE_REPLY = "Ты почти у цели. Сделай последний шаг сам и впиши ответ в поле."
 
 
 def reveals_answer(reply: str, correct: str) -> bool:
@@ -349,7 +349,7 @@ async def together(payload: OgeTogetherIn, user: User = Depends(get_current_user
     Каждый шаг — вызов модели в рамках дневного бюджета; без модели — подсказки-шаблоны по числу шагов."""
     task = await _oge_task(db, payload.task_id)
     if task.oge_number in PART2:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Пошаговый разбор — для заданий 1–19")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Пошаговый разбор есть только для заданий 1–19")
     task_payload = await _hint_task(db, task)
     dialog = [m.model_dump() for m in payload.dialog]
     students = sum(1 for m in dialog if m["role"] == "student")
@@ -375,7 +375,7 @@ async def together(payload: OgeTogetherIn, user: User = Depends(get_current_user
 
 # Почему проверка прошла без модели, если бюджет на сегодня не дал вызвать её (app/core/ai_budget.py).
 BUDGET_VERDICTS = {
-    "user": "Решение сохранено. Сегодня ты уже проверил {limit} решений — это дневной лимит автопроверки. "
+    "user": "Решение сохранено. Сегодня ты уже проверил {limit} решений, это дневной лимит автопроверки. "
             "Сравни своё решение с образцом по критериям, завтра проверка снова заработает.",
     "global": "Решение сохранено. Автопроверка на сегодня закончилась. Сравни своё решение с образцом по критериям, "
               "завтра проверка снова заработает.",
@@ -421,7 +421,7 @@ async def grade(payload: OgeGradeIn, user: User = Depends(get_current_user), db:
     сверяется с образцом по критериям, а попытка не засчитывается ни верной, ни неверной."""
     task = await _oge_task(db, payload.task_id)
     if task.oge_number not in PART2:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Развёрнутое решение — только для 20–25")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Развёрнутое решение только для заданий 20–25")
     work = strip_nul(payload.work.model_dump())
     if len(json.dumps(work, ensure_ascii=False).encode("utf-8")) > MAX_WORK_BYTES:
         raise HTTPException(status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail="Решение слишком большое")
@@ -450,7 +450,7 @@ async def grade(payload: OgeGradeIn, user: User = Depends(get_current_user), db:
                 await ai_budget.refund("oge_grade", user.id)
             logger.warning("grade: AI service unavailable")
             raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                                detail="Проверка сейчас недоступна. Решение не потеряно — попробуй через минуту.")
+                                detail="Проверка сейчас недоступна. Решение сохранено, попробуй через минуту.")
         if paid and not result.get("ai_used"):   # сервис ответил без модели — денег это не стоило
             await ai_budget.refund("oge_grade", user.id)
             used -= 1

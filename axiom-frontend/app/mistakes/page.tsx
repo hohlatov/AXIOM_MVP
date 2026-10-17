@@ -20,7 +20,7 @@ import { Mistake, MistakeReview, SubmitResult, SUBJECT_LABELS } from "@/lib/prog
  */
 const STATUS_TEXT: Record<Mistake["status"], string> = {
   open: "Ждёт разбора",
-  reviewed: "Разобрана — осталось решить похожее",
+  reviewed: "Разобрана, осталось решить похожее",
   fixed: "Исправлена",
 };
 
@@ -57,7 +57,7 @@ export default function MistakesPage() {
       <WithRail rail={all && <MistakesRail all={all} />} label="Сводка по ошибкам" mainClassName="max-w-2xl xl:max-w-3xl">
         <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">Журнал ошибок</h1>
         <p className="mt-1 text-sm text-muted">
-          Каждая ошибка — подсказка, что подтянуть. Разбери её, а через день реши похожее задание — и она закроется.
+          Разбери ошибку, а через день реши похожее задание. Тогда она закроется.
           За исправленную ошибку XP больше, чем за лёгкий верный ответ.
         </p>
 
@@ -83,7 +83,7 @@ export default function MistakesPage() {
           <EmptyState
             title={tab === "active" ? "Ошибок в работе нет" : "Исправленных пока нет"}
             text={tab === "active"
-              ? "Ошибка появится здесь, когда ответ не сойдётся. Каждая — подсказка, что подтянуть, а не штраф."
+              ? "Здесь появятся задания, где ответ не сошёлся."
               : "Ошибка считается исправленной, когда через день ты верно решаешь похожее задание."}
             href={tab === "active" ? "/oge" : "/mistakes"}
             action={tab === "active" ? "Решить вариант ОГЭ" : undefined}
@@ -169,7 +169,7 @@ function MistakesRail({ all }: { all: Mistake[] }) {
         <ol className="list-decimal space-y-1 pl-4 text-sm text-ink">
           <li>Разбери: ответ, решение, типовая ошибка.</li>
           <li>Не раньше чем через день реши похожее задание.</li>
-          <li>Верно — ошибка исправлена, XP больше, чем за обычный ответ.</li>
+          <li>Решил верно, и ошибка исправлена.</li>
         </ol>
       </RailCard>
     </>
@@ -294,11 +294,10 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                     )}
                   </p>
                   {result.mistakes_fixed > 0 ? (
-                    <p className="success-pop rounded-lg bg-teal-soft px-3 py-2 font-medium text-teal">Ошибка исправлена — так держать!</p>
+                    <p className="success-pop rounded-lg bg-teal-soft px-3 py-2 font-medium text-teal">Ошибка исправлена!</p>
                   ) : result.is_correct ? (
                     <p className="text-muted">
-                      Ошибка закроется, когда похожее задание будет решено хотя бы через день после неё — так проверяется, что
-                      понимание держится.
+                      Верно! Ошибка закроется, когда решишь похожее задание через день.
                     </p>
                   ) : (
                     <p className="text-muted"><MathText text={result.explanation} /></p>

@@ -116,7 +116,7 @@ function Reports() {
                   <p className="mt-1 text-ink">Ответ в банке: <b><MathText text={item.task.correct_answer} /></b></p>
                   {item.task_id && (
                     <Link href={`/admin/content/${item.task_id}`} className="mt-2 inline-block text-sm text-sigtext underline-offset-2 hover:underline">
-                      Открыть задание — исправить или снять с выдачи
+                      Открыть задание: исправить или снять с выдачи
                     </Link>
                   )}
                 </div>

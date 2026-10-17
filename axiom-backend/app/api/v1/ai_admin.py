@@ -56,7 +56,7 @@ async def ai_overview(days: int = Query(14, ge=1, le=60), _: Staff = Depends(can
         "limits": {"global": settings.ai_daily_limit_global, **{k: getattr(settings, v) for k, v in KIND_LIMIT.items()}},
         "settings": items,
         "model": {"where": "сервис ИИ, переменная GIGACHAT_MODEL в .env сервера",
-                  "note": "Переключение Lite/Pro из админки — после доработки сервиса ИИ вместе с Валентиной"},
+                  "note": "Переключение Lite/Pro из админки появится после доработки сервиса ИИ вместе с Валентиной"},
     }
 
 

@@ -210,7 +210,7 @@ async def join(payload: JoinIn, user: User = Depends(get_current_user), db: Asyn
     await rate_limit_by_key("class-join", str(user.id), max_requests=20, window_seconds=3600)
     c = await db.scalar(select(Classroom).where(Classroom.code == payload.code.strip().upper()))
     if not c:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Класса с таким кодом нет — проверь код у учителя")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Класса с таким кодом нет. Проверь код у учителя")
     if c.owner_id == user.id:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Это твой класс")
     members = await db.scalar(select(func.count()).select_from(ClassMember).where(ClassMember.class_id == c.id))
@@ -283,7 +283,7 @@ async def start_challenge(class_id: uuid.UUID, payload: ChallengeIn, user: User 
     now = datetime.now(timezone.utc)
     ch = await current_challenge(db, c.id, now)
     if ch and ch.ends_at > now:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Челлендж уже идёт — дождитесь конца или остановите его")
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Челлендж уже идёт. Дождитесь конца или остановите его")
     ch = ClassChallenge(class_id=c.id, goal=payload.goal, starts_at=now, ends_at=now + timedelta(days=payload.days))
     db.add(ch)
     await db.commit()

@@ -59,7 +59,7 @@ export default function ConsentPage() {
       <List>
         <li>Согласие действует до удаления аккаунта или до его отзыва.</li>
         <li>
-          Отозвать согласие можно, удалив аккаунт в разделе <Link href="/account" className="underline">«Аккаунт»</Link>,
+          Отозвать согласие можно, удалив аккаунт в разделе <Link href="/account" className="underline">«Профиль»</Link>,
           или письмом на {OPERATOR.email}. Данные удаляются из рабочей базы сразу, из резервных копий — в течение
           14 дней.
         </li>

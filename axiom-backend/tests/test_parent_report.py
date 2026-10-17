@@ -64,7 +64,7 @@ async def test_link_confirm_report_and_unsubscribe(client, monkeypatch):
     assert await parent_report.run_parent_reports(SUNDAY_EVENING + timedelta(hours=1)) == 0   # раз в неделю
     to, subject, body = sent[-1]
     assert to == "mama@mail.ru" and "4 дн. занятий" in subject
-    assert "решено заданий: 4, верно — 50 %" in body and "/parent/unsubscribe?token=" in body
+    assert "решено заданий: 4, верно 50 %" in body and "/parent/unsubscribe?token=" in body
     assert "pupil@school.ru" not in body           # в отчёте — только учебные числа
 
     assert (await client.post("/api/v1/parent/unsubscribe", json={"token": token_from(body)})).status_code == 200

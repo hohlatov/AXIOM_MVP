@@ -50,7 +50,7 @@ async def send_password_reset_email(to_email: str, reset_link: str) -> None:
         f"Вы запросили восстановление пароля.\n\n"
         f"Перейдите по ссылке, чтобы задать новый пароль (действует 30 минут):\n"
         f"{reset_link}\n\n"
-        f"Если вы не запрашивали восстановление — просто проигнорируйте это письмо."
+        f"Если вы не запрашивали восстановление, просто проигнорируйте это письмо."
     )
 
     if not settings.smtp_host:
@@ -81,12 +81,11 @@ async def send_email(to_email: str, subject: str, body: str) -> bool:
 
 async def send_reminder_email(to_email: str, daily_link: str, unsubscribe_link: str, streak: int) -> bool:
     """Напоминание о пятиминутке. Без оценок и имени — только приглашение и ссылки."""
-    streak_line = f"Серия: {streak} дн. подряд — не прерывай её.\n\n" if streak else ""
+    streak_line = f"Серия: {streak} дн. подряд. Не прерывай её!\n\n" if streak else ""
     body = (
         "Пятиминутка на сегодня ждёт: 5 заданий, около пяти минут.\n\n"
         f"{streak_line}"
         f"Открыть: {daily_link}\n\n"
-        "—\n"
         f"Не хочешь получать напоминания? Отключить в один клик: {unsubscribe_link}"
     )
     return await send_email(to_email, "AXIOM: пятиминутка на сегодня", body)

@@ -56,7 +56,7 @@ export function ReportProblem({ kind, taskId, context }: {
   }
 
   if (state === "sent") {
-    return <p className="mt-3 text-xs text-sigtext">Спасибо! Сообщение получено — разберёмся.</p>;
+    return <p className="mt-3 text-xs text-sigtext">Спасибо! Сообщение получено.</p>;
   }
   if (!open) {
     return (
@@ -79,9 +79,9 @@ export function ReportProblem({ kind, taskId, context }: {
         ))}
       </div>
       <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={2} maxLength={1000}
-                placeholder="Подробности — по желанию"
+                placeholder="Подробности, если хочешь"
                 className="mt-2 w-full rounded-md border border-hairline bg-card px-2 py-1.5 text-sm text-ink focus-ring" />
-      {state === "error" && <p className="mt-1 text-xs text-brick">Не удалось отправить — попробуй ещё раз.</p>}
+      {state === "error" && <p className="mt-1 text-xs text-brick">Не удалось отправить. Попробуй ещё раз.</p>}
       <div className="mt-2 flex gap-2">
         <Button onClick={submit} disabled={!category || state === "busy"}>
           {state === "busy" ? "Отправляем…" : "Отправить"}

@@ -110,7 +110,7 @@ export default function PrivacyPage() {
         <li>узнать, какие данные о вас обрабатываются, и получить их копию;</li>
         <li>исправить неточные данные;</li>
         <li>
-          удалить аккаунт и все данные — в разделе <Link href="/account" className="underline">«Аккаунт»</Link> или
+          удалить аккаунт и все данные — в разделе <Link href="/account" className="underline">«Профиль»</Link> или
           по запросу на {OPERATOR.email};
         </li>
         <li>отозвать согласие — удаление аккаунта или письмо оператору;</li>

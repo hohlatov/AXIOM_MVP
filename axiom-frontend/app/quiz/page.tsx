@@ -38,7 +38,7 @@ export default function QuizPage() {
       try { localStorage.setItem(QUIZ_KEY, q.id); } catch { /* перенос в аккаунт не сработает — не страшно */ }
       track("quiz_started", {});
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Не получилось начать — попробуйте позже");
+      setError(e instanceof ApiError ? e.message : "Не получилось начать. Попробуйте позже");
     } finally {
       setBusy(false);
     }
@@ -77,10 +77,10 @@ export default function QuizPage() {
           <section className="mt-6 rounded-card border border-hairline bg-card p-6">
             <h1 className="font-display text-2xl font-semibold text-ink">Узнай свой прогноз ОГЭ за 10 минут</h1>
             <p className="mt-2 text-sm leading-relaxed text-ink">
-              12 заданий первой части — по одному на номер. Без регистрации. В конце покажем, сколько баллов первой части
-              ты набрал бы сейчас и какие номера дадут больше всего, если их подтянуть.
+              12 заданий первой части, по одному на номер. Без регистрации. В конце покажем твои баллы
+              и номера, которые стоит подтянуть.
             </p>
-            <p className="mt-2 text-xs text-muted">Не знаешь ответ — пропусти: «не знаю» честнее угадывания.</p>
+            <p className="mt-2 text-xs text-muted">Не знаешь ответ? Жми «не знаю», не угадывай.</p>
             <Button onClick={start} disabled={busy} className="mt-5">{busy ? "Готовим задания…" : "Начать"}</Button>
             {error && <p className="mt-3 text-sm text-brick">{error}</p>}
           </section>
@@ -123,10 +123,10 @@ export default function QuizPage() {
             <h1 className="font-display text-2xl font-semibold text-ink">
               Часть 1: около <span className="font-mono">{result.part1_estimate}</span> из 19 баллов
             </h1>
-            <p className="mt-1 text-sm text-muted">Верно {result.correct} из 12{result.grade_hint ? ` — это уже уровень «${result.grade_hint}» по прошлогодней шкале` : ""}.</p>
+            <p className="mt-1 text-sm text-muted">Верно {result.correct} из 12{result.grade_hint ? `, это уровень «${result.grade_hint}» по прошлогодней шкале` : ""}.</p>
             {result.weak.length > 0 && (
               <p className="mt-4 text-sm text-ink">
-                Где лежат баллы: номера <b className="font-mono">{result.weak.map((n) => `№${n}`).join(", ")}</b> — подтяни их, и прогноз вырастет быстрее всего.
+                Где лежат баллы: номера <b className="font-mono">{result.weak.map((n) => `№${n}`).join(", ")}</b>. Подтяни их, и прогноз вырастет быстрее всего.
               </p>
             )}
             {result.strong.length > 0 && (

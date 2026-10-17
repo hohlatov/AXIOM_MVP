@@ -66,8 +66,7 @@ function VkCallbackInner() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-ink leading-relaxed">
-        Почти готово — прежде чем создать аккаунт, подтвердите согласие на обработку
-        персональных данных.
+        Почти готово. Осталось подтвердить согласие на обработку персональных данных.
       </p>
       <label className="flex items-start gap-2.5 text-sm text-ink cursor-pointer">
         <input

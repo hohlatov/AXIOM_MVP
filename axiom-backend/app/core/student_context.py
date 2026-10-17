@@ -49,7 +49,7 @@ async def build_student_context(db: AsyncSession, user: User, subject: str) -> d
     return {
         "weak_topics": list(weak),
         "recent_mistakes": [
-            f"{topic}: «{_clip(question, QUESTION_CHARS)}» — ответил «{_clip(answer, ANSWER_CHARS)}»"
+            f"{topic}: «{_clip(question, QUESTION_CHARS)}», ответил «{_clip(answer, ANSWER_CHARS)}»"
             for answer, question, topic in rows
         ],
     }

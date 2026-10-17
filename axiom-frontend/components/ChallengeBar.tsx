@@ -10,7 +10,7 @@ export function ChallengeBar({ ch }: { ch: Challenge }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
         <span className="text-ink">
           <span className="font-mono">{ch.done}</span> из <span className="font-mono">{ch.goal}</span> верных ответов
-          {reached && <span className="ml-1 text-sigtext">— цель взята!</span>}
+          {reached && <span className="ml-1 text-sigtext">Цель взята!</span>}
         </span>
         <span className="text-xs text-muted">
           {ch.active ? `осталось ${left} дн.` : `завершён ${new Date(ch.ends_at).toLocaleDateString("ru-RU")}`}

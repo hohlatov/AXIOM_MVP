@@ -44,7 +44,7 @@ export default function SkillsPage() {
       <div className="max-w-5xl 2xl:max-w-none">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Навыки</h1>
         <p className="mt-1 text-sm text-muted">
-          Выбери номер задания ОГЭ, затем тему целиком или одну подтему. Задания — из проверенного банка, сложность растёт вместе с тобой.
+          Выбери номер задания ОГЭ, затем тему целиком или одну подтему.
         </p>
         {error && <p className="mt-4 text-sm text-brick">Не получилось загрузить каталог. Обнови страницу через минуту.</p>}
         {!catalogue && !error && <div className="mt-6"><Skeleton lines={4} /></div>}
@@ -62,7 +62,7 @@ export default function SkillsPage() {
             </aside>
             <div className="min-w-0 space-y-5">
               <section aria-label="Темы">
-                <p className="text-xs text-muted">{number === BRIDGE ? "Мост к ЕГЭ — темы 10–11 класса" : `Темы задания №${number}`}</p>
+                <p className="text-xs text-muted">{number === BRIDGE ? "Мост к ЕГЭ: темы 10–11 класса" : `Темы задания №${number}`}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {topics.map(({ topic: t }) => (
                     <button key={t.id} onClick={() => { setTopicId(t.id); setScope(null); }} aria-pressed={t.id === topic?.id}

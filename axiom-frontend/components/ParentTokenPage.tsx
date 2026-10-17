@@ -41,13 +41,13 @@ function Body({ action, text, button }: { action: "confirm" | "unsubscribe"; tex
       const r = await apiFetch<{ detail: string }>(`/api/v1/parent/${action}`, { method: "POST", body: JSON.stringify({ token }) });
       setResult({ ok: true, text: r.detail });
     } catch (e) {
-      setResult({ ok: false, text: e instanceof ApiError ? e.message : "Не получилось — попробуйте позже" });
+      setResult({ ok: false, text: e instanceof ApiError ? e.message : "Не получилось. Попробуйте позже" });
     } finally {
       setBusy(false);
     }
   }
 
-  if (!token) return <p className="mt-3 text-sm text-ink">В ссылке нет кода — откройте её из письма целиком.</p>;
+  if (!token) return <p className="mt-3 text-sm text-ink">В ссылке нет кода. Откройте её из письма целиком.</p>;
   if (result) {
     return (
       <div className="mt-3 space-y-3 text-sm">

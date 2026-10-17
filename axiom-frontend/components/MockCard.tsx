@@ -23,7 +23,7 @@ export function MockCard() {
             ? "Полный вариант ОГЭ раз в месяц покажет, как вырос результат и что стало твоим."
             : h.delta !== null
               ? `${last.points - h.delta} → ${last.points} баллов${h.gained.length ? ` · стали твоими: ${h.gained.map((n) => `№${n}`).join(", ")}` : ""}`
-              : `${last.points} баллов — следующий пробник покажет рост`}
+              : `${last.points} баллов. Следующий пробник покажет рост`}
         </span>
       </span>
       {!h.mock_due && h.delta !== null && (

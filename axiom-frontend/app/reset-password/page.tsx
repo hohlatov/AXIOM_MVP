@@ -22,7 +22,7 @@ function ResetPasswordForm() {
     e.preventDefault();
     setError(null);
     if (!token) {
-      setError("Ссылка недействительна — отсутствует токен");
+      setError("Ссылка недействительна. Запросите новую на странице входа");
       return;
     }
     if (password.length < 8) {

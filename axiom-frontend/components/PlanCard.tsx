@@ -42,13 +42,13 @@ export function PlanCard({ plan: given }: { plan?: Plan | null } = {}) {
       <p className="mt-1 text-sm text-muted">
         {plan.target_points !== null ? (
           <>
-            Цель «{plan.target_grade}» — от <span className="font-mono text-ink">{plan.target_points}</span> баллов
+            Цель «{plan.target_grade}»: от <span className="font-mono text-ink">{plan.target_points}</span> баллов
             {plan.forecast !== null && <>, прогноз сейчас <span className="font-mono text-ink">{plan.forecast}</span>
-              {plan.points_gap ? <> — не хватает <span className="font-mono text-ink">{plan.points_gap}</span></> : " — цель достигнута, держим"}</>}
+              {plan.points_gap ? <>, не хватает <span className="font-mono text-ink">{plan.points_gap}</span></> : ", цель достигнута"}</>}
             <span className="text-xs"> ({plan.scale_note})</span>.
           </>
         ) : (
-          <><Link href="/goal" className="text-sigtext underline-offset-2 hover:underline">Задай цель</Link> — и план покажет, сколько баллов не хватает.</>
+          <><Link href="/goal" className="text-sigtext underline-offset-2 hover:underline">Задай цель</Link>, и план покажет, сколько баллов не хватает.</>
         )}
       </p>
       <ul className="mt-3 grid gap-2 sm:grid-cols-3">

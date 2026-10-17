@@ -58,7 +58,7 @@ async def unsubscribe(token: str, db: AsyncSession = Depends(get_db)):
         return HTMLResponse(_page("Ссылка устарела", "Отключить напоминания можно в AXIOM на экране «Путь»."), status_code=400)
     user.reminders_enabled = False
     await db.commit()
-    return HTMLResponse(_page("Напоминания отключены", "Больше писем о пятиминутке не будет. Включить снова — на экране «Путь»."))
+    return HTMLResponse(_page("Напоминания отключены", "Больше писем о пятиминутке не будет. Включить снова можно в «Профиле»."))
 
 
 def _page(title: str, text: str) -> str:

@@ -31,7 +31,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-screen flex flex-col md:flex-row">
       {/* Телефон: шапка с логотипом и профилем */}
       <header className="md:hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-hairline bg-card px-4">
-        <Link href="/path" aria-label="AXIOM — на главную" className="focus-ring rounded-md"><Logo /></Link>
+        <Link href="/path" aria-label="AXIOM, на главную" className="focus-ring rounded-md"><Logo /></Link>
         <Link href="/account" aria-label="Профиль" aria-current={profileActive ? "page" : undefined}
               className={`focus-ring grid h-11 w-11 place-items-center rounded-full ${profileActive ? "bg-indigo-soft text-sigtext" : "bg-raised text-ink"}`}>
           <ProfileIcon />
@@ -40,7 +40,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <aside className="md:w-60 md:min-h-screen md:border-r border-hairline md:bg-card md:flex md:flex-col">
         <div className="hidden md:flex px-5 py-5 items-center justify-between">
-          <Link href="/path" aria-label="AXIOM — на главную" className="focus-ring rounded-md"><Logo className="text-lg" /></Link>
+          <Link href="/path" aria-label="AXIOM, на главную" className="focus-ring rounded-md"><Logo className="text-lg" /></Link>
         </div>
         <nav aria-label="Основная"
              className="fixed inset-x-0 bottom-0 z-30 grid h-[72px] grid-cols-4 border-t border-hairline bg-card pb-[env(safe-area-inset-bottom)]

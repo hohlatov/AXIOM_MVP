@@ -164,7 +164,7 @@ async def refresh(
     if not user:
         return invalid("Пользователь не найден")
     if not token_is_current(token_payload, user.token_version):
-        return invalid("Сессия отозвана — войдите заново")
+        return invalid("Сессия завершена. Войдите заново")
 
     access = create_access_token(user.id, user.token_version)
     set_auth_cookies(response, access=access)  # refresh-cookie остаётся прежней
@@ -222,7 +222,7 @@ async def get_current_user(
     if not user:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Пользователь не найден")
     if not token_is_current(payload, user.token_version):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Сессия отозвана — войдите заново")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Сессия завершена. Войдите заново")
     if user.blocked_at:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=BLOCKED_DETAIL)
     return user

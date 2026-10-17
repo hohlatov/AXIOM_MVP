@@ -67,7 +67,7 @@ export function OgeTogether({ taskId, number }: { taskId: string; number: number
   }
   return (
     <section aria-label="Решаем вместе" className="mt-3 w-full rounded-lg border border-ai/40 bg-paper p-3 text-sm">
-      <p className="font-mono text-xs text-muted">решаем вместе · ответ ИИ не скажет — дойдёшь сам</p>
+      <p className="font-mono text-xs text-muted">решаем вместе · ответ не скажем, дойдёшь сам</p>
       <ol className="mt-2 max-h-80 space-y-2 overflow-y-auto" aria-live="polite">
         {dialog.map((m, i) => (
           <li key={i} className={m.role === "tutor" ? "border-l-2 border-ai pl-3 text-ink" : "flex justify-end"}>

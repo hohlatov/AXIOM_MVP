@@ -105,11 +105,11 @@ export function ClassCard() {
       <form className="mt-3 space-y-2" onSubmit={(e) => { e.preventDefault(); void join(); }}>
         {invited ? (
           <p className="rounded-md bg-indigo-soft px-2 py-1.5 text-xs text-sigtext">
-            Тебя пригласили в класс — напиши, как тебя показать учителю, и нажми «Вступить». Учитель увидит только сводку
+            Тебя пригласили в класс. Напиши, как тебя показать учителю, и нажми «Вступить». Учитель увидит только сводку
             по номерам ОГЭ, без твоей почты и ответов.
           </p>
         ) : (
-          <p className="text-xs text-muted">Учитель дал код? Вступи — он увидит только сводку по номерам ОГЭ, без твоей почты и ответов.</p>
+          <p className="text-xs text-muted">Учитель дал код? Введи его. Учитель увидит только сводку по номерам ОГЭ, без почты и ответов.</p>
         )}
         <div className="flex gap-2">
           <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={12} placeholder="Код класса"

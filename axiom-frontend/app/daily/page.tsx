@@ -40,11 +40,11 @@ export default function DailyPage() {
         <>
           <RailCard title="Серия">
             <p className="font-mono text-3xl text-ink">{daily.streak} <span className="text-base text-muted">{days(daily.streak)} подряд</span></p>
-            <p className="mt-1 text-xs text-muted">Пятиминутка засчитывается, когда решены все 5 заданий. Сегодня не успел — серия держится до конца дня.</p>
+            <p className="mt-1 text-xs text-muted">Засчитывается, когда решены все 5 заданий. Серия держится до конца дня.</p>
           </RailCard>
           <RailCard title="Из чего набор">
             <ul className="space-y-1.5 text-sm text-ink">
-              <li><span className="text-sigtext">●</span> похожие на твои ошибки — верный ответ через день закрывает ошибку</li>
+              <li><span className="text-sigtext">●</span> похожие на твои ошибки</li>
               <li><span className="text-ai">●</span> повторение тем, которые давно не трогал</li>
               <li><span className="text-muted">●</span> номера ОГЭ, где пока меньше всего верных</li>
             </ul>
@@ -52,7 +52,7 @@ export default function DailyPage() {
         </>
       )}>
         <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Пятиминутка</h1>
-        <p className="mt-1 text-sm text-muted">5 заданий на сегодня. Это около пяти минут — и каждый день чуть увереннее.</p>
+        <p className="mt-1 text-sm text-muted">5 заданий на сегодня, около пяти минут.</p>
         {error && <p className="mt-6 text-sm text-brick">Не получилось собрать пятиминутку. Обнови страницу через минуту.</p>}
         {!daily && !error && <div className="mt-6"><Skeleton lines={4} /></div>}
         {daily && (
@@ -165,7 +165,7 @@ function Finished({ daily }: { daily: Daily }) {
   return (
     <section aria-label="Итог пятиминутки" className="success-pop mt-5 rounded-card border border-indigo/40 bg-card p-6 text-center">
       <p className="font-mono text-4xl text-sigtext">{right} / {daily.tasks.length}</p>
-      <p className="mt-2 font-display text-lg font-semibold text-ink">Пятиминутка на сегодня — готово!</p>
+      <p className="mt-2 font-display text-lg font-semibold text-ink">Пятиминутка на сегодня готова!</p>
       <p className="mt-1 text-sm text-muted">Серия: <span className="font-mono text-ink">{daily.streak}</span> {days(daily.streak)} подряд. Завтра будет новый набор.</p>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
         <Link href="/path" className="focus-ring rounded-lg bg-indigo px-4 py-2 text-sm font-semibold text-onprimary hover:bg-indigo-hover">На главную</Link>

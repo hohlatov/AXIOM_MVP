@@ -25,7 +25,7 @@ export function ParentCard() {
     try {
       setP(await apiFetch<Parent>("/api/v1/parent", { method: "POST", body: JSON.stringify({ email: address }) }));
       setEmail("");
-      setNote("Письмо отправлено — попроси родителя нажать «Подтвердить».");
+      setNote("Письмо отправлено. Попроси родителя нажать «Подтвердить».");
       track("parent_link_requested", {});
     } catch (e) {
       setNote(e instanceof ApiError ? e.message : "Не получилось отправить письмо");
@@ -71,7 +71,7 @@ export function ParentCard() {
         </div>
       )}
       {note && <p role="status" className="mt-2 text-xs text-muted">{note}</p>}
-      <p className="mt-2 text-xs text-muted">В отчёте только учебные числа — твои ответы и сообщения ассистенту родитель не увидит.</p>
+      <p className="mt-2 text-xs text-muted">В отчёте только числа. Твои ответы и сообщения родитель не увидит.</p>
     </RailCard>
   );
 }

@@ -20,7 +20,7 @@ export function InviteCard() {
   useEffect(() => { apiFetch<Referral>("/api/v1/referral").then(setR).catch(() => setR(null)); }, []);
   if (!r) return null;
   const link = `${window.location.origin}/r/${r.code}`;
-  const vk = `https://vk.com/share.php?url=${encodeURIComponent(link)}&title=${encodeURIComponent("Готовлюсь к ОГЭ по математике в AXIOM — присоединяйся")}`;
+  const vk = `https://vk.com/share.php?url=${encodeURIComponent(link)}&title=${encodeURIComponent("Готовлюсь к ОГЭ по математике в AXIOM. Присоединяйся!")}`;
   const bonus = (r.bonus_active.oge_grade ?? 0) + (r.bonus_active.hint ?? 0) > 0;
   return (
     <RailCard title="Позови друга">

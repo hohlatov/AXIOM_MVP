@@ -30,7 +30,7 @@ def render_class(detail, now: datetime) -> list[str]:
     active = [s.name for s in detail.students if s.last_active and s.last_active >= week_ago]
     idle = [s.name for s in detail.students if not (s.last_active and s.last_active >= week_ago)]
     weak = sorted(((v, int(n)) for n, v in detail.average.items() if v is not None))[:3]
-    lines = [f"Класс «{detail.name}»: учеников {len(detail.students)}, занимались на неделе — {len(active)}."]
+    lines = [f"Класс «{detail.name}»: учеников {len(detail.students)}, занимались на неделе: {len(active)}."]
     if idle:
         lines.append("Не занимались: " + ", ".join(idle[:15]) + (" и другие" if len(idle) > 15 else "") + ".")
     if weak:
@@ -70,7 +70,7 @@ async def run_teacher_reports(now: datetime | None = None, send=None) -> int:
             if not blocks:
                 continue
             body = ("Здравствуйте!\n\nСводка по вашим классам за неделю.\n\n" + "\n\n".join(blocks) +
-                    f"\n\nПодробнее — тепловая карта и задания: {settings.frontend_url.rstrip('/')}/teacher\n\nAXIOM")
+                    f"\n\nТепловая карта и задания: {settings.frontend_url.rstrip('/')}/teacher\n\nAXIOM")
             sent += int(await send(owner.email, "AXIOM: сводка по классам за неделю", body))
     if sent:
         logger.info("сводок учителям отправлено: %d", sent)

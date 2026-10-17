@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 # Сроки ОГЭ задаются расписанием Рособрнадзора; точную дату не придумываем.
-EXAM_HINT = "ОГЭ-2027: основной период — май–июнь 2027"
+EXAM_HINT = "ОГЭ-2027: основной период в мае–июне 2027"
 
 
 @dataclass(frozen=True)
@@ -23,7 +23,7 @@ class Step:
 
 MATH_PATH: tuple[Step, ...] = (
     Step("Проценты", 20, "Доли, скидки, наценки, «на сколько процентов изменилось»"),
-    Step("Уравнения", 25, "Линейные и квадратные уравнения — основа почти всей алгебры"),
+    Step("Уравнения", 25, "Линейные и квадратные уравнения, основа алгебры"),
     Step("Неравенства", 20, "Линейные и квадратные неравенства, целые решения", ("Уравнения",)),
     Step("Системы", 20, "Системы из двух уравнений: сложение и подстановка", ("Уравнения",)),
     Step("Функции", 20, "Значение функции, обратная задача, вершина параболы", ("Уравнения",)),
@@ -78,7 +78,7 @@ def step_states(path: tuple[Step, ...], facts: dict[str, TopicFacts], now: datet
         missing = tuple(p for p in step.prereqs if not _passed(facts.get(p, TopicFacts())))
         placement = _placement_label(f.placement_score)
         if f.active_lesson or f.resumable:
-            status, reason = IN_PROGRESS, "Занятие начато — продолжишь с того же места"
+            status, reason = IN_PROGRESS, "Занятие начато, продолжишь с того же места"
         elif _review_due(f, now):
             status, reason = REVIEW_DUE, "Пора проверить, что тема держится: 5 минут"
         elif _passed(f):
@@ -88,9 +88,9 @@ def step_states(path: tuple[Step, ...], facts: dict[str, TopicFacts], now: datet
         else:
             status = AVAILABLE
             reason = {
-                "strong": "По диагностике — сильная сторона. Можно подтвердить быстро",
-                "medium": "По диагностике — есть пробел",
-                "weak": "По диагностике — стоит начать с основ",
+                "strong": "По проверке это сильная сторона. Подтвердишь быстро",
+                "medium": "По проверке есть пробел",
+                "weak": "По проверке лучше начать с основ",
                 None: "Можно начинать",
             }[placement]
         result.append(StepState(step.topic, status, reason, missing, placement))
@@ -123,8 +123,8 @@ def placement_running_comment(correct: int, answered: int) -> str:
     if share >= 0.7:
         return "Пока держишь уверенно. Дальше будет поинтереснее"
     if share >= 0.4:
-        return "Где-то уверенно, где-то нет — это нормально, как раз это и ищем"
-    return "Сложные попались — не страшно. Карта покажет, откуда начать"
+        return "Где-то уверенно, где-то нет. Так и бывает"
+    return "Сложные задания попались. Идём дальше"
 
 
 def placement_summary(scores: dict[str, int], path: tuple[Step, ...]) -> tuple[list[str], list[str], str]:
@@ -134,9 +134,9 @@ def placement_summary(scores: dict[str, int], path: tuple[Step, ...]) -> tuple[l
     growth = sorted((t for t in ordered if scores[t] < 2), key=lambda t: (scores[t], ordered.index(t)))[:3]
     if growth and strong:
         comment = (f"Лучше всего получается: {', '.join(strong)}. "
-                   f"Начнём с темы «{growth[0]}» — там быстрее всего появятся баллы.")
+                   f"Начнём с темы «{growth[0]}», там быстрее всего появятся баллы.")
     elif growth:
-        comment = f"Начнём с темы «{growth[0]}» — с неё путь пойдёт быстрее всего. Это нормальная точка старта."
+        comment = f"Начнём с темы «{growth[0]}», с неё дело пойдёт быстрее всего."
     else:
-        comment = "Все темы этой части пути ты решил уверенно. Подтверди их на занятиях — это быстро."
+        comment = "Все темы ты решил уверенно. Подтверди их на занятиях, это быстро."
     return strong, growth, comment

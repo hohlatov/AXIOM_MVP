@@ -27,7 +27,7 @@ const LEVEL_LABEL = ["не начато", "знакомлюсь", "тренир�
 export function SkillGraph() {
   const byId = Object.fromEntries(NODES.map((n) => [n.id, n]));
   const summary =
-    "Пример графа тем по математике: " + NODES.map((n) => `${n.id} — ${LEVEL_LABEL[n.level]}`).join("; ") + ".";
+    "Пример графа тем по математике: " + NODES.map((n) => `${n.id}: ${LEVEL_LABEL[n.level]}`).join("; ") + ".";
   return (
     <svg viewBox="0 0 360 280" className="w-full" role="img" aria-label={summary}>
       <g aria-hidden="true">

@@ -211,7 +211,7 @@ def build_report(students: list[Student], attempts: list[Attempt], sessions: lis
 def render_markdown(r: Report) -> str:
     out = [f"# Метрики AXIOM на {r.generated_at}", "", f"Учеников в выборке: **{r.students}** (тестовые аккаунты исключены).", ""]
     if r.students == 0:
-        out.append("Учеников пока нет — метрики появятся после старта пилота.")
+        out.append("Учеников пока нет. Метрики появятся после старта пилота.")
         return "\n".join(out)
     out += ["## Воронка", "", "| Шаг | Учеников |", "|---|---|"]
     out += [f"| {name} | {ratio} |" for name, ratio in r.funnel]
@@ -229,7 +229,7 @@ def render_markdown(r: Report) -> str:
             f"| Опознанные типовые ошибки (из неверных ответов на заданиях базы знаний) | {r.kb_errors_recognized} |",
             "", "## Каналы (первая utm-метка)", "", "| Источник | Учеников | Активация |", "|---|---|---|"]
     out += [f"| {src} | {k} | {ratio} |" for src, k, ratio in r.channels]
-    out += ["", "Доли меньше чем по 20 ученикам — ориентир, а не вывод."]
+    out += ["", "Доли меньше чем по 20 ученикам: ориентир, а не вывод."]
     return "\n".join(out)
 
 

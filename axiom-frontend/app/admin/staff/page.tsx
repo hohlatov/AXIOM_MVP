@@ -57,8 +57,8 @@ function Staff() {
       });
       setEmail("");
       setPassword("");
-      if (r.status === "granted") return "Аккаунт уже был — роль выдана.";
-      return r.mail_sent ? "Приглашение отправлено на почту (ссылка на 48 часов)." : "Приглашение создано, но письмо не ушло — проверьте почту на сервере.";
+      if (r.status === "granted") return "Аккаунт уже был, роль выдана.";
+      return r.mail_sent ? "Приглашение отправлено на почту (ссылка на 48 часов)." : "Приглашение создано, но письмо не ушло. Проверьте почту на сервере.";
     });
   }
 
@@ -79,12 +79,12 @@ function Staff() {
             {(["team", "viewer", "owner"] as Role[]).map((r) => (
               <label key={r} className="flex cursor-pointer items-start gap-2 text-ink">
                 <input type="radio" name="role" checked={role === r} onChange={() => setRole(r)} className="mt-0.5 focus-ring" />
-                <span><b>{ROLE_LABEL[r]}</b> — {ROLE_HINT[r]}</span>
+                <span><b>{ROLE_LABEL[r]}</b>: {ROLE_HINT[r]}</span>
               </label>
             ))}
           </fieldset>
           {role === "owner" && (
-            <TextField label="Ваш пароль — подтверждение для роли «Владелец»" type="password" value={password}
+            <TextField label="Ваш пароль (подтверждение для роли «Владелец»)" type="password" value={password}
                        onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           )}
           <Button type="submit" disabled={busy || !data.https_ready || !email}>Пригласить</Button>
@@ -131,7 +131,7 @@ function Staff() {
           <ul className="mt-2 space-y-1 text-sm">
             {data.invites.map((i) => (
               <li key={i.email} className="text-ink">
-                <span className="font-mono">{i.email}</span> — {ROLE_LABEL[i.role]}, ссылка действует ещё {i.expires_in_hours} ч
+                <span className="font-mono">{i.email}</span>, {ROLE_LABEL[i.role]}, ссылка действует ещё {i.expires_in_hours} ч
               </li>
             ))}
           </ul>

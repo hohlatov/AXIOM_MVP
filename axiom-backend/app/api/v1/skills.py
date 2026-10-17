@@ -40,7 +40,7 @@ router = APIRouter(prefix="/skills", tags=["skills"])
 
 SELF_CHECK = {
     "mock": "Сравни свой ответ с эталоном и решением ниже. Автопроверка таких заданий работает, когда подключена модель.",
-    "user": "Сегодня ты уже проверил {limit} заданий с развёрнутым ответом — это дневной лимит автопроверки. "
+    "user": "Сегодня ты уже проверил {limit} заданий с развёрнутым ответом, это дневной лимит автопроверки. "
             "Сравни свой ответ с эталоном и решением ниже, завтра проверка снова заработает.",
     "global": "Автопроверка на сегодня закончилась. Сравни свой ответ с эталоном и решением ниже.",
     "unavailable": "Автопроверка сейчас недоступна. Сравни свой ответ с эталоном и решением ниже.",
@@ -231,7 +231,7 @@ async def theory(skill_id: str, user: User = Depends(get_current_user), db: Asyn
     denied, _ = await ai_budget.take("theory", user.id)
     if denied:
         raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS if denied == "user" else status.HTTP_503_SERVICE_UNAVAILABLE,
-                            detail="Новую теорию на сегодня открыть уже нельзя — попробуй завтра. Уже открытая теория доступна.")
+                            detail="Новую теорию сегодня открыть уже нельзя, попробуй завтра. Открытая теория доступна.")
     try:
         data = await ai_client.skill_theory(skill["subtopic_id"], skill_id)
         out = TheoryOut(skill_id=skill_id, **{k: data.get(k) for k in TheoryOut.model_fields if k != "skill_id"})

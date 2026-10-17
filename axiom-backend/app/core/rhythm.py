@@ -102,5 +102,5 @@ def pause_is_valid(start: date, end: date, today: date) -> str | None:
     if start < earliest_pause_start(today):
         return "Паузу можно поставить начиная с понедельника текущей недели"
     if (end - start).days + 1 > MAX_PAUSE_LENGTH_DAYS:
-        return "Пауза — не дольше 14 дней"
+        return "Пауза не дольше 14 дней"
     return None
