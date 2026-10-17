@@ -1361,6 +1361,110 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.3-X04", "difficulty": 2,
+          "skill_id": "compare_positive_integers", "skill": "Сравнение положительных целых чисел",
+          "statement": "Сравните значения $4^3$ и $8^2$. В ответ запишите знак $<$, $>$ или $=$.",
+          "answer": "$=$", "solution": "$4^3=64$ и $8^2=64$, поэтому значения равны.",
+          "diagnostic": {"isolates": "compare_positive_integers", "distractors": [{"answer": "$<$", "error_code": "1.1.3.calculation", "hint": "Вычислите обе степени."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.3-X05", "difficulty": 3,
+          "skill_id": "compare_positive_integers", "skill": "Сравнение положительных целых чисел",
+          "statement": "Сравните $2^{10}$ и $10^3$. В ответ запишите знак $<$, $>$ или $=$.",
+          "answer": "$>$", "solution": "$2^{10}=1024$, а $10^3=1000$, поэтому $2^{10}>10^3$.",
+          "diagnostic": {"isolates": "compare_positive_integers", "distractors": [{"answer": "$<$", "error_code": "1.1.3.estimate", "hint": "Сравните точные значения 1024 и 1000."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.3-X06", "difficulty": 3,
+          "skill_id": "compare_different_signs", "skill": "Сравнение отрицательного и положительного числа",
+          "statement": "Какое выражение имеет большее значение: $-\\lvert17-20\\rvert$ или $-(-5)$? Запишите большее значение.",
+          "answer": "$5$", "solution": "$-\\lvert17-20\\rvert=-3$, а $-(-5)=5$. Положительное число $5$ больше $-3$.",
+          "diagnostic": {"isolates": "compare_different_signs", "distractors": [{"answer": "$-3$", "error_code": "1.1.3.sign", "hint": "Положительное число всегда больше отрицательного."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.3-X07", "difficulty": 1,
+          "skill_id": "compare_negative_zero", "skill": "Сравнение отрицательного числа и нуля",
+          "statement": "Сравните $-4$ и $0$. В ответ запишите знак $<$, $>$ или $=$.",
+          "answer": "$<$", "solution": "Любое отрицательное число меньше нуля, поэтому $-4<0$.",
+          "diagnostic": {"isolates": "compare_negative_zero", "distractors": [{"answer": "$>$", "error_code": "1.1.3.sign", "hint": "Отрицательные числа расположены левее нуля."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.3-X08", "difficulty": 2,
+          "skill_id": "compare_negative_zero", "skill": "Сравнение отрицательного числа и нуля",
+          "statement": "Сравните $-3^2$ и $0$. В ответ запишите знак $<$, $>$ или $=$.",
+          "answer": "$<$", "solution": "Сначала выполняется возведение в степень: $-3^2=-(3^2)=-9$, значит $-9<0$.",
+          "diagnostic": {"isolates": "compare_negative_zero", "distractors": [{"answer": "$>$", "error_code": "1.1.3.order", "hint": "$-3^2$ не равно $(-3)^2$."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.3-X09", "difficulty": 2,
+          "skill_id": "compare_positive_zero", "skill": "Сравнение положительного числа и нуля",
+          "statement": "Сравните $\\lvert-6\\rvert-5$ и $0$. В ответ запишите знак $<$, $>$ или $=$.",
+          "answer": "$>$", "solution": "$\\lvert-6\\rvert-5=6-5=1$, поэтому $1>0$.",
+          "diagnostic": {"isolates": "compare_positive_zero", "distractors": [{"answer": "$<$", "error_code": "1.1.3.absolute", "hint": "$\\lvert-6\\rvert=6$."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.3-X10", "difficulty": 3,
+          "skill_id": "compare_positive_zero", "skill": "Сравнение положительного числа и нуля",
+          "statement": "Сравните $(2-7)^2-24$ и $0$. В ответ запишите знак $<$, $>$ или $=$.",
+          "answer": "$>$", "solution": "$(2-7)^2-24=(-5)^2-24=25-24=1$, следовательно, выражение больше нуля.",
+          "diagnostic": {"isolates": "compare_positive_zero", "distractors": [{"answer": "$<$", "error_code": "1.1.3.calculation", "hint": "Квадрат числа $-5$ равен 25."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.3-X11", "difficulty": 3,
+          "skill_id": "compare_negative_integers", "skill": "Сравнение отрицательных целых чисел",
+          "statement": "Сравните $-2^4$ и $(-3)^2\\cdot(-2)$. В ответ запишите знак $<$, $>$ или $=$.",
+          "answer": "$>$", "solution": "$-2^4=-16$, а $(-3)^2\\cdot(-2)=9\\cdot(-2)=-18$. Поэтому $-16>-18$.",
+          "diagnostic": {"isolates": "compare_negative_integers", "distractors": [{"answer": "$<$", "error_code": "1.1.3.negative_order", "hint": "Из двух отрицательных чисел больше то, чей модуль меньше."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.3-X12", "difficulty": 1,
+          "skill_id": "minimum_integer", "skill": "Выбор наименьшего целого числа",
+          "statement": "Найдите наименьшее из чисел $-2$, $4$, $0$ и $1$.",
+          "answer": "$-2$", "solution": "Единственное отрицательное число в списке — $-2$, поэтому оно наименьшее.",
+          "diagnostic": {"isolates": "minimum_integer", "distractors": [{"answer": "$0$", "error_code": "1.1.3.minimum", "hint": "Отрицательное число меньше нуля."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.3-X13", "difficulty": 3,
+          "skill_id": "minimum_integer", "skill": "Выбор наименьшего целого числа",
+          "statement": "Найдите наименьшее из значений выражений $-\\lvert8\\rvert$, $-3^2$ и $(-2)^3$.",
+          "answer": "$-9$", "solution": "$-\\lvert8\\rvert=-8$, $-3^2=-9$, $(-2)^3=-8$. Наименьшее значение равно $-9$.",
+          "diagnostic": {"isolates": "minimum_integer", "distractors": [{"answer": "$-8$", "error_code": "1.1.3.minimum", "hint": "На числовой прямой $-9$ расположено левее $-8$."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.3-X14", "difficulty": 1,
+          "skill_id": "maximum_integer", "skill": "Выбор наибольшего целого числа",
+          "statement": "Найдите наибольшее из чисел $-1$, $0$, $5$ и $3$.",
+          "answer": "$5$", "solution": "Число $5$ больше всех остальных чисел списка.",
+          "diagnostic": {"isolates": "maximum_integer", "distractors": [{"answer": "$0$", "error_code": "1.1.3.maximum", "hint": "Положительное число 5 больше нуля."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.3-X15", "difficulty": 3,
+          "skill_id": "maximum_integer", "skill": "Выбор наибольшего целого числа",
+          "statement": "Найдите наибольшее из значений выражений $\\lvert-7\\rvert-10$, $-2^2$ и $-(-1)$.",
+          "answer": "$1$", "solution": "$\\lvert-7\\rvert-10=-3$, $-2^2=-4$, $-(-1)=1$. Наибольшее значение равно $1$.",
+          "diagnostic": {"isolates": "maximum_integer", "distractors": [{"answer": "$-3$", "error_code": "1.1.3.maximum", "hint": "Положительное число 1 больше отрицательных чисел."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.3-X16", "difficulty": 1,
+          "skill_id": "sort_integers_ascending", "skill": "Упорядочивание целых чисел по возрастанию",
+          "statement": "Расположите числа $2$, $-3$ и $0$ в порядке возрастания.",
+          "answer": "$-3, 0, 2$", "solution": "$-3<0<2$.",
+          "diagnostic": {"isolates": "sort_integers_ascending", "distractors": [{"answer": "$2,0,-3$", "error_code": "1.1.3.order", "hint": "Возрастание — от меньшего числа к большему."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number_set"
         }
       ],
       "common_errors_generic": false,
@@ -1771,6 +1875,179 @@
               }
             ]
           },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.4-X06",
+          "difficulty": 2,
+          "skill_id": "coordinate_from_position",
+          "skill": "Определение координаты точки",
+          "statement": "На координатной прямой отмечена точка $A$. Определите её координату.",
+          "answer": "$-6$",
+          "solution": "Точка $A$ расположена на шесть единичных отрезков левее нуля, поэтому её координата равна $-6$.",
+          "diagnostic": {"isolates": "coordinate_from_position", "distractors": [{"answer": "$6$", "error_code": "1.1.4.direction", "hint": "Слева от нуля находятся отрицательные числа."}]},
+          "requires_graph": true,
+          "graph_spec": {"type": "number_line", "x_range": [-9, 5], "points": [{"x": -6, "filled": true, "label": "A"}], "shading": []},
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.4-X07",
+          "difficulty": 3,
+          "skill_id": "coordinate_from_position",
+          "skill": "Определение координаты точки",
+          "statement": "Точка $P$ находится ровно посередине между точками с координатами $-8$ и $-2$. Определите координату $P$.",
+          "answer": "$-5$",
+          "solution": "Координата середины равна $\\dfrac{-8+(-2)}{2}=-5$.",
+          "diagnostic": {"isolates": "coordinate_from_position", "distractors": [{"answer": "$-3$", "error_code": "1.1.4.midpoint", "hint": "Для середины сложите координаты концов и разделите сумму на 2."}]},
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.4-X08",
+          "difficulty": 1,
+          "skill_id": "position_from_coordinate",
+          "skill": "Определение положения точки по координате",
+          "statement": "На координатной прямой отмечены точки $A$, $B$ и $C$. Какая точка имеет координату $0$?",
+          "answer": "$B$",
+          "solution": "Точка $B$ совпадает с началом отсчёта, поэтому её координата равна $0$.",
+          "diagnostic": {"isolates": "position_from_coordinate", "distractors": [{"answer": "$A$", "error_code": "1.1.4.direction", "hint": "Координата 0 находится в начале отсчёта."}]},
+          "requires_graph": true,
+          "graph_spec": {"type": "number_line", "x_range": [-6, 6], "points": [{"x": -3, "filled": true, "label": "A"}, {"x": 0, "filled": true, "label": "B"}, {"x": 4, "filled": true, "label": "C"}], "shading": []},
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.4-X09",
+          "difficulty": 2,
+          "skill_id": "position_from_coordinate",
+          "skill": "Определение положения точки по координате",
+          "statement": "На координатной прямой отмечены точки $K$, $L$, $M$ и $N$. Какая точка имеет координату $-4$?",
+          "answer": "$L$",
+          "solution": "От нуля отсчитываем четыре единичных отрезка влево: там находится точка $L$.",
+          "diagnostic": {"isolates": "position_from_coordinate", "distractors": [{"answer": "$M$", "error_code": "1.1.4.direction", "hint": "Отрицательные координаты находятся слева от нуля."}]},
+          "requires_graph": true,
+          "graph_spec": {"type": "number_line", "x_range": [-8, 7], "points": [{"x": -7, "filled": true, "label": "K"}, {"x": -4, "filled": true, "label": "L"}, {"x": 2, "filled": true, "label": "M"}, {"x": 6, "filled": true, "label": "N"}], "shading": []},
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.4-X10",
+          "difficulty": 2,
+          "skill_id": "rightmost_point",
+          "skill": "Сравнение координат точек",
+          "statement": "На координатной прямой отмечены точки $A(-9)$, $B(-5)$ и $C(-2)$. Какая точка расположена правее остальных?",
+          "answer": "$C$",
+          "solution": "Из чисел $-9$, $-5$ и $-2$ наибольшее — $-2$, поэтому правее всех расположена точка $C$.",
+          "diagnostic": {"isolates": "rightmost_point", "distractors": [{"answer": "$A$", "error_code": "1.1.4.direction", "hint": "Правее находится точка с большей координатой."}]},
+          "requires_graph": true,
+          "graph_spec": {"type": "number_line", "x_range": [-11, 2], "points": [{"x": -9, "filled": true, "label": "A"}, {"x": -5, "filled": true, "label": "B"}, {"x": -2, "filled": true, "label": "C"}], "shading": []},
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.4-X11",
+          "difficulty": 3,
+          "skill_id": "rightmost_point",
+          "skill": "Сравнение координат точек",
+          "statement": "Точки $P$, $Q$ и $R$ имеют координаты $-3^2$, $-\\lvert-7\\rvert$ и $-8$ соответственно. Какая точка расположена правее всех?",
+          "answer": "$Q$",
+          "solution": "$-3^2=-9$, $-\\lvert-7\\rvert=-7$. Наибольшая из координат $-9$, $-7$ и $-8$ равна $-7$, значит правее всех точка $Q$.",
+          "diagnostic": {"isolates": "rightmost_point", "distractors": [{"answer": "$P$", "error_code": "1.1.4.direction", "hint": "Сначала вычислите каждую координату, затем выберите наибольшую."}]},
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.4-X12",
+          "difficulty": 3,
+          "skill_id": "distance_to_zero",
+          "skill": "Расстояние от точки до начала отсчёта",
+          "statement": "Точки $A(-12)$ и $B(5)$ даны на координатной прямой. На сколько единиц расстояние от $A$ до начала отсчёта больше расстояния от $B$ до начала отсчёта?",
+          "answer": "$7$",
+          "solution": "$OA=|-12|=12$, $OB=|5|=5$, поэтому $OA-OB=12-5=7$.",
+          "diagnostic": {"isolates": "distance_to_zero", "distractors": [{"answer": "$17$", "error_code": "1.1.4.distance_sign", "hint": "Нужно сравнить расстояния каждой точки до нуля, а не расстояние между точками."}]},
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.4-X13",
+          "difficulty": 3,
+          "skill_id": "symmetric_coordinate",
+          "skill": "Координата симметричной точки",
+          "statement": "Точки $A(2m-3)$ и $B(-7)$ симметричны относительно начала отсчёта. Найдите $m$.",
+          "answer": "$5$",
+          "solution": "У симметричных точек противоположные координаты, поэтому $2m-3=7$. Отсюда $2m=10$ и $m=5$.",
+          "diagnostic": {"isolates": "symmetric_coordinate", "distractors": [{"answer": "$-2$", "error_code": "1.1.4.symmetric", "hint": "Координата, противоположная $-7$, равна $7$."}]},
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.4-X14",
+          "difficulty": 1,
+          "skill_id": "distance_between_coordinates",
+          "skill": "Расстояние между точками разных знаков",
+          "statement": "Найдите расстояние между точками с координатами $-2$ и $3$.",
+          "answer": "$5$",
+          "solution": "$3-(-2)=5$.",
+          "diagnostic": {"isolates": "distance_between_coordinates", "distractors": [{"answer": "$1$", "error_code": "1.1.4.distance_sign", "hint": "При вычитании отрицательной координаты получается сложение."}]},
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.4-X15",
+          "difficulty": 1,
+          "skill_id": "distance_between_negative_coordinates",
+          "skill": "Расстояние между отрицательными координатами",
+          "statement": "На координатной прямой отмечены точки $A(-7)$ и $B(-4)$. Найдите расстояние $AB$.",
+          "answer": "$3$",
+          "solution": "$AB=|-4-(-7)|=|3|=3$.",
+          "diagnostic": {"isolates": "distance_between_negative_coordinates", "distractors": [{"answer": "$11$", "error_code": "1.1.4.distance_sign", "hint": "Расстояние равно модулю разности координат, а не сумме модулей."}]},
+          "requires_graph": true,
+          "graph_spec": {"type": "number_line", "x_range": [-10, 1], "points": [{"x": -7, "filled": true, "label": "A"}, {"x": -4, "filled": true, "label": "B"}], "shading": []},
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.4-X16",
+          "difficulty": 3,
+          "skill_id": "distance_between_negative_coordinates",
+          "skill": "Расстояние между отрицательными координатами",
+          "statement": "Точки $A(-14)$, $B(-9)$ и $C(-2)$ расположены на координатной прямой. На сколько единиц расстояние $AC$ больше расстояния $AB$?",
+          "answer": "$7$",
+          "solution": "$AC=|-2-(-14)|=12$, $AB=|-9-(-14)|=5$, поэтому $AC-AB=7$.",
+          "diagnostic": {"isolates": "distance_between_negative_coordinates", "distractors": [{"answer": "$17$", "error_code": "1.1.4.distance_sign", "hint": "Сначала найдите каждое расстояние как модуль разности координат."}]},
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.4-X17",
+          "difficulty": 1,
+          "skill_id": "coordinate_shift_right",
+          "skill": "Поиск неизвестной координаты по расстоянию",
+          "statement": "Точка $B$ расположена на $4$ единицы правее точки $A(-2)$. Найдите координату точки $B$.",
+          "answer": "$2$",
+          "solution": "$-2+4=2$.",
+          "diagnostic": {"isolates": "coordinate_shift_right", "distractors": [{"answer": "$-6$", "error_code": "1.1.4.direction", "hint": "При движении вправо координата увеличивается."}]},
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -2222,6 +2499,86 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.5-X07", "difficulty": 2,
+          "skill_id": "absolute_positive", "skill": "Определение модуля положительного числа",
+          "statement": "Вычислите $|2^3-3|$.",
+          "answer": "$5$", "solution": "$2^3-3=8-3=5$, поэтому $|5|=5$.",
+          "diagnostic": {"isolates": "absolute_positive", "distractors": [{"answer": "$-5$", "error_code": "1.1.5.sign", "hint": "Модуль положительного числа равен самому числу."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.5-X08", "difficulty": 3,
+          "skill_id": "absolute_positive", "skill": "Определение модуля положительного числа",
+          "statement": "Вычислите $|(-2)^4-7|$.",
+          "answer": "$9$", "solution": "$(-2)^4-7=16-7=9$, следовательно, $|9|=9$.",
+          "diagnostic": {"isolates": "absolute_positive", "distractors": [{"answer": "$-9$", "error_code": "1.1.5.sign", "hint": "Значение модуля не может быть отрицательным."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.5-X09", "difficulty": 3,
+          "skill_id": "absolute_negative", "skill": "Определение модуля отрицательного числа",
+          "statement": "Вычислите $|3-2^4|$.",
+          "answer": "$13$", "solution": "$3-2^4=3-16=-13$, поэтому $|-13|=13$.",
+          "diagnostic": {"isolates": "absolute_negative", "distractors": [{"answer": "$-13$", "error_code": "1.1.5.sign", "hint": "Модуль отрицательного числа положителен."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.5-X10", "difficulty": 3,
+          "skill_id": "absolute_zero", "skill": "Модуль нуля",
+          "statement": "Вычислите $|2^3-8|$.",
+          "answer": "$0$", "solution": "$2^3-8=8-8=0$, а $|0|=0$.",
+          "diagnostic": {"isolates": "absolute_zero", "distractors": [{"answer": "$8$", "error_code": "1.1.5.zero", "hint": "Сначала вычислите выражение внутри знака модуля."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.5-X11", "difficulty": 3,
+          "skill_id": "compare_number_absolute", "skill": "Сравнение числа и его модуля",
+          "statement": "Сравните $-3^2$ и $|-3^2|$. В ответ запишите знак $<$, $>$ или $=$.",
+          "answer": "$<$", "solution": "$-3^2=-9$, а $|-3^2|=|-9|=9$. Поэтому $-9<9$.",
+          "diagnostic": {"isolates": "compare_number_absolute", "distractors": [{"answer": "$=$", "error_code": "1.1.5.compare", "hint": "Число и его модуль равны только для неотрицательного числа."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+        },
+        {
+          "id": "A-1.1.5-X12", "difficulty": 3,
+          "skill_id": "negative_absolute", "skill": "Противоположное значение модуля",
+          "statement": "Вычислите $-|4-11|+3$.",
+          "answer": "$-4$", "solution": "$|4-11|=|-7|=7$, поэтому $-7+3=-4$.",
+          "diagnostic": {"isolates": "negative_absolute", "distractors": [{"answer": "$10$", "error_code": "1.1.5.outer_minus", "hint": "Минус находится перед модулем: сначала получите $-7$."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.5-X13", "difficulty": 1,
+          "skill_id": "sum_absolute_values", "skill": "Сумма модулей",
+          "statement": "Вычислите $|-4|+|2|$.",
+          "answer": "$6$", "solution": "$|-4|+|2|=4+2=6$.",
+          "diagnostic": {"isolates": "sum_absolute_values", "distractors": [{"answer": "$-2$", "error_code": "1.1.5.sign", "hint": "Каждый модуль имеет неотрицательное значение."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.5-X14", "difficulty": 1,
+          "skill_id": "difference_absolute_values", "skill": "Разность модулей",
+          "statement": "Вычислите $|-9|-|-4|$.",
+          "answer": "$5$", "solution": "$|-9|-|-4|=9-4=5$.",
+          "diagnostic": {"isolates": "difference_absolute_values", "distractors": [{"answer": "$13$", "error_code": "1.1.5.operation", "hint": "Между модулями стоит знак вычитания."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.5-X15", "difficulty": 3,
+          "skill_id": "difference_absolute_values", "skill": "Разность модулей",
+          "statement": "Вычислите $|2-11|-|-3^2|$.",
+          "answer": "$0$", "solution": "$|2-11|=|-9|=9$; $-3^2=-9$, поэтому $|-3^2|=9$. Разность равна $9-9=0$.",
+          "diagnostic": {"isolates": "difference_absolute_values", "distractors": [{"answer": "$18$", "error_code": "1.1.5.operation", "hint": "После вычисления модулей значения нужно вычесть."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+        },
+        {
+          "id": "A-1.1.5-X16", "difficulty": 1,
+          "skill_id": "absolute_of_expression", "skill": "Модуль результата вычисления",
+          "statement": "Вычислите $|-5+2|$.",
+          "answer": "$3$", "solution": "$-5+2=-3$, поэтому $|-3|=3$.",
+          "diagnostic": {"isolates": "absolute_of_expression", "distractors": [{"answer": "$-3$", "error_code": "1.1.5.sign", "hint": "После вычисления выражения найдите его модуль."}]},
+          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
         }
       ],
       "common_errors_generic": false,

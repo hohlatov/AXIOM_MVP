@@ -282,6 +282,41 @@
             ]
           },
           "answer_type": "number"
+        },
+        {
+          "id":"A-1.6.1-06","difficulty":2,"skill_id":"1.6.1.s1","skill":"вычислять корни из полных квадратов",
+          "statement":"Вычислите $\\sqrt{0{,}81}$.","answer":"$0{,}9$","solution":"$0{,}9^2=0{,}81$.",
+          "common_mistake":"Ответить 0,09.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+        },
+        {
+          "id":"A-1.6.1-07","difficulty":3,"skill_id":"1.6.1.s1","skill":"вычислять корни из полных квадратов",
+          "statement":"Вычислите $\\sqrt{144\\cdot225}$, не перемножая числа под корнем.","answer":"$180$","solution":"$\\sqrt{144}\\cdot\\sqrt{225}=12\\cdot15=180$.",
+          "common_mistake":"Сложить корни вместо умножения.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+        },
+        {
+          "id":"A-1.6.1-08","difficulty":1,"skill_id":"1.6.1.s2","skill":"оценивать квадратный корень",
+          "statement":"Между какими соседними целыми числами находится $\\sqrt{20}$?","answer":"между 4 и 5","solution":"$4^2<20<5^2$.",
+          "common_mistake":"Сравнить 20 с 4 и 5 без возведения в квадрат.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"text"
+        },
+        {
+          "id":"A-1.6.1-09","difficulty":1,"skill_id":"1.6.1.s3","skill":"сравнивать корни",
+          "statement":"Сравните $\\sqrt7$ и $\\sqrt{10}$.","answer":"$\\sqrt7<\\sqrt{10}$","solution":"$7<10$, поэтому $\\sqrt7<\\sqrt{10}$.",
+          "common_mistake":"Допустить ошибку при приближённом вычислении.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.1-10","difficulty":3,"skill_id":"1.6.1.s3","skill":"сравнивать корни",
+          "statement":"Сравните $3\\sqrt5$ и $2\\sqrt{11}$.","answer":"$3\\sqrt5>2\\sqrt{11}$","solution":"Квадраты положительных выражений равны 45 и 44 соответственно.",
+          "common_mistake":"Сравнить только коэффициенты или подкоренные числа.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.1-11","difficulty":2,"skill_id":"1.6.1.s4","skill":"использовать определение корня",
+          "statement":"Найдите неотрицательное число $x$, если $x^2=2{,}25$.","answer":"$1{,}5$","solution":"$x=\\sqrt{2{,}25}=1{,}5$.",
+          "common_mistake":"Записать ±1,5, не учитывая условие.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+        },
+        {
+          "id":"A-1.6.1-12","difficulty":3,"skill_id":"1.6.1.s4","skill":"использовать определение корня",
+          "statement":"Найдите значение $\\sqrt{(4-9)^2}$.","answer":"$5$","solution":"$\\sqrt{a^2}=|a|$, поэтому $|4-9|=5$.",
+          "common_mistake":"Получить -5, забыв модуль.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
         }
       ],
       "common_errors_generic": false,
@@ -544,6 +579,41 @@
             ]
           },
           "answer_type": "number"
+        },
+        {
+          "id":"A-1.6.2-06","difficulty":2,"skill_id":"1.6.2.s1","skill":"извлекать корень из произведения",
+          "statement":"Вычислите $\\sqrt{18\\cdot8}$.","answer":"$12$","solution":"$18\\cdot8=144$, поэтому $\\sqrt{144}=12$.",
+          "common_mistake":"Сложить корни из множителей.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+        },
+        {
+          "id":"A-1.6.2-07","difficulty":2,"skill_id":"1.6.2.s2","skill":"извлекать корень из дроби",
+          "statement":"Вычислите $\\sqrt{\\dfrac{49}{121}}$.","answer":"$\\dfrac7{11}$","solution":"$\\dfrac{\\sqrt{49}}{\\sqrt{121}}=\\dfrac7{11}$.",
+          "common_mistake":"Извлечь корень только из числителя.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.2-08","difficulty":3,"skill_id":"1.6.2.s2","skill":"извлекать корень из дроби",
+          "statement":"Вычислите $\\sqrt{\\dfrac{0{,}36}{225}}$.","answer":"$0{,}04$","solution":"$\\dfrac{0{,}6}{15}=0{,}04$.",
+          "common_mistake":"Ошибиться при делении 0,6 на 15.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+        },
+        {
+          "id":"A-1.6.2-09","difficulty":1,"skill_id":"1.6.2.s3","skill":"вносить множитель под корень",
+          "statement":"Внесите множитель под знак корня: $3\\sqrt2$.","answer":"$\\sqrt{18}$","solution":"$3\\sqrt2=\\sqrt{3^2\\cdot2}=\\sqrt{18}$.",
+          "common_mistake":"Умножить подкоренное число на 3, а не на 9.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.2-10","difficulty":3,"skill_id":"1.6.2.s3","skill":"вносить множитель под корень",
+          "statement":"Внесите множитель под знак корня: $-2a\\sqrt{3a}$ при $a>0$.","answer":"$-\\sqrt{12a^3}$","solution":"$-2a\\sqrt{3a}=-\\sqrt{(2a)^2\\cdot3a}$.",
+          "common_mistake":"Внести знак минус под квадратный корень.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.2-11","difficulty":1,"skill_id":"1.6.2.s4","skill":"выносить множитель из-под корня",
+          "statement":"Вынесите множитель из-под корня: $\\sqrt{12}$.","answer":"$2\\sqrt3$","solution":"$\\sqrt{12}=\\sqrt{4\\cdot3}=2\\sqrt3$.",
+          "common_mistake":"Вынести 4 вместо корня из 4.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.2-12","difficulty":3,"skill_id":"1.6.2.s4","skill":"выносить множитель из-под корня",
+          "statement":"Упростите $\\sqrt{108a^5}$ при $a\\ge0$.","answer":"$6a^2\\sqrt{3a}$","solution":"$108a^5=36a^4\\cdot3a$.",
+          "common_mistake":"Вынести a вместо a в квадрате.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
         }
       ],
       "common_errors_generic": false,
@@ -806,6 +876,41 @@
             ]
           },
           "answer_type": "number"
+        },
+        {
+          "id":"A-1.6.3-06","difficulty":1,"skill_id":"1.6.3.s1","skill":"упрощать выражения с корнями",
+          "statement":"Упростите $\\sqrt{50}$.","answer":"$5\\sqrt2$","solution":"$\\sqrt{50}=\\sqrt{25\\cdot2}=5\\sqrt2$.",
+          "common_mistake":"Вынести 25 вместо корня из 25.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.3-07","difficulty":3,"skill_id":"1.6.3.s1","skill":"упрощать выражения с корнями",
+          "statement":"Упростите $\\sqrt{75x^2}-\\sqrt{3x^2}$ при $x<0$.","answer":"$-4x\\sqrt3$","solution":"$\\sqrt{x^2}=|x|=-x$. Тогда $(5-1)|x|\\sqrt3=-4x\\sqrt3$.",
+          "common_mistake":"Заменить корень из x² на x при отрицательном x.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.3-08","difficulty":2,"skill_id":"1.6.3.s2","skill":"приводить подобные радикалы",
+          "statement":"Упростите $7\\sqrt5-3\\sqrt5+\\sqrt5$.","answer":"$5\\sqrt5$","solution":"$(7-3+1)\\sqrt5=5\\sqrt5$.",
+          "common_mistake":"Потерять коэффициент 1 перед последним корнем.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.3-09","difficulty":3,"skill_id":"1.6.3.s2","skill":"приводить подобные радикалы",
+          "statement":"Упростите $2\\sqrt{48}-3\\sqrt{27}+\\sqrt{75}$.","answer":"$4\\sqrt3$","solution":"$8\\sqrt3-9\\sqrt3+5\\sqrt3=4\\sqrt3$.",
+          "common_mistake":"Не вынести квадратные множители перед приведением подобных.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.3-10","difficulty":1,"skill_id":"1.6.3.s3","skill":"рационализировать простейший знаменатель",
+          "statement":"Освободитесь от иррациональности в знаменателе: $\\dfrac1{\\sqrt5}$.","answer":"$\\dfrac{\\sqrt5}{5}$","solution":"Домножаем числитель и знаменатель на $\\sqrt5$.",
+          "common_mistake":"Домножить только числитель.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.3-11","difficulty":3,"skill_id":"1.6.3.s3","skill":"рационализировать простейший знаменатель",
+          "statement":"Освободитесь от иррациональности в знаменателе: $\\dfrac{3}{2\\sqrt6}$.","answer":"$\\dfrac{\\sqrt6}{4}$","solution":"$\\dfrac{3\\sqrt6}{12}=\\dfrac{\\sqrt6}{4}$.",
+          "common_mistake":"Не сократить полученную дробь.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+        },
+        {
+          "id":"A-1.6.3-12","difficulty":2,"skill_id":"1.6.3.s4","skill":"вычислять значения выражений",
+          "statement":"Вычислите $(\\sqrt7-2)(\\sqrt7+2)$.","answer":"$3$","solution":"По формуле разности квадратов: $7-4=3$.",
+          "common_mistake":"Не применить формулу разности квадратов.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
         }
       ],
       "common_errors_generic": false,
