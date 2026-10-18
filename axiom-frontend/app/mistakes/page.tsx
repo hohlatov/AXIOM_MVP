@@ -1,6 +1,7 @@
 "use client";
 
 import { MathText } from "@/components/MathText";
+import { AnswerKeys } from "@/components/AnswerKeys";
 import { ErrorHint } from "@/components/ErrorHint";
 import { useCallback, useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
@@ -259,8 +260,12 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                     ))}
                   </div>
                 ) : (
+                  <>
+                  <div className="mt-3">
+                    <AnswerKeys question={analog.question} inputId={`analog-${mistake.id}`} value={answer} onChange={setAnswer} />
+                  </div>
                   <form
-                    className="mt-3 flex gap-2"
+                    className="mt-1 flex gap-2"
                     onSubmit={(e) => {
                       e.preventDefault();
                       submitAnalog(answer);
@@ -278,6 +283,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                       Проверить
                     </Button>
                   </form>
+                  </>
                 )
               ) : (
                 <div className="mt-3 space-y-2">

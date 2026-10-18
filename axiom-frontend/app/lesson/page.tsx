@@ -1,6 +1,7 @@
 "use client";
 
 import { MathText } from "@/components/MathText";
+import { AnswerKeys } from "@/components/AnswerKeys";
 import { ErrorHint } from "@/components/ErrorHint";
 import { ReportProblem } from "@/components/ReportProblem";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
@@ -484,6 +485,8 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
               ))}
             </div>
           ) : (
+            <>
+            <AnswerKeys question={task.question} inputId="lesson-answer" value={answer} onChange={setAnswer} />
             <form
               className="flex gap-2"
               onSubmit={(e) => {
@@ -503,6 +506,7 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
                 {busy ? "Проверяем…" : "Ответить"}
               </Button>
             </form>
+            </>
           )}
           {phase === "check" && (
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">

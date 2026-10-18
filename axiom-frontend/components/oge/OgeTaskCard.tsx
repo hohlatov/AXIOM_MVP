@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ErrorHint } from "@/components/ErrorHint";
+import { AnswerKeys, needsIntervalKeys } from "@/components/AnswerKeys";
 import { MathText } from "@/components/MathText";
 import { Button } from "@/components/ui";
 import { OgeTableView } from "@/components/oge/OgeContextBlock";
@@ -34,6 +35,12 @@ export function OgeTaskCard({
   const input = useRef<HTMLInputElement>(null);
   const table = taskTable(task);
 
+  function retry() {
+    setResult(null);
+    setAnswer("");
+    setShowSolution(false);
+  }
+
   async function submit(value: string) {
     if (!value.trim()) {
       setError("Введи ответ");
@@ -60,22 +67,6 @@ export function OgeTaskCard({
     }
   }
 
-  function insert(token: string) {
-    const el = input.current;
-    const start = el?.selectionStart ?? answer.length;
-    const end = el?.selectionEnd ?? start;
-    setAnswer(answer.slice(0, start) + token + answer.slice(end));
-    requestAnimationFrame(() => {
-      el?.focus();
-      el?.setSelectionRange(start + token.length, start + token.length);
-    });
-  }
-
-  function retry() {
-    setResult(null);
-    setAnswer("");
-    setShowSolution(false);
-  }
 
   return (
     <article aria-label={`Задание ${task.number}`} className="rounded-card border border-hairline bg-card p-5 sm:p-6">
@@ -108,17 +99,14 @@ export function OgeTaskCard({
             </ol>
           ) : (
             <>
-              {task.answer_format && <p className="mb-2 text-xs text-muted">{task.answer_format}</p>}
-              {task.number === 13 && (
-                <div className="mb-2 flex items-center gap-2 text-xs text-muted">
-                  Быстрый ввод:
-                  <button type="button" onClick={() => insert("-∞")} className="kbd focus-ring">−∞</button>
-                  <button type="button" onClick={() => insert("+∞")} className="kbd focus-ring">+∞</button>
-                </div>
-              )}
+              {needsIntervalKeys(task.question, task.number) ? (
+                <AnswerKeys question={task.question} ogeNumber={task.number} inputId={`oge-answer-${task.id}`} value={answer}
+                            onChange={setAnswer} example={task.answer_format} />
+              ) : task.answer_format && <p className="mb-2 text-sm text-muted">{task.answer_format}</p>}
               <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); submit(answer); }}>
                 <input
                   ref={input}
+                  id={`oge-answer-${task.id}`}
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
                   placeholder="Твой ответ"

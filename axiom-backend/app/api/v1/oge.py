@@ -108,16 +108,29 @@ async def tasks_by_number(number: int, user: User = Depends(get_current_user), d
 
 @router.get("/blocks", response_model=list[OgeBlockOut], dependencies=[Depends(require_oge)])
 async def blocks(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
-    """Задания 1–5: практико-ориентированные блоки с общим условием (все задания блока)."""
+    """Задания 1–5: практико-ориентированные блоки с общим условием.
+
+    К одному условию в банке бывает по 3–4 варианта каждого номера («Мобильная связь», «Печи»). Показывать их подряд
+    нельзя: ученик видит четыре «задания 1» и не понимает, что решать. Поэтому условие с вариантами делится на наборы,
+    как на экзамене: в каждом по одному заданию на номер (i-й набор берёт i-й вариант, у номеров с меньшим числом
+    вариантов они повторяются по кругу)."""
     contexts = (await db.scalars(select(OgeContext).order_by(OgeContext.subtopic, OgeContext.key))).all()
     tasks = (await db.scalars(
         select(TrainerTask).where(TrainerTask.source == SOURCE, TrainerTask.context_key.is_not(None), active_task())
         .order_by(TrainerTask.oge_number, TrainerTask.external_id)
     )).all()
-    by_ctx = defaultdict(list)
+    by_ctx: dict[str, dict[int, list[TrainerTask]]] = defaultdict(lambda: defaultdict(list))
     for t in tasks:
-        by_ctx[t.context_key].append(t)
-    return [OgeBlockOut(context=context_out(c), tasks=[task_out(t) for t in by_ctx[c.key]]) for c in contexts]
+        by_ctx[t.context_key][t.oge_number].append(t)
+    out = []
+    for c in contexts:
+        numbers = by_ctx.get(c.key)
+        if not numbers:
+            continue
+        for i in range(max(len(v) for v in numbers.values())):
+            out.append(OgeBlockOut(context=context_out(c),
+                                   tasks=[task_out(numbers[n][i % len(numbers[n])]) for n in sorted(numbers)]))
+    return out
 
 
 def _max_score(task: TrainerTask) -> int:

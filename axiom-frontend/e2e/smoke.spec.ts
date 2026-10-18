@@ -416,18 +416,20 @@ test("варианты ОГЭ: вариант с общим условием 1�
   await expect(page.getByText(/0 из 31/)).toBeVisible(); // 19 заданий части 1 по баллу + 6 × 2 за часть 2
 });
 
-test("варианты ОГЭ: тренировка по номерам рисует варианты-рисунки №13", async ({ session: page }) => {
+test("варианты ОГЭ: тренировка по номерам рисует рисунок №13", async ({ session: page }) => {
   await page.goto("/oge");
   await page.getByRole("tab", { name: "По номерам" }).click();
   await page.getByRole("button", { name: "Задание 13", exact: true }).click();
   const task = page.getByRole("article", { name: "Задание 13" });
   await expect(task).toBeVisible();
-  // в банке вариант 1 №13 — выбор рисунка координатной прямой
-  await expect(task.getByRole("paragraph").filter({ hasText: /^Рисунок 1$/ })).toBeVisible(); // подпись рисунка
-  await expect(task.getByRole("button", { name: /Рисунок 4/ })).toBeVisible();                // и вариант ответа
-  await expect(task.getByRole("img", { name: "Рисунок к заданию" }).first()).toBeVisible();
-  await page.getByRole("button", { name: "Дальше →" }).click();
-  await expect(page.getByText(/вариант\s*2\s*из/)).toBeVisible();
+  // листаем до варианта с координатной прямой в условии («На рисунке изображено множество решений…»).
+  // Варианты с выбором из четырёх рисунков сейчас сняты с выдачи: в банке у них нет самого неравенства.
+  const figure = task.getByRole("img", { name: "Рисунок к заданию" }).first();
+  for (let i = 0; i < 30 && !(await figure.isVisible()); i++) {
+    await page.getByRole("button", { name: "Дальше →" }).click();
+    await expect(page.getByText(new RegExp(`вариант\\s*${i + 2}\\s*из`))).toBeVisible();
+  }
+  await expect(figure).toBeVisible();
 });
 
 test("варианты ОГЭ, часть 2: решение №20 в редакторе формул проверяется, сохраняется на сервере, CSP не нарушен", async ({ session: page }) => {

@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { AnswerKeys } from "@/components/AnswerKeys";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorHint } from "@/components/ErrorHint";
 import { MathText } from "@/components/MathText";
@@ -136,9 +137,12 @@ function SkillTaskCard({ task, onNext }: { task: SkillTask; onNext: () => void }
           ) : (
             <>
               {!task.requires_solution && (
+                <AnswerKeys question={task.question} ogeNumber={task.oge_number} inputId={`skill-answer-${task.id}`} value={answer} onChange={setAnswer} />
+              )}
+              {!task.requires_solution && (
                 <label className="block text-sm text-ink">
                   Ответ
-                  <input value={answer} onChange={(e) => setAnswer(e.target.value)} autoComplete="off" placeholder="Твой ответ"
+                  <input id={`skill-answer-${task.id}`} value={answer} onChange={(e) => setAnswer(e.target.value)} autoComplete="off" placeholder="Твой ответ"
                     onKeyDown={(e) => { if (e.key === "Enter" && task.checked_by === "auto") { e.preventDefault(); void check(); } }}
                     className="focus-ring mt-1 block w-full rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink" />
                 </label>

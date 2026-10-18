@@ -78,3 +78,17 @@ def test_distractors_of_one_task_are_distinguishable():
     for t in TASKS:
         forms = [normalize_answer(h["answer"]) for h in t["error_hints"]]
         assert len(forms) == len(set(forms)), (t["external_id"], forms)
+
+
+def test_interval_answers_the_way_students_write_them():
+    """№13 и неравенства: дети пишут «U» вместо «∪», «беск» вместо «∞» и неравенствами вместо промежутков."""
+    correct = "(-∞; -4) ∪ (8; +∞)"
+    for ok in ("(-∞; -4) U (8; +∞)", "(-inf;-4)u(8;inf)", "(-беск; -4) ∪ (8; +бесконечность)",
+               "x < -4 или x > 8", "x>8; x<-4", "-4 > x или 8 < x", "(8; +∞), (-∞; -4)"):
+        assert answers_match(ok, correct), ok
+    for wrong in ("(-∞; -4] ∪ (8; +∞)", "x < -4", "x < -4 или x >= 8", "(-4; 8)"):
+        assert not answers_match(wrong, correct), wrong
+    assert answers_match("-4 ≤ x < 8", "[-4; 8)") and answers_match("x ≥ 2,5", "[2,5; +∞)")
+    # условия на разные величины — не объединение промежутков
+    assert answers_match("k>0, b>0", "k>0, b>0") and not answers_match("k>0, b>0", "k>0, b<0")
+    assert not answers_match("x>0 или y>0", "(0; +∞)")

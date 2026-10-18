@@ -91,7 +91,7 @@ async def test_disabled_task_disappears_from_pickers_and_comes_back(client, monk
     assert (await client.post(f"{base}/disable", headers=team, json={"reason": "неверный рисунок"})).status_code == 204
     assert str(task.id) not in ids(await client.get("/api/v1/oge/numbers/9", headers=pupil))
     listed = (await client.get("/api/v1/admin/content/tasks?view=disabled", headers=team)).json()
-    assert [t["id"] for t in listed] == [str(task.id)]
+    assert str(task.id) in [t["id"] for t in listed]   # плюс снятые при импорте нерешаемые задания банка
     assert (await client.post(f"{base}/enable", headers=team)).status_code == 204
     assert str(task.id) in ids(await client.get("/api/v1/oge/numbers/9", headers=pupil))
 

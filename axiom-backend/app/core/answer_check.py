@@ -5,7 +5,8 @@
 реально пишут и что лежит в базе знаний (LaTeX): `2,5` = `2.5` = `5/2` = `$2{,}5$`,
 `$\\dfrac{5}{3}$` = `5/3`, `21 420 руб.` = `21420`, `на 15%` = `15`, множества без учёта порядка
 (`3; 4` = `4, 3`), интервалы и точки с учётом порядка и скобок (`(-3; 4]` ≠ `(-3; 4)`),
-`(-∞; 2]` = `(-inf, 2]`, объединения (`∪`, «и»).
+`(-∞; 2]` = `(-inf, 2]`, объединения (`∪`, латинская `U`, «и»), «беск» = ∞, запись неравенствами
+(`x < -4 или x > 8` = `(-∞; -4) ∪ (8; +∞)`, `-4 ≤ x < 8` = `[-4; 8)`).
 
 Осознанные ограничения: выражения (`2x+1`), текст и доказательства сравниваются как строки
 без пробелов и регистра; `2,3` — это десятичная дробь 2.3, а не два числа (как и раньше).
@@ -84,9 +85,47 @@ def _group(text: str) -> str | None:
     return opening + ";".join(_show(_token(p)) for p in parts) + closing
 
 
+_NUM = r"[-+]?\d+(?:[.,]\d+)?(?:/\d+)?|[-+]?inf"
+_CMP = r"<=|>=|<|>"
+_INEQ_ONE = re.compile(rf"^([a-z])({_CMP})({_NUM})$|^({_NUM})({_CMP})([a-z])$")
+_INEQ_TWO = re.compile(rf"^({_NUM})(<=|<)([a-z])(<=|<)({_NUM})$")
+
+
+def _inequalities(s: str) -> str:
+    """«x<-4 или x>8» → «(-inf;-4)∪(8;+inf)». Только одна переменная и части через «или»/«;» (это объединение);
+    «k>0, b>0» — условия на разные величины, их не трогаем."""
+    if not re.search(r"[<>]", s):
+        return s
+    parts = [p.replace(" ", "") for p in re.split(r"\s*(?:или|;)\s*", s) if p.strip()]
+    groups, var = [], None
+    for part in parts:
+        two = _INEQ_TWO.fullmatch(part)
+        if two:
+            lo, op1, v, op2, hi = two.groups()
+            groups.append(("[" if op1 == "<=" else "(") + f"{lo};{hi}" + ("]" if op2 == "<=" else ")"))
+        else:
+            one = _INEQ_ONE.fullmatch(part)
+            if not one:
+                return s
+            if one.group(1):
+                v, op, num = one.group(1), one.group(2), one.group(3)
+            else:  # «8 < x» → «x > 8»
+                num, op, v = one.group(4), {"<": ">", ">": "<", "<=": ">=", ">=": "<="}[one.group(5)], one.group(6)
+            groups.append({"<": f"(-inf;{num})", "<=": f"(-inf;{num}]",
+                           ">": f"({num};+inf)", ">=": f"[{num};+inf)"}[op])
+        if var not in (None, v):
+            return s
+        var = v
+    return "∪".join(groups)
+
+
 def normalize_answer(raw: str) -> str:
     """Каноническая форма ответа — то, что сравнивается в answers_match."""
     s = _clean(raw)
+    s = re.sub(r"беск\w*", "inf", s)                       # «(-беск; 2)», «бесконечность»
+    s = re.sub(r"([)\]])\s*u\s*([(\[])", r"\1∪\2", s)    # «(..)U(..)» латинской буквой
+    s = s.replace("≤", "<=").replace("≥", ">=").replace("⩽", "<=").replace("⩾", ">=")
+    s = _inequalities(s)
     if s[:1] in ("(", "["):
         groups = _GROUP.findall(s)
         rest = _GROUP.sub("", s)

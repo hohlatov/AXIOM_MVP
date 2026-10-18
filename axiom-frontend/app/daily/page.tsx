@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AnswerKeys } from "@/components/AnswerKeys";
 import { useEffect, useState } from "react";
 import { MathText } from "@/components/MathText";
 import { ReportProblem } from "@/components/ReportProblem";
@@ -123,11 +124,14 @@ function DailyCard({ task, index, onAnswered }: { task: DailyTask; index: number
               ))}
             </ol>
           ) : (
+            <>
+            <AnswerKeys question={task.question} ogeNumber={task.oge_number} inputId={`daily-answer-${task.id}`} value={answer} onChange={setAnswer} />
             <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void submit(answer); }}>
-              <input value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Твой ответ" autoComplete="off"
+              <input id={`daily-answer-${task.id}`} value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Твой ответ" autoComplete="off"
                 aria-label="Ответ" className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink" />
               <Button type="submit" disabled={busy}>{busy ? "Проверяем…" : "Ответить"}</Button>
             </form>
+            </>
           )}
           {error && <p className="mt-2 text-sm text-brick">{error}</p>}
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnswerKeys } from "@/components/AnswerKeys";
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { useRequireAuth } from "@/lib/auth";
@@ -137,8 +138,12 @@ export default function PlacementPage() {
                     ))}
                   </div>
                 ) : (
+                  <>
+                  <div className="mt-5">
+                    <AnswerKeys question={step.task.question} inputId="placement-answer" value={answer} onChange={setAnswer} />
+                  </div>
                   <form
-                    className="mt-5 flex gap-2"
+                    className="mt-1 flex gap-2"
                     onSubmit={(e) => {
                       e.preventDefault();
                       submit(answer);
@@ -156,6 +161,7 @@ export default function PlacementPage() {
                       Ответить
                     </Button>
                   </form>
+                  </>
                 )}
                 <button
                   onClick={() => submit(null)}

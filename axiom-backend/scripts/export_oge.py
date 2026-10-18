@@ -45,6 +45,41 @@ def _external_id(number: int, condition: str, salt: str) -> str:
     return f"oge-{number}-{digest}"
 
 
+def answer_text(raw) -> str:
+    """Ответ так, как его пишет ученик: список корней у Валентины («[-2, 5]» в JSON) → «-2; 5». Раньше сюда попадал
+    str(list) («['1/3', 3]»): его не понимали ни ученик, ни проверка, и верный ответ не засчитывался."""
+    if isinstance(raw, list):
+        return "; ".join(answer_text(x) for x in raw)
+    return str(raw if raw is not None else "")
+
+
+_DELIM = re.compile(r"(\$\$.*?\$\$|\\\(.*?\\\)|\\\[.*?\\\]|\$[^$]*\$)", re.S)
+_TEX_PLAIN = ((re.compile(r"\\d?frac\{([^{}]+)\}\{([^{}]+)\}"), r"\1/\2"), (re.compile(r"\\sqrt\{([^{}]+)\}"), r"√\1"),
+              (re.compile(r"\\le\b"), "≤"), (re.compile(r"\\ge\b"), "≥"), (re.compile(r"\\infty\b"), "∞"),
+              (re.compile(r"\\cdot\b"), "·"), (re.compile(r"\\pm\b"), "±"), (re.compile(r"\\cup\b"), "∪"),
+              (re.compile(r"\\times\b"), "×"))
+
+
+def plain_tex(text: str) -> str:
+    r"""Формулы без разметки в тексте решения («Ответ: \frac{1}{3}, 3.») ученик видит как код. Вне $…$ и \(…\)
+    переводим их в обычные символы: «1/3», «≤», «∞». Размеченные формулы не трогаем: их рисует KaTeX."""
+    out = []
+    for i, part in enumerate(_DELIM.split(text or "")):
+        if i % 2 == 0:
+            for rx, repl in _TEX_PLAIN:
+                part = rx.sub(repl, part)
+        out.append(part)
+    return "".join(out)
+
+
+def broken_reason(number: int, condition: str) -> str | None:
+    """Задание, которое нельзя решить по тексту: у части №13 в банке условие без самого неравенства
+    («Решите неравенство и укажите номер рисунка…»). Такие задания помечаем — импорт снимает их с выдачи."""
+    if number == 13 and condition.strip().startswith("Решите неравенство") and not re.search(r"\d", condition):
+        return "В условии нет самого неравенства: ждёт правки в банке"
+    return None
+
+
 def _images(images: list[dict] | None) -> list[dict]:
     return [{"id": i.get("id"), "url": ASSET_URL + Path(str(i.get("url", ""))).name, "caption": i.get("caption", "")}
             for i in images or []]
@@ -116,7 +151,7 @@ def build(raw: list[dict], bank_version: str) -> dict:
                 "external_id": _external_id(n, t.get("condition", ""), f"{block.get('subtopic')}|{t.get('task_number_in_subtopic')}"),
                 "oge_number": n, "topic": block.get("topic") or "Прикладные задачи", "subtopic": block.get("subtopic"),
                 "difficulty": _difficulty(block.get("difficulty")), "question": question,
-                "options": None, "answer": str(t.get("answer", "")), "solution": t.get("solution", ""),
+                "options": None, "answer": answer_text(t.get("answer")), "solution": plain_tex(t.get("solution", "")),
                 "visual": {"table": table} if table else None, "context_key": key, "grading": None,
             })
     for t in raw:
@@ -135,9 +170,10 @@ def build(raw: list[dict], bank_version: str) -> dict:
             "oge_number": n, "topic": t.get("topic"), "subtopic": t.get("subtopic"),
             "difficulty": _difficulty(t.get("difficulty")), "question": t.get("condition", ""),
             "options": [str(o) for o in t["options"]] if t.get("options") else None,
-            "answer": str(t.get("answer", "")), "solution": t.get("solution", ""),
+            "answer": answer_text(t.get("answer")), "solution": plain_tex(t.get("solution", "")),
             "visual": visual or None, "context_key": None,
             "grading": {k: t.get(k) for k in GRADING_KEYS if t.get(k) not in (None, [], {}, "")} if part2 else None,
+            **({"hidden": reason} if (reason := broken_reason(n, t.get("condition", ""))) else {}),
         })
     ids = [t["external_id"] for t in tasks]
     duplicates = {i for i in ids if ids.count(i) > 1}

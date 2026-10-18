@@ -105,7 +105,7 @@ async def test_catalog_lists_all_numbers_with_counts(client):
     headers = await login(client)
     cat = (await client.get("/api/v1/oge/catalog", headers=headers)).json()
     assert [n["number"] for n in cat["numbers"]] == list(range(1, 26))
-    expected = {n: sum(1 for t in BANK["tasks"] if t["oge_number"] == n) for n in range(1, 26)}
+    expected = {n: sum(1 for t in BANK["tasks"] if t["oge_number"] == n and not t.get("hidden")) for n in range(1, 26)}
     assert {n["number"]: n["count"] for n in cat["numbers"]} == expected
     assert cat["part2_available"] is True
 
@@ -115,7 +115,7 @@ async def test_tasks_by_number_hide_answers(client):
     resp = await client.get("/api/v1/oge/numbers/13", headers=headers)
     assert resp.status_code == 200
     tasks = resp.json()["tasks"]
-    assert len(tasks) == sum(1 for t in BANK["tasks"] if t["oge_number"] == 13)
+    assert len(tasks) == sum(1 for t in BANK["tasks"] if t["oge_number"] == 13 and not t.get("hidden"))   # нерешаемые сняты с выдачи
     text = resp.text
     assert "correct_answer" not in text and "explanation" not in text
     assert all(t["answer_format"] for t in tasks)          # №13: подсказка формата записи интервала
@@ -131,9 +131,15 @@ async def test_numbers_outside_6_25_are_rejected(client, number):
 async def test_blocks_carry_context_and_tasks(client):
     headers = await login(client)
     blocks = (await client.get("/api/v1/oge/blocks", headers=headers)).json()
-    assert len(blocks) == len(BANK["contexts"])
+    assert {b["context"]["key"] for b in blocks} == {c["key"] for c in BANK["contexts"]}
     assert all(b["context"]["text"] and b["tasks"] for b in blocks)
     assert all(t["context_key"] == b["context"]["key"] for b in blocks for t in b["tasks"])
+    # как на экзамене: в блоке каждый номер по одному разу, по порядку; варианты номера разошлись по наборам, не потерялись
+    assert all([t["number"] for t in b["tasks"]] == sorted({t["number"] for t in b["tasks"]}) for b in blocks)
+    shown = {t["id"] for b in blocks for t in b["tasks"]}
+    bank_block_tasks = [t for t in BANK["tasks"] if t.get("context_key")]
+    assert len(shown) == len(bank_block_tasks)
+    assert len(blocks) > len(BANK["contexts"])            # «Мобильная связь» и «Печи» дали по несколько наборов
 
 
 # --- Вариант -------------------------------------------------------------------------------------------------------

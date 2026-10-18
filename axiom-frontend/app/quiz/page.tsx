@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AnswerKeys } from "@/components/AnswerKeys";
 import { useState } from "react";
 import { Logo } from "@/components/Logo";
 import { MathText } from "@/components/MathText";
@@ -105,11 +106,14 @@ export default function QuizPage() {
                 ))}
               </div>
             ) : (
-              <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); void submit(answer); }}>
-                <input aria-label="Ответ" value={answer} onChange={(e) => setAnswer(e.target.value)} autoFocus
+              <>
+              <div className="mt-4"><AnswerKeys question={task.question} inputId="quiz-answer" value={answer} onChange={setAnswer} /></div>
+              <form className="mt-1 flex gap-2" onSubmit={(e) => { e.preventDefault(); void submit(answer); }}>
+                <input id="quiz-answer" aria-label="Ответ" value={answer} onChange={(e) => setAnswer(e.target.value)} autoFocus
                        className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3 py-2 font-mono text-sm text-ink" />
                 <Button type="submit" disabled={busy || !answer.trim()}>Ответить</Button>
               </form>
+              </>
             )}
             <button type="button" disabled={busy} onClick={() => submit("")} className="focus-ring mt-3 text-sm text-muted hover:text-ink">
               Не знаю, дальше →

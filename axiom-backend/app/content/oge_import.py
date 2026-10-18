@@ -4,12 +4,14 @@
 
 Источник — app/content/oge_bank.json (python -m scripts.export_oge). Импорт идемпотентен, как у базы знаний:
 задание находится по external_id, новое добавляется, у существующего с другой версией банка обновляется содержимое
-(id остаётся — на него ссылаются попытки и ошибки). Пропавшие из файла задания не удаляются.
+(id остаётся — на него ссылаются попытки и ошибки). Пропавшие из файла задания не удаляются. Задания с пометкой hidden
+(нерешаемые по тексту) снимаются с выдачи, если ещё не сняты.
 
 Задания ОГЭ (source="oge") живут отдельно от тем пути: в пулы занятий и практики они не попадают (visible_clause),
 а выдаются только экранами «Варианты ОГЭ». OGE_TASKS_ENABLED=false прячет эти экраны, не удаляя банк.
 """
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 from sqlalchemy import select
@@ -59,11 +61,15 @@ async def import_oge(db: AsyncSession) -> dict[str, int]:
         fields = _task_fields(item, version)
         row = existing.get(item["external_id"])
         if row is None:
-            db.add(TrainerTask(**fields))
+            row = TrainerTask(**fields)
+            db.add(row)
             added += 1
         elif row.kb_version != version:
             for k, v in fields.items():
                 setattr(row, k, v)
             updated += 1
+        if item.get("hidden") and row.disabled_at is None:
+            # нерешаемое задание (export_oge.broken_reason): снимаем с выдачи, как кнопкой в админке; вернуть — там же
+            row.disabled_at, row.disabled_reason = datetime.now(timezone.utc), item["hidden"]
     await db.commit()
     return {"added": added, "updated": updated, "unchanged": len(bank["tasks"]) - added - updated}
