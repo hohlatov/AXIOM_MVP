@@ -141,6 +141,9 @@ else
       } >> $REMOTE_DIR/.env"
   echo "создан с новыми секретами"
 fi
+# Ключ подписи практики по шагам добавлен позже остальных секретов: создать, если его ещё нет. Не перевыпускать —
+# в подписанных им квитанциях хранится прогресс учеников.
+"${SSH[@]}" "grep -q '^PRACTICE_SIGNING_KEY=' $REMOTE_DIR/.env || echo PRACTICE_SIGNING_KEY=\$(openssl rand -hex 32) >> $REMOTE_DIR/.env"
 "${SSH[@]}" "cd $REMOTE_DIR && sed -i '/^PUBLIC_URL=/d;/^SITE_ADDRESS=/d;/^TAG=/d' .env && printf 'PUBLIC_URL=%s\nSITE_ADDRESS=%s\nTAG=%s\n' '$PUBLIC_URL' '$SITE_ADDRESS' '$TAG' >> .env"
 
 echo "== запуск"

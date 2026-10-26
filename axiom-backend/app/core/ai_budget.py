@@ -95,6 +95,19 @@ async def take(kind: str, user_id: uuid.UUID | str) -> tuple[str | None, int]:
         return "unavailable", 0
 
 
+async def record(kind: str, user_id: uuid.UUID | str) -> None:
+    """Учёт уже состоявшегося вызова модели, который нельзя было отменить заранее: проверка в практике по шагам
+    зовёт модель только для редких карточек без готовой подсказки, и узнаём мы об этом из ответа (ai_used).
+    Лимит не проверяется, но расход виден в отчёте и съедает дневной лимит ученика на подсказки."""
+    user_key, all_key, kind_key = _keys(kind, user_id, _today())
+    try:
+        redis = get_redis()
+        for key in (user_key, all_key, kind_key):
+            await _incr(redis, key)
+    except Exception:
+        logger.exception("ai budget: record failed")
+
+
 async def refund(kind: str, user_id: uuid.UUID | str) -> None:
     """Вызов модели не состоялся — билет возвращается (best effort)."""
     redis = get_redis()

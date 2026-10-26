@@ -216,7 +216,7 @@ test("навыки: номер → тема → подтема, ответ пр�
   for (let i = 0; i < 12 && (await card.getAttribute("data-checked-by")) !== "auto"; i++) {
     await card.getByRole("button", { name: "Другое задание" }).click();
   }
-  await card.getByLabel("Ответ").fill("-99999");
+  await card.getByRole("textbox", { name: "Ответ" }).fill("-99999");
   await card.getByRole("button", { name: "Проверить" }).click();
   const result = card.getByRole("region", { name: "Результат проверки" });
   await expect(result.getByText(/Пока неверно|Самопроверка/)).toBeVisible();
@@ -564,7 +564,7 @@ test("пятиминутка: с главной одной кнопкой — п
     const options = card.getByRole("list", { name: "Варианты ответа" });
     if (await options.count()) await options.getByRole("button").first().click();
     else {
-      await card.getByLabel("Ответ").fill("-99999");
+      await card.getByRole("textbox", { name: "Ответ" }).fill("-99999");
       await card.getByRole("button", { name: "Ответить" }).click();
     }
     await card.getByRole("button", { name: i === 5 ? "Готово" : "Дальше →" }).click();
@@ -647,6 +647,35 @@ test("план недели: три номера ОГЭ, клик открыва
   await expect(page).toHaveURL(new RegExp(`/oge\\?number=${number}$`));
   await expect(page.getByRole("tab", { name: "По номерам" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("article", { name: `Задание ${number}` })).toBeVisible();
+});
+
+test("практика по шагам: №8 из тренировки, ветка, ошибка с подсказкой по шагу, задание сохраняется", async ({ session: page }) => {
+  await page.goto("/training");
+  await page.getByRole("link", { name: /^Задание 8:.*по шагам/ }).click();
+  await expect(page).toHaveURL(/\/practice\?number=8$/);
+  await expect(page.getByRole("heading", { name: "Степени и корни" })).toBeVisible();
+  await page.getByText("Корни", { exact: true }).click();
+  await page.getByRole("button", { name: /^(Начать|Продолжить): корни$/ }).click();
+
+  const task = page.getByRole("article", { name: "Задание" });
+  await expect(task.getByRole("textbox", { name: "Ответ" })).toBeVisible({ timeout: 30_000 });
+  const statement = await task.locator("p").first().textContent();
+  await task.getByRole("textbox", { name: "Ответ" }).fill("123456789");
+  await task.getByRole("button", { name: "Проверить" }).click();
+  await expect(task.getByRole("status")).toBeVisible({ timeout: 30_000 });
+  const hint = task.getByRole("region", { name: "Подсказка" });
+  await expect(hint.getByText(/^Подсказка 1 из \d+$/)).toBeVisible();
+  await expect(hint.getByRole("listitem")).toHaveCount(1);
+  if (await hint.getByRole("button", { name: "Ещё подсказка" }).isVisible()) {
+    await hint.getByRole("button", { name: "Ещё подсказка" }).click();
+    await expect(hint.getByRole("listitem")).toHaveCount(2);
+  }
+
+  // нерешённое задание хранит сервер: после перезагрузки «Продолжить» открывает его же
+  await page.reload();
+  await page.getByText("Корни", { exact: true }).click();
+  await page.getByRole("button", { name: "Продолжить: корни" }).click();
+  await expect(page.getByRole("article", { name: "Задание" }).locator("p").first()).toHaveText(statement!);
 });
 
 test("позови друга: своя ссылка в профиле, счётчики, ссылка /r/… ведёт вошедшего на главную", async ({ session: page }) => {

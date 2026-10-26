@@ -16,6 +16,7 @@ from app.models.assistant import ChatMessage, ChatSession
 from app.models.diagnostics import DiagnosticAnswer, DiagnosticSession
 from app.models.feedback import Feedback
 from app.models.knowledge import KnowledgeState
+from app.models.practice import PracticeAttempt, PracticeState
 from app.models.progress import Mistake, XpEvent
 from app.models.session import LearningSession, RhythmPause
 from app.models.trainer import TaskAttempt, TrainerTask
@@ -55,6 +56,8 @@ async def test_deleting_user_cascades_through_all_personal_data():
                        submitted_answer="5", attempt_id=attempt.id))
         db.add(KnowledgeState(user_id=user_id, subject="math", topic=task.topic, ability_score=1.0, attempts_count=1))
         db.add(Feedback(user_id=user_id, message="тест"))
+        db.add(PracticeState(user_id=user_id, number=7, branch="", receipts=["r"], previous_ids=["c"]))
+        db.add(PracticeAttempt(user_id=user_id, number=7, task_id="c", answer="4", assessment="correct"))
         event = AnalyticsEvent(
             anonymous_id="unit-test-anon", user_id=user_id, event_name="dashboard_viewed",
             properties={}, occurred_at=diag_session.started_at,
@@ -82,6 +85,8 @@ async def test_deleting_user_cascades_through_all_personal_data():
         assert await db.scalar(select(Mistake).where(Mistake.user_id == user_id)) is None
         assert await db.scalar(select(LearningSession).where(LearningSession.user_id == user_id)) is None
         assert await db.scalar(select(RhythmPause).where(RhythmPause.user_id == user_id)) is None
+        assert await db.scalar(select(PracticeState).where(PracticeState.user_id == user_id)) is None
+        assert await db.scalar(select(PracticeAttempt).where(PracticeAttempt.user_id == user_id)) is None
 
         # analytics_events — SET NULL, не CASCADE: событие остаётся для агрегатной
         # статистики, но привязка к удалённому человеку пропадает.

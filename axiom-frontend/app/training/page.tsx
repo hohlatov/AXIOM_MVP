@@ -12,6 +12,7 @@ type Forecast = {
   numbers: { number: number; state: "mastered" | "learning" | "new" }[];
 };
 type Plan = { focus: { number: number }[] };
+type PracticeCatalogue = { numbers: { number: number }[] };
 
 const NUMBERS = Array.from({ length: 25 }, (_, i) => i + 1);
 const STATE_LABEL = { mastered: "освоено", learning: "в процессе", new: "ещё не решал" } as const;
@@ -19,15 +20,19 @@ const STATE_LABEL = { mastered: "освоено", learning: "в процессе
 /**
  * «Тренировка» (макет «новая главная», 16.10.2026): всё, что раньше было в «Вариантах ОГЭ» и «Навыках», с одного экрана.
  * Полный вариант — раз в месяц; задания по номерам — сетка 1–25 с состоянием номера и отметкой плана недели.
+ * Номера с практикой по шагам (сейчас 6–8) ведут в /practice, остальные — в «Варианты ОГЭ».
  */
 export default function TrainingPage() {
   const { user, loading } = useRequireAuth();
   const [forecast, setForecast] = useState<Forecast | null>(null);
   const [focus, setFocus] = useState<Set<number>>(new Set());
+  const [practice, setPractice] = useState<Set<number>>(new Set());
   useEffect(() => {
     if (!user) return;
     apiFetch<Forecast>("/api/v1/progress/oge-forecast").then(setForecast).catch(() => setForecast(null));
     apiFetch<Plan>("/api/v1/progress/plan").then((p) => setFocus(new Set(p.focus.map((f) => f.number)))).catch(() => {});
+    apiFetch<PracticeCatalogue>("/api/v1/practice/catalogue")
+      .then((c) => setPractice(new Set(c.numbers.map((x) => x.number)))).catch(() => {});   // 404 без сервиса — по-старому
   }, [user]);
   if (loading || !user) return null;
 
@@ -61,8 +66,9 @@ export default function TrainingPage() {
               const inPlan = focus.has(n);
               return (
                 <li key={n}>
-                  <Link href={`/oge?number=${n}`} onClick={() => track("plan_number_opened", { number: n, from: "training" })}
-                        aria-label={`Задание ${n}: ${STATE_LABEL[st]}${inPlan ? ", в плане недели" : ""}`}
+                  <Link href={practice.has(n) ? `/practice?number=${n}` : `/oge?number=${n}`}
+                        onClick={() => track("plan_number_opened", { number: n, from: "training" })}
+                        aria-label={`Задание ${n}: ${STATE_LABEL[st]}${inPlan ? ", в плане недели" : ""}${practice.has(n) ? ", по шагам" : ""}`}
                         className={`focus-ring grid h-[52px] place-items-center rounded-xl font-mono text-[17px] font-semibold ${
                           st === "mastered" ? "bg-indigo text-onprimary" : st === "learning" ? "bg-indigo-soft text-sigtext" : "bg-raised text-ink"
                         } ${inPlan ? "ring-2 ring-inset ring-amber" : ""}`}>

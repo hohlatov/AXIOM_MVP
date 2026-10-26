@@ -18,6 +18,7 @@ from app.models.session import LearningSession, RhythmPause  # noqa: F401
 from app.models.classroom import Classroom, ClassMember, ClassAssignment, ClassChallenge  # noqa: F401
 from app.models.staff import AdminAuditLog, AppSetting, StaffRole  # noqa: F401
 from app.models.content import TaskEdit  # noqa: F401
+from app.models.practice import PracticeAttempt, PracticeState  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:

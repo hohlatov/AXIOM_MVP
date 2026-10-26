@@ -1,0 +1,96 @@
+from pydantic import BaseModel, Field
+
+
+class PracticeBranchOut(BaseModel):
+    id: str
+    title: str
+    stages: int | None = None
+
+
+class PracticeNumberOut(BaseModel):
+    number: int
+    levels: list[int]
+    branches: list[PracticeBranchOut]
+
+
+class PracticeCatalogueOut(BaseModel):
+    numbers: list[PracticeNumberOut]
+
+
+class PracticeStageOut(BaseModel):
+    id: str
+    title: str
+    fraction: float
+    completed: bool
+    current: bool
+
+
+class PracticeTaskOut(BaseModel):
+    id: str
+    statement: str
+    skill: str = ""
+    topic: str = ""
+    difficulty: int
+    answer_type: str = "text"
+    workspace_type: str = "short"
+    requires_solution: bool = False
+    graph_spec: dict | None = None
+    diagram: dict | None = None
+    reason: str = ""
+
+
+class PracticeProgressOut(BaseModel):
+    number: int
+    branch: str
+    title: str
+    stages: list[PracticeStageOut]
+    percent: int
+    completed_stages: int
+    current_stage: int
+    remedial: bool
+    task: PracticeTaskOut | None = None        # начатое и ещё не решённое задание — продолжить с него
+
+
+class PracticeLessonStep(BaseModel):
+    action: str
+    detail: str = ""
+
+
+class PracticeLessonOut(BaseModel):
+    title: str = ""
+    steps: list[PracticeLessonStep] = []
+    rule: str = ""
+    example: list[str] = []
+    example_label: str = ""
+
+
+class PracticeNextIn(BaseModel):
+    branch: str = Field(default="", max_length=30)
+    difficulty: int = Field(default=1, ge=1, le=3)
+    restart: bool = False                      # сменил сложность: остаться на том же навыке
+
+
+class PracticeAnswerIn(BaseModel):
+    branch: str = Field(default="", max_length=30)
+    task_id: str = Field(min_length=1, max_length=150)   # что видел ученик: ответ на старое задание не засчитываем
+    answer: str = Field(default="", max_length=500)
+
+
+class PracticeCheckOut(BaseModel):
+    correct: bool
+    assessment: str
+    verdict: str
+    hint: str = ""
+    lesson: PracticeLessonOut | None = None
+    progress: PracticeProgressOut
+
+
+class PracticeHintIn(BaseModel):
+    branch: str = Field(default="", max_length=30)
+    task_id: str = Field(min_length=1, max_length=150)
+    answer: str = Field(default="", max_length=500)
+
+
+class PracticeHintOut(BaseModel):
+    hint: str = ""
+    lesson: PracticeLessonOut | None = None

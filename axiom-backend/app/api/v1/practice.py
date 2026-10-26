@@ -1,0 +1,218 @@
+"""
+Практика по шагам — движок Валентины для номеров ОГЭ 6–15 (axiom-ai: /api/practice/bank/*).
+
+Ученик выбирает номер и ветку (№8: «Степени», «Корни»), решает карточку за карточкой; после ошибки получает
+подсказку по шагам. Путь, выбор следующей карточки и проверку ответа ведёт её движок. Он ничего не хранит: прогресс
+передаётся в подписанных ею квитанциях проверок и токене прогресса. Эти токены храним мы (practice_states), браузер
+их не видит, поэтому прогресс нельзя подделать или потерять со сменой устройства. Каждая проверка пишется ещё и в
+practice_attempts: попытки, ошибки и подсказки остаются у нас для прогресса и аналитики.
+
+Открыты номера из PRACTICE_NUMBERS (сначала 6–8). Её отладочные поля (dev_stage_id, dev_accept_correct) наш сервер
+не передаёт никогда. Проверка у неё почти всегда без модели; подсказку моделью она пишет только для редких карточек
+без готового урока, такие вызовы (ai_used) учитываются в дневном бюджете подсказок (app/core/ai_budget.py).
+"""
+import logging
+import time
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.v1.auth import get_current_user
+from app.core import ai_budget, ai_client
+from app.core.config import settings
+from app.core.write_limit import user_write_limit
+from app.db.session import get_db
+from app.models.practice import PracticeAttempt, PracticeState
+from app.models.user import User
+from app.schemas.practice import (
+    PracticeAnswerIn, PracticeCatalogueOut, PracticeCheckOut, PracticeHintIn, PracticeHintOut, PracticeLessonOut,
+    PracticeNextIn, PracticeProgressOut, PracticeTaskOut,
+)
+
+logger = logging.getLogger("axiom.practice")
+router = APIRouter(prefix="/practice", tags=["practice"])
+
+MAX_RECEIPTS = 100        # больше её API не принимает; накопленное раньше хранит progress_token
+MAX_PREVIOUS = 300
+CATALOGUE_TTL = 600       # секунд: её каталог меняется только с выкладкой
+UNAVAILABLE = "Практика сейчас недоступна. Попробуй чуть позже."
+
+_catalogue_cache: dict = {"at": 0.0, "data": None}
+
+
+def open_numbers() -> set[int]:
+    return {int(x) for x in settings.practice_numbers.split(",") if x.strip().isdigit()}
+
+
+def require_practice() -> None:
+    if settings.ai_service_mock or not open_numbers():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Практика пока недоступна")
+
+
+async def _call(path: str, payload: dict | None = None) -> dict:
+    try:
+        return await ai_client.practice(path, payload)
+    except ai_client.PracticeRejected as e:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e)) from e
+    except ai_client.AIServiceError as e:
+        logger.warning("practice %s: %s", path, e)
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=UNAVAILABLE) from e
+
+
+async def _catalogue() -> dict:
+    if _catalogue_cache["data"] is None or time.monotonic() - _catalogue_cache["at"] > CATALOGUE_TTL:
+        raw = await _call("catalogue")
+        numbers = []
+        for n in raw.get("numbers") or []:
+            if n.get("number") not in open_numbers():
+                continue
+            branches = [{"id": b["id"], "title": b["title"], "stages": b.get("stages")} for b in n.get("branches") or []]
+            numbers.append({"number": n["number"], "levels": n.get("levels") or [1, 2, 3], "branches": branches})
+        _catalogue_cache.update(at=time.monotonic(), data={"numbers": numbers})
+    return _catalogue_cache["data"]
+
+
+async def _branch(number: int, branch: str) -> str:
+    """Ветка из каталога её движка: у номера с ветками пустая значит первую; у номера без веток — только ""."""
+    entry = next((n for n in (await _catalogue())["numbers"] if n["number"] == number), None)
+    if entry is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Для этого номера практики пока нет")
+    ids = [b["id"] for b in entry["branches"]]
+    if not ids:
+        if branch:
+            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="У этого номера нет веток")
+        return ""
+    if not branch:
+        return ids[0]
+    if branch not in ids:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Такой ветки нет")
+    return branch
+
+
+async def _state(db: AsyncSession, user: User, number: int, branch: str) -> PracticeState:
+    await db.execute(insert(PracticeState).values(user_id=user.id, number=number, branch=branch, receipts=[], previous_ids=[])
+                     .on_conflict_do_nothing(constraint="uq_practice_state"))
+    return await db.scalar(select(PracticeState).where(
+        PracticeState.user_id == user.id, PracticeState.number == number, PracticeState.branch == branch).with_for_update())
+
+
+def _visual(spec) -> dict | None:
+    """Рисунок к условию (№7 — координатная прямая) приходит из внешнего сервиса: только известные типы и размер."""
+    if isinstance(spec, dict) and spec.get("type") == "number_line" and len(str(spec)) <= ai_client.VISUAL_MAX_BYTES:
+        return spec
+    return ai_client.sanitize_visual_spec(spec)
+
+
+def _task_out(task: dict) -> dict:
+    """Карточка, как её видит ученик: без токенов и служебных полей движка (ответа в них нет и у неё).
+    skill_id остаётся в сохранённой копии для журнала попыток; в ответ API он не попадает (схема его не знает)."""
+    public = PracticeTaskOut(
+        id=task["id"], statement=task.get("statement") or "", skill=task.get("skill") or "", topic=task.get("topic") or "",
+        difficulty=int(task.get("difficulty") or 1), answer_type=task.get("answer_type") or "text",
+        workspace_type=task.get("workspace_type") or "short", requires_solution=bool(task.get("requires_solution")),
+        graph_spec=_visual(task.get("graph_spec")), diagram=_visual(task.get("diagram")), reason=task.get("reason") or "",
+    ).model_dump()
+    return {**public, "skill_id": str(task.get("skill_id") or "")[:64] or None}
+
+
+def _lesson(raw) -> PracticeLessonOut | None:
+    if not isinstance(raw, dict) or not raw.get("steps"):
+        return None
+    return PracticeLessonOut(
+        title=str(raw.get("title") or "")[:200], rule=str(raw.get("rule") or "")[:600],
+        steps=[{"action": str(s.get("action") or "")[:400], "detail": str(s.get("detail") or "")[:600]}
+               for s in raw["steps"][:10] if isinstance(s, dict) and s.get("action")],
+        example=[str(x)[:600] for x in raw.get("example") or [] if isinstance(x, str)][:6],
+        example_label=str(raw.get("example_label") or "")[:120],
+    )
+
+
+async def _progress(state: PracticeState) -> PracticeProgressOut:
+    data = await _call("progress", {"number": state.number, "branch": state.branch or None, "receipts": state.receipts,
+                                    "context_token": state.context_token, "progress_token": state.progress_token})
+    state.progress_token = data.get("progress_token") or state.progress_token
+    return PracticeProgressOut(
+        number=state.number, branch=state.branch, title=str(data.get("title") or ""),
+        stages=[{k: s[k] for k in ("id", "title", "fraction", "completed", "current")} for s in data.get("stages") or []],
+        percent=int(data.get("percent") or 0), completed_stages=int(data.get("completed_stages") or 0),
+        current_stage=int(data.get("current_stage") or 1), remedial=bool(data.get("remedial")),
+        task=state.task,
+    )
+
+
+def _current(state: PracticeState, task_id: str) -> dict:
+    if not state.task or state.task["id"] != task_id:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание уже сменилось. Открой практику заново.")
+    return state.task
+
+
+@router.get("/catalogue", response_model=PracticeCatalogueOut, dependencies=[Depends(require_practice)])
+async def catalogue(user: User = Depends(get_current_user)):
+    return await _catalogue()
+
+
+@router.get("/{number}/progress", response_model=PracticeProgressOut, dependencies=[Depends(require_practice)])
+async def progress(number: int, branch: str = Query("", max_length=30),
+                   user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    state = await _state(db, user, number, await _branch(number, branch))
+    out = await _progress(state)
+    await db.commit()
+    return out
+
+
+@router.post("/{number}/next", response_model=PracticeTaskOut,
+             dependencies=[Depends(require_practice), Depends(user_write_limit)])
+async def next_task(number: int, body: PracticeNextIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    state = await _state(db, user, number, await _branch(number, body.branch))
+    raw = await _call("next", {"number": number, "branch": state.branch or None, "difficulty": body.difficulty,
+                               "previous_ids": state.previous_ids[-MAX_PREVIOUS:], "receipts": state.receipts,
+                               "context_token": state.context_token, "restart": body.restart})
+    task = _task_out(raw)
+    state.task, state.context_token, state.help_token = task, raw.get("context_token"), None
+    state.previous_ids = [*state.previous_ids, task["id"]][-MAX_PREVIOUS:]
+    await db.commit()
+    return task
+
+
+@router.post("/{number}/check", response_model=PracticeCheckOut,
+             dependencies=[Depends(require_practice), Depends(user_write_limit)])
+async def check(number: int, body: PracticeAnswerIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    state = await _state(db, user, number, await _branch(number, body.branch))
+    task = _current(state, body.task_id)
+    answer = body.answer.strip()
+    if not answer:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Запиши ответ.")
+    data = await _call("check", {"task_id": task["id"], "answer": answer, "context_token": state.context_token,
+                                 "help_token": state.help_token})
+    if data.get("ai_used"):
+        await ai_budget.record("hint", user.id)
+    assessment = data.get("assessment") if data.get("assessment") in ("correct", "partial", "incorrect") else "incorrect"
+    db.add(PracticeAttempt(user_id=user.id, number=number, branch=state.branch, task_id=task["id"],
+                           skill_id=task.get("skill_id"), difficulty=task["difficulty"], answer=answer,
+                           assessment=assessment, assisted=bool(data.get("assisted")), ai_used=bool(data.get("ai_used"))))
+    if data.get("receipt"):
+        state.receipts = [*state.receipts, data["receipt"]][-MAX_RECEIPTS:]
+    if data.get("correct"):
+        state.task, state.help_token = None, None
+    elif data.get("help_token"):
+        state.help_token = data["help_token"]      # подсказку показали: следующий верный ответ — «с помощью»
+    out = await _progress(state)
+    await db.commit()
+    return PracticeCheckOut(correct=bool(data.get("correct")), assessment=assessment, verdict=str(data.get("verdict") or ""),
+                            hint=str(data.get("hint") or "")[:3000], lesson=_lesson(data.get("lesson")), progress=out)
+
+
+@router.post("/{number}/hint", response_model=PracticeHintOut,
+             dependencies=[Depends(require_practice), Depends(user_write_limit)])
+async def hint(number: int, body: PracticeHintIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Кнопка «?» до ответа или после ошибки. Ответ с подсказкой засчитывается как «с помощью»."""
+    state = await _state(db, user, number, await _branch(number, body.branch))
+    task = _current(state, body.task_id)
+    data = await _call("hint", {"task_id": task["id"], "answer": body.answer.strip(), "level": 0})
+    if data.get("ai_used"):
+        await ai_budget.record("hint", user.id)
+    state.help_token = data.get("help_token") or state.help_token
+    await db.commit()
+    return PracticeHintOut(hint=str(data.get("hint") or "")[:3000], lesson=_lesson(data.get("lesson")))

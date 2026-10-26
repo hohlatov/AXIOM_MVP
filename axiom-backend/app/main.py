@@ -26,6 +26,7 @@ from app.api.v1.rhythm import router as rhythm_router
 from app.api.v1.lessons import router as lessons_router
 from app.api.v1.oge import router as oge_router
 from app.api.v1.skills import router as skills_router
+from app.api.v1.practice import router as practice_router
 from app.api.v1.admin import router as admin_router
 from app.api.v1.content import router as content_router
 from app.api.v1.users_admin import router as users_admin_router
@@ -92,6 +93,7 @@ app.include_router(path_router, prefix="/api/v1")
 app.include_router(trainer_router, prefix="/api/v1")
 app.include_router(oge_router, prefix="/api/v1")
 app.include_router(skills_router, prefix="/api/v1")
+app.include_router(practice_router, prefix="/api/v1")
 app.include_router(metrics_router, prefix="/api/v1")
 app.include_router(admin_router, prefix="/api/v1")
 app.include_router(content_router, prefix="/api/v1")

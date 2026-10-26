@@ -1,0 +1,172 @@
+"""Практика по шагам (app/api/v1/practice.py): наш сервер хранит её токены, проверяет доступ и пишет попытки.
+Движок Валентины подменён: его поведение проверяют её тесты, здесь — наша обвязка."""
+import pytest
+from sqlalchemy import func, select
+
+import app.db.session as db_session
+from app.api.v1 import practice as practice_api
+from app.core import ai_budget, ai_client
+from app.core.config import settings
+from app.models.practice import PracticeAttempt, PracticeState
+
+
+class FakeEngine:
+    """Движок с двумя номерами из открытых (6 с ветками, 7 без) и одним закрытым (9). Ответ «7» верный."""
+
+    def __init__(self):
+        self.calls: list[tuple[str, dict | None]] = []
+        self.n = 0
+        self.ai_used = False
+
+    async def __call__(self, path, payload=None):
+        self.calls.append((path, payload))
+        if path == "catalogue":
+            return {"numbers": [
+                {"number": 6, "levels": [1, 2, 3], "branches": [{"id": "ordinary", "title": "Обыкновенные дроби", "stages": 14},
+                                                                 {"id": "decimal", "title": "Десятичные дроби", "stages": 6}]},
+                {"number": 7, "levels": [1, 2, 3]},
+                {"number": 9, "levels": [1, 2, 3], "branches": [{"id": "linear", "title": "Линейные"}]},
+            ]}
+        if path == "next":
+            self.n += 1
+            return {"id": f"card-{self.n}", "statement": "Вычисли $3+4$.", "skill_id": "same_denominator", "skill": "Сложение",
+                    "topic": "Дроби", "difficulty": payload["difficulty"], "answer_type": "number", "workspace_type": "short",
+                    "context_token": f"ctx-{self.n}", "practice_branch": payload["branch"], "reason": ""}
+        if path == "check":
+            correct = payload["answer"] == "7"
+            return {"correct": correct, "assessment": "correct" if correct else "incorrect",
+                    "verdict": "Верно!" if correct else "Пока неверно.", "hint": "" if correct else "1. Сложи.",
+                    "receipt": f"rc-{len(self.calls)}", "help_token": None if correct else "help-1",
+                    "assisted": bool(payload.get("help_token")), "ai_used": self.ai_used,
+                    **({} if correct else {"lesson": {"title": "Сложение", "steps": [{"action": "Сложи.", "detail": "Числа."}],
+                                                      "rule": "Складывай.", "example": ["$1+1=2$"]}})}
+        if path == "hint":
+            return {"hint": "1. Сложи.", "lesson": {"title": "Сложение", "steps": [{"action": "Сложи."}]},
+                    "help_token": "help-2", "ai_used": self.ai_used}
+        if path == "progress":
+            done = sum(1 for _ in payload["receipts"])
+            return {"title": "Обыкновенные дроби", "percent": min(100, done), "completed_stages": 0, "current_stage": 1,
+                    "remedial": False, "progress_token": f"pt-{done}",
+                    "stages": [{"id": "same_denominator", "title": "Одинаковые знаменатели", "fraction": 0.5,
+                                "completed": False, "current": True}]}
+        raise AssertionError(path)
+
+
+@pytest.fixture
+def engine(monkeypatch):
+    fake = FakeEngine()
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    monkeypatch.setattr(ai_client, "practice", fake)
+    practice_api._catalogue_cache.update(at=0.0, data=None)
+    yield fake
+    practice_api._catalogue_cache.update(at=0.0, data=None)
+
+
+async def test_closed_in_demo_mode(client, auth_headers):
+    headers, _ = auth_headers
+    assert (await client.get("/api/v1/practice/catalogue", headers=headers)).status_code == 404
+
+
+async def test_needs_login(client, engine):
+    assert (await client.get("/api/v1/practice/catalogue")).status_code == 401
+
+
+async def test_catalogue_shows_only_open_numbers(client, auth_headers, engine):
+    headers, _ = auth_headers
+    data = (await client.get("/api/v1/practice/catalogue", headers=headers)).json()
+    assert [n["number"] for n in data["numbers"]] == [6, 7]
+    assert [b["id"] for b in data["numbers"][0]["branches"]] == ["ordinary", "decimal"]
+    assert data["numbers"][1]["branches"] == []
+    assert (await client.get("/api/v1/practice/9/progress", headers=headers)).status_code == 404
+    assert (await client.get("/api/v1/practice/6/progress?branch=nope", headers=headers)).status_code == 422
+    assert (await client.get("/api/v1/practice/7/progress?branch=ordinary", headers=headers)).status_code == 422
+
+
+async def test_task_hides_tokens_and_resumes(client, auth_headers, engine):
+    headers, _ = auth_headers
+    task = (await client.post("/api/v1/practice/6/next", json={"branch": "decimal", "difficulty": 2}, headers=headers)).json()
+    assert task["id"] == "card-1" and task["difficulty"] == 2
+    assert "context_token" not in task and "skill_id" not in task
+    assert engine.calls[-1][1]["branch"] == "decimal"
+    progress = (await client.get("/api/v1/practice/6/progress?branch=decimal", headers=headers)).json()
+    assert progress["task"]["id"] == "card-1" and "skill_id" not in progress["task"]
+    # другая ветка — своё состояние
+    other = (await client.get("/api/v1/practice/6/progress?branch=ordinary", headers=headers)).json()
+    assert other["task"] is None
+
+
+async def test_wrong_then_right_keeps_receipts_and_marks_help(client, auth_headers, engine):
+    headers, _ = auth_headers
+    task = (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()
+    assert engine.calls[-1][1]["branch"] is None          # у №7 веток нет
+
+    wrong = (await client.post("/api/v1/practice/7/check", json={"task_id": task["id"], "answer": " 5 "}, headers=headers)).json()
+    assert wrong["correct"] is False and wrong["hint"] == "1. Сложи."
+    assert wrong["lesson"]["steps"] == [{"action": "Сложи.", "detail": "Числа."}]
+    assert wrong["progress"]["task"]["id"] == task["id"]   # задание остаётся, можно исправить
+
+    right = (await client.post("/api/v1/practice/7/check", json={"task_id": task["id"], "answer": "7"}, headers=headers)).json()
+    check_payload = [p for path, p in engine.calls if path == "check"][-1]
+    assert check_payload["help_token"] == "help-1" and check_payload["context_token"] == "ctx-1"
+    assert right["correct"] is True and right["progress"]["task"] is None
+
+    async with db_session.AsyncSessionLocal() as db:
+        state = await db.scalar(select(PracticeState))
+        attempts = (await db.scalars(select(PracticeAttempt).order_by(PracticeAttempt.created_at))).all()
+    assert len(state.receipts) == 2 and state.progress_token == "pt-2"
+    assert [(a.answer, a.assessment, a.assisted) for a in attempts] == [("5", "incorrect", False), ("7", "correct", True)]
+    assert attempts[0].skill_id == "same_denominator"
+
+
+async def test_engine_never_gets_debug_fields(client, auth_headers, engine):
+    headers, _ = auth_headers
+    task = (await client.post("/api/v1/practice/7/next", json={"dev_stage_id": "x", "difficulty": 1}, headers=headers)).json()
+    await client.post("/api/v1/practice/7/check", json={"task_id": task["id"], "answer": "7", "dev_accept_correct": True},
+                      headers=headers)
+    for _, payload in engine.calls:
+        assert not any(k.startswith("dev_") for k in payload or {})
+
+
+async def test_stale_task_and_empty_answer(client, auth_headers, engine):
+    headers, _ = auth_headers
+    first = (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()
+    await client.post("/api/v1/practice/7/next", json={}, headers=headers)
+    stale = await client.post("/api/v1/practice/7/check", json={"task_id": first["id"], "answer": "7"}, headers=headers)
+    assert stale.status_code == 409
+    empty = await client.post("/api/v1/practice/7/check", json={"task_id": "card-2", "answer": "  "}, headers=headers)
+    assert empty.status_code == 422
+
+
+async def test_hint_marks_help_and_counts_model_calls(client, auth_headers, engine):
+    headers, _ = auth_headers
+    engine.ai_used = True
+    task = (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()
+    hint = (await client.post("/api/v1/practice/7/hint", json={"task_id": task["id"]}, headers=headers)).json()
+    assert hint["hint"] == "1. Сложи." and hint["lesson"]["title"] == "Сложение"
+    await client.post("/api/v1/practice/7/check", json={"task_id": task["id"], "answer": "5"}, headers=headers)
+    assert [p for path, p in engine.calls if path == "check"][-1]["help_token"] == "help-2"
+    usage = (await ai_budget.usage(1))[0]
+    assert usage["hint"] == 2 and usage["all"] == 2
+
+
+async def test_receipts_are_capped(client, auth_headers, engine, monkeypatch):
+    headers, _ = auth_headers
+    monkeypatch.setattr(practice_api, "MAX_RECEIPTS", 3)
+    for _ in range(5):
+        task = (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()
+        await client.post("/api/v1/practice/7/check", json={"task_id": task["id"], "answer": "7"}, headers=headers)
+    async with db_session.AsyncSessionLocal() as db:
+        state = await db.scalar(select(PracticeState))
+        count = await db.scalar(select(func.count()).select_from(PracticeAttempt))
+    assert len(state.receipts) == 3 and count == 5
+
+
+async def test_engine_down_is_503(client, auth_headers, engine, monkeypatch):
+    headers, _ = auth_headers
+    await client.get("/api/v1/practice/catalogue", headers=headers)   # каталог в кеше
+
+    async def down(path, payload=None):
+        raise ai_client.AIServiceError("down")
+    monkeypatch.setattr(ai_client, "practice", down)
+    resp = await client.post("/api/v1/practice/7/next", json={}, headers=headers)
+    assert resp.status_code == 503 and "недоступна" in resp.json()["detail"]

@@ -72,6 +72,8 @@ services:
     environment:
       AXIOM_SERVICE_TOKEN: ${AXIOM_SERVICE_TOKEN:-}
       AXIOM_MOCK_LLM: ${AXIOM_MOCK_LLM:-1}
+      # Подпись квитанций практики по шагам: без ключа сервис берёт случайный и прогресс теряется при перезапуске.
+      AXIOM_PRACTICE_SIGNING_KEY: ${AXIOM_PRACTICE_SIGNING_KEY:-local-dev-practice-key}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       AXIOM_LLM_MODEL: ${AXIOM_LLM_MODEL:-}

@@ -88,6 +88,8 @@ services:
     environment:
       AXIOM_SERVICE_TOKEN: ${SERVICE_TOKEN}
       AXIOM_MOCK_LLM: ${AXIOM_MOCK_LLM:-0}
+      # Подпись квитанций практики по шагам: прогресс учеников хранится в них, ключ не меняем (deploy.sh создаёт один раз).
+      AXIOM_PRACTICE_SIGNING_KEY: ${PRACTICE_SIGNING_KEY}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       AXIOM_LLM_MODEL: ${AXIOM_LLM_MODEL:-}

@@ -291,3 +291,34 @@ async def together_turn(task: dict, dialog: list[dict]) -> dict:
         raise AIServiceError("AI-сервис вернул пустую реплику")
     step_ok = data.get("step_ok")
     return {"reply": reply[:1500], "step_ok": step_ok if isinstance(step_ok, bool) else None, "done": bool(data.get("done"))}
+
+
+# --- Практика по шагам: движок Валентины для номеров 6–15 (/api/practice/bank/*) ----------------------------------
+
+class PracticeRejected(Exception):
+    """Движок отклонил запрос по содержанию (422: нет карточек, чужой контекст, пустой ответ) — не сбой сервиса."""
+
+
+PRACTICE_PATHS = ("catalogue", "progress", "next", "check", "hint")
+
+
+async def practice(path: str, payload: dict | None = None) -> dict:
+    """Один вызов её движка практики. payload собирает наш сервер: её отладочные поля (dev_stage_id,
+    dev_accept_correct) сюда не попадают никогда. Токены в ответе подписаны её ключом; храним их у себя."""
+    if path not in PRACTICE_PATHS:
+        raise ValueError(path)
+    url = f"{settings.ai_service_url}/api/practice/bank/{path}"
+    async with httpx.AsyncClient(timeout=settings.ai_grade_timeout_seconds) as client:
+        try:
+            resp = await (client.get(url, headers=_headers()) if payload is None
+                          else client.post(url, json=payload, headers=_headers()))
+            if resp.status_code == 422:
+                detail = resp.json().get("detail")
+                raise PracticeRejected(detail if isinstance(detail, str) else "Не получилось, попробуй ещё раз.")
+            resp.raise_for_status()
+            data = resp.json()
+        except (httpx.HTTPError, ValueError) as e:
+            raise AIServiceError(f"AI-сервис недоступен: {e}") from e
+    if not isinstance(data, dict):
+        raise AIServiceError("AI-сервис вернул неожиданный ответ")
+    return data
