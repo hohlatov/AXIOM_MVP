@@ -39,7 +39,7 @@ async def test_import_is_idempotent(kb_clean):
         second = await import_kb(db)
         assert first == {"added": len(items), "updated": 0, "unchanged": 0}
         assert second == {"added": 0, "updated": 0, "unchanged": len(items)}
-        assert await _count_kb(db) == len(items) == 90
+        assert await _count_kb(db) == len(items) == 182
 
 
 async def test_imported_fields(kb_clean):

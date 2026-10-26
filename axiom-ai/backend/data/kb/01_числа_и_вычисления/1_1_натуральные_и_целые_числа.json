@@ -24,8 +24,8 @@
     }
   },
   "subtopic_count": 14,
-  "example_count": 70,
-  "assessment_task_count": 158,
+  "example_count": 129,
+  "assessment_task_count": 193,
   "subtopics": [
     {
       "subtopic_id": "1.1.1",
@@ -110,15 +110,7 @@
           "description": "Неверно определён разряд."
         }
       ],
-      "prerequisites": [
-        "natural_number_recognition",
-        "natural_number_notation",
-        "place_value",
-        "open_natural_interval",
-        "smallest_number_from_digits",
-        "previous_natural_number",
-        "next_natural_number"
-      ],
+      "prerequisites": [],
       "examples": [
         {
           "id": "B-1.1.1-001",
@@ -189,6 +181,90 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.1-coverage-natural_number_recognition",
+          "skill_id": "natural_number_recognition",
+          "skill": "Распознавание натуральных чисел",
+          "difficulty": 1,
+          "statement": "Является ли число 28 натуральным? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "$28$ — положительное целое число, поэтому оно натуральное.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.1-coverage-next_natural_number",
+          "skill_id": "next_natural_number",
+          "skill": "Следующее натуральное число",
+          "difficulty": 1,
+          "statement": "Какое натуральное число следует непосредственно за 4099?",
+          "answer": "4100",
+          "solution": "$4099+1=4100$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.1-coverage-previous_natural_number",
+          "skill_id": "previous_natural_number",
+          "skill": "Предыдущее натуральное число",
+          "difficulty": 1,
+          "statement": "Какое натуральное число непосредственно предшествует 7200?",
+          "answer": "7199",
+          "solution": "$7200-1=7199$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.1-coverage-place_value",
+          "skill_id": "place_value",
+          "skill": "Разряды натурального числа",
+          "difficulty": 1,
+          "statement": "Какая цифра стоит в разряде десятков числа 6742?",
+          "answer": "4",
+          "solution": "Цифра десятков — вторая справа, то есть $4$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.1-coverage-expanded_notation",
+          "skill_id": "expanded_notation",
+          "skill": "Разложение по разрядам",
+          "difficulty": 1,
+          "statement": "Запишите число 5038 в виде суммы разрядных слагаемых.",
+          "answer": "$5000+30+8$",
+          "solution": "$5038=5\\cdot1000+0\\cdot100+3\\cdot10+8=5000+30+8$.",
+          "answer_type": "expression",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.1-coverage-largest_number_from_digits",
+          "skill_id": "largest_number_from_digits",
+          "skill": "Составление наибольшего числа",
+          "difficulty": 1,
+          "statement": "Составьте наибольшее четырёхзначное число из цифр 2, 0, 8, 5, используя каждую ровно один раз.",
+          "answer": "8520",
+          "solution": "Расположим цифры по убыванию: $8,5,2,0$. Получаем $8520$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -448,79 +524,349 @@
           "answer_type": "number"
         },
         {
-          "id": "A-1.1.1-X06", "difficulty": 2, "skill_id": "natural_number_recognition", "skill": "Распознавание натуральных чисел",
-          "statement": "Является ли число $-7$ натуральным? Ответьте «да» или «нет».", "answer": "нет", "solution": "Натуральные числа: $1, 2, 3, \\dots$; отрицательные числа к ним не относятся.",
-          "diagnostic": {"isolates": "natural_number_recognition", "distractors": [{"answer": "да", "error_code": "1.1.1.not_natural", "hint": "Натуральные числа являются положительными целыми числами."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "id": "A-1.1.1-X06",
+          "difficulty": 2,
+          "skill_id": "natural_number_recognition",
+          "skill": "Распознавание натуральных чисел",
+          "statement": "Является ли число $-7$ натуральным? Ответьте «да» или «нет».",
+          "answer": "нет",
+          "solution": "Натуральные числа: $1, 2, 3, \\dots$; отрицательные числа к ним не относятся.",
+          "diagnostic": {
+            "isolates": "natural_number_recognition",
+            "distractors": [
+              {
+                "answer": "да",
+                "error_code": "1.1.1.not_natural",
+                "hint": "Натуральные числа являются положительными целыми числами."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.1-X07", "difficulty": 3, "skill_id": "natural_number_recognition", "skill": "Распознавание натуральных чисел",
-          "statement": "При каком натуральном значении $n$ число $n-5$ впервые становится натуральным?", "answer": "$6$", "solution": "Нужно $n-5 \\geq 1$, поэтому наименьшее натуральное $n$ равно $6$.",
-          "diagnostic": {"isolates": "natural_number_recognition", "distractors": [{"answer": "$5$", "error_code": "1.1.1.not_natural", "hint": "При $n=5$ получается $0$, а в принятой договорённости $0$ не является натуральным."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.1-X07",
+          "difficulty": 3,
+          "skill_id": "natural_number_recognition",
+          "skill": "Распознавание натуральных чисел",
+          "statement": "При каком натуральном значении $n$ число $n-5$ впервые становится натуральным?",
+          "answer": "$6$",
+          "solution": "Нужно $n-5 \\geq 1$, поэтому наименьшее натуральное $n$ равно $6$.",
+          "diagnostic": {
+            "isolates": "natural_number_recognition",
+            "distractors": [
+              {
+                "answer": "$5$",
+                "error_code": "1.1.1.not_natural",
+                "hint": "При $n=5$ получается $0$, а в принятой договорённости $0$ не является натуральным."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.1-X08", "difficulty": 2, "skill_id": "natural_number_recognition_mixed", "skill": "Распознавание натуральных чисел среди чисел разных видов",
-          "statement": "Выпишите натуральные числа из набора: $-4$; $0$; $2{,}5$; $\\dfrac{12}{3}$; $\\sqrt{25}$.", "answer": "$4$; $5$", "solution": "$\\dfrac{12}{3}=4$, $\\sqrt{25}=5$; оба результата — натуральные числа.",
-          "diagnostic": {"isolates": "natural_number_recognition_mixed", "distractors": [{"answer": "$\\dfrac{12}{3}$", "error_code": "1.1.1.not_natural", "hint": "Нужно вычислить значения всех выражений, включая корень."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "id": "A-1.1.1-X08",
+          "difficulty": 2,
+          "skill_id": "natural_number_recognition_mixed",
+          "skill": "Распознавание натуральных чисел среди чисел разных видов",
+          "statement": "Выпишите натуральные числа из набора: $-4$; $0$; $2{,}5$; $\\dfrac{12}{3}$; $\\sqrt{25}$.",
+          "answer": "$4$; $5$",
+          "solution": "$\\dfrac{12}{3}=4$, $\\sqrt{25}=5$; оба результата — натуральные числа.",
+          "diagnostic": {
+            "isolates": "natural_number_recognition_mixed",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{12}{3}$",
+                "error_code": "1.1.1.not_natural",
+                "hint": "Нужно вычислить значения всех выражений, включая корень."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         },
         {
-          "id": "A-1.1.1-X09", "difficulty": 3, "skill_id": "natural_number_recognition_mixed", "skill": "Распознавание натуральных чисел среди чисел разных видов",
-          "statement": "Сколько натуральных чисел среди значений выражений $-|-3|$, $\\sqrt{49}$, $\\dfrac{15}{5}$, $2{,}7$, $0$?", "answer": "$2$", "solution": "Значения равны $-3$, $7$, $3$, $2{,}7$, $0$. Натуральные среди них — $7$ и $3$.",
-          "diagnostic": {"isolates": "natural_number_recognition_mixed", "distractors": [{"answer": "$3$", "error_code": "1.1.1.not_natural", "hint": "$0$ не считается натуральным числом, а $2{,}7$ не является целым."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.1-X09",
+          "difficulty": 3,
+          "skill_id": "natural_number_recognition_mixed",
+          "skill": "Распознавание натуральных чисел среди чисел разных видов",
+          "statement": "Сколько натуральных чисел среди значений выражений $-|-3|$, $\\sqrt{49}$, $\\dfrac{15}{5}$, $2{,}7$, $0$?",
+          "answer": "$2$",
+          "solution": "Значения равны $-3$, $7$, $3$, $2{,}7$, $0$. Натуральные среди них — $7$ и $3$.",
+          "diagnostic": {
+            "isolates": "natural_number_recognition_mixed",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "1.1.1.not_natural",
+                "hint": "$0$ не считается натуральным числом, а $2{,}7$ не является целым."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.1-X10", "difficulty": 2, "skill_id": "next_natural_number", "skill": "Следующее натуральное число",
-          "statement": "Запишите число, следующее за $99\\,999$.", "answer": "$100000$", "solution": "$99\\,999+1=100\\,000$.",
-          "diagnostic": {"isolates": "next_natural_number", "distractors": [{"answer": "$999910$", "error_code": "1.1.1.place", "hint": "При прибавлении единицы все пять девяток заменяются нулями, а слева появляется единица."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.1-X10",
+          "difficulty": 2,
+          "skill_id": "next_natural_number",
+          "skill": "Следующее натуральное число",
+          "statement": "Запишите число, следующее за $99\\,999$.",
+          "answer": "$100000$",
+          "solution": "$99\\,999+1=100\\,000$.",
+          "diagnostic": {
+            "isolates": "next_natural_number",
+            "distractors": [
+              {
+                "answer": "$999910$",
+                "error_code": "1.1.1.place",
+                "hint": "При прибавлении единицы все пять девяток заменяются нулями, а слева появляется единица."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.1-X11", "difficulty": 3, "skill_id": "next_natural_number", "skill": "Следующее натуральное число",
-          "statement": "Число $m$ непосредственно следует за числом $3n+7$. Выразите $m$ через $n$.", "answer": "$m=3n+8$", "solution": "Следующее натуральное число на $1$ больше: $m=(3n+7)+1=3n+8$.",
-          "diagnostic": {"isolates": "next_natural_number", "distractors": [{"answer": "$m=3n+6$", "error_code": "1.1.1.bounds", "hint": "Следующее число больше, а не меньше, на единицу."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "id": "A-1.1.1-X11",
+          "difficulty": 3,
+          "skill_id": "next_natural_number",
+          "skill": "Следующее натуральное число",
+          "statement": "Число $m$ непосредственно следует за числом $3n+7$. Выразите $m$ через $n$.",
+          "answer": "$m=3n+8$",
+          "solution": "Следующее натуральное число на $1$ больше: $m=(3n+7)+1=3n+8$.",
+          "diagnostic": {
+            "isolates": "next_natural_number",
+            "distractors": [
+              {
+                "answer": "$m=3n+6$",
+                "error_code": "1.1.1.bounds",
+                "hint": "Следующее число больше, а не меньше, на единицу."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         },
         {
-          "id": "A-1.1.1-X12", "difficulty": 2, "skill_id": "previous_natural_number", "skill": "Предыдущее натуральное число",
-          "statement": "Запишите натуральное число, непосредственно предшествующее числу $10\\,000$.", "answer": "$9999$", "solution": "$10\\,000-1=9\\,999$.",
-          "diagnostic": {"isolates": "previous_natural_number", "distractors": [{"answer": "$10001$", "error_code": "1.1.1.bounds", "hint": "Предыдущее число меньше на единицу."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.1-X12",
+          "difficulty": 2,
+          "skill_id": "previous_natural_number",
+          "skill": "Предыдущее натуральное число",
+          "statement": "Запишите натуральное число, непосредственно предшествующее числу $10\\,000$.",
+          "answer": "$9999$",
+          "solution": "$10\\,000-1=9\\,999$.",
+          "diagnostic": {
+            "isolates": "previous_natural_number",
+            "distractors": [
+              {
+                "answer": "$10001$",
+                "error_code": "1.1.1.bounds",
+                "hint": "Предыдущее число меньше на единицу."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.1-X13", "difficulty": 3, "skill_id": "previous_natural_number", "skill": "Предыдущее натуральное число",
-          "statement": "Натуральное число $k$ непосредственно предшествует числу $5n-2$. Выразите $k$ через $n$.", "answer": "$k=5n-3$", "solution": "Предыдущее число на $1$ меньше: $k=(5n-2)-1=5n-3$.",
-          "diagnostic": {"isolates": "previous_natural_number", "distractors": [{"answer": "$k=5n-1$", "error_code": "1.1.1.bounds", "hint": "Предшествующее число получают вычитанием единицы."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "id": "A-1.1.1-X13",
+          "difficulty": 3,
+          "skill_id": "previous_natural_number",
+          "skill": "Предыдущее натуральное число",
+          "statement": "Натуральное число $k$ непосредственно предшествует числу $5n-2$. Выразите $k$ через $n$.",
+          "answer": "$k=5n-3$",
+          "solution": "Предыдущее число на $1$ меньше: $k=(5n-2)-1=5n-3$.",
+          "diagnostic": {
+            "isolates": "previous_natural_number",
+            "distractors": [
+              {
+                "answer": "$k=5n-1$",
+                "error_code": "1.1.1.bounds",
+                "hint": "Предшествующее число получают вычитанием единицы."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         },
         {
-          "id": "A-1.1.1-X14", "difficulty": 1, "skill_id": "open_natural_interval", "skill": "Натуральные числа между границами",
-          "statement": "Перечислите натуральные числа, которые больше $4$ и меньше $9$.", "answer": "$5, 6, 7, 8$", "solution": "Границы $4$ и $9$ не включаются.",
-          "diagnostic": {"isolates": "open_natural_interval", "distractors": [{"answer": "$4,5,6,7,8,9$", "error_code": "1.1.1.bounds", "hint": "Слова «больше» и «меньше» означают, что границы не входят в ответ."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "id": "A-1.1.1-X14",
+          "difficulty": 1,
+          "skill_id": "open_natural_interval",
+          "skill": "Натуральные числа между границами",
+          "statement": "Перечислите натуральные числа, которые больше $4$ и меньше $9$.",
+          "answer": "$5, 6, 7, 8$",
+          "solution": "Границы $4$ и $9$ не включаются.",
+          "diagnostic": {
+            "isolates": "open_natural_interval",
+            "distractors": [
+              {
+                "answer": "$4,5,6,7,8,9$",
+                "error_code": "1.1.1.bounds",
+                "hint": "Слова «больше» и «меньше» означают, что границы не входят в ответ."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         },
         {
-          "id": "A-1.1.1-X15", "difficulty": 3, "skill_id": "open_natural_interval", "skill": "Натуральные числа между границами",
-          "statement": "Сколько натуральных чисел $n$ удовлетворяют двойному неравенству $125<n<203$?", "answer": "$77$", "solution": "Подходят числа от $126$ до $202$: $202-126+1=77$.",
-          "diagnostic": {"isolates": "open_natural_interval", "distractors": [{"answer": "$78$", "error_code": "1.1.1.bounds", "hint": "Числа $125$ и $203$ не включаются."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.1-X15",
+          "difficulty": 3,
+          "skill_id": "open_natural_interval",
+          "skill": "Натуральные числа между границами",
+          "statement": "Сколько натуральных чисел $n$ удовлетворяют двойному неравенству $125<n<203$?",
+          "answer": "$77$",
+          "solution": "Подходят числа от $126$ до $202$: $202-126+1=77$.",
+          "diagnostic": {
+            "isolates": "open_natural_interval",
+            "distractors": [
+              {
+                "answer": "$78$",
+                "error_code": "1.1.1.bounds",
+                "hint": "Числа $125$ и $203$ не включаются."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.1-X16", "difficulty": 2, "skill_id": "place_value", "skill": "Разряды натурального числа",
-          "statement": "Какая цифра стоит в разряде десятков тысяч в числе $384\\,572$?", "answer": "$8$", "solution": "Разряды справа налево: единицы $2$, десятки $7$, сотни $5$, тысячи $4$, десятки тысяч $8$.",
-          "diagnostic": {"isolates": "place_value", "distractors": [{"answer": "$4$", "error_code": "1.1.1.place", "hint": "$4$ стоит в разряде тысяч; десятки тысяч — следующий разряд слева."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.1-X16",
+          "difficulty": 2,
+          "skill_id": "place_value",
+          "skill": "Разряды натурального числа",
+          "statement": "Какая цифра стоит в разряде десятков тысяч в числе $384\\,572$?",
+          "answer": "$8$",
+          "solution": "Разряды справа налево: единицы $2$, десятки $7$, сотни $5$, тысячи $4$, десятки тысяч $8$.",
+          "diagnostic": {
+            "isolates": "place_value",
+            "distractors": [
+              {
+                "answer": "$4$",
+                "error_code": "1.1.1.place",
+                "hint": "$4$ стоит в разряде тысяч; десятки тысяч — следующий разряд слева."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.1-X17", "difficulty": 3, "skill_id": "place_value", "skill": "Разряды натурального числа",
-          "statement": "В числе $7a3\\,052$ цифра $a$ стоит в разряде десятков тысяч. Найдите $a$, если значение этого разряда равно $40\\,000$.", "answer": "$4$", "solution": "Значение цифры в разряде десятков тысяч равно $a \\cdot 10\\,000$. Поэтому $a=4$.",
-          "diagnostic": {"isolates": "place_value", "distractors": [{"answer": "$40000$", "error_code": "1.1.1.place", "hint": "Нужно назвать цифру разряда, а не его значение."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.1-X17",
+          "difficulty": 3,
+          "skill_id": "place_value",
+          "skill": "Разряды натурального числа",
+          "statement": "В числе $7a3\\,052$ цифра $a$ стоит в разряде десятков тысяч. Найдите $a$, если значение этого разряда равно $40\\,000$.",
+          "answer": "$4$",
+          "solution": "Значение цифры в разряде десятков тысяч равно $a \\cdot 10\\,000$. Поэтому $a=4$.",
+          "diagnostic": {
+            "isolates": "place_value",
+            "distractors": [
+              {
+                "answer": "$40000$",
+                "error_code": "1.1.1.place",
+                "hint": "Нужно назвать цифру разряда, а не его значение."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.1-X18", "difficulty": 1, "skill_id": "expanded_notation", "skill": "Разложение по разрядам",
-          "statement": "Запишите число $352$ в виде суммы разрядных слагаемых.", "answer": "$300+50+2$", "solution": "$3$ сотни, $5$ десятков и $2$ единицы.",
-          "diagnostic": {"isolates": "expanded_notation", "distractors": [{"answer": "$3+5+2$", "error_code": "1.1.1.place", "hint": "Учитывайте значение каждого разряда."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "id": "A-1.1.1-X18",
+          "difficulty": 1,
+          "skill_id": "expanded_notation",
+          "skill": "Разложение по разрядам",
+          "statement": "Запишите число $352$ в виде суммы разрядных слагаемых.",
+          "answer": "$300+50+2$",
+          "solution": "$3$ сотни, $5$ десятков и $2$ единицы.",
+          "diagnostic": {
+            "isolates": "expanded_notation",
+            "distractors": [
+              {
+                "answer": "$3+5+2$",
+                "error_code": "1.1.1.place",
+                "hint": "Учитывайте значение каждого разряда."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         },
         {
-          "id": "A-1.1.1-X19", "difficulty": 3, "skill_id": "expanded_notation", "skill": "Разложение по разрядам",
-          "statement": "Какое число записано в виде $6 \\cdot 100000+4 \\cdot 1000+7 \\cdot 10+2$?", "answer": "$604072$", "solution": "$600000+4000+70+2=604072$; отсутствующие разряды заполняются нулями.",
-          "diagnostic": {"isolates": "expanded_notation", "distractors": [{"answer": "$6472$", "error_code": "1.1.1.place", "hint": "Сохраните нули в отсутствующих разрядах десятков тысяч и сотен."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.1-X19",
+          "difficulty": 3,
+          "skill_id": "expanded_notation",
+          "skill": "Разложение по разрядам",
+          "statement": "Какое число записано в виде $6 \\cdot 100000+4 \\cdot 1000+7 \\cdot 10+2$?",
+          "answer": "$604072$",
+          "solution": "$600000+4000+70+2=604072$; отсутствующие разряды заполняются нулями.",
+          "diagnostic": {
+            "isolates": "expanded_notation",
+            "distractors": [
+              {
+                "answer": "$6472$",
+                "error_code": "1.1.1.place",
+                "hint": "Сохраните нули в отсутствующих разрядах десятков тысяч и сотен."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.1-X20", "difficulty": 1, "skill_id": "largest_number_from_digits", "skill": "Составление наибольшего числа",
-          "statement": "Составьте наибольшее трёхзначное число из цифр $2$, $8$ и $5$, используя каждую один раз.", "answer": "$852$", "solution": "Для наибольшего числа располагаем цифры по убыванию: $8,5,2$.",
-          "diagnostic": {"isolates": "largest_number_from_digits", "distractors": [{"answer": "$258$", "error_code": "1.1.1.digits", "hint": "Для наибольшего числа первой должна стоять наибольшая цифра."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.1-X20",
+          "difficulty": 1,
+          "skill_id": "largest_number_from_digits",
+          "skill": "Составление наибольшего числа",
+          "statement": "Составьте наибольшее трёхзначное число из цифр $2$, $8$ и $5$, используя каждую один раз.",
+          "answer": "$852$",
+          "solution": "Для наибольшего числа располагаем цифры по убыванию: $8,5,2$.",
+          "diagnostic": {
+            "isolates": "largest_number_from_digits",
+            "distractors": [
+              {
+                "answer": "$258$",
+                "error_code": "1.1.1.digits",
+                "hint": "Для наибольшего числа первой должна стоять наибольшая цифра."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "common_errors_generic": false,
@@ -619,14 +965,7 @@
         }
       ],
       "prerequisites": [
-        "natural_numbers",
-        "integer_recognition",
-        "positive_number_recognition",
-        "negative_number_recognition",
-        "opposite_number",
-        "open_integer_interval",
-        "signed_change",
-        "zero_sign"
+        "natural_number_recognition"
       ],
       "examples": [
         {
@@ -698,6 +1037,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.2-coverage-negative_number_recognition",
+          "skill_id": "negative_number_recognition",
+          "skill": "Распознавание отрицательных чисел",
+          "difficulty": 1,
+          "statement": "Является ли число $-17$ отрицательным? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "$-17<0$, поэтому число отрицательное.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.2-coverage-positive_number_recognition",
+          "skill_id": "positive_number_recognition",
+          "skill": "Распознавание положительных чисел",
+          "difficulty": 1,
+          "statement": "Является ли число $23$ положительным? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "$23>0$, поэтому число положительное.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.2-coverage-zero_sign",
+          "skill_id": "zero_sign",
+          "skill": "Ноль и знаки чисел",
+          "difficulty": 1,
+          "statement": "Является ли ноль отрицательным числом? Ответьте «да» или «нет».",
+          "answer": "нет",
+          "solution": "Ноль не является ни положительным, ни отрицательным числом.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.2-coverage-signed_quantity_interpretation",
+          "skill_id": "signed_quantity_interpretation",
+          "skill": "Интерпретация положительных и отрицательных величин",
+          "difficulty": 1,
+          "statement": "Температура воздуха на 6 градусов ниже нуля. Запишите её значение числом.",
+          "answer": "-6",
+          "solution": "Температуре ниже нуля соответствует отрицательное число: $-6$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -924,79 +1319,349 @@
           "answer_type": "number_set"
         },
         {
-          "id": "A-1.1.2-X05", "difficulty": 2, "skill_id": "integer_recognition", "skill": "Распознавание целых чисел",
-          "statement": "Выпишите целые числа среди значений выражений: $\\dfrac{12}{4}$; $-2{,}5$; $\\sqrt{16}$; $-\\dfrac{7}{2}$; $0$.", "answer": "$3$; $4$; $0$", "solution": "$12:4=3$, $\\sqrt{16}=4$; вместе с нулём это целые числа.",
-          "diagnostic": {"isolates": "integer_recognition", "distractors": [{"answer": "$3$; $4$", "error_code": "1.1.2.zero", "hint": "Ноль также является целым числом."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number_set"
+          "id": "A-1.1.2-X05",
+          "difficulty": 2,
+          "skill_id": "integer_recognition",
+          "skill": "Распознавание целых чисел",
+          "statement": "Выпишите целые числа среди значений выражений: $\\dfrac{12}{4}$; $-2{,}5$; $\\sqrt{16}$; $-\\dfrac{7}{2}$; $0$.",
+          "answer": "$3$; $4$; $0$",
+          "solution": "$12:4=3$, $\\sqrt{16}=4$; вместе с нулём это целые числа.",
+          "diagnostic": {
+            "isolates": "integer_recognition",
+            "distractors": [
+              {
+                "answer": "$3$; $4$",
+                "error_code": "1.1.2.zero",
+                "hint": "Ноль также является целым числом."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
         },
         {
-          "id": "A-1.1.2-X06", "difficulty": 3, "skill_id": "integer_recognition", "skill": "Распознавание целых чисел",
-          "statement": "Сколько целых чисел среди значений $-\\sqrt{9}$, $\\dfrac{14}{7}$, $1{,}2$, $\\dfrac{-8}{3}$, $|{-5}|$, $0$?", "answer": "$4$", "solution": "Целые значения: $-3$, $2$, $5$ и $0$.",
-          "diagnostic": {"isolates": "integer_recognition", "distractors": [{"answer": "$3$", "error_code": "1.1.2.zero", "hint": "Не забудьте учесть ноль: он является целым числом."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.2-X06",
+          "difficulty": 3,
+          "skill_id": "integer_recognition",
+          "skill": "Распознавание целых чисел",
+          "statement": "Сколько целых чисел среди значений $-\\sqrt{9}$, $\\dfrac{14}{7}$, $1{,}2$, $\\dfrac{-8}{3}$, $|{-5}|$, $0$?",
+          "answer": "$4$",
+          "solution": "Целые значения: $-3$, $2$, $5$ и $0$.",
+          "diagnostic": {
+            "isolates": "integer_recognition",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "1.1.2.zero",
+                "hint": "Не забудьте учесть ноль: он является целым числом."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.2-X07", "difficulty": 2, "skill_id": "negative_number_recognition", "skill": "Распознавание отрицательных чисел",
-          "statement": "Какие из значений выражений отрицательны: $-(-4)$; $-7+2$; $3-8$; $|-6|$; $-0{,}1$?", "answer": "$-5$; $-5$; $-0{,}1$", "solution": "Значения равны $4$, $-5$, $-5$, $6$, $-0{,}1$.",
-          "diagnostic": {"isolates": "negative_number_recognition", "distractors": [{"answer": "$4$; $-5$; $-5$; $-0{,}1$", "error_code": "1.1.2.double_sign", "hint": "$-(-4)=4$, это положительное число."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number_set"
+          "id": "A-1.1.2-X07",
+          "difficulty": 2,
+          "skill_id": "negative_number_recognition",
+          "skill": "Распознавание отрицательных чисел",
+          "statement": "Какие из значений выражений отрицательны: $-(-4)$; $-7+2$; $3-8$; $|-6|$; $-0{,}1$?",
+          "answer": "$-5$; $-5$; $-0{,}1$",
+          "solution": "Значения равны $4$, $-5$, $-5$, $6$, $-0{,}1$.",
+          "diagnostic": {
+            "isolates": "negative_number_recognition",
+            "distractors": [
+              {
+                "answer": "$4$; $-5$; $-5$; $-0{,}1$",
+                "error_code": "1.1.2.double_sign",
+                "hint": "$-(-4)=4$, это положительное число."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
         },
         {
-          "id": "A-1.1.2-X08", "difficulty": 3, "skill_id": "negative_number_recognition", "skill": "Распознавание отрицательных чисел",
-          "statement": "При каких целых значениях $a$ из набора $\\{-3,-1,0,2,5\\}$ число $2-a$ отрицательно?", "answer": "$a=5$", "solution": "$2-a<0$ при $a>2$. В данном наборе подходит только $5$.",
-          "diagnostic": {"isolates": "negative_number_recognition", "distractors": [{"answer": "$a=2$; $a=5$", "error_code": "1.1.2.zero", "hint": "При $a=2$ выражение равно нулю, а ноль не отрицателен."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "id": "A-1.1.2-X08",
+          "difficulty": 3,
+          "skill_id": "negative_number_recognition",
+          "skill": "Распознавание отрицательных чисел",
+          "statement": "При каких целых значениях $a$ из набора $\\{-3,-1,0,2,5\\}$ число $2-a$ отрицательно?",
+          "answer": "$a=5$",
+          "solution": "$2-a<0$ при $a>2$. В данном наборе подходит только $5$.",
+          "diagnostic": {
+            "isolates": "negative_number_recognition",
+            "distractors": [
+              {
+                "answer": "$a=2$; $a=5$",
+                "error_code": "1.1.2.zero",
+                "hint": "При $a=2$ выражение равно нулю, а ноль не отрицателен."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         },
         {
-          "id": "A-1.1.2-X09", "difficulty": 2, "skill_id": "positive_number_recognition", "skill": "Распознавание положительных чисел",
-          "statement": "Какие из значений выражений положительны: $-(-6)$; $4-9$; $|-2|$; $0$; $-3+1$?", "answer": "$6$; $2$", "solution": "Значения равны $6$, $-5$, $2$, $0$, $-2$; положительны $6$ и $2$.",
-          "diagnostic": {"isolates": "positive_number_recognition", "distractors": [{"answer": "$6$; $2$; $0$", "error_code": "1.1.2.zero", "hint": "Ноль не является положительным числом."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number_set"
+          "id": "A-1.1.2-X09",
+          "difficulty": 2,
+          "skill_id": "positive_number_recognition",
+          "skill": "Распознавание положительных чисел",
+          "statement": "Какие из значений выражений положительны: $-(-6)$; $4-9$; $|-2|$; $0$; $-3+1$?",
+          "answer": "$6$; $2$",
+          "solution": "Значения равны $6$, $-5$, $2$, $0$, $-2$; положительны $6$ и $2$.",
+          "diagnostic": {
+            "isolates": "positive_number_recognition",
+            "distractors": [
+              {
+                "answer": "$6$; $2$; $0$",
+                "error_code": "1.1.2.zero",
+                "hint": "Ноль не является положительным числом."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
         },
         {
-          "id": "A-1.1.2-X10", "difficulty": 3, "skill_id": "positive_number_recognition", "skill": "Распознавание положительных чисел",
-          "statement": "При каких целых значениях $b$ из набора $\\{-2,0,1,4,7\\}$ число $b-3$ положительно?", "answer": "$b=4$; $b=7$", "solution": "$b-3>0$ при $b>3$, поэтому подходят $4$ и $7$.",
-          "diagnostic": {"isolates": "positive_number_recognition", "distractors": [{"answer": "$b=1$; $b=4$; $b=7$", "error_code": "1.1.2.sign_meaning", "hint": "Проверьте каждое значение подстановкой в $b-3$."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "id": "A-1.1.2-X10",
+          "difficulty": 3,
+          "skill_id": "positive_number_recognition",
+          "skill": "Распознавание положительных чисел",
+          "statement": "При каких целых значениях $b$ из набора $\\{-2,0,1,4,7\\}$ число $b-3$ положительно?",
+          "answer": "$b=4$; $b=7$",
+          "solution": "$b-3>0$ при $b>3$, поэтому подходят $4$ и $7$.",
+          "diagnostic": {
+            "isolates": "positive_number_recognition",
+            "distractors": [
+              {
+                "answer": "$b=1$; $b=4$; $b=7$",
+                "error_code": "1.1.2.sign_meaning",
+                "hint": "Проверьте каждое значение подстановкой в $b-3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         },
         {
-          "id": "A-1.1.2-X11", "difficulty": 2, "skill_id": "zero_sign", "skill": "Ноль и знаки чисел",
-          "statement": "Определите знак каждого числа: $-12$, $0$, $9$. Запишите в порядке: отрицательное, не имеет знака, положительное.", "answer": "$-12$; $0$; $9$", "solution": "$-12<0$, число $0$ не положительно и не отрицательно, $9>0$.",
-          "diagnostic": {"isolates": "zero_sign", "distractors": [{"answer": "$-12$; $9$; $0$", "error_code": "1.1.2.zero", "hint": "Ноль не относится ни к положительным, ни к отрицательным числам."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number_set"
+          "id": "A-1.1.2-X11",
+          "difficulty": 2,
+          "skill_id": "zero_sign",
+          "skill": "Ноль и знаки чисел",
+          "statement": "Определите знак каждого числа: $-12$, $0$, $9$. Запишите в порядке: отрицательное, не имеет знака, положительное.",
+          "answer": "$-12$; $0$; $9$",
+          "solution": "$-12<0$, число $0$ не положительно и не отрицательно, $9>0$.",
+          "diagnostic": {
+            "isolates": "zero_sign",
+            "distractors": [
+              {
+                "answer": "$-12$; $9$; $0$",
+                "error_code": "1.1.2.zero",
+                "hint": "Ноль не относится ни к положительным, ни к отрицательным числам."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
         },
         {
-          "id": "A-1.1.2-X12", "difficulty": 3, "skill_id": "zero_sign", "skill": "Ноль и знаки чисел",
-          "statement": "Для каждого утверждения укажите «верно» или «неверно»: 1) $0$ — целое число; 2) $0$ — положительное число; 3) $0$ — отрицательное число.", "answer": "1) верно; 2) неверно; 3) неверно", "solution": "Ноль является целым, но не имеет положительного или отрицательного знака.",
-          "diagnostic": {"isolates": "zero_sign", "distractors": [{"answer": "все неверно", "error_code": "1.1.2.zero", "hint": "Первое утверждение верно: ноль входит в множество целых чисел."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "id": "A-1.1.2-X12",
+          "difficulty": 3,
+          "skill_id": "zero_sign",
+          "skill": "Ноль и знаки чисел",
+          "statement": "Для каждого утверждения укажите «верно» или «неверно»: 1) $0$ — целое число; 2) $0$ — положительное число; 3) $0$ — отрицательное число.",
+          "answer": "1) верно; 2) неверно; 3) неверно",
+          "solution": "Ноль является целым, но не имеет положительного или отрицательного знака.",
+          "diagnostic": {
+            "isolates": "zero_sign",
+            "distractors": [
+              {
+                "answer": "все неверно",
+                "error_code": "1.1.2.zero",
+                "hint": "Первое утверждение верно: ноль входит в множество целых чисел."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.2-X13", "difficulty": 1, "skill_id": "opposite_number", "skill": "Противоположные числа",
-          "statement": "Запишите число, противоположное числу $8$.", "answer": "$-8$", "solution": "Противоположные числа имеют равные модули и разные знаки.",
-          "diagnostic": {"isolates": "opposite_number", "distractors": [{"answer": "$8$", "error_code": "1.1.2.opposite", "hint": "Нужно изменить знак числа."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.2-X13",
+          "difficulty": 1,
+          "skill_id": "opposite_number",
+          "skill": "Противоположные числа",
+          "statement": "Запишите число, противоположное числу $8$.",
+          "answer": "$-8$",
+          "solution": "Противоположные числа имеют равные модули и разные знаки.",
+          "diagnostic": {
+            "isolates": "opposite_number",
+            "distractors": [
+              {
+                "answer": "$8$",
+                "error_code": "1.1.2.opposite",
+                "hint": "Нужно изменить знак числа."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.2-X14", "difficulty": 2, "skill_id": "opposite_number", "skill": "Противоположные числа",
-          "statement": "Найдите сумму числа $-27$ и числа, противоположного ему.", "answer": "$0$", "solution": "Число, противоположное $-27$, равно $27$; $-27+27=0$.",
-          "diagnostic": {"isolates": "opposite_number", "distractors": [{"answer": "$-54$", "error_code": "1.1.2.opposite", "hint": "Противоположное число имеет другой знак."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "id": "A-1.1.2-X14",
+          "difficulty": 2,
+          "skill_id": "opposite_number",
+          "skill": "Противоположные числа",
+          "statement": "Найдите сумму числа $-27$ и числа, противоположного ему.",
+          "answer": "$0$",
+          "solution": "Число, противоположное $-27$, равно $27$; $-27+27=0$.",
+          "diagnostic": {
+            "isolates": "opposite_number",
+            "distractors": [
+              {
+                "answer": "$-54$",
+                "error_code": "1.1.2.opposite",
+                "hint": "Противоположное число имеет другой знак."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.2-X15", "difficulty": 1, "skill_id": "negative_number_selection", "skill": "Распознавание целых, положительных и отрицательных чисел",
-          "statement": "Распределите числа $-5$, $0$, $3$ по группам: отрицательные, ноль, положительные.", "answer": "отрицательные: $-5$; ноль: $0$; положительные: $3$", "solution": "$-5<0$, $0$ не имеет знака, $3>0$.",
-          "diagnostic": {"isolates": "negative_number_selection", "distractors": [{"answer": "отрицательные: $-5$; положительные: $0,3$", "error_code": "1.1.2.zero", "hint": "Ноль не является положительным."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "id": "A-1.1.2-X15",
+          "difficulty": 1,
+          "skill_id": "negative_number_selection",
+          "skill": "Распознавание целых, положительных и отрицательных чисел",
+          "statement": "Распределите числа $-5$, $0$, $3$ по группам: отрицательные, ноль, положительные.",
+          "answer": "отрицательные: $-5$; ноль: $0$; положительные: $3$",
+          "solution": "$-5<0$, $0$ не имеет знака, $3>0$.",
+          "diagnostic": {
+            "isolates": "negative_number_selection",
+            "distractors": [
+              {
+                "answer": "отрицательные: $-5$; положительные: $0,3$",
+                "error_code": "1.1.2.zero",
+                "hint": "Ноль не является положительным."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.2-X16", "difficulty": 3, "skill_id": "negative_number_selection", "skill": "Распознавание целых, положительных и отрицательных чисел",
-          "statement": "Из чисел $-3{,}5$, $-2$, $0$, $\\dfrac{6}{3}$, $4{,}1$, $-\\sqrt{9}$ выпишите сначала отрицательные целые, затем положительные целые.", "answer": "отрицательные целые: $-2$, $-3$; положительные целые: $2$", "solution": "$6/3=2$, $-\\sqrt9=-3$; числа $-3{,}5$ и $4{,}1$ не целые.",
-          "diagnostic": {"isolates": "negative_number_selection", "distractors": [{"answer": "отрицательные: $-3{,}5$, $-2$, $-3$; положительные: $2$, $4{,}1$", "error_code": "1.1.2.not_integer", "hint": "Требуются только целые числа."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "id": "A-1.1.2-X16",
+          "difficulty": 3,
+          "skill_id": "negative_number_selection",
+          "skill": "Распознавание целых, положительных и отрицательных чисел",
+          "statement": "Из чисел $-3{,}5$, $-2$, $0$, $\\dfrac{6}{3}$, $4{,}1$, $-\\sqrt{9}$ выпишите сначала отрицательные целые, затем положительные целые.",
+          "answer": "отрицательные целые: $-2$, $-3$; положительные целые: $2$",
+          "solution": "$6/3=2$, $-\\sqrt9=-3$; числа $-3{,}5$ и $4{,}1$ не целые.",
+          "diagnostic": {
+            "isolates": "negative_number_selection",
+            "distractors": [
+              {
+                "answer": "отрицательные: $-3{,}5$, $-2$, $-3$; положительные: $2$, $4{,}1$",
+                "error_code": "1.1.2.not_integer",
+                "hint": "Требуются только целые числа."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.2-X17", "difficulty": 3, "skill_id": "signed_quantity_interpretation", "skill": "Интерпретация положительных и отрицательных величин",
-          "statement": "За два дня изменение баланса счёта составило $+1200$ рублей и $-1750$ рублей. Как изменился баланс за два дня?", "answer": "уменьшился на $550$ рублей", "solution": "$1200-1750=-550$; отрицательный результат означает уменьшение.",
-          "diagnostic": {"isolates": "signed_quantity_interpretation", "distractors": [{"answer": "увеличился на $550$ рублей", "error_code": "1.1.2.sign_meaning", "hint": "Итоговое изменение равно $-550$, знак минус означает уменьшение."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "id": "A-1.1.2-X17",
+          "difficulty": 3,
+          "skill_id": "signed_quantity_interpretation",
+          "skill": "Интерпретация положительных и отрицательных величин",
+          "statement": "За два дня изменение баланса счёта составило $+1200$ рублей и $-1750$ рублей. Как изменился баланс за два дня?",
+          "answer": "уменьшился на $550$ рублей",
+          "solution": "$1200-1750=-550$; отрицательный результат означает уменьшение.",
+          "diagnostic": {
+            "isolates": "signed_quantity_interpretation",
+            "distractors": [
+              {
+                "answer": "увеличился на $550$ рублей",
+                "error_code": "1.1.2.sign_meaning",
+                "hint": "Итоговое изменение равно $-550$, знак минус означает уменьшение."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.2-X18", "difficulty": 1, "skill_id": "cross_zero_change", "skill": "Изменение величины относительно нуля",
-          "statement": "Температура была $-2^\\circ$C и повысилась на $5^\\circ$C. Какой стала температура?", "answer": "$3^\\circ$C", "solution": "$-2+5=3$.",
-          "diagnostic": {"isolates": "cross_zero_change", "distractors": [{"answer": "$-7^\\circ$C", "error_code": "1.1.2.sign_meaning", "hint": "Повышение означает прибавление."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "id": "A-1.1.2-X18",
+          "difficulty": 1,
+          "skill_id": "cross_zero_change",
+          "skill": "Изменение величины относительно нуля",
+          "statement": "Температура была $-2^\\circ$C и повысилась на $5^\\circ$C. Какой стала температура?",
+          "answer": "$3^\\circ$C",
+          "solution": "$-2+5=3$.",
+          "diagnostic": {
+            "isolates": "cross_zero_change",
+            "distractors": [
+              {
+                "answer": "$-7^\\circ$C",
+                "error_code": "1.1.2.sign_meaning",
+                "hint": "Повышение означает прибавление."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         },
         {
-          "id": "A-1.1.2-X19", "difficulty": 3, "skill_id": "cross_zero_change", "skill": "Изменение величины относительно нуля",
-          "statement": "Утром температура была $-7^\\circ$C, днём повысилась на $12^\\circ$C, а вечером понизилась на $9^\\circ$C. Какой стала температура вечером?", "answer": "$-4^\\circ$C", "solution": "$-7+12-9=5-9=-4$.",
-          "diagnostic": {"isolates": "cross_zero_change", "distractors": [{"answer": "$14^\\circ$C", "error_code": "1.1.2.sign_meaning", "hint": "Вечернее понижение нужно вычесть: $5-9$."}]}, "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "id": "A-1.1.2-X19",
+          "difficulty": 3,
+          "skill_id": "cross_zero_change",
+          "skill": "Изменение величины относительно нуля",
+          "statement": "Утром температура была $-7^\\circ$C, днём повысилась на $12^\\circ$C, а вечером понизилась на $9^\\circ$C. Какой стала температура вечером?",
+          "answer": "$-4^\\circ$C",
+          "solution": "$-7+12-9=5-9=-4$.",
+          "diagnostic": {
+            "isolates": "cross_zero_change",
+            "distractors": [
+              {
+                "answer": "$14^\\circ$C",
+                "error_code": "1.1.2.sign_meaning",
+                "hint": "Вечернее понижение нужно вычесть: $5-9$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         }
       ],
       "common_errors_generic": false,
@@ -1093,12 +1758,7 @@
       "prerequisites": [
         "positive_number_recognition",
         "negative_number_recognition",
-        "zero_sign",
-        "compare_negative_integers",
-        "compare_different_signs",
-        "compare_positive_zero",
-        "sort_integers_ascending",
-        "opposite_number"
+        "zero_sign"
       ],
       "examples": [
         {
@@ -1170,6 +1830,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "text"
+        },
+        {
+          "id": "E-1.1.3-coverage-compare_negative_zero",
+          "skill_id": "compare_negative_zero",
+          "skill": "Сравнение отрицательного числа и нуля",
+          "difficulty": 1,
+          "statement": "Сравните $-19$ и 0. Запишите знак <, > или =.",
+          "answer": "<",
+          "solution": "Отрицательное число меньше нуля: $-19<0$.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.3-coverage-compare_positive_zero",
+          "skill_id": "compare_positive_zero",
+          "skill": "Сравнение положительного числа и нуля",
+          "difficulty": 1,
+          "statement": "Сравните 27 и 0. Запишите знак <, > или =.",
+          "answer": ">",
+          "solution": "Положительное число больше нуля: $27>0$.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.3-coverage-minimum_integer",
+          "skill_id": "minimum_integer",
+          "skill": "Выбор наименьшего целого числа",
+          "difficulty": 1,
+          "statement": "Найдите наименьшее из чисел $-14$, $-9$, $3$, $0$.",
+          "answer": "-14",
+          "solution": "Из отрицательных чисел меньше то, у которого модуль больше: $-14<-9<0<3$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.3-coverage-maximum_integer",
+          "skill_id": "maximum_integer",
+          "skill": "Выбор наибольшего целого числа",
+          "difficulty": 1,
+          "statement": "Найдите наибольшее из чисел $-12$, $-5$, $0$, $-1$.",
+          "answer": "0",
+          "solution": "Все перечисленные отрицательные числа меньше нуля. Наибольшее число — $0$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -1363,108 +2079,303 @@
           "answer_type": "number"
         },
         {
-          "id": "A-1.1.3-X04", "difficulty": 2,
-          "skill_id": "compare_positive_integers", "skill": "Сравнение положительных целых чисел",
+          "id": "A-1.1.3-X04",
+          "difficulty": 2,
+          "skill_id": "compare_positive_integers",
+          "skill": "Сравнение положительных целых чисел",
           "statement": "Сравните значения $4^3$ и $8^2$. В ответ запишите знак $<$, $>$ или $=$.",
-          "answer": "$=$", "solution": "$4^3=64$ и $8^2=64$, поэтому значения равны.",
-          "diagnostic": {"isolates": "compare_positive_integers", "distractors": [{"answer": "$<$", "error_code": "1.1.3.calculation", "hint": "Вычислите обе степени."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "answer": "$=$",
+          "solution": "$4^3=64$ и $8^2=64$, поэтому значения равны.",
+          "diagnostic": {
+            "isolates": "compare_positive_integers",
+            "distractors": [
+              {
+                "answer": "$<$",
+                "error_code": "1.1.3.calculation",
+                "hint": "Вычислите обе степени."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.3-X05", "difficulty": 3,
-          "skill_id": "compare_positive_integers", "skill": "Сравнение положительных целых чисел",
+          "id": "A-1.1.3-X05",
+          "difficulty": 3,
+          "skill_id": "compare_positive_integers",
+          "skill": "Сравнение положительных целых чисел",
           "statement": "Сравните $2^{10}$ и $10^3$. В ответ запишите знак $<$, $>$ или $=$.",
-          "answer": "$>$", "solution": "$2^{10}=1024$, а $10^3=1000$, поэтому $2^{10}>10^3$.",
-          "diagnostic": {"isolates": "compare_positive_integers", "distractors": [{"answer": "$<$", "error_code": "1.1.3.estimate", "hint": "Сравните точные значения 1024 и 1000."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "answer": "$>$",
+          "solution": "$2^{10}=1024$, а $10^3=1000$, поэтому $2^{10}>10^3$.",
+          "diagnostic": {
+            "isolates": "compare_positive_integers",
+            "distractors": [
+              {
+                "answer": "$<$",
+                "error_code": "1.1.3.estimate",
+                "hint": "Сравните точные значения 1024 и 1000."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.3-X06", "difficulty": 3,
-          "skill_id": "compare_different_signs", "skill": "Сравнение отрицательного и положительного числа",
+          "id": "A-1.1.3-X06",
+          "difficulty": 3,
+          "skill_id": "compare_different_signs",
+          "skill": "Сравнение отрицательного и положительного числа",
           "statement": "Какое выражение имеет большее значение: $-\\lvert17-20\\rvert$ или $-(-5)$? Запишите большее значение.",
-          "answer": "$5$", "solution": "$-\\lvert17-20\\rvert=-3$, а $-(-5)=5$. Положительное число $5$ больше $-3$.",
-          "diagnostic": {"isolates": "compare_different_signs", "distractors": [{"answer": "$-3$", "error_code": "1.1.3.sign", "hint": "Положительное число всегда больше отрицательного."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$5$",
+          "solution": "$-\\lvert17-20\\rvert=-3$, а $-(-5)=5$. Положительное число $5$ больше $-3$.",
+          "diagnostic": {
+            "isolates": "compare_different_signs",
+            "distractors": [
+              {
+                "answer": "$-3$",
+                "error_code": "1.1.3.sign",
+                "hint": "Положительное число всегда больше отрицательного."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.3-X07", "difficulty": 1,
-          "skill_id": "compare_negative_zero", "skill": "Сравнение отрицательного числа и нуля",
+          "id": "A-1.1.3-X07",
+          "difficulty": 1,
+          "skill_id": "compare_negative_zero",
+          "skill": "Сравнение отрицательного числа и нуля",
           "statement": "Сравните $-4$ и $0$. В ответ запишите знак $<$, $>$ или $=$.",
-          "answer": "$<$", "solution": "Любое отрицательное число меньше нуля, поэтому $-4<0$.",
-          "diagnostic": {"isolates": "compare_negative_zero", "distractors": [{"answer": "$>$", "error_code": "1.1.3.sign", "hint": "Отрицательные числа расположены левее нуля."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "answer": "$<$",
+          "solution": "Любое отрицательное число меньше нуля, поэтому $-4<0$.",
+          "diagnostic": {
+            "isolates": "compare_negative_zero",
+            "distractors": [
+              {
+                "answer": "$>$",
+                "error_code": "1.1.3.sign",
+                "hint": "Отрицательные числа расположены левее нуля."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.3-X08", "difficulty": 2,
-          "skill_id": "compare_negative_zero", "skill": "Сравнение отрицательного числа и нуля",
+          "id": "A-1.1.3-X08",
+          "difficulty": 2,
+          "skill_id": "compare_negative_zero",
+          "skill": "Сравнение отрицательного числа и нуля",
           "statement": "Сравните $-3^2$ и $0$. В ответ запишите знак $<$, $>$ или $=$.",
-          "answer": "$<$", "solution": "Сначала выполняется возведение в степень: $-3^2=-(3^2)=-9$, значит $-9<0$.",
-          "diagnostic": {"isolates": "compare_negative_zero", "distractors": [{"answer": "$>$", "error_code": "1.1.3.order", "hint": "$-3^2$ не равно $(-3)^2$."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "answer": "$<$",
+          "solution": "Сначала выполняется возведение в степень: $-3^2=-(3^2)=-9$, значит $-9<0$.",
+          "diagnostic": {
+            "isolates": "compare_negative_zero",
+            "distractors": [
+              {
+                "answer": "$>$",
+                "error_code": "1.1.3.order",
+                "hint": "$-3^2$ не равно $(-3)^2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.3-X09", "difficulty": 2,
-          "skill_id": "compare_positive_zero", "skill": "Сравнение положительного числа и нуля",
+          "id": "A-1.1.3-X09",
+          "difficulty": 2,
+          "skill_id": "compare_positive_zero",
+          "skill": "Сравнение положительного числа и нуля",
           "statement": "Сравните $\\lvert-6\\rvert-5$ и $0$. В ответ запишите знак $<$, $>$ или $=$.",
-          "answer": "$>$", "solution": "$\\lvert-6\\rvert-5=6-5=1$, поэтому $1>0$.",
-          "diagnostic": {"isolates": "compare_positive_zero", "distractors": [{"answer": "$<$", "error_code": "1.1.3.absolute", "hint": "$\\lvert-6\\rvert=6$."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "answer": "$>$",
+          "solution": "$\\lvert-6\\rvert-5=6-5=1$, поэтому $1>0$.",
+          "diagnostic": {
+            "isolates": "compare_positive_zero",
+            "distractors": [
+              {
+                "answer": "$<$",
+                "error_code": "1.1.3.absolute",
+                "hint": "$\\lvert-6\\rvert=6$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.3-X10", "difficulty": 3,
-          "skill_id": "compare_positive_zero", "skill": "Сравнение положительного числа и нуля",
+          "id": "A-1.1.3-X10",
+          "difficulty": 3,
+          "skill_id": "compare_positive_zero",
+          "skill": "Сравнение положительного числа и нуля",
           "statement": "Сравните $(2-7)^2-24$ и $0$. В ответ запишите знак $<$, $>$ или $=$.",
-          "answer": "$>$", "solution": "$(2-7)^2-24=(-5)^2-24=25-24=1$, следовательно, выражение больше нуля.",
-          "diagnostic": {"isolates": "compare_positive_zero", "distractors": [{"answer": "$<$", "error_code": "1.1.3.calculation", "hint": "Квадрат числа $-5$ равен 25."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "answer": "$>$",
+          "solution": "$(2-7)^2-24=(-5)^2-24=25-24=1$, следовательно, выражение больше нуля.",
+          "diagnostic": {
+            "isolates": "compare_positive_zero",
+            "distractors": [
+              {
+                "answer": "$<$",
+                "error_code": "1.1.3.calculation",
+                "hint": "Квадрат числа $-5$ равен 25."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.3-X11", "difficulty": 3,
-          "skill_id": "compare_negative_integers", "skill": "Сравнение отрицательных целых чисел",
+          "id": "A-1.1.3-X11",
+          "difficulty": 3,
+          "skill_id": "compare_negative_integers",
+          "skill": "Сравнение отрицательных целых чисел",
           "statement": "Сравните $-2^4$ и $(-3)^2\\cdot(-2)$. В ответ запишите знак $<$, $>$ или $=$.",
-          "answer": "$>$", "solution": "$-2^4=-16$, а $(-3)^2\\cdot(-2)=9\\cdot(-2)=-18$. Поэтому $-16>-18$.",
-          "diagnostic": {"isolates": "compare_negative_integers", "distractors": [{"answer": "$<$", "error_code": "1.1.3.negative_order", "hint": "Из двух отрицательных чисел больше то, чей модуль меньше."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "answer": "$>$",
+          "solution": "$-2^4=-16$, а $(-3)^2\\cdot(-2)=9\\cdot(-2)=-18$. Поэтому $-16>-18$.",
+          "diagnostic": {
+            "isolates": "compare_negative_integers",
+            "distractors": [
+              {
+                "answer": "$<$",
+                "error_code": "1.1.3.negative_order",
+                "hint": "Из двух отрицательных чисел больше то, чей модуль меньше."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.3-X12", "difficulty": 1,
-          "skill_id": "minimum_integer", "skill": "Выбор наименьшего целого числа",
+          "id": "A-1.1.3-X12",
+          "difficulty": 1,
+          "skill_id": "minimum_integer",
+          "skill": "Выбор наименьшего целого числа",
           "statement": "Найдите наименьшее из чисел $-2$, $4$, $0$ и $1$.",
-          "answer": "$-2$", "solution": "Единственное отрицательное число в списке — $-2$, поэтому оно наименьшее.",
-          "diagnostic": {"isolates": "minimum_integer", "distractors": [{"answer": "$0$", "error_code": "1.1.3.minimum", "hint": "Отрицательное число меньше нуля."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$-2$",
+          "solution": "Единственное отрицательное число в списке — $-2$, поэтому оно наименьшее.",
+          "diagnostic": {
+            "isolates": "minimum_integer",
+            "distractors": [
+              {
+                "answer": "$0$",
+                "error_code": "1.1.3.minimum",
+                "hint": "Отрицательное число меньше нуля."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.3-X13", "difficulty": 3,
-          "skill_id": "minimum_integer", "skill": "Выбор наименьшего целого числа",
+          "id": "A-1.1.3-X13",
+          "difficulty": 3,
+          "skill_id": "minimum_integer",
+          "skill": "Выбор наименьшего целого числа",
           "statement": "Найдите наименьшее из значений выражений $-\\lvert8\\rvert$, $-3^2$ и $(-2)^3$.",
-          "answer": "$-9$", "solution": "$-\\lvert8\\rvert=-8$, $-3^2=-9$, $(-2)^3=-8$. Наименьшее значение равно $-9$.",
-          "diagnostic": {"isolates": "minimum_integer", "distractors": [{"answer": "$-8$", "error_code": "1.1.3.minimum", "hint": "На числовой прямой $-9$ расположено левее $-8$."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$-9$",
+          "solution": "$-\\lvert8\\rvert=-8$, $-3^2=-9$, $(-2)^3=-8$. Наименьшее значение равно $-9$.",
+          "diagnostic": {
+            "isolates": "minimum_integer",
+            "distractors": [
+              {
+                "answer": "$-8$",
+                "error_code": "1.1.3.minimum",
+                "hint": "На числовой прямой $-9$ расположено левее $-8$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.3-X14", "difficulty": 1,
-          "skill_id": "maximum_integer", "skill": "Выбор наибольшего целого числа",
+          "id": "A-1.1.3-X14",
+          "difficulty": 1,
+          "skill_id": "maximum_integer",
+          "skill": "Выбор наибольшего целого числа",
           "statement": "Найдите наибольшее из чисел $-1$, $0$, $5$ и $3$.",
-          "answer": "$5$", "solution": "Число $5$ больше всех остальных чисел списка.",
-          "diagnostic": {"isolates": "maximum_integer", "distractors": [{"answer": "$0$", "error_code": "1.1.3.maximum", "hint": "Положительное число 5 больше нуля."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$5$",
+          "solution": "Число $5$ больше всех остальных чисел списка.",
+          "diagnostic": {
+            "isolates": "maximum_integer",
+            "distractors": [
+              {
+                "answer": "$0$",
+                "error_code": "1.1.3.maximum",
+                "hint": "Положительное число 5 больше нуля."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.3-X15", "difficulty": 3,
-          "skill_id": "maximum_integer", "skill": "Выбор наибольшего целого числа",
+          "id": "A-1.1.3-X15",
+          "difficulty": 3,
+          "skill_id": "maximum_integer",
+          "skill": "Выбор наибольшего целого числа",
           "statement": "Найдите наибольшее из значений выражений $\\lvert-7\\rvert-10$, $-2^2$ и $-(-1)$.",
-          "answer": "$1$", "solution": "$\\lvert-7\\rvert-10=-3$, $-2^2=-4$, $-(-1)=1$. Наибольшее значение равно $1$.",
-          "diagnostic": {"isolates": "maximum_integer", "distractors": [{"answer": "$-3$", "error_code": "1.1.3.maximum", "hint": "Положительное число 1 больше отрицательных чисел."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$1$",
+          "solution": "$\\lvert-7\\rvert-10=-3$, $-2^2=-4$, $-(-1)=1$. Наибольшее значение равно $1$.",
+          "diagnostic": {
+            "isolates": "maximum_integer",
+            "distractors": [
+              {
+                "answer": "$-3$",
+                "error_code": "1.1.3.maximum",
+                "hint": "Положительное число 1 больше отрицательных чисел."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.3-X16", "difficulty": 1,
-          "skill_id": "sort_integers_ascending", "skill": "Упорядочивание целых чисел по возрастанию",
+          "id": "A-1.1.3-X16",
+          "difficulty": 1,
+          "skill_id": "sort_integers_ascending",
+          "skill": "Упорядочивание целых чисел по возрастанию",
           "statement": "Расположите числа $2$, $-3$ и $0$ в порядке возрастания.",
-          "answer": "$-3, 0, 2$", "solution": "$-3<0<2$.",
-          "diagnostic": {"isolates": "sort_integers_ascending", "distractors": [{"answer": "$2,0,-3$", "error_code": "1.1.3.order", "hint": "Возрастание — от меньшего числа к большему."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number_set"
+          "answer": "$-3, 0, 2$",
+          "solution": "$-3<0<2$.",
+          "diagnostic": {
+            "isolates": "sort_integers_ascending",
+            "distractors": [
+              {
+                "answer": "$2,0,-3$",
+                "error_code": "1.1.3.order",
+                "hint": "Возрастание — от меньшего числа к большему."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
         }
       ],
       "common_errors_generic": false,
@@ -1512,6 +2423,22 @@
         {
           "skill_id": "coordinate_shift_right",
           "title": "Поиск неизвестной координаты по расстоянию"
+        },
+        {
+          "skill_id": "number_line_compare",
+          "title": "сравнивать числа и координаты"
+        },
+        {
+          "skill_id": "number_line_intervals",
+          "title": "определять принадлежность числа промежутку"
+        },
+        {
+          "skill_id": "number_line_signs",
+          "title": "определять знак выражения по расположению точек"
+        },
+        {
+          "skill_id": "number_line_statements",
+          "title": "проверять утверждения о числах на прямой"
         }
       ],
       "difficulty_levels": {
@@ -1563,14 +2490,9 @@
         }
       ],
       "prerequisites": [
-        "negative_number_recognition",
-        "compare_different_signs",
-        "opposite_number",
+        "integer_recognition",
         "compare_negative_integers",
-        "rightmost_point",
-        "position_from_coordinate",
-        "coordinate_shift_right",
-        "distance_to_zero"
+        "compare_different_signs"
       ],
       "examples": [
         {
@@ -1642,6 +2564,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.4-coverage-position_from_coordinate",
+          "skill_id": "position_from_coordinate",
+          "skill": "Определение положения точки по координате",
+          "difficulty": 1,
+          "statement": "Точка имеет координату $-7$. По какую сторону от начала отсчёта она находится: слева или справа?",
+          "answer": "слева",
+          "solution": "Отрицательные координаты расположены слева от нуля.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.4-coverage-rightmost_point",
+          "skill_id": "rightmost_point",
+          "skill": "Сравнение координат точек",
+          "difficulty": 1,
+          "statement": "Точки $P$ и $Q$ имеют координаты $-11$ и $-3$. Какая точка расположена правее?",
+          "answer": "Q",
+          "solution": "$-3>-11$, поэтому правее расположена точка $Q$.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.4-coverage-distance_to_zero",
+          "skill_id": "distance_to_zero",
+          "skill": "Расстояние от точки до начала отсчёта",
+          "difficulty": 1,
+          "statement": "Точка $M$ имеет координату $-15$. Найдите расстояние от неё до начала отсчёта.",
+          "answer": "15",
+          "solution": "Расстояние равно модулю координаты: $|-15|=15$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.4-coverage-distance_between_negative_coordinates",
+          "skill_id": "distance_between_negative_coordinates",
+          "skill": "Расстояние между отрицательными координатами",
+          "difficulty": 1,
+          "statement": "На координатной прямой точки $A$ и $B$ имеют координаты $-13$ и $-4$. Найдите $AB$.",
+          "answer": "9",
+          "solution": "$AB=|-4-(-13)|=9$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -1888,9 +2866,32 @@
           "statement": "На координатной прямой отмечена точка $A$. Определите её координату.",
           "answer": "$-6$",
           "solution": "Точка $A$ расположена на шесть единичных отрезков левее нуля, поэтому её координата равна $-6$.",
-          "diagnostic": {"isolates": "coordinate_from_position", "distractors": [{"answer": "$6$", "error_code": "1.1.4.direction", "hint": "Слева от нуля находятся отрицательные числа."}]},
+          "diagnostic": {
+            "isolates": "coordinate_from_position",
+            "distractors": [
+              {
+                "answer": "$6$",
+                "error_code": "1.1.4.direction",
+                "hint": "Слева от нуля находятся отрицательные числа."
+              }
+            ]
+          },
           "requires_graph": true,
-          "graph_spec": {"type": "number_line", "x_range": [-9, 5], "points": [{"x": -6, "filled": true, "label": "A"}], "shading": []},
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -9,
+              5
+            ],
+            "points": [
+              {
+                "x": -6,
+                "filled": true,
+                "label": "A"
+              }
+            ],
+            "shading": []
+          },
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
@@ -1903,7 +2904,16 @@
           "statement": "Точка $P$ находится ровно посередине между точками с координатами $-8$ и $-2$. Определите координату $P$.",
           "answer": "$-5$",
           "solution": "Координата середины равна $\\dfrac{-8+(-2)}{2}=-5$.",
-          "diagnostic": {"isolates": "coordinate_from_position", "distractors": [{"answer": "$-3$", "error_code": "1.1.4.midpoint", "hint": "Для середины сложите координаты концов и разделите сумму на 2."}]},
+          "diagnostic": {
+            "isolates": "coordinate_from_position",
+            "distractors": [
+              {
+                "answer": "$-3$",
+                "error_code": "1.1.4.midpoint",
+                "hint": "Для середины сложите координаты концов и разделите сумму на 2."
+              }
+            ]
+          },
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -1917,9 +2927,42 @@
           "statement": "На координатной прямой отмечены точки $A$, $B$ и $C$. Какая точка имеет координату $0$?",
           "answer": "$B$",
           "solution": "Точка $B$ совпадает с началом отсчёта, поэтому её координата равна $0$.",
-          "diagnostic": {"isolates": "position_from_coordinate", "distractors": [{"answer": "$A$", "error_code": "1.1.4.direction", "hint": "Координата 0 находится в начале отсчёта."}]},
+          "diagnostic": {
+            "isolates": "position_from_coordinate",
+            "distractors": [
+              {
+                "answer": "$A$",
+                "error_code": "1.1.4.direction",
+                "hint": "Координата 0 находится в начале отсчёта."
+              }
+            ]
+          },
           "requires_graph": true,
-          "graph_spec": {"type": "number_line", "x_range": [-6, 6], "points": [{"x": -3, "filled": true, "label": "A"}, {"x": 0, "filled": true, "label": "B"}, {"x": 4, "filled": true, "label": "C"}], "shading": []},
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -6,
+              6
+            ],
+            "points": [
+              {
+                "x": -3,
+                "filled": true,
+                "label": "A"
+              },
+              {
+                "x": 0,
+                "filled": true,
+                "label": "B"
+              },
+              {
+                "x": 4,
+                "filled": true,
+                "label": "C"
+              }
+            ],
+            "shading": []
+          },
           "notation": "latex",
           "status": "authored",
           "answer_type": "text"
@@ -1932,9 +2975,47 @@
           "statement": "На координатной прямой отмечены точки $K$, $L$, $M$ и $N$. Какая точка имеет координату $-4$?",
           "answer": "$L$",
           "solution": "От нуля отсчитываем четыре единичных отрезка влево: там находится точка $L$.",
-          "diagnostic": {"isolates": "position_from_coordinate", "distractors": [{"answer": "$M$", "error_code": "1.1.4.direction", "hint": "Отрицательные координаты находятся слева от нуля."}]},
+          "diagnostic": {
+            "isolates": "position_from_coordinate",
+            "distractors": [
+              {
+                "answer": "$M$",
+                "error_code": "1.1.4.direction",
+                "hint": "Отрицательные координаты находятся слева от нуля."
+              }
+            ]
+          },
           "requires_graph": true,
-          "graph_spec": {"type": "number_line", "x_range": [-8, 7], "points": [{"x": -7, "filled": true, "label": "K"}, {"x": -4, "filled": true, "label": "L"}, {"x": 2, "filled": true, "label": "M"}, {"x": 6, "filled": true, "label": "N"}], "shading": []},
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -8,
+              7
+            ],
+            "points": [
+              {
+                "x": -7,
+                "filled": true,
+                "label": "K"
+              },
+              {
+                "x": -4,
+                "filled": true,
+                "label": "L"
+              },
+              {
+                "x": 2,
+                "filled": true,
+                "label": "M"
+              },
+              {
+                "x": 6,
+                "filled": true,
+                "label": "N"
+              }
+            ],
+            "shading": []
+          },
           "notation": "latex",
           "status": "authored",
           "answer_type": "text"
@@ -1947,9 +3028,42 @@
           "statement": "На координатной прямой отмечены точки $A(-9)$, $B(-5)$ и $C(-2)$. Какая точка расположена правее остальных?",
           "answer": "$C$",
           "solution": "Из чисел $-9$, $-5$ и $-2$ наибольшее — $-2$, поэтому правее всех расположена точка $C$.",
-          "diagnostic": {"isolates": "rightmost_point", "distractors": [{"answer": "$A$", "error_code": "1.1.4.direction", "hint": "Правее находится точка с большей координатой."}]},
+          "diagnostic": {
+            "isolates": "rightmost_point",
+            "distractors": [
+              {
+                "answer": "$A$",
+                "error_code": "1.1.4.direction",
+                "hint": "Правее находится точка с большей координатой."
+              }
+            ]
+          },
           "requires_graph": true,
-          "graph_spec": {"type": "number_line", "x_range": [-11, 2], "points": [{"x": -9, "filled": true, "label": "A"}, {"x": -5, "filled": true, "label": "B"}, {"x": -2, "filled": true, "label": "C"}], "shading": []},
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -11,
+              2
+            ],
+            "points": [
+              {
+                "x": -9,
+                "filled": true,
+                "label": "A"
+              },
+              {
+                "x": -5,
+                "filled": true,
+                "label": "B"
+              },
+              {
+                "x": -2,
+                "filled": true,
+                "label": "C"
+              }
+            ],
+            "shading": []
+          },
           "notation": "latex",
           "status": "authored",
           "answer_type": "text"
@@ -1962,7 +3076,16 @@
           "statement": "Точки $P$, $Q$ и $R$ имеют координаты $-3^2$, $-\\lvert-7\\rvert$ и $-8$ соответственно. Какая точка расположена правее всех?",
           "answer": "$Q$",
           "solution": "$-3^2=-9$, $-\\lvert-7\\rvert=-7$. Наибольшая из координат $-9$, $-7$ и $-8$ равна $-7$, значит правее всех точка $Q$.",
-          "diagnostic": {"isolates": "rightmost_point", "distractors": [{"answer": "$P$", "error_code": "1.1.4.direction", "hint": "Сначала вычислите каждую координату, затем выберите наибольшую."}]},
+          "diagnostic": {
+            "isolates": "rightmost_point",
+            "distractors": [
+              {
+                "answer": "$P$",
+                "error_code": "1.1.4.direction",
+                "hint": "Сначала вычислите каждую координату, затем выберите наибольшую."
+              }
+            ]
+          },
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -1976,7 +3099,16 @@
           "statement": "Точки $A(-12)$ и $B(5)$ даны на координатной прямой. На сколько единиц расстояние от $A$ до начала отсчёта больше расстояния от $B$ до начала отсчёта?",
           "answer": "$7$",
           "solution": "$OA=|-12|=12$, $OB=|5|=5$, поэтому $OA-OB=12-5=7$.",
-          "diagnostic": {"isolates": "distance_to_zero", "distractors": [{"answer": "$17$", "error_code": "1.1.4.distance_sign", "hint": "Нужно сравнить расстояния каждой точки до нуля, а не расстояние между точками."}]},
+          "diagnostic": {
+            "isolates": "distance_to_zero",
+            "distractors": [
+              {
+                "answer": "$17$",
+                "error_code": "1.1.4.distance_sign",
+                "hint": "Нужно сравнить расстояния каждой точки до нуля, а не расстояние между точками."
+              }
+            ]
+          },
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -1990,7 +3122,16 @@
           "statement": "Точки $A(2m-3)$ и $B(-7)$ симметричны относительно начала отсчёта. Найдите $m$.",
           "answer": "$5$",
           "solution": "У симметричных точек противоположные координаты, поэтому $2m-3=7$. Отсюда $2m=10$ и $m=5$.",
-          "diagnostic": {"isolates": "symmetric_coordinate", "distractors": [{"answer": "$-2$", "error_code": "1.1.4.symmetric", "hint": "Координата, противоположная $-7$, равна $7$."}]},
+          "diagnostic": {
+            "isolates": "symmetric_coordinate",
+            "distractors": [
+              {
+                "answer": "$-2$",
+                "error_code": "1.1.4.symmetric",
+                "hint": "Координата, противоположная $-7$, равна $7$."
+              }
+            ]
+          },
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -2004,7 +3145,16 @@
           "statement": "Найдите расстояние между точками с координатами $-2$ и $3$.",
           "answer": "$5$",
           "solution": "$3-(-2)=5$.",
-          "diagnostic": {"isolates": "distance_between_coordinates", "distractors": [{"answer": "$1$", "error_code": "1.1.4.distance_sign", "hint": "При вычитании отрицательной координаты получается сложение."}]},
+          "diagnostic": {
+            "isolates": "distance_between_coordinates",
+            "distractors": [
+              {
+                "answer": "$1$",
+                "error_code": "1.1.4.distance_sign",
+                "hint": "При вычитании отрицательной координаты получается сложение."
+              }
+            ]
+          },
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -2018,9 +3168,37 @@
           "statement": "На координатной прямой отмечены точки $A(-7)$ и $B(-4)$. Найдите расстояние $AB$.",
           "answer": "$3$",
           "solution": "$AB=|-4-(-7)|=|3|=3$.",
-          "diagnostic": {"isolates": "distance_between_negative_coordinates", "distractors": [{"answer": "$11$", "error_code": "1.1.4.distance_sign", "hint": "Расстояние равно модулю разности координат, а не сумме модулей."}]},
+          "diagnostic": {
+            "isolates": "distance_between_negative_coordinates",
+            "distractors": [
+              {
+                "answer": "$11$",
+                "error_code": "1.1.4.distance_sign",
+                "hint": "Расстояние равно модулю разности координат, а не сумме модулей."
+              }
+            ]
+          },
           "requires_graph": true,
-          "graph_spec": {"type": "number_line", "x_range": [-10, 1], "points": [{"x": -7, "filled": true, "label": "A"}, {"x": -4, "filled": true, "label": "B"}], "shading": []},
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -10,
+              1
+            ],
+            "points": [
+              {
+                "x": -7,
+                "filled": true,
+                "label": "A"
+              },
+              {
+                "x": -4,
+                "filled": true,
+                "label": "B"
+              }
+            ],
+            "shading": []
+          },
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
@@ -2033,7 +3211,16 @@
           "statement": "Точки $A(-14)$, $B(-9)$ и $C(-2)$ расположены на координатной прямой. На сколько единиц расстояние $AC$ больше расстояния $AB$?",
           "answer": "$7$",
           "solution": "$AC=|-2-(-14)|=12$, $AB=|-9-(-14)|=5$, поэтому $AC-AB=7$.",
-          "diagnostic": {"isolates": "distance_between_negative_coordinates", "distractors": [{"answer": "$17$", "error_code": "1.1.4.distance_sign", "hint": "Сначала найдите каждое расстояние как модуль разности координат."}]},
+          "diagnostic": {
+            "isolates": "distance_between_negative_coordinates",
+            "distractors": [
+              {
+                "answer": "$17$",
+                "error_code": "1.1.4.distance_sign",
+                "hint": "Сначала найдите каждое расстояние как модуль разности координат."
+              }
+            ]
+          },
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -2047,7 +3234,16 @@
           "statement": "Точка $B$ расположена на $4$ единицы правее точки $A(-2)$. Найдите координату точки $B$.",
           "answer": "$2$",
           "solution": "$-2+4=2$.",
-          "diagnostic": {"isolates": "coordinate_shift_right", "distractors": [{"answer": "$-6$", "error_code": "1.1.4.direction", "hint": "При движении вправо координата увеличивается."}]},
+          "diagnostic": {
+            "isolates": "coordinate_shift_right",
+            "distractors": [
+              {
+                "answer": "$-6$",
+                "error_code": "1.1.4.direction",
+                "hint": "При движении вправо координата увеличивается."
+              }
+            ]
+          },
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -2150,14 +3346,8 @@
         }
       ],
       "prerequisites": [
-        "positive_number_recognition",
-        "negative_number_recognition",
-        "zero_sign",
-        "absolute_negative",
-        "compare_different_signs",
-        "absolute_positive",
-        "distance_between_coordinates",
-        "two_coordinates_from_distance"
+        "distance_to_zero",
+        "opposite_number"
       ],
       "examples": [
         {
@@ -2229,6 +3419,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number_set"
+        },
+        {
+          "id": "E-1.1.5-coverage-absolute_negative",
+          "skill_id": "absolute_negative",
+          "skill": "Определение модуля отрицательного числа",
+          "difficulty": 1,
+          "statement": "Найдите $|-24|$.",
+          "answer": "24",
+          "solution": "Модуль отрицательного числа равен противоположному числу: $|-24|=24$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.5-coverage-absolute_zero",
+          "skill_id": "absolute_zero",
+          "skill": "Модуль нуля",
+          "difficulty": 1,
+          "statement": "Найдите модуль числа 0.",
+          "answer": "0",
+          "solution": "Расстояние от нуля до самого себя равно нулю: $|0|=0$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.5-coverage-sum_absolute_values",
+          "skill_id": "sum_absolute_values",
+          "skill": "Сумма модулей",
+          "difficulty": 1,
+          "statement": "Вычислите $|-7|+|12|$.",
+          "answer": "19",
+          "solution": "$|-7|+|12|=7+12=19$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.5-coverage-difference_absolute_values",
+          "skill_id": "difference_absolute_values",
+          "skill": "Разность модулей",
+          "difficulty": 1,
+          "statement": "Вычислите $|-13|-|-5|$.",
+          "answer": "8",
+          "solution": "$|-13|-|-5|=13-5=8$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -2501,84 +3747,234 @@
           "answer_type": "number"
         },
         {
-          "id": "A-1.1.5-X07", "difficulty": 2,
-          "skill_id": "absolute_positive", "skill": "Определение модуля положительного числа",
+          "id": "A-1.1.5-X07",
+          "difficulty": 2,
+          "skill_id": "absolute_positive",
+          "skill": "Определение модуля положительного числа",
           "statement": "Вычислите $|2^3-3|$.",
-          "answer": "$5$", "solution": "$2^3-3=8-3=5$, поэтому $|5|=5$.",
-          "diagnostic": {"isolates": "absolute_positive", "distractors": [{"answer": "$-5$", "error_code": "1.1.5.sign", "hint": "Модуль положительного числа равен самому числу."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$5$",
+          "solution": "$2^3-3=8-3=5$, поэтому $|5|=5$.",
+          "diagnostic": {
+            "isolates": "absolute_positive",
+            "distractors": [
+              {
+                "answer": "$-5$",
+                "error_code": "1.1.5.sign",
+                "hint": "Модуль положительного числа равен самому числу."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.5-X08", "difficulty": 3,
-          "skill_id": "absolute_positive", "skill": "Определение модуля положительного числа",
+          "id": "A-1.1.5-X08",
+          "difficulty": 3,
+          "skill_id": "absolute_positive",
+          "skill": "Определение модуля положительного числа",
           "statement": "Вычислите $|(-2)^4-7|$.",
-          "answer": "$9$", "solution": "$(-2)^4-7=16-7=9$, следовательно, $|9|=9$.",
-          "diagnostic": {"isolates": "absolute_positive", "distractors": [{"answer": "$-9$", "error_code": "1.1.5.sign", "hint": "Значение модуля не может быть отрицательным."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$9$",
+          "solution": "$(-2)^4-7=16-7=9$, следовательно, $|9|=9$.",
+          "diagnostic": {
+            "isolates": "absolute_positive",
+            "distractors": [
+              {
+                "answer": "$-9$",
+                "error_code": "1.1.5.sign",
+                "hint": "Значение модуля не может быть отрицательным."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.5-X09", "difficulty": 3,
-          "skill_id": "absolute_negative", "skill": "Определение модуля отрицательного числа",
+          "id": "A-1.1.5-X09",
+          "difficulty": 3,
+          "skill_id": "absolute_negative",
+          "skill": "Определение модуля отрицательного числа",
           "statement": "Вычислите $|3-2^4|$.",
-          "answer": "$13$", "solution": "$3-2^4=3-16=-13$, поэтому $|-13|=13$.",
-          "diagnostic": {"isolates": "absolute_negative", "distractors": [{"answer": "$-13$", "error_code": "1.1.5.sign", "hint": "Модуль отрицательного числа положителен."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$13$",
+          "solution": "$3-2^4=3-16=-13$, поэтому $|-13|=13$.",
+          "diagnostic": {
+            "isolates": "absolute_negative",
+            "distractors": [
+              {
+                "answer": "$-13$",
+                "error_code": "1.1.5.sign",
+                "hint": "Модуль отрицательного числа положителен."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.5-X10", "difficulty": 3,
-          "skill_id": "absolute_zero", "skill": "Модуль нуля",
+          "id": "A-1.1.5-X10",
+          "difficulty": 3,
+          "skill_id": "absolute_zero",
+          "skill": "Модуль нуля",
           "statement": "Вычислите $|2^3-8|$.",
-          "answer": "$0$", "solution": "$2^3-8=8-8=0$, а $|0|=0$.",
-          "diagnostic": {"isolates": "absolute_zero", "distractors": [{"answer": "$8$", "error_code": "1.1.5.zero", "hint": "Сначала вычислите выражение внутри знака модуля."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$0$",
+          "solution": "$2^3-8=8-8=0$, а $|0|=0$.",
+          "diagnostic": {
+            "isolates": "absolute_zero",
+            "distractors": [
+              {
+                "answer": "$8$",
+                "error_code": "1.1.5.zero",
+                "hint": "Сначала вычислите выражение внутри знака модуля."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.5-X11", "difficulty": 3,
-          "skill_id": "compare_number_absolute", "skill": "Сравнение числа и его модуля",
+          "id": "A-1.1.5-X11",
+          "difficulty": 3,
+          "skill_id": "compare_number_absolute",
+          "skill": "Сравнение числа и его модуля",
           "statement": "Сравните $-3^2$ и $|-3^2|$. В ответ запишите знак $<$, $>$ или $=$.",
-          "answer": "$<$", "solution": "$-3^2=-9$, а $|-3^2|=|-9|=9$. Поэтому $-9<9$.",
-          "diagnostic": {"isolates": "compare_number_absolute", "distractors": [{"answer": "$=$", "error_code": "1.1.5.compare", "hint": "Число и его модуль равны только для неотрицательного числа."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "answer": "$<$",
+          "solution": "$-3^2=-9$, а $|-3^2|=|-9|=9$. Поэтому $-9<9$.",
+          "diagnostic": {
+            "isolates": "compare_number_absolute",
+            "distractors": [
+              {
+                "answer": "$=$",
+                "error_code": "1.1.5.compare",
+                "hint": "Число и его модуль равны только для неотрицательного числа."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         },
         {
-          "id": "A-1.1.5-X12", "difficulty": 3,
-          "skill_id": "negative_absolute", "skill": "Противоположное значение модуля",
+          "id": "A-1.1.5-X12",
+          "difficulty": 3,
+          "skill_id": "negative_absolute",
+          "skill": "Противоположное значение модуля",
           "statement": "Вычислите $-|4-11|+3$.",
-          "answer": "$-4$", "solution": "$|4-11|=|-7|=7$, поэтому $-7+3=-4$.",
-          "diagnostic": {"isolates": "negative_absolute", "distractors": [{"answer": "$10$", "error_code": "1.1.5.outer_minus", "hint": "Минус находится перед модулем: сначала получите $-7$."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$-4$",
+          "solution": "$|4-11|=|-7|=7$, поэтому $-7+3=-4$.",
+          "diagnostic": {
+            "isolates": "negative_absolute",
+            "distractors": [
+              {
+                "answer": "$10$",
+                "error_code": "1.1.5.outer_minus",
+                "hint": "Минус находится перед модулем: сначала получите $-7$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.5-X13", "difficulty": 1,
-          "skill_id": "sum_absolute_values", "skill": "Сумма модулей",
+          "id": "A-1.1.5-X13",
+          "difficulty": 1,
+          "skill_id": "sum_absolute_values",
+          "skill": "Сумма модулей",
           "statement": "Вычислите $|-4|+|2|$.",
-          "answer": "$6$", "solution": "$|-4|+|2|=4+2=6$.",
-          "diagnostic": {"isolates": "sum_absolute_values", "distractors": [{"answer": "$-2$", "error_code": "1.1.5.sign", "hint": "Каждый модуль имеет неотрицательное значение."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$6$",
+          "solution": "$|-4|+|2|=4+2=6$.",
+          "diagnostic": {
+            "isolates": "sum_absolute_values",
+            "distractors": [
+              {
+                "answer": "$-2$",
+                "error_code": "1.1.5.sign",
+                "hint": "Каждый модуль имеет неотрицательное значение."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.5-X14", "difficulty": 1,
-          "skill_id": "difference_absolute_values", "skill": "Разность модулей",
+          "id": "A-1.1.5-X14",
+          "difficulty": 1,
+          "skill_id": "difference_absolute_values",
+          "skill": "Разность модулей",
           "statement": "Вычислите $|-9|-|-4|$.",
-          "answer": "$5$", "solution": "$|-9|-|-4|=9-4=5$.",
-          "diagnostic": {"isolates": "difference_absolute_values", "distractors": [{"answer": "$13$", "error_code": "1.1.5.operation", "hint": "Между модулями стоит знак вычитания."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$5$",
+          "solution": "$|-9|-|-4|=9-4=5$.",
+          "diagnostic": {
+            "isolates": "difference_absolute_values",
+            "distractors": [
+              {
+                "answer": "$13$",
+                "error_code": "1.1.5.operation",
+                "hint": "Между модулями стоит знак вычитания."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.5-X15", "difficulty": 3,
-          "skill_id": "difference_absolute_values", "skill": "Разность модулей",
+          "id": "A-1.1.5-X15",
+          "difficulty": 3,
+          "skill_id": "difference_absolute_values",
+          "skill": "Разность модулей",
           "statement": "Вычислите $|2-11|-|-3^2|$.",
-          "answer": "$0$", "solution": "$|2-11|=|-9|=9$; $-3^2=-9$, поэтому $|-3^2|=9$. Разность равна $9-9=0$.",
-          "diagnostic": {"isolates": "difference_absolute_values", "distractors": [{"answer": "$18$", "error_code": "1.1.5.operation", "hint": "После вычисления модулей значения нужно вычесть."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$0$",
+          "solution": "$|2-11|=|-9|=9$; $-3^2=-9$, поэтому $|-3^2|=9$. Разность равна $9-9=0$.",
+          "diagnostic": {
+            "isolates": "difference_absolute_values",
+            "distractors": [
+              {
+                "answer": "$18$",
+                "error_code": "1.1.5.operation",
+                "hint": "После вычисления модулей значения нужно вычесть."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         },
         {
-          "id": "A-1.1.5-X16", "difficulty": 1,
-          "skill_id": "absolute_of_expression", "skill": "Модуль результата вычисления",
+          "id": "A-1.1.5-X16",
+          "difficulty": 1,
+          "skill_id": "absolute_of_expression",
+          "skill": "Модуль результата вычисления",
           "statement": "Вычислите $|-5+2|$.",
-          "answer": "$3$", "solution": "$-5+2=-3$, поэтому $|-3|=3$.",
-          "diagnostic": {"isolates": "absolute_of_expression", "distractors": [{"answer": "$-3$", "error_code": "1.1.5.sign", "hint": "После вычисления выражения найдите его модуль."}]},
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "answer": "$3$",
+          "solution": "$-5+2=-3$, поэтому $|-3|=3$.",
+          "diagnostic": {
+            "isolates": "absolute_of_expression",
+            "distractors": [
+              {
+                "answer": "$-3$",
+                "error_code": "1.1.5.sign",
+                "hint": "После вычисления выражения найдите его модуль."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "common_errors_generic": false,
@@ -2677,14 +4073,9 @@
         }
       ],
       "prerequisites": [
-        "negative_number_recognition",
         "absolute_negative",
         "opposite_number",
-        "integer_add_different_signs",
-        "subtract_negative",
-        "integer_multiply_different_signs",
-        "integer_divide_same_sign",
-        "integer_parentheses"
+        "compare_different_signs"
       ],
       "examples": [
         {
@@ -2756,6 +4147,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.6-coverage-integer_add_negative",
+          "skill_id": "integer_add_negative",
+          "skill": "Сложение двух отрицательных чисел",
+          "difficulty": 1,
+          "statement": "Вычислите $-13+(-8)$.",
+          "answer": "-21",
+          "solution": "Складываем модули и сохраняем минус: $-(13+8)=-21$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.6-coverage-subtract_negative",
+          "skill_id": "subtract_negative",
+          "skill": "Вычитание отрицательного числа",
+          "difficulty": 1,
+          "statement": "Вычислите $9-(-14)$.",
+          "answer": "23",
+          "solution": "Вычитание отрицательного числа заменяем сложением: $9+14=23$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.6-coverage-integer_multiply_different_signs",
+          "skill_id": "integer_multiply_different_signs",
+          "skill": "Умножение чисел разных знаков",
+          "difficulty": 1,
+          "statement": "Вычислите $(-9)\\cdot7$.",
+          "answer": "-63",
+          "solution": "Произведение чисел разных знаков отрицательно: $(-9)\\cdot7=-63$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.6-coverage-multiple_negative_factors",
+          "skill_id": "multiple_negative_factors",
+          "skill": "Умножение нескольких отрицательных множителей",
+          "difficulty": 1,
+          "statement": "Вычислите $(-2)\\cdot(-3)\\cdot(-7)$.",
+          "answer": "-42",
+          "solution": "Первые два множителя дают $6$, затем $6\\cdot(-7)=-42$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -3078,14 +4525,8 @@
         }
       ],
       "prerequisites": [
-        "natural_number_recognition",
         "integer_recognition",
-        "zero_sign",
-        "odd_number_recognition",
-        "even_number_recognition",
-        "parity_sum_even_odd",
-        "parity_sum_odd_odd",
-        "consecutive_numbers_sum_parity"
+        "integer_divide_same_sign"
       ],
       "examples": [
         {
@@ -3157,6 +4598,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "text"
+        },
+        {
+          "id": "E-1.1.7-coverage-odd_number_recognition",
+          "skill_id": "odd_number_recognition",
+          "skill": "Распознавание нечётных чисел",
+          "difficulty": 1,
+          "statement": "Является ли число 37 нечётным? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "$37=2\\cdot18+1$, поэтому число нечётное.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.7-coverage-negative_even_number",
+          "skill_id": "negative_even_number",
+          "skill": "Чётность отрицательного числа",
+          "difficulty": 1,
+          "statement": "Является ли число $-26$ чётным? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "$-26=2\\cdot(-13)$, поэтому число чётное.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.7-coverage-zero_even",
+          "skill_id": "zero_even",
+          "skill": "Чётность нуля",
+          "difficulty": 1,
+          "statement": "Является ли ноль нечётным числом? Ответьте «да» или «нет».",
+          "answer": "нет",
+          "solution": "$0=2\\cdot0$, поэтому ноль чётный.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.7-coverage-parity_difference_odd_odd",
+          "skill_id": "parity_difference_odd_odd",
+          "skill": "Чётность разности",
+          "difficulty": 1,
+          "statement": "Будет ли разность двух нечётных целых чисел чётной? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "$(2a+1)-(2b+1)=2(a-b)$, поэтому разность чётная.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -3465,13 +4962,8 @@
       ],
       "prerequisites": [
         "natural_number_recognition",
-        "integer_division",
-        "integer_multiplication",
-        "divisor_recognition",
-        "multiple_recognition",
-        "select_multiples",
-        "divisor_check",
-        "multiple_check"
+        "integer_multiply_different_signs",
+        "integer_divide_same_sign"
       ],
       "examples": [
         {
@@ -3543,6 +5035,48 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.8-coverage-multiple_recognition",
+          "skill_id": "multiple_recognition",
+          "skill": "Распознавание кратного",
+          "difficulty": 1,
+          "statement": "Является ли 56 кратным 8? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "$56=8\\cdot7$, поэтому 56 кратно 8.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.8-coverage-multiple_check",
+          "skill_id": "multiple_check",
+          "skill": "Проверка кратности",
+          "difficulty": 1,
+          "statement": "Верно ли, что 65 кратно 6? Ответьте «да» или «нет».",
+          "answer": "нет",
+          "solution": "$65=6\\cdot10+5$, остаток не равен нулю.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.8-coverage-largest_multiple_below",
+          "skill_id": "largest_multiple_below",
+          "skill": "Наибольшее кратное в диапазоне",
+          "difficulty": 1,
+          "statement": "Найдите наибольшее натуральное число, кратное 9 и меньшее 70.",
+          "answer": "63",
+          "solution": "$9\\cdot7=63<70$, а $9\\cdot8=72>70$. Ответ: $63$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -3865,14 +5399,9 @@
         }
       ],
       "prerequisites": [
+        "divisor_check",
         "even_number_recognition",
-        "divisor_recognition",
-        "integer_addition",
-        "divisibility_by_3",
-        "divisibility_by_2",
-        "divisibility_by_5",
-        "divisibility_by_9",
-        "divisibility_by_6"
+        "place_value"
       ],
       "examples": [
         {
@@ -3944,6 +5473,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.9-coverage-divisibility_by_5",
+          "skill_id": "divisibility_by_5",
+          "skill": "Признак делимости на 5",
+          "difficulty": 1,
+          "statement": "Делится ли число 2345 на 5 без остатка? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "Последняя цифра равна 5, поэтому число делится на 5.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.9-coverage-divisibility_by_4",
+          "skill_id": "divisibility_by_4",
+          "skill": "Признак делимости на 4",
+          "difficulty": 1,
+          "statement": "Делится ли число 1916 на 4 без остатка? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "Последние две цифры образуют $16=4\\cdot4$, поэтому число делится на 4.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.9-coverage-divisibility_by_8",
+          "skill_id": "divisibility_by_8",
+          "skill": "Признак делимости на 8",
+          "difficulty": 1,
+          "statement": "Делится ли число 3128 на 8 без остатка? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "Последние три цифры образуют $128=8\\cdot16$, поэтому число делится на 8.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.9-coverage-divisibility_by_6",
+          "skill_id": "divisibility_by_6",
+          "skill": "Признак делимости на 6",
+          "difficulty": 1,
+          "statement": "Делится ли число 438 на 6 без остатка? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "Число чётное, сумма цифр $4+3+8=15$ делится на 3. Значит, число делится на 6.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -4252,13 +5837,9 @@
       ],
       "prerequisites": [
         "divisor_recognition",
-        "one_not_prime",
-        "smallest_prime",
-        "even_number_recognition",
-        "prime_recognition",
+        "divisibility_by_2",
         "divisibility_by_3",
-        "divisibility_by_5",
-        "composite_recognition"
+        "divisibility_by_5"
       ],
       "examples": [
         {
@@ -4330,6 +5911,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.10-coverage-prime_recognition",
+          "skill_id": "prime_recognition",
+          "skill": "Распознавание простого числа",
+          "difficulty": 1,
+          "statement": "Является ли число 31 простым? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "Достаточно проверить простые делители не больше $\\sqrt{31}<6$: 2, 3, 5. На них число не делится, значит, оно простое.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.10-coverage-one_not_prime",
+          "skill_id": "one_not_prime",
+          "skill": "Число 1",
+          "difficulty": 1,
+          "statement": "Является ли число 1 простым? Ответьте «да» или «нет».",
+          "answer": "нет",
+          "solution": "У числа 1 только один натуральный делитель. У простого числа их ровно два.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.10-coverage-smallest_prime",
+          "skill_id": "smallest_prime",
+          "skill": "Число 2",
+          "difficulty": 1,
+          "statement": "Назовите наименьшее простое число.",
+          "answer": "2",
+          "solution": "Число 1 не является простым. У числа 2 ровно два натуральных делителя: 1 и 2.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.10-coverage-select_composites",
+          "skill_id": "select_composites",
+          "skill": "Выбор составных чисел",
+          "difficulty": 1,
+          "statement": "Выпишите составные числа из списка $1, 13, 21, 29, 35$ в порядке возрастания.",
+          "answer": "$21;35$",
+          "solution": "$21=3\\cdot7$ и $35=5\\cdot7$ — составные. Числа 13 и 29 простые, 1 не является ни простым, ни составным.",
+          "answer_type": "number_set",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -4625,13 +6262,10 @@
       ],
       "prerequisites": [
         "prime_recognition",
-        "composite_factor_pair",
+        "divisor_check",
         "divisibility_by_2",
         "divisibility_by_3",
-        "divisibility_by_5",
-        "integer_multiplication",
-        "prime_factorization_basic",
-        "prime_factor_exponent"
+        "divisibility_by_5"
       ],
       "examples": [
         {
@@ -4703,6 +6337,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.11-coverage-prime_factorization_even",
+          "skill_id": "prime_factorization_even",
+          "skill": "Разложение чётного числа",
+          "difficulty": 1,
+          "statement": "Разложите число 40 на простые множители.",
+          "answer": "$2^3\\cdot5$",
+          "solution": "$40=2\\cdot20=2\\cdot2\\cdot10=2^3\\cdot5$.",
+          "answer_type": "expression",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.11-coverage-prime_factorization_multiple_3",
+          "skill_id": "prime_factorization_multiple_3",
+          "skill": "Разложение числа, кратного 3",
+          "difficulty": 1,
+          "statement": "Разложите число 81 на простые множители.",
+          "answer": "$3^4$",
+          "solution": "$81=3\\cdot27=3\\cdot3\\cdot9=3^4$.",
+          "answer_type": "expression",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.11-coverage-prime_factorization_power",
+          "skill_id": "prime_factorization_power",
+          "skill": "Разложение степени простого числа",
+          "difficulty": 1,
+          "statement": "Разложите число 125 на простые множители и запишите результат в виде степени.",
+          "answer": "$5^3$",
+          "solution": "$125=5\\cdot25=5\\cdot5\\cdot5=5^3$.",
+          "answer_type": "expression",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.11-coverage-prime_factorization_three_digit",
+          "skill_id": "prime_factorization_three_digit",
+          "skill": "Разложение трёхзначного числа",
+          "difficulty": 1,
+          "statement": "Разложите число 126 на простые множители.",
+          "answer": "$2\\cdot3^2\\cdot7$",
+          "solution": "$126=2\\cdot63=2\\cdot3\\cdot21=2\\cdot3^2\\cdot7$.",
+          "answer_type": "expression",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -5020,14 +6710,8 @@
         }
       ],
       "prerequisites": [
-        "select_divisors",
-        "divisor_multiple_relation",
-        "prime_factorization_basic",
-        "gcd_basic",
-        "prime_factorization_three_digit",
-        "gcd_prime_factorization",
-        "gcd_grouping",
-        "gcd_coprime"
+        "divisor_recognition",
+        "prime_factorization_basic"
       ],
       "examples": [
         {
@@ -5099,6 +6783,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.12-coverage-gcd_one_divides_other",
+          "skill_id": "gcd_one_divides_other",
+          "skill": "НОД, когда одно число делит другое",
+          "difficulty": 1,
+          "statement": "Найдите НОД чисел 14 и 70.",
+          "answer": "14",
+          "solution": "Число 70 делится на 14, поэтому наибольший общий делитель равен меньшему числу: 14.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.12-coverage-gcd_even_numbers",
+          "skill_id": "gcd_even_numbers",
+          "skill": "НОД двух чётных чисел",
+          "difficulty": 1,
+          "statement": "Найдите НОД чисел 28 и 42.",
+          "answer": "14",
+          "solution": "$28=2^2\\cdot7$, $42=2\\cdot3\\cdot7$. Общие множители дают $2\\cdot7=14$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.12-coverage-gcd_three_numbers",
+          "skill_id": "gcd_three_numbers",
+          "skill": "НОД трёх чисел",
+          "difficulty": 1,
+          "statement": "Найдите НОД чисел 18, 30 и 42.",
+          "answer": "6",
+          "solution": "НОД чисел 18 и 30 равен 6. Число 42 делится на 6, поэтому общий НОД равен 6.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.12-coverage-gcd_candidate_check",
+          "skill_id": "gcd_candidate_check",
+          "skill": "Проверка кандидата на НОД",
+          "difficulty": 1,
+          "statement": "Может ли число 9 быть НОД чисел 27 и 45? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "$27=3^3$, $45=3^2\\cdot5$, поэтому НОД равен $3^2=9$.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -5398,14 +7138,8 @@
         }
       ],
       "prerequisites": [
-        "select_multiples",
-        "gcd_coprime",
         "multiple_recognition",
-        "divisor_multiple_relation",
-        "prime_factorization_basic",
-        "lcm_basic",
-        "lcm_prime_factorization",
-        "lcm_periodic_events"
+        "prime_factorization_basic"
       ],
       "examples": [
         {
@@ -5477,6 +7211,62 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.13-coverage-lcm_coprime",
+          "skill_id": "lcm_coprime",
+          "skill": "НОК взаимно простых чисел",
+          "difficulty": 1,
+          "statement": "Найдите НОК чисел 8 и 9.",
+          "answer": "72",
+          "solution": "Числа 8 и 9 взаимно простые, поэтому НОК равен их произведению: $8\\cdot9=72$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.13-coverage-lcm_one_multiple_other",
+          "skill_id": "lcm_one_multiple_other",
+          "skill": "НОК, когда одно число кратно другому",
+          "difficulty": 1,
+          "statement": "Найдите НОК чисел 12 и 48.",
+          "answer": "48",
+          "solution": "Число 48 кратно 12, поэтому наименьшее общее кратное равно 48.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.13-coverage-lcm_even_numbers",
+          "skill_id": "lcm_even_numbers",
+          "skill": "НОК двух чётных чисел",
+          "difficulty": 1,
+          "statement": "Найдите НОК чисел 10 и 14.",
+          "answer": "70",
+          "solution": "$10=2\\cdot5$, $14=2\\cdot7$, поэтому НОК равен $2\\cdot5\\cdot7=70$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.13-coverage-lcm_candidate",
+          "skill_id": "lcm_candidate",
+          "skill": "Выбор НОК из вариантов",
+          "difficulty": 1,
+          "statement": "Выберите НОК чисел 6 и 15 из вариантов: 15, 30, 60.",
+          "answer": "30",
+          "solution": "Общие кратные начинаются с 30: $30=6\\cdot5=15\\cdot2$. Число 15 не кратно 6, а 60 больше 30.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [
@@ -5827,14 +7617,9 @@
         }
       ],
       "prerequisites": [
-        "integer_division",
-        "divisibility_rules",
-        "division_algorithm",
-        "divisibility_by_9",
-        "large_number_remainder",
-        "divisibility_by_5",
-        "divisibility_by_3",
-        "powers_basic"
+        "divisor_check",
+        "multiple_check",
+        "integer_divide_same_sign"
       ],
       "examples": [
         {
@@ -5906,6 +7691,90 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.1.14-coverage-division_algorithm",
+          "skill_id": "division_algorithm",
+          "skill": "Запись деления с остатком",
+          "difficulty": 1,
+          "statement": "Запишите деление 53 на 8 с остатком в виде равенства.",
+          "answer": "$53=8\\cdot6+5$",
+          "solution": "$8\\cdot6=48$, $53-48=5$, причём $0\\le5<8$.",
+          "answer_type": "expression",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.14-coverage-zero_remainder",
+          "skill_id": "zero_remainder",
+          "skill": "Остаток равен нулю",
+          "difficulty": 1,
+          "statement": "Найдите остаток при делении 84 на 7.",
+          "answer": "0",
+          "solution": "$84=7\\cdot12$, поэтому остаток равен нулю.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.14-coverage-remainder_range",
+          "skill_id": "remainder_range",
+          "skill": "Допустимые значения остатка",
+          "difficulty": 1,
+          "statement": "Какой наибольший остаток возможен при делении натурального числа на 11?",
+          "answer": "10",
+          "solution": "Остаток неотрицателен и меньше делителя: $0\\le r<11$. Максимум равен 10.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.14-coverage-recover_quotient",
+          "skill_id": "recover_quotient",
+          "skill": "Восстановление частного",
+          "difficulty": 1,
+          "statement": "При делении числа 74 на 9 получен остаток 2. Найдите частное.",
+          "answer": "8",
+          "solution": "Из $74=9q+2$ получаем $q=(74-2)/9=8$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.14-coverage-recover_divisor",
+          "skill_id": "recover_divisor",
+          "skill": "Восстановление делителя",
+          "difficulty": 1,
+          "statement": "При делении числа 59 получены частное 7 и остаток 3. Найдите делитель.",
+          "answer": "8",
+          "solution": "Из $59=7d+3$ следует $d=(59-3)/7=8$. Проверка: $3<8$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
+        },
+        {
+          "id": "E-1.1.14-coverage-valid_division_algorithm",
+          "skill_id": "valid_division_algorithm",
+          "skill": "Проверка корректности деления",
+          "difficulty": 1,
+          "statement": "Корректно ли записано деление с остатком: $47=6\\cdot7+5$? Ответьте «да» или «нет».",
+          "answer": "да",
+          "solution": "Равенство верно: $42+5=47$. Остаток удовлетворяет условию $0\\le5<6$.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте определение и каждый шаг решения."
         }
       ],
       "assessment_pool": [

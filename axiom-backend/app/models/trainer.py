@@ -38,7 +38,7 @@ class TrainerTask(Base):
     source: Mapped[str] = mapped_column(String(16), default="bank", server_default="bank")
     # Задания из базы знаний Валентины (app/content/kb_tasks.json, source="kb"): стабильный id из KB
     # для идемпотентного импорта, подтема/навык каталога, версия контента, подсказки по типовым ошибкам.
-    external_id: Mapped[str | None] = mapped_column(String(32), unique=True, nullable=True)
+    external_id: Mapped[str | None] = mapped_column(String(128), unique=True, nullable=True)   # у банка навыков бывает до 60 символов
     subtopic_id: Mapped[str | None] = mapped_column(String(16), nullable=True, index=True)
     skill_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     kb_version: Mapped[str | None] = mapped_column(String(16), nullable=True)

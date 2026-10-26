@@ -1,0 +1,71 @@
+{
+  "progression": {
+    "independent_successes": 2,
+    "failures_before_prerequisite_probe": 2,
+    "max_remedial_depth": 8,
+    "spaced_retry_distinct_tasks": 3
+  },
+  "difficulty_levels": [
+    {
+      "level": 1,
+      "title": "1",
+      "description": "Прямое действие с явно данными количествами."
+    },
+    {
+      "level": 2,
+      "title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий."
+    },
+    {
+      "level": 3,
+      "title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты."
+    }
+  ],
+  "version": "probability-practice-v3",
+  "number": 10,
+  "practice_revision": "probability-path-v3",
+  "learning_path": [
+    "9.3.1.s2",
+    "9.3.1.s1",
+    "9.3.1.s3",
+    "9.3.1.s4",
+    "9.3.2.s1",
+    "9.3.1.s5",
+    "9.3.1.s6",
+    "9.3.1.s7",
+    "9.3.1.s8",
+    "9.3.1.s9"
+  ],
+  "prerequisites": {
+    "9.3.1.s3": [
+      "9.3.1.s2",
+      "9.3.1.s1"
+    ],
+    "9.3.1.s4": [
+      "9.3.1.s3"
+    ],
+    "9.3.2.s1": [
+      "9.3.1.s3"
+    ],
+    "9.3.1.s5": [
+      "9.3.1.s3"
+    ],
+    "9.3.1.s6": [
+      "9.3.1.s3",
+      "9.3.1.s4"
+    ],
+    "9.3.1.s7": [
+      "9.3.1.s3",
+      "9.3.1.s4"
+    ],
+    "9.3.1.s8": [
+      "9.3.1.s7",
+      "9.3.1.s3"
+    ],
+    "9.3.1.s9": [
+      "9.3.1.s6",
+      "9.3.1.s7"
+    ]
+  }
+}

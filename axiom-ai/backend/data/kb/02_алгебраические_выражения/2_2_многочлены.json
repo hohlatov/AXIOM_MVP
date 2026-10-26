@@ -294,7 +294,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.2.1.s1"
+          }
         },
         {
           "id": "A-2.2.1-07",
@@ -307,7 +310,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.2.1.s1"
+          }
         },
         {
           "id": "A-2.2.1-08",
@@ -320,7 +326,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.2.1.s2"
+          }
         },
         {
           "id": "A-2.2.1-09",
@@ -333,7 +342,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.2.1.s3"
+          }
         },
         {
           "id": "A-2.2.1-10",
@@ -346,7 +358,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.2.1.s3"
+          }
         },
         {
           "id": "A-2.2.1-11",
@@ -359,7 +374,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.2.1.s4"
+          }
         },
         {
           "id": "A-2.2.1-12",
@@ -372,7 +390,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.2.1.s4"
+          }
         }
       ],
       "common_errors_generic": false,
@@ -647,7 +668,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.2.2.s1"
+          }
         },
         {
           "id": "A-2.2.2-07",
@@ -660,7 +684,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.2.2.s1"
+          }
         },
         {
           "id": "A-2.2.2-08",
@@ -673,7 +700,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.2.2.s2"
+          }
         },
         {
           "id": "A-2.2.2-09",
@@ -686,7 +716,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.2.2.s2"
+          }
         },
         {
           "id": "A-2.2.2-10",
@@ -699,7 +732,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.2.2.s3"
+          }
         },
         {
           "id": "A-2.2.2-11",
@@ -712,7 +748,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.2.2.s3"
+          }
         },
         {
           "id": "A-2.2.2-12",
@@ -725,7 +764,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.2.2.s4"
+          }
         }
       ],
       "common_errors_generic": false,
@@ -990,39 +1032,165 @@
           "answer_type": "number"
         },
         {
-          "id": "A-2.2.3-06", "difficulty": 2, "skill_id": "2.2.3.s1", "skill": "умножать одночлен на многочлен",
-          "statement": "Выполните умножение: $4x^2(3x - 2)$.", "answer": "$12x^3 - 8x^2$", "solution": "$4x^2 \\cdot 3x - 4x^2 \\cdot 2 = 12x^3 - 8x^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.3.s1", "distractors": [{"answer": "$12x^3 - 8x$", "error_code": "2.2.3.distributive", "hint": "При умножении второго члена сохраняется множитель $x^2$."}]}, "answer_type": "expression"
+          "id": "A-2.2.3-06",
+          "difficulty": 2,
+          "skill_id": "2.2.3.s1",
+          "skill": "умножать одночлен на многочлен",
+          "statement": "Выполните умножение: $4x^2(3x - 2)$.",
+          "answer": "$12x^3 - 8x^2$",
+          "solution": "$4x^2 \\cdot 3x - 4x^2 \\cdot 2 = 12x^3 - 8x^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.3.s1",
+            "distractors": [
+              {
+                "answer": "$12x^3 - 8x$",
+                "error_code": "2.2.3.distributive",
+                "hint": "При умножении второго члена сохраняется множитель $x^2$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.3-07", "difficulty": 3, "skill_id": "2.2.3.s1", "skill": "умножать одночлен на многочлен",
-          "statement": "Выполните умножение: $-3a^2b(2a - b + 4b^2)$.", "answer": "$-6a^3b + 3a^2b^2 - 12a^2b^3$", "solution": "Умножаем $-3a^2b$ на каждый член многочлена.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.3.s1", "distractors": [{"answer": "$-6a^3b - 3a^2b^2 - 12a^2b^3$", "error_code": "2.2.3.sign", "hint": "Произведение двух отрицательных множителей положительно."}]}, "answer_type": "expression"
+          "id": "A-2.2.3-07",
+          "difficulty": 3,
+          "skill_id": "2.2.3.s1",
+          "skill": "умножать одночлен на многочлен",
+          "statement": "Выполните умножение: $-3a^2b(2a - b + 4b^2)$.",
+          "answer": "$-6a^3b + 3a^2b^2 - 12a^2b^3$",
+          "solution": "Умножаем $-3a^2b$ на каждый член многочлена.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.3.s1",
+            "distractors": [
+              {
+                "answer": "$-6a^3b - 3a^2b^2 - 12a^2b^3$",
+                "error_code": "2.2.3.sign",
+                "hint": "Произведение двух отрицательных множителей положительно."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.3-08", "difficulty": 1, "skill_id": "2.2.3.s2", "skill": "умножать многочлены",
-          "statement": "Выполните умножение: $(x + 2)(x + 1)$.", "answer": "$x^2 + 3x + 2$", "solution": "$x^2 + x + 2x + 2 = x^2 + 3x + 2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.3.s2", "distractors": [{"answer": "$x^2 + 2$", "error_code": "2.2.3.inner", "hint": "Учтите два средних произведения: $x$ и $2x$."}]}, "answer_type": "expression"
+          "id": "A-2.2.3-08",
+          "difficulty": 1,
+          "skill_id": "2.2.3.s2",
+          "skill": "умножать многочлены",
+          "statement": "Выполните умножение: $(x + 2)(x + 1)$.",
+          "answer": "$x^2 + 3x + 2$",
+          "solution": "$x^2 + x + 2x + 2 = x^2 + 3x + 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.3.s2",
+            "distractors": [
+              {
+                "answer": "$x^2 + 2$",
+                "error_code": "2.2.3.inner",
+                "hint": "Учтите два средних произведения: $x$ и $2x$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.3-09", "difficulty": 3, "skill_id": "2.2.3.s2", "skill": "умножать многочлены",
-          "statement": "Выполните умножение: $(2x - 3y)(x + 4y)$.", "answer": "$2x^2 + 5xy - 12y^2$", "solution": "$2x^2 + 8xy - 3xy - 12y^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.3.s2", "distractors": [{"answer": "$2x^2 + 11xy - 12y^2$", "error_code": "2.2.3.sign", "hint": "$(-3y) \\cdot x = -3xy$."}]}, "answer_type": "expression"
+          "id": "A-2.2.3-09",
+          "difficulty": 3,
+          "skill_id": "2.2.3.s2",
+          "skill": "умножать многочлены",
+          "statement": "Выполните умножение: $(2x - 3y)(x + 4y)$.",
+          "answer": "$2x^2 + 5xy - 12y^2$",
+          "solution": "$2x^2 + 8xy - 3xy - 12y^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.3.s2",
+            "distractors": [
+              {
+                "answer": "$2x^2 + 11xy - 12y^2$",
+                "error_code": "2.2.3.sign",
+                "hint": "$(-3y) \\cdot x = -3xy$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.3-10", "difficulty": 2, "skill_id": "2.2.3.s3", "skill": "раскрывать двойные скобки",
-          "statement": "Раскройте скобки: $(2x - 1)(x + 3)$.", "answer": "$2x^2 + 5x - 3$", "solution": "$2x^2 + 6x - x - 3$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.3.s3", "distractors": [{"answer": "$2x^2 + 6x - 3$", "error_code": "2.2.3.inner", "hint": "Не потеряйте произведение $(-1) \\cdot x$."}]}, "answer_type": "expression"
+          "id": "A-2.2.3-10",
+          "difficulty": 2,
+          "skill_id": "2.2.3.s3",
+          "skill": "раскрывать двойные скобки",
+          "statement": "Раскройте скобки: $(2x - 1)(x + 3)$.",
+          "answer": "$2x^2 + 5x - 3$",
+          "solution": "$2x^2 + 6x - x - 3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.3.s3",
+            "distractors": [
+              {
+                "answer": "$2x^2 + 6x - 3$",
+                "error_code": "2.2.3.inner",
+                "hint": "Не потеряйте произведение $(-1) \\cdot x$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.3-11", "difficulty": 3, "skill_id": "2.2.3.s3", "skill": "раскрывать двойные скобки",
-          "statement": "Раскройте скобки: $(3a + 2b)(2a - 5b)$.", "answer": "$6a^2 - 11ab - 10b^2$", "solution": "$6a^2 - 15ab + 4ab - 10b^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.3.s3", "distractors": [{"answer": "$6a^2 - 19ab - 10b^2$", "error_code": "2.2.3.simplify", "hint": "$-15ab + 4ab = -11ab$."}]}, "answer_type": "expression"
+          "id": "A-2.2.3-11",
+          "difficulty": 3,
+          "skill_id": "2.2.3.s3",
+          "skill": "раскрывать двойные скобки",
+          "statement": "Раскройте скобки: $(3a + 2b)(2a - 5b)$.",
+          "answer": "$6a^2 - 11ab - 10b^2$",
+          "solution": "$6a^2 - 15ab + 4ab - 10b^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.3.s3",
+            "distractors": [
+              {
+                "answer": "$6a^2 - 19ab - 10b^2$",
+                "error_code": "2.2.3.simplify",
+                "hint": "$-15ab + 4ab = -11ab$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.3-12", "difficulty": 1, "skill_id": "2.2.3.s4", "skill": "упрощать результат",
-          "statement": "Упростите: $(x + 1)(x + 2) - x^2$.", "answer": "$3x + 2$", "solution": "$x^2 + 3x + 2 - x^2 = 3x + 2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.3.s4", "distractors": [{"answer": "$x^2 + 3x + 2$", "error_code": "2.2.3.simplify", "hint": "После раскрытия скобок вычтите $x^2$."}]}, "answer_type": "expression"
+          "id": "A-2.2.3-12",
+          "difficulty": 1,
+          "skill_id": "2.2.3.s4",
+          "skill": "упрощать результат",
+          "statement": "Упростите: $(x + 1)(x + 2) - x^2$.",
+          "answer": "$3x + 2$",
+          "solution": "$x^2 + 3x + 2 - x^2 = 3x + 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.3.s4",
+            "distractors": [
+              {
+                "answer": "$x^2 + 3x + 2$",
+                "error_code": "2.2.3.simplify",
+                "hint": "После раскрытия скобок вычтите $x^2$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         }
       ],
       "common_errors_generic": false,
@@ -1287,39 +1455,165 @@
           "answer_type": "number"
         },
         {
-          "id": "A-2.2.4-06", "difficulty": 2, "skill_id": "2.2.4.s1", "skill": "применять квадрат суммы",
-          "statement": "Раскройте скобки: $(2x + 3)^2$.", "answer": "$4x^2 + 12x + 9$", "solution": "$(2x)^2 + 2 \\cdot 2x \\cdot 3 + 3^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.4.s1", "distractors": [{"answer": "$4x^2 + 6x + 9$", "error_code": "2.2.4.no_double", "hint": "Средний член равен $2 \\cdot 2x \\cdot 3$."}]}, "answer_type": "expression"
+          "id": "A-2.2.4-06",
+          "difficulty": 2,
+          "skill_id": "2.2.4.s1",
+          "skill": "применять квадрат суммы",
+          "statement": "Раскройте скобки: $(2x + 3)^2$.",
+          "answer": "$4x^2 + 12x + 9$",
+          "solution": "$(2x)^2 + 2 \\cdot 2x \\cdot 3 + 3^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.4.s1",
+            "distractors": [
+              {
+                "answer": "$4x^2 + 6x + 9$",
+                "error_code": "2.2.4.no_double",
+                "hint": "Средний член равен $2 \\cdot 2x \\cdot 3$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.4-07", "difficulty": 3, "skill_id": "2.2.4.s1", "skill": "применять квадрат суммы",
-          "statement": "Раскройте скобки: $(3a^2 + 2b)^2$.", "answer": "$9a^4 + 12a^2b + 4b^2$", "solution": "$(3a^2)^2 + 2 \\cdot 3a^2 \\cdot 2b + (2b)^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.4.s1", "distractors": [{"answer": "$9a^4 + 6a^2b + 4b^2$", "error_code": "2.2.4.no_double", "hint": "Удвоенное произведение равно $12a^2b$."}]}, "answer_type": "expression"
+          "id": "A-2.2.4-07",
+          "difficulty": 3,
+          "skill_id": "2.2.4.s1",
+          "skill": "применять квадрат суммы",
+          "statement": "Раскройте скобки: $(3a^2 + 2b)^2$.",
+          "answer": "$9a^4 + 12a^2b + 4b^2$",
+          "solution": "$(3a^2)^2 + 2 \\cdot 3a^2 \\cdot 2b + (2b)^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.4.s1",
+            "distractors": [
+              {
+                "answer": "$9a^4 + 6a^2b + 4b^2$",
+                "error_code": "2.2.4.no_double",
+                "hint": "Удвоенное произведение равно $12a^2b$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.4-08", "difficulty": 2, "skill_id": "2.2.4.s2", "skill": "применять квадрат разности",
-          "statement": "Раскройте скобки: $(3x - 4)^2$.", "answer": "$9x^2 - 24x + 16$", "solution": "$(3x)^2 - 2 \\cdot 3x \\cdot 4 + 4^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.4.s2", "distractors": [{"answer": "$9x^2 - 12x + 16$", "error_code": "2.2.4.no_double", "hint": "Средний член — удвоенное произведение."}]}, "answer_type": "expression"
+          "id": "A-2.2.4-08",
+          "difficulty": 2,
+          "skill_id": "2.2.4.s2",
+          "skill": "применять квадрат разности",
+          "statement": "Раскройте скобки: $(3x - 4)^2$.",
+          "answer": "$9x^2 - 24x + 16$",
+          "solution": "$(3x)^2 - 2 \\cdot 3x \\cdot 4 + 4^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.4.s2",
+            "distractors": [
+              {
+                "answer": "$9x^2 - 12x + 16$",
+                "error_code": "2.2.4.no_double",
+                "hint": "Средний член — удвоенное произведение."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.4-09", "difficulty": 3, "skill_id": "2.2.4.s2", "skill": "применять квадрат разности",
-          "statement": "Раскройте скобки: $(2a^2 - 5b)^2$.", "answer": "$4a^4 - 20a^2b + 25b^2$", "solution": "$(2a^2)^2 - 2 \\cdot 2a^2 \\cdot 5b + (5b)^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.4.s2", "distractors": [{"answer": "$2a^4 - 20a^2b + 25b^2$", "error_code": "2.2.4.coef_square", "hint": "$(2a^2)^2 = 4a^4$."}]}, "answer_type": "expression"
+          "id": "A-2.2.4-09",
+          "difficulty": 3,
+          "skill_id": "2.2.4.s2",
+          "skill": "применять квадрат разности",
+          "statement": "Раскройте скобки: $(2a^2 - 5b)^2$.",
+          "answer": "$4a^4 - 20a^2b + 25b^2$",
+          "solution": "$(2a^2)^2 - 2 \\cdot 2a^2 \\cdot 5b + (5b)^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.4.s2",
+            "distractors": [
+              {
+                "answer": "$2a^4 - 20a^2b + 25b^2$",
+                "error_code": "2.2.4.coef_square",
+                "hint": "$(2a^2)^2 = 4a^4$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.4-10", "difficulty": 1, "skill_id": "2.2.4.s3", "skill": "применять разность квадратов",
-          "statement": "Упростите: $(x - 3)(x + 3)$.", "answer": "$x^2 - 9$", "solution": "$(a-b)(a+b)=a^2-b^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.4.s3", "distractors": [{"answer": "$x^2 - 6x + 9$", "error_code": "2.2.4.diff_squares", "hint": "Это произведение суммы и разности, а не квадрат разности."}]}, "answer_type": "expression"
+          "id": "A-2.2.4-10",
+          "difficulty": 1,
+          "skill_id": "2.2.4.s3",
+          "skill": "применять разность квадратов",
+          "statement": "Упростите: $(x - 3)(x + 3)$.",
+          "answer": "$x^2 - 9$",
+          "solution": "$(a-b)(a+b)=a^2-b^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.4.s3",
+            "distractors": [
+              {
+                "answer": "$x^2 - 6x + 9$",
+                "error_code": "2.2.4.diff_squares",
+                "hint": "Это произведение суммы и разности, а не квадрат разности."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.4-11", "difficulty": 3, "skill_id": "2.2.4.s3", "skill": "применять разность квадратов",
-          "statement": "Упростите: $(2a^2 - 3b)(2a^2 + 3b)$.", "answer": "$4a^4 - 9b^2$", "solution": "$(2a^2)^2 - (3b)^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.4.s3", "distractors": [{"answer": "$2a^4 - 9b^2$", "error_code": "2.2.4.coef_square", "hint": "Квадрат $2a^2$ равен $4a^4$."}]}, "answer_type": "expression"
+          "id": "A-2.2.4-11",
+          "difficulty": 3,
+          "skill_id": "2.2.4.s3",
+          "skill": "применять разность квадратов",
+          "statement": "Упростите: $(2a^2 - 3b)(2a^2 + 3b)$.",
+          "answer": "$4a^4 - 9b^2$",
+          "solution": "$(2a^2)^2 - (3b)^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.4.s3",
+            "distractors": [
+              {
+                "answer": "$2a^4 - 9b^2$",
+                "error_code": "2.2.4.coef_square",
+                "hint": "Квадрат $2a^2$ равен $4a^4$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.4-12", "difficulty": 1, "skill_id": "2.2.4.s4", "skill": "распознавать формулу в выражении",
-          "statement": "Представьте в виде квадрата двучлена: $x^2 + 6x + 9$.", "answer": "$(x + 3)^2$", "solution": "$x^2 + 2 \\cdot x \\cdot 3 + 3^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.4.s4", "distractors": [{"answer": "$(x + 9)^2$", "error_code": "2.2.4.recognize", "hint": "$9=3^2$, а $6x=2 \\cdot x \\cdot 3$."}]}, "answer_type": "expression"
+          "id": "A-2.2.4-12",
+          "difficulty": 1,
+          "skill_id": "2.2.4.s4",
+          "skill": "распознавать формулу в выражении",
+          "statement": "Представьте в виде квадрата двучлена: $x^2 + 6x + 9$.",
+          "answer": "$(x + 3)^2$",
+          "solution": "$x^2 + 2 \\cdot x \\cdot 3 + 3^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.4.s4",
+            "distractors": [
+              {
+                "answer": "$(x + 9)^2$",
+                "error_code": "2.2.4.recognize",
+                "hint": "$9=3^2$, а $6x=2 \\cdot x \\cdot 3$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         }
       ],
       "common_errors_generic": false,
@@ -1584,39 +1878,165 @@
           "answer_type": "expression"
         },
         {
-          "id": "A-2.2.5-06", "difficulty": 2, "skill_id": "2.2.5.s1", "skill": "выносить общий множитель",
-          "statement": "Разложите на множители: $12x^3y - 18x^2y^2$.", "answer": "$6x^2y(2x - 3y)$", "solution": "Наибольший общий множитель — $6x^2y$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.5.s1", "distractors": [{"answer": "$6xy(2x^2 - 3xy)$", "error_code": "2.2.5.partial_factor", "hint": "Оба члена делятся на $x^2y$."}]}, "answer_type": "expression"
+          "id": "A-2.2.5-06",
+          "difficulty": 2,
+          "skill_id": "2.2.5.s1",
+          "skill": "выносить общий множитель",
+          "statement": "Разложите на множители: $12x^3y - 18x^2y^2$.",
+          "answer": "$6x^2y(2x - 3y)$",
+          "solution": "Наибольший общий множитель — $6x^2y$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.5.s1",
+            "distractors": [
+              {
+                "answer": "$6xy(2x^2 - 3xy)$",
+                "error_code": "2.2.5.partial_factor",
+                "hint": "Оба члена делятся на $x^2y$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.5-07", "difficulty": 3, "skill_id": "2.2.5.s1", "skill": "выносить общий множитель",
-          "statement": "Разложите на множители: $-15a^4b^2 + 10a^3b^3 - 5a^2b^4$.", "answer": "$-5a^2b^2(3a^2 - 2ab + b^2)$", "solution": "Выносим $-5a^2b^2$, чтобы первый член в скобках был положительным.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.5.s1", "distractors": [{"answer": "$-5a^2b^2(3a^2 + 2ab + b^2)$", "error_code": "2.2.5.sign", "hint": "При делении $+10a^3b^3$ на отрицательный множитель получается $-2ab$."}]}, "answer_type": "expression"
+          "id": "A-2.2.5-07",
+          "difficulty": 3,
+          "skill_id": "2.2.5.s1",
+          "skill": "выносить общий множитель",
+          "statement": "Разложите на множители: $-15a^4b^2 + 10a^3b^3 - 5a^2b^4$.",
+          "answer": "$-5a^2b^2(3a^2 - 2ab + b^2)$",
+          "solution": "Выносим $-5a^2b^2$, чтобы первый член в скобках был положительным.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.5.s1",
+            "distractors": [
+              {
+                "answer": "$-5a^2b^2(3a^2 + 2ab + b^2)$",
+                "error_code": "2.2.5.sign",
+                "hint": "При делении $+10a^3b^3$ на отрицательный множитель получается $-2ab$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.5-08", "difficulty": 1, "skill_id": "2.2.5.s2", "skill": "применять группировку",
-          "statement": "Разложите на множители способом группировки: $ax + ay + bx + by$.", "answer": "$(a + b)(x + y)$", "solution": "$a(x+y)+b(x+y)=(a+b)(x+y)$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.5.s2", "distractors": [{"answer": "$a(x+y)+b(x+y)$", "error_code": "2.2.5.incomplete", "hint": "Теперь вынесите общий множитель $(x+y)$."}]}, "answer_type": "expression"
+          "id": "A-2.2.5-08",
+          "difficulty": 1,
+          "skill_id": "2.2.5.s2",
+          "skill": "применять группировку",
+          "statement": "Разложите на множители способом группировки: $ax + ay + bx + by$.",
+          "answer": "$(a + b)(x + y)$",
+          "solution": "$a(x+y)+b(x+y)=(a+b)(x+y)$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.5.s2",
+            "distractors": [
+              {
+                "answer": "$a(x+y)+b(x+y)$",
+                "error_code": "2.2.5.incomplete",
+                "hint": "Теперь вынесите общий множитель $(x+y)$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.5-09", "difficulty": 3, "skill_id": "2.2.5.s2", "skill": "применять группировку",
-          "statement": "Разложите на множители способом группировки: $2x^3 - 6x^2 + x - 3$.", "answer": "$(x - 3)(2x^2 + 1)$", "solution": "$2x^2(x-3)+(x-3)=(x-3)(2x^2+1)$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.5.s2", "distractors": [{"answer": "$(x - 3)(2x^2 - 1)$", "error_code": "2.2.5.sign", "hint": "$x-3$ получается как $1 \\cdot (x-3)$, поэтому вторая часть скобки — $+1$."}]}, "answer_type": "expression"
+          "id": "A-2.2.5-09",
+          "difficulty": 3,
+          "skill_id": "2.2.5.s2",
+          "skill": "применять группировку",
+          "statement": "Разложите на множители способом группировки: $2x^3 - 6x^2 + x - 3$.",
+          "answer": "$(x - 3)(2x^2 + 1)$",
+          "solution": "$2x^2(x-3)+(x-3)=(x-3)(2x^2+1)$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.5.s2",
+            "distractors": [
+              {
+                "answer": "$(x - 3)(2x^2 - 1)$",
+                "error_code": "2.2.5.sign",
+                "hint": "$x-3$ получается как $1 \\cdot (x-3)$, поэтому вторая часть скобки — $+1$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.5-10", "difficulty": 3, "skill_id": "2.2.5.s3", "skill": "использовать формулы сокращённого умножения",
-          "statement": "Разложите на множители: $9x^4 - 24x^2y + 16y^2$.", "answer": "$(3x^2 - 4y)^2$", "solution": "Это квадрат разности: $(3x^2)^2 - 2 \\cdot 3x^2 \\cdot 4y + (4y)^2$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.5.s3", "distractors": [{"answer": "$(3x^2 - 4y)(3x^2 + 4y)$", "error_code": "2.2.5.fsu", "hint": "Наличие среднего члена $-24x^2y$ указывает на квадрат разности."}]}, "answer_type": "expression"
+          "id": "A-2.2.5-10",
+          "difficulty": 3,
+          "skill_id": "2.2.5.s3",
+          "skill": "использовать формулы сокращённого умножения",
+          "statement": "Разложите на множители: $9x^4 - 24x^2y + 16y^2$.",
+          "answer": "$(3x^2 - 4y)^2$",
+          "solution": "Это квадрат разности: $(3x^2)^2 - 2 \\cdot 3x^2 \\cdot 4y + (4y)^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.5.s3",
+            "distractors": [
+              {
+                "answer": "$(3x^2 - 4y)(3x^2 + 4y)$",
+                "error_code": "2.2.5.fsu",
+                "hint": "Наличие среднего члена $-24x^2y$ указывает на квадрат разности."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.5-11", "difficulty": 1, "skill_id": "2.2.5.s4", "skill": "комбинировать способы разложения",
-          "statement": "Разложите на множители: $x^2 - 4x$.", "answer": "$x(x - 4)$", "solution": "Выносим общий множитель $x$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.5.s4", "distractors": [{"answer": "$x(x - 2)$", "error_code": "2.2.5.partial_factor", "hint": "$4x : x = 4$."}]}, "answer_type": "expression"
+          "id": "A-2.2.5-11",
+          "difficulty": 1,
+          "skill_id": "2.2.5.s4",
+          "skill": "комбинировать способы разложения",
+          "statement": "Разложите на множители: $x^2 - 4x$.",
+          "answer": "$x(x - 4)$",
+          "solution": "Выносим общий множитель $x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.5.s4",
+            "distractors": [
+              {
+                "answer": "$x(x - 2)$",
+                "error_code": "2.2.5.partial_factor",
+                "hint": "$4x : x = 4$."
+              }
+            ]
+          },
+          "answer_type": "expression"
         },
         {
-          "id": "A-2.2.5-12", "difficulty": 2, "skill_id": "2.2.5.s4", "skill": "комбинировать способы разложения",
-          "statement": "Разложите на множители до конца: $2x^3 - 18x$.", "answer": "$2x(x - 3)(x + 3)$", "solution": "$2x(x^2-9)=2x(x-3)(x+3)$.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "diagnostic": {"isolates": "2.2.5.s4", "distractors": [{"answer": "$2x(x^2 - 9)$", "error_code": "2.2.5.incomplete", "hint": "$x^2-9$ — разность квадратов; продолжите разложение."}]}, "answer_type": "expression"
+          "id": "A-2.2.5-12",
+          "difficulty": 2,
+          "skill_id": "2.2.5.s4",
+          "skill": "комбинировать способы разложения",
+          "statement": "Разложите на множители до конца: $2x^3 - 18x$.",
+          "answer": "$2x(x - 3)(x + 3)$",
+          "solution": "$2x(x^2-9)=2x(x-3)(x+3)$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "2.2.5.s4",
+            "distractors": [
+              {
+                "answer": "$2x(x^2 - 9)$",
+                "error_code": "2.2.5.incomplete",
+                "hint": "$x^2-9$ — разность квадратов; продолжите разложение."
+              }
+            ]
+          },
+          "answer_type": "expression"
         }
       ],
       "common_errors_generic": false,

@@ -6,11 +6,19 @@ from pydantic import BaseModel, Field
 
 
 class PublicTask(BaseModel):
+    diagnostic_case_id: str | None = None
     id: str
     task_number: int
     task_number_in_subtopic: int | None = None
     topic: str | None = None
     subtopic: str | None = None
+    topic_id: str | None = None
+    subtopic_id: str | None = None
+    skill_id: str | None = None
+    topic_ids: list[str] = Field(default_factory=list)
+    subtopic_ids: list[str] = Field(default_factory=list)
+    skill_ids: list[str] = Field(default_factory=list)
+    curriculum_mapping: dict[str, Any] = Field(default_factory=dict)
     difficulty: str | None = None
     context: str | None = None
     condition: str
@@ -67,6 +75,8 @@ class StructuralCheck(BaseModel):
 
 
 class GradeResponse(BaseModel):
+    diagnostic_analysis: dict[str, Any] | None = None
+    skill_observations: list[dict[str, Any]] = Field(default_factory=list)
     score: int | None
     max_score: int
     is_preliminary: bool = True
@@ -124,6 +134,7 @@ class TutorResponse(BaseModel):
 
 
 class SkillGenerateRequest(BaseModel):
+    oge_task_number: int | None = Field(default=None, ge=6, le=25)
     subtopic_id: str
     skill_id: str
     difficulty: int = Field(ge=1, le=3)
@@ -182,3 +193,92 @@ class AITutorResponse(BaseModel):
     sources: list[AITutorSource] = Field(default_factory=list)
     ai_used: bool
     visual_spec: dict[str, Any] | None = None
+
+
+class DiagnosticAnswer(BaseModel):
+    question_id: str = Field(min_length=1, max_length=100)
+    answer: str = Field(min_length=1, max_length=20)
+
+
+class WrittenAnalysisContext(BaseModel):
+    statement: str = Field(min_length=1, max_length=3000)
+    student_solution: str = Field(default="", max_length=12000)
+    final_answer: str = Field(default="", max_length=500)
+
+
+class WrittenAnalysisRequest(WrittenAnalysisContext):
+    task_id: str | None = Field(default=None, max_length=100)
+
+
+class DiagnosticRequest(BaseModel):
+    case_id: str | None = Field(default=None, max_length=80)
+    analysis_context: WrittenAnalysisContext | None = None
+    version: str | None = Field(default=None, max_length=80)
+    answers: list[DiagnosticAnswer] = Field(default_factory=list, max_length=100)
+
+
+class Task6DiagnosticAnswer(BaseModel):
+    question_id: str = Field(min_length=1, max_length=100)
+    answer: str = Field(min_length=1, max_length=100)
+    hint_used: bool = False
+
+
+class Task6DiagnosticRequest(BaseModel):
+    task_id: str = Field(min_length=1, max_length=100)
+    version: str | None = Field(default=None, max_length=80)
+    answers: list[Task6DiagnosticAnswer] = Field(default_factory=list, max_length=100)
+    source_answer: str = Field(default="", max_length=500)
+    source_solution: str = Field(default="", max_length=12000)
+    source_assisted: bool = False
+    analysis_token: str | None = Field(default=None, max_length=2000)
+    automatic: bool = False
+
+
+class Task6AnalysisRequest(BaseModel):
+    task_id: str = Field(min_length=1, max_length=100)
+    student_solution: str = Field(default="", max_length=12000)
+    final_answer: str = Field(default="", max_length=500)
+    focus_step: int | None = Field(default=None, ge=0, le=20)
+    after_explanation: bool = False
+
+
+class Task6BlitzAnswer(BaseModel):
+    task_id: str = Field(min_length=1, max_length=100)
+    answer: str = Field(default="", max_length=500)
+
+
+class Task6BlitzRequest(BaseModel):
+    answers: list[Task6BlitzAnswer] = Field(min_length=5, max_length=5)
+
+
+class BankPracticeNextRequest(BaseModel):
+    dev_stage_id: str | None = Field(default=None, max_length=100)
+    branch: str | None = Field(default=None, max_length=30)
+    context_token: str | None = Field(default=None, max_length=6000)
+    number: int = Field(ge=6, le=25)
+    difficulty: int = Field(ge=1, le=3)
+    previous_ids: list[str] = Field(default_factory=list, max_length=300)
+    receipts: list[str] = Field(default_factory=list, max_length=100)
+    restart: bool = False
+
+
+class BankPracticeCheckRequest(BaseModel):
+    task_id: str = Field(min_length=1, max_length=150)
+    answer: str = Field(default="", max_length=500)
+    solution: str = Field(default="", max_length=20000)
+    context_token: str | None = Field(default=None, max_length=6000)
+    help_token: str | None = Field(default=None, max_length=6000)
+    assisted: bool = False
+    # Temporary developer shortcut for testing practice progression.
+    dev_accept_correct: bool = False
+
+
+class BankPracticeCoachRequest(BankPracticeCheckRequest):
+    level: int = Field(default=0, ge=0, le=2)
+
+class BankPracticeProgressRequest(BaseModel):
+    number: Literal[6,7,8,9,10,11,12,13,14,15] = 9
+    branch: str | None = Field(default=None, max_length=30)
+    receipts: list[str] = Field(default_factory=list, max_length=100)
+    context_token: str | None = Field(default=None, max_length=6000)
+    progress_token: str | None = Field(default=None, max_length=6000)

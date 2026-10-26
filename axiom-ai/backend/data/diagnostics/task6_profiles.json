@@ -1,0 +1,1385 @@
+{
+  "version": "task6-profiles-v1",
+  "status": "pilot_connected",
+  "policy": {
+    "mastery_claim": false,
+    "diagnosis": "Одна ошибка порождает гипотезу. Две согласованные пробы — эвристика; противоречивые результаты требуют нового наблюдения.",
+    "method": "Проверять выбранный способ; альтернативные способы не обязательны.",
+    "source": "Сохранять точный ID исходного задания и попытку решения.",
+    "limitations": "Не покрыты порядок действий, разрядность, сокращение и целочисленные основы отдельными новыми пробами; не объявлять найденную ветку исчерпывающей."
+  },
+  "profiles": [
+    {
+      "id": "fraction_add",
+      "source_task_id": "oge-6-d2aa6397ba61b7",
+      "methods": [
+        {
+          "id": "common_denominator",
+          "steps": [
+            {
+              "skill_id": "common_denominator",
+              "expression": "4/25 = 16/100; 15/4 = 375/100",
+              "expected_numerators": [
+                "16",
+                "375"
+              ],
+              "denominator": 100,
+              "diagnostic_probe_ids": [
+                "task6:common_denominator:1",
+                "task6:common_denominator:2"
+              ],
+              "after_instruction_probe_id": "task6:common_denominator:3"
+            },
+            {
+              "skill_id": "different_denominators",
+              "expression": "16/100 + 375/100",
+              "expected": "391/100",
+              "diagnostic_probe_ids": [
+                "task6:different_denominators:1",
+                "task6:different_denominators:2"
+              ],
+              "after_instruction_probe_id": "task6:different_denominators:3"
+            }
+          ],
+          "diagnostic_skill_ids": [
+            "common_denominator",
+            "different_denominators"
+          ]
+        },
+        {
+          "id": "exact_decimals",
+          "steps": [
+            {
+              "skill_id": "1.3.5.s2",
+              "expression": "4/25",
+              "expected": "4/25",
+              "diagnostic_probe_ids": [
+                "task6:1.3.5.s2:1",
+                "task6:1.3.5.s2:2"
+              ],
+              "after_instruction_probe_id": "task6:1.3.5.s2:3"
+            },
+            {
+              "skill_id": "1.3.5.s2",
+              "expression": "15/4",
+              "expected": "15/4",
+              "diagnostic_probe_ids": [
+                "task6:1.3.5.s2:1",
+                "task6:1.3.5.s2:2"
+              ],
+              "after_instruction_probe_id": "task6:1.3.5.s2:3"
+            },
+            {
+              "skill_id": "1.3.3.s1",
+              "expression": "0.16 + 3.75",
+              "expected": "391/100",
+              "diagnostic_probe_ids": [
+                "task6:1.3.3.s1:1",
+                "task6:1.3.3.s1:2"
+              ],
+              "after_instruction_probe_id": "task6:1.3.3.s1:3"
+            }
+          ],
+          "diagnostic_skill_ids": [
+            "1.3.5.s2",
+            "1.3.3.s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fraction_divide",
+      "source_task_id": "oge-6-6ba5dfd48ecdef",
+      "methods": [
+        {
+          "id": "reciprocal",
+          "steps": [
+            {
+              "skill_id": "fraction_division",
+              "expression": "(12/5) : (15/2)",
+              "expected": "8/25",
+              "diagnostic_probe_ids": [
+                "task6:fraction_division:1",
+                "task6:fraction_division:2"
+              ],
+              "after_instruction_probe_id": "task6:fraction_division:3"
+            }
+          ],
+          "diagnostic_skill_ids": [
+            "fraction_division"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed_number_subtract",
+      "source_task_id": "oge-6-0afc7914c41010",
+      "methods": [
+        {
+          "id": "improper",
+          "steps": [
+            {
+              "skill_id": "mixed_conversion",
+              "expression": "6 + 1/2",
+              "expected": "13/2",
+              "diagnostic_probe_ids": [
+                "task6:mixed_conversion:1",
+                "task6:mixed_conversion:2"
+              ],
+              "after_instruction_probe_id": "task6:mixed_conversion:3"
+            },
+            {
+              "skill_id": "different_denominators",
+              "expression": "13/2 - 47/10",
+              "expected": "9/5",
+              "diagnostic_probe_ids": [
+                "task6:different_denominators:subtract:1",
+                "task6:different_denominators:subtract:2"
+              ],
+              "after_instruction_probe_id": "task6:different_denominators:subtract:3"
+            }
+          ],
+          "diagnostic_skill_ids": [
+            "mixed_conversion",
+            "different_denominators"
+          ]
+        },
+        {
+          "id": "exact_decimals",
+          "steps": [
+            {
+              "skill_id": "1.3.5.s2",
+              "expression": "1/2",
+              "expected": "1/2",
+              "diagnostic_probe_ids": [
+                "task6:1.3.5.s2:1",
+                "task6:1.3.5.s2:2"
+              ],
+              "after_instruction_probe_id": "task6:1.3.5.s2:3"
+            },
+            {
+              "skill_id": "1.3.5.s2",
+              "expression": "47/10",
+              "expected": "47/10",
+              "diagnostic_probe_ids": [
+                "task6:1.3.5.s2:1",
+                "task6:1.3.5.s2:2"
+              ],
+              "after_instruction_probe_id": "task6:1.3.5.s2:3"
+            },
+            {
+              "skill_id": "1.3.3.s2",
+              "expression": "6.5 - 4.7",
+              "expected": "9/5",
+              "diagnostic_probe_ids": [
+                "task6:1.3.3.s2:1",
+                "task6:1.3.3.s2:2"
+              ],
+              "after_instruction_probe_id": "task6:1.3.3.s2:3"
+            }
+          ],
+          "diagnostic_skill_ids": [
+            "1.3.5.s2",
+            "1.3.3.s2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decimal_add",
+      "source_task_id": "oge-6-01d9d7bfbd36bb",
+      "methods": [
+        {
+          "id": "place_value",
+          "steps": [
+            {
+              "skill_id": "1.3.3.s1",
+              "expression": "9.3 + 7.8",
+              "expected": "171/10",
+              "diagnostic_probe_ids": [
+                "task6:1.3.3.s1:1",
+                "task6:1.3.3.s1:2"
+              ],
+              "after_instruction_probe_id": "task6:1.3.3.s1:3"
+            }
+          ],
+          "diagnostic_skill_ids": [
+            "1.3.3.s1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decimal_product_quotient",
+      "source_task_id": "oge-6-d803a38bc86292",
+      "methods": [
+        {
+          "id": "multiply_then_divide",
+          "steps": [
+            {
+              "skill_id": "1.3.4.s1",
+              "expression": "4.8 * 0.4",
+              "expected": "48/25",
+              "diagnostic_probe_ids": [
+                "task6:1.3.4.s1:1",
+                "task6:1.3.4.s1:2"
+              ],
+              "after_instruction_probe_id": "task6:1.3.4.s1:3"
+            },
+            {
+              "skill_id": "1.3.4.s2",
+              "expression": "1.92 / 0.6",
+              "expected": "16/5",
+              "diagnostic_probe_ids": [
+                "task6:1.3.4.s2:1",
+                "task6:1.3.4.s2:2"
+              ],
+              "after_instruction_probe_id": "task6:1.3.4.s2:3"
+            }
+          ],
+          "diagnostic_skill_ids": [
+            "1.3.4.s1",
+            "1.3.4.s2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed_notation",
+      "source_task_id": null,
+      "source_kind": "authored_learning_case",
+      "statement": "Вычислите точно: 0,75 + 1/6.",
+      "methods": [
+        {
+          "id": "ordinary_fractions",
+          "steps": [
+            {
+              "skill_id": "1.3.5.s1",
+              "expression": "0.75",
+              "expected": "3/4",
+              "diagnostic_probe_ids": [
+                "task6:1.3.5.s1:1",
+                "task6:1.3.5.s1:2"
+              ],
+              "after_instruction_probe_id": "task6:1.3.5.s1:3"
+            },
+            {
+              "skill_id": "different_denominators",
+              "expression": "3/4 + 1/6",
+              "expected": "11/12",
+              "diagnostic_probe_ids": [
+                "task6:different_denominators:1",
+                "task6:different_denominators:2"
+              ],
+              "after_instruction_probe_id": "task6:different_denominators:3"
+            }
+          ],
+          "diagnostic_skill_ids": [
+            "1.3.5.s1",
+            "different_denominators"
+          ]
+        }
+      ],
+      "policy": "Конечная запись 1/6 невозможна; округление не является точным альтернативным способом."
+    }
+  ],
+  "skill_checks": {
+    "equivalent_fractions": {
+      "diagnostic_probe_ids": [
+        "task6:equivalent_fractions:1",
+        "task6:equivalent_fractions:2"
+      ],
+      "after_instruction_probe_id": "task6:equivalent_fractions:3",
+      "lesson": "Умножайте числитель и знаменатель на одно и то же ненулевое число."
+    },
+    "common_denominator": {
+      "diagnostic_probe_ids": [
+        "task6:common_denominator:1",
+        "task6:common_denominator:2"
+      ],
+      "after_instruction_probe_id": "task6:common_denominator:3",
+      "lesson": "Выберите общий знаменатель и умножьте числитель каждой дроби на соответствующий дополнительный множитель."
+    },
+    "same_denominator": {
+      "diagnostic_probe_ids": [
+        "task6:same_denominator:1",
+        "task6:same_denominator:2"
+      ],
+      "after_instruction_probe_id": "task6:same_denominator:3",
+      "lesson": "При сложении дробей с одинаковым знаменателем сложите числители и сохраните знаменатель.",
+      "subtraction_probe_ids": [
+        "task6:same_denominator:subtract:1",
+        "task6:same_denominator:subtract:2"
+      ],
+      "subtraction_after_instruction_probe_id": "task6:same_denominator:subtract:3"
+    },
+    "different_denominators": {
+      "diagnostic_probe_ids": [
+        "task6:different_denominators:1",
+        "task6:different_denominators:2"
+      ],
+      "after_instruction_probe_id": "task6:different_denominators:3",
+      "lesson": "Сначала приведите дроби к общему знаменателю, затем сложите числители.",
+      "subtraction_probe_ids": [
+        "task6:different_denominators:subtract:1",
+        "task6:different_denominators:subtract:2"
+      ],
+      "subtraction_after_instruction_probe_id": "task6:different_denominators:subtract:3"
+    },
+    "fraction_multiplication": {
+      "diagnostic_probe_ids": [
+        "task6:fraction_multiplication:1",
+        "task6:fraction_multiplication:2"
+      ],
+      "after_instruction_probe_id": "task6:fraction_multiplication:3",
+      "lesson": "Перемножьте числители и знаменатели; результат можно сократить."
+    },
+    "fraction_division": {
+      "diagnostic_probe_ids": [
+        "task6:fraction_division:1",
+        "task6:fraction_division:2"
+      ],
+      "after_instruction_probe_id": "task6:fraction_division:3",
+      "lesson": "Деление на ненулевую дробь замените умножением на обратную дробь."
+    },
+    "mixed_conversion": {
+      "diagnostic_probe_ids": [
+        "task6:mixed_conversion:1",
+        "task6:mixed_conversion:2"
+      ],
+      "after_instruction_probe_id": "task6:mixed_conversion:3",
+      "lesson": "Умножьте целую часть на знаменатель и прибавьте числитель; знаменатель сохраните."
+    },
+    "1.3.3.s1": {
+      "diagnostic_probe_ids": [
+        "task6:1.3.3.s1:1",
+        "task6:1.3.3.s1:2"
+      ],
+      "after_instruction_probe_id": "task6:1.3.3.s1:3",
+      "lesson": "Выровняйте десятичные запятые, при необходимости допишите нули справа, затем сложите по разрядам."
+    },
+    "1.3.4.s1": {
+      "diagnostic_probe_ids": [
+        "task6:1.3.4.s1:1",
+        "task6:1.3.4.s1:2"
+      ],
+      "after_instruction_probe_id": "task6:1.3.4.s1:3",
+      "lesson": "Умножьте как целые числа и отделите в произведении суммарное количество десятичных знаков множителей."
+    },
+    "1.3.4.s2": {
+      "diagnostic_probe_ids": [
+        "task6:1.3.4.s2:1",
+        "task6:1.3.4.s2:2"
+      ],
+      "after_instruction_probe_id": "task6:1.3.4.s2:3",
+      "lesson": "Умножьте делимое и делитель на одну степень десяти, чтобы делитель стал целым, затем выполните деление."
+    },
+    "1.3.5.s1": {
+      "diagnostic_probe_ids": [
+        "task6:1.3.5.s1:1",
+        "task6:1.3.5.s1:2"
+      ],
+      "after_instruction_probe_id": "task6:1.3.5.s1:3",
+      "lesson": "Запишите десятичную дробь со знаменателем 10, 100 или 1000 по числу знаков и сократите."
+    },
+    "1.3.5.s2": {
+      "diagnostic_probe_ids": [
+        "task6:1.3.5.s2:1",
+        "task6:1.3.5.s2:2"
+      ],
+      "after_instruction_probe_id": "task6:1.3.5.s2:3",
+      "lesson": "Приведите знаменатель к степени десяти или разделите числитель на знаменатель без округления."
+    },
+    "1.3.3.s2": {
+      "diagnostic_probe_ids": [
+        "task6:1.3.3.s2:1",
+        "task6:1.3.3.s2:2"
+      ],
+      "after_instruction_probe_id": "task6:1.3.3.s2:3",
+      "lesson": "Выровняйте запятые, дополните нулями справа и вычитайте по разрядам с занятием единицы при необходимости."
+    }
+  },
+  "probes": [
+    {
+      "id": "task6:equivalent_fractions:1",
+      "skill_id": "equivalent_fractions",
+      "role": "diagnostic",
+      "family_id": "task6:equivalent_fractions",
+      "statement": "Запишите дробь, равную 2/3, со знаменателем 12.",
+      "answer_type": "fraction_with_denominator",
+      "expected": [
+        "8/12"
+      ],
+      "verification": {
+        "operation": "equivalent",
+        "operands": [
+          "2/3"
+        ],
+        "denominator": 12
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:equivalent_fractions:2",
+      "skill_id": "equivalent_fractions",
+      "role": "diagnostic",
+      "family_id": "task6:equivalent_fractions",
+      "statement": "Запишите дробь, равную 3/5, со знаменателем 20.",
+      "answer_type": "fraction_with_denominator",
+      "expected": [
+        "12/20"
+      ],
+      "verification": {
+        "operation": "equivalent",
+        "operands": [
+          "3/5"
+        ],
+        "denominator": 20
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:equivalent_fractions:3",
+      "skill_id": "equivalent_fractions",
+      "role": "after_instruction_check",
+      "family_id": "task6:equivalent_fractions",
+      "statement": "Запишите дробь, равную 5/7, со знаменателем 21.",
+      "answer_type": "fraction_with_denominator",
+      "expected": [
+        "15/21"
+      ],
+      "verification": {
+        "operation": "equivalent",
+        "operands": [
+          "5/7"
+        ],
+        "denominator": 21
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:common_denominator:1",
+      "skill_id": "common_denominator",
+      "role": "diagnostic",
+      "family_id": "task6:common_denominator",
+      "statement": "Приведите 1/3 и 1/4 к знаменателю 12. Запишите два числителя по порядку.",
+      "answer_type": "ordered_integers",
+      "expected": [
+        "4",
+        "3"
+      ],
+      "verification": {
+        "operation": "common_denominator",
+        "operands": [
+          "1/3",
+          "1/4"
+        ],
+        "denominator": 12
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:common_denominator:2",
+      "skill_id": "common_denominator",
+      "role": "diagnostic",
+      "family_id": "task6:common_denominator",
+      "statement": "Приведите 2/5 и 1/2 к знаменателю 10. Запишите два числителя по порядку.",
+      "answer_type": "ordered_integers",
+      "expected": [
+        "4",
+        "5"
+      ],
+      "verification": {
+        "operation": "common_denominator",
+        "operands": [
+          "2/5",
+          "1/2"
+        ],
+        "denominator": 10
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:common_denominator:3",
+      "skill_id": "common_denominator",
+      "role": "after_instruction_check",
+      "family_id": "task6:common_denominator",
+      "statement": "Приведите 3/4 и 1/6 к знаменателю 12. Запишите два числителя по порядку.",
+      "answer_type": "ordered_integers",
+      "expected": [
+        "9",
+        "2"
+      ],
+      "verification": {
+        "operation": "common_denominator",
+        "operands": [
+          "3/4",
+          "1/6"
+        ],
+        "denominator": 12
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:same_denominator:1",
+      "skill_id": "same_denominator",
+      "role": "diagnostic",
+      "family_id": "task6:same_denominator",
+      "statement": "Вычислите 2/9 + 4/9.",
+      "answer_type": "rational",
+      "expected": [
+        "2/3"
+      ],
+      "verification": {
+        "operation": "add",
+        "operands": [
+          "2/9",
+          "4/9"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:same_denominator:2",
+      "skill_id": "same_denominator",
+      "role": "diagnostic",
+      "family_id": "task6:same_denominator",
+      "statement": "Вычислите 1/7 + 3/7.",
+      "answer_type": "rational",
+      "expected": [
+        "4/7"
+      ],
+      "verification": {
+        "operation": "add",
+        "operands": [
+          "1/7",
+          "3/7"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:same_denominator:3",
+      "skill_id": "same_denominator",
+      "role": "after_instruction_check",
+      "family_id": "task6:same_denominator",
+      "statement": "Вычислите 3/11 + 5/11.",
+      "answer_type": "rational",
+      "expected": [
+        "8/11"
+      ],
+      "verification": {
+        "operation": "add",
+        "operands": [
+          "3/11",
+          "5/11"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:different_denominators:1",
+      "skill_id": "different_denominators",
+      "role": "diagnostic",
+      "family_id": "task6:different_denominators",
+      "statement": "Вычислите 1/2 + 1/3.",
+      "answer_type": "rational",
+      "expected": [
+        "5/6"
+      ],
+      "verification": {
+        "operation": "add",
+        "operands": [
+          "1/2",
+          "1/3"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:different_denominators:2",
+      "skill_id": "different_denominators",
+      "role": "diagnostic",
+      "family_id": "task6:different_denominators",
+      "statement": "Вычислите 2/3 + 1/4.",
+      "answer_type": "rational",
+      "expected": [
+        "11/12"
+      ],
+      "verification": {
+        "operation": "add",
+        "operands": [
+          "2/3",
+          "1/4"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:different_denominators:3",
+      "skill_id": "different_denominators",
+      "role": "after_instruction_check",
+      "family_id": "task6:different_denominators",
+      "statement": "Вычислите 3/5 + 1/6.",
+      "answer_type": "rational",
+      "expected": [
+        "23/30"
+      ],
+      "verification": {
+        "operation": "add",
+        "operands": [
+          "3/5",
+          "1/6"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:fraction_multiplication:1",
+      "skill_id": "fraction_multiplication",
+      "role": "diagnostic",
+      "family_id": "task6:fraction_multiplication",
+      "statement": "Вычислите 2/3 · 3/5.",
+      "answer_type": "rational",
+      "expected": [
+        "2/5"
+      ],
+      "verification": {
+        "operation": "multiply",
+        "operands": [
+          "2/3",
+          "3/5"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:fraction_multiplication:2",
+      "skill_id": "fraction_multiplication",
+      "role": "diagnostic",
+      "family_id": "task6:fraction_multiplication",
+      "statement": "Вычислите 3/4 · 2/7.",
+      "answer_type": "rational",
+      "expected": [
+        "3/14"
+      ],
+      "verification": {
+        "operation": "multiply",
+        "operands": [
+          "3/4",
+          "2/7"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:fraction_multiplication:3",
+      "skill_id": "fraction_multiplication",
+      "role": "after_instruction_check",
+      "family_id": "task6:fraction_multiplication",
+      "statement": "Вычислите 5/6 · 3/10.",
+      "answer_type": "rational",
+      "expected": [
+        "1/4"
+      ],
+      "verification": {
+        "operation": "multiply",
+        "operands": [
+          "5/6",
+          "3/10"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:fraction_division:1",
+      "skill_id": "fraction_division",
+      "role": "diagnostic",
+      "family_id": "task6:fraction_division",
+      "statement": "Вычислите 2/3 : 4/5.",
+      "answer_type": "rational",
+      "expected": [
+        "5/6"
+      ],
+      "verification": {
+        "operation": "divide",
+        "operands": [
+          "2/3",
+          "4/5"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:fraction_division:2",
+      "skill_id": "fraction_division",
+      "role": "diagnostic",
+      "family_id": "task6:fraction_division",
+      "statement": "Вычислите 3/7 : 2/5.",
+      "answer_type": "rational",
+      "expected": [
+        "15/14"
+      ],
+      "verification": {
+        "operation": "divide",
+        "operands": [
+          "3/7",
+          "2/5"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:fraction_division:3",
+      "skill_id": "fraction_division",
+      "role": "after_instruction_check",
+      "family_id": "task6:fraction_division",
+      "statement": "Вычислите 5/8 : 3/4.",
+      "answer_type": "rational",
+      "expected": [
+        "5/6"
+      ],
+      "verification": {
+        "operation": "divide",
+        "operands": [
+          "5/8",
+          "3/4"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:mixed_conversion:1",
+      "skill_id": "mixed_conversion",
+      "role": "diagnostic",
+      "family_id": "task6:mixed_conversion",
+      "statement": "Переведите 2 1/3 в неправильную дробь.",
+      "answer_type": "rational",
+      "expected": [
+        "7/3"
+      ],
+      "verification": {
+        "operation": "mixed",
+        "operands": [
+          "2",
+          "1/3"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:mixed_conversion:2",
+      "skill_id": "mixed_conversion",
+      "role": "diagnostic",
+      "family_id": "task6:mixed_conversion",
+      "statement": "Переведите 3 2/5 в неправильную дробь.",
+      "answer_type": "rational",
+      "expected": [
+        "17/5"
+      ],
+      "verification": {
+        "operation": "mixed",
+        "operands": [
+          "3",
+          "2/5"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:mixed_conversion:3",
+      "skill_id": "mixed_conversion",
+      "role": "after_instruction_check",
+      "family_id": "task6:mixed_conversion",
+      "statement": "Переведите 4 3/7 в неправильную дробь.",
+      "answer_type": "rational",
+      "expected": [
+        "31/7"
+      ],
+      "verification": {
+        "operation": "mixed",
+        "operands": [
+          "4",
+          "3/7"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.3.s1:1",
+      "skill_id": "1.3.3.s1",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.3.s1",
+      "statement": "Вычислите 0,84 + 5,9.",
+      "answer_type": "rational",
+      "expected": [
+        "337/50"
+      ],
+      "verification": {
+        "operation": "add",
+        "operands": [
+          "0.84",
+          "5.9"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.3.s1:2",
+      "skill_id": "1.3.3.s1",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.3.s1",
+      "statement": "Вычислите 2,7 + 0,65.",
+      "answer_type": "rational",
+      "expected": [
+        "67/20"
+      ],
+      "verification": {
+        "operation": "add",
+        "operands": [
+          "2.7",
+          "0.65"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.3.s1:3",
+      "skill_id": "1.3.3.s1",
+      "role": "after_instruction_check",
+      "family_id": "task6:1.3.3.s1",
+      "statement": "Вычислите 3,08 + 1,6.",
+      "answer_type": "rational",
+      "expected": [
+        "117/25"
+      ],
+      "verification": {
+        "operation": "add",
+        "operands": [
+          "3.08",
+          "1.6"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.4.s1:1",
+      "skill_id": "1.3.4.s1",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.4.s1",
+      "statement": "Вычислите 1,2 · 0,3.",
+      "answer_type": "rational",
+      "expected": [
+        "9/25"
+      ],
+      "verification": {
+        "operation": "multiply",
+        "operands": [
+          "1.2",
+          "0.3"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.4.s1:2",
+      "skill_id": "1.3.4.s1",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.4.s1",
+      "statement": "Вычислите 2,4 · 0,2.",
+      "answer_type": "rational",
+      "expected": [
+        "12/25"
+      ],
+      "verification": {
+        "operation": "multiply",
+        "operands": [
+          "2.4",
+          "0.2"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.4.s1:3",
+      "skill_id": "1.3.4.s1",
+      "role": "after_instruction_check",
+      "family_id": "task6:1.3.4.s1",
+      "statement": "Вычислите 1,6 · 0,4.",
+      "answer_type": "rational",
+      "expected": [
+        "16/25"
+      ],
+      "verification": {
+        "operation": "multiply",
+        "operands": [
+          "1.6",
+          "0.4"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.4.s2:1",
+      "skill_id": "1.3.4.s2",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.4.s2",
+      "statement": "Вычислите 1,8 : 0,6.",
+      "answer_type": "rational",
+      "expected": [
+        "3"
+      ],
+      "verification": {
+        "operation": "divide",
+        "operands": [
+          "1.8",
+          "0.6"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.4.s2:2",
+      "skill_id": "1.3.4.s2",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.4.s2",
+      "statement": "Вычислите 2,8 : 0,4.",
+      "answer_type": "rational",
+      "expected": [
+        "7"
+      ],
+      "verification": {
+        "operation": "divide",
+        "operands": [
+          "2.8",
+          "0.4"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.4.s2:3",
+      "skill_id": "1.3.4.s2",
+      "role": "after_instruction_check",
+      "family_id": "task6:1.3.4.s2",
+      "statement": "Вычислите 3,6 : 0,8.",
+      "answer_type": "rational",
+      "expected": [
+        "9/2"
+      ],
+      "verification": {
+        "operation": "divide",
+        "operands": [
+          "3.6",
+          "0.8"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.5.s1:1",
+      "skill_id": "1.3.5.s1",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.5.s1",
+      "statement": "Переведите 0,75 в несократимую обыкновенную дробь.",
+      "answer_type": "reduced_fraction",
+      "expected": [
+        "3/4"
+      ],
+      "verification": {
+        "operation": "identity",
+        "operands": [
+          "0.75"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.5.s1:2",
+      "skill_id": "1.3.5.s1",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.5.s1",
+      "statement": "Переведите 0,4 в несократимую обыкновенную дробь.",
+      "answer_type": "reduced_fraction",
+      "expected": [
+        "2/5"
+      ],
+      "verification": {
+        "operation": "identity",
+        "operands": [
+          "0.4"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.5.s1:3",
+      "skill_id": "1.3.5.s1",
+      "role": "after_instruction_check",
+      "family_id": "task6:1.3.5.s1",
+      "statement": "Переведите 0,125 в несократимую обыкновенную дробь.",
+      "answer_type": "reduced_fraction",
+      "expected": [
+        "1/8"
+      ],
+      "verification": {
+        "operation": "identity",
+        "operands": [
+          "0.125"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.5.s2:1",
+      "skill_id": "1.3.5.s2",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.5.s2",
+      "statement": "Запишите 3/4 точной конечной десятичной дробью.",
+      "answer_type": "decimal_exact",
+      "expected": [
+        "3/4"
+      ],
+      "verification": {
+        "operation": "identity",
+        "operands": [
+          "3/4"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.5.s2:2",
+      "skill_id": "1.3.5.s2",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.5.s2",
+      "statement": "Запишите 7/20 точной конечной десятичной дробью.",
+      "answer_type": "decimal_exact",
+      "expected": [
+        "7/20"
+      ],
+      "verification": {
+        "operation": "identity",
+        "operands": [
+          "7/20"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.5.s2:3",
+      "skill_id": "1.3.5.s2",
+      "role": "after_instruction_check",
+      "family_id": "task6:1.3.5.s2",
+      "statement": "Запишите 3/8 точной конечной десятичной дробью.",
+      "answer_type": "decimal_exact",
+      "expected": [
+        "3/8"
+      ],
+      "verification": {
+        "operation": "identity",
+        "operands": [
+          "3/8"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.3.s2:1",
+      "skill_id": "1.3.3.s2",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.3.s2",
+      "statement": "Вычислите 5,2 − 1,8.",
+      "answer_type": "rational",
+      "expected": [
+        "17/5"
+      ],
+      "verification": {
+        "operation": "subtract",
+        "operands": [
+          "5.2",
+          "1.8"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.3.s2:2",
+      "skill_id": "1.3.3.s2",
+      "role": "diagnostic",
+      "family_id": "task6:1.3.3.s2",
+      "statement": "Вычислите 7,04 − 2,6.",
+      "answer_type": "rational",
+      "expected": [
+        "111/25"
+      ],
+      "verification": {
+        "operation": "subtract",
+        "operands": [
+          "7.04",
+          "2.6"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:1.3.3.s2:3",
+      "skill_id": "1.3.3.s2",
+      "role": "after_instruction_check",
+      "family_id": "task6:1.3.3.s2",
+      "statement": "Вычислите 6,3 − 2,85.",
+      "answer_type": "rational",
+      "expected": [
+        "69/20"
+      ],
+      "verification": {
+        "operation": "subtract",
+        "operands": [
+          "6.3",
+          "2.85"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:different_denominators:subtract:1",
+      "skill_id": "different_denominators",
+      "role": "diagnostic",
+      "family_id": "task6:different_denominators:subtract",
+      "statement": "Вычислите 3/4 − 1/6.",
+      "answer_type": "rational",
+      "expected": [
+        "7/12"
+      ],
+      "verification": {
+        "operation": "subtract",
+        "operands": [
+          "3/4",
+          "1/6"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:different_denominators:subtract:2",
+      "skill_id": "different_denominators",
+      "role": "diagnostic",
+      "family_id": "task6:different_denominators:subtract",
+      "statement": "Вычислите 5/6 − 1/4.",
+      "answer_type": "rational",
+      "expected": [
+        "7/12"
+      ],
+      "verification": {
+        "operation": "subtract",
+        "operands": [
+          "5/6",
+          "1/4"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:different_denominators:subtract:3",
+      "skill_id": "different_denominators",
+      "role": "after_instruction_check",
+      "family_id": "task6:different_denominators:subtract",
+      "statement": "Вычислите 7/10 − 1/3.",
+      "answer_type": "rational",
+      "expected": [
+        "11/30"
+      ],
+      "verification": {
+        "operation": "subtract",
+        "operands": [
+          "7/10",
+          "1/3"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:same_denominator:subtract:1",
+      "skill_id": "same_denominator",
+      "role": "diagnostic",
+      "family_id": "task6:same_denominator:subtract",
+      "statement": "Вычислите 4/9 − 1/9.",
+      "answer_type": "rational",
+      "expected": [
+        "1/3"
+      ],
+      "verification": {
+        "operation": "subtract",
+        "operands": [
+          "4/9",
+          "1/9"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:same_denominator:subtract:2",
+      "skill_id": "same_denominator",
+      "role": "diagnostic",
+      "family_id": "task6:same_denominator:subtract",
+      "statement": "Вычислите 6/7 − 2/7.",
+      "answer_type": "rational",
+      "expected": [
+        "4/7"
+      ],
+      "verification": {
+        "operation": "subtract",
+        "operands": [
+          "6/7",
+          "2/7"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    },
+    {
+      "id": "task6:same_denominator:subtract:3",
+      "skill_id": "same_denominator",
+      "role": "after_instruction_check",
+      "family_id": "task6:same_denominator:subtract",
+      "statement": "Вычислите 8/11 − 3/11.",
+      "answer_type": "rational",
+      "expected": [
+        "5/11"
+      ],
+      "verification": {
+        "operation": "subtract",
+        "operands": [
+          "8/11",
+          "3/11"
+        ]
+      },
+      "feedback_policy": "withhold_solution_during_diagnosis",
+      "mastery_claim": false
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "fraction_add_rule",
+      "observation": "Ученик складывает числители и знаменатели.",
+      "candidates": [
+        {
+          "skill_id": "same_denominator",
+          "check": "Проверить сложение с одинаковым знаменателем."
+        },
+        {
+          "skill_id": "common_denominator",
+          "check": "Проверить только приведение без сложения."
+        },
+        {
+          "skill_id": "equivalent_fractions",
+          "check": "При затруднении в приведении проверить равенство дробей."
+        }
+      ],
+      "alternative": "Случайная ошибка; проверить новым примером без предварительного объяснения."
+    },
+    {
+      "id": "division_rule",
+      "observation": "При делении дробей ученик умножает их без обращения делителя.",
+      "candidates": [
+        {
+          "skill_id": "fraction_division",
+          "check": "Проверить деление отдельно."
+        },
+        {
+          "skill_id": "fraction_multiplication",
+          "check": "Если деление не выполнено, отделить умножение от правила обращения."
+        }
+      ],
+      "alternative": "Ошибка записи; уточнить действие ученика."
+    },
+    {
+      "id": "decimal_alignment",
+      "observation": "В сумме десятичных дробей неверен масштаб или разряд.",
+      "candidates": [
+        {
+          "skill_id": "1.3.3.s1",
+          "check": "Проверить сложение чисел с разной длиной дробной части."
+        }
+      ],
+      "alternative": "Пробел в разрядности либо вычислениях целых чисел; нужны дополнительные отдельные пробы, пока не размечены."
+    },
+    {
+      "id": "decimal_scale",
+      "observation": "Неверное положение запятой в произведении или частном.",
+      "candidates": [
+        {
+          "skill_id": "1.3.4.s1",
+          "check": "Проверить произведение отдельно."
+        },
+        {
+          "skill_id": "1.3.4.s2",
+          "check": "Проверить деление отдельно; назначать только при наличии этого действия в выбранном способе."
+        }
+      ],
+      "alternative": "Пробел в степени десяти или целочисленной арифметике; дополнительные основы пока не размечены."
+    },
+    {
+      "id": "conversion",
+      "observation": "Неверно преобразована запись дроби.",
+      "candidates": [
+        {
+          "skill_id": "mixed_conversion",
+          "check": "Проверить переход смешанного числа в неправильную дробь."
+        },
+        {
+          "skill_id": "1.3.5.s1",
+          "check": "Проверить десятичную запись → обыкновенная дробь."
+        },
+        {
+          "skill_id": "1.3.5.s2",
+          "check": "Проверить точную конечную десятичную запись."
+        }
+      ],
+      "alternative": "Выбирать проверку по конкретному преобразованию, а не назначать все три."
+    }
+  ]
+}

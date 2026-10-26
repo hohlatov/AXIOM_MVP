@@ -1,0 +1,4506 @@
+{
+  "metadata": {
+    "version": "preparation-graph-v1",
+    "numbers": [
+      12
+    ],
+    "internal_only": true,
+    "mastery_claim": false,
+    "relation_semantics": {
+      "contains": "Раздел → тема → подтема → навык.",
+      "helpful_before": "Навык → полезная предварительная основа; кандидат для проверки, а не доказанный пробел.",
+      "requires": "Заявленная зависимость конкретного способа решения; учитывать её область применения.",
+      "course_before": "Порядок курса из банка; не использовать как подтверждение диагностической зависимости.",
+      "diagnostic_prerequisite": "Что проверить отдельно при затруднении в текущем маршруте.",
+      "route_stage": "Позиция навыка в маршруте конкретной подготовки и ветки.",
+      "has_level": "Уровни тренировки навыка и доступное количество карточек.",
+      "harder": "Переход к следующему уровню того же навыка.",
+      "next_skill": "Порядок обучения; не равен обязательной зависимости навыков.",
+      "advances_to": "Переход к первому уровню следующего навыка после самостоятельных успехов.",
+      "available_at": "Карточка доступна на уровне маршрута; целевой навык не означает изолирующую диагностическую пробу."
+    },
+    "nodes": {
+      "practice_level": 33,
+      "practice_path": 1,
+      "section": 3,
+      "skill": 35,
+      "subtopic": 16,
+      "topic": 9
+    },
+    "edges": {
+      "advances_to": 10,
+      "contains": 60,
+      "course_before": 16,
+      "diagnostic_prerequisite": 52,
+      "harder": 22,
+      "has_level": 33,
+      "helpful_before": 50,
+      "next_skill": 15,
+      "route_stage": 11
+    },
+    "routes": [
+      {
+        "number": 12,
+        "branch": null,
+        "route_version": "formula-practice-v1",
+        "ordered_skills": [
+          "calc_product",
+          "calc_quotient",
+          "calc_brackets",
+          "calc_powers",
+          "calc_units",
+          "calc_unknown_product",
+          "calc_unknown_fraction",
+          "calc_unknown_linear",
+          "calc_unknown_square",
+          "calc_percent",
+          "calc_mixed"
+        ],
+        "entry_node": "practice_level:12:calc_product:1",
+        "rules": {
+          "independent_successes": 2,
+          "failures_before_prerequisite_probe": 2,
+          "max_remedial_depth": 8
+        },
+        "stage_count": 11,
+        "skills_including_remediation": 11,
+        "mastery_claim": false
+      }
+    ],
+    "source_policy": "Generated snapshot. Edit route configs, knowledge-bank hierarchy or preparation_skill_links.json, then regenerate. No student history, answers or solutions."
+  },
+  "nodes": [
+    {
+      "id": "practice_level:12:calc_brackets:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_brackets:1",
+      "title": "Скобки и порядок действий",
+      "skill_id": "calc_brackets",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 24,
+      "path_position": 3,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_brackets:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_brackets:2",
+      "title": "Скобки и порядок действий",
+      "skill_id": "calc_brackets",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 24,
+      "path_position": 3,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_brackets:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_brackets:3",
+      "title": "Скобки и порядок действий",
+      "skill_id": "calc_brackets",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 24,
+      "path_position": 3,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_mixed:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_mixed:1",
+      "title": "Смешанные расчёты",
+      "skill_id": "calc_mixed",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 36,
+      "path_position": 11,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_mixed:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_mixed:2",
+      "title": "Смешанные расчёты",
+      "skill_id": "calc_mixed",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 36,
+      "path_position": 11,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_mixed:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_mixed:3",
+      "title": "Смешанные расчёты",
+      "skill_id": "calc_mixed",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 36,
+      "path_position": 11,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_percent:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_percent:1",
+      "title": "Формулы с процентами",
+      "skill_id": "calc_percent",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 24,
+      "path_position": 10,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_percent:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_percent:2",
+      "title": "Формулы с процентами",
+      "skill_id": "calc_percent",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 24,
+      "path_position": 10,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_percent:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_percent:3",
+      "title": "Формулы с процентами",
+      "skill_id": "calc_percent",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 24,
+      "path_position": 10,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_powers:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_powers:1",
+      "title": "Степени и корни в формулах",
+      "skill_id": "calc_powers",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 24,
+      "path_position": 4,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_powers:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_powers:2",
+      "title": "Степени и корни в формулах",
+      "skill_id": "calc_powers",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 24,
+      "path_position": 4,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_powers:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_powers:3",
+      "title": "Степени и корни в формулах",
+      "skill_id": "calc_powers",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 24,
+      "path_position": 4,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_product:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_product:1",
+      "title": "Подстановка и умножение",
+      "skill_id": "calc_product",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 24,
+      "path_position": 1,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_product:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_product:2",
+      "title": "Подстановка и умножение",
+      "skill_id": "calc_product",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 24,
+      "path_position": 1,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_product:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_product:3",
+      "title": "Подстановка и умножение",
+      "skill_id": "calc_product",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 24,
+      "path_position": 1,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_quotient:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_quotient:1",
+      "title": "Деление в формуле",
+      "skill_id": "calc_quotient",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 24,
+      "path_position": 2,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_quotient:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_quotient:2",
+      "title": "Деление в формуле",
+      "skill_id": "calc_quotient",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 24,
+      "path_position": 2,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_quotient:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_quotient:3",
+      "title": "Деление в формуле",
+      "skill_id": "calc_quotient",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 24,
+      "path_position": 2,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_units:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_units:1",
+      "title": "Единицы измерения",
+      "skill_id": "calc_units",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 24,
+      "path_position": 5,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_units:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_units:2",
+      "title": "Единицы измерения",
+      "skill_id": "calc_units",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 24,
+      "path_position": 5,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_units:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_units:3",
+      "title": "Единицы измерения",
+      "skill_id": "calc_units",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 24,
+      "path_position": 5,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_fraction:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_fraction:1",
+      "title": "Неизвестное в дроби",
+      "skill_id": "calc_unknown_fraction",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 24,
+      "path_position": 7,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_fraction:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_fraction:2",
+      "title": "Неизвестное в дроби",
+      "skill_id": "calc_unknown_fraction",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 24,
+      "path_position": 7,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_fraction:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_fraction:3",
+      "title": "Неизвестное в дроби",
+      "skill_id": "calc_unknown_fraction",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 24,
+      "path_position": 7,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_linear:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_linear:1",
+      "title": "Несколько обратных действий",
+      "skill_id": "calc_unknown_linear",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 24,
+      "path_position": 8,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_linear:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_linear:2",
+      "title": "Несколько обратных действий",
+      "skill_id": "calc_unknown_linear",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 24,
+      "path_position": 8,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_linear:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_linear:3",
+      "title": "Несколько обратных действий",
+      "skill_id": "calc_unknown_linear",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 24,
+      "path_position": 8,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_product:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_product:1",
+      "title": "Неизвестный множитель",
+      "skill_id": "calc_unknown_product",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 24,
+      "path_position": 6,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_product:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_product:2",
+      "title": "Неизвестный множитель",
+      "skill_id": "calc_unknown_product",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 24,
+      "path_position": 6,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_product:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_product:3",
+      "title": "Неизвестный множитель",
+      "skill_id": "calc_unknown_product",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 24,
+      "path_position": 6,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_square:1",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_square:1",
+      "title": "Неизвестное в квадрате",
+      "skill_id": "calc_unknown_square",
+      "task_number": 12,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Простая формула и небольшие целые числа.",
+      "task_count": 24,
+      "path_position": 9,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_square:2",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_square:2",
+      "title": "Неизвестное в квадрате",
+      "skill_id": "calc_unknown_square",
+      "task_number": 12,
+      "difficulty": 2,
+      "level_title": "Связь действий",
+      "description": "Несколько действий, дробные значения и обратные вычисления.",
+      "task_count": 24,
+      "path_position": 9,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:12:calc_unknown_square:3",
+      "kind": "practice_level",
+      "source_id": "12:calc_unknown_square:3",
+      "title": "Неизвестное в квадрате",
+      "skill_id": "calc_unknown_square",
+      "task_number": 12,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Разные формулы и сочетание изученных действий.",
+      "task_count": 24,
+      "path_position": 9,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_path:12",
+      "kind": "practice_path",
+      "source_id": "12",
+      "title": "Маршрут подготовки №12",
+      "task_number": 12,
+      "rules": {
+        "independent_successes": 2,
+        "failures_before_prerequisite_probe": 2,
+        "max_remedial_depth": 8
+      },
+      "route_version": "formula-practice-v1"
+    },
+    {
+      "id": "section:1",
+      "kind": "section",
+      "source_id": "1",
+      "title": "Числа и вычисления"
+    },
+    {
+      "id": "section:2",
+      "kind": "section",
+      "source_id": "2",
+      "title": "Алгебраические выражения"
+    },
+    {
+      "id": "section:3",
+      "kind": "section",
+      "source_id": "3",
+      "title": "Уравнения и системы"
+    },
+    {
+      "id": "skill:1.4.1.s2",
+      "kind": "skill",
+      "source_id": "1.4.1.s2",
+      "title": "приводить величины к одинаковым единицам"
+    },
+    {
+      "id": "skill:1.4.4.s1",
+      "kind": "skill",
+      "source_id": "1.4.4.s1",
+      "title": "находить процент от числа"
+    },
+    {
+      "id": "skill:1.4.5.s1",
+      "kind": "skill",
+      "source_id": "1.4.5.s1",
+      "title": "восстанавливать число по проценту"
+    },
+    {
+      "id": "skill:1.5.1.s1",
+      "kind": "skill",
+      "source_id": "1.5.1.s1",
+      "title": "вычислять степень"
+    },
+    {
+      "id": "skill:1.5.1.s2",
+      "kind": "skill",
+      "source_id": "1.5.1.s2",
+      "title": "определять число и степень"
+    },
+    {
+      "id": "skill:1.6.1.s1",
+      "kind": "skill",
+      "source_id": "1.6.1.s1",
+      "title": "вычислять корни из полных квадратов"
+    },
+    {
+      "id": "skill:2.1.1.s1",
+      "kind": "skill",
+      "source_id": "2.1.1.s1",
+      "title": "подставлять значения переменных"
+    },
+    {
+      "id": "skill:2.2.2.s1",
+      "kind": "skill",
+      "source_id": "2.2.2.s1",
+      "title": "раскрывать скобки"
+    },
+    {
+      "id": "skill:3.1.1.s1",
+      "kind": "skill",
+      "source_id": "3.1.1.s1",
+      "title": "решать ax+b=0"
+    },
+    {
+      "id": "skill:3.1.1.s2",
+      "kind": "skill",
+      "source_id": "3.1.1.s2",
+      "title": "раскрывать скобки"
+    },
+    {
+      "id": "skill:3.2.1.s1",
+      "kind": "skill",
+      "source_id": "3.2.1.s1",
+      "title": "решать ax²=0"
+    },
+    {
+      "id": "skill:3.2.1.s2",
+      "kind": "skill",
+      "source_id": "3.2.1.s2",
+      "title": "решать ax²+c=0"
+    },
+    {
+      "id": "skill:calc_brackets",
+      "kind": "skill",
+      "source_id": "calc_brackets",
+      "title": "Скобки и порядок действий"
+    },
+    {
+      "id": "skill:calc_mixed",
+      "kind": "skill",
+      "source_id": "calc_mixed",
+      "title": "Смешанные расчёты"
+    },
+    {
+      "id": "skill:calc_percent",
+      "kind": "skill",
+      "source_id": "calc_percent",
+      "title": "Формулы с процентами"
+    },
+    {
+      "id": "skill:calc_powers",
+      "kind": "skill",
+      "source_id": "calc_powers",
+      "title": "Степени и корни в формулах"
+    },
+    {
+      "id": "skill:calc_product",
+      "kind": "skill",
+      "source_id": "calc_product",
+      "title": "Подстановка и умножение"
+    },
+    {
+      "id": "skill:calc_quotient",
+      "kind": "skill",
+      "source_id": "calc_quotient",
+      "title": "Деление в формуле"
+    },
+    {
+      "id": "skill:calc_units",
+      "kind": "skill",
+      "source_id": "calc_units",
+      "title": "Единицы измерения"
+    },
+    {
+      "id": "skill:calc_unknown_fraction",
+      "kind": "skill",
+      "source_id": "calc_unknown_fraction",
+      "title": "Неизвестное в дроби"
+    },
+    {
+      "id": "skill:calc_unknown_linear",
+      "kind": "skill",
+      "source_id": "calc_unknown_linear",
+      "title": "Несколько обратных действий"
+    },
+    {
+      "id": "skill:calc_unknown_product",
+      "kind": "skill",
+      "source_id": "calc_unknown_product",
+      "title": "Неизвестный множитель"
+    },
+    {
+      "id": "skill:calc_unknown_square",
+      "kind": "skill",
+      "source_id": "calc_unknown_square",
+      "title": "Неизвестное в квадрате"
+    },
+    {
+      "id": "skill:common_denominator",
+      "kind": "skill",
+      "source_id": "common_denominator",
+      "title": "Приводить дроби к общему или заданному знаменателю"
+    },
+    {
+      "id": "skill:different_denominators",
+      "kind": "skill",
+      "source_id": "different_denominators",
+      "title": "Складывать и вычитать дроби с разными знаменателями"
+    },
+    {
+      "id": "skill:equivalent_fractions",
+      "kind": "skill",
+      "source_id": "equivalent_fractions",
+      "title": "Использовать основное свойство дроби"
+    },
+    {
+      "id": "skill:fraction_division",
+      "kind": "skill",
+      "source_id": "fraction_division",
+      "title": "Делить дроби с использованием обратной дроби"
+    },
+    {
+      "id": "skill:fraction_meaning",
+      "kind": "skill",
+      "source_id": "fraction_meaning",
+      "title": "Интерпретировать обыкновенную дробь как часть целого и результат деления"
+    },
+    {
+      "id": "skill:fraction_multiplication",
+      "kind": "skill",
+      "source_id": "fraction_multiplication",
+      "title": "Умножать обыкновенные дроби"
+    },
+    {
+      "id": "skill:fraction_of_number",
+      "kind": "skill",
+      "source_id": "fraction_of_number",
+      "title": "Находить дробь от числа"
+    },
+    {
+      "id": "skill:integer_add_different_signs",
+      "kind": "skill",
+      "source_id": "integer_add_different_signs",
+      "title": "Сложение целых чисел разных знаков"
+    },
+    {
+      "id": "skill:lcm_basic",
+      "kind": "skill",
+      "source_id": "lcm_basic",
+      "title": "Понимание НОК"
+    },
+    {
+      "id": "skill:number_by_fraction",
+      "kind": "skill",
+      "source_id": "number_by_fraction",
+      "title": "Находить число по известной его дроби"
+    },
+    {
+      "id": "skill:order_of_operations",
+      "kind": "skill",
+      "source_id": "order_of_operations",
+      "title": "Соблюдать порядок действий в выражениях с дробями"
+    },
+    {
+      "id": "skill:same_denominator",
+      "kind": "skill",
+      "source_id": "same_denominator",
+      "title": "Складывать и вычитать дроби с одинаковыми знаменателями"
+    },
+    {
+      "id": "subtopic:1.1.13",
+      "kind": "subtopic",
+      "source_id": "1.1.13",
+      "title": "Наименьшее общее кратное"
+    },
+    {
+      "id": "subtopic:1.1.6",
+      "kind": "subtopic",
+      "source_id": "1.1.6",
+      "title": "Действия с целыми числами и правила знаков"
+    },
+    {
+      "id": "subtopic:1.2.1",
+      "kind": "subtopic",
+      "source_id": "1.2.1",
+      "title": "Понятие обыкновенной дроби. Правильные, неправильные дроби и смешанные числа"
+    },
+    {
+      "id": "subtopic:1.2.2",
+      "kind": "subtopic",
+      "source_id": "1.2.2",
+      "title": "Основное свойство дроби. Сокращение и сравнение дробей"
+    },
+    {
+      "id": "subtopic:1.2.3",
+      "kind": "subtopic",
+      "source_id": "1.2.3",
+      "title": "Сложение и вычитание обыкновенных дробей"
+    },
+    {
+      "id": "subtopic:1.2.4",
+      "kind": "subtopic",
+      "source_id": "1.2.4",
+      "title": "Умножение и деление обыкновенных дробей"
+    },
+    {
+      "id": "subtopic:1.2.6",
+      "kind": "subtopic",
+      "source_id": "1.2.6",
+      "title": "Числовые выражения с обыкновенными дробями"
+    },
+    {
+      "id": "subtopic:1.4.1",
+      "kind": "subtopic",
+      "source_id": "1.4.1",
+      "title": "Отношения"
+    },
+    {
+      "id": "subtopic:1.4.4",
+      "kind": "subtopic",
+      "source_id": "1.4.4",
+      "title": "Процент от числа"
+    },
+    {
+      "id": "subtopic:1.4.5",
+      "kind": "subtopic",
+      "source_id": "1.4.5",
+      "title": "Число по его проценту"
+    },
+    {
+      "id": "subtopic:1.5.1",
+      "kind": "subtopic",
+      "source_id": "1.5.1",
+      "title": "Степень с натуральным показателем"
+    },
+    {
+      "id": "subtopic:1.6.1",
+      "kind": "subtopic",
+      "source_id": "1.6.1",
+      "title": "Арифметический квадратный корень"
+    },
+    {
+      "id": "subtopic:2.1.1",
+      "kind": "subtopic",
+      "source_id": "2.1.1",
+      "title": "Значение алгебраического выражения"
+    },
+    {
+      "id": "subtopic:2.2.2",
+      "kind": "subtopic",
+      "source_id": "2.2.2",
+      "title": "Сложение и вычитание многочленов"
+    },
+    {
+      "id": "subtopic:3.1.1",
+      "kind": "subtopic",
+      "source_id": "3.1.1",
+      "title": "Линейные уравнения"
+    },
+    {
+      "id": "subtopic:3.2.1",
+      "kind": "subtopic",
+      "source_id": "3.2.1",
+      "title": "Неполные квадратные уравнения"
+    },
+    {
+      "id": "topic:1.1",
+      "kind": "topic",
+      "source_id": "1.1",
+      "title": "Натуральные и целые числа"
+    },
+    {
+      "id": "topic:1.2",
+      "kind": "topic",
+      "source_id": "1.2",
+      "title": "Обыкновенные дроби"
+    },
+    {
+      "id": "topic:1.4",
+      "kind": "topic",
+      "source_id": "1.4",
+      "title": "Отношения, пропорции и проценты"
+    },
+    {
+      "id": "topic:1.5",
+      "kind": "topic",
+      "source_id": "1.5",
+      "title": "Степени"
+    },
+    {
+      "id": "topic:1.6",
+      "kind": "topic",
+      "source_id": "1.6",
+      "title": "Квадратные корни"
+    },
+    {
+      "id": "topic:2.1",
+      "kind": "topic",
+      "source_id": "2.1",
+      "title": "Буквенные и числовые выражения"
+    },
+    {
+      "id": "topic:2.2",
+      "kind": "topic",
+      "source_id": "2.2",
+      "title": "Многочлены"
+    },
+    {
+      "id": "topic:3.1",
+      "kind": "topic",
+      "source_id": "3.1",
+      "title": "Линейные уравнения"
+    },
+    {
+      "id": "topic:3.2",
+      "kind": "topic",
+      "source_id": "3.2",
+      "title": "Квадратные уравнения"
+    }
+  ],
+  "edges": [
+    {
+      "id": "007152599fcb6e31a151aeca",
+      "source": "section:3",
+      "target": "topic:3.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "01a6585ab2e54080336cf375",
+      "source": "skill:different_denominators",
+      "target": "skill:same_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "0335e586226a1826db022123",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_unknown_square",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "03c3fb06585b09ee74ab5592",
+      "source": "skill:calc_unknown_fraction",
+      "target": "skill:calc_unknown_linear",
+      "relation": "next_skill",
+      "source_file": "formula_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "05c0cc69d00dcf5e9ae36615",
+      "source": "skill:calc_powers",
+      "target": "practice_level:12:calc_powers:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "078ee829c6974ab90df5f391",
+      "source": "skill:calc_mixed",
+      "target": "skill:calc_percent",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "0803ad08f09e86c1996b8d25",
+      "source": "topic:1.6",
+      "target": "topic:1.5",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "0887fb2486cd0adb6d301af9",
+      "source": "skill:calc_percent",
+      "target": "skill:calc_brackets",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "08c76420ce2a7de262c2bd13",
+      "source": "skill:3.2.1.s2",
+      "target": "skill:3.2.1.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "equation_practice_routes.json",
+      "branch": "quadratic",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "0aaadf85d2b20bcd89151611",
+      "source": "skill:calc_unknown_square",
+      "target": "skill:calc_powers",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "0c24a8f60f4c03736e384888",
+      "source": "practice_level:12:calc_unknown_fraction:1",
+      "target": "practice_level:12:calc_unknown_fraction:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "0d1b73c843f0e49bc0a0d400",
+      "source": "subtopic:1.2.2",
+      "target": "skill:equivalent_fractions",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "0d813245edbea965438b925e",
+      "source": "skill:fraction_division",
+      "target": "skill:fraction_multiplication",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "0de1d43f9c40a018592db735",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_mixed",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "110afdc0100bed2540910d0a",
+      "source": "skill:calc_brackets",
+      "target": "practice_level:12:calc_brackets:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "123c0bea3ecefee9583ead61",
+      "source": "skill:calc_powers",
+      "target": "skill:calc_quotient",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "12f093286fc58444ee221813",
+      "source": "skill:calc_brackets",
+      "target": "practice_level:12:calc_brackets:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "12f41e420da5c3e67da103ff",
+      "source": "skill:calc_unknown_linear",
+      "target": "practice_level:12:calc_unknown_linear:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "1507d8283a9b30ea2fc75a3b",
+      "source": "subtopic:1.5.1",
+      "target": "skill:1.5.1.s2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "1634ead57f98344eaf7429d8",
+      "source": "skill:calc_units",
+      "target": "skill:1.4.1.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если данные заданы в разных единицах измерения.",
+      "rationale": "Если данные заданы в разных единицах измерения. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "167ec1b111d3903a4cc8def3",
+      "source": "practice_level:12:calc_product:3",
+      "target": "practice_level:12:calc_quotient:1",
+      "relation": "advances_to",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "16c7844e84e7c83b009cdd7d",
+      "source": "skill:order_of_operations",
+      "target": "skill:fraction_division",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "17ee393f6960205ac4442004",
+      "source": "skill:1.5.1.s1",
+      "target": "skill:1.5.1.s2",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "power_root_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "18195ad23e3ae6a21023413c",
+      "source": "subtopic:3.1.1",
+      "target": "skill:3.1.1.s2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "182f01c8b0e5ab5994fd687d",
+      "source": "skill:different_denominators",
+      "target": "skill:same_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "1a2cf56a614c39f9d57d957f",
+      "source": "skill:calc_brackets",
+      "target": "practice_level:12:calc_brackets:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "1a3e262aaaa6657819e4f17e",
+      "source": "subtopic:1.2.4",
+      "target": "subtopic:1.2.2",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "1a901856e6d5794025dae6e8",
+      "source": "subtopic:1.2.6",
+      "target": "subtopic:1.2.3",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "1ad6f794b6656eb849a0a752",
+      "source": "practice_path:12",
+      "target": "skill:calc_unknown_product",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 6,
+      "task_number": 12
+    },
+    {
+      "id": "1b8f42f2fda5db5567eaace6",
+      "source": "skill:3.1.1.s1",
+      "target": "skill:integer_add_different_signs",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Вычисление свободного члена требует действий со знаками.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general"
+      ],
+      "sources": [
+        "skill_links.json"
+      ]
+    },
+    {
+      "id": "1bdbe563d810facbbeefdfc4",
+      "source": "practice_level:12:calc_quotient:1",
+      "target": "practice_level:12:calc_quotient:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "1c3ee72607af7f7777b26710",
+      "source": "skill:calc_powers",
+      "target": "skill:1.6.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если в формуле требуется вычислить квадратный корень.",
+      "rationale": "Если в формуле требуется вычислить квадратный корень. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "1d1acf2d2564691b1d8ab535",
+      "source": "skill:calc_unknown_linear",
+      "target": "practice_level:12:calc_unknown_linear:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "1db092a8793e371397fdb828",
+      "source": "section:3",
+      "target": "topic:3.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "1dfb157e68d72773ddb708f9",
+      "source": "skill:fraction_multiplication",
+      "target": "skill:fraction_division",
+      "relation": "next_skill",
+      "source_file": "fraction_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "1e119e41b087c0ea36a3902d",
+      "source": "skill:calc_brackets",
+      "target": "skill:calc_quotient",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "2016530f1da06d185f1be879",
+      "source": "skill:calc_percent",
+      "target": "skill:1.4.4.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При прямом вычислении процента от известной величины.",
+      "rationale": "При прямом вычислении процента от известной величины. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "24942b6a4c6167508380d2a4",
+      "source": "subtopic:1.1.13",
+      "target": "skill:lcm_basic",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "2560e71b580099e50f4a5dbf",
+      "source": "skill:calc_units",
+      "target": "skill:calc_product",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "25c54c1a203a11659e425158",
+      "source": "skill:1.5.1.s2",
+      "target": "skill:1.5.1.s1",
+      "relation": "next_skill",
+      "source_file": "power_root_practice_routes.json",
+      "branch": "powers",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "2813d9dc91145c7fd766de20",
+      "source": "topic:1.2",
+      "target": "subtopic:1.2.6",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "29f14ec6d1cf151c5150d40e",
+      "source": "skill:calc_unknown_fraction",
+      "target": "practice_level:12:calc_unknown_fraction:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "2a7757d8ddb249d54de4151f",
+      "source": "skill:common_denominator",
+      "target": "skill:equivalent_fractions",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "2d39dfeb4880e22eb13fc55f",
+      "source": "skill:calc_units",
+      "target": "skill:calc_unknown_product",
+      "relation": "next_skill",
+      "source_file": "formula_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "2d8b4a95aa91e96f08939505",
+      "source": "subtopic:1.2.3",
+      "target": "skill:different_denominators",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "2e15b26720ac46d12ea6f6c2",
+      "source": "topic:3.2",
+      "target": "subtopic:3.2.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "2e6162ff4d3d6c2409543c69",
+      "source": "practice_level:12:calc_quotient:3",
+      "target": "practice_level:12:calc_brackets:1",
+      "relation": "advances_to",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "308a3605110d0a30437577f6",
+      "source": "practice_level:12:calc_percent:2",
+      "target": "practice_level:12:calc_percent:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "315ce9e203c91d12f48677ce",
+      "source": "skill:calc_unknown_linear",
+      "target": "skill:calc_unknown_fraction",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "316b784898a791d99c4192ff",
+      "source": "subtopic:1.2.4",
+      "target": "skill:fraction_of_number",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "3211cca04509702433c26d8a",
+      "source": "topic:3.2",
+      "target": "topic:1.6",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "322594ba645c55f0efb75904",
+      "source": "practice_level:12:calc_unknown_linear:2",
+      "target": "practice_level:12:calc_unknown_linear:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "33094cbf7fd90c939e06abca",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_product",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "3313895d3aa62ddb15d15da6",
+      "source": "skill:calc_unknown_product",
+      "target": "practice_level:12:calc_unknown_product:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "332b9756afcd79cbe0443157",
+      "source": "skill:fraction_division",
+      "target": "skill:fraction_multiplication",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Деление заменяется умножением на обратную дробь.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "preparation_6"
+      ],
+      "sources": [
+        "skill_links.json",
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "342ed4ae5474f00de09a157e",
+      "source": "skill:different_denominators",
+      "target": "skill:common_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "348dcc51d90812ab09aad064",
+      "source": "practice_level:12:calc_unknown_product:2",
+      "target": "practice_level:12:calc_unknown_product:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "34d92bcccda2ec7bf90bf5cc",
+      "source": "skill:calc_unknown_square",
+      "target": "skill:calc_unknown_fraction",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "35ea72c1eeb74438ac0a264e",
+      "source": "subtopic:3.2.1",
+      "target": "skill:3.2.1.s2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "366911e051e3217cc2c14a06",
+      "source": "skill:calc_unknown_linear",
+      "target": "skill:calc_unknown_fraction",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "3a48b4b92f5d7f78b27753ca",
+      "source": "skill:calc_brackets",
+      "target": "skill:calc_product",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "3ab23a192f73e6d9e141da63",
+      "source": "skill:calc_unknown_product",
+      "target": "skill:calc_product",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "3acd7e95046c9fec9935770d",
+      "source": "practice_path:12",
+      "target": "skill:calc_quotient",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 2,
+      "task_number": 12
+    },
+    {
+      "id": "3c7ca1f177ff6e67b89c553f",
+      "source": "topic:2.2",
+      "target": "topic:2.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "3c96aec93f04df879183450d",
+      "source": "skill:calc_mixed",
+      "target": "practice_level:12:calc_mixed:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "3d7ed7380e230a2ee2d4a44b",
+      "source": "practice_level:12:calc_brackets:2",
+      "target": "practice_level:12:calc_brackets:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "3de2960d7b17db2b8846a85a",
+      "source": "skill:calc_mixed",
+      "target": "skill:calc_unknown_square",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "3e1dfcc65bc6534174c6ec63",
+      "source": "topic:2.2",
+      "target": "subtopic:2.2.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "3e6590740835b4247ae65c35",
+      "source": "topic:1.2",
+      "target": "subtopic:1.2.3",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "3ec5dabc7efb0a84a3901c02",
+      "source": "topic:1.1",
+      "target": "subtopic:1.1.13",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "3eed5e060cb1cf9c27ead6c2",
+      "source": "skill:calc_percent",
+      "target": "skill:1.4.5.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если требуется восстановить исходную величину по процентной части.",
+      "rationale": "Если требуется восстановить исходную величину по процентной части. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "3feb145d0d6f3386162ecc70",
+      "source": "skill:calc_percent",
+      "target": "skill:calc_unknown_linear",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "42716c6667faa06dba489a55",
+      "source": "skill:same_denominator",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "42a9be08db634c2f664aa098",
+      "source": "practice_level:12:calc_powers:1",
+      "target": "practice_level:12:calc_powers:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "4359c17a814654ee1803d841",
+      "source": "skill:calc_unknown_fraction",
+      "target": "skill:calc_unknown_product",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "436982c636226c7455530320",
+      "source": "skill:calc_powers",
+      "target": "skill:1.5.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если формула содержит квадрат величины.",
+      "rationale": "Если формула содержит квадрат величины. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "446b368e85d02b1510ab70ad",
+      "source": "practice_path:12",
+      "target": "skill:calc_unknown_fraction",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 7,
+      "task_number": 12
+    },
+    {
+      "id": "448359f390f607bb822353a0",
+      "source": "subtopic:2.2.2",
+      "target": "skill:2.2.2.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "467fd1777307117ce17f7a74",
+      "source": "skill:order_of_operations",
+      "target": "skill:different_denominators",
+      "relation": "helpful_before",
+      "scope": "preparation_6",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "fraction_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_6"
+      ],
+      "sources": [
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "48b937b681c33e561f229d51",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_powers",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "48c171b83df114c205dc1c2b",
+      "source": "skill:calc_powers",
+      "target": "skill:calc_product",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "496196d92494ff1114111895",
+      "source": "skill:calc_unknown_square",
+      "target": "skill:calc_percent",
+      "relation": "next_skill",
+      "source_file": "formula_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "4acbc5cbafd516789752df68",
+      "source": "section:1",
+      "target": "topic:1.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "4ae58d302ff51be5e8d35185",
+      "source": "practice_level:12:calc_unknown_linear:3",
+      "target": "practice_level:12:calc_unknown_square:1",
+      "relation": "advances_to",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "4b6ed30e30af32b034091c75",
+      "source": "topic:1.4",
+      "target": "subtopic:1.4.5",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "4b817b17c04bb321516d0c4b",
+      "source": "skill:1.6.1.s1",
+      "target": "skill:1.5.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Вычисление корня из полного квадрата опирается на связь корня с возведением в квадрат.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_6_8_9"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "4c63e1244820997603843d55",
+      "source": "skill:calc_quotient",
+      "target": "skill:calc_brackets",
+      "relation": "next_skill",
+      "source_file": "formula_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "4df763b837b8120b6a04a83d",
+      "source": "subtopic:1.2.2",
+      "target": "subtopic:1.2.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "4e0de6ac04cdd53e72362f2c",
+      "source": "practice_level:12:calc_units:1",
+      "target": "practice_level:12:calc_units:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "4eb29e0857c8828a7ee70d09",
+      "source": "skill:calc_product",
+      "target": "practice_level:12:calc_product:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "4ec08ddd2aaca697cd6250eb",
+      "source": "skill:calc_brackets",
+      "target": "skill:order_of_operations",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если ошибка связана с последовательностью вычислений.",
+      "rationale": "Если ошибка связана с последовательностью вычислений. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "4f19e8b33120f881991aad82",
+      "source": "practice_level:12:calc_brackets:1",
+      "target": "practice_level:12:calc_brackets:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "51004150cd0e7cf6baa5b097",
+      "source": "skill:different_denominators",
+      "target": "skill:common_denominator",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Перед сложением нужны одинаковые знаменатели.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "preparation_6"
+      ],
+      "sources": [
+        "skill_links.json",
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "521a029254c860ef2c9aa0de",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_unknown_linear",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "54598d12f4e9a43020098a0c",
+      "source": "skill:calc_brackets",
+      "target": "skill:calc_powers",
+      "relation": "next_skill",
+      "source_file": "formula_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "54639ae508e6229f7a30a43d",
+      "source": "section:1",
+      "target": "topic:1.4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "56fa9ebc1b295f1206c95cd9",
+      "source": "skill:calc_unknown_square",
+      "target": "skill:calc_powers",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "573166be62b9cd478a6dbca6",
+      "source": "skill:1.5.1.s1",
+      "target": "skill:1.5.1.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_8",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "power_root_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_8"
+      ],
+      "sources": [
+        "power_root_practice_routes.json"
+      ]
+    },
+    {
+      "id": "574c8384d2f23e8e3d26fa59",
+      "source": "subtopic:2.1.1",
+      "target": "skill:2.1.1.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "57977637287e78323336da3d",
+      "source": "practice_path:12",
+      "target": "skill:calc_percent",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 10,
+      "task_number": 12
+    },
+    {
+      "id": "584db3e1aec278291edd9842",
+      "source": "skill:calc_unknown_linear",
+      "target": "skill:calc_brackets",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "5870ba4f0650e85d0cd373dd",
+      "source": "practice_path:12",
+      "target": "skill:calc_mixed",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 11,
+      "task_number": 12
+    },
+    {
+      "id": "5a1143627887feae5b300fb0",
+      "source": "skill:calc_product",
+      "target": "practice_level:12:calc_product:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "5cef2a6f36ecaff7df1e1b99",
+      "source": "skill:common_denominator",
+      "target": "skill:lcm_basic",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "НОК помогает выбрать наименьший общий знаменатель.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general"
+      ],
+      "sources": [
+        "skill_links.json"
+      ]
+    },
+    {
+      "id": "5d0ccfb74aa1ae7a5e7ef517",
+      "source": "skill:calc_quotient",
+      "target": "practice_level:12:calc_quotient:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "5dad19398a8ec4739443aa01",
+      "source": "skill:order_of_operations",
+      "target": "skill:different_denominators",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "5e65e1d9ae001c64bb3dfa3c",
+      "source": "skill:calc_mixed",
+      "target": "practice_level:12:calc_mixed:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "5ea18494bbf4039a436b55ea",
+      "source": "skill:calc_unknown_product",
+      "target": "practice_level:12:calc_unknown_product:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "5f583465e1f7aa4e3c76aecb",
+      "source": "skill:3.2.1.s2",
+      "target": "skill:1.6.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Для уравнения x² = a нужно находить квадратный корень и учитывать возможные знаки.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_6_8_9"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "60e2132d390fcc5872f3e401",
+      "source": "subtopic:1.4.5",
+      "target": "skill:1.4.5.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "64a046e6b3be06937c4e0cc8",
+      "source": "practice_level:12:calc_units:3",
+      "target": "practice_level:12:calc_unknown_product:1",
+      "relation": "advances_to",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "65e7bd5374892352cfc1ba11",
+      "source": "skill:calc_units",
+      "target": "skill:calc_quotient",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "6611902351ff283be67b544a",
+      "source": "skill:same_denominator",
+      "target": "skill:different_denominators",
+      "relation": "next_skill",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "6768d69990403755ed2b147a",
+      "source": "skill:fraction_division",
+      "target": "skill:fraction_multiplication",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "69d8445c339408a0345ea363",
+      "source": "subtopic:1.2.4",
+      "target": "skill:fraction_division",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "6c49dbd53c14b2921f386493",
+      "source": "skill:common_denominator",
+      "target": "skill:equivalent_fractions",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "6d1fd4af4f00341b4c0d0026",
+      "source": "practice_level:12:calc_brackets:3",
+      "target": "practice_level:12:calc_powers:1",
+      "relation": "advances_to",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "6eea606978af16110edceb69",
+      "source": "skill:3.1.1.s2",
+      "target": "skill:2.2.2.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Уравнения со скобками требуют правильного раскрытия скобок.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_6_8_9"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "6f9a975014a3e09708cd9266",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_unknown_fraction",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "73c6346f954033e5b4c74df6",
+      "source": "practice_level:12:calc_product:1",
+      "target": "practice_level:12:calc_product:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "752c1f220d36eb8a53c7360b",
+      "source": "subtopic:1.4.5",
+      "target": "subtopic:1.4.4",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "76228713059dc1164a6e10b2",
+      "source": "practice_level:12:calc_units:2",
+      "target": "practice_level:12:calc_units:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "7660d359121dc4c92bcdb205",
+      "source": "practice_level:12:calc_quotient:2",
+      "target": "practice_level:12:calc_quotient:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "7b09e2ab07ee443b9cebc102",
+      "source": "skill:calc_product",
+      "target": "skill:calc_quotient",
+      "relation": "next_skill",
+      "source_file": "formula_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "7b0c305facb8dd0476e1a95e",
+      "source": "skill:calc_quotient",
+      "target": "practice_level:12:calc_quotient:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "7b79acda9ee9f5176691202f",
+      "source": "skill:different_denominators",
+      "target": "skill:common_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "7c9bee603f6a43cc7e08f782",
+      "source": "skill:calc_mixed",
+      "target": "skill:calc_unknown_linear",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "7d1719fbc3d85574f65b6741",
+      "source": "subtopic:1.5.1",
+      "target": "skill:1.5.1.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "7f2e5465ba6ca18101d804c4",
+      "source": "skill:calc_brackets",
+      "target": "skill:calc_quotient",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "7f7d19a7454566344c6e7ea9",
+      "source": "subtopic:1.1.6",
+      "target": "skill:integer_add_different_signs",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "8219e24eab4a87032a6e3c67",
+      "source": "skill:calc_percent",
+      "target": "skill:calc_brackets",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "8322c03369fa18aa15e895cd",
+      "source": "skill:3.1.1.s2",
+      "target": "skill:3.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_9",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "equation_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_9"
+      ],
+      "sources": [
+        "equation_practice_routes.json"
+      ]
+    },
+    {
+      "id": "859987ae4f1c535a0cc92cca",
+      "source": "skill:same_denominator",
+      "target": "skill:fraction_meaning",
+      "relation": "helpful_before",
+      "scope": "preparation_6",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "fraction_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_6"
+      ],
+      "sources": [
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "8662aea896f4a9b35c49968f",
+      "source": "practice_path:12",
+      "target": "skill:calc_unknown_square",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 9,
+      "task_number": 12
+    },
+    {
+      "id": "88ea78b78e075367fe800d96",
+      "source": "skill:fraction_multiplication",
+      "target": "skill:fraction_division",
+      "relation": "next_skill",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "89947c9432d2714768292325",
+      "source": "section:2",
+      "target": "topic:2.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "89cce8c4560e94b532bbba4f",
+      "source": "skill:equivalent_fractions",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "8b1c7b620fc89ed9ad3783d6",
+      "source": "subtopic:3.1.1",
+      "target": "skill:3.1.1.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "8b3840b29a640c07f64583cc",
+      "source": "skill:equivalent_fractions",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "8d342fc0f717526be5ce7e60",
+      "source": "skill:order_of_operations",
+      "target": "skill:different_denominators",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "8d5ed9e36bd366f2a34a80f4",
+      "source": "skill:calc_mixed",
+      "target": "practice_level:12:calc_mixed:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "8d61d9e175eac5181d02fcaf",
+      "source": "topic:1.5",
+      "target": "topic:1.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "8d99e9ba1a5f9a0fac5f12cf",
+      "source": "skill:calc_percent",
+      "target": "practice_level:12:calc_percent:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "8dacc12b1da02da31e47c0c4",
+      "source": "skill:3.2.1.s2",
+      "target": "skill:3.2.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_9",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "equation_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_9"
+      ],
+      "sources": [
+        "equation_practice_routes.json"
+      ]
+    },
+    {
+      "id": "8dba32e227419aa552851151",
+      "source": "topic:1.2",
+      "target": "subtopic:1.2.4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "8e5fd36ecb43b3d23a02113c",
+      "source": "skill:calc_mixed",
+      "target": "skill:calc_units",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "9211f998856fe71d0df0b8b0",
+      "source": "skill:calc_powers",
+      "target": "skill:calc_quotient",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "92caecd5ec370338ea178e28",
+      "source": "practice_level:12:calc_powers:2",
+      "target": "practice_level:12:calc_powers:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "936056655f85b265ae5f5d7f",
+      "source": "topic:1.2",
+      "target": "topic:1.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "944beb21c2b8f17cea917eb9",
+      "source": "skill:calc_percent",
+      "target": "practice_level:12:calc_percent:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "94fac788a3d35e5e1f5a75dc",
+      "source": "practice_level:12:calc_unknown_product:3",
+      "target": "practice_level:12:calc_unknown_fraction:1",
+      "relation": "advances_to",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "954e2313d30e91d1e25ed1e3",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_quotient",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "95524ed7cc9f418ddfe358dc",
+      "source": "skill:calc_powers",
+      "target": "skill:calc_product",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "956737a8c3ddbd96958cbcc2",
+      "source": "topic:1.4",
+      "target": "subtopic:1.4.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "96f54b995ca4516b757df826",
+      "source": "skill:calc_brackets",
+      "target": "skill:calc_product",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "97bafcbe2cf6fffec37031b8",
+      "source": "skill:calc_product",
+      "target": "practice_level:12:calc_product:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "9891b569a6fcdbd3d416d771",
+      "source": "section:1",
+      "target": "topic:1.6",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "99e33b47a499f283d7d69d85",
+      "source": "topic:1.6",
+      "target": "subtopic:1.6.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "9af78d9d1e26b0413bebe0cd",
+      "source": "subtopic:1.2.3",
+      "target": "skill:same_denominator",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "9bde9b13fa8260a55765ece2",
+      "source": "subtopic:1.2.3",
+      "target": "subtopic:1.2.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "9cc0ad0c5fdaa08b5f2dd249",
+      "source": "subtopic:1.2.1",
+      "target": "skill:fraction_meaning",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "9deea9276e180e99fa787ae7",
+      "source": "skill:calc_unknown_product",
+      "target": "skill:3.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При нахождении неизвестного множителя после подстановки известных величин.",
+      "rationale": "При нахождении неизвестного множителя после подстановки известных величин. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "a04b6192da9f8afe365fe0b1",
+      "source": "skill:order_of_operations",
+      "target": "skill:fraction_multiplication",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "a1759474113d215e6cb21a0f",
+      "source": "subtopic:1.2.4",
+      "target": "skill:number_by_fraction",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "a58190c3fe89c0b33e42ea59",
+      "source": "skill:calc_quotient",
+      "target": "practice_level:12:calc_quotient:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "a65950c370ec8a16c8e5a086",
+      "source": "skill:common_denominator",
+      "target": "skill:equivalent_fractions",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "a81ae0af121660137ff853cf",
+      "source": "subtopic:1.2.4",
+      "target": "skill:fraction_multiplication",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "a97c68f1b293a2b9c0a3b4a3",
+      "source": "skill:order_of_operations",
+      "target": "skill:different_denominators",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "aa8f39314a55d1ab1a7dbf83",
+      "source": "practice_path:12",
+      "target": "skill:calc_powers",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 4,
+      "task_number": 12
+    },
+    {
+      "id": "ab2a4a0151a477b98e549f5a",
+      "source": "skill:calc_unknown_product",
+      "target": "skill:calc_unknown_fraction",
+      "relation": "next_skill",
+      "source_file": "formula_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "ab83fcdc994d35eb25584b92",
+      "source": "skill:calc_mixed",
+      "target": "skill:calc_units",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "ab86707e68522a22f6d03e38",
+      "source": "topic:1.5",
+      "target": "subtopic:1.5.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "af3edefeecea8d7b9d727810",
+      "source": "skill:3.1.1.s2",
+      "target": "skill:3.1.1.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "equation_practice_routes.json",
+      "branch": "linear",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "af9c41e66509f00f93dfa270",
+      "source": "subtopic:1.4.1",
+      "target": "skill:1.4.1.s2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "afb00d7a4679b5d8feb03a06",
+      "source": "section:1",
+      "target": "topic:1.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "b1de7abdcdfe4d7907bc6867",
+      "source": "skill:order_of_operations",
+      "target": "skill:fraction_division",
+      "relation": "helpful_before",
+      "scope": "preparation_6",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "fraction_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_6"
+      ],
+      "sources": [
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "b1f15451b70981c7c752bd36",
+      "source": "skill:same_denominator",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "b266c652d91e24f810b754e5",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_unknown_product",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "b47bfee62b21206f19fe9e72",
+      "source": "practice_level:12:calc_percent:3",
+      "target": "practice_level:12:calc_mixed:1",
+      "relation": "advances_to",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "b4b082078f2cf87cefb02c3c",
+      "source": "skill:calc_unknown_square",
+      "target": "practice_level:12:calc_unknown_square:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "b81f7b448e17a1de80158a09",
+      "source": "topic:2.1",
+      "target": "subtopic:2.1.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "b83f014448c19a381c04256f",
+      "source": "skill:calc_powers",
+      "target": "skill:calc_units",
+      "relation": "next_skill",
+      "source_file": "formula_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "b88129fca18d4089bfa12159",
+      "source": "skill:calc_unknown_fraction",
+      "target": "practice_level:12:calc_unknown_fraction:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "b94470402feeb27838dcdfd0",
+      "source": "skill:calc_units",
+      "target": "practice_level:12:calc_units:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "bb9f820512d2b519e8e07959",
+      "source": "topic:1.2",
+      "target": "subtopic:1.2.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "bc2843a2a1642c0ff592bd14",
+      "source": "skill:equivalent_fractions",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "bc4adaf90aab11d15f44a0c6",
+      "source": "subtopic:1.2.4",
+      "target": "subtopic:1.2.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "bf446e4c2f0e5c3ffe255586",
+      "source": "skill:calc_quotient",
+      "target": "skill:calc_product",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "bf952068240c6b85ba5a6018",
+      "source": "skill:same_denominator",
+      "target": "skill:different_denominators",
+      "relation": "next_skill",
+      "source_file": "fraction_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "bfa07f1483b10839a16cde53",
+      "source": "practice_level:12:calc_unknown_product:1",
+      "target": "practice_level:12:calc_unknown_product:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "c04f9abc9c807049d1dee1ce",
+      "source": "skill:calc_unknown_square",
+      "target": "skill:3.2.1.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если после преобразований получается x² = a; учитывать физический смысл величины.",
+      "rationale": "Если после преобразований получается x² = a; учитывать физический смысл величины. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "c1e3f007c3845873554ea28e",
+      "source": "skill:different_denominators",
+      "target": "skill:common_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "c24b92436ec25ef47b4df368",
+      "source": "skill:calc_unknown_product",
+      "target": "skill:calc_quotient",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "c2bf4e9eec450791d0d19c47",
+      "source": "skill:1.4.4.s1",
+      "target": "skill:fraction_of_number",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Процент можно представить дробью со знаменателем 100.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general"
+      ],
+      "sources": [
+        "skill_links.json"
+      ]
+    },
+    {
+      "id": "c3bd833b3d21a0d979c32f59",
+      "source": "skill:calc_unknown_square",
+      "target": "practice_level:12:calc_unknown_square:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "c4fb21ce8f4cb4f6c4e0d8eb",
+      "source": "subtopic:3.2.1",
+      "target": "skill:3.2.1.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "c5120d4f8d61238efd2e4cc8",
+      "source": "skill:calc_unknown_linear",
+      "target": "skill:calc_unknown_square",
+      "relation": "next_skill",
+      "source_file": "formula_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "c55df6c08f54e996d06f8e2a",
+      "source": "subtopic:1.2.2",
+      "target": "subtopic:1.1.13",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "c56b526312435bd9d78663f5",
+      "source": "skill:different_denominators",
+      "target": "skill:same_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "c6e430ff88bfc816df6baac3",
+      "source": "topic:1.4",
+      "target": "subtopic:1.4.4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "c7330dd7bd4babdf8b6d50e0",
+      "source": "skill:calc_powers",
+      "target": "practice_level:12:calc_powers:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "c76f0eb19c797ad89b5aed01",
+      "source": "practice_path:12",
+      "target": "skill:calc_brackets",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 3,
+      "task_number": 12
+    },
+    {
+      "id": "c798188919c0a543c083a94d",
+      "source": "skill:calc_unknown_linear",
+      "target": "skill:3.1.1.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если после подстановки получается линейное уравнение со скобками.",
+      "rationale": "Если после подстановки получается линейное уравнение со скобками. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "c954dbd5c30480d088c3a922",
+      "source": "skill:calc_units",
+      "target": "skill:calc_product",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "ca24c93a5fbc4d3a4bdb80c1",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_brackets",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "cc00eb7eeb5beb459b758566",
+      "source": "practice_level:12:calc_product:2",
+      "target": "practice_level:12:calc_product:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "cc158ec1ba466e2c1c1a3f0a",
+      "source": "skill:order_of_operations",
+      "target": "skill:fraction_multiplication",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "cc7423eedb2c7cade6368797",
+      "source": "skill:calc_percent",
+      "target": "skill:calc_unknown_linear",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "cd9d97df258ce9023068e9c0",
+      "source": "practice_level:12:calc_mixed:2",
+      "target": "practice_level:12:calc_mixed:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "cef29bbd46130ebd788cc830",
+      "source": "skill:calc_unknown_product",
+      "target": "practice_level:12:calc_unknown_product:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "cf725d7b242a0ac96dba4a03",
+      "source": "practice_level:12:calc_mixed:1",
+      "target": "practice_level:12:calc_mixed:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "cfef3398cf6dbc1dd706ea19",
+      "source": "section:2",
+      "target": "topic:2.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "d0582972f7253587f78be5a1",
+      "source": "skill:order_of_operations",
+      "target": "skill:fraction_multiplication",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "d06cf0f7a05916a2a8cd96c4",
+      "source": "skill:calc_unknown_fraction",
+      "target": "skill:calc_quotient",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "d0ae3dbfdaa07204fa9b20fe",
+      "source": "skill:calc_product",
+      "target": "skill:2.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При сопоставлении величин и переменных формулы.",
+      "rationale": "При сопоставлении величин и переменных формулы. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "d1997fb3bcc20d2623e1dd0b",
+      "source": "practice_level:12:calc_percent:1",
+      "target": "practice_level:12:calc_percent:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "d1a6c01e7305ef8f05fe2e6b",
+      "source": "skill:different_denominators",
+      "target": "skill:same_denominator",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "После приведения выполняется сложение числителей.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "preparation_6"
+      ],
+      "sources": [
+        "skill_links.json",
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "d24332648a24c27e8a526d49",
+      "source": "practice_path:12",
+      "target": "skill:calc_product",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 1,
+      "task_number": 12
+    },
+    {
+      "id": "d2a82497fe578008a6556265",
+      "source": "skill:calc_unknown_fraction",
+      "target": "practice_level:12:calc_unknown_fraction:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "d4ed228f76ee91b5b07ce7ca",
+      "source": "practice_level:12:calc_unknown_fraction:2",
+      "target": "practice_level:12:calc_unknown_fraction:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "d50ca7e3a7a2ab9bc1fb2491",
+      "source": "skill:calc_mixed",
+      "target": "skill:calc_unknown_square",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "d6502543aeb0adca300a53c5",
+      "source": "skill:calc_mixed",
+      "target": "skill:calc_unknown_linear",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "d6dae4d668d79cb61a2d98e1",
+      "source": "practice_level:12:calc_unknown_fraction:3",
+      "target": "practice_level:12:calc_unknown_linear:1",
+      "relation": "advances_to",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "d79f187dfd7d6d8adaf3a2a0",
+      "source": "skill:equivalent_fractions",
+      "target": "skill:fraction_meaning",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Основное свойство сохраняет значение дроби.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "rational_equation_pilot"
+      ],
+      "sources": [
+        "skill_links.json",
+        "rational_pilot.json"
+      ]
+    },
+    {
+      "id": "d8a92dc8e9ec49f665c110d3",
+      "source": "skill:fraction_division",
+      "target": "skill:fraction_multiplication",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "da24d2e64d75c83d0041670c",
+      "source": "skill:calc_unknown_product",
+      "target": "skill:calc_quotient",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "dc0c8e6626468a2358a6d763",
+      "source": "topic:1.2",
+      "target": "subtopic:1.2.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "dc9e0e0a7a43d339f431083c",
+      "source": "section:1",
+      "target": "topic:1.5",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "de7fc9720043224502058c9a",
+      "source": "skill:1.4.5.s1",
+      "target": "skill:number_by_fraction",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "По процентной части восстанавливается целое.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general"
+      ],
+      "sources": [
+        "skill_links.json"
+      ]
+    },
+    {
+      "id": "e1156660f32d59711fd56722",
+      "source": "practice_level:12:calc_unknown_square:2",
+      "target": "practice_level:12:calc_unknown_square:3",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "e1cb81c216b893b9aeb92bc5",
+      "source": "skill:order_of_operations",
+      "target": "skill:fraction_division",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "e224253d2696a2e88c0fad66",
+      "source": "skill:calc_quotient",
+      "target": "skill:calc_product",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "e3e738304487d7b75784c0bd",
+      "source": "skill:calc_powers",
+      "target": "practice_level:12:calc_powers:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "e4d18a73f3457547e79bbcf1",
+      "source": "practice_level:12:calc_powers:3",
+      "target": "practice_level:12:calc_units:1",
+      "relation": "advances_to",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "e57b9ba0f486fd54a8efe777",
+      "source": "topic:3.1",
+      "target": "topic:2.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "e58d32e4055868e2ea7e7843",
+      "source": "skill:calc_unknown_fraction",
+      "target": "skill:calc_quotient",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "e5f253bd904d61b03d2de527",
+      "source": "skill:1.5.1.s1",
+      "target": "skill:1.5.1.s2",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "power_root_practice_routes.json",
+      "branch": "powers",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "e6a86a4cea359f7ca2c45bf7",
+      "source": "subtopic:1.4.4",
+      "target": "skill:1.4.4.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "e75f2027720745b970c6c755",
+      "source": "skill:calc_percent",
+      "target": "skill:calc_mixed",
+      "relation": "next_skill",
+      "source_file": "formula_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "e8fb0f4aa0b99e52e898367d",
+      "source": "subtopic:1.2.2",
+      "target": "skill:common_denominator",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "e92eff4672574db5397bda91",
+      "source": "practice_level:12:calc_unknown_square:3",
+      "target": "practice_level:12:calc_percent:1",
+      "relation": "advances_to",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "e9cca19f69db4d3caf6525af",
+      "source": "subtopic:1.2.3",
+      "target": "subtopic:1.2.2",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "e9f4cda981769363c6f81a67",
+      "source": "skill:calc_unknown_square",
+      "target": "practice_level:12:calc_unknown_square:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "ea41bb724417dea1c1976943",
+      "source": "practice_level:12:calc_unknown_linear:1",
+      "target": "practice_level:12:calc_unknown_linear:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "ea6565035dc715a6f5cc2646",
+      "source": "skill:same_denominator",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "ea69d8a00efe55f3bf315f92",
+      "source": "subtopic:1.6.1",
+      "target": "skill:1.6.1.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "eb85f338d0f27bf70bdf32e1",
+      "source": "skill:calc_unknown_product",
+      "target": "skill:calc_product",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "ec162d21840c86aa0129b4a0",
+      "source": "skill:calc_units",
+      "target": "skill:calc_quotient",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "ee0a99f19be0795a62c85e99",
+      "source": "skill:common_denominator",
+      "target": "skill:equivalent_fractions",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Приведение к знаменателю сохраняет значение дроби.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "preparation_6"
+      ],
+      "sources": [
+        "skill_links.json",
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "ee4e0d205ccd3aebec52e966",
+      "source": "practice_path:12",
+      "target": "skill:calc_unknown_linear",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 8,
+      "task_number": 12
+    },
+    {
+      "id": "ee801e63bce4fcb714847a71",
+      "source": "skill:calc_mixed",
+      "target": "skill:calc_percent",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "eeaf9b9143e227395310aeba",
+      "source": "skill:calc_units",
+      "target": "practice_level:12:calc_units:1",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "eecc20f26f9a302d9e67310d",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_percent",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "efd646febde3e2e8c1c9969b",
+      "source": "skill:order_of_operations",
+      "target": "skill:fraction_division",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "f1c1746ee3ec5e5b2ad7712e",
+      "source": "skill:calc_unknown_square",
+      "target": "skill:calc_unknown_fraction",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "f236f2b496e12a8cb9697c91",
+      "source": "subtopic:1.2.6",
+      "target": "subtopic:1.2.4",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "f28a919abafbb19bfbb69615",
+      "source": "skill:order_of_operations",
+      "target": "skill:fraction_multiplication",
+      "relation": "helpful_before",
+      "scope": "preparation_6",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "fraction_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_6"
+      ],
+      "sources": [
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "f3f06fb194f2fcd38f105779",
+      "source": "skill:calc_percent",
+      "target": "practice_level:12:calc_percent:3",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "f4cded0f344108003090d7ce",
+      "source": "subtopic:2.1.1",
+      "target": "skill:calc_units",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "f542b1de52043ae5ea6e1a55",
+      "source": "topic:1.1",
+      "target": "subtopic:1.1.6",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "f80ae53ac44eb27107f0ffa5",
+      "source": "practice_level:12:calc_unknown_square:1",
+      "target": "practice_level:12:calc_unknown_square:2",
+      "relation": "harder",
+      "source_file": "formula_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "f8636c99c597ae440eba1ace",
+      "source": "subtopic:1.2.6",
+      "target": "skill:order_of_operations",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "f8ad69e2f04d65324464fc6a",
+      "source": "skill:calc_units",
+      "target": "practice_level:12:calc_units:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    },
+    {
+      "id": "fbaac860d3121a3d5f581965",
+      "source": "topic:3.1",
+      "target": "subtopic:3.1.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "fbaf96f8b08a8dbd2fee05c9",
+      "source": "practice_path:12",
+      "target": "skill:calc_units",
+      "relation": "route_stage",
+      "source_file": "formula_practice_routes.json",
+      "order": 5,
+      "task_number": 12
+    },
+    {
+      "id": "fd6d6b474ca0c3865443a30e",
+      "source": "skill:calc_unknown_fraction",
+      "target": "skill:calc_unknown_product",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "formula_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_12"
+      ],
+      "sources": [
+        "formula_practice_routes.json"
+      ]
+    },
+    {
+      "id": "fdd58684ca7f5df5f375f8e6",
+      "source": "topic:3.2",
+      "target": "topic:2.2",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "fe8beaac8737f521f201c509",
+      "source": "skill:calc_unknown_linear",
+      "target": "skill:calc_brackets",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "formula_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "ff6199788ab25906b9814a1a",
+      "source": "skill:calc_unknown_linear",
+      "target": "practice_level:12:calc_unknown_linear:2",
+      "relation": "has_level",
+      "source_file": "formula_practice_routes.json",
+      "task_number": 12
+    }
+  ]
+}

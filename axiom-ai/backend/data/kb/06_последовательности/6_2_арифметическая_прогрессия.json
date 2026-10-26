@@ -27,8 +27,8 @@
     }
   },
   "subtopic_count": 2,
-  "example_count": 10,
-  "assessment_task_count": 10,
+  "example_count": 12,
+  "assessment_task_count": 12,
   "subtopics": [
     {
       "subtopic_id": "6.2.1",
@@ -51,6 +51,10 @@
         {
           "skill_id": "6.2.1.s4",
           "title": "определять номер члена"
+        },
+        {
+          "skill_id": "6.2.1.two_terms",
+          "title": "Два известных члена"
         }
       ],
       "difficulty_levels": {
@@ -165,6 +169,19 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "skill_id": "6.2.1.two_terms",
+          "skill": "Два известных члена",
+          "statement": "В арифметической прогрессии $a_{2}=3$, $a_{4}=5$. Найди $a_{7}$.",
+          "answer": "8",
+          "solution": "Между известными членами $4-2$ переходов. Найди $d=((5)-(3)):(4-2)$.; От члена с номером $4$ до искомого — $7-4$ переходов. Используй $a_{7}=a_{4}+(7-4)d$. Ответ: 8.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "E-6.2.1.two_terms-01",
+          "status": "authored",
+          "notation": "latex"
         }
       ],
       "assessment_pool": [
@@ -282,6 +299,23 @@
             ]
           },
           "answer_type": "number"
+        },
+        {
+          "skill_id": "6.2.1.two_terms",
+          "skill": "Два известных члена",
+          "statement": "В арифметической прогрессии $a_{3}=7$, $a_{6}=13$. Найди $a_{9}$.",
+          "answer": "19",
+          "solution": "Между известными членами $6-3$ переходов. Найди $d=((13)-(7)):(6-3)$.; От члена с номером $6$ до искомого — $9-6$ переходов. Используй $a_{9}=a_{6}+(9-6)d$. Ответ: 19.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "A-6.2.1.two_terms-01",
+          "status": "authored",
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "6.2.1.two_terms",
+            "distractors": []
+          }
         }
       ],
       "common_errors_generic": false,
@@ -313,6 +347,10 @@
         {
           "skill_id": "6.2.2.s4",
           "title": "решать прикладные задачи"
+        },
+        {
+          "skill_id": "6.2.2.adjusted",
+          "title": "Сумма с изменениями"
         }
       ],
       "difficulty_levels": {
@@ -427,6 +465,19 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "skill_id": "6.2.2.adjusted",
+          "skill": "Сумма с изменениями",
+          "statement": "В первый день изготовили 10 деталей, каждый следующий день планировали на 2 детали больше. За 6 дней план выполнен, кроме дня с номером 2: в этот день производство остановили. Сколько деталей изготовили? План остальных дней не меняли.",
+          "answer": "78",
+          "solution": "Сначала найди сумму по исходному плану: $S=\\dfrac{2\\cdot 10+(6-1)\\cdot 2}{2}\\cdot 6$.; План дня или недели с номером 2: $10+(2-1)\\cdot 2$.; Вычти из общей суммы весь план пропущенного дня. Ответ: 78.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "E-6.2.2.adjusted-01",
+          "status": "authored",
+          "notation": "latex"
         }
       ],
       "assessment_pool": [
@@ -544,6 +595,23 @@
             ]
           },
           "answer_type": "number"
+        },
+        {
+          "skill_id": "6.2.2.adjusted",
+          "skill": "Сумма с изменениями",
+          "statement": "В первый день изготовили 12 деталей, каждый следующий день планировали на 4 детали больше. За 7 дней план выполнен, кроме дня с номером 3: в этот день производство остановили. Сколько деталей изготовили? План остальных дней не меняли.",
+          "answer": "148",
+          "solution": "Сначала найди сумму по исходному плану: $S=\\dfrac{2\\cdot 12+(7-1)\\cdot 4}{2}\\cdot 7$.; План дня или недели с номером 3: $12+(3-1)\\cdot 4$.; Вычти из общей суммы весь план пропущенного дня. Ответ: 148.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "A-6.2.2.adjusted-01",
+          "status": "authored",
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "6.2.2.adjusted",
+            "distractors": []
+          }
         }
       ],
       "common_errors_generic": false,

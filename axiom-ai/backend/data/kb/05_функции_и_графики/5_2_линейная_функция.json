@@ -51,6 +51,14 @@
         {
           "skill_id": "5.2.1.s4",
           "title": "читать значения по графику"
+        },
+        {
+          "skill_id": "linear_slope_sign",
+          "title": "определять знак k по прямой"
+        },
+        {
+          "skill_id": "linear_intercept",
+          "title": "определять знак b по прямой"
         }
       ],
       "difficulty_levels": {
@@ -280,12 +288,26 @@
           "requires_graph": true,
           "graph_spec": {
             "type": "cartesian",
-            "x_range": [-5, 5],
-            "y_range": [-6, 6],
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
             "grid": true,
             "elements": [
-              {"kind": "function", "expr": "2*x-1", "label": "I"},
-              {"kind": "function", "expr": "2*x+3", "label": "II"}
+              {
+                "kind": "function",
+                "expr": "2*x-1",
+                "label": "I"
+              },
+              {
+                "kind": "function",
+                "expr": "2*x+3",
+                "label": "II"
+              }
             ]
           },
           "notation": "latex",
@@ -303,18 +325,240 @@
           "requires_graph": true,
           "graph_spec": {
             "type": "cartesian",
-            "x_range": [-5, 5],
-            "y_range": [-6, 6],
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
             "grid": true,
             "elements": [
-              {"kind": "function", "expr": "0.5*x+1", "label": "I"},
-              {"kind": "function", "expr": "2*x+1", "label": "II"},
-              {"kind": "function", "expr": "-2*x+1", "label": "III"}
+              {
+                "kind": "function",
+                "expr": "0.5*x+1",
+                "label": "I"
+              },
+              {
+                "kind": "function",
+                "expr": "2*x+1",
+                "label": "II"
+              },
+              {
+                "kind": "function",
+                "expr": "-2*x+1",
+                "label": "III"
+              }
             ]
           },
           "notation": "latex",
           "status": "authored",
           "answer_type": "text"
+        },
+        {
+          "id": "E-5.2.1-06",
+          "difficulty": 1,
+          "skill_id": "5.2.1.s2",
+          "skill": "строить прямую по двум точкам",
+          "statement": "Постройте прямую через точки $(0;2)$ и $(2;4)$. Запишите её формулу.",
+          "answer": "$y=x+2$",
+          "solution": "$k=\\dfrac{4-2}{2-0}=1$, $b=2$. Отметьте обе точки и проведите через них прямую $y=x+2$.",
+          "common_mistake": "Провести прямую через одну точку.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -8,
+              8
+            ],
+            "y_range": [
+              -8,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(1)*x+(2)"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 2,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 4,
+                "filled": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "E-5.2.1-07",
+          "difficulty": 3,
+          "skill_id": "5.2.1.s2",
+          "skill": "строить прямую по двум точкам",
+          "statement": "Постройте прямую через точки $(-2;5)$ и $(2;-3)$. Найдите её формулу.",
+          "answer": "$y=-2x+1$",
+          "solution": "$k=\\dfrac{-3-5}{2-(-2)}=-2$. Подставляем $(2;-3)$: $-3=-4+b$, $b=1$. Прямая $y=-2x+1$ проходит через обе точки.",
+          "common_mistake": "Делить разность ординат на сумму абсцисс.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -8,
+              8
+            ],
+            "y_range": [
+              -8,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(-2)*x+(1)"
+              },
+              {
+                "kind": "point",
+                "x": -2,
+                "y": 5,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": -3,
+                "filled": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "E-5.2.1-08",
+          "difficulty": 2,
+          "skill_id": "5.2.1.s3",
+          "skill": "находить пересечения с осями",
+          "statement": "Функция задана уравнением $2y=6x-12$. Найдите абсциссу точки пересечения её графика с осью $Ox$.",
+          "answer": "$2$",
+          "solution": "На оси $Ox$ ордината равна нулю: $0=6x-12$, $x=2$. Точка пересечения $(2;0)$.",
+          "common_mistake": "Подставить $x=0$ вместо $y=0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-5.2.1-09",
+          "difficulty": 3,
+          "skill_id": "5.2.1.s3",
+          "skill": "находить пересечения с осями",
+          "statement": "График линейной функции проходит через $(1;-1)$ и $(3;3)$. Найдите ординату его точки пересечения с осью $Oy$.",
+          "answer": "$-3$",
+          "solution": "$k=\\dfrac{3-(-1)}{3-1}=2$. Из $-1=2\\cdot1+b$ получаем $b=-3$. При $x=0$ ордината равна $-3$.",
+          "common_mistake": "Взять ординату одной из заданных точек за свободный член.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-5.2.1-10",
+          "difficulty": 1,
+          "skill_id": "5.2.1.s4",
+          "skill": "читать значения по графику",
+          "statement": "По изображённому графику найдите значение функции при $x=1$.",
+          "answer": "$1$",
+          "solution": "При $x=1$ ордината точки графика равна $1$. Проверка по изображённой прямой $y=-x+2$: $-1+2=1$.",
+          "common_mistake": "Поменять местами аргумент и значение функции.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -8,
+              8
+            ],
+            "y_range": [
+              -8,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(-1)*x+(2)"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 2.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2.0,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "E-5.2.1-11",
+          "difficulty": 3,
+          "skill_id": "5.2.1.s4",
+          "skill": "читать значения по графику",
+          "statement": "По изображённому графику найдите все значения аргумента, при которых $y=3$.",
+          "answer": "$-2$",
+          "solution": "Горизонталь $y=3$ пересекает прямую в точке $(-2;3)$. Проверка: $-\\dfrac12\\cdot(-2)+2=3$. У непостоянной линейной функции такое значение аргумента единственно.",
+          "common_mistake": "Прочитать абсциссу с неверным знаком.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -8,
+              8
+            ],
+            "y_range": [
+              -8,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(-1/2)*x+(2)"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 2.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 4.0,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          }
         }
       ],
       "assessment_pool": [
@@ -525,6 +769,294 @@
             ]
           },
           "answer_type": "expression"
+        },
+        {
+          "id": "A-5.2.1-08",
+          "difficulty": 2,
+          "skill_id": "5.2.1.s1",
+          "skill": "определять k и b",
+          "statement": "Приведите уравнение $2y+4x=6$ к виду $y=kx+b$. В ответ запишите формулу функции.",
+          "answer": "$y=-2x+3$",
+          "solution": "$2y=-4x+6$, делим все слагаемые на $2$: $y=-2x+3$. Поэтому $k=-2$, $b=3$.",
+          "common_mistake": "Разделить на 2 только часть правой стороны.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "5.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$y=-4x+3$",
+                "error_code": "5.2.1.kb",
+                "hint": "$2y=-4x+6$, делим все слагаемые на $2$: $y=-2x+3$. Поэтому $k=-2$, $b=3$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.1-09",
+          "difficulty": 1,
+          "skill_id": "5.2.1.s2",
+          "skill": "строить прямую по двум точкам",
+          "statement": "Постройте прямую через точки $(0;-2)$ и $(2;0)$. Запишите её формулу.",
+          "answer": "$y=x-2$",
+          "solution": "$k=\\dfrac{0-(-2)}{2-0}=1$, $b=-2$. Отметьте точки и проведите через них прямую $y=x-2$.",
+          "common_mistake": "Потерять знак свободного члена.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -8,
+              8
+            ],
+            "y_range": [
+              -8,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(1)*x+(-2)"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": -2,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          },
+          "diagnostic": {
+            "isolates": "5.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$y=x+2$",
+                "error_code": "5.2.1.points",
+                "hint": "$k=\\dfrac{0-(-2)}{2-0}=1$, $b=-2$. Отметьте точки и проведите через них прямую $y=x-2$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.1-10",
+          "difficulty": 3,
+          "skill_id": "5.2.1.s2",
+          "skill": "строить прямую по двум точкам",
+          "statement": "Постройте прямую через точки $(-2;-3)$ и $(2;5)$. Найдите её формулу.",
+          "answer": "$y=2x+1$",
+          "solution": "$k=\\dfrac{5-(-3)}{2-(-2)}=2$. Из $5=2\\cdot2+b$ следует $b=1$. Прямая $y=2x+1$ проходит через обе точки.",
+          "common_mistake": "Вычесть абсциссы в порядке, обратном порядку ординат.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -8,
+              8
+            ],
+            "y_range": [
+              -8,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(2)*x+(1)"
+              },
+              {
+                "kind": "point",
+                "x": -2,
+                "y": -3,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 5,
+                "filled": true
+              }
+            ]
+          },
+          "diagnostic": {
+            "isolates": "5.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$y=-2x+1$",
+                "error_code": "5.2.1.slope",
+                "hint": "$k=\\dfrac{5-(-3)}{2-(-2)}=2$. Из $5=2\\cdot2+b$ следует $b=1$. Прямая $y=2x+1$ проходит через обе точки."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.1-11",
+          "difficulty": 2,
+          "skill_id": "5.2.1.s3",
+          "skill": "находить пересечения с осями",
+          "statement": "Функция задана уравнением $3y=-6x+18$. Найдите абсциссу точки пересечения графика с осью $Ox$.",
+          "answer": "$3$",
+          "solution": "На оси $Ox$ имеем $y=0$, значит $-6x+18=0$, $x=3$. Точка пересечения $(3;0)$.",
+          "common_mistake": "Подставить нулевой аргумент вместо нулевого значения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "5.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$6$",
+                "error_code": "5.2.1.axes",
+                "hint": "На оси $Ox$ имеем $y=0$, значит $-6x+18=0$, $x=3$. Точка пересечения $(3;0)$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.1-12",
+          "difficulty": 3,
+          "skill_id": "5.2.1.s3",
+          "skill": "находить пересечения с осями",
+          "statement": "Прямая проходит через $(1;5)$ и $(3;1)$. Найдите ординату её точки пересечения с осью $Oy$.",
+          "answer": "$7$",
+          "solution": "$k=\\dfrac{1-5}{3-1}=-2$. Из $5=-2\\cdot1+b$ следует $b=7$. На оси $Oy$ имеем $x=0$, поэтому ордината $7$.",
+          "common_mistake": "Взять ординату известной точки вместо ординаты при $x=0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "5.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$5$",
+                "error_code": "5.2.1.axes",
+                "hint": "$k=\\dfrac{1-5}{3-1}=-2$. Из $5=-2\\cdot1+b$ следует $b=7$. На оси $Oy$ имеем $x=0$, поэтому ордината $7$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.1-13",
+          "difficulty": 1,
+          "skill_id": "5.2.1.s4",
+          "skill": "читать значения по графику",
+          "statement": "По изображённому графику найдите значение функции при $x=-1$.",
+          "answer": "$1$",
+          "solution": "При $x=-1$ ордината равна $1$. Проверка: для изображённой прямой $y=x+2$ получаем $-1+2=1$.",
+          "common_mistake": "Прочитать значение при положительном аргументе вместо отрицательного.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -8,
+              8
+            ],
+            "y_range": [
+              -8,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(1)*x+(2)"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 2.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -2.0,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          },
+          "diagnostic": {
+            "isolates": "5.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "5.2.1.read",
+                "hint": "При $x=-1$ ордината равна $1$. Проверка: для изображённой прямой $y=x+2$ получаем $-1+2=1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.1-14",
+          "difficulty": 3,
+          "skill_id": "5.2.1.s4",
+          "skill": "читать значения по графику",
+          "statement": "По изображённому графику найдите все значения аргумента, при которых $y=4$.",
+          "answer": "$-2$",
+          "solution": "Точка графика с ординатой $4$ имеет абсциссу $-2$. Проверка: $-\\dfrac12\\cdot(-2)+3=4$.",
+          "common_mistake": "Записать ординату вместо аргумента.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -8,
+              8
+            ],
+            "y_range": [
+              -8,
+              8
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(-1/2)*x+(3)"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 3.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 6.0,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          },
+          "diagnostic": {
+            "isolates": "5.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$4$",
+                "error_code": "5.2.1.read",
+                "hint": "Точка графика с ординатой $4$ имеет абсциссу $-2$. Проверка: $-\\dfrac12\\cdot(-2)+3=4$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -654,12 +1186,12 @@
               {
                 "kind": "function",
                 "expr": "2*x",
-                "label": "I: y=2x"
+                "label": "I"
               },
               {
                 "kind": "function",
                 "expr": "0.5*x",
-                "label": "II: y=0,5x"
+                "label": "II"
               }
             ]
           },
@@ -690,6 +1222,260 @@
           "answer": "$y = 3x - 1$",
           "solution": "$k = \\dfrac{8 - 2}{3 - 1} = 3$; из $2 = 3 \\cdot 1 + b$ получаем $b = -1$.",
           "common_mistake": "Найти $k$, но подставить точку с ошибкой знака.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-5.2.2-06",
+          "difficulty": 2,
+          "skill_id": "5.2.2.s1",
+          "skill": "определять параллельность",
+          "statement": "Определите взаимное расположение прямых $2y=6x-4$ и $y=3x+5$. В ответ запишите «параллельны», «совпадают» или «пересекаются».",
+          "answer": "параллельны",
+          "solution": "Первое уравнение даёт $y=3x-2$. Коэффициенты $k=3$ равны, свободные члены $-2$ и $5$ различны, поэтому прямые параллельны.",
+          "common_mistake": "Сравнить коэффициенты до приведения к одному виду.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-5.2.2-07",
+          "difficulty": 3,
+          "skill_id": "5.2.2.s1",
+          "skill": "определять параллельность",
+          "statement": "При каком значении $a$ прямые $y=(a-1)x+2$ и $y=2x-3$ параллельны и различны?",
+          "answer": "$3$",
+          "solution": "Для параллельности $a-1=2$, поэтому $a=3$. Свободные члены $2$ и $-3$ различны, совпадения нет.",
+          "common_mistake": "Приравнять свободные члены вместо угловых коэффициентов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-5.2.2-08",
+          "difficulty": 2,
+          "skill_id": "5.2.2.s2",
+          "skill": "находить точку пересечения",
+          "statement": "На рисунке показаны две прямые. Найдите координаты их точки пересечения. В ответ запишите пару $(x;y)$.",
+          "answer": "$(-1;\\ 3)$",
+          "solution": "По графику пересечение в $(-1;3)$. Проверка по уравнениям изображённых прямых: $-1+4=3$ и $-2\\cdot(-1)+1=3$.",
+          "common_mistake": "Потерять знак абсциссы.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(1)*x+(4)",
+                "label": "I"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 4.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -4.0,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "function",
+                "expr": "(-2)*x+(1)",
+                "label": "II"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 1.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 0.5,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "E-5.2.2-09",
+          "difficulty": 3,
+          "skill_id": "5.2.2.s2",
+          "skill": "находить точку пересечения",
+          "statement": "Ученик назвал $(3;2)$ точкой пересечения прямых $y=2x-1$ и $y=\\dfrac{x}{2}+2$. Найдите правильную точку пересечения.",
+          "answer": "$(2;\\ 3)$",
+          "solution": "При $x=3$ первая прямая даёт $5$, а не $2$. Решаем $2x-1=\\dfrac{x}{2}+2$: $\\dfrac32x=3$, $x=2$, $y=3$. Проверка: $4-1=3$ и $1+2=3$.",
+          "common_mistake": "Принять координаты в обратном порядке без подстановки.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        },
+        {
+          "id": "E-5.2.2-10",
+          "difficulty": 1,
+          "skill_id": "5.2.2.s3",
+          "skill": "сравнивать угловые коэффициенты",
+          "statement": "На рисунке прямые I и II. У какой из них угловой коэффициент отрицателен?",
+          "answer": "прямая I",
+          "solution": "Прямая I идёт вниз слева направо, поэтому её коэффициент отрицателен. Прямая II возрастает и имеет положительный коэффициент.",
+          "common_mistake": "Определять знак коэффициента по положению пересечения с осью $Oy$.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(-1)*x+(2)",
+                "label": "I"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 2.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2.0,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "function",
+                "expr": "(2)*x+(2)",
+                "label": "II"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 2.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -1.0,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "E-5.2.2-11",
+          "difficulty": 3,
+          "skill_id": "5.2.2.s3",
+          "skill": "сравнивать угловые коэффициенты",
+          "statement": "На рисунке изображены прямые I и II. Найдите разность $k_{II}-k_I$ их угловых коэффициентов.",
+          "answer": "$2$",
+          "solution": "Для I по точкам $(0;1)$ и $(1;-2)$ получаем $k_I=-3$. Для II по точкам $(0;-1)$ и $(1;-2)$ получаем $k_{II}=-1$. Разность $-1-(-3)=2$.",
+          "common_mistake": "Путать больший отрицательный коэффициент с большим модулем коэффициента.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(-3)*x+(1)",
+                "label": "I"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 1.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 0.3333333333333333,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": -2.0,
+                "filled": true
+              },
+              {
+                "kind": "function",
+                "expr": "(-1)*x+(-1)",
+                "label": "II"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": -1.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -1.0,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": -2.0,
+                "filled": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "E-5.2.2-12",
+          "difficulty": 1,
+          "skill_id": "5.2.2.s4",
+          "skill": "составлять уравнение прямой",
+          "statement": "Запишите уравнение прямой с угловым коэффициентом $3$, проходящей через точку $(0;-2)$.",
+          "answer": "$y=3x-2$",
+          "solution": "В записи $y=kx+b$ имеем $k=3$, а при $x=0$ значение равно $b=-2$. Получаем $y=3x-2$.",
+          "common_mistake": "Поменять местами коэффициент и свободный член.",
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -767,12 +1553,12 @@
               {
                 "kind": "function",
                 "expr": "x+1",
-                "label": "I: y=x+1"
+                "label": "I"
               },
               {
                 "kind": "function",
                 "expr": "-3*x+1",
-                "label": "II: y=-3x+1"
+                "label": "II"
               }
             ]
           },
@@ -835,6 +1621,330 @@
             ]
           },
           "answer_type": "expression"
+        },
+        {
+          "id": "A-5.2.2-06",
+          "difficulty": 2,
+          "skill_id": "5.2.2.s1",
+          "skill": "определять параллельность",
+          "statement": "Определите взаимное расположение прямых $2x+y=4$ и $y=-2x+4$. В ответ запишите «параллельны», «совпадают» или «пересекаются».",
+          "answer": "совпадают",
+          "solution": "Первое уравнение приводится к $y=-2x+4$, то есть к тому же уравнению, что и второе. Прямые совпадают.",
+          "common_mistake": "По равенству угловых коэффициентов сразу объявить прямые различными параллельными.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "5.2.2.s1",
+            "distractors": [
+              {
+                "answer": "параллельны",
+                "error_code": "5.2.2.parallel",
+                "hint": "Первое уравнение приводится к $y=-2x+4$, то есть к тому же уравнению, что и второе. Прямые совпадают."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.2-07",
+          "difficulty": 3,
+          "skill_id": "5.2.2.s1",
+          "skill": "определять параллельность",
+          "statement": "При каком значении $a$ прямые $y=(2a+1)x-4$ и $y=-3x+2$ параллельны и различны?",
+          "answer": "$-2$",
+          "solution": "$2a+1=-3$, $2a=-4$, $a=-2$. Свободные члены $-4$ и $2$ различны, поэтому прямые не совпадают.",
+          "common_mistake": "Приравнять выражение для коэффициента числу с неверным знаком.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "5.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$1$",
+                "error_code": "5.2.2.parallel",
+                "hint": "$2a+1=-3$, $2a=-4$, $a=-2$. Свободные члены $-4$ и $2$ различны, поэтому прямые не совпадают."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.2-08",
+          "difficulty": 2,
+          "skill_id": "5.2.2.s2",
+          "skill": "находить точку пересечения",
+          "statement": "По рисунку найдите координаты точки пересечения двух прямых. В ответ запишите пару $(x;y)$.",
+          "answer": "$(2;\\ 3)$",
+          "solution": "Пересечение имеет координаты $(2;3)$. По уравнениям изображённых прямых: $2+1=3$ и $-2+5=3$.",
+          "common_mistake": "Перепутать порядок координат.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(1)*x+(1)",
+                "label": "I"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 1.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": -1.0,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "function",
+                "expr": "(-1)*x+(5)",
+                "label": "II"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 5.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 5.0,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          },
+          "diagnostic": {
+            "isolates": "5.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$(3;\\ 2)$",
+                "error_code": "5.2.2.intersect",
+                "hint": "Пересечение имеет координаты $(2;3)$. По уравнениям изображённых прямых: $2+1=3$ и $-2+5=3$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.2-09",
+          "difficulty": 3,
+          "skill_id": "5.2.2.s2",
+          "skill": "находить точку пересечения",
+          "statement": "Найдите точку пересечения прямых $2y=6x+2$ и $y=-x+5$. В ответ запишите пару $(x;y)$.",
+          "answer": "$(1;\\ 4)$",
+          "solution": "Первое уравнение даёт $y=3x+1$. Решаем $3x+1=-x+5$: $x=1$, $y=4$. Проверка исходных уравнений: $2\\cdot4=6\\cdot1+2$ и $4=-1+5$.",
+          "common_mistake": "Не разделить на 2 свободный член первого уравнения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point",
+          "diagnostic": {
+            "isolates": "5.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$(\\dfrac{3}{4};\\ \\dfrac{17}{4})$",
+                "error_code": "5.2.2.intersect",
+                "hint": "Первое уравнение даёт $y=3x+1$. Решаем $3x+1=-x+5$: $x=1$, $y=4$. Проверка исходных уравнений: $2\\cdot4=6\\cdot1+2$ и $4=-1+5$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.2-10",
+          "difficulty": 1,
+          "skill_id": "5.2.2.s3",
+          "skill": "сравнивать угловые коэффициенты",
+          "statement": "На рисунке изображены прямые I и II. У какой угловой коэффициент положителен?",
+          "answer": "прямая I",
+          "solution": "Прямая I возрастает при движении слева направо, поэтому её угловой коэффициент положителен. Прямая II убывает.",
+          "common_mistake": "Определять знак коэффициента по свободному члену.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(1)*x+(0)",
+                "label": "I"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 0.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 0.0,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "function",
+                "expr": "(-2)*x+(0)",
+                "label": "II"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 0.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 0.0,
+                "y": 0,
+                "filled": true
+              }
+            ]
+          },
+          "diagnostic": {
+            "isolates": "5.2.2.s3",
+            "distractors": [
+              {
+                "answer": "прямая II",
+                "error_code": "5.2.2.k_sign",
+                "hint": "Прямая I возрастает при движении слева направо, поэтому её угловой коэффициент положителен. Прямая II убывает."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.2-11",
+          "difficulty": 3,
+          "skill_id": "5.2.2.s3",
+          "skill": "сравнивать угловые коэффициенты",
+          "statement": "На рисунке изображены прямые I и II. Найдите разность $k_{II}-k_I$ их угловых коэффициентов.",
+          "answer": "$1{,}5$",
+          "solution": "Прямая I проходит через $(0;2)$ и $(2;1)$, поэтому $k_I=-\\dfrac12$. Прямая II проходит через $(0;-1)$ и $(2;1)$, поэтому $k_{II}=1$. Разность $1-(-\\dfrac12)=1{,}5$.",
+          "common_mistake": "Вычесть модули коэффициентов вместо самих коэффициентов.",
+          "requires_graph": true,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              6
+            ],
+            "y_range": [
+              -6,
+              6
+            ],
+            "grid": true,
+            "elements": [
+              {
+                "kind": "function",
+                "expr": "(-1/2)*x+(2)",
+                "label": "I"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": 2.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 4.0,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 2,
+                "y": 1.0,
+                "filled": true
+              },
+              {
+                "kind": "function",
+                "expr": "(1)*x+(-1)",
+                "label": "II"
+              },
+              {
+                "kind": "point",
+                "x": 0,
+                "y": -1.0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 1.0,
+                "y": 0,
+                "filled": true
+              },
+              {
+                "kind": "point",
+                "x": 1,
+                "y": 0.0,
+                "filled": true
+              }
+            ]
+          },
+          "diagnostic": {
+            "isolates": "5.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$0{,}5$",
+                "error_code": "5.2.2.k_sign",
+                "hint": "Прямая I проходит через $(0;2)$ и $(2;1)$, поэтому $k_I=-\\dfrac12$. Прямая II проходит через $(0;-1)$ и $(2;1)$, поэтому $k_{II}=1$. Разность $1-(-\\dfrac12)=1{,}5$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-5.2.2-12",
+          "difficulty": 1,
+          "skill_id": "5.2.2.s4",
+          "skill": "составлять уравнение прямой",
+          "statement": "Запишите уравнение прямой с угловым коэффициентом $-2$, проходящей через $(0;3)$.",
+          "answer": "$y=-2x+3$",
+          "solution": "В форме $y=kx+b$ имеем $k=-2$, $b=3$, поэтому $y=-2x+3$.",
+          "common_mistake": "Поменять местами угловой коэффициент и свободный член.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "5.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$y=3x-2$",
+                "error_code": "5.2.2.line_eq",
+                "hint": "В форме $y=kx+b$ имеем $k=-2$, $b=3$, поэтому $y=-2x+3$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,

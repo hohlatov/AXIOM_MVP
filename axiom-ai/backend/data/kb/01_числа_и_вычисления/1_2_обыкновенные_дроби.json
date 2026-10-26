@@ -79,8 +79,8 @@
           "Каждое задание проверяет ровно один навык подтемы: Интерпретировать обыкновенную дробь как часть целого и результат деления; Различать правильные и неправильные дроби; Определять положение дроби относительно 1; Переводить неправильную дробь в смешанное число и обратно; Работать с неизвестным числителем или знаменателем по условию.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: proper, mixed, bounds, meaning.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
-          "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
+          "Форма ответа зависит от вопроса: несократимая дробь, смешанное число с правильной несократимой дробной частью, число, классификация или полный список допустимых натуральных значений. Не требовать дробь вместо списка или словесной классификации.",
+          "В задачах на долю явно определять целое (один предмет либо общую величину всех предметов); части должны быть равными. Натуральные параметры положительны, знаменатель ненулевой. В задачах на список обеспечить конечный однозначный ответ и проверить строгие/нестрогие границы."
         ],
         "constraints_generic": false
       },
@@ -176,6 +176,146 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number_set"
+        },
+        {
+          "id": "E-1.2.1-NEW01",
+          "difficulty": 1,
+          "skill_id": "fraction_meaning",
+          "skill": "Интерпретировать обыкновенную дробь как часть целого и результат деления",
+          "statement": "Три одинаковых пирога поровну разделили между четырьмя людьми. Какую часть одного пирога получил каждый? Ответ запишите дробью.",
+          "answer": "$\\dfrac{3}{4}$",
+          "solution": "На одного приходится $3:4=\\dfrac34$ пирога. Целое в ответе — один пирог.",
+          "common_mistake": "Разделить число людей на число пирогов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.1-NEW02",
+          "difficulty": 2,
+          "skill_id": "fraction_meaning",
+          "skill": "Интерпретировать обыкновенную дробь как часть целого и результат деления",
+          "statement": "Две одинаковые пиццы разрезали каждую на $6$ равных кусков. Съели $7$ таких кусков. Какую часть одной пиццы съели? Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{7}{6}$",
+          "solution": "Один кусок — $\\dfrac16$ одной пиццы. Семь кусков — $\\dfrac76$ пиццы; значение больше единицы, так как съели больше одной пиццы.",
+          "common_mistake": "Взять все 12 кусков за знаменатель, хотя целое — одна пицца.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.1-NEW03",
+          "difficulty": 3,
+          "skill_id": "fraction_meaning",
+          "skill": "Интерпретировать обыкновенную дробь как часть целого и результат деления",
+          "statement": "Три одинаковые ленты разрезали каждую на $4$ равные части. Использовали $5$ частей. Какую долю общей первоначальной длины всех трёх лент использовали?",
+          "answer": "$\\dfrac{5}{12}$",
+          "solution": "Всего получилось $3\\cdot4=12$ одинаковых частей. Общая длина всех лент — целое, использовано $5$ частей из $12$: $\\dfrac5{12}$.",
+          "common_mistake": "Ответить долей одной ленты вместо доли общей длины.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.1-NEW04",
+          "difficulty": 1,
+          "skill_id": "proper_improper",
+          "skill": "Различать правильные и неправильные дроби",
+          "statement": "Сколько неправильных дробей в списке $\\dfrac35$, $\\dfrac55$, $\\dfrac74$?",
+          "answer": "$2$",
+          "solution": "Неправильная дробь имеет числитель не меньше знаменателя. Подходят $\\dfrac55$ и $\\dfrac74$, всего две.",
+          "common_mistake": "Не считать дробь, равную единице, неправильной.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.1-NEW05",
+          "difficulty": 3,
+          "skill_id": "proper_improper",
+          "skill": "Различать правильные и неправильные дроби",
+          "statement": "Найдите все натуральные $n$, при которых дробь $\\dfrac{n+2}{9}$ правильная. Натуральные числа начинаются с $1$.",
+          "answer": "$1;\\ 2;\\ 3;\\ 4;\\ 5;\\ 6$",
+          "solution": "Нужно $n+2<9$, откуда $n<7$. С учётом натуральности $n=1,2,3,4,5,6$. При $n=7$ дробь равна единице и уже неправильная.",
+          "common_mistake": "Включить граничное значение, дающее единицу.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-1.2.1-NEW06",
+          "difficulty": 1,
+          "skill_id": "relative_to_one",
+          "skill": "Определять положение дроби относительно 1",
+          "statement": "Сравните $\\dfrac77$ с единицей. Ответьте «меньше», «равна» или «больше».",
+          "answer": "равна",
+          "solution": "$7:7=1$. Дробь равна единице, хотя относится к неправильным дробям.",
+          "common_mistake": "Считать любую неправильную дробь строго большей единицы.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-1.2.1-NEW07",
+          "difficulty": 3,
+          "skill_id": "relative_to_one",
+          "skill": "Определять положение дроби относительно 1",
+          "statement": "Найдите все натуральные $n$, при которых $1<\\dfrac{n+1}{5}<2$. Натуральные числа начинаются с $1$.",
+          "answer": "$5;\\ 6;\\ 7;\\ 8$",
+          "solution": "Умножаем на $5$: $5<n+1<10$, откуда $4<n<9$. Подходят $5,6,7,8$; границы исключены.",
+          "common_mistake": "Включить числа, при которых дробь равна одной из границ.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-1.2.1-NEW08",
+          "difficulty": 2,
+          "skill_id": "mixed_conversion",
+          "skill": "Переводить неправильную дробь в смешанное число и обратно",
+          "statement": "Представьте $\\dfrac{29}{6}$ смешанным числом с правильной несократимой дробной частью.",
+          "answer": "$4\\dfrac{5}{6}$",
+          "solution": "$29=4\\cdot6+5$, поэтому $\\dfrac{29}{6}=4\\dfrac56$. Остаток $5$ меньше знаменателя $6$.",
+          "common_mistake": "Использовать частное вместо остатка в числителе дробной части.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.2.1-NEW09",
+          "difficulty": 3,
+          "skill_id": "mixed_conversion",
+          "skill": "Переводить неправильную дробь в смешанное число и обратно",
+          "statement": "Ученик записал $\\dfrac{53}{8}=6\\dfrac38$. Исправьте равенство: запишите правильное смешанное число с несократимой дробной частью.",
+          "answer": "$6\\dfrac{5}{8}$",
+          "solution": "$6\\cdot8=48$, остаток $53-48=5$. Поэтому $\\dfrac{53}{8}=6\\dfrac58$. Проверка: $48+5=53$.",
+          "common_mistake": "Неверно вычислить остаток при выделении целой части.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.2.1-NEW10",
+          "difficulty": 2,
+          "skill_id": "fraction_parameter",
+          "skill": "Работать с неизвестным числителем или знаменателем по условию",
+          "statement": "Найдите натуральное $n$, если $\\dfrac{n}{5}=3\\dfrac25$.",
+          "answer": "$17$",
+          "solution": "$3\\dfrac25=\\dfrac{3\\cdot5+2}{5}=\\dfrac{17}{5}$. При равных знаменателях числители равны, значит $n=17$.",
+          "common_mistake": "Забыть прибавить числитель дробной части.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "assessment_pool": [
@@ -316,6 +456,246 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.1-NEW01",
+          "difficulty": 2,
+          "skill_id": "fraction_meaning",
+          "skill": "Интерпретировать обыкновенную дробь как часть целого и результат деления",
+          "statement": "Пять одинаковых пирогов поровну разделили между четырьмя людьми. Сколько пирога получил каждый? Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{5}{4}$",
+          "solution": "$5:4=\\dfrac54$ одного пирога на человека. Каждый получил больше одного пирога.",
+          "common_mistake": "Перепутать делимое и делитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_meaning",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{4}{5}$",
+                "error_code": "1.2.1.meaning",
+                "hint": "$5:4=\\dfrac54$ одного пирога на человека. Каждый получил больше одного пирога."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.1-NEW02",
+          "difficulty": 3,
+          "skill_id": "fraction_meaning",
+          "skill": "Интерпретировать обыкновенную дробь как часть целого и результат деления",
+          "statement": "Два одинаковых прутка разрезали каждый на $5$ равных частей. Взяли $7$ частей. Какую долю общей первоначальной длины двух прутков взяли?",
+          "answer": "$\\dfrac{7}{10}$",
+          "solution": "Общая длина — $2\\cdot5=10$ равных частей. Взяли $7$ из $10$, то есть $\\dfrac7{10}$.",
+          "common_mistake": "Считать целым один пруток вместо двух.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_meaning",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{7}{5}$",
+                "error_code": "1.2.1.meaning",
+                "hint": "Общая длина — $2\\cdot5=10$ равных частей. Взяли $7$ из $10$, то есть $\\dfrac7{10}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.1-NEW03",
+          "difficulty": 1,
+          "skill_id": "proper_improper",
+          "skill": "Различать правильные и неправильные дроби",
+          "statement": "Дробь $\\dfrac99$ правильная или неправильная? Запишите «правильная» или «неправильная».",
+          "answer": "неправильная",
+          "solution": "Числитель равен знаменателю. Неправильной называется дробь, у которой числитель не меньше знаменателя.",
+          "common_mistake": "Считать дробь, равную единице, правильной.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "proper_improper",
+            "distractors": [
+              {
+                "answer": "правильная",
+                "error_code": "1.2.1.proper",
+                "hint": "Числитель равен знаменателю. Неправильной называется дробь, у которой числитель не меньше знаменателя."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.1-NEW04",
+          "difficulty": 3,
+          "skill_id": "proper_improper",
+          "skill": "Различать правильные и неправильные дроби",
+          "statement": "Найдите все натуральные $n$, при которых дробь $\\dfrac{n+3}{10}$ правильная и больше $\\dfrac12$. Натуральные числа начинаются с $1$.",
+          "answer": "$3;\\ 4;\\ 5;\\ 6$",
+          "solution": "$\\dfrac12<\\dfrac{n+3}{10}<1$, поэтому $5<n+3<10$, $2<n<7$. Подходят $3,4,5,6$.",
+          "common_mistake": "Проверить только правильность дроби, забыв нижнюю границу.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "proper_improper",
+            "distractors": [
+              {
+                "answer": "$1;\\ 2;\\ 3;\\ 4;\\ 5;\\ 6$",
+                "error_code": "1.2.1.bounds",
+                "hint": "$\\dfrac12<\\dfrac{n+3}{10}<1$, поэтому $5<n+3<10$, $2<n<7$. Подходят $3,4,5,6$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.1-NEW05",
+          "difficulty": 2,
+          "skill_id": "relative_to_one",
+          "skill": "Определять положение дроби относительно 1",
+          "statement": "Сравните $\\dfrac{18+7}{24}$ с единицей. Ответьте «меньше», «равна» или «больше».",
+          "answer": "больше",
+          "solution": "Числитель $18+7=25$ больше положительного знаменателя $24$. Дробь $\\dfrac{25}{24}>1$.",
+          "common_mistake": "Сравнить с единицей только первое слагаемое числителя.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "relative_to_one",
+            "distractors": [
+              {
+                "answer": "меньше",
+                "error_code": "1.2.1.proper",
+                "hint": "Числитель $18+7=25$ больше положительного знаменателя $24$. Дробь $\\dfrac{25}{24}>1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.1-NEW06",
+          "difficulty": 3,
+          "skill_id": "relative_to_one",
+          "skill": "Определять положение дроби относительно 1",
+          "statement": "Найдите все натуральные $n$, при которых $1\\le\\dfrac{n-1}{6}<\\dfrac32$. Натуральные числа начинаются с $1$.",
+          "answer": "$7;\\ 8;\\ 9$",
+          "solution": "Умножаем на $6$: $6\\le n-1<9$, значит $7\\le n<10$. Подходят $7,8,9$.",
+          "common_mistake": "Исключить допустимое равенство единице или включить верхнюю границу.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "relative_to_one",
+            "distractors": [
+              {
+                "answer": "$8;\\ 9;\\ 10$",
+                "error_code": "1.2.1.bounds",
+                "hint": "Умножаем на $6$: $6\\le n-1<9$, значит $7\\le n<10$. Подходят $7,8,9$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.1-NEW07",
+          "difficulty": 2,
+          "skill_id": "mixed_conversion",
+          "skill": "Переводить неправильную дробь в смешанное число и обратно",
+          "statement": "Представьте $\\dfrac{38}{9}$ смешанным числом с правильной несократимой дробной частью.",
+          "answer": "$4\\dfrac{2}{9}$",
+          "solution": "$38=4\\cdot9+2$, поэтому $\\dfrac{38}{9}=4\\dfrac29$.",
+          "common_mistake": "Перепутать частное и остаток.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "mixed_conversion",
+            "distractors": [
+              {
+                "answer": "$4\\dfrac{4}{9}$",
+                "error_code": "1.2.1.mixed",
+                "hint": "$38=4\\cdot9+2$, поэтому $\\dfrac{38}{9}=4\\dfrac29$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.1-NEW08",
+          "difficulty": 3,
+          "skill_id": "mixed_conversion",
+          "skill": "Переводить неправильную дробь в смешанное число и обратно",
+          "statement": "Ученик записал $\\dfrac{47}{6}=7\\dfrac46$. Найдите правильное смешанное число с несократимой дробной частью.",
+          "answer": "$7\\dfrac{5}{6}$",
+          "solution": "$7\\cdot6=42$, остаток $47-42=5$. Поэтому $\\dfrac{47}{6}=7\\dfrac56$.",
+          "common_mistake": "Неверно вычислить остаток и не проверить обратное преобразование.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "mixed_conversion",
+            "distractors": [
+              {
+                "answer": "$7\\dfrac{2}{3}$",
+                "error_code": "1.2.1.mixed",
+                "hint": "$7\\cdot6=42$, остаток $47-42=5$. Поэтому $\\dfrac{47}{6}=7\\dfrac56$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.1-NEW09",
+          "difficulty": 1,
+          "skill_id": "fraction_parameter",
+          "skill": "Работать с неизвестным числителем или знаменателем по условию",
+          "statement": "Знаменатель дроби равен $13$, а числитель $n$ на $4$ меньше знаменателя. Найдите $n$.",
+          "answer": "$9$",
+          "solution": "$n=13-4=9$. Это числитель, а не значение всей дроби.",
+          "common_mistake": "Перепутать неизвестный числитель со знаменателем.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_parameter",
+            "distractors": [
+              {
+                "answer": "$13$",
+                "error_code": "1.2.1.meaning",
+                "hint": "$n=13-4=9$. Это числитель, а не значение всей дроби."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.1-NEW10",
+          "difficulty": 2,
+          "skill_id": "fraction_parameter",
+          "skill": "Работать с неизвестным числителем или знаменателем по условию",
+          "statement": "Найдите натуральное $n$, если $\\dfrac{n}{7}=1\\dfrac27$.",
+          "answer": "$9$",
+          "solution": "$1\\dfrac27=\\dfrac{7+2}{7}=\\dfrac97$, значит $n=9$.",
+          "common_mistake": "Умножить целую часть на числитель вместо знаменателя.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_parameter",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "1.2.1.mixed",
+                "hint": "$1\\dfrac27=\\dfrac{7+2}{7}=\\dfrac97$, значит $n=9$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -375,7 +755,7 @@
           "Каждое задание проверяет ровно один навык подтемы: Использовать основное свойство дроби; Сокращать дроби до несократимого вида; Приводить дроби к общему или заданному знаменателю; Сравнивать и упорядочивать обыкновенные дроби; Находить неизвестный числитель или знаменатель в равных дробях.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: reduce, denominator, compare, proportion.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
+          "Форма ответа определяется вопросом: сокращать только при требовании несократимости; при заданном знаменателе или числителе сохранять требуемую запись. Для упорядочивания важен порядок дробей, для числителей — порядок исходных дробей; использовать answer_type=expression, а не неупорядоченное number_set.",
           "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
         ],
         "constraints_generic": false
@@ -473,6 +853,146 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.2-NEW01",
+          "difficulty": 1,
+          "skill_id": "equivalent_fractions",
+          "skill": "Использовать основное свойство дроби",
+          "statement": "Представьте $\\dfrac35$ равной дробью со знаменателем $20$. Не сокращайте полученную запись.",
+          "answer": "$\\dfrac{12}{20}$",
+          "solution": "$20:5=4$, поэтому числитель тоже умножаем на $4$: $3\\cdot4=12$. Получаем $\\dfrac{12}{20}$.",
+          "common_mistake": "Умножить только знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.2-NEW02",
+          "difficulty": 3,
+          "skill_id": "equivalent_fractions",
+          "skill": "Использовать основное свойство дроби",
+          "statement": "Числитель и знаменатель дроби $\\dfrac{24}{36}$ сначала умножили на $3$, затем оба разделили на $2$. Какой знаменатель получился после двух преобразований?",
+          "answer": "$54$",
+          "solution": "После умножения знаменатель $36\\cdot3=108$, после деления $108:2=54$. Числитель $24\\cdot3:2=36$, поэтому значение дроби сохранилось.",
+          "common_mistake": "Выполнить преобразование только с числителем или только одно действие.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.2-NEW03",
+          "difficulty": 2,
+          "skill_id": "fraction_reduction",
+          "skill": "Сокращать дроби до несократимого вида",
+          "statement": "Ученик сократил $\\dfrac{72}{96}$ до $\\dfrac{18}{24}$ и остановился. Запишите несократимую дробь, равную исходной.",
+          "answer": "$\\dfrac{3}{4}$",
+          "solution": "Запись $\\dfrac{18}{24}$ верна, но сокращение не закончено: делим ещё на $6$, получаем $\\dfrac34$. Числа $3$ и $4$ взаимно просты.",
+          "common_mistake": "Считать любое сокращение окончательным.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.2-NEW04",
+          "difficulty": 1,
+          "skill_id": "common_denominator",
+          "skill": "Приводить дроби к общему или заданному знаменателю",
+          "statement": "Приведите $\\dfrac23$ к знаменателю $12$. Запишите дробь с этим знаменателем.",
+          "answer": "$\\dfrac{8}{12}$",
+          "solution": "$12:3=4$, поэтому $2\\cdot4=8$. Получаем $\\dfrac8{12}$.",
+          "common_mistake": "Сохранить числитель при изменении знаменателя.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.2-NEW05",
+          "difficulty": 2,
+          "skill_id": "common_denominator",
+          "skill": "Приводить дроби к общему или заданному знаменателю",
+          "statement": "Найдите наименьший общий знаменатель дробей $\\dfrac5{12}$ и $\\dfrac7{18}$.",
+          "answer": "$36$",
+          "solution": "$12=2^2\\cdot3$, $18=2\\cdot3^2$, НОК равен $2^2\\cdot3^2=36$. Это наименьший общий знаменатель.",
+          "common_mistake": "Взять произведение знаменателей вместо наименьшего общего кратного.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.2-NEW06",
+          "difficulty": 3,
+          "skill_id": "common_denominator",
+          "skill": "Приводить дроби к общему или заданному знаменателю",
+          "statement": "Приведите $\\dfrac58$ и $\\dfrac7{12}$ к наименьшему общему знаменателю. В ответ запишите только новые числители в том же порядке через точку с запятой.",
+          "answer": "$15;\\ 14$",
+          "solution": "НОК$(8,12)=24$. Первая дробь $\\dfrac{15}{24}$, вторая $\\dfrac{14}{24}$. Новые числители в заданном порядке: $15;14$.",
+          "common_mistake": "Перепутать дополнительные множители или порядок ответов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.2.2-NEW07",
+          "difficulty": 1,
+          "skill_id": "fraction_comparison",
+          "skill": "Сравнивать и упорядочивать обыкновенные дроби",
+          "statement": "Сравните $\\dfrac58$ и $\\dfrac78$. В ответ запишите только знак $<$, $=$ или $>$.",
+          "answer": "$<$",
+          "solution": "Знаменатели равны и положительны, сравниваем числители: $5<7$. Значит, $\\dfrac58<\\dfrac78$.",
+          "common_mistake": "Сравнивать одинаковые знаменатели вместо числителей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-1.2.2-NEW08",
+          "difficulty": 3,
+          "skill_id": "fraction_comparison",
+          "skill": "Сравнивать и упорядочивать обыкновенные дроби",
+          "statement": "Расположите $\\dfrac56$, $\\dfrac7{10}$, $\\dfrac23$, $\\dfrac34$ в порядке возрастания. Дроби запишите в исходном виде.",
+          "answer": "$\\dfrac{2}{3};\\ \\dfrac{7}{10};\\ \\dfrac{3}{4};\\ \\dfrac{5}{6}$",
+          "solution": "Общий знаменатель $60$: значения числителей $50,42,40,45$ соответственно. Поэтому $40<42<45<50$, порядок $\\dfrac23,\\dfrac7{10},\\dfrac34,\\dfrac56$.",
+          "common_mistake": "Упорядочивать только числители исходных дробей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.2.2-NEW09",
+          "difficulty": 1,
+          "skill_id": "missing_component",
+          "skill": "Находить неизвестный числитель или знаменатель в равных дробях",
+          "statement": "Найдите $n$, если $\\dfrac37=\\dfrac{n}{21}$.",
+          "answer": "$9$",
+          "solution": "Знаменатель увеличился в $3$ раза, значит числитель тоже: $n=3\\cdot3=9$.",
+          "common_mistake": "Прибавить разность знаменателей вместо умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.2-NEW10",
+          "difficulty": 3,
+          "skill_id": "missing_component",
+          "skill": "Находить неизвестный числитель или знаменатель в равных дробях",
+          "statement": "Найдите натуральное $n$, если $\\dfrac{n+1}{24}=\\dfrac58$.",
+          "answer": "$14$",
+          "solution": "$\\dfrac58=\\dfrac{15}{24}$, поэтому $n+1=15$, $n=14$. Проверка: $(14+1)/24=5/8$.",
+          "common_mistake": "Записать найденный числитель вместо значения параметра.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "assessment_pool": [
@@ -543,7 +1063,7 @@
               }
             ]
           },
-          "answer_type": "number_set"
+          "answer_type": "expression"
         },
         {
           "id": "A-1.2.2-016",
@@ -613,6 +1133,222 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.2-NEW01",
+          "difficulty": 1,
+          "skill_id": "equivalent_fractions",
+          "skill": "Использовать основное свойство дроби",
+          "statement": "Представьте $\\dfrac27$ равной дробью со знаменателем $28$. Не сокращайте полученную запись.",
+          "answer": "$\\dfrac{8}{28}$",
+          "solution": "$28:7=4$, $2\\cdot4=8$, поэтому $\\dfrac27=\\dfrac8{28}$.",
+          "common_mistake": "Не изменить числитель вместе со знаменателем.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "equivalent_fractions",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2}{28}$",
+                "error_code": "1.2.2.denominator",
+                "hint": "$28:7=4$, $2\\cdot4=8$, поэтому $\\dfrac27=\\dfrac8{28}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.2-NEW02",
+          "difficulty": 2,
+          "skill_id": "equivalent_fractions",
+          "skill": "Использовать основное свойство дроби",
+          "statement": "Ученик утверждает, что $\\dfrac58=\\dfrac{10}{13}$, потому что прибавил к числителю и знаменателю по $5$. Запишите правильную дробь, равную $\\dfrac58$, со знаменателем $24$.",
+          "answer": "$\\dfrac{15}{24}$",
+          "solution": "Прибавление одного числа к числителю и знаменателю не сохраняет дробь. Для знаменателя $24$ умножаем оба члена на $3$: $\\dfrac{15}{24}$.",
+          "common_mistake": "Использовать сложение вместо одновременного умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "equivalent_fractions",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{21}{24}$",
+                "error_code": "1.2.2.denominator",
+                "hint": "Прибавление одного числа к числителю и знаменателю не сохраняет дробь. Для знаменателя $24$ умножаем оба члена на $3$: $\\dfrac{15}{24}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.2-NEW03",
+          "difficulty": 2,
+          "skill_id": "fraction_reduction",
+          "skill": "Сокращать дроби до несократимого вида",
+          "statement": "Сократите $\\dfrac{84}{126}$ до несократимого вида.",
+          "answer": "$\\dfrac{2}{3}$",
+          "solution": "НОД$(84,126)=42$. Делим оба члена на $42$: $\\dfrac23$. Дальнейшего общего делителя больше $1$ нет.",
+          "common_mistake": "Остановиться до получения несократимой дроби.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_reduction",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{4}{6}$",
+                "error_code": "1.2.2.reduce",
+                "hint": "НОД$(84,126)=42$. Делим оба члена на $42$: $\\dfrac23$. Дальнейшего общего делителя больше $1$ нет."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.2-NEW04",
+          "difficulty": 3,
+          "skill_id": "fraction_reduction",
+          "skill": "Сокращать дроби до несократимого вида",
+          "statement": "Дробь $\\dfrac{150}{210}$ сократили до несократимой. Найдите произведение её числителя и знаменателя.",
+          "answer": "$35$",
+          "solution": "НОД$(150,210)=30$, получаем $\\dfrac57$. Произведение $5\\cdot7=35$.",
+          "common_mistake": "Вычислить произведение до полного сокращения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_reduction",
+            "distractors": [
+              {
+                "answer": "$140$",
+                "error_code": "1.2.2.reduce",
+                "hint": "НОД$(150,210)=30$, получаем $\\dfrac57$. Произведение $5\\cdot7=35$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.2-NEW05",
+          "difficulty": 2,
+          "skill_id": "common_denominator",
+          "skill": "Приводить дроби к общему или заданному знаменателю",
+          "statement": "Найдите наименьший общий знаменатель дробей $\\dfrac7{15}$ и $\\dfrac9{20}$.",
+          "answer": "$60$",
+          "solution": "$15=3\\cdot5$, $20=2^2\\cdot5$. НОК равен $2^2\\cdot3\\cdot5=60$.",
+          "common_mistake": "Взять сумму знаменателей вместо общего кратного.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "common_denominator",
+            "distractors": [
+              {
+                "answer": "$35$",
+                "error_code": "1.2.2.denominator",
+                "hint": "$15=3\\cdot5$, $20=2^2\\cdot5$. НОК равен $2^2\\cdot3\\cdot5=60$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.2-NEW06",
+          "difficulty": 3,
+          "skill_id": "common_denominator",
+          "skill": "Приводить дроби к общему или заданному знаменателю",
+          "statement": "Дроби $\\dfrac5{12}$, $\\dfrac7{18}$, $\\dfrac{11}{24}$ приводят к наименьшему общему знаменателю. Найдите новый числитель первой дроби.",
+          "answer": "$30$",
+          "solution": "НОК$(12,18,24)=72$. Для первой дроби дополнительный множитель $72:12=6$, новый числитель $5\\cdot6=30$.",
+          "common_mistake": "Найти общий знаменатель, но не требуемый числитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "common_denominator",
+            "distractors": [
+              {
+                "answer": "$72$",
+                "error_code": "1.2.2.denominator",
+                "hint": "НОК$(12,18,24)=72$. Для первой дроби дополнительный множитель $72:12=6$, новый числитель $5\\cdot6=30$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.2-NEW07",
+          "difficulty": 1,
+          "skill_id": "fraction_comparison",
+          "skill": "Сравнивать и упорядочивать обыкновенные дроби",
+          "statement": "Сравните $\\dfrac46$ и $\\dfrac69$. Запишите только знак $<$, $=$ или $>$.",
+          "answer": "$=$",
+          "solution": "Обе дроби сокращаются до $\\dfrac23$, поэтому равны. Разные числители и знаменатели сами по себе не означают разные значения.",
+          "common_mistake": "Сравнивать числители без учёта знаменателей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "fraction_comparison",
+            "distractors": [
+              {
+                "answer": "$<$",
+                "error_code": "1.2.2.compare",
+                "hint": "Обе дроби сокращаются до $\\dfrac23$, поэтому равны. Разные числители и знаменатели сами по себе не означают разные значения."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.2-NEW08",
+          "difficulty": 1,
+          "skill_id": "missing_component",
+          "skill": "Находить неизвестный числитель или знаменатель в равных дробях",
+          "statement": "Найдите натуральное $n$, если $\\dfrac56=\\dfrac{20}{n}$.",
+          "answer": "$24$",
+          "solution": "Числитель умножен на $4$, поэтому знаменатель также: $n=6\\cdot4=24$.",
+          "common_mistake": "Изменить только числитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "missing_component",
+            "distractors": [
+              {
+                "answer": "$6$",
+                "error_code": "1.2.2.proportion",
+                "hint": "Числитель умножен на $4$, поэтому знаменатель также: $n=6\\cdot4=24$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.2-NEW09",
+          "difficulty": 3,
+          "skill_id": "missing_component",
+          "skill": "Находить неизвестный числитель или знаменатель в равных дробях",
+          "statement": "Найдите натуральное $n$, если $\\dfrac{18}{n-2}=\\dfrac35$.",
+          "answer": "$32$",
+          "solution": "Для числителя $18$ умножаем оба члена $\\dfrac35$ на $6$: получаем $\\dfrac{18}{30}$. Значит, $n-2=30$, $n=32$. Знаменатель $30$ ненулевой.",
+          "common_mistake": "Записать знаменатель вместо значения параметра.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "missing_component",
+            "distractors": [
+              {
+                "answer": "$30$",
+                "error_code": "1.2.2.proportion",
+                "hint": "Для числителя $18$ умножаем оба члена $\\dfrac35$ на $6$: получаем $\\dfrac{18}{30}$. Значит, $n-2=30$, $n=32$. Знаменатель $30$ ненулевой."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -669,13 +1405,13 @@
         "unique_answer": true,
         "constraints": [
           "Соблюдать порядок действий и корректно раскрывать смысл скобок",
-          "На difficulty 2–3 использовать разные знаменатели",
+          "На уровнях 2–3 для навыков разных знаменателей использовать общий знаменатель; для same_denominator сохранять одинаковые знаменатели и усложнять сокращением, числом действий или поиском ошибки.",
           "Итоговый ответ приводить к несократимому виду",
           "Каждое задание проверяет ровно один навык подтемы: Складывать и вычитать дроби с одинаковыми знаменателями; Складывать и вычитать дроби с разными знаменателями; Вычислять суммы и разности из трёх и более дробей; Выполнять сложение и вычитание дробей со скобками; Решать простые уравнения со сложением и вычитанием дробей; Находить оставшуюся часть целого.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: denominators, common, parentheses, reduce, remainder.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
           "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
-          "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
+          "НОК знаменателей не должен превышать 100. В задачах на остаток явно указывать, к какому целому относится каждая доля, и проверять, что остаток лежит от 0 до 1. Не смешивать доли исходного целого и доли остатка."
         ],
         "constraints_generic": false
       },
@@ -739,7 +1475,7 @@
           "difficulty": 2,
           "statement": "Вычисли $\\frac{7}{8} - \\frac{1}{6} + \\frac{1}{12}$.",
           "answer": "$\\frac{19}{24}$",
-          "solution": "Общий знаменатель 24: $\\frac{7}{8}=\\frac{21}{24}$, $\\frac{1}{6}=\\frac{4}{24}$, $\\frac{1}{12}=\\frac{2}{24}$. Получаем $\\frac{21}{24}\\frac{-4}{24}+\\frac{2}{24}=\\frac{19}{24}$.",
+          "solution": "Общий знаменатель $24$: $\\dfrac78-\\dfrac16+\\dfrac1{12}=\\dfrac{21}{24}-\\dfrac4{24}+\\dfrac2{24}=\\dfrac{19}{24}$.",
           "common_mistake": "Потерять знак одного из слагаемых при приведении к общему знаменателю.",
           "status": "legacy_latexified",
           "skill_id": "three_terms",
@@ -753,7 +1489,7 @@
           "difficulty": 2,
           "statement": "Отрезок разделили на три части. Первая составляет $\\frac{1}{4}$ всего отрезка, вторая — $\\frac{2}{5}$. Какую часть всего отрезка составляет третья часть?",
           "answer": "$\\frac{7}{20}$",
-          "solution": "Весь отрезок — 1. Первые две части составляют $\\frac{1}{4}+\\frac{2}{5}=\\frac{5}{20}+\\frac{8}{20}=\\frac{13}{20}$. Третья часть: $1\\frac{-13}{20}=\\frac{7}{20}$.",
+          "solution": "Весь отрезок — $1$. Известные части: $\\dfrac14+\\dfrac25=\\dfrac{13}{20}$. Осталось $1-\\dfrac{13}{20}=\\dfrac7{20}$.",
           "common_mistake": "Найти сумму известных частей вместо оставшейся части.",
           "status": "legacy_latexified",
           "skill_id": "fraction_remainder",
@@ -767,13 +1503,195 @@
           "difficulty": 3,
           "statement": "Вычисли $\\frac{5}{6} - (\\frac{7}{15} - \\frac{1}{4}) + \\frac{1}{10}$.",
           "answer": "$\\frac{43}{60}$",
-          "solution": "В скобках: $\\frac{7}{15}\\frac{-1}{4}=\\frac{28}{60}\\frac{-15}{60}=\\frac{13}{60}$. $\\frac{5}{6}=\\frac{50}{60}$, $\\frac{1}{10}=\\frac{6}{60}$. Получаем $\\frac{50}{60}\\frac{-13}{60}+\\frac{6}{60}=\\frac{43}{60}$.",
+          "solution": "В скобках $\\dfrac7{15}-\\dfrac14=\\dfrac{13}{60}$. Затем $\\dfrac{50}{60}-\\dfrac{13}{60}+\\dfrac6{60}=\\dfrac{43}{60}$.",
           "common_mistake": "Ошибиться со знаком перед скобками или не привести все дроби к общему знаменателю.",
           "status": "legacy_latexified",
           "skill_id": "parentheses",
           "skill": "Выполнять сложение и вычитание дробей со скобками",
           "requires_graph": false,
           "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW01",
+          "difficulty": 2,
+          "skill_id": "same_denominator",
+          "skill": "Складывать и вычитать дроби с одинаковыми знаменателями",
+          "statement": "Ученик получил $\\dfrac{6}{22}$ из $\\dfrac9{22}-\\dfrac3{22}$. Запишите ответ в несократимом виде. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{3}{11}$",
+          "solution": "Вычитаем числители, знаменатель сохраняем: $\\dfrac6{22}=\\dfrac3{11}$.",
+          "common_mistake": "Остановиться до сокращения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW02",
+          "difficulty": 3,
+          "skill_id": "same_denominator",
+          "skill": "Складывать и вычитать дроби с одинаковыми знаменателями",
+          "statement": "Вычислите $\\dfrac{17}{24}-\\dfrac5{24}+\\dfrac7{24}$. Ответ сократите. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{19}{24}$",
+          "solution": "Знаменатель $24$ сохраняется: $\\dfrac{17-5+7}{24}=\\dfrac{19}{24}$. Числа $19$ и $24$ взаимно просты.",
+          "common_mistake": "Потерять знак одного из числителей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW03",
+          "difficulty": 1,
+          "skill_id": "different_denominators",
+          "skill": "Складывать и вычитать дроби с разными знаменателями",
+          "statement": "Вычислите $\\dfrac14+\\dfrac38$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{5}{8}$",
+          "solution": "$\\dfrac14=\\dfrac28$, поэтому сумма $\\dfrac28+\\dfrac38=\\dfrac58$.",
+          "common_mistake": "Прибавить знаменатели.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW04",
+          "difficulty": 3,
+          "skill_id": "different_denominators",
+          "skill": "Складывать и вычитать дроби с разными знаменателями",
+          "statement": "Ученик записал $\\dfrac78-\\dfrac5{12}=\\dfrac{2}{-4}$. Найдите правильный результат в несократимом виде. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{11}{24}$",
+          "solution": "НОК$(8,12)=24$: $\\dfrac{21}{24}-\\dfrac{10}{24}=\\dfrac{11}{24}$. Вычитать знаменатели нельзя.",
+          "common_mistake": "Вычесть знаменатели вместе с числителями.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW05",
+          "difficulty": 1,
+          "skill_id": "three_terms",
+          "skill": "Вычислять суммы и разности из трёх и более дробей",
+          "statement": "Вычислите $\\dfrac1{10}+\\dfrac3{10}-\\dfrac2{10}$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{1}{5}$",
+          "solution": "$\\dfrac{1+3-2}{10}=\\dfrac2{10}=\\dfrac15$.",
+          "common_mistake": "Сложить все числители, проигнорировав вычитание.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW06",
+          "difficulty": 3,
+          "skill_id": "three_terms",
+          "skill": "Вычислять суммы и разности из трёх и более дробей",
+          "statement": "Вычислите $\\dfrac56-\\dfrac7{12}+\\dfrac3{20}$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{2}{5}$",
+          "solution": "Общий знаменатель $60$: $\\dfrac{50-35+9}{60}=\\dfrac{24}{60}=\\dfrac25$.",
+          "common_mistake": "Не учесть дополнительный множитель одной из дробей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW07",
+          "difficulty": 1,
+          "skill_id": "parentheses",
+          "skill": "Выполнять сложение и вычитание дробей со скобками",
+          "statement": "Вычислите $\\dfrac7{12}-(\\dfrac5{12}-\\dfrac2{12})$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{1}{3}$",
+          "solution": "В скобках $\\dfrac3{12}$. Затем $\\dfrac7{12}-\\dfrac3{12}=\\dfrac4{12}=\\dfrac13$.",
+          "common_mistake": "Потерять плюс перед последним слагаемым при раскрытии скобок.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW08",
+          "difficulty": 2,
+          "skill_id": "parentheses",
+          "skill": "Выполнять сложение и вычитание дробей со скобками",
+          "statement": "Вычислите $\\dfrac34-(\\dfrac56-\\dfrac12)$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{5}{12}$",
+          "solution": "В скобках $\\dfrac56-\\dfrac36=\\dfrac13$. Затем $\\dfrac9{12}-\\dfrac4{12}=\\dfrac5{12}$.",
+          "common_mistake": "Вычесть обе дроби из скобок без изменения знака.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW09",
+          "difficulty": 1,
+          "skill_id": "fraction_equations",
+          "skill": "Решать простые уравнения со сложением и вычитанием дробей",
+          "statement": "Решите уравнение $x+\\dfrac29=\\dfrac79$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{5}{9}$",
+          "solution": "$x=\\dfrac79-\\dfrac29=\\dfrac59$. Подстановка: $\\dfrac59+\\dfrac29=\\dfrac79$.",
+          "common_mistake": "Сложить известные числа вместо вычитания.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW10",
+          "difficulty": 2,
+          "skill_id": "fraction_equations",
+          "skill": "Решать простые уравнения со сложением и вычитанием дробей",
+          "statement": "Решите уравнение $\\dfrac56-x=\\dfrac14$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{7}{12}$",
+          "solution": "$x=\\dfrac56-\\dfrac14=\\dfrac{10-3}{12}=\\dfrac7{12}$. Проверка: $\\dfrac{10}{12}-\\dfrac7{12}=\\dfrac14$.",
+          "common_mistake": "Переставить уменьшаемое и вычитаемое.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW11",
+          "difficulty": 3,
+          "skill_id": "fraction_equations",
+          "skill": "Решать простые уравнения со сложением и вычитанием дробей",
+          "statement": "Решите уравнение $x-(\\dfrac34-\\dfrac16)=\\dfrac58$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{29}{24}$",
+          "solution": "В скобках $\\dfrac7{12}$. Значит, $x=\\dfrac58+\\dfrac7{12}=\\dfrac{15+14}{24}=\\dfrac{29}{24}$. Проверка: $\\dfrac{29}{24}-\\dfrac{14}{24}=\\dfrac58$.",
+          "common_mistake": "Вычесть выражение в скобках вместо прибавления.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW12",
+          "difficulty": 1,
+          "skill_id": "fraction_remainder",
+          "skill": "Находить оставшуюся часть целого",
+          "statement": "От ленты отрезали $\\dfrac38$ первоначальной длины. Какая доля первоначальной длины осталась? Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{5}{8}$",
+          "solution": "Вся лента — $1=\\dfrac88$. Осталось $\\dfrac88-\\dfrac38=\\dfrac58$.",
+          "common_mistake": "Ответить отрезанной частью.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.3-NEW13",
+          "difficulty": 3,
+          "skill_id": "fraction_remainder",
+          "skill": "Находить оставшуюся часть целого",
+          "statement": "В первый день выполнили $\\dfrac14$ всей работы, во второй — $\\dfrac16$, в третий — $\\dfrac38$ всей работы. Какую долю всей работы осталось выполнить? Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{5}{24}$",
+          "solution": "Выполнено $\\dfrac6{24}+\\dfrac4{24}+\\dfrac9{24}=\\dfrac{19}{24}$. Осталось $1-\\dfrac{19}{24}=\\dfrac5{24}$. Все доли относятся ко всей работе.",
+          "common_mistake": "Найти выполненную долю или считать последующие доли от остатка.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
           "answer_type": "number"
         }
       ],
@@ -829,7 +1747,7 @@
           "difficulty": 2,
           "statement": "Найди значение выражения $\\frac{3}{5} + (\\frac{7}{10} - \\frac{1}{4})$.",
           "answer": "$\\frac{21}{20}$",
-          "solution": "В скобках: $\\frac{7}{10}\\frac{-1}{4}=\\frac{14}{20}\\frac{-5}{20}=\\frac{9}{20}$. $\\frac{3}{5}=\\frac{12}{20}$. Сумма равна $\\frac{21}{20}$.",
+          "solution": "В скобках $\\dfrac7{10}-\\dfrac14=\\dfrac9{20}$. Прибавляем $\\dfrac35=\\dfrac{12}{20}$, получаем $\\dfrac{21}{20}$.",
           "skill": "Выполнять сложение и вычитание дробей со скобками",
           "status": "legacy_latexified",
           "skill_id": "parentheses",
@@ -850,9 +1768,9 @@
         {
           "id": "A-1.2.3-016",
           "difficulty": 2,
-          "statement": "В первый день выполнили $\\frac{3}{10}$ всей работы, а во второй — $\\frac{5}{12}$ всей работы. Какую часть работы выполнили за два дня?",
-          "answer": "$\\frac{43}{60}$",
-          "solution": "$\\frac{3}{10}+\\frac{5}{12}=\\frac{18}{60}+\\frac{25}{60}=\\frac{43}{60}$.",
+          "statement": "В первый день выполнили $\\dfrac3{10}$ всей работы, во второй — $\\dfrac5{12}$, в третий — $\\dfrac16$ всей работы. Какую долю всей работы выполнили за три дня?",
+          "answer": "$\\dfrac{53}{60}$",
+          "solution": "Общий знаменатель $60$: $\\dfrac3{10}+\\dfrac5{12}+\\dfrac16=\\dfrac{18+25+10}{60}=\\dfrac{53}{60}$.",
           "skill": "Вычислять суммы и разности из трёх и более дробей",
           "status": "legacy_latexified",
           "skill_id": "three_terms",
@@ -862,9 +1780,9 @@
             "isolates": "three_terms",
             "distractors": [
               {
-                "answer": "$\\frac{8}{22}$",
+                "answer": "$\\dfrac{43}{60}$",
                 "error_code": "1.2.3.denominators",
-                "hint": "Общий знаменатель $60$: $\\frac{18}{60} + \\frac{25}{60}$."
+                "hint": "43/60 — сумма за первые два дня; нужно прибавить долю третьего дня."
               }
             ]
           },
@@ -875,7 +1793,7 @@
           "difficulty": 3,
           "statement": "Найди значение выражения $(\\frac{7}{9} - \\frac{5}{12}) + (\\frac{3}{8} - \\frac{1}{6})$.",
           "answer": "$\\frac{41}{72}$",
-          "solution": "$\\frac{7}{9}\\frac{-5}{12}=\\frac{28}{36}\\frac{-15}{36}=\\frac{13}{36}$. $\\frac{3}{8}\\frac{-1}{6}=\\frac{9}{24}\\frac{-4}{24}=\\frac{5}{24}$. Общий знаменатель 72: $\\frac{26}{72}+\\frac{15}{72}=\\frac{41}{72}$.",
+          "solution": "Первая скобка $\\dfrac79-\\dfrac5{12}=\\dfrac{13}{36}$, вторая $\\dfrac38-\\dfrac16=\\dfrac5{24}$. Сумма $\\dfrac{26}{72}+\\dfrac{15}{72}=\\dfrac{41}{72}$.",
           "skill": "Выполнять сложение и вычитание дробей со скобками",
           "status": "legacy_latexified",
           "skill_id": "parentheses",
@@ -961,6 +1879,246 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.3-NEW01",
+          "difficulty": 2,
+          "skill_id": "same_denominator",
+          "skill": "Складывать и вычитать дроби с одинаковыми знаменателями",
+          "statement": "Вычислите $\\dfrac{13}{18}-\\dfrac5{18}$ и сократите результат. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{4}{9}$",
+          "solution": "$\\dfrac{13-5}{18}=\\dfrac8{18}=\\dfrac49$.",
+          "common_mistake": "Не сократить результат.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "same_denominator",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{8}{18}$",
+                "error_code": "1.2.3.reduce",
+                "hint": "$\\dfrac{13-5}{18}=\\dfrac8{18}=\\dfrac49$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.3-NEW02",
+          "difficulty": 3,
+          "skill_id": "same_denominator",
+          "skill": "Складывать и вычитать дроби с одинаковыми знаменателями",
+          "statement": "Вычислите $\\dfrac{19}{30}-\\dfrac7{30}+\\dfrac2{30}$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{7}{15}$",
+          "solution": "$\\dfrac{19-7+2}{30}=\\dfrac{14}{30}=\\dfrac7{15}$.",
+          "common_mistake": "Потерять знак вычитания.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "same_denominator",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{14}{15}$",
+                "error_code": "1.2.3.denominators",
+                "hint": "$\\dfrac{19-7+2}{30}=\\dfrac{14}{30}=\\dfrac7{15}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.3-NEW03",
+          "difficulty": 3,
+          "skill_id": "different_denominators",
+          "skill": "Складывать и вычитать дроби с разными знаменателями",
+          "statement": "Найдите правильное значение $\\dfrac{11}{12}-\\dfrac7{18}$. Ученик вычел отдельно числители и знаменатели. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{19}{36}$",
+          "solution": "НОК$(12,18)=36$. Получаем $\\dfrac{33}{36}-\\dfrac{14}{36}=\\dfrac{19}{36}$.",
+          "common_mistake": "Вычитать знаменатели.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "different_denominators",
+            "distractors": [
+              {
+                "answer": "$-\\dfrac{2}{3}$",
+                "error_code": "1.2.3.denominators",
+                "hint": "НОК$(12,18)=36$. Получаем $\\dfrac{33}{36}-\\dfrac{14}{36}=\\dfrac{19}{36}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.3-NEW04",
+          "difficulty": 1,
+          "skill_id": "three_terms",
+          "skill": "Вычислять суммы и разности из трёх и более дробей",
+          "statement": "Вычислите $\\dfrac3{14}+\\dfrac5{14}-\\dfrac2{14}$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{3}{7}$",
+          "solution": "$\\dfrac{3+5-2}{14}=\\dfrac6{14}=\\dfrac37$.",
+          "common_mistake": "Не сократить итог.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "three_terms",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{6}{14}$",
+                "error_code": "1.2.3.reduce",
+                "hint": "$\\dfrac{3+5-2}{14}=\\dfrac6{14}=\\dfrac37$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.3-NEW05",
+          "difficulty": 3,
+          "skill_id": "three_terms",
+          "skill": "Вычислять суммы и разности из трёх и более дробей",
+          "statement": "Вычислите $\\dfrac7{10}-\\dfrac5{12}+\\dfrac1{15}$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{7}{20}$",
+          "solution": "Общий знаменатель $60$: $\\dfrac{42-25+4}{60}=\\dfrac{21}{60}=\\dfrac7{20}$.",
+          "common_mistake": "Пропустить одно слагаемое при приведении.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "three_terms",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{17}{60}$",
+                "error_code": "1.2.3.common",
+                "hint": "Общий знаменатель $60$: $\\dfrac{42-25+4}{60}=\\dfrac{21}{60}=\\dfrac7{20}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.3-NEW06",
+          "difficulty": 1,
+          "skill_id": "parentheses",
+          "skill": "Выполнять сложение и вычитание дробей со скобками",
+          "statement": "Вычислите $\\dfrac{11}{15}-(\\dfrac7{15}-\\dfrac2{15})$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{2}{5}$",
+          "solution": "В скобках $\\dfrac5{15}$. Разность $\\dfrac{11-5}{15}=\\dfrac6{15}=\\dfrac25$.",
+          "common_mistake": "Раскрыть скобки с двумя минусами.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "parentheses",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2}{15}$",
+                "error_code": "1.2.3.parentheses",
+                "hint": "В скобках $\\dfrac5{15}$. Разность $\\dfrac{11-5}{15}=\\dfrac6{15}=\\dfrac25$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.3-NEW07",
+          "difficulty": 1,
+          "skill_id": "fraction_equations",
+          "skill": "Решать простые уравнения со сложением и вычитанием дробей",
+          "statement": "Решите уравнение $x-\\dfrac3{11}=\\dfrac5{11}$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{8}{11}$",
+          "solution": "$x=\\dfrac5{11}+\\dfrac3{11}=\\dfrac8{11}$. Проверка: $\\dfrac8{11}-\\dfrac3{11}=\\dfrac5{11}$.",
+          "common_mistake": "Вычесть известную дробь вместо прибавления.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_equations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2}{11}$",
+                "error_code": "1.2.3.common",
+                "hint": "$x=\\dfrac5{11}+\\dfrac3{11}=\\dfrac8{11}$. Проверка: $\\dfrac8{11}-\\dfrac3{11}=\\dfrac5{11}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.3-NEW08",
+          "difficulty": 3,
+          "skill_id": "fraction_equations",
+          "skill": "Решать простые уравнения со сложением и вычитанием дробей",
+          "statement": "Решите уравнение $x+(\\dfrac56-\\dfrac14)=\\dfrac78$. Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{7}{24}$",
+          "solution": "В скобках $\\dfrac7{12}$. Получаем $x=\\dfrac78-\\dfrac7{12}=\\dfrac{21-14}{24}=\\dfrac7{24}$. Проверка: $\\dfrac7{24}+\\dfrac{14}{24}=\\dfrac78$.",
+          "common_mistake": "Прибавить выражение в скобках.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_equations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{35}{24}$",
+                "error_code": "1.2.3.parentheses",
+                "hint": "В скобках $\\dfrac7{12}$. Получаем $x=\\dfrac78-\\dfrac7{12}=\\dfrac{21-14}{24}=\\dfrac7{24}$. Проверка: $\\dfrac7{24}+\\dfrac{14}{24}=\\dfrac78$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.3-NEW09",
+          "difficulty": 1,
+          "skill_id": "fraction_remainder",
+          "skill": "Находить оставшуюся часть целого",
+          "statement": "Израсходовали $\\dfrac29$ первоначального запаса крупы. Какая часть первоначального запаса осталась? Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{7}{9}$",
+          "solution": "Осталось $1-\\dfrac29=\\dfrac79$.",
+          "common_mistake": "Найти израсходованную, а не оставшуюся долю.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_remainder",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2}{9}$",
+                "error_code": "1.2.3.remainder",
+                "hint": "Осталось $1-\\dfrac29=\\dfrac79$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.3-NEW10",
+          "difficulty": 3,
+          "skill_id": "fraction_remainder",
+          "skill": "Находить оставшуюся часть целого",
+          "statement": "Из бака за три дня израсходовали соответственно $\\dfrac15$, $\\dfrac14$ и $\\dfrac3{10}$ первоначального количества воды. Какая доля первоначального количества осталась? Ответ запишите несократимой дробью.",
+          "answer": "$\\dfrac{1}{4}$",
+          "solution": "Израсходовано $\\dfrac4{20}+\\dfrac5{20}+\\dfrac6{20}=\\dfrac{15}{20}=\\dfrac34$. Осталось $\\dfrac14$. Каждая указанная доля взята от первоначального количества.",
+          "common_mistake": "Ответить суммой израсходованных долей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_remainder",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{3}{4}$",
+                "error_code": "1.2.3.remainder",
+                "hint": "Израсходовано $\\dfrac4{20}+\\dfrac5{20}+\\dfrac6{20}=\\dfrac{15}{20}=\\dfrac34$. Осталось $\\dfrac14$. Каждая указанная доля взята от первоначального количества."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -1027,8 +2185,8 @@
           "Каждое задание проверяет ровно один навык подтемы: Умножать обыкновенные дроби; Сокращать множители до умножения; Делить дроби с использованием обратной дроби; Умножать и делить дроби и целые числа; Находить дробь от числа; Находить число по известной его дроби; Решать простые уравнения с умножением и делением дробей.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: invert, cancel, of_number, integer.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
-          "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
+          "Ответ — целое число, несократимая дробь либо явно запрошенное смешанное число; не требовать дробную запись целого результата. Сокращать только общие множители числителя и знаменателя, не отдельные слагаемые.",
+          "Общий знаменатель для умножения и деления не требуется; подбирать числа с разумным сокращением и проверять ненулевые делители. Умножение и деление без скобок выполнять слева направо. В прикладных задачах различать долю первоначального целого, долю остатка и восстановление целого по его доле."
         ],
         "constraints_generic": false
       },
@@ -1123,6 +2281,230 @@
           "skill": "Сокращать множители до умножения",
           "requires_graph": false,
           "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW01",
+          "difficulty": 2,
+          "skill_id": "fraction_multiplication",
+          "skill": "Умножать обыкновенные дроби",
+          "statement": "Вычислите $\\dfrac9{14}\\cdot\\dfrac7{15}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{3}{10}$",
+          "solution": "Сокращаем $7$ с $14$ и $9$ с $15$: остаётся $\\dfrac3{2\\cdot5}=\\dfrac3{10}$.",
+          "common_mistake": "Не сократить итоговое произведение.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW02",
+          "difficulty": 3,
+          "skill_id": "fraction_multiplication",
+          "skill": "Умножать обыкновенные дроби",
+          "statement": "Вычислите $\\dfrac58\\cdot\\dfrac{12}{25}\\cdot\\dfrac{10}{9}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{1}{3}$",
+          "solution": "Первые два множителя дают $\\dfrac3{10}$. Умножаем на $\\dfrac{10}{9}$, сокращаем $10$: $\\dfrac39=\\dfrac13$.",
+          "common_mistake": "Перемножать без сокращения и потерять множитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW03",
+          "difficulty": 1,
+          "skill_id": "cross_cancellation",
+          "skill": "Сокращать множители до умножения",
+          "statement": "Вычислите $\\dfrac37\\cdot\\dfrac{14}{15}$, сокращая множители до умножения. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{2}{5}$",
+          "solution": "$14:7=2$, $15:3=5$. Остаётся $\\dfrac25$.",
+          "common_mistake": "Сократить два множителя только в числителе.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW04",
+          "difficulty": 2,
+          "skill_id": "fraction_division",
+          "skill": "Делить дроби с использованием обратной дроби",
+          "statement": "Ученик заменил деление $\\dfrac56:\\dfrac{10}{9}$ умножением исходных дробей. Найдите правильный результат. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{3}{4}$",
+          "solution": "Переворачиваем вторую дробь: $\\dfrac56\\cdot\\dfrac9{10}=\\dfrac{45}{60}=\\dfrac34$.",
+          "common_mistake": "Не использовать обратную дробь.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW05",
+          "difficulty": 3,
+          "skill_id": "fraction_division",
+          "skill": "Делить дроби с использованием обратной дроби",
+          "statement": "Вычислите $\\dfrac78:(\\dfrac35:\\dfrac9{10})$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{21}{16}$",
+          "solution": "В скобках $\\dfrac35\\cdot\\dfrac{10}{9}=\\dfrac23$. Затем $\\dfrac78:\\dfrac23=\\dfrac78\\cdot\\dfrac32=\\dfrac{21}{16}$.",
+          "common_mistake": "Игнорировать скобки при последовательном делении.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW06",
+          "difficulty": 1,
+          "skill_id": "integer_operations",
+          "skill": "Умножать и делить дроби и целые числа",
+          "statement": "Вычислите $6\\cdot\\dfrac5{12}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{5}{2}$",
+          "solution": "$6=\\dfrac61$. Сокращаем $6$ и $12$, получаем $\\dfrac52$.",
+          "common_mistake": "Умножить целое на знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW07",
+          "difficulty": 2,
+          "skill_id": "integer_operations",
+          "skill": "Умножать и делить дроби и целые числа",
+          "statement": "Вычислите $9:\\dfrac{12}{5}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{15}{4}$",
+          "solution": "$9\\cdot\\dfrac5{12}=\\dfrac{45}{12}=\\dfrac{15}{4}$.",
+          "common_mistake": "Разделить на числитель и знаменатель одновременно.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW08",
+          "difficulty": 3,
+          "skill_id": "integer_operations",
+          "skill": "Умножать и делить дроби и целые числа",
+          "statement": "Вычислите $8:\\dfrac23\\cdot\\dfrac5{12}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$5$",
+          "solution": "Умножение и деление выполняем слева направо. Сначала $8:\\dfrac23=12$, затем $12\\cdot\\dfrac5{12}=5$.",
+          "common_mistake": "Сначала перемножить вторую и третью величины без скобок.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW09",
+          "difficulty": 1,
+          "skill_id": "fraction_of_number",
+          "skill": "Находить дробь от числа",
+          "statement": "Найдите $\\dfrac35$ от числа $40$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$24$",
+          "solution": "$40:5=8$, $8\\cdot3=24$. Для нахождения доли умножаем целое на дробь.",
+          "common_mistake": "Восстанавливать целое вместо нахождения доли.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW10",
+          "difficulty": 3,
+          "skill_id": "fraction_of_number",
+          "skill": "Находить дробь от числа",
+          "statement": "В баке было $80$ л. В первый день израсходовали $\\dfrac35$ первоначального количества, во второй — $\\dfrac14$ оставшейся воды. Сколько литров израсходовали во второй день? Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$8$",
+          "solution": "После первого дня осталось $80\\cdot\\dfrac25=32$ л. Во второй день израсходовали $32\\cdot\\dfrac14=8$ л. Вторая доля относится к остатку.",
+          "common_mistake": "Вычислить четверть первоначального количества.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW11",
+          "difficulty": 1,
+          "skill_id": "number_by_fraction",
+          "skill": "Находить число по известной его дроби",
+          "statement": "$\\dfrac25$ числа равны $12$. Найдите число. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$30$",
+          "solution": "Целое находим делением: $12:\\dfrac25=12\\cdot\\dfrac52=30$. Проверка: $30\\cdot\\dfrac25=12$.",
+          "common_mistake": "Умножить известную долю на дробь.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW12",
+          "difficulty": 2,
+          "skill_id": "number_by_fraction",
+          "skill": "Находить число по известной его дроби",
+          "statement": "$\\dfrac7{12}$ длины ленты составляют $21$ м. Найдите всю длину ленты в метрах. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$36$",
+          "solution": "$21:\\dfrac7{12}=21\\cdot\\dfrac{12}{7}=36$ м. Проверка: $36\\cdot\\dfrac7{12}=21$.",
+          "common_mistake": "Перепутать часть и целое.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW13",
+          "difficulty": 3,
+          "skill_id": "number_by_fraction",
+          "skill": "Находить число по известной его дроби",
+          "statement": "После расходования $\\dfrac38$ первоначального запаса осталось $25$ кг. Найдите первоначальный запас в килограммах. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$40$",
+          "solution": "Осталось $1-\\dfrac38=\\dfrac58$ первоначального запаса. Значит, запас $25:\\dfrac58=40$ кг.",
+          "common_mistake": "Считать оставшиеся 25 кг израсходованной долей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW14",
+          "difficulty": 1,
+          "skill_id": "mul_div_equations",
+          "skill": "Решать простые уравнения с умножением и делением дробей",
+          "statement": "Решите уравнение $\\dfrac35\\cdot x=\\dfrac9{10}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{3}{2}$",
+          "solution": "$x=\\dfrac9{10}:\\dfrac35=\\dfrac32$. Проверка: $\\dfrac35\\cdot\\dfrac32=\\dfrac9{10}$.",
+          "common_mistake": "Умножить правую часть на коэффициент.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW15",
+          "difficulty": 2,
+          "skill_id": "mul_div_equations",
+          "skill": "Решать простые уравнения с умножением и делением дробей",
+          "statement": "Решите уравнение $x:\\dfrac47=\\dfrac78$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{1}{2}$",
+          "solution": "Неизвестное делимое равно частному, умноженному на делитель: $x=\\dfrac78\\cdot\\dfrac47=\\dfrac12$. Проверка: $\\dfrac12:\\dfrac47=\\dfrac78$.",
+          "common_mistake": "Повторно разделить на известный делитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.4-NEW16",
+          "difficulty": 3,
+          "skill_id": "mul_div_equations",
+          "skill": "Решать простые уравнения с умножением и делением дробей",
+          "statement": "Решите уравнение $(x\\cdot\\dfrac34):\\dfrac56=\\dfrac9{10}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "Умножаем обе части на $\\dfrac56$: $x\\cdot\\dfrac34=\\dfrac34$. Делим на $\\dfrac34$, получаем $x=1$. Проверка: $\\dfrac34:\\dfrac56=\\dfrac9{10}$.",
+          "common_mistake": "Перевернуть не тот множитель при обратных действиях.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
           "answer_type": "number"
         }
       ],
@@ -1310,6 +2692,318 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.4-NEW01",
+          "difficulty": 2,
+          "skill_id": "fraction_multiplication",
+          "skill": "Умножать обыкновенные дроби",
+          "statement": "Вычислите $\\dfrac{14}{15}\\cdot\\dfrac9{28}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{3}{10}$",
+          "solution": "Сокращаем $14$ с $28$, $9$ с $15$: получаем $\\dfrac3{10}$.",
+          "common_mistake": "Остановиться до окончательного сокращения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_multiplication",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{9}{30}$",
+                "error_code": "1.2.4.cancel",
+                "hint": "Сокращаем $14$ с $28$, $9$ с $15$: получаем $\\dfrac3{10}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW02",
+          "difficulty": 3,
+          "skill_id": "fraction_multiplication",
+          "skill": "Умножать обыкновенные дроби",
+          "statement": "Вычислите $\\dfrac7{12}\\cdot\\dfrac{18}{35}\\cdot\\dfrac{10}{9}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{1}{3}$",
+          "solution": "Первые два множителя дают $\\dfrac3{10}$. Затем $\\dfrac3{10}\\cdot\\dfrac{10}{9}=\\dfrac13$.",
+          "common_mistake": "Пропустить последний множитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_multiplication",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{3}{10}$",
+                "error_code": "1.2.4.cancel",
+                "hint": "Первые два множителя дают $\\dfrac3{10}$. Затем $\\dfrac3{10}\\cdot\\dfrac{10}{9}=\\dfrac13$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW03",
+          "difficulty": 1,
+          "skill_id": "cross_cancellation",
+          "skill": "Сокращать множители до умножения",
+          "statement": "Вычислите $\\dfrac5{12}\\cdot\\dfrac8{15}$, сокращая до умножения. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{2}{9}$",
+          "solution": "Сокращаем $5$ с $15$ и $8$ с $12$: получаем $\\dfrac{1\\cdot2}{3\\cdot3}=\\dfrac29$.",
+          "common_mistake": "Сократить множители в одном числителе.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "cross_cancellation",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2}{3}$",
+                "error_code": "1.2.4.cancel",
+                "hint": "Сокращаем $5$ с $15$ и $8$ с $12$: получаем $\\dfrac{1\\cdot2}{3\\cdot3}=\\dfrac29$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW04",
+          "difficulty": 2,
+          "skill_id": "fraction_division",
+          "skill": "Делить дроби с использованием обратной дроби",
+          "statement": "Вычислите $\\dfrac7{10}:\\dfrac{14}{15}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{3}{4}$",
+          "solution": "$\\dfrac7{10}\\cdot\\dfrac{15}{14}=\\dfrac34$. Переворачиваем только вторую дробь.",
+          "common_mistake": "Умножить исходные дроби.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_division",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{49}{75}$",
+                "error_code": "1.2.4.invert",
+                "hint": "$\\dfrac7{10}\\cdot\\dfrac{15}{14}=\\dfrac34$. Переворачиваем только вторую дробь."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW05",
+          "difficulty": 3,
+          "skill_id": "fraction_division",
+          "skill": "Делить дроби с использованием обратной дроби",
+          "statement": "Вычислите $\\dfrac59:(\\dfrac56:\\dfrac32)$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "В скобках $\\dfrac56\\cdot\\dfrac23=\\dfrac59$. Частное одинаковых ненулевых дробей равно $1$.",
+          "common_mistake": "Не выполнить деление внутри скобок.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_division",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{4}{9}$",
+                "error_code": "1.2.4.invert",
+                "hint": "В скобках $\\dfrac56\\cdot\\dfrac23=\\dfrac59$. Частное одинаковых ненулевых дробей равно $1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW06",
+          "difficulty": 1,
+          "skill_id": "integer_operations",
+          "skill": "Умножать и делить дроби и целые числа",
+          "statement": "Вычислите $\\dfrac7{10}:7$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{1}{10}$",
+          "solution": "$\\dfrac7{10}:\\dfrac71=\\dfrac7{10}\\cdot\\dfrac17=\\dfrac1{10}$.",
+          "common_mistake": "Разделить только знаменатель на целое.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "integer_operations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{49}{10}$",
+                "error_code": "1.2.4.integer",
+                "hint": "$\\dfrac7{10}:\\dfrac71=\\dfrac7{10}\\cdot\\dfrac17=\\dfrac1{10}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW07",
+          "difficulty": 3,
+          "skill_id": "integer_operations",
+          "skill": "Умножать и делить дроби и целые числа",
+          "statement": "Вычислите $10:\\dfrac56\\cdot\\dfrac38$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{9}{2}$",
+          "solution": "Слева направо: $10:\\dfrac56=12$. Затем $12\\cdot\\dfrac38=\\dfrac92$.",
+          "common_mistake": "Поставить отсутствующие скобки вокруг произведения делителя с последней дробью.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "integer_operations",
+            "distractors": [
+              {
+                "answer": "$32$",
+                "error_code": "1.2.4.integer",
+                "hint": "Слева направо: $10:\\dfrac56=12$. Затем $12\\cdot\\dfrac38=\\dfrac92$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW08",
+          "difficulty": 1,
+          "skill_id": "fraction_of_number",
+          "skill": "Находить дробь от числа",
+          "statement": "Найдите $\\dfrac37$ от числа $35$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$15$",
+          "solution": "$35:7=5$, $5\\cdot3=15$.",
+          "common_mistake": "Делить на дробь вместо умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_of_number",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{245}{3}$",
+                "error_code": "1.2.4.of_number",
+                "hint": "$35:7=5$, $5\\cdot3=15$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW09",
+          "difficulty": 3,
+          "skill_id": "fraction_of_number",
+          "skill": "Находить дробь от числа",
+          "statement": "Было $60$ кг крупы. Продали $\\dfrac25$ первоначального запаса, затем $\\dfrac56$ оставшейся крупы. Сколько килограммов продали во второй раз? Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$30$",
+          "solution": "Осталось $60\\cdot\\dfrac35=36$ кг. Во второй раз продали $36\\cdot\\dfrac56=30$ кг.",
+          "common_mistake": "Найти пять шестых первоначального запаса.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_of_number",
+            "distractors": [
+              {
+                "answer": "$50$",
+                "error_code": "1.2.4.of_number",
+                "hint": "Осталось $60\\cdot\\dfrac35=36$ кг. Во второй раз продали $36\\cdot\\dfrac56=30$ кг."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW10",
+          "difficulty": 1,
+          "skill_id": "number_by_fraction",
+          "skill": "Находить число по известной его дроби",
+          "statement": "$\\dfrac56$ числа равны $20$. Найдите число. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$24$",
+          "solution": "$20:\\dfrac56=20\\cdot\\dfrac65=24$. Проверка: $24\\cdot\\dfrac56=20$.",
+          "common_mistake": "Найти долю от 20 вместо целого.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "number_by_fraction",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{50}{3}$",
+                "error_code": "1.2.4.of_number",
+                "hint": "$20:\\dfrac56=20\\cdot\\dfrac65=24$. Проверка: $24\\cdot\\dfrac56=20$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW11",
+          "difficulty": 3,
+          "skill_id": "number_by_fraction",
+          "skill": "Находить число по известной его дроби",
+          "statement": "После расходования $\\dfrac16$ первоначального запаса осталось $35$ л. Сколько литров было первоначально? Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$42$",
+          "solution": "Осталось $\\dfrac56$ запаса. Первоначально было $35:\\dfrac56=42$ л.",
+          "common_mistake": "Принять остаток за израсходованную часть.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "number_by_fraction",
+            "distractors": [
+              {
+                "answer": "$210$",
+                "error_code": "1.2.4.of_number",
+                "hint": "Осталось $\\dfrac56$ запаса. Первоначально было $35:\\dfrac56=42$ л."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW12",
+          "difficulty": 1,
+          "skill_id": "mul_div_equations",
+          "skill": "Решать простые уравнения с умножением и делением дробей",
+          "statement": "Решите уравнение $\\dfrac23\\cdot x=\\dfrac45$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{6}{5}$",
+          "solution": "$x=\\dfrac45:\\dfrac23=\\dfrac65$. Проверка: $\\dfrac23\\cdot\\dfrac65=\\dfrac45$.",
+          "common_mistake": "Умножить обе известные дроби.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mul_div_equations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{8}{15}$",
+                "error_code": "1.2.4.invert",
+                "hint": "$x=\\dfrac45:\\dfrac23=\\dfrac65$. Проверка: $\\dfrac23\\cdot\\dfrac65=\\dfrac45$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.4-NEW13",
+          "difficulty": 3,
+          "skill_id": "mul_div_equations",
+          "skill": "Решать простые уравнения с умножением и делением дробей",
+          "statement": "Решите уравнение $(x:\\dfrac35)\\cdot\\dfrac58=\\dfrac{25}{24}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "Делим на $\\dfrac58$: $x:\\dfrac35=\\dfrac53$. Умножаем на $\\dfrac35$, получаем $x=1$. Проверка: $\\dfrac53\\cdot\\dfrac58=\\dfrac{25}{24}$.",
+          "common_mistake": "При обратном действии делить на делитель вместо умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mul_div_equations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{25}{9}$",
+                "error_code": "1.2.4.invert",
+                "hint": "Делим на $\\dfrac58$: $x:\\dfrac35=\\dfrac53$. Умножаем на $\\dfrac35$, получаем $x=1$. Проверка: $\\dfrac53\\cdot\\dfrac58=\\dfrac{25}{24}$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -1373,7 +3067,7 @@
           "Каждое задание проверяет ровно один навык подтемы: Складывать смешанные числа; Вычитать смешанные числа, включая занятие единицы; Умножать смешанные числа через неправильные дроби; Делить смешанные числа через неправильные дроби; Решать уравнения со смешанными числами; Применять действия со смешанными числами в текстовых задачах.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: borrow, improper, parts, denominator.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
+          "Целые результаты записывать целым числом. Если явно требуется смешанное число, целая часть и правильная несократимая дробная часть должны быть выделены. В умножении и делении запрещено перемножать целые и дробные части отдельно.",
           "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
         ],
         "constraints_generic": false
@@ -1461,7 +3155,7 @@
         {
           "id": "B-1.2.5-020",
           "difficulty": 3,
-          "statement": "Вычисли $(2\\frac{5}{6} + 1\\frac{7}{12}) \\cdot \\frac{4}{9} - 1\\frac{1}{3}$.",
+          "statement": "Смешали $2\\dfrac56$ л одного напитка и $1\\dfrac7{12}$ л другого. Отлили $\\dfrac49$ объёма смеси. Из отлитой части использовали $1\\dfrac13$ л. Сколько литров осталось именно в отлитой части? Ответ запишите несократимой дробью.",
           "answer": "$\\frac{17}{27}$",
           "solution": "$2\\frac{5}{6} = \\frac{34}{12}$, поэтому в скобках $\\frac{34}{12} + \\frac{19}{12} = \\frac{53}{12}$. Затем $\\frac{53}{12} \\cdot \\frac{4}{9} = \\frac{53}{27}$. Вычитаем $1\\frac{1}{3} = \\frac{4}{3} = \\frac{36}{27}$: $\\frac{53}{27} - \\frac{36}{27} = \\frac{17}{27}$.",
           "common_mistake": "Ошибиться при переходе между смешанными и неправильными дробями или нарушить порядок действий.",
@@ -1470,6 +3164,188 @@
           "skill": "Применять действия со смешанными числами в текстовых задачах",
           "requires_graph": false,
           "notation": "latex",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW01",
+          "difficulty": 3,
+          "skill_id": "mixed_addition",
+          "skill": "Складывать смешанные числа",
+          "statement": "Вычислите $2\\dfrac56+1\\dfrac7{12}+\\dfrac34$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$5\\dfrac{1}{6}$",
+          "solution": "К знаменателю $12$: $2\\dfrac{10}{12}+1\\dfrac7{12}+\\dfrac9{12}=3+\\dfrac{26}{12}=5\\dfrac16$.",
+          "common_mistake": "Забыть выделить целую часть из суммы дробных частей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW02",
+          "difficulty": 1,
+          "skill_id": "mixed_subtraction",
+          "skill": "Вычитать смешанные числа, включая занятие единицы",
+          "statement": "Вычислите $5\\dfrac37-2\\dfrac17$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$3\\dfrac{2}{7}$",
+          "solution": "Вычитаем целые и дробные части: $5-2=3$, $\\dfrac37-\\dfrac17=\\dfrac27$. Получаем $3\\dfrac27$.",
+          "common_mistake": "Вычесть знаменатели дробных частей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW03",
+          "difficulty": 2,
+          "skill_id": "mixed_subtraction",
+          "skill": "Вычитать смешанные числа, включая занятие единицы",
+          "statement": "Вычислите $4\\dfrac16-2\\dfrac34$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$1\\dfrac{5}{12}$",
+          "solution": "$4\\dfrac2{12}=3\\dfrac{14}{12}$. Тогда $3\\dfrac{14}{12}-2\\dfrac9{12}=1\\dfrac5{12}$. При заимствовании целая часть уменьшается на единицу.",
+          "common_mistake": "Прибавить единицу к дробной части, не уменьшив целую.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW04",
+          "difficulty": 3,
+          "skill_id": "mixed_subtraction",
+          "skill": "Вычитать смешанные числа, включая занятие единицы",
+          "statement": "Вычислите $6\\dfrac14-(2\\dfrac56+1\\dfrac23)$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$1\\dfrac{3}{4}$",
+          "solution": "В скобках $\\dfrac{17}{6}+\\dfrac{10}{6}=\\dfrac92$. Разность $\\dfrac{25}{4}-\\dfrac{18}{4}=\\dfrac74=1\\dfrac34$.",
+          "common_mistake": "Пропустить скобки и прибавить последнее число.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW05",
+          "difficulty": 1,
+          "skill_id": "mixed_multiplication",
+          "skill": "Умножать смешанные числа через неправильные дроби",
+          "statement": "Вычислите $1\\dfrac12\\cdot2$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$3$",
+          "solution": "$1\\dfrac12=\\dfrac32$. Умножаем: $\\dfrac32\\cdot2=3$.",
+          "common_mistake": "Умножить только целую часть.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW06",
+          "difficulty": 2,
+          "skill_id": "mixed_multiplication",
+          "skill": "Умножать смешанные числа через неправильные дроби",
+          "statement": "Ученик умножил $1\\dfrac23$ на $2\\dfrac14$ отдельно по целым и дробным частям. Найдите правильное произведение. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$3\\dfrac{3}{4}$",
+          "solution": "Переводим в неправильные дроби: $\\dfrac53\\cdot\\dfrac94=\\dfrac{15}{4}=3\\dfrac34$. Отдельное умножение целых и дробных частей неверно.",
+          "common_mistake": "Перемножить целые и дробные части отдельно.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW07",
+          "difficulty": 3,
+          "skill_id": "mixed_multiplication",
+          "skill": "Умножать смешанные числа через неправильные дроби",
+          "statement": "Вычислите $1\\dfrac12\\cdot2\\dfrac25\\cdot1\\dfrac19$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$4$",
+          "solution": "$\\dfrac32\\cdot\\dfrac{12}{5}\\cdot\\dfrac{10}{9}$. Сокращаем множители, получаем $4$.",
+          "common_mistake": "Неверно преобразовать одно из смешанных чисел.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW08",
+          "difficulty": 1,
+          "skill_id": "mixed_division",
+          "skill": "Делить смешанные числа через неправильные дроби",
+          "statement": "Вычислите $3\\dfrac12:1\\dfrac34$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$2$",
+          "solution": "$\\dfrac72:\\dfrac74=\\dfrac72\\cdot\\dfrac47=2$.",
+          "common_mistake": "Делить целые и дробные части отдельно.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW09",
+          "difficulty": 3,
+          "skill_id": "mixed_division",
+          "skill": "Делить смешанные числа через неправильные дроби",
+          "statement": "Вычислите $4\\dfrac12:(1\\dfrac14:1\\dfrac23)$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$6$",
+          "solution": "В скобках $\\dfrac54:\\dfrac53=\\dfrac34$. Затем $\\dfrac92:\\dfrac34=6$.",
+          "common_mistake": "Нарушить порядок вложенного деления.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW10",
+          "difficulty": 1,
+          "skill_id": "mixed_equations",
+          "skill": "Решать уравнения со смешанными числами",
+          "statement": "Решите уравнение $x+1\\dfrac14=3\\dfrac34$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$2\\dfrac{1}{2}$",
+          "solution": "$x=\\dfrac{15}{4}-\\dfrac54=\\dfrac52=2\\dfrac12$. Проверка: $2\\dfrac12+1\\dfrac14=3\\dfrac34$.",
+          "common_mistake": "Сложить известные числа вместо вычитания.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW11",
+          "difficulty": 3,
+          "skill_id": "mixed_equations",
+          "skill": "Решать уравнения со смешанными числами",
+          "statement": "Решите уравнение $(x+1\\dfrac12):2\\dfrac14=1\\dfrac13$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$1\\dfrac{1}{2}$",
+          "solution": "$x+\\dfrac32=\\dfrac43\\cdot\\dfrac94=3$, значит $x=3-\\dfrac32=1\\dfrac12$. Проверка: $(\\dfrac32+\\dfrac32):\\dfrac94=\\dfrac43$.",
+          "common_mistake": "Не выполнить обратные действия в нужном порядке.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW12",
+          "difficulty": 1,
+          "skill_id": "mixed_word_problems",
+          "skill": "Применять действия со смешанными числами в текстовых задачах",
+          "statement": "К ленте длиной $2\\dfrac14$ м присоединили ленту длиной $1\\dfrac12$ м. Какова общая длина в метрах? Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$3\\dfrac{3}{4}$",
+          "solution": "$2\\dfrac14+1\\dfrac24=3\\dfrac34$ м. Длины складываются.",
+          "common_mistake": "Прибавить дробные части без общего знаменателя.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.5-NEW13",
+          "difficulty": 2,
+          "skill_id": "mixed_word_problems",
+          "skill": "Применять действия со смешанными числами в текстовых задачах",
+          "statement": "Из $5\\dfrac13$ кг крупы отсыпали $2\\dfrac56$ кг. Сколько килограммов осталось? Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$2\\dfrac{1}{2}$",
+          "solution": "$5\\dfrac26=4\\dfrac86$. Разность $4\\dfrac86-2\\dfrac56=2\\dfrac36=2\\dfrac12$ кг.",
+          "common_mistake": "Забыть уменьшить целую часть при заимствовании.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
           "answer_type": "number"
         }
       ],
@@ -1634,6 +3510,270 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.5-NEW01",
+          "difficulty": 1,
+          "skill_id": "mixed_addition",
+          "skill": "Складывать смешанные числа",
+          "statement": "Вычислите $1\\dfrac25+2\\dfrac15$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$3\\dfrac{3}{5}$",
+          "solution": "Целые части дают $3$, дробные $\\dfrac35$. Ответ $3\\dfrac35$.",
+          "common_mistake": "Сложить знаменатели.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_addition",
+            "distractors": [
+              {
+                "answer": "$3\\dfrac{3}{10}$",
+                "error_code": "1.2.5.denominator",
+                "hint": "Целые части дают $3$, дробные $\\dfrac35$. Ответ $3\\dfrac35$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.5-NEW02",
+          "difficulty": 3,
+          "skill_id": "mixed_addition",
+          "skill": "Складывать смешанные числа",
+          "statement": "Вычислите $3\\dfrac34+1\\dfrac56+\\dfrac5{12}$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$6$",
+          "solution": "Общий знаменатель $12$: $4+\\dfrac{9+10+5}{12}=4+2=6$.",
+          "common_mistake": "Не выделить две целые единицы из дробной суммы.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_addition",
+            "distractors": [
+              {
+                "answer": "$5$",
+                "error_code": "1.2.5.denominator",
+                "hint": "Общий знаменатель $12$: $4+\\dfrac{9+10+5}{12}=4+2=6$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.5-NEW03",
+          "difficulty": 2,
+          "skill_id": "mixed_subtraction",
+          "skill": "Вычитать смешанные числа, включая занятие единицы",
+          "statement": "Вычислите $5\\dfrac18-2\\dfrac34$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$2\\dfrac{3}{8}$",
+          "solution": "$5\\dfrac18=4\\dfrac98$, $2\\dfrac34=2\\dfrac68$. Разность $2\\dfrac38$.",
+          "common_mistake": "Забыть уменьшить целую часть при заимствовании.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_subtraction",
+            "distractors": [
+              {
+                "answer": "$3\\dfrac{3}{8}$",
+                "error_code": "1.2.5.borrow",
+                "hint": "$5\\dfrac18=4\\dfrac98$, $2\\dfrac34=2\\dfrac68$. Разность $2\\dfrac38$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.5-NEW04",
+          "difficulty": 1,
+          "skill_id": "mixed_multiplication",
+          "skill": "Умножать смешанные числа через неправильные дроби",
+          "statement": "Вычислите $2\\dfrac13\\cdot3$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$7$",
+          "solution": "$\\dfrac73\\cdot3=7$.",
+          "common_mistake": "Умножить только целую часть.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_multiplication",
+            "distractors": [
+              {
+                "answer": "$6\\dfrac{1}{3}$",
+                "error_code": "1.2.5.parts",
+                "hint": "$\\dfrac73\\cdot3=7$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.5-NEW05",
+          "difficulty": 3,
+          "skill_id": "mixed_multiplication",
+          "skill": "Умножать смешанные числа через неправильные дроби",
+          "statement": "Вычислите $2\\dfrac14\\cdot1\\dfrac35\\cdot1\\dfrac19$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$4$",
+          "solution": "$\\dfrac94\\cdot\\dfrac85\\cdot\\dfrac{10}{9}=4$ после сокращения.",
+          "common_mistake": "Пропустить последний множитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_multiplication",
+            "distractors": [
+              {
+                "answer": "$3\\dfrac{3}{5}$",
+                "error_code": "1.2.5.improper",
+                "hint": "$\\dfrac94\\cdot\\dfrac85\\cdot\\dfrac{10}{9}=4$ после сокращения."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.5-NEW06",
+          "difficulty": 1,
+          "skill_id": "mixed_division",
+          "skill": "Делить смешанные числа через неправильные дроби",
+          "statement": "Вычислите $4\\dfrac12:1\\dfrac12$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$3$",
+          "solution": "$\\dfrac92:\\dfrac32=\\dfrac92\\cdot\\dfrac23=3$.",
+          "common_mistake": "Разделить целые части и сохранить дробную.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_division",
+            "distractors": [
+              {
+                "answer": "$4$",
+                "error_code": "1.2.5.improper",
+                "hint": "$\\dfrac92:\\dfrac32=\\dfrac92\\cdot\\dfrac23=3$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.5-NEW07",
+          "difficulty": 3,
+          "skill_id": "mixed_division",
+          "skill": "Делить смешанные числа через неправильные дроби",
+          "statement": "Вычислите $3\\dfrac13:(1\\dfrac14:1\\dfrac12)$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$4$",
+          "solution": "В скобках $\\dfrac54:\\dfrac32=\\dfrac56$. Затем $\\dfrac{10}{3}:\\dfrac56=4$.",
+          "common_mistake": "Не учесть скобки при делении.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_division",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "1.2.5.improper",
+                "hint": "В скобках $\\dfrac54:\\dfrac32=\\dfrac56$. Затем $\\dfrac{10}{3}:\\dfrac56=4$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.5-NEW08",
+          "difficulty": 1,
+          "skill_id": "mixed_equations",
+          "skill": "Решать уравнения со смешанными числами",
+          "statement": "Решите уравнение $x-1\\dfrac25=2\\dfrac15$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$3\\dfrac{3}{5}$",
+          "solution": "$x=2\\dfrac15+1\\dfrac25=3\\dfrac35$. Проверка: $3\\dfrac35-1\\dfrac25=2\\dfrac15$.",
+          "common_mistake": "Вычесть известное число вместо прибавления.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_equations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{4}{5}$",
+                "error_code": "1.2.5.denominator",
+                "hint": "$x=2\\dfrac15+1\\dfrac25=3\\dfrac35$. Проверка: $3\\dfrac35-1\\dfrac25=2\\dfrac15$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.5-NEW09",
+          "difficulty": 3,
+          "skill_id": "mixed_equations",
+          "skill": "Решать уравнения со смешанными числами",
+          "statement": "Решите уравнение $(x-1\\dfrac14)\\cdot1\\dfrac12=2\\dfrac58$. Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$3$",
+          "solution": "$x-\\dfrac54=\\dfrac{21}{8}:\\dfrac32=\\dfrac74$. Тогда $x=\\dfrac74+\\dfrac54=3$. Проверка: $(3-\\dfrac54)\\cdot\\dfrac32=\\dfrac{21}{8}$.",
+          "common_mistake": "Прибавить смешанное число до обратного деления.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_equations",
+            "distractors": [
+              {
+                "answer": "$1\\dfrac{1}{2}$",
+                "error_code": "1.2.5.improper",
+                "hint": "$x-\\dfrac54=\\dfrac{21}{8}:\\dfrac32=\\dfrac74$. Тогда $x=\\dfrac74+\\dfrac54=3$. Проверка: $(3-\\dfrac54)\\cdot\\dfrac32=\\dfrac{21}{8}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.5-NEW10",
+          "difficulty": 1,
+          "skill_id": "mixed_word_problems",
+          "skill": "Применять действия со смешанными числами в текстовых задачах",
+          "statement": "Купили $1\\dfrac12$ кг яблок и $2\\dfrac14$ кг груш. Сколько килограммов фруктов купили всего? Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$3\\dfrac{3}{4}$",
+          "solution": "$1\\dfrac24+2\\dfrac14=3\\dfrac34$ кг.",
+          "common_mistake": "Не привести дробные части к одному знаменателю.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_word_problems",
+            "distractors": [
+              {
+                "answer": "$3\\dfrac{2}{6}$",
+                "error_code": "1.2.5.denominator",
+                "hint": "$1\\dfrac24+2\\dfrac14=3\\dfrac34$ кг."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.5-NEW11",
+          "difficulty": 3,
+          "skill_id": "mixed_word_problems",
+          "skill": "Применять действия со смешанными числами в текстовых задачах",
+          "statement": "Две ленты длиной $2\\dfrac14$ м и $1\\dfrac12$ м соединили и разрезали всю общую длину на $3$ равные части без потерь. Какова длина одной части в метрах? Если ответ больше единицы и не целый, запишите его смешанным числом; дробную часть сократите. Иначе запишите целое число или несократимую дробь.",
+          "answer": "$1\\dfrac{1}{4}$",
+          "solution": "Общая длина $\\dfrac94+\\dfrac32=\\dfrac{15}{4}$ м. Одна часть $\\dfrac{15}{4}:3=\\dfrac54=1\\dfrac14$ м.",
+          "common_mistake": "Разделить только длину одной ленты.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_word_problems",
+            "distractors": [
+              {
+                "answer": "$3\\dfrac{3}{4}$",
+                "error_code": "1.2.5.improper",
+                "hint": "Общая длина $\\dfrac94+\\dfrac32=\\dfrac{15}{4}$ м. Одна часть $\\dfrac{15}{4}:3=\\dfrac54=1\\dfrac14$ м."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -1693,7 +3833,7 @@
           "Каждое задание проверяет ровно один навык подтемы: Соблюдать порядок действий в выражениях с дробями; Вычислять выражения со скобками; Комбинировать сложение, вычитание, умножение и деление; Замечать сокращения и упрощающие структуру выражения; Вычислять многошаговые ОГЭ-подобные выражения.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: order, parentheses, invert, structure.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Ответ всегда в виде несократимой дроби или смешанного числа с правильной дробной частью.",
+          "Ответ может быть целым числом, несократимой дробью или явно запрошенным смешанным числом. В составной дроби вычислять весь числитель и весь ненулевой знаменатель, затем делить; черта дроби заменяет скобки вокруг них.",
           "Знаменатели подбирать так, чтобы НОК не превышал 100; на difficulty 2–3 знаменатели разные."
         ],
         "constraints_generic": false
@@ -1791,6 +3931,146 @@
           "requires_graph": false,
           "notation": "latex",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.6-NEW01",
+          "difficulty": 2,
+          "skill_id": "order_of_operations",
+          "skill": "Соблюдать порядок действий в выражениях с дробями",
+          "statement": "Вычислите $\\dfrac78-\\dfrac34\\cdot\\dfrac23+\\dfrac18$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{1}{2}$",
+          "solution": "Сначала произведение $\\dfrac34\\cdot\\dfrac23=\\dfrac12$. Далее $\\dfrac78-\\dfrac12+\\dfrac18=1-\\dfrac12=\\dfrac12$.",
+          "common_mistake": "Выполнить вычитание перед умножением.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.6-NEW02",
+          "difficulty": 3,
+          "skill_id": "order_of_operations",
+          "skill": "Соблюдать порядок действий в выражениях с дробями",
+          "statement": "Вычислите $\\dfrac56-(\\dfrac34:\\dfrac98)\\cdot\\dfrac12+\\dfrac16$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{2}{3}$",
+          "solution": "В скобках $\\dfrac34\\cdot\\dfrac89=\\dfrac23$. Произведение с $\\dfrac12$ равно $\\dfrac13$. Затем $\\dfrac56-\\dfrac13+\\dfrac16=\\dfrac23$.",
+          "common_mistake": "Вычесть скобку до умножения на половину.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.6-NEW03",
+          "difficulty": 1,
+          "skill_id": "fraction_expression_parentheses",
+          "skill": "Вычислять выражения со скобками",
+          "statement": "Вычислите $(\\dfrac35-\\dfrac15)\\cdot\\dfrac52$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "В скобках $\\dfrac25$. Затем $\\dfrac25\\cdot\\dfrac52=1$.",
+          "common_mistake": "Умножить только последнее слагаемое.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.6-NEW04",
+          "difficulty": 3,
+          "skill_id": "fraction_expression_parentheses",
+          "skill": "Вычислять выражения со скобками",
+          "statement": "Вычислите $(\\dfrac56-(\\dfrac34-\\dfrac16)):\\dfrac38$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{2}{3}$",
+          "solution": "Внутренняя скобка $\\dfrac7{12}$. Внешняя $\\dfrac{10}{12}-\\dfrac7{12}=\\dfrac14$. Делим: $\\dfrac14:\\dfrac38=\\dfrac23$.",
+          "common_mistake": "Снять вложенные скобки без смены знака.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.6-NEW05",
+          "difficulty": 1,
+          "skill_id": "mixed_operations",
+          "skill": "Комбинировать сложение, вычитание, умножение и деление",
+          "statement": "Вычислите $\\dfrac23+\\dfrac12\\cdot\\dfrac43$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{4}{3}$",
+          "solution": "Произведение $\\dfrac12\\cdot\\dfrac43=\\dfrac23$. Сумма $\\dfrac43$.",
+          "common_mistake": "Сложить первые две дроби до умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.6-NEW06",
+          "difficulty": 3,
+          "skill_id": "mixed_operations",
+          "skill": "Комбинировать сложение, вычитание, умножение и деление",
+          "statement": "Вычислите $(\\dfrac78-\\dfrac13):\\dfrac{13}{12}+\\dfrac25\\cdot\\dfrac54$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "В скобках $\\dfrac{13}{24}$. Частное $\\dfrac{13}{24}:\\dfrac{13}{12}=\\dfrac12$, второе произведение тоже $\\dfrac12$. Сумма $1$.",
+          "common_mistake": "Делить без обратной дроби.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.6-NEW07",
+          "difficulty": 1,
+          "skill_id": "structure_recognition",
+          "skill": "Замечать сокращения и упрощающие структуру выражения",
+          "statement": "Вычислите $\\dfrac57\\cdot\\dfrac75$, заметив связь между множителями. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "Дроби взаимно обратные и ненулевые, их произведение равно $1$.",
+          "common_mistake": "Не распознать обратные множители.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.6-NEW08",
+          "difficulty": 2,
+          "skill_id": "structure_recognition",
+          "skill": "Замечать сокращения и упрощающие структуру выражения",
+          "statement": "Вычислите $\\dfrac7{11}\\cdot(\\dfrac{11}{14}+\\dfrac{11}{21})$, используя распределительное свойство. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{5}{6}$",
+          "solution": "Раскрываем: $\\dfrac7{11}\\cdot\\dfrac{11}{14}+\\dfrac7{11}\\cdot\\dfrac{11}{21}=\\dfrac12+\\dfrac13=\\dfrac56$.",
+          "common_mistake": "Распределить множитель только на одно слагаемое.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.6-NEW09",
+          "difficulty": 3,
+          "skill_id": "structure_recognition",
+          "skill": "Замечать сокращения и упрощающие структуру выражения",
+          "statement": "Вычислите $\\dfrac{13}{17}\\cdot\\dfrac{17}{13}-(\\dfrac58+\\dfrac38):(\\dfrac79+\\dfrac29)$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$0$",
+          "solution": "Произведение взаимно обратных дробей равно $1$. Каждая сумма в скобках равна $1$. Получаем $1-1:1=0$.",
+          "common_mistake": "Сокращать слагаемые вместо множителей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.2.6-NEW10",
+          "difficulty": 1,
+          "skill_id": "complex_fraction_expression",
+          "skill": "Вычислять многошаговые ОГЭ-подобные выражения",
+          "statement": "Вычислите $\\dfrac{\\dfrac12+\\dfrac14}{\\dfrac34}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "Сначала числитель $\\dfrac12+\\dfrac14=\\dfrac34$. Дробная черта означает деление: $\\dfrac34:\\dfrac34=1$. Знаменатель ненулевой.",
+          "common_mistake": "Принять дробную черту за умножение.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "assessment_pool": [
@@ -1806,7 +4086,7 @@
           "requires_graph": false,
           "notation": "latex",
           "diagnostic": {
-            "isolates": "parentheses",
+            "isolates": "fraction_expression_parentheses",
             "distractors": [
               {
                 "answer": "$\\frac{5}{6} : \\frac{7}{9} - \\frac{1}{3}$",
@@ -1829,7 +4109,7 @@
           "requires_graph": false,
           "notation": "latex",
           "diagnostic": {
-            "isolates": "parentheses",
+            "isolates": "fraction_expression_parentheses",
             "distractors": [
               {
                 "answer": "$\\frac{5}{8} - \\frac{4}{9}$",
@@ -1954,6 +4234,222 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-1.2.6-NEW01",
+          "difficulty": 2,
+          "skill_id": "order_of_operations",
+          "skill": "Соблюдать порядок действий в выражениях с дробями",
+          "statement": "Вычислите $\\dfrac23+\\dfrac56\\cdot\\dfrac3{10}-\\dfrac14$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{2}{3}$",
+          "solution": "Произведение равно $\\dfrac14$. Тогда $\\dfrac23+\\dfrac14-\\dfrac14=\\dfrac23$.",
+          "common_mistake": "Не выполнить умножение первым.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "order_of_operations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{1}{5}$",
+                "error_code": "1.2.6.order",
+                "hint": "Произведение равно $\\dfrac14$. Тогда $\\dfrac23+\\dfrac14-\\dfrac14=\\dfrac23$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.6-NEW02",
+          "difficulty": 3,
+          "skill_id": "order_of_operations",
+          "skill": "Соблюдать порядок действий в выражениях с дробями",
+          "statement": "Вычислите $\\dfrac78-(\\dfrac56:\\dfrac{10}{9})\\cdot\\dfrac13+\\dfrac18$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{3}{4}$",
+          "solution": "Частное в скобках $\\dfrac34$, произведение с $\\dfrac13$ равно $\\dfrac14$. Затем $1-\\dfrac14=\\dfrac34$.",
+          "common_mistake": "Перепутать порядок умножения и вычитания.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "order_of_operations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{1}{2}$",
+                "error_code": "1.2.6.order",
+                "hint": "Частное в скобках $\\dfrac34$, произведение с $\\dfrac13$ равно $\\dfrac14$. Затем $1-\\dfrac14=\\dfrac34$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.6-NEW03",
+          "difficulty": 3,
+          "skill_id": "fraction_expression_parentheses",
+          "skill": "Вычислять выражения со скобками",
+          "statement": "Вычислите $(\\dfrac7{10}-(\\dfrac56-\\dfrac13)):\\dfrac25$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{1}{2}$",
+          "solution": "Внутренняя скобка $\\dfrac12$. Внешняя $\\dfrac7{10}-\\dfrac12=\\dfrac15$. Частное $\\dfrac15:\\dfrac25=\\dfrac12$.",
+          "common_mistake": "Неверно снять вложенные скобки.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "fraction_expression_parentheses",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{5}{6}$",
+                "error_code": "1.2.6.parentheses",
+                "hint": "Внутренняя скобка $\\dfrac12$. Внешняя $\\dfrac7{10}-\\dfrac12=\\dfrac15$. Частное $\\dfrac15:\\dfrac25=\\dfrac12$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.6-NEW04",
+          "difficulty": 1,
+          "skill_id": "mixed_operations",
+          "skill": "Комбинировать сложение, вычитание, умножение и деление",
+          "statement": "Вычислите $\\dfrac34-\\dfrac12\\cdot\\dfrac23$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{5}{12}$",
+          "solution": "Произведение $\\dfrac13$. Разность $\\dfrac34-\\dfrac13=\\dfrac5{12}$.",
+          "common_mistake": "Вычесть до выполнения умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_operations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{1}{6}$",
+                "error_code": "1.2.6.order",
+                "hint": "Произведение $\\dfrac13$. Разность $\\dfrac34-\\dfrac13=\\dfrac5{12}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.6-NEW05",
+          "difficulty": 3,
+          "skill_id": "mixed_operations",
+          "skill": "Комбинировать сложение, вычитание, умножение и деление",
+          "statement": "Вычислите $(\\dfrac56-\\dfrac14):\\dfrac76+\\dfrac38\\cdot\\dfrac43$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "В скобках $\\dfrac7{12}$. Частное $\\dfrac12$, второе произведение $\\dfrac12$. Сумма равна $1$.",
+          "common_mistake": "Заменить деление умножением на исходную дробь.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "mixed_operations",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{85}{72}$",
+                "error_code": "1.2.6.invert",
+                "hint": "В скобках $\\dfrac7{12}$. Частное $\\dfrac12$, второе произведение $\\dfrac12$. Сумма равна $1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.6-NEW06",
+          "difficulty": 1,
+          "skill_id": "structure_recognition",
+          "skill": "Замечать сокращения и упрощающие структуру выражения",
+          "statement": "Вычислите $\\dfrac9{13}\\cdot\\dfrac{13}{9}$, заметив связь между множителями. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "Дроби взаимно обратные и ненулевые. Произведение равно $1$.",
+          "common_mistake": "Сложить члены вместо сокращения произведения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "structure_recognition",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{81}{169}$",
+                "error_code": "1.2.6.structure",
+                "hint": "Дроби взаимно обратные и ненулевые. Произведение равно $1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.6-NEW07",
+          "difficulty": 3,
+          "skill_id": "structure_recognition",
+          "skill": "Замечать сокращения и упрощающие структуру выражения",
+          "statement": "Вычислите $(\\dfrac37+\\dfrac47)\\cdot(\\dfrac{11}{6}-\\dfrac56):(\\dfrac58+\\dfrac38)$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "Первая скобка $1$, вторая $\\dfrac66=1$, третья $1$. Поэтому $1\\cdot1:1=1$.",
+          "common_mistake": "Выполнить сокращение через знак сложения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "structure_recognition",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{1}{2}$",
+                "error_code": "1.2.6.structure",
+                "hint": "Первая скобка $1$, вторая $\\dfrac66=1$, третья $1$. Поэтому $1\\cdot1:1=1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.6-NEW08",
+          "difficulty": 1,
+          "skill_id": "complex_fraction_expression",
+          "skill": "Вычислять многошаговые ОГЭ-подобные выражения",
+          "statement": "Вычислите $\\dfrac{\\dfrac13+\\dfrac16}{\\dfrac12}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$1$",
+          "solution": "Числитель равен $\\dfrac12$, знаменатель тоже $\\dfrac12$. Частное равно $1$.",
+          "common_mistake": "Перемножить числитель со знаменателем.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "complex_fraction_expression",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{1}{4}$",
+                "error_code": "1.2.6.invert",
+                "hint": "Числитель равен $\\dfrac12$, знаменатель тоже $\\dfrac12$. Частное равно $1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-1.2.6-NEW09",
+          "difficulty": 2,
+          "skill_id": "complex_fraction_expression",
+          "skill": "Вычислять многошаговые ОГЭ-подобные выражения",
+          "statement": "Вычислите $\\dfrac{\\dfrac56-\\dfrac14}{\\dfrac78-\\dfrac18}$. Ответ запишите целым числом или несократимой дробью.",
+          "answer": "$\\dfrac{7}{9}$",
+          "solution": "Числитель $\\dfrac7{12}$, знаменатель $\\dfrac68=\\dfrac34\\ne0$. Частное $\\dfrac7{12}\\cdot\\dfrac43=\\dfrac79$.",
+          "common_mistake": "Умножить на знаменатель вместо обратной дроби.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "complex_fraction_expression",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{7}{16}$",
+                "error_code": "1.2.6.invert",
+                "hint": "Числитель $\\dfrac7{12}$, знаменатель $\\dfrac68=\\dfrac34\\ne0$. Частное $\\dfrac7{12}\\cdot\\dfrac43=\\dfrac79$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,

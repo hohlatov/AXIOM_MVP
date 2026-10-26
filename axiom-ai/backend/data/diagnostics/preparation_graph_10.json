@@ -1,0 +1,3205 @@
+{
+  "metadata": {
+    "version": "preparation-graph-v1",
+    "numbers": [
+      10
+    ],
+    "internal_only": true,
+    "mastery_claim": false,
+    "relation_semantics": {
+      "contains": "Раздел → тема → подтема → навык.",
+      "helpful_before": "Навык → полезная предварительная основа; кандидат для проверки, а не доказанный пробел.",
+      "requires": "Заявленная зависимость конкретного способа решения; учитывать её область применения.",
+      "course_before": "Порядок курса из банка; не использовать как подтверждение диагностической зависимости.",
+      "diagnostic_prerequisite": "Что проверить отдельно при затруднении в текущем маршруте.",
+      "route_stage": "Позиция навыка в маршруте конкретной подготовки и ветки.",
+      "has_level": "Уровни тренировки навыка и доступное количество карточек.",
+      "harder": "Переход к следующему уровню того же навыка.",
+      "next_skill": "Порядок обучения; не равен обязательной зависимости навыков.",
+      "advances_to": "Переход к первому уровню следующего навыка после самостоятельных успехов.",
+      "available_at": "Карточка доступна на уровне маршрута; целевой навык не означает изолирующую диагностическую пробу."
+    },
+    "nodes": {
+      "practice_level": 30,
+      "practice_path": 1,
+      "section": 2,
+      "skill": 24,
+      "subtopic": 11,
+      "topic": 4
+    },
+    "edges": {
+      "advances_to": 9,
+      "contains": 39,
+      "course_before": 13,
+      "diagnostic_prerequisite": 28,
+      "harder": 20,
+      "has_level": 30,
+      "helpful_before": 31,
+      "next_skill": 15,
+      "route_stage": 10
+    },
+    "routes": [
+      {
+        "number": 10,
+        "branch": null,
+        "route_version": "probability-practice-v3",
+        "ordered_skills": [
+          "9.3.1.s2",
+          "9.3.1.s1",
+          "9.3.1.s3",
+          "9.3.1.s4",
+          "9.3.2.s1",
+          "9.3.1.s5",
+          "9.3.1.s6",
+          "9.3.1.s7",
+          "9.3.1.s8",
+          "9.3.1.s9"
+        ],
+        "entry_node": "practice_level:10:9.3.1.s2:1",
+        "rules": {
+          "independent_successes": 2,
+          "failures_before_prerequisite_probe": 2,
+          "max_remedial_depth": 8,
+          "assisted_success": "fresh_independent_task_same_level",
+          "next_skill_entry": "lowest_available_level",
+          "return_after_remediation": "restore_parent_skill_and_level"
+        },
+        "stage_count": 10,
+        "skills_including_remediation": 10,
+        "mastery_claim": false
+      }
+    ],
+    "source_policy": "Generated snapshot. Edit route configs, knowledge-bank hierarchy or preparation_skill_links.json, then regenerate. No student history, answers or solutions."
+  },
+  "nodes": [
+    {
+      "id": "practice_level:10:9.3.1.s1:1",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s1:1",
+      "title": "Нужные исходы",
+      "skill_id": "9.3.1.s1",
+      "task_number": 10,
+      "difficulty": 1,
+      "level_title": "1",
+      "description": "Прямое действие с явно данными количествами.",
+      "task_count": 27,
+      "path_position": 2,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s1:2",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s1:2",
+      "title": "Нужные исходы",
+      "skill_id": "9.3.1.s1",
+      "task_number": 10,
+      "difficulty": 2,
+      "level_title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий.",
+      "task_count": 19,
+      "path_position": 2,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s1:3",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s1:3",
+      "title": "Нужные исходы",
+      "skill_id": "9.3.1.s1",
+      "task_number": 10,
+      "difficulty": 3,
+      "level_title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты.",
+      "task_count": 25,
+      "path_position": 2,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s2:1",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s2:1",
+      "title": "Все исходы",
+      "skill_id": "9.3.1.s2",
+      "task_number": 10,
+      "difficulty": 1,
+      "level_title": "1",
+      "description": "Прямое действие с явно данными количествами.",
+      "task_count": 34,
+      "path_position": 1,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s2:2",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s2:2",
+      "title": "Все исходы",
+      "skill_id": "9.3.1.s2",
+      "task_number": 10,
+      "difficulty": 2,
+      "level_title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий.",
+      "task_count": 26,
+      "path_position": 1,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s2:3",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s2:3",
+      "title": "Все исходы",
+      "skill_id": "9.3.1.s2",
+      "task_number": 10,
+      "difficulty": 3,
+      "level_title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты.",
+      "task_count": 31,
+      "path_position": 1,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s3:1",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s3:1",
+      "title": "Вероятность",
+      "skill_id": "9.3.1.s3",
+      "task_number": 10,
+      "difficulty": 1,
+      "level_title": "1",
+      "description": "Прямое действие с явно данными количествами.",
+      "task_count": 36,
+      "path_position": 3,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s3:2",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s3:2",
+      "title": "Вероятность",
+      "skill_id": "9.3.1.s3",
+      "task_number": 10,
+      "difficulty": 2,
+      "level_title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий.",
+      "task_count": 48,
+      "path_position": 3,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s3:3",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s3:3",
+      "title": "Вероятность",
+      "skill_id": "9.3.1.s3",
+      "task_number": 10,
+      "difficulty": 3,
+      "level_title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты.",
+      "task_count": 37,
+      "path_position": 3,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s4:1",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s4:1",
+      "title": "Противоположное событие",
+      "skill_id": "9.3.1.s4",
+      "task_number": 10,
+      "difficulty": 1,
+      "level_title": "1",
+      "description": "Прямое действие с явно данными количествами.",
+      "task_count": 52,
+      "path_position": 4,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s4:2",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s4:2",
+      "title": "Противоположное событие",
+      "skill_id": "9.3.1.s4",
+      "task_number": 10,
+      "difficulty": 2,
+      "level_title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий.",
+      "task_count": 42,
+      "path_position": 4,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s4:3",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s4:3",
+      "title": "Противоположное событие",
+      "skill_id": "9.3.1.s4",
+      "task_number": 10,
+      "difficulty": 3,
+      "level_title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты.",
+      "task_count": 32,
+      "path_position": 4,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s5:1",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s5:1",
+      "title": "Два опыта",
+      "skill_id": "9.3.1.s5",
+      "task_number": 10,
+      "difficulty": 1,
+      "level_title": "1",
+      "description": "Прямое действие с явно данными количествами.",
+      "task_count": 23,
+      "path_position": 6,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s5:2",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s5:2",
+      "title": "Два опыта",
+      "skill_id": "9.3.1.s5",
+      "task_number": 10,
+      "difficulty": 2,
+      "level_title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий.",
+      "task_count": 27,
+      "path_position": 6,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s5:3",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s5:3",
+      "title": "Два опыта",
+      "skill_id": "9.3.1.s5",
+      "task_number": 10,
+      "difficulty": 3,
+      "level_title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты.",
+      "task_count": 11,
+      "path_position": 6,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s6:1",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s6:1",
+      "title": "Независимые события",
+      "skill_id": "9.3.1.s6",
+      "task_number": 10,
+      "difficulty": 1,
+      "level_title": "1",
+      "description": "Прямое действие с явно данными количествами.",
+      "task_count": 42,
+      "path_position": 7,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s6:2",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s6:2",
+      "title": "Независимые события",
+      "skill_id": "9.3.1.s6",
+      "task_number": 10,
+      "difficulty": 2,
+      "level_title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий.",
+      "task_count": 42,
+      "path_position": 7,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s6:3",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s6:3",
+      "title": "Независимые события",
+      "skill_id": "9.3.1.s6",
+      "task_number": 10,
+      "difficulty": 3,
+      "level_title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты.",
+      "task_count": 42,
+      "path_position": 7,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s7:1",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s7:1",
+      "title": "Сложение вероятностей",
+      "skill_id": "9.3.1.s7",
+      "task_number": 10,
+      "difficulty": 1,
+      "level_title": "1",
+      "description": "Прямое действие с явно данными количествами.",
+      "task_count": 32,
+      "path_position": 8,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s7:2",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s7:2",
+      "title": "Сложение вероятностей",
+      "skill_id": "9.3.1.s7",
+      "task_number": 10,
+      "difficulty": 2,
+      "level_title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий.",
+      "task_count": 32,
+      "path_position": 8,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s7:3",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s7:3",
+      "title": "Сложение вероятностей",
+      "skill_id": "9.3.1.s7",
+      "task_number": 10,
+      "difficulty": 3,
+      "level_title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты.",
+      "task_count": 32,
+      "path_position": 8,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s8:1",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s8:1",
+      "title": "Диаграммы событий",
+      "skill_id": "9.3.1.s8",
+      "task_number": 10,
+      "difficulty": 1,
+      "level_title": "1",
+      "description": "Прямое действие с явно данными количествами.",
+      "task_count": 36,
+      "path_position": 9,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s8:2",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s8:2",
+      "title": "Диаграммы событий",
+      "skill_id": "9.3.1.s8",
+      "task_number": 10,
+      "difficulty": 2,
+      "level_title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий.",
+      "task_count": 36,
+      "path_position": 9,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s8:3",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s8:3",
+      "title": "Диаграммы событий",
+      "skill_id": "9.3.1.s8",
+      "task_number": 10,
+      "difficulty": 3,
+      "level_title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты.",
+      "task_count": 36,
+      "path_position": 9,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s9:1",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s9:1",
+      "title": "Дерево вероятностей",
+      "skill_id": "9.3.1.s9",
+      "task_number": 10,
+      "difficulty": 1,
+      "level_title": "1",
+      "description": "Прямое действие с явно данными количествами.",
+      "task_count": 36,
+      "path_position": 10,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s9:2",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s9:2",
+      "title": "Дерево вероятностей",
+      "skill_id": "9.3.1.s9",
+      "task_number": 10,
+      "difficulty": 2,
+      "level_title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий.",
+      "task_count": 36,
+      "path_position": 10,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.1.s9:3",
+      "kind": "practice_level",
+      "source_id": "10:9.3.1.s9:3",
+      "title": "Дерево вероятностей",
+      "skill_id": "9.3.1.s9",
+      "task_number": 10,
+      "difficulty": 3,
+      "level_title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты.",
+      "task_count": 36,
+      "path_position": 10,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.2.s1:1",
+      "kind": "practice_level",
+      "source_id": "10:9.3.2.s1:1",
+      "title": "Частота события",
+      "skill_id": "9.3.2.s1",
+      "task_number": 10,
+      "difficulty": 1,
+      "level_title": "1",
+      "description": "Прямое действие с явно данными количествами.",
+      "task_count": 42,
+      "path_position": 5,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.2.s1:2",
+      "kind": "practice_level",
+      "source_id": "10:9.3.2.s1:2",
+      "title": "Частота события",
+      "skill_id": "9.3.2.s1",
+      "task_number": 10,
+      "difficulty": 2,
+      "level_title": "2",
+      "description": "Самостоятельный подсчёт или сочетание двух действий.",
+      "task_count": 42,
+      "path_position": 5,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:10:9.3.2.s1:3",
+      "kind": "practice_level",
+      "source_id": "10:9.3.2.s1:3",
+      "title": "Частота события",
+      "skill_id": "9.3.2.s1",
+      "task_number": 10,
+      "difficulty": 3,
+      "level_title": "3",
+      "description": "Несколько условий, противоположные события и составные опыты.",
+      "task_count": 42,
+      "path_position": 5,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_path:10",
+      "kind": "practice_path",
+      "source_id": "10",
+      "title": "Маршрут подготовки №10",
+      "task_number": 10,
+      "rules": {
+        "independent_successes": 2,
+        "failures_before_prerequisite_probe": 2,
+        "max_remedial_depth": 8,
+        "assisted_success": "fresh_independent_task_same_level",
+        "next_skill_entry": "lowest_available_level",
+        "return_after_remediation": "restore_parent_skill_and_level"
+      },
+      "route_version": "probability-practice-v3"
+    },
+    {
+      "id": "section:1",
+      "kind": "section",
+      "source_id": "1",
+      "title": "Числа и вычисления"
+    },
+    {
+      "id": "section:9",
+      "kind": "section",
+      "source_id": "9",
+      "title": "Статистика и вероятность"
+    },
+    {
+      "id": "skill:1.3.3.s1",
+      "kind": "skill",
+      "source_id": "1.3.3.s1",
+      "title": "складывать десятичные дроби"
+    },
+    {
+      "id": "skill:1.3.3.s2",
+      "kind": "skill",
+      "source_id": "1.3.3.s2",
+      "title": "вычитать десятичные дроби"
+    },
+    {
+      "id": "skill:1.3.4.s1",
+      "kind": "skill",
+      "source_id": "1.3.4.s1",
+      "title": "умножать десятичные дроби"
+    },
+    {
+      "id": "skill:9.3.1.s1",
+      "kind": "skill",
+      "source_id": "9.3.1.s1",
+      "title": "определять число благоприятных исходов"
+    },
+    {
+      "id": "skill:9.3.1.s2",
+      "kind": "skill",
+      "source_id": "9.3.1.s2",
+      "title": "определять число равновозможных исходов"
+    },
+    {
+      "id": "skill:9.3.1.s3",
+      "kind": "skill",
+      "source_id": "9.3.1.s3",
+      "title": "вычислять вероятность"
+    },
+    {
+      "id": "skill:9.3.1.s4",
+      "kind": "skill",
+      "source_id": "9.3.1.s4",
+      "title": "использовать противоположное событие"
+    },
+    {
+      "id": "skill:9.3.1.s5",
+      "kind": "skill",
+      "source_id": "9.3.1.s5",
+      "title": "находить вероятность в двух опытах"
+    },
+    {
+      "id": "skill:9.3.1.s6",
+      "kind": "skill",
+      "source_id": "9.3.1.s6",
+      "title": "умножать вероятности независимых событий"
+    },
+    {
+      "id": "skill:9.3.1.s7",
+      "kind": "skill",
+      "source_id": "9.3.1.s7",
+      "title": "складывать вероятности событий"
+    },
+    {
+      "id": "skill:9.3.1.s8",
+      "kind": "skill",
+      "source_id": "9.3.1.s8",
+      "title": "читать диаграммы событий"
+    },
+    {
+      "id": "skill:9.3.1.s9",
+      "kind": "skill",
+      "source_id": "9.3.1.s9",
+      "title": "вычислять вероятность по дереву"
+    },
+    {
+      "id": "skill:9.3.2.s1",
+      "kind": "skill",
+      "source_id": "9.3.2.s1",
+      "title": "оценивать вероятность по частоте"
+    },
+    {
+      "id": "skill:common_denominator",
+      "kind": "skill",
+      "source_id": "common_denominator",
+      "title": "Приводить дроби к общему или заданному знаменателю"
+    },
+    {
+      "id": "skill:different_denominators",
+      "kind": "skill",
+      "source_id": "different_denominators",
+      "title": "Складывать и вычитать дроби с разными знаменателями"
+    },
+    {
+      "id": "skill:divisor_recognition",
+      "kind": "skill",
+      "source_id": "divisor_recognition",
+      "title": "Распознавание делителя"
+    },
+    {
+      "id": "skill:equivalent_fractions",
+      "kind": "skill",
+      "source_id": "equivalent_fractions",
+      "title": "Использовать основное свойство дроби"
+    },
+    {
+      "id": "skill:fraction_meaning",
+      "kind": "skill",
+      "source_id": "fraction_meaning",
+      "title": "Интерпретировать обыкновенную дробь как часть целого и результат деления"
+    },
+    {
+      "id": "skill:fraction_multiplication",
+      "kind": "skill",
+      "source_id": "fraction_multiplication",
+      "title": "Умножать обыкновенные дроби"
+    },
+    {
+      "id": "skill:fraction_reduction",
+      "kind": "skill",
+      "source_id": "fraction_reduction",
+      "title": "Сокращать дроби до несократимого вида"
+    },
+    {
+      "id": "skill:fraction_remainder",
+      "kind": "skill",
+      "source_id": "fraction_remainder",
+      "title": "Находить оставшуюся часть целого"
+    },
+    {
+      "id": "skill:gcd_basic",
+      "kind": "skill",
+      "source_id": "gcd_basic",
+      "title": "Понимание НОД"
+    },
+    {
+      "id": "skill:lcm_basic",
+      "kind": "skill",
+      "source_id": "lcm_basic",
+      "title": "Понимание НОК"
+    },
+    {
+      "id": "skill:same_denominator",
+      "kind": "skill",
+      "source_id": "same_denominator",
+      "title": "Складывать и вычитать дроби с одинаковыми знаменателями"
+    },
+    {
+      "id": "subtopic:1.1.12",
+      "kind": "subtopic",
+      "source_id": "1.1.12",
+      "title": "Наибольший общий делитель"
+    },
+    {
+      "id": "subtopic:1.1.13",
+      "kind": "subtopic",
+      "source_id": "1.1.13",
+      "title": "Наименьшее общее кратное"
+    },
+    {
+      "id": "subtopic:1.1.8",
+      "kind": "subtopic",
+      "source_id": "1.1.8",
+      "title": "Делители и кратные"
+    },
+    {
+      "id": "subtopic:1.2.1",
+      "kind": "subtopic",
+      "source_id": "1.2.1",
+      "title": "Понятие обыкновенной дроби. Правильные, неправильные дроби и смешанные числа"
+    },
+    {
+      "id": "subtopic:1.2.2",
+      "kind": "subtopic",
+      "source_id": "1.2.2",
+      "title": "Основное свойство дроби. Сокращение и сравнение дробей"
+    },
+    {
+      "id": "subtopic:1.2.3",
+      "kind": "subtopic",
+      "source_id": "1.2.3",
+      "title": "Сложение и вычитание обыкновенных дробей"
+    },
+    {
+      "id": "subtopic:1.2.4",
+      "kind": "subtopic",
+      "source_id": "1.2.4",
+      "title": "Умножение и деление обыкновенных дробей"
+    },
+    {
+      "id": "subtopic:1.3.3",
+      "kind": "subtopic",
+      "source_id": "1.3.3",
+      "title": "Сложение и вычитание десятичных дробей"
+    },
+    {
+      "id": "subtopic:1.3.4",
+      "kind": "subtopic",
+      "source_id": "1.3.4",
+      "title": "Умножение и деление десятичных дробей"
+    },
+    {
+      "id": "subtopic:9.3.1",
+      "kind": "subtopic",
+      "source_id": "9.3.1",
+      "title": "Классическая вероятность"
+    },
+    {
+      "id": "subtopic:9.3.2",
+      "kind": "subtopic",
+      "source_id": "9.3.2",
+      "title": "Вероятность по статистическим данным"
+    },
+    {
+      "id": "topic:1.1",
+      "kind": "topic",
+      "source_id": "1.1",
+      "title": "Натуральные и целые числа"
+    },
+    {
+      "id": "topic:1.2",
+      "kind": "topic",
+      "source_id": "1.2",
+      "title": "Обыкновенные дроби"
+    },
+    {
+      "id": "topic:1.3",
+      "kind": "topic",
+      "source_id": "1.3",
+      "title": "Десятичные дроби"
+    },
+    {
+      "id": "topic:9.3",
+      "kind": "topic",
+      "source_id": "9.3",
+      "title": "Вероятность"
+    }
+  ],
+  "edges": [
+    {
+      "id": "0007d4d9ae6a6107dbbe2368",
+      "source": "skill:9.3.1.s7",
+      "target": "skill:different_denominators",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если складываются вероятности в виде дробей с разными знаменателями.",
+      "rationale": "Если складываются вероятности в виде дробей с разными знаменателями. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "01a6585ab2e54080336cf375",
+      "source": "skill:different_denominators",
+      "target": "skill:same_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "02537d580f475fdd090a4fe2",
+      "source": "skill:9.3.1.s7",
+      "target": "skill:9.3.1.s4",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "0296c78bbc5aac13b513089f",
+      "source": "topic:1.3",
+      "target": "topic:1.2",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "02c931f8f1414d619903fb35",
+      "source": "skill:9.3.1.s8",
+      "target": "skill:9.3.1.s3",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "04deddc22243b0de672b8df5",
+      "source": "skill:9.3.2.s1",
+      "target": "skill:fraction_meaning",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При записи частоты как отношения числа успехов к числу наблюдений.",
+      "rationale": "При записи частоты как отношения числа успехов к числу наблюдений. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "05dc3815e06c280009f305d1",
+      "source": "skill:9.3.1.s6",
+      "target": "skill:9.3.1.s4",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "07f3282cfd10f13796d545a5",
+      "source": "subtopic:1.3.3",
+      "target": "skill:1.3.3.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "0861962ec066fd25f9c8bff3",
+      "source": "skill:9.3.1.s5",
+      "target": "practice_level:10:9.3.1.s5:1",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "0a43b09a004ab16402a69087",
+      "source": "practice_level:10:9.3.1.s7:1",
+      "target": "practice_level:10:9.3.1.s7:2",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "0d1b73c843f0e49bc0a0d400",
+      "source": "subtopic:1.2.2",
+      "target": "skill:equivalent_fractions",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "1073fb87f1aceb2c03bc9362",
+      "source": "subtopic:9.3.1",
+      "target": "skill:9.3.1.s6",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "1144675c6e3fdb5753935a23",
+      "source": "subtopic:1.2.2",
+      "target": "skill:fraction_reduction",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "143d1cdd9e01abe37e87dc59",
+      "source": "practice_level:10:9.3.1.s4:1",
+      "target": "practice_level:10:9.3.1.s4:2",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "14ab34668729e5c9149ea1e1",
+      "source": "skill:9.3.2.s1",
+      "target": "practice_level:10:9.3.2.s1:3",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "15a939542e341dff320c9211",
+      "source": "skill:9.3.1.s1",
+      "target": "practice_level:10:9.3.1.s1:3",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "1740b65537a373f00d38ebf3",
+      "source": "practice_path:10",
+      "target": "skill:9.3.1.s4",
+      "relation": "route_stage",
+      "source_file": "probability_practice_routes.json",
+      "order": 4,
+      "task_number": 10
+    },
+    {
+      "id": "1742dea444ab8232d2841673",
+      "source": "section:1",
+      "target": "topic:1.3",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "182f01c8b0e5ab5994fd687d",
+      "source": "skill:different_denominators",
+      "target": "skill:same_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "19db08efe1d3ec31466416a5",
+      "source": "practice_level:10:9.3.1.s6:2",
+      "target": "practice_level:10:9.3.1.s6:3",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "19fbc9a56c4218509293e03d",
+      "source": "subtopic:9.3.1",
+      "target": "skill:9.3.1.s7",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "1a3e262aaaa6657819e4f17e",
+      "source": "subtopic:1.2.4",
+      "target": "subtopic:1.2.2",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "1bdb25d7eb1bdabf6518930c",
+      "source": "practice_path:10",
+      "target": "skill:9.3.1.s1",
+      "relation": "route_stage",
+      "source_file": "probability_practice_routes.json",
+      "order": 2,
+      "task_number": 10
+    },
+    {
+      "id": "1dc2e16e9754975d8b6341f6",
+      "source": "skill:9.3.1.s5",
+      "target": "practice_level:10:9.3.1.s5:2",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "20772c4b725126b9aa3aef2c",
+      "source": "practice_level:10:9.3.1.s5:1",
+      "target": "practice_level:10:9.3.1.s5:2",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "20d6a2adbb48714e251d7987",
+      "source": "practice_level:10:9.3.2.s1:2",
+      "target": "practice_level:10:9.3.2.s1:3",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "22d10ff6ee3185dd2b18b513",
+      "source": "practice_level:10:9.3.1.s7:2",
+      "target": "practice_level:10:9.3.1.s7:3",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "23a5d8f01bfa6b8783452e0e",
+      "source": "skill:9.3.1.s3",
+      "target": "practice_level:10:9.3.1.s3:1",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "24942b6a4c6167508380d2a4",
+      "source": "subtopic:1.1.13",
+      "target": "skill:lcm_basic",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "256f9cac34792b90abd0616b",
+      "source": "skill:9.3.1.s4",
+      "target": "skill:1.3.3.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если вероятность дана десятичной дробью: вычислить 1 − p.",
+      "rationale": "Если вероятность дана десятичной дробью: вычислить 1 − p. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "264f20657dd2473ff6ed39e0",
+      "source": "practice_level:10:9.3.1.s9:2",
+      "target": "practice_level:10:9.3.1.s9:3",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "2a7757d8ddb249d54de4151f",
+      "source": "skill:common_denominator",
+      "target": "skill:equivalent_fractions",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "2ab638b8c020a19c58c59b7c",
+      "source": "skill:9.3.1.s3",
+      "target": "skill:9.3.1.s4",
+      "relation": "next_skill",
+      "source_file": "probability_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "2c89677c5d586fd54199e4f4",
+      "source": "skill:9.3.2.s1",
+      "target": "skill:9.3.1.s5",
+      "relation": "next_skill",
+      "source_file": "probability_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "2cfd7d0fd3b5aa97fe3daff8",
+      "source": "skill:9.3.1.s9",
+      "target": "practice_level:10:9.3.1.s9:1",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "2d8b4a95aa91e96f08939505",
+      "source": "subtopic:1.2.3",
+      "target": "skill:different_denominators",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "2e7caf13dffb143c8e8a48bc",
+      "source": "practice_level:10:9.3.1.s7:3",
+      "target": "practice_level:10:9.3.1.s8:1",
+      "relation": "advances_to",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "32e2f0195603a4fcb4043dea",
+      "source": "skill:9.3.1.s8",
+      "target": "practice_level:10:9.3.1.s8:1",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "331a86cf8c3ee7b875d9bfda",
+      "source": "skill:9.3.1.s3",
+      "target": "skill:fraction_reduction",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если полученную вероятность нужно сократить.",
+      "rationale": "Если полученную вероятность нужно сократить. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "3380637d28171c66fe32d007",
+      "source": "skill:9.3.1.s2",
+      "target": "practice_level:10:9.3.1.s2:3",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "342ed4ae5474f00de09a157e",
+      "source": "skill:different_denominators",
+      "target": "skill:common_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "39a0960ef527247cc5f1ce8d",
+      "source": "skill:9.3.1.s7",
+      "target": "practice_level:10:9.3.1.s7:3",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "3acc6099bdce8684d8223dd4",
+      "source": "skill:9.3.1.s1",
+      "target": "practice_level:10:9.3.1.s1:1",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "3e6590740835b4247ae65c35",
+      "source": "topic:1.2",
+      "target": "subtopic:1.2.3",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "3ec5dabc7efb0a84a3901c02",
+      "source": "topic:1.1",
+      "target": "subtopic:1.1.13",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "3f63f070cd0a5f3f00587850",
+      "source": "practice_level:10:9.3.2.s1:3",
+      "target": "practice_level:10:9.3.1.s5:1",
+      "relation": "advances_to",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "4237e116d23fa70d0bebf337",
+      "source": "subtopic:1.3.4",
+      "target": "subtopic:1.3.3",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "42716c6667faa06dba489a55",
+      "source": "skill:same_denominator",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "42b0fbb2f090b231db1ed01a",
+      "source": "skill:9.3.1.s8",
+      "target": "practice_level:10:9.3.1.s8:2",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "465c23bc9afa172e4fcf47bc",
+      "source": "subtopic:9.3.1",
+      "target": "skill:9.3.1.s9",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "46725f8bf12ac3d4a866c89e",
+      "source": "skill:9.3.1.s4",
+      "target": "practice_level:10:9.3.1.s4:1",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "47a9790a1ef72d03d24e6cc9",
+      "source": "practice_path:10",
+      "target": "skill:9.3.1.s7",
+      "relation": "route_stage",
+      "source_file": "probability_practice_routes.json",
+      "order": 8,
+      "task_number": 10
+    },
+    {
+      "id": "48051c7773ed6aec261a8824",
+      "source": "skill:9.3.1.s5",
+      "target": "skill:9.3.1.s3",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "4877ac0cb5c4cf4e70a0f6c4",
+      "source": "section:9",
+      "target": "topic:9.3",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "49c8b8a1137ee8db1ede8eb4",
+      "source": "practice_path:10",
+      "target": "skill:9.3.1.s5",
+      "relation": "route_stage",
+      "source_file": "probability_practice_routes.json",
+      "order": 6,
+      "task_number": 10
+    },
+    {
+      "id": "4acbc5cbafd516789752df68",
+      "source": "section:1",
+      "target": "topic:1.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "4b93dd14874cfcf8b14adf57",
+      "source": "topic:1.3",
+      "target": "subtopic:1.3.4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "4df1f795b61ef5d80995c834",
+      "source": "skill:9.3.1.s6",
+      "target": "practice_level:10:9.3.1.s6:1",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "4df763b837b8120b6a04a83d",
+      "source": "subtopic:1.2.2",
+      "target": "subtopic:1.2.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "4e4f422f9da252d5e2776ea6",
+      "source": "topic:1.1",
+      "target": "subtopic:1.1.12",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "4fce4e3e2e8a3624cb49254c",
+      "source": "topic:1.3",
+      "target": "subtopic:1.3.3",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "4ff98d7d211b458babdfaa24",
+      "source": "subtopic:1.2.2",
+      "target": "subtopic:1.1.12",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "50abb5190dc356f16abad878",
+      "source": "skill:9.3.1.s2",
+      "target": "skill:9.3.1.s1",
+      "relation": "next_skill",
+      "source_file": "probability_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "51004150cd0e7cf6baa5b097",
+      "source": "skill:different_denominators",
+      "target": "skill:common_denominator",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Перед сложением нужны одинаковые знаменатели.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "preparation_6"
+      ],
+      "sources": [
+        "skill_links.json",
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "51a6ed1d30944542187f87ff",
+      "source": "skill:9.3.1.s7",
+      "target": "skill:9.3.1.s3",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "548b235efcf3f4363b9da5a3",
+      "source": "skill:gcd_basic",
+      "target": "skill:divisor_recognition",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Для НОД нужно понимать делитель числа.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "rational_equation_pilot"
+      ],
+      "sources": [
+        "skill_links.json",
+        "rational_pilot.json"
+      ]
+    },
+    {
+      "id": "55ddce533b4ee564e60e450e",
+      "source": "skill:9.3.1.s2",
+      "target": "practice_level:10:9.3.1.s2:2",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "566cd64828fbda09b604b41b",
+      "source": "skill:9.3.1.s7",
+      "target": "skill:9.3.1.s3",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "570027d5bd3bc3a096e6e3bf",
+      "source": "skill:9.3.1.s7",
+      "target": "practice_level:10:9.3.1.s7:2",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "59898e65feff9dbd597d7286",
+      "source": "skill:9.3.1.s9",
+      "target": "practice_level:10:9.3.1.s9:3",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "5b3d3abc9451fca29fc37651",
+      "source": "subtopic:9.3.2",
+      "target": "subtopic:9.3.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "5cef2a6f36ecaff7df1e1b99",
+      "source": "skill:common_denominator",
+      "target": "skill:lcm_basic",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "НОК помогает выбрать наименьший общий знаменатель.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general"
+      ],
+      "sources": [
+        "skill_links.json"
+      ]
+    },
+    {
+      "id": "5d8882375ac74b5d5f166cc5",
+      "source": "practice_level:10:9.3.1.s8:1",
+      "target": "practice_level:10:9.3.1.s8:2",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "5eb0bdab8f9f721fc9422a66",
+      "source": "skill:9.3.1.s1",
+      "target": "skill:9.3.1.s3",
+      "relation": "next_skill",
+      "source_file": "probability_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "64c45f70786c976a5730bc5c",
+      "source": "subtopic:9.3.1",
+      "target": "skill:9.3.1.s5",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "6611902351ff283be67b544a",
+      "source": "skill:same_denominator",
+      "target": "skill:different_denominators",
+      "relation": "next_skill",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "66dd9ae333352d4ffc2812e5",
+      "source": "practice_level:10:9.3.1.s9:1",
+      "target": "practice_level:10:9.3.1.s9:2",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "69a3d1479b94e45ebbe7b429",
+      "source": "skill:9.3.1.s3",
+      "target": "skill:9.3.1.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "6a43925e873683b871b7e56c",
+      "source": "practice_level:10:9.3.1.s4:3",
+      "target": "practice_level:10:9.3.2.s1:1",
+      "relation": "advances_to",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "6b4fd526f397e2fe612cbb92",
+      "source": "skill:9.3.1.s6",
+      "target": "skill:9.3.1.s3",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "6c49dbd53c14b2921f386493",
+      "source": "skill:common_denominator",
+      "target": "skill:equivalent_fractions",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "6d50c6243ef9c3518ee993b8",
+      "source": "skill:9.3.1.s6",
+      "target": "skill:fraction_multiplication",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если вероятности независимых событий записаны обыкновенными дробями.",
+      "rationale": "Если вероятности независимых событий записаны обыкновенными дробями. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "6d6a45e42b0fbe2f4e3b16ee",
+      "source": "skill:fraction_reduction",
+      "target": "skill:equivalent_fractions",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Сокращение опирается на основное свойство дроби.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "rational_equation_pilot",
+        "preparation_6"
+      ],
+      "sources": [
+        "skill_links.json",
+        "rational_pilot.json",
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "6deb1751959d39ce82855e49",
+      "source": "skill:9.3.1.s4",
+      "target": "practice_level:10:9.3.1.s4:2",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "6e190ad72820bba27b5cce86",
+      "source": "practice_level:10:9.3.1.s2:2",
+      "target": "practice_level:10:9.3.1.s2:3",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "753cb0d0ae688ec3e40a762d",
+      "source": "skill:9.3.1.s4",
+      "target": "skill:9.3.1.s3",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "7560dc562e50ac7cc576ae92",
+      "source": "skill:1.3.3.s1",
+      "target": "skill:1.3.3.s2",
+      "relation": "next_skill",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "decimal",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "7655d8b5f3d5cdc91fb6e282",
+      "source": "skill:1.3.3.s2",
+      "target": "skill:1.3.4.s1",
+      "relation": "next_skill",
+      "source_file": "fraction_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "76e510e805fbd201703d07ce",
+      "source": "skill:9.3.1.s9",
+      "target": "skill:9.3.1.s7",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "7893463a8b18d2fb79cb436a",
+      "source": "skill:9.3.1.s7",
+      "target": "practice_level:10:9.3.1.s7:1",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "78cdc74e26db2246431d5998",
+      "source": "skill:9.3.1.s5",
+      "target": "skill:9.3.1.s3",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "799ada909ede5e2eedef0af3",
+      "source": "practice_path:10",
+      "target": "skill:9.3.2.s1",
+      "relation": "route_stage",
+      "source_file": "probability_practice_routes.json",
+      "order": 5,
+      "task_number": 10
+    },
+    {
+      "id": "7b79acda9ee9f5176691202f",
+      "source": "skill:different_denominators",
+      "target": "skill:common_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "7dfdc0e4bcff9fbf8b0836d2",
+      "source": "skill:9.3.2.s1",
+      "target": "skill:9.3.1.s3",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "7ee716e1bc210de44e1d8752",
+      "source": "skill:9.3.1.s4",
+      "target": "skill:9.3.1.s3",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "859987ae4f1c535a0cc92cca",
+      "source": "skill:same_denominator",
+      "target": "skill:fraction_meaning",
+      "relation": "helpful_before",
+      "scope": "preparation_6",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "fraction_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_6"
+      ],
+      "sources": [
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "85c032d509a7fd1ac3060571",
+      "source": "practice_level:10:9.3.1.s6:3",
+      "target": "practice_level:10:9.3.1.s7:1",
+      "relation": "advances_to",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "85dfd455cbc1ab384138588f",
+      "source": "skill:9.3.1.s2",
+      "target": "practice_level:10:9.3.1.s2:1",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "869883ef32f102762261b067",
+      "source": "skill:9.3.1.s8",
+      "target": "skill:9.3.1.s7",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "89cce8c4560e94b532bbba4f",
+      "source": "skill:equivalent_fractions",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "8b21c813008e27c03802fc5e",
+      "source": "skill:9.3.1.s3",
+      "target": "practice_level:10:9.3.1.s3:3",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "8b25e69daca1aff6ee157b02",
+      "source": "skill:9.3.2.s1",
+      "target": "practice_level:10:9.3.2.s1:2",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "8b3840b29a640c07f64583cc",
+      "source": "skill:equivalent_fractions",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "8dba32e227419aa552851151",
+      "source": "topic:1.2",
+      "target": "subtopic:1.2.4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "9093877dcbfca0bae9b38b47",
+      "source": "skill:9.3.1.s6",
+      "target": "skill:9.3.1.s4",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "91204652656a947532b81c7e",
+      "source": "practice_level:10:9.3.1.s2:3",
+      "target": "practice_level:10:9.3.1.s1:1",
+      "relation": "advances_to",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "91bed691b9f26b89a9c28579",
+      "source": "subtopic:9.3.2",
+      "target": "skill:9.3.2.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "92b75389f87e63a0de2f4311",
+      "source": "skill:9.3.1.s3",
+      "target": "skill:9.3.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "936056655f85b265ae5f5d7f",
+      "source": "topic:1.2",
+      "target": "topic:1.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "9506a485c3a2fd74dbb01b5d",
+      "source": "subtopic:9.3.1",
+      "target": "skill:9.3.1.s2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "9516f5f202abba21fdc8eece",
+      "source": "skill:1.3.3.s2",
+      "target": "skill:1.3.4.s1",
+      "relation": "next_skill",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "decimal",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "951f02e99e342ebb62b376e6",
+      "source": "practice_level:10:9.3.1.s8:3",
+      "target": "practice_level:10:9.3.1.s9:1",
+      "relation": "advances_to",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "95e9f9a7ae95f7cb162edcad",
+      "source": "skill:9.3.1.s3",
+      "target": "skill:9.3.1.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "971fdd6d5bd7a99edd468eda",
+      "source": "skill:9.3.1.s4",
+      "target": "skill:fraction_remainder",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если вероятность дана обыкновенной дробью: найти дополнение до единицы.",
+      "rationale": "Если вероятность дана обыкновенной дробью: найти дополнение до единицы. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "9a0113f90e2f1e1a446484ce",
+      "source": "practice_level:10:9.3.1.s1:3",
+      "target": "practice_level:10:9.3.1.s3:1",
+      "relation": "advances_to",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "9af78d9d1e26b0413bebe0cd",
+      "source": "subtopic:1.2.3",
+      "target": "skill:same_denominator",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "9b0dbf848b229ff0869b2fa4",
+      "source": "practice_level:10:9.3.1.s4:2",
+      "target": "practice_level:10:9.3.1.s4:3",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "9bde9b13fa8260a55765ece2",
+      "source": "subtopic:1.2.3",
+      "target": "subtopic:1.2.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "9cc0ad0c5fdaa08b5f2dd249",
+      "source": "subtopic:1.2.1",
+      "target": "skill:fraction_meaning",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "9ced3cb37c7871d99dc0e7a1",
+      "source": "subtopic:1.3.3",
+      "target": "skill:1.3.3.s2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "9d45a12596c73e4b8844e968",
+      "source": "topic:9.3",
+      "target": "subtopic:9.3.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "9ed3adc5af2c5ae7b2699701",
+      "source": "skill:9.3.1.s7",
+      "target": "skill:9.3.1.s8",
+      "relation": "next_skill",
+      "source_file": "probability_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "9f9c879d322b8c30e8b2f0be",
+      "source": "skill:9.3.1.s6",
+      "target": "skill:1.3.4.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если вероятности независимых событий записаны десятичными дробями.",
+      "rationale": "Если вероятности независимых событий записаны десятичными дробями. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "a0e8e40573bf95083ba29dfc",
+      "source": "skill:1.3.3.s1",
+      "target": "skill:1.3.3.s2",
+      "relation": "next_skill",
+      "source_file": "fraction_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "a1ad2207ee4053e953323622",
+      "source": "subtopic:1.2.3",
+      "target": "skill:fraction_remainder",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "a34d1c3e65e5c26e9463086f",
+      "source": "skill:9.3.1.s1",
+      "target": "practice_level:10:9.3.1.s1:2",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "a65950c370ec8a16c8e5a086",
+      "source": "skill:common_denominator",
+      "target": "skill:equivalent_fractions",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "a7ec1339699334b9771d3937",
+      "source": "topic:9.3",
+      "target": "topic:1.2",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "a81ae0af121660137ff853cf",
+      "source": "subtopic:1.2.4",
+      "target": "skill:fraction_multiplication",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "a8782c3f50036a60a0d8449d",
+      "source": "subtopic:1.1.12",
+      "target": "skill:gcd_basic",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "aabf0c102d4892df6a24d54e",
+      "source": "skill:9.3.1.s9",
+      "target": "skill:9.3.1.s6",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "ab88f096ad6336ba4629d645",
+      "source": "skill:9.3.1.s8",
+      "target": "skill:9.3.1.s9",
+      "relation": "next_skill",
+      "source_file": "probability_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "ac29fb162353f54d351adfed",
+      "source": "skill:9.3.1.s6",
+      "target": "skill:9.3.1.s7",
+      "relation": "next_skill",
+      "source_file": "probability_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "afa6b2112d505a8e7ecde013",
+      "source": "practice_path:10",
+      "target": "skill:9.3.1.s3",
+      "relation": "route_stage",
+      "source_file": "probability_practice_routes.json",
+      "order": 3,
+      "task_number": 10
+    },
+    {
+      "id": "afb00d7a4679b5d8feb03a06",
+      "source": "section:1",
+      "target": "topic:1.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "b179ea4f99b350ef4e11eabc",
+      "source": "skill:9.3.1.s9",
+      "target": "skill:9.3.1.s7",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "b1f15451b70981c7c752bd36",
+      "source": "skill:same_denominator",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "b1f6a2a3df8b230933850656",
+      "source": "subtopic:1.1.8",
+      "target": "skill:divisor_recognition",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "b8b56ae8c509699bb75e745e",
+      "source": "practice_level:10:9.3.2.s1:1",
+      "target": "practice_level:10:9.3.2.s1:2",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "bb9f820512d2b519e8e07959",
+      "source": "topic:1.2",
+      "target": "subtopic:1.2.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "bc2843a2a1642c0ff592bd14",
+      "source": "skill:equivalent_fractions",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "mixed",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "bc4adaf90aab11d15f44a0c6",
+      "source": "subtopic:1.2.4",
+      "target": "subtopic:1.2.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "bcc8821938dd8f457e732e31",
+      "source": "skill:9.3.1.s8",
+      "target": "skill:9.3.1.s7",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "beeee058a9a006b720d95bd4",
+      "source": "skill:9.3.1.s7",
+      "target": "skill:9.3.1.s4",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "bf952068240c6b85ba5a6018",
+      "source": "skill:same_denominator",
+      "target": "skill:different_denominators",
+      "relation": "next_skill",
+      "source_file": "fraction_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "c0f235a3e431b85381ea0f93",
+      "source": "skill:9.3.1.s4",
+      "target": "skill:9.3.2.s1",
+      "relation": "next_skill",
+      "source_file": "probability_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "c1e3f007c3845873554ea28e",
+      "source": "skill:different_denominators",
+      "target": "skill:common_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "c2aa0b247bbffbc3a97dedc6",
+      "source": "skill:9.3.2.s1",
+      "target": "practice_level:10:9.3.2.s1:1",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "c55df6c08f54e996d06f8e2a",
+      "source": "subtopic:1.2.2",
+      "target": "subtopic:1.1.13",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "c56b526312435bd9d78663f5",
+      "source": "skill:different_denominators",
+      "target": "skill:same_denominator",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "c6b7ee2bbfb386089ad6675b",
+      "source": "practice_level:10:9.3.1.s2:1",
+      "target": "practice_level:10:9.3.1.s2:2",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "c73617df0c4b184e1f86bec7",
+      "source": "topic:1.1",
+      "target": "subtopic:1.1.8",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "c760bcbcce781211c476658c",
+      "source": "skill:9.3.1.s4",
+      "target": "practice_level:10:9.3.1.s4:3",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "c9cebac5144db748ec99c064",
+      "source": "practice_level:10:9.3.1.s5:2",
+      "target": "practice_level:10:9.3.1.s5:3",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "c9d077097826b54a43287da6",
+      "source": "subtopic:1.1.12",
+      "target": "skill:divisor_recognition",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "ca5230edd11977f9fad143fc",
+      "source": "skill:9.3.1.s9",
+      "target": "practice_level:10:9.3.1.s9:2",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "caf3133a42fe79ab5e40568f",
+      "source": "practice_path:10",
+      "target": "skill:9.3.1.s6",
+      "relation": "route_stage",
+      "source_file": "probability_practice_routes.json",
+      "order": 7,
+      "task_number": 10
+    },
+    {
+      "id": "cb165874d8c479248ce6baaa",
+      "source": "skill:9.3.2.s1",
+      "target": "skill:9.3.1.s3",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "ce072a9855bc741d4f10c2f0",
+      "source": "skill:9.3.1.s5",
+      "target": "skill:9.3.1.s6",
+      "relation": "next_skill",
+      "source_file": "probability_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "d1022849a50010905b39b62e",
+      "source": "skill:9.3.1.s3",
+      "target": "skill:9.3.1.s2",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "d1a6c01e7305ef8f05fe2e6b",
+      "source": "skill:different_denominators",
+      "target": "skill:same_denominator",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "После приведения выполняется сложение числителей.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "preparation_6"
+      ],
+      "sources": [
+        "skill_links.json",
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "d1e2e749eafed3a57ebe0815",
+      "source": "skill:fraction_reduction",
+      "target": "skill:gcd_basic",
+      "relation": "helpful_before",
+      "scope": "rational_equation_pilot",
+      "review_status": "authored",
+      "provenance": "rational_pilot.json",
+      "rationale": "Проверка более простой основы выбранного способа в пилоте.",
+      "contexts": [
+        "rational_equation_pilot"
+      ],
+      "sources": [
+        "rational_pilot.json"
+      ]
+    },
+    {
+      "id": "d5191adf9747939397c33a05",
+      "source": "practice_level:10:9.3.1.s8:2",
+      "target": "practice_level:10:9.3.1.s8:3",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "d5300d58408ff4aabed3015c",
+      "source": "practice_path:10",
+      "target": "skill:9.3.1.s9",
+      "relation": "route_stage",
+      "source_file": "probability_practice_routes.json",
+      "order": 10,
+      "task_number": 10
+    },
+    {
+      "id": "d79f187dfd7d6d8adaf3a2a0",
+      "source": "skill:equivalent_fractions",
+      "target": "skill:fraction_meaning",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Основное свойство сохраняет значение дроби.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "rational_equation_pilot"
+      ],
+      "sources": [
+        "skill_links.json",
+        "rational_pilot.json"
+      ]
+    },
+    {
+      "id": "d7e2d4434025dc3f6f4033de",
+      "source": "practice_level:10:9.3.1.s5:3",
+      "target": "practice_level:10:9.3.1.s6:1",
+      "relation": "advances_to",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "d8465a6e53ded8fbae6a5669",
+      "source": "practice_level:10:9.3.1.s3:1",
+      "target": "practice_level:10:9.3.1.s3:2",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "d91400c0345560ad39aac9d8",
+      "source": "skill:9.3.1.s6",
+      "target": "practice_level:10:9.3.1.s6:3",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "dc0c8e6626468a2358a6d763",
+      "source": "topic:1.2",
+      "target": "subtopic:1.2.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "df40a0d10fc0d1817f795ae0",
+      "source": "practice_level:10:9.3.1.s1:1",
+      "target": "practice_level:10:9.3.1.s1:2",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "df82d4e350126e04e160dd9f",
+      "source": "practice_path:10",
+      "target": "skill:9.3.1.s2",
+      "relation": "route_stage",
+      "source_file": "probability_practice_routes.json",
+      "order": 1,
+      "task_number": 10
+    },
+    {
+      "id": "e01ebb4b226fa26fe6f0ee10",
+      "source": "skill:9.3.1.s8",
+      "target": "skill:9.3.1.s3",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "e41d204647f204757e70ad9f",
+      "source": "practice_level:10:9.3.1.s3:2",
+      "target": "practice_level:10:9.3.1.s3:3",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "e73c839f44b977d7c2d789f0",
+      "source": "skill:9.3.1.s8",
+      "target": "practice_level:10:9.3.1.s8:3",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "e8fb0f4aa0b99e52e898367d",
+      "source": "subtopic:1.2.2",
+      "target": "skill:common_denominator",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "e9cca19f69db4d3caf6525af",
+      "source": "subtopic:1.2.3",
+      "target": "subtopic:1.2.2",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "ea6565035dc715a6f5cc2646",
+      "source": "skill:same_denominator",
+      "target": "skill:fraction_meaning",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "fraction_practice_routes.json",
+      "branch": "ordinary",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "ebc0f1d0bcd7c0408d53e909",
+      "source": "subtopic:9.3.1",
+      "target": "skill:9.3.1.s4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "ec82662333cb98cd2196e9d0",
+      "source": "subtopic:9.3.1",
+      "target": "skill:9.3.1.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "edffaa39fe53bbf0749ff349",
+      "source": "practice_level:10:9.3.1.s1:2",
+      "target": "practice_level:10:9.3.1.s1:3",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "ee0a99f19be0795a62c85e99",
+      "source": "skill:common_denominator",
+      "target": "skill:equivalent_fractions",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Приведение к знаменателю сохраняет значение дроби.",
+      "review_status": "authored",
+      "provenance": "skill_links.json",
+      "contexts": [
+        "general",
+        "preparation_6"
+      ],
+      "sources": [
+        "skill_links.json",
+        "fraction_practice_routes.json"
+      ]
+    },
+    {
+      "id": "f0c9278260dabc312125702f",
+      "source": "practice_level:10:9.3.1.s3:3",
+      "target": "practice_level:10:9.3.1.s4:1",
+      "relation": "advances_to",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "f15c6de177b86a7d0be7ff61",
+      "source": "practice_path:10",
+      "target": "skill:9.3.1.s8",
+      "relation": "route_stage",
+      "source_file": "probability_practice_routes.json",
+      "order": 9,
+      "task_number": 10
+    },
+    {
+      "id": "f1e007e6f02d3b6577b6166e",
+      "source": "practice_level:10:9.3.1.s6:1",
+      "target": "practice_level:10:9.3.1.s6:2",
+      "relation": "harder",
+      "source_file": "probability_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "f23e36622b5051c7186694d6",
+      "source": "skill:9.3.1.s3",
+      "target": "skill:fraction_meaning",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При записи отношения благоприятных исходов ко всем равновозможным.",
+      "rationale": "При записи отношения благоприятных исходов ко всем равновозможным. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "f2b01225bcd3ec4517c10933",
+      "source": "skill:9.3.1.s7",
+      "target": "skill:1.3.3.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если складываются вероятности в десятичной записи.",
+      "rationale": "Если складываются вероятности в десятичной записи. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "f3a840cbf948adda93e84d9e",
+      "source": "subtopic:9.3.1",
+      "target": "skill:9.3.1.s8",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "f5311e0cccb754f45f9ee079",
+      "source": "skill:9.3.1.s6",
+      "target": "skill:9.3.1.s3",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "probability_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_10"
+      ],
+      "sources": [
+        "probability_practice_routes.json"
+      ]
+    },
+    {
+      "id": "f672ed90e43edcc13a8ee16e",
+      "source": "skill:9.3.1.s6",
+      "target": "practice_level:10:9.3.1.s6:2",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "f69dabfe3d36230ec5eed5c9",
+      "source": "skill:9.3.1.s9",
+      "target": "skill:9.3.1.s6",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "probability_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "f9228492abdaf12981f2d67d",
+      "source": "topic:9.3",
+      "target": "subtopic:9.3.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "fbd4ab6f2bf8b8b021899979",
+      "source": "subtopic:1.3.4",
+      "target": "skill:1.3.4.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "fcbfcfd25be27a5667b9a0cd",
+      "source": "skill:9.3.1.s3",
+      "target": "practice_level:10:9.3.1.s3:2",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "feaefe50314b056451400cf4",
+      "source": "skill:9.3.1.s5",
+      "target": "practice_level:10:9.3.1.s5:3",
+      "relation": "has_level",
+      "source_file": "probability_practice_routes.json",
+      "task_number": 10
+    },
+    {
+      "id": "feb21dcf11cb74541994cc25",
+      "source": "subtopic:9.3.1",
+      "target": "skill:9.3.1.s3",
+      "relation": "contains",
+      "source_file": "kb"
+    }
+  ]
+}

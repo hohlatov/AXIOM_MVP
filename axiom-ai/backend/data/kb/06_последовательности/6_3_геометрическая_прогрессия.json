@@ -28,8 +28,8 @@
     }
   },
   "subtopic_count": 2,
-  "example_count": 10,
-  "assessment_task_count": 10,
+  "example_count": 13,
+  "assessment_task_count": 13,
   "subtopics": [
     {
       "subtopic_id": "6.3.1",
@@ -52,6 +52,18 @@
         {
           "skill_id": "6.3.1.s4",
           "title": "решать простые задачи"
+        },
+        {
+          "skill_id": "6.3.1.index",
+          "title": "Номер члена"
+        },
+        {
+          "skill_id": "6.3.1.percent",
+          "title": "Рост и уменьшение в процентах"
+        },
+        {
+          "skill_id": "6.3.1.threshold",
+          "title": "Когда достигнута граница"
         }
       ],
       "difficulty_levels": {
@@ -167,6 +179,45 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "skill_id": "6.3.1.index",
+          "skill": "Номер члена",
+          "statement": "В геометрической прогрессии $b_1=3$, $q=2$. Какой номер имеет член $12$?",
+          "answer": "3",
+          "solution": "Начни с $3$ и каждый раз умножай на $2$, пока не получишь заданное число.; Первому члену соответствует номер 1. Если сделано k переходов, номер равен $k+1$. Проверь по $b_n=b_1q^{n-1}$. Ответ: 3.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "E-6.3.1.index-01",
+          "status": "authored",
+          "notation": "latex"
+        },
+        {
+          "skill_id": "6.3.1.percent",
+          "skill": "Рост и уменьшение в процентах",
+          "statement": "Величина каждый месяц увеличивается на 5% от текущего значения. На какое число нужно умножать её каждый месяц?",
+          "answer": "21/20",
+          "solution": "Процент переведи в долю: $p:100$.; При росте множитель $q=1+p:100$, при уменьшении $q=1-p:100$. Подставь данный процент и вычисли множитель. Ответ: 21/20.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "E-6.3.1.percent-01",
+          "status": "authored",
+          "notation": "latex"
+        },
+        {
+          "skill_id": "6.3.1.threshold",
+          "skill": "Когда достигнута граница",
+          "statement": "Первый член геометрической прогрессии равен $32$, знаменатель $q=\\dfrac12$. Какой член впервые станет строго меньше $8$? Запиши его номер.",
+          "answer": "4",
+          "solution": "Первому члену или отскоку соответствует номер 1. Деление высоты пополам увеличивает номер на один.; Сравнивай каждую высоту с границей. При строгом «меньше» равенство ещё не подходит. Остановись на первом подходящем члене. Ответ: 4.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "E-6.3.1.threshold-01",
+          "status": "authored",
+          "notation": "latex"
         }
       ],
       "assessment_pool": [
@@ -284,6 +335,57 @@
             ]
           },
           "answer_type": "number"
+        },
+        {
+          "skill_id": "6.3.1.index",
+          "skill": "Номер члена",
+          "statement": "В геометрической прогрессии $b_1=4$, $q=2$. Какой номер имеет член $32$?",
+          "answer": "4",
+          "solution": "Начни с $4$ и каждый раз умножай на $2$, пока не получишь заданное число.; Первому члену соответствует номер 1. Если сделано k переходов, номер равен $k+1$. Проверь по $b_n=b_1q^{n-1}$. Ответ: 4.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "A-6.3.1.index-01",
+          "status": "authored",
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "6.3.1.index",
+            "distractors": []
+          }
+        },
+        {
+          "skill_id": "6.3.1.percent",
+          "skill": "Рост и уменьшение в процентах",
+          "statement": "Величина каждый месяц уменьшается на 8% от текущего значения. На какое число нужно умножать её каждый месяц?",
+          "answer": "23/25",
+          "solution": "Процент переведи в долю: $p:100$.; При росте множитель $q=1+p:100$, при уменьшении $q=1-p:100$. Подставь данный процент и вычисли множитель. Ответ: 23/25.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "A-6.3.1.percent-01",
+          "status": "authored",
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "6.3.1.percent",
+            "distractors": []
+          }
+        },
+        {
+          "skill_id": "6.3.1.threshold",
+          "skill": "Когда достигнута граница",
+          "statement": "Первый член геометрической прогрессии равен $96$, знаменатель $q=\\dfrac12$. Какой член впервые станет строго меньше $12$? Запиши его номер.",
+          "answer": "5",
+          "solution": "Первому члену или отскоку соответствует номер 1. Деление высоты пополам увеличивает номер на один.; Сравнивай каждую высоту с границей. При строгом «меньше» равенство ещё не подходит. Остановись на первом подходящем члене. Ответ: 5.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "A-6.3.1.threshold-01",
+          "status": "authored",
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "6.3.1.threshold",
+            "distractors": []
+          }
         }
       ],
       "common_errors_generic": false,

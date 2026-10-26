@@ -14,6 +14,8 @@ from typing import Any
 from . import llm
 
 from .pedagogy_rag import PedagogyRAG
+from .curriculum import oge_task_numbers, exam_task_numbers
+from .knowledge_graph import dependency_links
 
 
 logger = logging.getLogger(__name__)
@@ -24,6 +26,8 @@ class SkillsService:
         self.kb_dir = kb_dir
         # Модель и провайдер — через единый адаптер llm.py (AXIOM_LLM_MODEL, OPENAI_BASE_URL), как во всём сервисе.
         self.default_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+        self.model = self.default_model            # её модули практики: model=skills.model (провайдер решает llm.py)
+        self.base_url = os.getenv("OPENAI_BASE_URL") or None   # и base_url=skills.base_url (не используется адаптером)
         self.mock = os.getenv("AXIOM_MOCK_LLM") == "1"
         self.pedagogy = PedagogyRAG(Path(__file__).resolve().parents[1] / "data" / "rag")
         self._topics = self._load_topics()
@@ -57,8 +61,9 @@ class SkillsService:
                     "id": sub["subtopic_id"],
                     "title": sub["title"],
                     "oge_task_number": self._oge_task_number(sub["subtopic_id"]),
+                    "oge_task_numbers": oge_task_numbers(sub["subtopic_id"]),
                     "workspace_type": self._workspace_type(sub["subtopic_id"]),
-                    "skills": sub["skills"],
+                    "skills": [{**skill, "available_difficulties": self._available_difficulties(sub, skill["skill_id"]), "exam_task_numbers": exam_task_numbers(skill["skill_id"]), "graph_node_id": f"skill:{skill['skill_id']}", "prerequisite_links": [{"skill_id": link["prerequisite_id"], **{k: v for k, v in link.items() if k not in {"skill_id", "prerequisite_id"}}} for link in dependency_links() if link["skill_id"] == skill["skill_id"]]} for skill in sub["skills"]],
                     "difficulty_levels": sub.get("difficulty_levels", {}),
                 } for sub in topic["subtopics"]],
             })
@@ -66,49 +71,8 @@ class SkillsService:
 
     @staticmethod
     def _oge_task_number(subtopic_id: str) -> int | None:
-        # Part 1 is mapped by the actual skill tested in the OGE item, not by
-        # a broad textbook section. One topic may therefore feed several items.
-        if subtopic_id in {"1.1.3", "1.1.4", "1.1.5"}:
-            return 7
-        if subtopic_id.startswith(("1.5.", "1.6.", "2.")):
-            return 8
-        if subtopic_id.startswith("1."):
-            return 6
-        if subtopic_id.startswith("3."):
-            return 9
-        if subtopic_id.startswith("4."):
-            return 13
-        if subtopic_id.startswith("5."):
-            return 11
-        if subtopic_id.startswith("6."):
-            return 12
-        if subtopic_id.startswith("7."):
-            return 21
-        if subtopic_id.startswith("9.3."):
-            return 10
-        if subtopic_id.startswith("9."):
-            return 14
-        if subtopic_id.startswith("10.4."):
-            return 16
-        if subtopic_id.startswith("10.3."):
-            return 17
-        if subtopic_id.startswith("10.5."):
-            return 18
-        if subtopic_id.startswith("10."):
-            return 15
-        if subtopic_id.startswith("11."):
-            return 20
-        if subtopic_id.startswith("12."):
-            return 21
-        if subtopic_id.startswith("13."):
-            return 22
-        if subtopic_id.startswith("14.1"):
-            return 23
-        if subtopic_id.startswith("14.2"):
-            return 24
-        if subtopic_id.startswith("14.3"):
-            return 25
-        return None
+        numbers = oge_task_numbers(subtopic_id)
+        return numbers[0] if numbers else None
 
     @staticmethod
     def _workspace_type(
@@ -134,7 +98,6 @@ class SkillsService:
         examples = sub.get("examples", [])
         groups = (
             [x for x in examples if x.get("skill_id") == skill_id and x.get("difficulty") == difficulty],
-            [x for x in examples if x.get("difficulty") == difficulty],
             [x for x in examples if x.get("skill_id") == skill_id],
         )
         selected: list[dict[str, Any]] = []
@@ -148,6 +111,18 @@ class SkillsService:
                 if len(selected) == 4:
                     return selected
         return selected
+
+    @classmethod
+    def _available_difficulties(cls, sub: dict[str, Any], skill_id: str) -> list[int]:
+        return sorted({
+            int(task["difficulty"])
+            for task in [*sub.get("examples", []), *sub.get("assessment_pool", [])]
+            if task.get("skill_id") == skill_id
+            and task.get("difficulty") in (1, 2, 3)
+            and str(task.get("status") or sub.get("content_status") or "") in {"authored", "legacy_latexified"}
+            and cls._valid_generated_task(cls._normalize_generated_result(task))
+            and not cls._task_quality_issue(cls._normalize_generated_result(task))
+        })
 
     @classmethod
     def _select_bank_task(
@@ -164,7 +139,7 @@ class SkillsService:
         for raw in raw_tasks:
             task = cls._normalize_generated_result(raw)
             status = str(task.get("status") or sub.get("content_status") or "")
-            if status == "placeholder" or task.get("skill_id") != skill_id:
+            if status not in {"authored", "legacy_latexified"} or task.get("skill_id") != skill_id:
                 continue
             if not cls._valid_generated_task(task) or cls._task_quality_issue(task):
                 continue
@@ -180,6 +155,8 @@ class SkillsService:
         fresh = [task for task in candidates if str(task.get("statement", "")).strip() not in previous_statements]
         candidates = fresh or candidates
         selected = dict(candidates[generation_index % len(candidates)])
+        selected["requested_difficulty"] = difficulty
+        selected["available_difficulties"] = cls._available_difficulties(sub, skill_id)
         selected["source"] = "bank"
         selected["bank_task_id"] = selected.get("id")
         return selected
@@ -775,8 +752,11 @@ class SkillsService:
             raise ValueError("Модель вернула неполный теоретический блок.")
         return {"title": title, "meaning": meaning, "definitions": definitions, "rules": rules, "algorithm": algorithm, "common_mistakes": common_mistakes, "example": example}
 
-    def generate(self, subtopic_id: str, skill_id: str, difficulty: int, previous_statements: list[str] | None = None, generation_index: int = 0, lesson_phase: str = "practice", secondary_topic: str | None = None) -> dict[str, Any]:
+    def generate(self, subtopic_id: str, skill_id: str, difficulty: int, previous_statements: list[str] | None = None, generation_index: int = 0, lesson_phase: str = "practice", secondary_topic: str | None = None, oge_task_number: int | None = None) -> dict[str, Any]:
         topic, sub, skill = self._find(subtopic_id, skill_id)
+        numbers = oge_task_numbers(subtopic_id)
+        if oge_task_number is not None and oge_task_number not in numbers:
+            raise ValueError("Выбранная подтема не связана с этим номером ОГЭ.")
         previous_statements = [str(item).strip() for item in (previous_statements or []) if str(item).strip()][-6:]
         bank_result = self._select_bank_task(sub, skill_id, difficulty, previous_statements, generation_index)
         if bank_result is not None:
@@ -923,7 +903,7 @@ class SkillsService:
         if subtopic_id.startswith("20."):
             result["requires_graph"] = False
             result["graph_spec"] = None
-        result.update({"id": os.urandom(8).hex(), "skill": skill["title"], "difficulty": int(result.get("difficulty", difficulty)), "subtopic_id": subtopic_id, "skill_id": skill_id, "oge_task_number": self._oge_task_number(subtopic_id), "workspace_type": self._workspace_type(subtopic_id, result.get("graph_spec"), result["statement"])})
+        result.update({"id": os.urandom(8).hex(), "skill": skill["title"], "difficulty": int(result.get("difficulty", difficulty)), "subtopic_id": subtopic_id, "skill_id": skill_id, "oge_task_number": oge_task_number if oge_task_number is not None else self._oge_task_number(subtopic_id), "oge_task_numbers": numbers, "workspace_type": self._workspace_type(subtopic_id, result.get("graph_spec"), result["statement"])})
         self._generated[result["id"]] = result
         return {k: v for k, v in result.items() if k not in {"answer", "solution"}}
 

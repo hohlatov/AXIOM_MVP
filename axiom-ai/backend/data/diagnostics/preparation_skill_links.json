@@ -1,0 +1,427 @@
+{
+  "version": "preparation-links-v2",
+  "policy": "Кандидаты для уточняющей диагностики и построения урока. Не все способы решения требуют каждый навык; связь не подтверждает пробел ученика.",
+  "links": [
+    {
+      "skill_id": "1.5.3.s1",
+      "prerequisite_id": "fraction_division",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Отрицательная степень связана с обратным числом; полезно отдельно проверить деление дробей."
+    },
+    {
+      "skill_id": "1.5.3.s3",
+      "prerequisite_id": "1.3.5.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Для отрицательной степени десятичной дроби может понадобиться перевод в обыкновенную дробь."
+    },
+    {
+      "skill_id": "1.6.1.s1",
+      "prerequisite_id": "1.5.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Вычисление корня из полного квадрата опирается на связь корня с возведением в квадрат."
+    },
+    {
+      "skill_id": "1.6.2.s2",
+      "prerequisite_id": "fraction_division",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "При работе с корнем дроби полезно проверить действия с дробями."
+    },
+    {
+      "skill_id": "1.6.3.s4",
+      "prerequisite_id": "order_of_operations",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "В смешанных выражениях нужно соблюдать порядок действий."
+    },
+    {
+      "skill_id": "1.6.3.s4",
+      "prerequisite_id": "2.2.4.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Квадрат суммы с корнем в смешанных заданиях требует формулы квадрата суммы."
+    },
+    {
+      "skill_id": "1.6.3.s4",
+      "prerequisite_id": "2.2.4.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Квадрат разности с корнем в смешанных заданиях требует формулы квадрата разности."
+    },
+    {
+      "skill_id": "3.1.1.s2",
+      "prerequisite_id": "2.2.2.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Уравнения со скобками требуют правильного раскрытия скобок."
+    },
+    {
+      "skill_id": "3.1.1.s3",
+      "prerequisite_id": "2.2.2.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "После переноса слагаемых нужно собирать подобные слагаемые."
+    },
+    {
+      "skill_id": "3.1.2.s2",
+      "prerequisite_id": "common_denominator",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Для освобождения уравнения от дробей нужно подобрать общий знаменатель."
+    },
+    {
+      "skill_id": "3.1.2.s2",
+      "prerequisite_id": "fraction_multiplication",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Умножение обеих частей на общий знаменатель использует умножение и сокращение дробей."
+    },
+    {
+      "skill_id": "3.1.2.s4",
+      "prerequisite_id": "2.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Для проверки корня подставляют число вместо переменной."
+    },
+    {
+      "skill_id": "3.2.1.s2",
+      "prerequisite_id": "1.6.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Для уравнения x² = a нужно находить квадратный корень и учитывать возможные знаки."
+    },
+    {
+      "skill_id": "3.2.1.s3",
+      "prerequisite_id": "2.2.5.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Неполное уравнение с x² и x решается через вынесение общего множителя."
+    },
+    {
+      "skill_id": "3.2.1.zero_product",
+      "prerequisite_id": "3.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "После приравнивания множителей к нулю нужно решить полученные линейные уравнения."
+    },
+    {
+      "skill_id": "3.2.2.s1",
+      "prerequisite_id": "1.5.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "В дискриминанте нужно вычислить квадрат числа, сохранив знак коэффициента."
+    },
+    {
+      "skill_id": "3.2.2.s2",
+      "prerequisite_id": "1.6.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Формула корней содержит извлечение квадратного корня из дискриминанта."
+    },
+    {
+      "skill_id": "3.2.2.s2",
+      "prerequisite_id": "fraction_division",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "При вычислении корней по формуле нужно делить выражения и работать с дробными ответами."
+    },
+    {
+      "skill_id": "3.2.2.s4",
+      "prerequisite_id": "2.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_6_8_9",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "rationale": "Найденные корни проверяются подстановкой в исходное уравнение."
+    },
+    {
+      "skill_id": "3.2.1.s4",
+      "prerequisite_id": "3.2.1.s3",
+      "relation": "helpful_before",
+      "scope": "preparation_9_method_specific",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "После переноса и сбора подобных есть x² и x, но нет свободного числа.",
+      "rationale": "Некоторые карточки навыка «учитывать два корня» требуют вынесения x. Способ выбирается по самому уравнению, а не по названию навыка."
+    },
+    {
+      "skill_id": "1.3.5.s4",
+      "prerequisite_id": "fraction_comparison",
+      "relation": "helpful_before",
+      "scope": "preparation_7",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При сравнении чисел, приведённых к обыкновенным дробям.",
+      "rationale": "При сравнении чисел, приведённых к обыкновенным дробям. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "1.6.1.s2",
+      "prerequisite_id": "1.5.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_7",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При оценке корня через соседние полные квадраты.",
+      "rationale": "При оценке корня через соседние полные квадраты. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "9.3.1.s3",
+      "prerequisite_id": "fraction_meaning",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При записи отношения благоприятных исходов ко всем равновозможным.",
+      "rationale": "При записи отношения благоприятных исходов ко всем равновозможным. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "9.3.1.s3",
+      "prerequisite_id": "fraction_reduction",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если полученную вероятность нужно сократить.",
+      "rationale": "Если полученную вероятность нужно сократить. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "9.3.1.s4",
+      "prerequisite_id": "1.3.3.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если вероятность дана десятичной дробью: вычислить 1 − p.",
+      "rationale": "Если вероятность дана десятичной дробью: вычислить 1 − p. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "9.3.1.s4",
+      "prerequisite_id": "fraction_remainder",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если вероятность дана обыкновенной дробью: найти дополнение до единицы.",
+      "rationale": "Если вероятность дана обыкновенной дробью: найти дополнение до единицы. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "9.3.1.s6",
+      "prerequisite_id": "fraction_multiplication",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если вероятности независимых событий записаны обыкновенными дробями.",
+      "rationale": "Если вероятности независимых событий записаны обыкновенными дробями. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "9.3.1.s6",
+      "prerequisite_id": "1.3.4.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если вероятности независимых событий записаны десятичными дробями.",
+      "rationale": "Если вероятности независимых событий записаны десятичными дробями. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "9.3.1.s7",
+      "prerequisite_id": "different_denominators",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если складываются вероятности в виде дробей с разными знаменателями.",
+      "rationale": "Если складываются вероятности в виде дробей с разными знаменателями. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "9.3.1.s7",
+      "prerequisite_id": "1.3.3.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если складываются вероятности в десятичной записи.",
+      "rationale": "Если складываются вероятности в десятичной записи. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "9.3.2.s1",
+      "prerequisite_id": "fraction_meaning",
+      "relation": "helpful_before",
+      "scope": "preparation_10",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При записи частоты как отношения числа успехов к числу наблюдений.",
+      "rationale": "При записи частоты как отношения числа успехов к числу наблюдений. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "5.4.2.s1",
+      "prerequisite_id": "coordinate_from_position",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если затруднение связано с масштабом и чтением координаты на оси.",
+      "rationale": "Если затруднение связано с масштабом и чтением координаты на оси. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "5.1.1.s1",
+      "prerequisite_id": "2.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При подстановке аргумента в формулу функции.",
+      "rationale": "При подстановке аргумента в формулу функции. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "5.1.1.s1",
+      "prerequisite_id": "2.1.1.s3",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если аргумент или коэффициент отрицательный.",
+      "rationale": "Если аргумент или коэффициент отрицательный. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "calc_product",
+      "prerequisite_id": "2.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При сопоставлении величин и переменных формулы.",
+      "rationale": "При сопоставлении величин и переменных формулы. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "calc_brackets",
+      "prerequisite_id": "order_of_operations",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если ошибка связана с последовательностью вычислений.",
+      "rationale": "Если ошибка связана с последовательностью вычислений. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "calc_powers",
+      "prerequisite_id": "1.5.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если формула содержит квадрат величины.",
+      "rationale": "Если формула содержит квадрат величины. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "calc_powers",
+      "prerequisite_id": "1.6.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если в формуле требуется вычислить квадратный корень.",
+      "rationale": "Если в формуле требуется вычислить квадратный корень. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "calc_units",
+      "prerequisite_id": "1.4.1.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если данные заданы в разных единицах измерения.",
+      "rationale": "Если данные заданы в разных единицах измерения. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "calc_unknown_product",
+      "prerequisite_id": "3.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При нахождении неизвестного множителя после подстановки известных величин.",
+      "rationale": "При нахождении неизвестного множителя после подстановки известных величин. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "calc_unknown_linear",
+      "prerequisite_id": "3.1.1.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если после подстановки получается линейное уравнение со скобками.",
+      "rationale": "Если после подстановки получается линейное уравнение со скобками. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "calc_unknown_square",
+      "prerequisite_id": "3.2.1.s2",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если после преобразований получается x² = a; учитывать физический смысл величины.",
+      "rationale": "Если после преобразований получается x² = a; учитывать физический смысл величины. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "calc_percent",
+      "prerequisite_id": "1.4.4.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При прямом вычислении процента от известной величины.",
+      "rationale": "При прямом вычислении процента от известной величины. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    },
+    {
+      "skill_id": "calc_percent",
+      "prerequisite_id": "1.4.5.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_12",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если требуется восстановить исходную величину по процентной части.",
+      "rationale": "Если требуется восстановить исходную величину по процентной части. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно."
+    }
+  ]
+}

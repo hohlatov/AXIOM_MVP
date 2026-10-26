@@ -405,3 +405,37 @@ def _gigachat_post(http, body: dict[str, Any]):
         if response.status_code != 401:   # 401 — токен отозван раньше срока: один раз берём новый
             break
     return response
+
+
+# --- Совместимость с модулями практики и диагностики Валентины (октябрь 2026) ----------------------------------------
+# Её код создаёт клиент OpenAI и вызывает client.chat.completions.create(...). С нашего сервера OpenAI недоступен,
+# поэтому вместо клиента подставляется этот объект с тем же интерфейсом: запрос уходит в complete() — то есть в
+# провайдера из AXIOM_LLM_PROVIDER (на проде GigaChat). Аргументы конструктора (api_key, base_url, timeout) не нужны.
+
+class _Completions:
+    def create(self, *, messages: list[dict[str, Any]], model: str | None = None, temperature: float | None = None,
+               max_tokens: int | None = None, response_format: dict[str, Any] | None = None, **_ignored: Any):
+        system = "\n\n".join(str(m.get("content") or "") for m in messages if m.get("role") == "system") or None
+        user = "\n\n".join(str(m.get("content") or "") for m in messages if m.get("role") != "system")
+        kind = (response_format or {}).get("type")
+        schema = ((response_format or {}).get("json_schema") or {}).get("schema") if kind == "json_schema" else None
+        text = complete(user=user, system=system, default_model=model or "gpt-4o-mini", temperature=temperature,
+                        max_tokens=max_tokens, json_mode=kind in ("json_object", "json_schema"), json_schema=schema,
+                        api="chat")
+        message = type("Message", (), {"content": text})()
+        return type("Completion", (), {"choices": [type("Choice", (), {"message": message})()]})()
+
+
+class _Chat:
+    completions = _Completions()
+
+
+class ChatClient:
+    chat = _Chat()
+
+
+def chat_client(*_args: Any, **_kwargs: Any) -> ChatClient:
+    """Замена OpenAI(...) в её модулях: `from .llm import chat_client as OpenAI`."""
+    if not has_key():
+        raise LLMError("Не задан ключ LLM (AXIOM_LLM_API_KEY, OPENAI_API_KEY или GIGACHAT_AUTH_KEY).")
+    return ChatClient()

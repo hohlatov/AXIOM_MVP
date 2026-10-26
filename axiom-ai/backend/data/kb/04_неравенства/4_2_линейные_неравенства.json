@@ -28,8 +28,8 @@
     }
   },
   "subtopic_count": 2,
-  "example_count": 10,
-  "assessment_task_count": 10,
+  "example_count": 14,
+  "assessment_task_count": 14,
   "subtopics": [
     {
       "subtopic_id": "4.2.1",
@@ -52,6 +52,14 @@
         {
           "skill_id": "4.2.1.s4",
           "title": "изображать решение на прямой"
+        },
+        {
+          "skill_id": "4.2.1.brackets",
+          "title": "Неравенства со скобками"
+        },
+        {
+          "skill_id": "4.2.1.both_sides",
+          "title": "Переменная в обеих частях"
         }
       ],
       "difficulty_levels": {
@@ -187,6 +195,32 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "interval"
+        },
+        {
+          "skill_id": "4.2.1.brackets",
+          "skill": "Неравенства со скобками",
+          "statement": "Реши неравенство $2(x+1)<-8$.",
+          "answer": "(-∞; -5)",
+          "solution": "Раскрой скобки: множитель относится к каждому слагаемому. Можно сначала разделить обе части на общий ненулевой множитель.; Собери слагаемые с x и числа отдельно. При делении на отрицательное число поменяй знак.; Запиши ответ промежутком, учитывая строгий или нестрогий знак. Ответ: (-∞; -5).",
+          "difficulty": 1,
+          "answer_type": "interval",
+          "requires_graph": false,
+          "id": "E-4.2.1.brackets-01",
+          "status": "authored",
+          "notation": "latex"
+        },
+        {
+          "skill_id": "4.2.1.both_sides",
+          "skill": "Переменная в обеих частях",
+          "statement": "Реши неравенство $2x+1<0x+(-9)$.",
+          "answer": "(-∞; -5)",
+          "solution": "Перенеси слагаемые с x в одну часть, числа — в другую. При переносе слагаемое меняет знак.; Приведи подобные. Раздели на коэффициент при x: если он отрицательный, поменяй знак неравенства.; Запиши ответ промежутком. Ответ: (-∞; -5).",
+          "difficulty": 1,
+          "answer_type": "interval",
+          "requires_graph": false,
+          "id": "E-4.2.1.both_sides-01",
+          "status": "authored",
+          "notation": "latex"
         }
       ],
       "assessment_pool": [
@@ -324,6 +358,40 @@
             ]
           },
           "answer_type": "interval"
+        },
+        {
+          "skill_id": "4.2.1.brackets",
+          "skill": "Неравенства со скобками",
+          "statement": "Реши неравенство $3(x+2)>-6$.",
+          "answer": "(-4; +∞)",
+          "solution": "Раскрой скобки: множитель относится к каждому слагаемому. Можно сначала разделить обе части на общий ненулевой множитель.; Собери слагаемые с x и числа отдельно. При делении на отрицательное число поменяй знак.; Запиши ответ промежутком, учитывая строгий или нестрогий знак. Ответ: (-4; +∞).",
+          "difficulty": 1,
+          "answer_type": "interval",
+          "requires_graph": false,
+          "id": "A-4.2.1.brackets-01",
+          "status": "authored",
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "4.2.1.brackets",
+            "distractors": []
+          }
+        },
+        {
+          "skill_id": "4.2.1.both_sides",
+          "skill": "Переменная в обеих частях",
+          "statement": "Реши неравенство $3x+2>5x+(10)$.",
+          "answer": "(-∞; -4)",
+          "solution": "Перенеси слагаемые с x в одну часть, числа — в другую. При переносе слагаемое меняет знак.; Приведи подобные. Раздели на коэффициент при x: если он отрицательный, поменяй знак неравенства.; Запиши ответ промежутком. Ответ: (-∞; -4).",
+          "difficulty": 1,
+          "answer_type": "interval",
+          "requires_graph": false,
+          "id": "A-4.2.1.both_sides-01",
+          "status": "authored",
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "4.2.1.both_sides",
+            "distractors": []
+          }
         }
       ],
       "common_errors_generic": false,
@@ -355,6 +423,14 @@
         {
           "skill_id": "4.2.2.s4",
           "title": "находить целые решения"
+        },
+        {
+          "skill_id": "4.2.2.mixed",
+          "title": "Линейное и квадратное"
+        },
+        {
+          "skill_id": "4.2.2.axis",
+          "title": "Система и координатная прямая"
         }
       ],
       "difficulty_levels": {
@@ -515,6 +591,93 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "skill_id": "4.2.2.mixed",
+          "skill": "Линейное и квадратное",
+          "statement": "Реши систему $\\begin{cases}x^2-1<0,\\\\x\\le0.\\end{cases}$",
+          "answer": "(-1; 0]",
+          "solution": "Реши квадратное неравенство: найди корни, знаки промежутков и включение границ.; Реши линейное неравенство.; Оставь только общую часть двух множеств, даже если квадратное неравенство дало два луча. Ответ: (-1; 0].",
+          "difficulty": 1,
+          "answer_type": "interval",
+          "requires_graph": false,
+          "id": "E-4.2.2.mixed-01",
+          "status": "authored",
+          "notation": "latex"
+        },
+        {
+          "skill_id": "4.2.2.axis",
+          "skill": "Система и координатная прямая",
+          "statement": "На рисунке показана общая часть решений двух неравенств. Запиши множество решений системы.",
+          "answer": "[-6; -3]",
+          "solution": "Найди участок, который выделен как общая часть решений.; Прочитай границы и вид каждой точки.; Запиши промежуток: круглая скобка для пустой точки, квадратная для закрашенной. Ответ: [-6; -3].",
+          "difficulty": 1,
+          "answer_type": "interval",
+          "requires_graph": false,
+          "id": "E-4.2.2.axis-01",
+          "status": "authored",
+          "notation": "latex",
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -8.0,
+              -1.0
+            ],
+            "tick_step": 1.0,
+            "ticks": [
+              {
+                "x": -8.0,
+                "label": "-8"
+              },
+              {
+                "x": -7.0,
+                "label": "-7"
+              },
+              {
+                "x": -6.0,
+                "label": "-6"
+              },
+              {
+                "x": -5.0,
+                "label": "-5"
+              },
+              {
+                "x": -4.0,
+                "label": "-4"
+              },
+              {
+                "x": -3.0,
+                "label": "-3"
+              },
+              {
+                "x": -2.0,
+                "label": "-2"
+              },
+              {
+                "x": -1.0,
+                "label": "-1"
+              }
+            ],
+            "points": [
+              {
+                "x": -6.0,
+                "label": "-6",
+                "filled": true
+              },
+              {
+                "x": -3.0,
+                "label": "-3",
+                "filled": true
+              }
+            ],
+            "shading": [
+              {
+                "from": -6.0,
+                "to": -3.0
+              }
+            ],
+            "description": "Решение неравенства. Закрашенная точка включает границу, пустая не включает. Выделение до края оси продолжается бесконечно."
+          }
         }
       ],
       "assessment_pool": [
@@ -632,6 +795,101 @@
             ]
           },
           "answer_type": "number"
+        },
+        {
+          "skill_id": "4.2.2.mixed",
+          "skill": "Линейное и квадратное",
+          "statement": "Реши систему $\\begin{cases}-x^2-x+2>0,\\\\x\\ge1.\\end{cases}$",
+          "answer": "∅",
+          "solution": "Реши квадратное неравенство: найди корни, знаки промежутков и включение границ.; Реши линейное неравенство.; Оставь только общую часть двух множеств, даже если квадратное неравенство дало два луча. Ответ: ∅.",
+          "difficulty": 1,
+          "answer_type": "interval",
+          "requires_graph": false,
+          "id": "A-4.2.2.mixed-01",
+          "status": "authored",
+          "notation": "latex",
+          "diagnostic": {
+            "isolates": "4.2.2.mixed",
+            "distractors": []
+          }
+        },
+        {
+          "skill_id": "4.2.2.axis",
+          "skill": "Система и координатная прямая",
+          "statement": "На рисунке показана общая часть решений двух неравенств. Запиши множество решений системы.",
+          "answer": "(-5; -2)",
+          "solution": "Найди участок, который выделен как общая часть решений.; Прочитай границы и вид каждой точки.; Запиши промежуток: круглая скобка для пустой точки, квадратная для закрашенной. Ответ: (-5; -2).",
+          "difficulty": 1,
+          "answer_type": "interval",
+          "requires_graph": false,
+          "id": "A-4.2.2.axis-01",
+          "status": "authored",
+          "notation": "latex",
+          "graph_spec": {
+            "type": "number_line",
+            "x_range": [
+              -7.0,
+              0.0
+            ],
+            "tick_step": 1.0,
+            "ticks": [
+              {
+                "x": -7.0,
+                "label": "-7"
+              },
+              {
+                "x": -6.0,
+                "label": "-6"
+              },
+              {
+                "x": -5.0,
+                "label": "-5"
+              },
+              {
+                "x": -4.0,
+                "label": "-4"
+              },
+              {
+                "x": -3.0,
+                "label": "-3"
+              },
+              {
+                "x": -2.0,
+                "label": "-2"
+              },
+              {
+                "x": -1.0,
+                "label": "-1"
+              },
+              {
+                "x": 0.0,
+                "label": "0"
+              }
+            ],
+            "points": [
+              {
+                "x": -5.0,
+                "label": "-5",
+                "filled": false
+              },
+              {
+                "x": -2.0,
+                "label": "-2",
+                "filled": false
+              }
+            ],
+            "shading": [
+              {
+                "from": -5.0,
+                "to": -2.0
+              }
+            ],
+            "description": "Решение неравенства. Закрашенная точка включает границу, пустая не включает. Выделение до края оси продолжается бесконечно."
+          },
+          "diagnostic": {
+            "isolates": "4.2.2.axis",
+            "distractors": []
+          }
         }
       ],
       "common_errors_generic": false,

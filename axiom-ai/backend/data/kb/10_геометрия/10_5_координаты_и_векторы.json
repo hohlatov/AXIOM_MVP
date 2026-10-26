@@ -27,8 +27,8 @@
     }
   },
   "subtopic_count": 2,
-  "example_count": 10,
-  "assessment_task_count": 10,
+  "example_count": 15,
+  "assessment_task_count": 15,
   "subtopics": [
     {
       "subtopic_id": "10.5.1",
@@ -51,6 +51,26 @@
         {
           "skill_id": "10.5.1.s4",
           "title": "решать геометрические задачи координатным методом"
+        },
+        {
+          "skill_id": "10.5.1.grid_area",
+          "title": "Находить площади фигур на квадратной решётке"
+        },
+        {
+          "skill_id": "10.5.1.point_line_distance",
+          "title": "Находить расстояние от точки до прямой на координатной плоскости"
+        },
+        {
+          "skill_id": "10.5.1.midline",
+          "title": "Средняя линия по координатам"
+        },
+        {
+          "skill_id": "10.5.1.median",
+          "title": "Медиана по координатам"
+        },
+        {
+          "skill_id": "10.5.1.triangle_area",
+          "title": "Площадь по координатам"
         }
       ],
       "difficulty_levels": {
@@ -66,7 +86,7 @@
         "avoid_recent_student_tasks": true,
         "target_student_weak_skills": true,
         "constraints": [
-          "Каждое задание проверяет ровно один навык подтемы: находить расстояние между точками; находить середину отрезка; работать с координатами фигур; решать геометрические задачи координатным методом.",
+          "Каждое задание проверяет ровно один основной навык подтемы: находить расстояние между точками; находить середину отрезка; работать с координатами фигур; решать геометрические задачи координатным методом; Находить площади фигур на квадратной решётке; Находить расстояние от точки до прямой на координатной плоскости.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: no_sqrt, midpoint, sign, shape.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
           "Координаты точек — целые; расстояния — из пифагоровых троек.",
@@ -165,6 +185,336 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "expression"
+        },
+        {
+          "id": "E-10.5.1-grid_area",
+          "difficulty": 1,
+          "skill_id": "10.5.1.grid_area",
+          "skill": "Находить площади фигур на квадратной решётке",
+          "statement": "На квадратной решётке с клеткой $1\\times1$ изображён прямоугольник шириной 7 клеток и высотой 3 клетки. Найдите его площадь.",
+          "answer": "21",
+          "solution": "$S=7\\cdot3=21$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте, какие элементы входят в применяемую формулу."
+        },
+        {
+          "id": "E-10.5.1-point_line_distance",
+          "difficulty": 1,
+          "skill_id": "10.5.1.point_line_distance",
+          "skill": "Находить расстояние от точки до прямой на координатной плоскости",
+          "statement": "Найдите расстояние от точки $A(3;8)$ до прямой $y=2$.",
+          "answer": "6",
+          "solution": "Расстояние измеряется по перпендикуляру: $|8-2|=6$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте, какие элементы входят в применяемую формулу."
+        },
+        {
+          "skill_id": "10.5.1.midline",
+          "skill": "Средняя линия по координатам",
+          "statement": "Даны $A(-3;-2)$, $B(1;-2)$, $C(-4;1)$. K и L — середины AC и BC. Найди KL.",
+          "answer": "2",
+          "solution": "KL — средняя линия, параллельная AB.; Найди длину AB по координатам.; Раздели эту длину на два. Координаты K и L вычислять необязательно. Ответ: 2.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "E-10.5.1.midline-01",
+          "status": "authored",
+          "notation": "latex",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -6,
+              3
+            ],
+            "y_range": [
+              -4,
+              3
+            ],
+            "grid": true,
+            "square": true,
+            "description": "Вершины треугольника на координатной плоскости. Одна клетка — единица.",
+            "elements": [
+              {
+                "kind": "point",
+                "x": -3.0,
+                "y": -2.0,
+                "label": "A"
+              },
+              {
+                "kind": "point",
+                "x": 1.0,
+                "y": -2.0,
+                "label": "B"
+              },
+              {
+                "kind": "point",
+                "x": -4.0,
+                "y": 1.0,
+                "label": "C"
+              },
+              {
+                "kind": "point",
+                "x": -3.5,
+                "y": -0.5,
+                "label": "K"
+              },
+              {
+                "kind": "point",
+                "x": -1.5,
+                "y": -0.5,
+                "label": "L"
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    -2
+                  ],
+                  [
+                    1,
+                    -2
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    1,
+                    -2
+                  ],
+                  [
+                    -4,
+                    1
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -4,
+                    1
+                  ],
+                  [
+                    -3,
+                    -2
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3.5,
+                    -0.5
+                  ],
+                  [
+                    -1.5,
+                    -0.5
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "skill_id": "10.5.1.median",
+          "skill": "Медиана по координатам",
+          "statement": "Даны $A(-3;-2)$, $B(1;-2)$, $C(-1;3)$. AM — медиана. Найди её длину.",
+          "answer": "sqrt(61)/2",
+          "solution": "Медиана идёт из A к середине BC. Найди M: усредни координаты B и C по каждой оси.; Найди разности координат M и A.; Длину AM вычисли по формуле расстояния между точками. Ответ: sqrt(61)/2.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "E-10.5.1.median-01",
+          "status": "authored",
+          "notation": "latex",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              3
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "square": true,
+            "description": "Вершины треугольника на координатной плоскости. Одна клетка — единица.",
+            "elements": [
+              {
+                "kind": "point",
+                "x": -3.0,
+                "y": -2.0,
+                "label": "A"
+              },
+              {
+                "kind": "point",
+                "x": 1.0,
+                "y": -2.0,
+                "label": "B"
+              },
+              {
+                "kind": "point",
+                "x": -1.0,
+                "y": 3.0,
+                "label": "C"
+              },
+              {
+                "kind": "point",
+                "x": 0.0,
+                "y": 0.5,
+                "label": "M"
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    -2
+                  ],
+                  [
+                    1,
+                    -2
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    1,
+                    -2
+                  ],
+                  [
+                    -1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -1,
+                    3
+                  ],
+                  [
+                    -3,
+                    -2
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    -2
+                  ],
+                  [
+                    0.0,
+                    0.5
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "skill_id": "10.5.1.triangle_area",
+          "skill": "Площадь по координатам",
+          "statement": "Вершины треугольника: A(-2; -3), B(3; -3), C(-1; 0). Найди его площадь.",
+          "answer": "15/2",
+          "solution": "Если основание горизонтально или вертикально, найди его длину и перпендикулярную высоту по координатам.; В общем случае возьми половину модуля разности произведений разностей координат.; Модуль нужен, чтобы площадь не зависела от порядка обхода вершин. Ответ: 15/2.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "E-10.5.1.triangle_area-01",
+          "status": "authored",
+          "notation": "latex",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -4,
+              5
+            ],
+            "y_range": [
+              -5,
+              4
+            ],
+            "grid": true,
+            "square": true,
+            "description": "Вершины треугольника на координатной плоскости. Одна клетка — единица.",
+            "elements": [
+              {
+                "kind": "point",
+                "x": -2.0,
+                "y": -3.0,
+                "label": "A"
+              },
+              {
+                "kind": "point",
+                "x": 3.0,
+                "y": -3.0,
+                "label": "B"
+              },
+              {
+                "kind": "point",
+                "x": -1.0,
+                "y": 0.0,
+                "label": "C"
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -2,
+                    -3
+                  ],
+                  [
+                    3,
+                    -3
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    3,
+                    -3
+                  ],
+                  [
+                    -1,
+                    0
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    -2,
+                    -3
+                  ]
+                ]
+              }
+            ]
+          }
         }
       ],
       "assessment_pool": [
@@ -292,6 +642,354 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-10.5.1-grid_area",
+          "difficulty": 1,
+          "skill_id": "10.5.1.grid_area",
+          "skill": "Находить площади фигур на квадратной решётке",
+          "statement": "На квадратной решётке с клеткой $1\\times1$ изображён треугольник с основанием 8 клеток и высотой 5 клеток. Найдите его площадь.",
+          "answer": "20",
+          "solution": "$S=8\\cdot5/2=20$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.5.1.grid_area",
+            "distractors": []
+          }
+        },
+        {
+          "id": "A-10.5.1-point_line_distance",
+          "difficulty": 1,
+          "skill_id": "10.5.1.point_line_distance",
+          "skill": "Находить расстояние от точки до прямой на координатной плоскости",
+          "statement": "Найдите расстояние от точки $B(-4;6)$ до прямой $x=3$.",
+          "answer": "7",
+          "solution": "Расстояние измеряется по горизонтальному перпендикуляру: $|-4-3|=7$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.5.1.point_line_distance",
+            "distractors": []
+          }
+        },
+        {
+          "skill_id": "10.5.1.midline",
+          "skill": "Средняя линия по координатам",
+          "statement": "Даны $A(-2;-2)$, $B(3;-2)$, $C(-3;1)$. K и L — середины AC и BC. Найди KL.",
+          "answer": "5/2",
+          "solution": "KL — средняя линия, параллельная AB.; Найди длину AB по координатам.; Раздели эту длину на два. Координаты K и L вычислять необязательно. Ответ: 5/2.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "A-10.5.1.midline-01",
+          "status": "authored",
+          "notation": "latex",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -5,
+              5
+            ],
+            "y_range": [
+              -4,
+              3
+            ],
+            "grid": true,
+            "square": true,
+            "description": "Вершины треугольника на координатной плоскости. Одна клетка — единица.",
+            "elements": [
+              {
+                "kind": "point",
+                "x": -2.0,
+                "y": -2.0,
+                "label": "A"
+              },
+              {
+                "kind": "point",
+                "x": 3.0,
+                "y": -2.0,
+                "label": "B"
+              },
+              {
+                "kind": "point",
+                "x": -3.0,
+                "y": 1.0,
+                "label": "C"
+              },
+              {
+                "kind": "point",
+                "x": -2.5,
+                "y": -0.5,
+                "label": "K"
+              },
+              {
+                "kind": "point",
+                "x": 0.0,
+                "y": -0.5,
+                "label": "L"
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -2,
+                    -2
+                  ],
+                  [
+                    3,
+                    -2
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    3,
+                    -2
+                  ],
+                  [
+                    -3,
+                    1
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -2,
+                    -2
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -2.5,
+                    -0.5
+                  ],
+                  [
+                    0.0,
+                    -0.5
+                  ]
+                ]
+              }
+            ]
+          },
+          "diagnostic": {
+            "isolates": "10.5.1.midline",
+            "distractors": []
+          }
+        },
+        {
+          "skill_id": "10.5.1.median",
+          "skill": "Медиана по координатам",
+          "statement": "Даны $A(-2;-2)$, $B(3;-2)$, $C(0;3)$. AM — медиана. Найди её длину.",
+          "answer": "sqrt(74)/2",
+          "solution": "Медиана идёт из A к середине BC. Найди M: усредни координаты B и C по каждой оси.; Найди разности координат M и A.; Длину AM вычисли по формуле расстояния между точками. Ответ: sqrt(74)/2.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "A-10.5.1.median-01",
+          "status": "authored",
+          "notation": "latex",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -4,
+              5
+            ],
+            "y_range": [
+              -4,
+              5
+            ],
+            "grid": true,
+            "square": true,
+            "description": "Вершины треугольника на координатной плоскости. Одна клетка — единица.",
+            "elements": [
+              {
+                "kind": "point",
+                "x": -2.0,
+                "y": -2.0,
+                "label": "A"
+              },
+              {
+                "kind": "point",
+                "x": 3.0,
+                "y": -2.0,
+                "label": "B"
+              },
+              {
+                "kind": "point",
+                "x": 0.0,
+                "y": 3.0,
+                "label": "C"
+              },
+              {
+                "kind": "point",
+                "x": 1.5,
+                "y": 0.5,
+                "label": "M"
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -2,
+                    -2
+                  ],
+                  [
+                    3,
+                    -2
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    3,
+                    -2
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    -2,
+                    -2
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -2,
+                    -2
+                  ],
+                  [
+                    1.5,
+                    0.5
+                  ]
+                ]
+              }
+            ]
+          },
+          "diagnostic": {
+            "isolates": "10.5.1.median",
+            "distractors": []
+          }
+        },
+        {
+          "skill_id": "10.5.1.triangle_area",
+          "skill": "Площадь по координатам",
+          "statement": "Вершины треугольника: A(-1; -3), B(4; -3), C(0; 1). Найди его площадь.",
+          "answer": "10",
+          "solution": "Если основание горизонтально или вертикально, найди его длину и перпендикулярную высоту по координатам.; В общем случае возьми половину модуля разности произведений разностей координат.; Модуль нужен, чтобы площадь не зависела от порядка обхода вершин. Ответ: 10.",
+          "difficulty": 1,
+          "answer_type": "number",
+          "requires_graph": false,
+          "id": "A-10.5.1.triangle_area-01",
+          "status": "authored",
+          "notation": "latex",
+          "graph_spec": {
+            "type": "cartesian",
+            "x_range": [
+              -3,
+              6
+            ],
+            "y_range": [
+              -5,
+              4
+            ],
+            "grid": true,
+            "square": true,
+            "description": "Вершины треугольника на координатной плоскости. Одна клетка — единица.",
+            "elements": [
+              {
+                "kind": "point",
+                "x": -1.0,
+                "y": -3.0,
+                "label": "A"
+              },
+              {
+                "kind": "point",
+                "x": 4.0,
+                "y": -3.0,
+                "label": "B"
+              },
+              {
+                "kind": "point",
+                "x": 0.0,
+                "y": 1.0,
+                "label": "C"
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    -1,
+                    -3
+                  ],
+                  [
+                    4,
+                    -3
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    4,
+                    -3
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              {
+                "kind": "polyline",
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    -1,
+                    -3
+                  ]
+                ]
+              }
+            ]
+          },
+          "diagnostic": {
+            "isolates": "10.5.1.triangle_area",
+            "distractors": []
+          }
         }
       ],
       "common_errors_generic": false,

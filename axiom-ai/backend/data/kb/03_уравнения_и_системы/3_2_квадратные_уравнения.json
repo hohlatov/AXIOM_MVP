@@ -52,6 +52,10 @@
         {
           "skill_id": "3.2.1.s4",
           "title": "учитывать два корня"
+        },
+        {
+          "skill_id": "3.2.1.zero_product",
+          "title": "Находить корни по нулевому произведению"
         }
       ],
       "difficulty_levels": {
@@ -179,6 +183,118 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.1-06",
+          "difficulty": 2,
+          "skill_id": "3.2.1.s1",
+          "skill": "решать ax²=0",
+          "statement": "Найдите все корни уравнения $7x^2-2x^2=0$.",
+          "answer": "$0$",
+          "solution": "$5x^2=0$, поэтому $x^2=0$ и $x=0$. Это единственный корень.",
+          "common_mistake": "Считать коэффициент 5 корнем.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.1-07",
+          "difficulty": 3,
+          "skill_id": "3.2.1.s1",
+          "skill": "решать ax²=0",
+          "statement": "Найдите все корни уравнения $(x-3)^2+6x=9$.",
+          "answer": "$0$",
+          "solution": "$x^2-6x+9+6x=9$, $x^2=0$, $x=0$. Проверка: $9=9$.",
+          "common_mistake": "Неверно раскрыть квадрат разности.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.1-08",
+          "difficulty": 3,
+          "skill_id": "3.2.1.s2",
+          "skill": "решать ax²+c=0",
+          "statement": "Найдите все корни уравнения $3(x^2-4)=x^2+6$.",
+          "answer": "$-3;\\ 3$",
+          "solution": "$3x^2-12=x^2+6$, $2x^2=18$, $x^2=9$, $x=\\pm3$. При обоих значениях обе части равны $15$.",
+          "common_mistake": "Потерять отрицательный корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.1-09",
+          "difficulty": 1,
+          "skill_id": "3.2.1.s3",
+          "skill": "решать ax²+bx=0",
+          "statement": "Найдите все корни уравнения $x(x-5)=0$.",
+          "answer": "$0;\\ 5$",
+          "solution": "Произведение равно нулю, если $x=0$ или $x-5=0$. Корни: $0$ и $5$.",
+          "common_mistake": "Разделить на неизвестное и потерять нулевой корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.1-10",
+          "difficulty": 3,
+          "skill_id": "3.2.1.s3",
+          "skill": "решать ax²+bx=0",
+          "statement": "Ученик разделил уравнение $2x^2+6x=0$ на $x$ и получил только $-3$. Найдите все корни исходного уравнения.",
+          "answer": "$-3;\\ 0$",
+          "solution": "$2x(x+3)=0$, поэтому $x=0$ или $x=-3$. Деление на $x$ исключило допустимое значение $0$.",
+          "common_mistake": "Потерять нулевой корень при делении на $x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.1-11",
+          "difficulty": 1,
+          "skill_id": "3.2.1.s4",
+          "skill": "учитывать два корня",
+          "statement": "Найдите все корни уравнения $x^2=16$.",
+          "answer": "$-4;\\ 4$",
+          "solution": "И $4^2=16$, и $(-4)^2=16$. Следовательно, $x=\\pm4$.",
+          "common_mistake": "Указать только положительный корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.1-12",
+          "difficulty": 2,
+          "skill_id": "3.2.1.s4",
+          "skill": "учитывать два корня",
+          "statement": "Ученик записал только $x=2{,}5$ для уравнения $4x^2=25$. Найдите все корни.",
+          "answer": "$-2{,}5;\\ 2{,}5$",
+          "solution": "$x^2=\\dfrac{25}{4}$, поэтому $x=\\pm\\dfrac52$. Оба корня при подстановке дают $4\\cdot\\dfrac{25}{4}=25$.",
+          "common_mistake": "Не учитывать отрицательное число с тем же квадратом.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "difficulty": 1,
+          "skill_id": "3.2.1.zero_product",
+          "skill": "Находить корни по нулевому произведению",
+          "status": "authored",
+          "answer_type": "number_set",
+          "requires_graph": false,
+          "notation": "latex",
+          "id": "E-3.2.1-zero-product",
+          "statement": "Решите $(x-8)(x+3)=0$.",
+          "answer": "8; -3",
+          "solution": "$x-8=0$ или $x+3=0$, значит $x=8$ или $x=-3$.",
+          "common_mistake": "Считать, что оба множителя должны обратиться в ноль одновременно."
         }
       ],
       "assessment_pool": [
@@ -321,6 +437,197 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number_set"
+        },
+        {
+          "id": "A-3.2.1-06",
+          "difficulty": 2,
+          "skill_id": "3.2.1.s1",
+          "skill": "решать ax²=0",
+          "statement": "Сколько различных корней имеет уравнение $2x^2+3x^2=0$?",
+          "answer": "$1$",
+          "solution": "$5x^2=0$, $x=0$. Корень один; $0$ и $-0$ — одно число.",
+          "common_mistake": "Считать нулевой корень отсутствием корней.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$0$",
+                "error_code": "3.2.1.zero_as_no_roots",
+                "hint": "$5x^2=0$, $x=0$. Корень один; $0$ и $-0$ — одно число."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.1-07",
+          "difficulty": 3,
+          "skill_id": "3.2.1.s1",
+          "skill": "решать ax²=0",
+          "statement": "Найдите все корни уравнения $(x+2)^2-4x=4$.",
+          "answer": "$0$",
+          "solution": "$x^2+4x+4-4x=4$, $x^2=0$, $x=0$. При подстановке $4=4$.",
+          "common_mistake": "Неверно раскрыть квадрат суммы.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.1.s1",
+            "distractors": [
+              {
+                "answer": "корней нет",
+                "error_code": "3.2.1.fsu",
+                "hint": "$x^2+4x+4-4x=4$, $x^2=0$, $x=0$. При подстановке $4=4$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.1-08",
+          "difficulty": 1,
+          "skill_id": "3.2.1.s2",
+          "skill": "решать ax²+c=0",
+          "statement": "Найдите все корни уравнения $x^2-36=0$.",
+          "answer": "$-6;\\ 6$",
+          "solution": "$x^2=36$, $x=\\pm6$. Обе подстановки дают $36-36=0$.",
+          "common_mistake": "Потерять отрицательный корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "3.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$6$",
+                "error_code": "3.2.1.lost_negative_root",
+                "hint": "$x^2=36$, $x=\\pm6$. Обе подстановки дают $36-36=0$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.1-09",
+          "difficulty": 3,
+          "skill_id": "3.2.1.s2",
+          "skill": "решать ax²+c=0",
+          "statement": "Найдите все корни уравнения $2(x^2-5)=x^2+6$.",
+          "answer": "$-4;\\ 4$",
+          "solution": "$2x^2-10=x^2+6$, $x^2=16$, $x=\\pm4$. При обоих корнях обе части равны $22$.",
+          "common_mistake": "Не извлечь квадратный корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "3.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$-16;\\ 16$",
+                "error_code": "3.2.1.no_sqrt",
+                "hint": "$2x^2-10=x^2+6$, $x^2=16$, $x=\\pm4$. При обоих корнях обе части равны $22$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.1-10",
+          "difficulty": 2,
+          "skill_id": "3.2.1.s3",
+          "skill": "решать ax²+bx=0",
+          "statement": "Ученик разделил уравнение $4x^2-10x=0$ на $x$ и записал только $2{,}5$. Найдите все корни.",
+          "answer": "$0;\\ 2{,}5$",
+          "solution": "$2x(2x-5)=0$, $x=0$ или $x=\\dfrac52$. При делении на $x$ теряется корень $0$.",
+          "common_mistake": "Разделить на неизвестное, не проверив нулевое значение.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "3.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$2{,}5$",
+                "error_code": "3.2.1.lost_zero_root",
+                "hint": "$2x(2x-5)=0$, $x=0$ или $x=\\dfrac52$. При делении на $x$ теряется корень $0$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.1-11",
+          "difficulty": 1,
+          "skill_id": "3.2.1.s4",
+          "skill": "учитывать два корня",
+          "statement": "Найдите все корни уравнения $x^2=25$.",
+          "answer": "$-5;\\ 5$",
+          "solution": "Оба числа $-5$ и $5$ имеют квадрат $25$, поэтому оба являются корнями.",
+          "common_mistake": "Указать только положительный корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "3.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$5$",
+                "error_code": "3.2.1.lost_negative_root",
+                "hint": "Оба числа $-5$ и $5$ имеют квадрат $25$, поэтому оба являются корнями."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.1-12",
+          "difficulty": 3,
+          "skill_id": "3.2.1.s4",
+          "skill": "учитывать два корня",
+          "statement": "Решите уравнение $x^2+6x=3x^2$. В ответ запишите меньший корень.",
+          "answer": "$0$",
+          "solution": "$2x^2-6x=0$, $2x(x-3)=0$. Корни $0$ и $3$, меньший — $0$.",
+          "common_mistake": "Потерять нулевой корень при делении на $x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "3.2.1.lost_zero_root",
+                "hint": "$2x^2-6x=0$, $2x(x-3)=0$. Корни $0$ и $3$, меньший — $0$."
+              }
+            ]
+          }
+        },
+        {
+          "difficulty": 1,
+          "skill_id": "3.2.1.zero_product",
+          "skill": "Находить корни по нулевому произведению",
+          "status": "authored",
+          "answer_type": "number_set",
+          "requires_graph": false,
+          "notation": "latex",
+          "id": "A-3.2.1-zero-product",
+          "statement": "Решите $(t+6)(t-4)=0$.",
+          "answer": "-6; 4",
+          "solution": "$t+6=0$ или $t-4=0$, поэтому $t=-6$ или $t=4$.",
+          "diagnostic": {
+            "isolates": "3.2.1.zero_product",
+            "distractors": [
+              {
+                "answer": "6; -4",
+                "error_code": "zero_product.sign",
+                "hint": "Решите отдельно каждое линейное уравнение."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -466,6 +773,104 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.2-06",
+          "difficulty": 2,
+          "skill_id": "3.2.2.s1",
+          "skill": "вычислять дискриминант",
+          "statement": "Ученик получил $D=1$ для уравнения $2x^2+5x-3=0$, записав $25-24$. Найдите правильный дискриминант.",
+          "answer": "$49$",
+          "solution": "$a=2$, $b=5$, $c=-3$. $D=5^2-4\\cdot2\\cdot(-3)=25+24=49$.",
+          "common_mistake": "Не учесть знак свободного члена.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.2-07",
+          "difficulty": 3,
+          "skill_id": "3.2.2.s1",
+          "skill": "вычислять дискриминант",
+          "statement": "Приведите уравнение $(x+1)(x-3)=2x-3$ к виду $ax^2+bx+c=0$ с $a=1$ и найдите его дискриминант.",
+          "answer": "$16$",
+          "solution": "$x^2-2x-3=2x-3$, значит $x^2-4x=0$. $a=1$, $b=-4$, $c=0$, $D=16$.",
+          "common_mistake": "Определять коэффициенты до переноса всех слагаемых в одну часть.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.2-08",
+          "difficulty": 3,
+          "skill_id": "3.2.2.s2",
+          "skill": "находить корни",
+          "statement": "Решите уравнение $(x-1)(x+3)=x+3$. Найдите все корни.",
+          "answer": "$-3;\\ 2$",
+          "solution": "$x^2+2x-3=x+3$, $x^2+x-6=0$. $D=25$, $x=\\dfrac{-1\\pm5}{2}$, корни $-3$ и $2$. Делить на $x+3$ нельзя без отдельной проверки $x=-3$.",
+          "common_mistake": "Сократить на $x+3$ и потерять корень $-3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.2-09",
+          "difficulty": 1,
+          "skill_id": "3.2.2.s3",
+          "skill": "определять число корней",
+          "statement": "Сколько различных действительных корней имеет уравнение $x^2-6x+9=0$?",
+          "answer": "$1$",
+          "solution": "$D=36-36=0$. Единственный корень $x=3$; два совпадающих значения не являются двумя различными корнями.",
+          "common_mistake": "Считать совпадающие корни двумя различными.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.2-10",
+          "difficulty": 3,
+          "skill_id": "3.2.2.s3",
+          "skill": "определять число корней",
+          "statement": "Сколько действительных корней имеет уравнение $(x+1)^2=2x-3$?",
+          "answer": "$0$",
+          "solution": "$x^2+2x+1=2x-3$, значит $x^2+4=0$. $D=-16<0$, действительных корней нет.",
+          "common_mistake": "Считать, что квадратное уравнение всегда имеет два корня.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.2-11",
+          "difficulty": 1,
+          "skill_id": "3.2.2.s4",
+          "skill": "проверять корни",
+          "statement": "Какое из чисел $1$, $2$, $3$ является корнем уравнения $x^2+x-6=0$?",
+          "answer": "$2$",
+          "solution": "При $x=1$ получаем $-4$, при $x=2$ — $0$, при $x=3$ — $6$. Из предложенных чисел подходит только $2$.",
+          "common_mistake": "Проверять только квадрат неизвестного.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.2-12",
+          "difficulty": 2,
+          "skill_id": "3.2.2.s4",
+          "skill": "проверять корни",
+          "statement": "Ученик назвал $1$ и $-2$ корнями уравнения $2x^2+x-3=0$. Проверьте их и найдите все правильные корни.",
+          "answer": "$-1{,}5;\\ 1$",
+          "solution": "При $x=1$: $2+1-3=0$; при $x=-2$: $8-2-3=3\\ne0$. $D=1+24=25$, $x=\\dfrac{-1\\pm5}{4}$, корни $1$ и $-1{,}5$.",
+          "common_mistake": "Принять найденные числа за корни без подстановки.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
         }
       ],
       "assessment_pool": [
@@ -583,6 +988,174 @@
             ]
           },
           "answer_type": "number"
+        },
+        {
+          "id": "A-3.2.2-06",
+          "difficulty": 2,
+          "skill_id": "3.2.2.s1",
+          "skill": "вычислять дискриминант",
+          "statement": "Найдите дискриминант уравнения $3x^2-2x-1=0$.",
+          "answer": "$16$",
+          "solution": "$D=(-2)^2-4\\cdot3\\cdot(-1)=4+12=16$.",
+          "common_mistake": "Не учесть отрицательный свободный член.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$-8$",
+                "error_code": "3.2.2.discriminant",
+                "hint": "$D=(-2)^2-4\\cdot3\\cdot(-1)=4+12=16$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.2-07",
+          "difficulty": 3,
+          "skill_id": "3.2.2.s1",
+          "skill": "вычислять дискриминант",
+          "statement": "Приведите уравнение $2(x-1)^2=x+2$ к виду $ax^2+bx+c=0$, не умножая и не деля полученное уравнение на число. Найдите дискриминант.",
+          "answer": "$25$",
+          "solution": "$2x^2-4x+2=x+2$, значит $2x^2-5x=0$. $a=2$, $b=-5$, $c=0$, $D=25$.",
+          "common_mistake": "Взять коэффициенты до переноса правой части.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$0$",
+                "error_code": "3.2.2.discriminant",
+                "hint": "$2x^2-4x+2=x+2$, значит $2x^2-5x=0$. $a=2$, $b=-5$, $c=0$, $D=25$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.2-08",
+          "difficulty": 3,
+          "skill_id": "3.2.2.s2",
+          "skill": "находить корни",
+          "statement": "Решите уравнение $(x+2)(x-4)=2x-8$. Найдите все корни.",
+          "answer": "$0;\\ 4$",
+          "solution": "$x^2-2x-8=2x-8$, $x^2-4x=0$, $x(x-4)=0$, корни $0$ и $4$. Подстановки дают $-8=-8$ и $0=0$.",
+          "common_mistake": "Разделить на $x$ и потерять корень $0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "3.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$4$",
+                "error_code": "3.2.2.formula",
+                "hint": "$x^2-2x-8=2x-8$, $x^2-4x=0$, $x(x-4)=0$, корни $0$ и $4$. Подстановки дают $-8=-8$ и $0=0$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.2-09",
+          "difficulty": 1,
+          "skill_id": "3.2.2.s3",
+          "skill": "определять число корней",
+          "statement": "Сколько различных действительных корней имеет уравнение $x^2+x-2=0$?",
+          "answer": "$2$",
+          "solution": "$D=1+8=9>0$. Имеются два различных корня: $-2$ и $1$.",
+          "common_mistake": "Путать число корней с числом слагаемых.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$1$",
+                "error_code": "3.2.2.roots_count",
+                "hint": "$D=1+8=9>0$. Имеются два различных корня: $-2$ и $1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.2-10",
+          "difficulty": 3,
+          "skill_id": "3.2.2.s3",
+          "skill": "определять число корней",
+          "statement": "Сколько различных действительных корней имеет уравнение $(2x-1)^2=4x-3$?",
+          "answer": "$1$",
+          "solution": "$4x^2-4x+1=4x-3$, $4x^2-8x+4=0$. $D=64-64=0$, один корень $x=1$.",
+          "common_mistake": "Считать нулевой дискриминант признаком отсутствия корней.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.2.s3",
+            "distractors": [
+              {
+                "answer": "$0$",
+                "error_code": "3.2.2.roots_count",
+                "hint": "$4x^2-4x+1=4x-3$, $4x^2-8x+4=0$. $D=64-64=0$, один корень $x=1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.2-11",
+          "difficulty": 1,
+          "skill_id": "3.2.2.s4",
+          "skill": "проверять корни",
+          "statement": "Какое из чисел $-1$, $1$, $2$ является корнем уравнения $x^2-3x+2=0$? В ответ запишите наименьший из подходящих вариантов.",
+          "answer": "$1$",
+          "solution": "При $x=-1$ получаем $6\\ne0$, при $x=1$ и $x=2$ получаем $0$. Из подходящих вариантов наименьший — $1$.",
+          "common_mistake": "Проверить только один из вариантов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "3.2.2.check",
+                "hint": "При $x=-1$ получаем $6\\ne0$, при $x=1$ и $x=2$ получаем $0$. Из подходящих вариантов наименьший — $1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.2-12",
+          "difficulty": 2,
+          "skill_id": "3.2.2.s4",
+          "skill": "проверять корни",
+          "statement": "Ученик записал $-1$ и $3$ как корни уравнения $x^2-2x-8=0$. Проверьте их и найдите все правильные корни.",
+          "answer": "$-2;\\ 4$",
+          "solution": "При $x=-1$ получаем $-5$, при $x=3$ — $-5$: оба ответа неверны. $D=4+32=36$, $x=\\dfrac{2\\pm6}{2}$, корни $-2$ и $4$. При каждом из них левая часть равна $0$.",
+          "common_mistake": "Принимать записанные числа за корни без подстановки.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "3.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$-1;\\ 3$",
+                "error_code": "3.2.2.check",
+                "hint": "При $x=-1$ получаем $-5$, при $x=3$ — $-5$: оба ответа неверны. $D=4+32=36$, $x=\\dfrac{2\\pm6}{2}$, корни $-2$ и $4$. При каждом из них левая часть равна $0$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -728,6 +1301,104 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "expression"
+        },
+        {
+          "id": "E-3.2.3-06",
+          "difficulty": 2,
+          "skill_id": "3.2.3.s1",
+          "skill": "находить сумму и произведение корней",
+          "statement": "Не решая уравнение $(x-2)(x+5)=8$, найдите сумму его корней.",
+          "answer": "$-3$",
+          "solution": "$x^2+3x-10=8$, то есть $x^2+3x-18=0$. По Виету сумма корней равна $-3$.",
+          "common_mistake": "Взять коэффициент при $x$ без смены знака.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.3-07",
+          "difficulty": 3,
+          "skill_id": "3.2.3.s1",
+          "skill": "находить сумму и произведение корней",
+          "statement": "Ученик считает, что произведение корней уравнения $x(x-5)=14$ равно $14$. Найдите правильное произведение, не решая уравнение.",
+          "answer": "$-14$",
+          "solution": "Переносим правую часть: $x^2-5x-14=0$. По Виету произведение корней равно свободному члену $-14$.",
+          "common_mistake": "Брать свободный член до переноса правой части.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.2.3-08",
+          "difficulty": 2,
+          "skill_id": "3.2.3.s2",
+          "skill": "подбирать корни приведённого уравнения",
+          "statement": "Ученик выбрал числа $2$ и $6$ как корни уравнения $x^2+8x+12=0$. Найдите все правильные корни подбором.",
+          "answer": "$-6;\\ -2$",
+          "solution": "Произведение должно равняться $12$, сумма — $-8$. Подходят $-6$ и $-2$. Для $2$ и $6$ сумма равна $8$, поэтому они не подходят.",
+          "common_mistake": "Проверить произведение, но забыть проверить сумму.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.3-09",
+          "difficulty": 3,
+          "skill_id": "3.2.3.s2",
+          "skill": "подбирать корни приведённого уравнения",
+          "statement": "Найдите все корни уравнения $(x-1)(x+4)=6$ подбором по теореме Виета.",
+          "answer": "$-5;\\ 2$",
+          "solution": "$x^2+3x-4=6$, $x^2+3x-10=0$. Нужны сумма $-3$ и произведение $-10$, подходят $-5$ и $2$. Проверка исходного уравнения: $(-6)\\cdot(-1)=6$ и $1\\cdot6=6$.",
+          "common_mistake": "Подбирать числа по коэффициентам до преобразования.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-3.2.3-10",
+          "difficulty": 1,
+          "skill_id": "3.2.3.s3",
+          "skill": "составлять уравнение по корням",
+          "statement": "Составьте приведённое квадратное уравнение в виде $x^2+px+q=0$ с корнями $2$ и $5$.",
+          "answer": "$x^2-7x+10=0$",
+          "solution": "Сумма корней $7$, произведение $10$. По обратной теореме Виета получаем $x^2-7x+10=0$.",
+          "common_mistake": "Поставить перед суммой корней знак плюс.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-3.2.3-11",
+          "difficulty": 3,
+          "skill_id": "3.2.3.s3",
+          "skill": "составлять уравнение по корням",
+          "statement": "Составьте приведённое квадратное уравнение в виде $x^2+px+q=0$ с корнями $-\\dfrac12$ и $4$.",
+          "answer": "$x^2-\\dfrac{7}{2}x-2=0$",
+          "solution": "Сумма $-\\dfrac12+4=\\dfrac72$, произведение $-\\dfrac12\\cdot4=-2$. Уравнение $x^2-\\dfrac72x-2=0$.",
+          "common_mistake": "Перепутать знак суммы или произведения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-3.2.3-12",
+          "difficulty": 1,
+          "skill_id": "3.2.3.s4",
+          "skill": "использовать Виета для вычислений",
+          "statement": "Один корень уравнения $x^2-7x+10=0$ равен $2$. Найдите второй корень по теореме Виета.",
+          "answer": "$5$",
+          "solution": "Сумма корней равна $7$, поэтому второй корень $7-2=5$. Проверка произведения: $2\\cdot5=10$.",
+          "common_mistake": "Взять сумму равной $-7$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "assessment_pool": [
@@ -845,6 +1516,174 @@
             ]
           },
           "answer_type": "number_set"
+        },
+        {
+          "id": "A-3.2.3-06",
+          "difficulty": 2,
+          "skill_id": "3.2.3.s1",
+          "skill": "находить сумму и произведение корней",
+          "statement": "Не решая уравнение $(x+1)(x-5)=7$, найдите сумму корней.",
+          "answer": "$4$",
+          "solution": "$x^2-4x-5=7$, значит $x^2-4x-12=0$. Сумма корней равна $-(-4)=4$.",
+          "common_mistake": "Взять сумму с неверным знаком.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.3.s1",
+            "distractors": [
+              {
+                "answer": "$-4$",
+                "error_code": "3.2.3.sign_sum",
+                "hint": "$x^2-4x-5=7$, значит $x^2-4x-12=0$. Сумма корней равна $-(-4)=4$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.3-07",
+          "difficulty": 3,
+          "skill_id": "3.2.3.s1",
+          "skill": "находить сумму и произведение корней",
+          "statement": "Не решая уравнение $x(x+2)=15$, найдите произведение корней.",
+          "answer": "$-15$",
+          "solution": "$x^2+2x-15=0$. По Виету произведение корней равно $-15$.",
+          "common_mistake": "Использовать правую часть вместо свободного члена после переноса.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.3.s1",
+            "distractors": [
+              {
+                "answer": "$15$",
+                "error_code": "3.2.3.expression",
+                "hint": "$x^2+2x-15=0$. По Виету произведение корней равно $-15$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.3-08",
+          "difficulty": 2,
+          "skill_id": "3.2.3.s2",
+          "skill": "подбирать корни приведённого уравнения",
+          "statement": "Ученик предложил $-3$ и $-4$ как корни уравнения $x^2-7x+12=0$. Найдите все правильные корни подбором.",
+          "answer": "$3;\\ 4$",
+          "solution": "Нужны произведение $12$ и сумма $7$. Подходят $3$ и $4$; предложенные числа имеют сумму $-7$.",
+          "common_mistake": "Проверить только произведение.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "3.2.3.s2",
+            "distractors": [
+              {
+                "answer": "$-4;\\ -3$",
+                "error_code": "3.2.3.pick",
+                "hint": "Нужны произведение $12$ и сумма $7$. Подходят $3$ и $4$; предложенные числа имеют сумму $-7$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.3-09",
+          "difficulty": 3,
+          "skill_id": "3.2.3.s2",
+          "skill": "подбирать корни приведённого уравнения",
+          "statement": "Найдите все корни уравнения $(x+2)(x-3)=6$ подбором по теореме Виета.",
+          "answer": "$-3;\\ 4$",
+          "solution": "$x^2-x-6=6$, $x^2-x-12=0$. Нужны сумма $1$ и произведение $-12$, подходят $-3$ и $4$. Проверка исходного уравнения: $(-1)\\cdot(-6)=6$ и $6\\cdot1=6$.",
+          "common_mistake": "Подобрать корни до переноса правой части.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "3.2.3.s2",
+            "distractors": [
+              {
+                "answer": "$-2;\\ 3$",
+                "error_code": "3.2.3.pick",
+                "hint": "$x^2-x-6=6$, $x^2-x-12=0$. Нужны сумма $1$ и произведение $-12$, подходят $-3$ и $4$. Проверка исходного уравнения: $(-1)\\cdot(-6)=6$ и $6\\cdot1=6$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.3-10",
+          "difficulty": 1,
+          "skill_id": "3.2.3.s3",
+          "skill": "составлять уравнение по корням",
+          "statement": "Составьте приведённое квадратное уравнение в виде $x^2+px+q=0$ с корнями $-1$ и $-3$.",
+          "answer": "$x^2+4x+3=0$",
+          "solution": "Сумма $-4$, произведение $3$. Получаем $x^2-(-4)x+3=0$, то есть $x^2+4x+3=0$.",
+          "common_mistake": "Записать сумму корней как коэффициент при $x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "3.2.3.s3",
+            "distractors": [
+              {
+                "answer": "$x^2-4x+3=0$",
+                "error_code": "3.2.3.compose",
+                "hint": "Сумма $-4$, произведение $3$. Получаем $x^2-(-4)x+3=0$, то есть $x^2+4x+3=0$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.3-11",
+          "difficulty": 3,
+          "skill_id": "3.2.3.s3",
+          "skill": "составлять уравнение по корням",
+          "statement": "Составьте приведённое квадратное уравнение в виде $x^2+px+q=0$ с корнями $\\dfrac12$ и $-3$.",
+          "answer": "$x^2+\\dfrac{5}{2}x-\\dfrac{3}{2}=0$",
+          "solution": "Сумма $\\dfrac12-3=-\\dfrac52$, произведение $-\\dfrac32$. Уравнение $x^2+\\dfrac52x-\\dfrac32=0$.",
+          "common_mistake": "Сохранить знак суммы при записи коэффициента.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "3.2.3.s3",
+            "distractors": [
+              {
+                "answer": "$x^2-\\dfrac{5}{2}x-\\dfrac{3}{2}=0$",
+                "error_code": "3.2.3.compose",
+                "hint": "Сумма $\\dfrac12-3=-\\dfrac52$, произведение $-\\dfrac32$. Уравнение $x^2+\\dfrac52x-\\dfrac32=0$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.2.3-12",
+          "difficulty": 1,
+          "skill_id": "3.2.3.s4",
+          "skill": "использовать Виета для вычислений",
+          "statement": "Один корень уравнения $x^2+2x-15=0$ равен $3$. Найдите второй корень по теореме Виета.",
+          "answer": "$-5$",
+          "solution": "Сумма корней равна $-2$, поэтому второй корень $-2-3=-5$. Проверка: $3\\cdot(-5)=-15$.",
+          "common_mistake": "Взять сумму корней равной $2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.2.3.s4",
+            "distractors": [
+              {
+                "answer": "$-1$",
+                "error_code": "3.2.3.sign_sum",
+                "hint": "Сумма корней равна $-2$, поэтому второй корень $-2-3=-5$. Проверка: $3\\cdot(-5)=-15$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,

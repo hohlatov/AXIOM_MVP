@@ -165,6 +165,104 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-06",
+          "difficulty": 2,
+          "skill_id": "3.1.1.s1",
+          "skill": "решать ax+b=0",
+          "statement": "Найдите корень уравнения $-0{,}5x+3=0$.",
+          "answer": "$6$",
+          "solution": "$-0{,}5x=-3$, поэтому $x=6$. Проверка: $-0{,}5\\cdot6+3=0$.",
+          "common_mistake": "Делить на отрицательный коэффициент без учёта знака.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-07",
+          "difficulty": 3,
+          "skill_id": "3.1.1.s1",
+          "skill": "решать ax+b=0",
+          "statement": "Для уравнения $\\dfrac{3}{4}x-6=0$ ученик получил $x=4{,}5$, умножив $6$ на $\\dfrac34$. Найдите правильный корень.",
+          "answer": "$8$",
+          "solution": "Нужно разделить на коэффициент: $x=6:\\dfrac34=6\\cdot\\dfrac43=8$. Проверка: $\\dfrac34\\cdot8-6=0$.",
+          "common_mistake": "Умножать на коэффициент вместо деления.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-08",
+          "difficulty": 1,
+          "skill_id": "3.1.1.s2",
+          "skill": "раскрывать скобки",
+          "statement": "Решите уравнение $2(x-3)=10$.",
+          "answer": "$8$",
+          "solution": "$x-3=5$, поэтому $x=8$. Проверка: $2(8-3)=10$.",
+          "common_mistake": "Умножить на 2 только первое слагаемое в скобках.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-09",
+          "difficulty": 3,
+          "skill_id": "3.1.1.s2",
+          "skill": "раскрывать скобки",
+          "statement": "Решите уравнение $4-3(2x-5)=2(x+1)+1$.",
+          "answer": "$2$",
+          "solution": "$4-6x+15=2x+3$, затем $19-6x=2x+3$, $16=8x$, $x=2$. Обе части равны $7$.",
+          "common_mistake": "Забыть, что $-3\\cdot(-5)=15$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-10",
+          "difficulty": 2,
+          "skill_id": "3.1.1.s3",
+          "skill": "переносить слагаемые",
+          "statement": "Ученик из $7x-5=3x+11$ получил $4x=6$. Найдите правильный корень исходного уравнения.",
+          "answer": "$4$",
+          "solution": "При переносе $-5$ вправо знак меняется: $7x-3x=11+5$, $4x=16$, $x=4$. Обе части равны $23$.",
+          "common_mistake": "Сохранить знак переносимого слагаемого.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-11",
+          "difficulty": 3,
+          "skill_id": "3.1.1.s3",
+          "skill": "переносить слагаемые",
+          "statement": "Решите уравнение $0{,}4x-1{,}2=0{,}7x+0{,}6$.",
+          "answer": "$-6$",
+          "solution": "$0{,}4x-0{,}7x=0{,}6+1{,}2$, $-0{,}3x=1{,}8$, $x=-6$. Обе части равны $-3{,}6$.",
+          "common_mistake": "Потерять минус у коэффициента после переноса.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.1-12",
+          "difficulty": 1,
+          "skill_id": "3.1.1.s4",
+          "skill": "решать уравнения с дробными коэффициентами",
+          "statement": "Решите уравнение $\\dfrac{x}{4}=3$.",
+          "answer": "$12$",
+          "solution": "Умножаем обе части на $4$: $x=12$. Проверка: $12:4=3$.",
+          "common_mistake": "Разделить 3 на 4 вместо умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "assessment_pool": [
@@ -282,6 +380,174 @@
             ]
           },
           "answer_type": "number"
+        },
+        {
+          "id": "A-3.1.1-06",
+          "difficulty": 2,
+          "skill_id": "3.1.1.s1",
+          "skill": "решать ax+b=0",
+          "statement": "Решите уравнение $-0{,}4x+2=0$.",
+          "answer": "$5$",
+          "solution": "$-0{,}4x=-2$, $x=5$. Проверка: $-0{,}4\\cdot5+2=0$.",
+          "common_mistake": "Потерять знак при делении.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$-5$",
+                "error_code": "3.1.1.divide",
+                "hint": "$-0{,}4x=-2$, $x=5$. Проверка: $-0{,}4\\cdot5+2=0$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.1-07",
+          "difficulty": 3,
+          "skill_id": "3.1.1.s1",
+          "skill": "решать ax+b=0",
+          "statement": "Ученик получил $x=3$ из уравнения $\\dfrac23x-\\dfrac92=0$. Найдите правильный корень.",
+          "answer": "$6{,}75$",
+          "solution": "$x=\\dfrac92:\\dfrac23=\\dfrac{27}{4}=6{,}75$. Подстановка: $\\dfrac23\\cdot\\dfrac{27}{4}-\\dfrac92=0$.",
+          "common_mistake": "Умножить на коэффициент вместо деления.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "3.1.1.divide",
+                "hint": "$x=\\dfrac92:\\dfrac23=\\dfrac{27}{4}=6{,}75$. Подстановка: $\\dfrac23\\cdot\\dfrac{27}{4}-\\dfrac92=0$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.1-08",
+          "difficulty": 1,
+          "skill_id": "3.1.1.s2",
+          "skill": "раскрывать скобки",
+          "statement": "Решите уравнение $3(x+2)=15$.",
+          "answer": "$3$",
+          "solution": "$x+2=5$, $x=3$. Проверка: $3(3+2)=15$.",
+          "common_mistake": "Не умножить второе слагаемое в скобках.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{13}{3}$",
+                "error_code": "3.1.1.parens",
+                "hint": "$x+2=5$, $x=3$. Проверка: $3(3+2)=15$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.1-09",
+          "difficulty": 3,
+          "skill_id": "3.1.1.s2",
+          "skill": "раскрывать скобки",
+          "statement": "Решите уравнение $5-2(3x-4)=3(x+1)-8$.",
+          "answer": "$2$",
+          "solution": "$13-6x=3x-5$, $18=9x$, $x=2$. Обе части равны $1$.",
+          "common_mistake": "Раскрыть скобки без смены знака второго слагаемого.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$\\dfrac29$",
+                "error_code": "3.1.1.parens",
+                "hint": "$13-6x=3x-5$, $18=9x$, $x=2$. Обе части равны $1$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.1-10",
+          "difficulty": 2,
+          "skill_id": "3.1.1.s3",
+          "skill": "переносить слагаемые",
+          "statement": "Ученик преобразовал $8x-7=5x+11$ в $3x=4$. Найдите правильный корень.",
+          "answer": "$6$",
+          "solution": "$8x-5x=11+7$, $3x=18$, $x=6$. Обе части равны $41$.",
+          "common_mistake": "Перенести $-7$ без смены знака.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac43$",
+                "error_code": "3.1.1.sign_transfer",
+                "hint": "$8x-5x=11+7$, $3x=18$, $x=6$. Обе части равны $41$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.1-11",
+          "difficulty": 3,
+          "skill_id": "3.1.1.s3",
+          "skill": "переносить слагаемые",
+          "statement": "Решите уравнение $0{,}6x+1{,}4=0{,}2x-1$.",
+          "answer": "$-6$",
+          "solution": "$0{,}4x=-2{,}4$, $x=-6$. При подстановке обе части равны $-2{,}2$.",
+          "common_mistake": "Переносить свободные члены без смены знака.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$1$",
+                "error_code": "3.1.1.sign_transfer",
+                "hint": "$0{,}4x=-2{,}4$, $x=-6$. При подстановке обе части равны $-2{,}2$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.1-12",
+          "difficulty": 1,
+          "skill_id": "3.1.1.s4",
+          "skill": "решать уравнения с дробными коэффициентами",
+          "statement": "Решите уравнение $\\dfrac{x}{5}=2$.",
+          "answer": "$10$",
+          "solution": "Умножаем обе части на $5$: $x=10$. Проверка: $10:5=2$.",
+          "common_mistake": "Делить вместо умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$0{,}4$",
+                "error_code": "3.1.1.fractions",
+                "hint": "Умножаем обе части на $5$: $x=10$. Проверка: $10:5=2$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -427,6 +693,104 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "expression"
+        },
+        {
+          "id": "E-3.1.2-06",
+          "difficulty": 2,
+          "skill_id": "3.1.2.s1",
+          "skill": "упрощать обе части уравнения",
+          "statement": "Решите уравнение $3(x+2)-2x=2(x-1)+5$.",
+          "answer": "$3$",
+          "solution": "$x+6=2x+3$, поэтому $x=3$. При $x=3$ обе части равны $9$.",
+          "common_mistake": "Не привести подобные слагаемые в обеих частях.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.2-07",
+          "difficulty": 3,
+          "skill_id": "3.1.2.s1",
+          "skill": "упрощать обе части уравнения",
+          "statement": "Решите уравнение $2(3x-1)-(x+4)=3(x+2)+x$.",
+          "answer": "$12$",
+          "solution": "$5x-6=4x+6$, откуда $x=12$. При подстановке обе части равны $54$.",
+          "common_mistake": "Неверно раскрыть скобки после знака минус.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.2-08",
+          "difficulty": 1,
+          "skill_id": "3.1.2.s2",
+          "skill": "решать уравнения с дробями",
+          "statement": "Решите уравнение $\\dfrac{x+1}{2}=4$.",
+          "answer": "$7$",
+          "solution": "$x+1=8$, поэтому $x=7$. Проверка: $(7+1):2=4$.",
+          "common_mistake": "Умножить на 2 только слагаемое с неизвестным.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.2-09",
+          "difficulty": 3,
+          "skill_id": "3.1.2.s2",
+          "skill": "решать уравнения с дробями",
+          "statement": "Решите уравнение $\\dfrac{2x-1}{3}-\\dfrac{x+2}{4}=\\dfrac56$.",
+          "answer": "$4$",
+          "solution": "Умножаем каждое слагаемое на $12$: $4(2x-1)-3(x+2)=10$, $5x-10=10$, $x=4$. Проверка: $\\dfrac73-\\dfrac64=\\dfrac56$.",
+          "common_mistake": "Забыть умножить правую часть на общий знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.2-10",
+          "difficulty": 3,
+          "skill_id": "3.1.2.s3",
+          "skill": "распознавать тождество и противоречие",
+          "statement": "Сколько корней имеет уравнение $\\dfrac{3x+2}{4}-\\dfrac{x-2}{2}=\\dfrac{x+8}{4}$?",
+          "answer": "0",
+          "solution": "Умножаем на $4$: $3x+2-2(x-2)=x+8$. Получаем $x+6=x+8$, то есть $6=8$. Это противоречие; корней нет, их число равно $0$.",
+          "common_mistake": "Принять исчезновение неизвестного за тождество.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.2-11",
+          "difficulty": 1,
+          "skill_id": "3.1.2.s4",
+          "skill": "проверять корень",
+          "statement": "Какое из чисел $-2$, $2$, $4$ является корнем уравнения $3x+2=8$?",
+          "answer": "$2$",
+          "solution": "При $x=-2$ левая часть равна $-4$, при $x=2$ — $8$, при $x=4$ — $14$. Подходит только $2$.",
+          "common_mistake": "Проверять только знак числа вместо подстановки.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-3.1.2-12",
+          "difficulty": 2,
+          "skill_id": "3.1.2.s4",
+          "skill": "проверять корень",
+          "statement": "Ученик считает, что $-1$ — корень уравнения $2(x-3)=5-x$. Проверьте его ответ и найдите правильный корень. В ответ запишите правильный корень.",
+          "answer": "$\\dfrac{11}{3}$",
+          "solution": "При $x=-1$ слева $-8$, справа $6$: ответ неверен. $2x-6=5-x$, $3x=11$, $x=\\dfrac{11}{3}$. Проверка: обе части равны $\\dfrac43$.",
+          "common_mistake": "Не сравнить значения обеих частей при проверке.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "assessment_pool": [
@@ -544,6 +908,174 @@
             ]
           },
           "answer_type": "text"
+        },
+        {
+          "id": "A-3.1.2-06",
+          "difficulty": 2,
+          "skill_id": "3.1.2.s1",
+          "skill": "упрощать обе части уравнения",
+          "statement": "Решите уравнение $2(x+4)+3x=3(x-2)+8$.",
+          "answer": "$-3$",
+          "solution": "$5x+8=3x+2$, $2x=-6$, $x=-3$. Обе части равны $-7$.",
+          "common_mistake": "Умножить коэффициент только на первое слагаемое.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "3.1.2.simplify",
+                "hint": "$5x+8=3x+2$, $2x=-6$, $x=-3$. Обе части равны $-7$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.2-07",
+          "difficulty": 3,
+          "skill_id": "3.1.2.s1",
+          "skill": "упрощать обе части уравнения",
+          "statement": "Решите уравнение $3(2x-1)-2(x+4)=2(x-3)+x$.",
+          "answer": "$5$",
+          "solution": "$4x-11=3x-6$, $x=5$. При подстановке обе части равны $9$.",
+          "common_mistake": "Неверно раскрыть скобки после минуса.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$-11$",
+                "error_code": "3.1.2.simplify",
+                "hint": "$4x-11=3x-6$, $x=5$. При подстановке обе части равны $9$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.2-08",
+          "difficulty": 1,
+          "skill_id": "3.1.2.s2",
+          "skill": "решать уравнения с дробями",
+          "statement": "Решите уравнение $\\dfrac{x-2}{3}=5$.",
+          "answer": "$17$",
+          "solution": "$x-2=15$, $x=17$. Проверка: $(17-2):3=5$.",
+          "common_mistake": "Умножить на знаменатель только неизвестное.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$7$",
+                "error_code": "3.1.2.fractions",
+                "hint": "$x-2=15$, $x=17$. Проверка: $(17-2):3=5$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.2-09",
+          "difficulty": 3,
+          "skill_id": "3.1.2.s2",
+          "skill": "решать уравнения с дробями",
+          "statement": "Решите уравнение $\\dfrac{x+3}{4}-\\dfrac{x-1}{6}=\\dfrac32$.",
+          "answer": "$7$",
+          "solution": "Умножаем на $12$: $3(x+3)-2(x-1)=18$, $x+11=18$, $x=7$. Проверка: $\\dfrac{10}{4}-\\dfrac66=\\dfrac32$.",
+          "common_mistake": "Умножить на общий знаменатель только левую часть.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$-9{,}5$",
+                "error_code": "3.1.2.fractions",
+                "hint": "Умножаем на $12$: $3(x+3)-2(x-1)=18$, $x+11=18$, $x=7$. Проверка: $\\dfrac{10}{4}-\\dfrac66=\\dfrac32$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.2-10",
+          "difficulty": 1,
+          "skill_id": "3.1.2.s3",
+          "skill": "распознавать тождество и противоречие",
+          "statement": "Сколько корней имеет уравнение $2x+3=2x+5$?",
+          "answer": "$0$",
+          "solution": "Вычитаем $2x$: $3=5$. Равенство неверно при любом $x$, корней нет.",
+          "common_mistake": "Считать любое исчезновение неизвестного тождеством.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.2.s3",
+            "distractors": [
+              {
+                "answer": "бесконечно много",
+                "error_code": "3.1.2.identity",
+                "hint": "Вычитаем $2x$: $3=5$. Равенство неверно при любом $x$, корней нет."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.2-11",
+          "difficulty": 2,
+          "skill_id": "3.1.2.s4",
+          "skill": "проверять корень",
+          "statement": "Ученик выбрал $2$ как корень уравнения $2(x+1)=7-x$. Проверьте его ответ и найдите правильный корень. В ответ запишите правильный корень.",
+          "answer": "$\\dfrac{5}{3}$",
+          "solution": "Ни одно из предложенных чисел не подходит: при $x=1$ получаем $4\\ne6$, при $x=2$ — $6\\ne5$, при $x=3$ — $8\\ne4$. Решение уравнения: $3x=5$, $x=\\dfrac{5}{3}$.",
+          "common_mistake": "Выбрать число без проверки обеих частей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "3.1.2.check",
+                "hint": "Ни одно из предложенных чисел не подходит: при $x=1$ получаем $4\\ne6$, при $x=2$ — $6\\ne5$, при $x=3$ — $8\\ne4$. Решение уравнения: $3x=5$, $x=\\dfrac{5}{3}$."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-3.1.2-12",
+          "difficulty": 3,
+          "skill_id": "3.1.2.s4",
+          "skill": "проверять корень",
+          "statement": "Ученик утверждает, что $2$ — корень уравнения $\\dfrac{3x-1}{2}=x+1$. Проверьте и найдите правильный корень. В ответ запишите правильный корень.",
+          "answer": "$3$",
+          "solution": "При $x=2$ получаем $\\dfrac52\\ne3$. Умножаем уравнение на $2$: $3x-1=2x+2$, $x=3$. Проверка: обе части равны $4$.",
+          "common_mistake": "Округлить результат подстановки и принять неравные значения за равные.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "3.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "3.1.2.check",
+                "hint": "При $x=2$ получаем $\\dfrac52\\ne3$. Умножаем уравнение на $2$: $3x-1=2x+2$, $x=3$. Проверка: обе части равны $4$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,

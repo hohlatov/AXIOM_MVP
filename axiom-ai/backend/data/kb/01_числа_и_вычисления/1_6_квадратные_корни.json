@@ -69,8 +69,11 @@
           "Каждое задание проверяет ровно один навык подтемы: вычислять корни из полных квадратов; оценивать квадратный корень; сравнивать корни; использовать определение корня.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: pm, square, estimate, compare.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Подкоренные числа — полные квадраты или произведения полного квадрата на 2, 3, 5, 7.",
-          "Ответ записывать в виде $a\\sqrt{b}$ с несократимым подкоренным выражением."
+          "В действительных числах арифметический корень определён для неотрицательного подкоренного выражения и сам неотрицателен. Отличать значение √a от решений уравнения x²=a; √(u²)=|u|.",
+          "Для точного вычисления выбирать квадраты целых или рациональных чисел. Для оценки допустимы другие неотрицательные числа; границы проверять сравнением квадратов, учитывая строгие неравенства.",
+          "При сравнении квадратами сначала проверять неотрицательность сравниваемых величин; множитель перед корнем входит под корень в квадрате.",
+          "В уравнении √u=a проверять a≥0 до возведения в квадрат, учитывать область определения и проверять найденные решения подстановкой.",
+          "Не требовать форму a√b для всех ответов: использовать число, знак сравнения, упорядоченные границы или явно заданный ответ о существовании решения в зависимости от условия."
         ],
         "constraints_generic": false
       },
@@ -165,6 +168,104 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.1-06",
+          "difficulty": 2,
+          "skill_id": "1.6.1.s1",
+          "skill": "вычислять корни из полных квадратов",
+          "statement": "Вычислите $\\sqrt{0{,}0025}$.",
+          "answer": "$0{,}05$",
+          "solution": "$0{,}05\\ge0$ и $0{,}05^2=0{,}0025$, поэтому арифметический корень равен $0{,}05$.",
+          "common_mistake": "Забыть неотрицательность арифметического корня или сравнить величины без проверки их квадратов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.1-07",
+          "difficulty": 3,
+          "skill_id": "1.6.1.s1",
+          "skill": "вычислять корни из полных квадратов",
+          "statement": "Вычислите $\\sqrt{\\dfrac{625}{16}}$. Ответ запишите несократимой обыкновенной дробью.",
+          "answer": "$\\dfrac{25}{4}$",
+          "solution": "Искомое неотрицательное число $\\dfrac{25}{4}$: его квадрат равен $\\dfrac{625}{16}$.",
+          "common_mistake": "Забыть неотрицательность арифметического корня или сравнить величины без проверки их квадратов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.1-08",
+          "difficulty": 1,
+          "skill_id": "1.6.1.s2",
+          "skill": "оценивать квадратный корень",
+          "statement": "Между какими соседними целыми числами расположено $\\sqrt{30}$? Запишите сначала меньшее, затем большее число через точку с запятой.",
+          "answer": "$5$; $6$",
+          "solution": "$5^2=25<30<36=6^2$, значит, $5<\\sqrt{30}<6$.",
+          "common_mistake": "Забыть неотрицательность арифметического корня или сравнить величины без проверки их квадратов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.1-09",
+          "difficulty": 1,
+          "skill_id": "1.6.1.s3",
+          "skill": "сравнивать корни",
+          "statement": "Сравните $\\sqrt{12}$ и $\\sqrt{15}$. Укажите только знак сравнения.",
+          "answer": "$<$",
+          "solution": "Оба подкоренных числа неотрицательны и $12<15$, поэтому $\\sqrt{12}<\\sqrt{15}$.",
+          "common_mistake": "Забыть неотрицательность арифметического корня или сравнить величины без проверки их квадратов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-1.6.1-10",
+          "difficulty": 3,
+          "skill_id": "1.6.1.s3",
+          "skill": "сравнивать корни",
+          "statement": "Сравните $4\\sqrt{3}$ и $3\\sqrt{5}$. Укажите только знак сравнения.",
+          "answer": "$>$",
+          "solution": "Оба выражения положительны. Их квадраты $16\\cdot3=48$ и $9\\cdot5=45$. Поскольку $48>45$, первое выражение больше.",
+          "common_mistake": "Забыть неотрицательность арифметического корня или сравнить величины без проверки их квадратов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-1.6.1-11",
+          "difficulty": 2,
+          "skill_id": "1.6.1.s4",
+          "skill": "использовать определение корня",
+          "statement": "Существуют ли действительные решения уравнения $\\sqrt{x}=-3$? Ответьте «да» или «нет».",
+          "answer": "нет",
+          "solution": "Арифметический квадратный корень при $x\\ge0$ неотрицателен и не может равняться $-3$. Возведение обеих частей в квадрат даёт постороннее значение $9$.",
+          "common_mistake": "Забыть неотрицательность арифметического корня или сравнить величины без проверки их квадратов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-1.6.1-12",
+          "difficulty": 3,
+          "skill_id": "1.6.1.s4",
+          "skill": "использовать определение корня",
+          "statement": "Решите уравнение $\\sqrt{x+5}=4$.",
+          "answer": "$11$",
+          "solution": "Требуется $x+5\\ge0$. По определению корня $x+5=16$, поэтому $x=11$. Проверка: $\\sqrt{11+5}=4$.",
+          "common_mistake": "Забыть неотрицательность арифметического корня или сравнить величины без проверки их квадратов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "assessment_pool": [
@@ -208,7 +309,7 @@
               {
                 "answer": "$\\pm 0{,}25$",
                 "error_code": "1.6.1.pm",
-                "hint": "Уравнение $\\sqrt{x} = a$ имеет один корень $x = a^2$."
+                "hint": "При $a\\ge0$ уравнение $\\sqrt{x}=a$ имеет единственное решение $x=a^2$; здесь $a=0{,}5$."
               }
             ]
           },
@@ -284,39 +385,172 @@
           "answer_type": "number"
         },
         {
-          "id":"A-1.6.1-06","difficulty":2,"skill_id":"1.6.1.s1","skill":"вычислять корни из полных квадратов",
-          "statement":"Вычислите $\\sqrt{0{,}81}$.","answer":"$0{,}9$","solution":"$0{,}9^2=0{,}81$.",
-          "common_mistake":"Ответить 0,09.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+          "id": "A-1.6.1-06",
+          "difficulty": 2,
+          "skill_id": "1.6.1.s1",
+          "skill": "вычислять корни из полных квадратов",
+          "statement": "Вычислите $\\sqrt{0{,}81}$.",
+          "answer": "$0{,}9$",
+          "solution": "$0{,}9^2=0{,}81$.",
+          "common_mistake": "Ответить 0,09.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.6.1.s1",
+            "distractors": [
+              {
+                "answer": "$0{,}09$",
+                "error_code": "1.6.1.square",
+                "hint": "$0{,}9^2=0{,}81$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.1-07","difficulty":3,"skill_id":"1.6.1.s1","skill":"вычислять корни из полных квадратов",
-          "statement":"Вычислите $\\sqrt{144\\cdot225}$, не перемножая числа под корнем.","answer":"$180$","solution":"$\\sqrt{144}\\cdot\\sqrt{225}=12\\cdot15=180$.",
-          "common_mistake":"Сложить корни вместо умножения.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+          "id": "A-1.6.1-07",
+          "difficulty": 3,
+          "skill_id": "1.6.1.s1",
+          "skill": "вычислять корни из полных квадратов",
+          "statement": "Вычислите $\\sqrt{144\\cdot225}$, не перемножая числа под корнем.",
+          "answer": "$180$",
+          "solution": "$\\sqrt{144}\\cdot\\sqrt{225}=12\\cdot15=180$.",
+          "common_mistake": "Сложить корни вместо умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.6.1.s1",
+            "distractors": [
+              {
+                "answer": "$27$",
+                "error_code": "1.6.1.square",
+                "hint": "$\\sqrt{144}\\cdot\\sqrt{225}=12\\cdot15=180$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.1-08","difficulty":1,"skill_id":"1.6.1.s2","skill":"оценивать квадратный корень",
-          "statement":"Между какими соседними целыми числами находится $\\sqrt{20}$?","answer":"между 4 и 5","solution":"$4^2<20<5^2$.",
-          "common_mistake":"Сравнить 20 с 4 и 5 без возведения в квадрат.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"text"
+          "id": "A-1.6.1-08",
+          "difficulty": 1,
+          "skill_id": "1.6.1.s2",
+          "skill": "оценивать квадратный корень",
+          "statement": "Между какими соседними целыми числами находится $\\sqrt{20}$?",
+          "answer": "между 4 и 5",
+          "solution": "$4^2<20<5^2$.",
+          "common_mistake": "Сравнить 20 с 4 и 5 без возведения в квадрат.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "1.6.1.s2",
+            "distractors": [
+              {
+                "answer": "между 3 и 4",
+                "error_code": "1.6.1.estimate",
+                "hint": "$4^2<20<5^2$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.1-09","difficulty":1,"skill_id":"1.6.1.s3","skill":"сравнивать корни",
-          "statement":"Сравните $\\sqrt7$ и $\\sqrt{10}$.","answer":"$\\sqrt7<\\sqrt{10}$","solution":"$7<10$, поэтому $\\sqrt7<\\sqrt{10}$.",
-          "common_mistake":"Допустить ошибку при приближённом вычислении.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.1-09",
+          "difficulty": 1,
+          "skill_id": "1.6.1.s3",
+          "skill": "сравнивать корни",
+          "statement": "Сравните $\\sqrt7$ и $\\sqrt{10}$.",
+          "answer": "$\\sqrt7<\\sqrt{10}$",
+          "solution": "$7<10$, поэтому $\\sqrt7<\\sqrt{10}$.",
+          "common_mistake": "Допустить ошибку при приближённом вычислении.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.1.s3",
+            "distractors": [
+              {
+                "answer": "$\\sqrt7>\\sqrt{10}$",
+                "error_code": "1.6.1.compare",
+                "hint": "$7<10$, поэтому $\\sqrt7<\\sqrt{10}$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.1-10","difficulty":3,"skill_id":"1.6.1.s3","skill":"сравнивать корни",
-          "statement":"Сравните $3\\sqrt5$ и $2\\sqrt{11}$.","answer":"$3\\sqrt5>2\\sqrt{11}$","solution":"Квадраты положительных выражений равны 45 и 44 соответственно.",
-          "common_mistake":"Сравнить только коэффициенты или подкоренные числа.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.1-10",
+          "difficulty": 3,
+          "skill_id": "1.6.1.s3",
+          "skill": "сравнивать корни",
+          "statement": "Сравните $3\\sqrt5$ и $2\\sqrt{11}$.",
+          "answer": "$3\\sqrt5>2\\sqrt{11}$",
+          "solution": "Квадраты положительных выражений равны 45 и 44 соответственно.",
+          "common_mistake": "Сравнить только коэффициенты или подкоренные числа.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.1.s3",
+            "distractors": [
+              {
+                "answer": "$3\\sqrt5<2\\sqrt{11}$",
+                "error_code": "1.6.1.compare",
+                "hint": "Квадраты положительных выражений равны 45 и 44 соответственно."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.1-11","difficulty":2,"skill_id":"1.6.1.s4","skill":"использовать определение корня",
-          "statement":"Найдите неотрицательное число $x$, если $x^2=2{,}25$.","answer":"$1{,}5$","solution":"$x=\\sqrt{2{,}25}=1{,}5$.",
-          "common_mistake":"Записать ±1,5, не учитывая условие.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+          "id": "A-1.6.1-11",
+          "difficulty": 2,
+          "skill_id": "1.6.1.s4",
+          "skill": "использовать определение корня",
+          "statement": "Найдите неотрицательное число $x$, если $x^2=2{,}25$.",
+          "answer": "$1{,}5$",
+          "solution": "$x=\\sqrt{2{,}25}=1{,}5$.",
+          "common_mistake": "Записать ±1,5, не учитывая условие.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.6.1.s4",
+            "distractors": [
+              {
+                "answer": "$-1{,}5$",
+                "error_code": "1.6.1.pm",
+                "hint": "$x=\\sqrt{2{,}25}=1{,}5$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.1-12","difficulty":3,"skill_id":"1.6.1.s4","skill":"использовать определение корня",
-          "statement":"Найдите значение $\\sqrt{(4-9)^2}$.","answer":"$5$","solution":"$\\sqrt{a^2}=|a|$, поэтому $|4-9|=5$.",
-          "common_mistake":"Получить -5, забыв модуль.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+          "id": "A-1.6.1-12",
+          "difficulty": 3,
+          "skill_id": "1.6.1.s4",
+          "skill": "использовать определение корня",
+          "statement": "Найдите значение $\\sqrt{(4-9)^2}$.",
+          "answer": "$5$",
+          "solution": "$\\sqrt{a^2}=|a|$, поэтому $|4-9|=5$.",
+          "common_mistake": "Получить -5, забыв модуль.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.6.1.s4",
+            "distractors": [
+              {
+                "answer": "$-5$",
+                "error_code": "1.6.1.pm",
+                "hint": "$\\sqrt{a^2}=|a|$, поэтому $|4-9|=5$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -366,8 +600,11 @@
           "Каждое задание проверяет ровно один навык подтемы: извлекать корень из произведения; извлекать корень из дроби; вносить множитель под корень; выносить множитель из-под корня.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: sum, partial, incomplete, insert.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Подкоренные числа — полные квадраты или произведения полного квадрата на 2, 3, 5, 7.",
-          "Ответ записывать в виде $a\\sqrt{b}$ с несократимым подкоренным выражением."
+          "Для равенства √(uv)=√u·√v в действительных числах требовать u≥0 и v≥0. Для корня из дроби требовать неотрицательный числитель и положительный знаменатель.",
+          "Использовать √(u²)=|u|. Без условия о знаке переменной не заменять модуль самой переменной. Для отрицательного множителя знак минус остаётся перед арифметическим корнем.",
+          "При внесении множителя его модуль возводится в квадрат; при полном вынесении числового множителя остаточное целое подкоренное число не содержит квадратных делителей больше 1.",
+          "Явно требовать полное вынесение, если неполная, но равная по значению запись служит неверным вариантом. При внесении не требовать одновременно сокращённого подкоренного числа.",
+          "Ответ может быть точным числом, дробью, корнем или выражением с модулем согласно условию. Для буквенных выражений задавать область определения и сохранять ограничения."
         ],
         "constraints_generic": false
       },
@@ -387,6 +624,10 @@
         {
           "error_code": "1.6.2.insert",
           "description": "Внести множитель без возведения в квадрат."
+        },
+        {
+          "error_code": "1.6.2.sign_abs",
+          "description": "Потерять модуль при извлечении корня из квадрата или знак минус перед корнем."
         }
       ],
       "prerequisites": [
@@ -426,14 +667,14 @@
           "difficulty": 2,
           "skill_id": "1.6.2.s4",
           "skill": "выносить множитель из-под корня",
-          "statement": "Вынесите множитель из-под знака корня: $\\sqrt{72}$.",
+          "statement": "Полностью вынесите множитель из-под знака корня: $\\sqrt{72}$.",
           "answer": "$6\\sqrt{2}$",
           "solution": "$72 = 36 \\cdot 2$; $\\sqrt{36} \\cdot \\sqrt{2}$.",
           "common_mistake": "Вынести $\\sqrt{4}$ и получить $2\\sqrt{18}$ — не до конца.",
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "expression"
         },
         {
           "id": "E-1.6.2-04",
@@ -447,7 +688,7 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "expression"
         },
         {
           "id": "E-1.6.2-05",
@@ -462,6 +703,104 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.2-06",
+          "difficulty": 2,
+          "skill_id": "1.6.2.s1",
+          "skill": "извлекать корень из произведения",
+          "statement": "Вычислите $\\sqrt{0{,}5\\cdot32}$.",
+          "answer": "$4$",
+          "solution": "$0{,}5\\cdot32=16$, арифметический корень равен $4$.",
+          "common_mistake": "Потерять квадрат множителя, знак или модуль при извлечении корня.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.2-07",
+          "difficulty": 2,
+          "skill_id": "1.6.2.s2",
+          "skill": "извлекать корень из дроби",
+          "statement": "Вычислите $\\sqrt{\\dfrac{81}{196}}$.",
+          "answer": "$\\dfrac{9}{14}$",
+          "solution": "Числитель неотрицателен, знаменатель положителен: $\\sqrt{\\dfrac{81}{196}}=\\dfrac{9}{14}$.",
+          "common_mistake": "Потерять квадрат множителя, знак или модуль при извлечении корня.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.2-08",
+          "difficulty": 3,
+          "skill_id": "1.6.2.s2",
+          "skill": "извлекать корень из дроби",
+          "statement": "Вычислите $\\sqrt{\\dfrac{0{,}0081}{0{,}25}}$.",
+          "answer": "$0{,}18$",
+          "solution": "$\\dfrac{\\sqrt{0{,}0081}}{\\sqrt{0{,}25}}=\\dfrac{0{,}09}{0{,}5}=0{,}18$.",
+          "common_mistake": "Потерять квадрат множителя, знак или модуль при извлечении корня.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.2-09",
+          "difficulty": 1,
+          "skill_id": "1.6.2.s3",
+          "skill": "вносить множитель под корень",
+          "statement": "Внесите положительный множитель под знак корня: $2\\sqrt{11}$.",
+          "answer": "$\\sqrt{44}$",
+          "solution": "$2\\sqrt{11}=\\sqrt{2^2\\cdot11}=\\sqrt{44}$.",
+          "common_mistake": "Потерять квадрат множителя, знак или модуль при извлечении корня.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.2-10",
+          "difficulty": 3,
+          "skill_id": "1.6.2.s3",
+          "skill": "вносить множитель под корень",
+          "statement": "Внесите множитель под знак корня в выражении $a\\sqrt{-3a}$ при $a<0$. Знак минус при необходимости оставьте перед корнем.",
+          "answer": "$-\\sqrt{-3a^3}$",
+          "solution": "При $a<0$ имеем $-3a>0$ и $a=-\\sqrt{a^2}$. Поэтому $a\\sqrt{-3a}=-\\sqrt{a^2\\cdot(-3a)}=-\\sqrt{-3a^3}$.",
+          "common_mistake": "Потерять квадрат множителя, знак или модуль при извлечении корня.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.2-11",
+          "difficulty": 1,
+          "skill_id": "1.6.2.s4",
+          "skill": "выносить множитель из-под корня",
+          "statement": "Полностью вынесите множитель из-под корня: $\\sqrt{20}$.",
+          "answer": "$2\\sqrt{5}$",
+          "solution": "$20=4\\cdot5$, поэтому $\\sqrt{20}=2\\sqrt5$. Число $5$ не содержит квадратных множителей больше $1$.",
+          "common_mistake": "Потерять квадрат множителя, знак или модуль при извлечении корня.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.2-12",
+          "difficulty": 3,
+          "skill_id": "1.6.2.s4",
+          "skill": "выносить множитель из-под корня",
+          "statement": "Полностью вынесите множитель из-под корня: $\\sqrt{48x^2}$. Переменная $x$ — любое действительное число.",
+          "answer": "$4|x|\\sqrt{3}$",
+          "solution": "$48x^2=16x^2\\cdot3$. Поскольку $\\sqrt{x^2}=|x|$, результат равен $4|x|\\sqrt3$ и неотрицателен при любом $x$.",
+          "common_mistake": "Потерять квадрат множителя, знак или модуль при извлечении корня.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         }
       ],
       "assessment_pool": [
@@ -516,7 +855,7 @@
           "difficulty": 2,
           "skill_id": "1.6.2.s4",
           "skill": "выносить множитель из-под корня",
-          "statement": "Вынесите множитель из-под корня: $\\sqrt{200}$.",
+          "statement": "Полностью вынесите множитель из-под корня: $\\sqrt{200}$.",
           "answer": "$10\\sqrt{2}$",
           "solution": "$200 = 100 \\cdot 2$.",
           "requires_graph": false,
@@ -532,7 +871,7 @@
               }
             ]
           },
-          "answer_type": "number"
+          "answer_type": "expression"
         },
         {
           "id": "A-1.6.2-04",
@@ -555,7 +894,7 @@
               }
             ]
           },
-          "answer_type": "number"
+          "answer_type": "expression"
         },
         {
           "id": "A-1.6.2-05",
@@ -581,39 +920,172 @@
           "answer_type": "number"
         },
         {
-          "id":"A-1.6.2-06","difficulty":2,"skill_id":"1.6.2.s1","skill":"извлекать корень из произведения",
-          "statement":"Вычислите $\\sqrt{18\\cdot8}$.","answer":"$12$","solution":"$18\\cdot8=144$, поэтому $\\sqrt{144}=12$.",
-          "common_mistake":"Сложить корни из множителей.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+          "id": "A-1.6.2-06",
+          "difficulty": 2,
+          "skill_id": "1.6.2.s1",
+          "skill": "извлекать корень из произведения",
+          "statement": "Вычислите $\\sqrt{18\\cdot8}$.",
+          "answer": "$12$",
+          "solution": "$18\\cdot8=144$, поэтому $\\sqrt{144}=12$.",
+          "common_mistake": "Сложить корни из множителей.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.6.2.s1",
+            "distractors": [
+              {
+                "answer": "$26$",
+                "error_code": "1.6.2.sum",
+                "hint": "$18\\cdot8=144$, поэтому $\\sqrt{144}=12$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.2-07","difficulty":2,"skill_id":"1.6.2.s2","skill":"извлекать корень из дроби",
-          "statement":"Вычислите $\\sqrt{\\dfrac{49}{121}}$.","answer":"$\\dfrac7{11}$","solution":"$\\dfrac{\\sqrt{49}}{\\sqrt{121}}=\\dfrac7{11}$.",
-          "common_mistake":"Извлечь корень только из числителя.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.2-07",
+          "difficulty": 2,
+          "skill_id": "1.6.2.s2",
+          "skill": "извлекать корень из дроби",
+          "statement": "Вычислите $\\sqrt{\\dfrac{49}{121}}$.",
+          "answer": "$\\dfrac7{11}$",
+          "solution": "$\\dfrac{\\sqrt{49}}{\\sqrt{121}}=\\dfrac7{11}$.",
+          "common_mistake": "Извлечь корень только из числителя.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.2.s2",
+            "distractors": [
+              {
+                "answer": "$\\dfrac7{121}$",
+                "error_code": "1.6.2.partial",
+                "hint": "$\\dfrac{\\sqrt{49}}{\\sqrt{121}}=\\dfrac7{11}$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.2-08","difficulty":3,"skill_id":"1.6.2.s2","skill":"извлекать корень из дроби",
-          "statement":"Вычислите $\\sqrt{\\dfrac{0{,}36}{225}}$.","answer":"$0{,}04$","solution":"$\\dfrac{0{,}6}{15}=0{,}04$.",
-          "common_mistake":"Ошибиться при делении 0,6 на 15.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+          "id": "A-1.6.2-08",
+          "difficulty": 3,
+          "skill_id": "1.6.2.s2",
+          "skill": "извлекать корень из дроби",
+          "statement": "Вычислите $\\sqrt{\\dfrac{0{,}36}{225}}$.",
+          "answer": "$0{,}04$",
+          "solution": "$\\dfrac{0{,}6}{15}=0{,}04$.",
+          "common_mistake": "Ошибиться при делении 0,6 на 15.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.6.2.s2",
+            "distractors": [
+              {
+                "answer": "$0{,}0004$",
+                "error_code": "1.6.2.partial",
+                "hint": "$\\dfrac{0{,}6}{15}=0{,}04$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.2-09","difficulty":1,"skill_id":"1.6.2.s3","skill":"вносить множитель под корень",
-          "statement":"Внесите множитель под знак корня: $3\\sqrt2$.","answer":"$\\sqrt{18}$","solution":"$3\\sqrt2=\\sqrt{3^2\\cdot2}=\\sqrt{18}$.",
-          "common_mistake":"Умножить подкоренное число на 3, а не на 9.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.2-09",
+          "difficulty": 1,
+          "skill_id": "1.6.2.s3",
+          "skill": "вносить множитель под корень",
+          "statement": "Внесите множитель под знак корня: $3\\sqrt2$.",
+          "answer": "$\\sqrt{18}$",
+          "solution": "$3\\sqrt2=\\sqrt{3^2\\cdot2}=\\sqrt{18}$.",
+          "common_mistake": "Умножить подкоренное число на 3, а не на 9.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.2.s3",
+            "distractors": [
+              {
+                "answer": "$\\sqrt6$",
+                "error_code": "1.6.2.insert",
+                "hint": "$3\\sqrt2=\\sqrt{3^2\\cdot2}=\\sqrt{18}$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.2-10","difficulty":3,"skill_id":"1.6.2.s3","skill":"вносить множитель под корень",
-          "statement":"Внесите множитель под знак корня: $-2a\\sqrt{3a}$ при $a>0$.","answer":"$-\\sqrt{12a^3}$","solution":"$-2a\\sqrt{3a}=-\\sqrt{(2a)^2\\cdot3a}$.",
-          "common_mistake":"Внести знак минус под квадратный корень.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.2-10",
+          "difficulty": 3,
+          "skill_id": "1.6.2.s3",
+          "skill": "вносить множитель под корень",
+          "statement": "Внесите множитель под знак корня: $-2a\\sqrt{3a}$ при $a>0$.",
+          "answer": "$-\\sqrt{12a^3}$",
+          "solution": "$-2a\\sqrt{3a}=-\\sqrt{(2a)^2\\cdot3a}$.",
+          "common_mistake": "Внести знак минус под квадратный корень.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.2.s3",
+            "distractors": [
+              {
+                "answer": "$\\sqrt{12a^3}$",
+                "error_code": "1.6.2.sign_abs",
+                "hint": "$-2a\\sqrt{3a}=-\\sqrt{(2a)^2\\cdot3a}$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.2-11","difficulty":1,"skill_id":"1.6.2.s4","skill":"выносить множитель из-под корня",
-          "statement":"Вынесите множитель из-под корня: $\\sqrt{12}$.","answer":"$2\\sqrt3$","solution":"$\\sqrt{12}=\\sqrt{4\\cdot3}=2\\sqrt3$.",
-          "common_mistake":"Вынести 4 вместо корня из 4.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.2-11",
+          "difficulty": 1,
+          "skill_id": "1.6.2.s4",
+          "skill": "выносить множитель из-под корня",
+          "statement": "Полностью вынесите множитель из-под корня: $\\sqrt{12}$.",
+          "answer": "$2\\sqrt3$",
+          "solution": "$\\sqrt{12}=\\sqrt{4\\cdot3}=2\\sqrt3$.",
+          "common_mistake": "Вынести 4 вместо корня из 4.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.2.s4",
+            "distractors": [
+              {
+                "answer": "$4\\sqrt3$",
+                "error_code": "1.6.2.partial",
+                "hint": "$\\sqrt{12}=\\sqrt{4\\cdot3}=2\\sqrt3$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.2-12","difficulty":3,"skill_id":"1.6.2.s4","skill":"выносить множитель из-под корня",
-          "statement":"Упростите $\\sqrt{108a^5}$ при $a\\ge0$.","answer":"$6a^2\\sqrt{3a}$","solution":"$108a^5=36a^4\\cdot3a$.",
-          "common_mistake":"Вынести a вместо a в квадрате.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.2-12",
+          "difficulty": 3,
+          "skill_id": "1.6.2.s4",
+          "skill": "выносить множитель из-под корня",
+          "statement": "Упростите $\\sqrt{108a^5}$ при $a\\ge0$.",
+          "answer": "$6a^2\\sqrt{3a}$",
+          "solution": "$108a^5=36a^4\\cdot3a$.",
+          "common_mistake": "Вынести a вместо a в квадрате.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.2.s4",
+            "distractors": [
+              {
+                "answer": "$6a\\sqrt{3a}$",
+                "error_code": "1.6.2.incomplete",
+                "hint": "$108a^5=36a^4\\cdot3a$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -663,8 +1135,11 @@
           "Каждое задание проверяет ровно один навык подтемы: упрощать выражения с корнями; приводить подобные радикалы; рационализировать простейший знаменатель; вычислять значения выражений.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: radicand_add, square_root, rationalize, fsu.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Подкоренные числа — полные квадраты или произведения полного квадрата на 2, 3, 5, 7.",
-          "Ответ записывать в виде $a\\sqrt{b}$ с несократимым подкоренным выражением."
+          "Перед приведением подобных радикалов извлекать квадратные множители; складывать коэффициенты только у одинаковых оставшихся радикалов. Не складывать подкоренные числа.",
+          "Использовать √(x²)=|x| и учитывать заданный знак переменной, включая граничный ноль. Сохранять область определения и ненулевой знаменатель.",
+          "При рационализации умножать числитель и знаменатель на один и тот же ненулевой множитель. Итоговый знаменатель не должен содержать корней; сокращение требовать явно, если оно проверяется.",
+          "При квадрате суммы с корнем учитывать удвоенное произведение; при произведении сопряжённых применять разность квадратов. Проверять тождества точно, без округления.",
+          "Форма ответа определяется заданием: рациональное число, сумма радикалов, дробь или выражение с переменной. Для иррациональных ответов использовать expression, а не числовой тип."
         ],
         "constraints_generic": false
       },
@@ -684,6 +1159,10 @@
         {
           "error_code": "1.6.3.fsu",
           "description": "Неверно раскрыть квадрат суммы с корнем."
+        },
+        {
+          "error_code": "1.6.3.sign_abs",
+          "description": "Заменить корень из квадрата переменной самой переменной без учёта модуля и знака."
         }
       ],
       "prerequisites": [
@@ -702,7 +1181,7 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "expression"
         },
         {
           "id": "E-1.6.3-02",
@@ -730,21 +1209,21 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "expression"
         },
         {
           "id": "E-1.6.3-04",
           "difficulty": 2,
           "skill_id": "1.6.3.s3",
           "skill": "рационализировать простейший знаменатель",
-          "statement": "Освободитесь от иррациональности в знаменателе: $\\dfrac{6}{\\sqrt{3}}$.",
+          "statement": "Освободись от иррациональности в знаменателе: $\\dfrac{6}{\\sqrt{3}}$.",
           "answer": "$2\\sqrt{3}$",
           "solution": "$\\dfrac{6\\sqrt3}{3}$.",
           "common_mistake": "Умножить только числитель.",
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "expression"
         },
         {
           "id": "E-1.6.3-05",
@@ -755,6 +1234,104 @@
           "answer": "$5$",
           "solution": "$5 - 4 = 1$; $\\sqrt{16} = 4$; $1 + 4 = 5$.",
           "common_mistake": "Раскрыть произведение как $\\sqrt5^2 - 2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.6.3-06",
+          "difficulty": 1,
+          "skill_id": "1.6.3.s1",
+          "skill": "упрощать выражения с корнями",
+          "statement": "Упростите $\\sqrt{80}$, полностью вынеся множитель из-под корня.",
+          "answer": "$4\\sqrt5$",
+          "solution": "$80=16\\cdot5$, поэтому $\\sqrt{80}=4\\sqrt5$.",
+          "common_mistake": "Сложить подкоренные числа, потерять модуль или изменить только числитель при рационализации.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.3-07",
+          "difficulty": 3,
+          "skill_id": "1.6.3.s1",
+          "skill": "упрощать выражения с корнями",
+          "statement": "Упростите $\\sqrt{32x^2}+\\sqrt{8x^2}$ при $x\\le0$.",
+          "answer": "$-6x\\sqrt2$",
+          "solution": "$\\sqrt{x^2}=|x|=-x$. Поэтому сумма равна $(4+2)|x|\\sqrt2=-6x\\sqrt2$.",
+          "common_mistake": "Сложить подкоренные числа, потерять модуль или изменить только числитель при рационализации.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.3-08",
+          "difficulty": 2,
+          "skill_id": "1.6.3.s2",
+          "skill": "приводить подобные радикалы",
+          "statement": "Упрости выражение с одинаковыми корнями: $8\\sqrt7-2\\sqrt7+3\\sqrt7$.",
+          "answer": "$9\\sqrt7$",
+          "solution": "Подкоренное число не меняется: $(8-2+3)\\sqrt7=9\\sqrt7$.",
+          "common_mistake": "Сложить подкоренные числа, потерять модуль или изменить только числитель при рационализации.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.3-09",
+          "difficulty": 3,
+          "skill_id": "1.6.3.s2",
+          "skill": "приводить подобные радикалы",
+          "statement": "Упростите $3\\sqrt{20}-2\\sqrt{45}+\\sqrt{80}$.",
+          "answer": "$4\\sqrt5$",
+          "solution": "$3\\cdot2\\sqrt5-2\\cdot3\\sqrt5+4\\sqrt5=(6-6+4)\\sqrt5=4\\sqrt5$.",
+          "common_mistake": "Сложить подкоренные числа, потерять модуль или изменить только числитель при рационализации.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.3-10",
+          "difficulty": 1,
+          "skill_id": "1.6.3.s3",
+          "skill": "рационализировать простейший знаменатель",
+          "statement": "Освободись от иррациональности в знаменателе: $\\dfrac1{\\sqrt3}$.",
+          "answer": "$\\dfrac{\\sqrt3}{3}$",
+          "solution": "Умножаем числитель и знаменатель на $\\sqrt3$: $\\dfrac{\\sqrt3}{3}$.",
+          "common_mistake": "Сложить подкоренные числа, потерять модуль или изменить только числитель при рационализации.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.3-11",
+          "difficulty": 3,
+          "skill_id": "1.6.3.s3",
+          "skill": "рационализировать простейший знаменатель",
+          "statement": "Освободись от иррациональности в знаменателе и сократи дробь: $\\dfrac{5}{3\\sqrt{10}}$.",
+          "answer": "$\\dfrac{\\sqrt{10}}{6}$",
+          "solution": "$\\dfrac{5\\sqrt{10}}{30}=\\dfrac{\\sqrt{10}}6$.",
+          "common_mistake": "Сложить подкоренные числа, потерять модуль или изменить только числитель при рационализации.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.6.3-12",
+          "difficulty": 2,
+          "skill_id": "1.6.3.s4",
+          "skill": "вычислять значения выражений",
+          "statement": "Вычислите $(\\sqrt{11}-3)(\\sqrt{11}+3)$.",
+          "answer": "$2$",
+          "solution": "Применяем разность квадратов: $(\\sqrt{11})^2-3^2=11-9=2$.",
+          "common_mistake": "Сложить подкоренные числа, потерять модуль или изменить только числитель при рационализации.",
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -783,7 +1360,7 @@
               }
             ]
           },
-          "answer_type": "number"
+          "answer_type": "expression"
         },
         {
           "id": "A-1.6.3-02",
@@ -829,14 +1406,14 @@
               }
             ]
           },
-          "answer_type": "number"
+          "answer_type": "expression"
         },
         {
           "id": "A-1.6.3-04",
           "difficulty": 2,
           "skill_id": "1.6.3.s3",
           "skill": "рационализировать простейший знаменатель",
-          "statement": "Освободитесь от иррациональности: $\\dfrac{10}{\\sqrt{5}}$.",
+          "statement": "Освободись от иррациональности в знаменателе: $\\dfrac{10}{\\sqrt{5}}$.",
           "answer": "$2\\sqrt{5}$",
           "solution": "$\\dfrac{10\\sqrt5}{5}$.",
           "requires_graph": false,
@@ -852,7 +1429,7 @@
               }
             ]
           },
-          "answer_type": "number"
+          "answer_type": "expression"
         },
         {
           "id": "A-1.6.3-05",
@@ -878,39 +1455,172 @@
           "answer_type": "number"
         },
         {
-          "id":"A-1.6.3-06","difficulty":1,"skill_id":"1.6.3.s1","skill":"упрощать выражения с корнями",
-          "statement":"Упростите $\\sqrt{50}$.","answer":"$5\\sqrt2$","solution":"$\\sqrt{50}=\\sqrt{25\\cdot2}=5\\sqrt2$.",
-          "common_mistake":"Вынести 25 вместо корня из 25.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.3-06",
+          "difficulty": 1,
+          "skill_id": "1.6.3.s1",
+          "skill": "упрощать выражения с корнями",
+          "statement": "Упростите $\\sqrt{50}$.",
+          "answer": "$5\\sqrt2$",
+          "solution": "$\\sqrt{50}=\\sqrt{25\\cdot2}=5\\sqrt2$.",
+          "common_mistake": "Вынести 25 вместо корня из 25.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.3.s1",
+            "distractors": [
+              {
+                "answer": "$25\\sqrt2$",
+                "error_code": "1.6.3.square_root",
+                "hint": "$\\sqrt{50}=\\sqrt{25\\cdot2}=5\\sqrt2$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.3-07","difficulty":3,"skill_id":"1.6.3.s1","skill":"упрощать выражения с корнями",
-          "statement":"Упростите $\\sqrt{75x^2}-\\sqrt{3x^2}$ при $x<0$.","answer":"$-4x\\sqrt3$","solution":"$\\sqrt{x^2}=|x|=-x$. Тогда $(5-1)|x|\\sqrt3=-4x\\sqrt3$.",
-          "common_mistake":"Заменить корень из x² на x при отрицательном x.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.3-07",
+          "difficulty": 3,
+          "skill_id": "1.6.3.s1",
+          "skill": "упрощать выражения с корнями",
+          "statement": "Упростите $\\sqrt{75x^2}-\\sqrt{3x^2}$ при $x<0$.",
+          "answer": "$-4x\\sqrt3$",
+          "solution": "$\\sqrt{x^2}=|x|=-x$. Тогда $(5-1)|x|\\sqrt3=-4x\\sqrt3$.",
+          "common_mistake": "Заменить корень из x² на x при отрицательном x.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.3.s1",
+            "distractors": [
+              {
+                "answer": "$4x\\sqrt3$",
+                "error_code": "1.6.3.sign_abs",
+                "hint": "$\\sqrt{x^2}=|x|=-x$. Тогда $(5-1)|x|\\sqrt3=-4x\\sqrt3$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.3-08","difficulty":2,"skill_id":"1.6.3.s2","skill":"приводить подобные радикалы",
-          "statement":"Упростите $7\\sqrt5-3\\sqrt5+\\sqrt5$.","answer":"$5\\sqrt5$","solution":"$(7-3+1)\\sqrt5=5\\sqrt5$.",
-          "common_mistake":"Потерять коэффициент 1 перед последним корнем.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.3-08",
+          "difficulty": 2,
+          "skill_id": "1.6.3.s2",
+          "skill": "приводить подобные радикалы",
+          "statement": "Упростите $7\\sqrt5-3\\sqrt5+\\sqrt5$.",
+          "answer": "$5\\sqrt5$",
+          "solution": "$(7-3+1)\\sqrt5=5\\sqrt5$.",
+          "common_mistake": "Потерять коэффициент 1 перед последним корнем.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.3.s2",
+            "distractors": [
+              {
+                "answer": "$5\\sqrt{15}$",
+                "error_code": "1.6.3.radicand_add",
+                "hint": "$(7-3+1)\\sqrt5=5\\sqrt5$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.3-09","difficulty":3,"skill_id":"1.6.3.s2","skill":"приводить подобные радикалы",
-          "statement":"Упростите $2\\sqrt{48}-3\\sqrt{27}+\\sqrt{75}$.","answer":"$4\\sqrt3$","solution":"$8\\sqrt3-9\\sqrt3+5\\sqrt3=4\\sqrt3$.",
-          "common_mistake":"Не вынести квадратные множители перед приведением подобных.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.3-09",
+          "difficulty": 3,
+          "skill_id": "1.6.3.s2",
+          "skill": "приводить подобные радикалы",
+          "statement": "Упростите $2\\sqrt{48}-3\\sqrt{27}+\\sqrt{75}$.",
+          "answer": "$4\\sqrt3$",
+          "solution": "$8\\sqrt3-9\\sqrt3+5\\sqrt3=4\\sqrt3$.",
+          "common_mistake": "Не вынести квадратные множители перед приведением подобных.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.3.s2",
+            "distractors": [
+              {
+                "answer": "$4\\sqrt{150}$",
+                "error_code": "1.6.3.radicand_add",
+                "hint": "$8\\sqrt3-9\\sqrt3+5\\sqrt3=4\\sqrt3$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.3-10","difficulty":1,"skill_id":"1.6.3.s3","skill":"рационализировать простейший знаменатель",
-          "statement":"Освободитесь от иррациональности в знаменателе: $\\dfrac1{\\sqrt5}$.","answer":"$\\dfrac{\\sqrt5}{5}$","solution":"Домножаем числитель и знаменатель на $\\sqrt5$.",
-          "common_mistake":"Домножить только числитель.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.3-10",
+          "difficulty": 1,
+          "skill_id": "1.6.3.s3",
+          "skill": "рационализировать простейший знаменатель",
+          "statement": "Освободись от иррациональности в знаменателе: $\\dfrac1{\\sqrt5}$.",
+          "answer": "$\\dfrac{\\sqrt5}{5}$",
+          "solution": "Домножаем числитель и знаменатель на $\\sqrt5$.",
+          "common_mistake": "Домножить только числитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.3.s3",
+            "distractors": [
+              {
+                "answer": "$\\sqrt5$",
+                "error_code": "1.6.3.rationalize",
+                "hint": "Домножаем числитель и знаменатель на $\\sqrt5$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.3-11","difficulty":3,"skill_id":"1.6.3.s3","skill":"рационализировать простейший знаменатель",
-          "statement":"Освободитесь от иррациональности в знаменателе: $\\dfrac{3}{2\\sqrt6}$.","answer":"$\\dfrac{\\sqrt6}{4}$","solution":"$\\dfrac{3\\sqrt6}{12}=\\dfrac{\\sqrt6}{4}$.",
-          "common_mistake":"Не сократить полученную дробь.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"expression"
+          "id": "A-1.6.3-11",
+          "difficulty": 3,
+          "skill_id": "1.6.3.s3",
+          "skill": "рационализировать простейший знаменатель",
+          "statement": "Освободись от иррациональности в знаменателе: $\\dfrac{3}{2\\sqrt6}$.",
+          "answer": "$\\dfrac{\\sqrt6}{4}$",
+          "solution": "$\\dfrac{3\\sqrt6}{12}=\\dfrac{\\sqrt6}{4}$.",
+          "common_mistake": "Не сократить полученную дробь.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.6.3.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{\\sqrt6}{2}$",
+                "error_code": "1.6.3.rationalize",
+                "hint": "$\\dfrac{3\\sqrt6}{12}=\\dfrac{\\sqrt6}{4}$."
+              }
+            ]
+          }
         },
         {
-          "id":"A-1.6.3-12","difficulty":2,"skill_id":"1.6.3.s4","skill":"вычислять значения выражений",
-          "statement":"Вычислите $(\\sqrt7-2)(\\sqrt7+2)$.","answer":"$3$","solution":"По формуле разности квадратов: $7-4=3$.",
-          "common_mistake":"Не применить формулу разности квадратов.","requires_graph":false,"notation":"latex","status":"authored","answer_type":"number"
+          "id": "A-1.6.3-12",
+          "difficulty": 2,
+          "skill_id": "1.6.3.s4",
+          "skill": "вычислять значения выражений",
+          "statement": "Вычислите $(\\sqrt7-2)(\\sqrt7+2)$.",
+          "answer": "$3$",
+          "solution": "По формуле разности квадратов: $7-4=3$.",
+          "common_mistake": "Не применить формулу разности квадратов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.6.3.s4",
+            "distractors": [
+              {
+                "answer": "$5$",
+                "error_code": "1.6.3.fsu",
+                "hint": "По формуле разности квадратов: $7-4=3$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,

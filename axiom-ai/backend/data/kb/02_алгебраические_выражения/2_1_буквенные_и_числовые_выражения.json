@@ -51,6 +51,54 @@
         {
           "skill_id": "2.1.1.s4",
           "title": "вычислять выражения с дробями"
+        },
+        {
+          "skill_id": "calc_product",
+          "title": "Подстановка и умножение"
+        },
+        {
+          "skill_id": "calc_quotient",
+          "title": "Деление в формуле"
+        },
+        {
+          "skill_id": "calc_brackets",
+          "title": "Скобки и порядок действий"
+        },
+        {
+          "skill_id": "calc_powers",
+          "title": "Степени и корни в формулах"
+        },
+        {
+          "skill_id": "calc_decimals",
+          "title": "Десятичные числа"
+        },
+        {
+          "skill_id": "calc_units",
+          "title": "Единицы измерения"
+        },
+        {
+          "skill_id": "calc_unknown_product",
+          "title": "Неизвестный множитель"
+        },
+        {
+          "skill_id": "calc_unknown_fraction",
+          "title": "Неизвестное в дроби"
+        },
+        {
+          "skill_id": "calc_unknown_linear",
+          "title": "Несколько обратных действий"
+        },
+        {
+          "skill_id": "calc_unknown_square",
+          "title": "Неизвестное в квадрате"
+        },
+        {
+          "skill_id": "calc_percent",
+          "title": "Формулы с процентами"
+        },
+        {
+          "skill_id": "calc_mixed",
+          "title": "Смешанные расчёты"
         }
       ],
       "difficulty_levels": {
@@ -69,8 +117,10 @@
           "Каждое задание проверяет ровно один навык подтемы: подставлять значения переменных; соблюдать порядок действий; работать с отрицательными значениями; вычислять выражения с дробями.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: substitution, order, negative, fraction.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Значения переменных — целые или простые дроби; хотя бы одно отрицательное значение на difficulty 2–3.",
-          "В задачах на ОДЗ знаменатели — линейные или разложимые квадратичные выражения."
+          "Подставлять каждое заданное значение во все вхождения соответствующей переменной. Отрицательное значение при подстановке заключать в скобки; различать -a² и (-a)².",
+          "Сначала вычислять степени и действия внутри скобок, затем умножение/деление, затем сложение/вычитание. Дробная черта группирует весь числитель и весь знаменатель.",
+          "Перед вычислением проверять все знаменатели при заданных значениях. Не сокращать ограничения исходного выражения; задания на поиск всей области допустимых значений относятся к следующей подтеме.",
+          "Использовать целые и рациональные значения, на уровнях 2–3 включать отрицательные числа и дроби без обязательного требования отрицательного значения в каждой карточке. Вычислять точно, не округлять без запроса."
         ],
         "constraints_generic": false
       },
@@ -161,6 +211,104 @@
           "answer": "$7$",
           "solution": "$-9 + (-4)^2 = -9 + 16 = 7$.",
           "common_mistake": "Взять $-a^2 = 9$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-06",
+          "difficulty": 2,
+          "skill_id": "2.1.1.s1",
+          "skill": "подставлять значения переменных",
+          "statement": "Найдите значение $2a-3b$ при $a=-3$, $b=4$.",
+          "answer": "$-18$",
+          "solution": "$2\\cdot(-3)-3\\cdot4=-6-12=-18$.",
+          "common_mistake": "Потерять скобки при подстановке отрицательного числа или нарушить порядок действий.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-07",
+          "difficulty": 3,
+          "skill_id": "2.1.1.s1",
+          "skill": "подставлять значения переменных",
+          "statement": "Найдите значение $\\dfrac{(a-2b)^2}{a+b}$ при $a=-1$, $b=3$.",
+          "answer": "$\\dfrac{49}{2}$",
+          "solution": "Знаменатель $-1+3=2\\ne0$. Числитель $(-1-6)^2=49$, ответ $\\dfrac{49}{2}$.",
+          "common_mistake": "Потерять скобки при подстановке отрицательного числа или нарушить порядок действий.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-08",
+          "difficulty": 2,
+          "skill_id": "2.1.1.s2",
+          "skill": "соблюдать порядок действий",
+          "statement": "Найдите значение $3x^2-2(x+1)$ при $x=-2$.",
+          "answer": "$14$",
+          "solution": "Сначала квадрат и скобки: $x^2=4$, $x+1=-1$. Затем $3\\cdot4-2\\cdot(-1)=14$.",
+          "common_mistake": "Потерять скобки при подстановке отрицательного числа или нарушить порядок действий.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-09",
+          "difficulty": 3,
+          "skill_id": "2.1.1.s2",
+          "skill": "соблюдать порядок действий",
+          "statement": "Найдите значение $\\dfrac{(a+1)^2-2a}{a-1}$ при $a=-2$.",
+          "answer": "$-\\dfrac{5}{3}$",
+          "solution": "Знаменатель $-2-1=-3\\ne0$. Числитель $(-1)^2-2\\cdot(-2)=5$. Ответ $-\\dfrac53$.",
+          "common_mistake": "Потерять скобки при подстановке отрицательного числа или нарушить порядок действий.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-10",
+          "difficulty": 1,
+          "skill_id": "2.1.1.s3",
+          "skill": "работать с отрицательными значениями",
+          "statement": "Найдите значение $7-2x$ при $x=-3$.",
+          "answer": "$13$",
+          "solution": "$7-2\\cdot(-3)=7+6=13$.",
+          "common_mistake": "Потерять скобки при подстановке отрицательного числа или нарушить порядок действий.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-11",
+          "difficulty": 1,
+          "skill_id": "2.1.1.s4",
+          "skill": "вычислять выражения с дробями",
+          "statement": "Найдите значение $\\dfrac{a+b}{4}$ при $a=2$, $b=6$.",
+          "answer": "$2$",
+          "solution": "Дробная черта объединяет весь числитель: $(2+6):4=2$.",
+          "common_mistake": "Потерять скобки при подстановке отрицательного числа или нарушить порядок действий.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-2.1.1-12",
+          "difficulty": 3,
+          "skill_id": "2.1.1.s4",
+          "skill": "вычислять выражения с дробями",
+          "statement": "Найдите значение $\\dfrac{2x-y}{x+y}$ при $x=-\\dfrac12$, $y=\\dfrac34$.",
+          "answer": "$-7$",
+          "solution": "Числитель $-1-\\dfrac34=-\\dfrac74$, знаменатель $-\\dfrac12+\\dfrac34=\\dfrac14\\ne0$. Частное равно $-7$.",
+          "common_mistake": "Потерять скобки при подстановке отрицательного числа или нарушить порядок действий.",
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -294,7 +442,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$-22$",
+                "error_code": "2.1.1.negative",
+                "hint": "$3\\cdot(-2)^2-2\\cdot5=12-10=2$."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.1-07",
@@ -307,7 +465,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$9$",
+                "error_code": "2.1.1.substitution",
+                "hint": "$\\dfrac{(4-(-1))^2}{2+(-1)}=\\dfrac{25}{1}=25$."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.1-08",
@@ -320,7 +488,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$55$",
+                "error_code": "2.1.1.order",
+                "hint": "Сначала степень и скобки: $4^2=16$, $16-5=11$. Затем $2+3\\cdot11=35$."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.1-09",
@@ -333,7 +511,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$5$",
+                "error_code": "2.1.1.negative",
+                "hint": "$\\dfrac{(-1)^2-(-3)^2}{2}=\\dfrac{1-9}{2}=-4$."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.1-10",
@@ -346,7 +534,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$11$",
+                "error_code": "2.1.1.negative",
+                "hint": "$3\\cdot(-2)+5=-6+5=-1$."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.1-11",
@@ -359,7 +557,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$5{,}5$",
+                "error_code": "2.1.1.fraction",
+                "hint": "$\\dfrac{3+5}{2}=4$."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.1-12",
@@ -372,7 +580,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$\\dfrac15$",
+                "error_code": "2.1.1.fraction",
+                "hint": "$x-y=\\dfrac56$, $x+y=\\dfrac16$, поэтому $\\dfrac{5/6}{1/6}=5$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -422,8 +640,10 @@
           "Каждое задание проверяет ровно один навык подтемы: находить ограничения знаменателя; определять область допустимых значений; проверять допустимость значения; учитывать несколько ограничений.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: numerator, sign, partial, strict.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Значения переменных — целые или простые дроби; хотя бы одно отрицательное значение на difficulty 2–3.",
-          "В задачах на ОДЗ знаменатели — линейные или разложимые квадратичные выражения."
+          "В исходном выражении каждый знаменатель ненулевой. Проверять все множители, включая повторные, и сохранять ограничения после сокращения; нулевой числитель допустим.",
+          "Для арифметического корня требуется неотрицательное подкоренное выражение. Если корень стоит в знаменателе, его подкоренное выражение строго положительно.",
+          "ОДЗ — пересечение всех исходных условий. Проверять включение граничных точек и выколотых значений; не путать поиск запрещённых значений со всем множеством допустимых.",
+          "Для проверки отдельного значения подставлять его во все ограничения без обязательного вычисления самого выражения. При разложении знаменателя допустимы явные произведения линейных множителей любой указанной степени."
         ],
         "constraints_generic": false
       },
@@ -518,6 +738,104 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "interval"
+        },
+        {
+          "id": "E-2.1.2-06",
+          "difficulty": 2,
+          "skill_id": "2.1.2.s1",
+          "skill": "находить ограничения знаменателя",
+          "statement": "При каких значениях $x$ знаменатель дроби $\\dfrac{2}{x^2-16}$ равен нулю?",
+          "answer": "$-4; 4$",
+          "solution": "$x^2-16=(x-4)(x+4)$, поэтому знаменатель равен нулю при $x=-4$ или $x=4$.",
+          "common_mistake": "Потерять исходное ограничение, проверить только числитель или включить нулевой знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-2.1.2-07",
+          "difficulty": 3,
+          "skill_id": "2.1.2.s1",
+          "skill": "находить ограничения знаменателя",
+          "statement": "Найдите все значения $x$, при которых знаменатель дроби $\\dfrac{x-2}{(x-2)^2(x+3)}$ равен нулю.",
+          "answer": "$-3; 2$",
+          "solution": "Знаменатель равен нулю при $x=-3$ или $x=2$. Нулевой числитель при $x=2$ не делает исходную дробь определённой.",
+          "common_mistake": "Потерять исходное ограничение, проверить только числитель или включить нулевой знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-2.1.2-08",
+          "difficulty": 2,
+          "skill_id": "2.1.2.s2",
+          "skill": "определять область допустимых значений",
+          "statement": "Найдите ОДЗ выражения $\\dfrac{x-4}{x^2-16}$.",
+          "answer": "$x\\ne-4$, $x\\ne4$",
+          "solution": "Знаменатель $(x-4)(x+4)$ ненулевой при $x\\ne4$, $x\\ne-4$. Сокращение не возвращает исключённое значение $4$.",
+          "common_mistake": "Потерять исходное ограничение, проверить только числитель или включить нулевой знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-2.1.2-09",
+          "difficulty": 3,
+          "skill_id": "2.1.2.s2",
+          "skill": "определять область допустимых значений",
+          "statement": "Найдите ОДЗ выражения $\\dfrac{\\sqrt{x+2}}{x-1}$.",
+          "answer": "$[-2;1)\\cup(1;+\\infty)$",
+          "solution": "Под корнем требуется $x+2\\ge0$, в знаменателе $x-1\\ne0$. Поэтому $x\\ge-2$, $x\\ne1$.",
+          "common_mistake": "Потерять исходное ограничение, проверить только числитель или включить нулевой знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "interval"
+        },
+        {
+          "id": "E-2.1.2-10",
+          "difficulty": 1,
+          "skill_id": "2.1.2.s3",
+          "skill": "проверять допустимость значения",
+          "statement": "Допустимо ли значение $x=0$ для выражения $\\dfrac{x}{x+2}$?",
+          "answer": "да",
+          "solution": "Знаменатель равен $2\\ne0$. Нулевой числитель допустим.",
+          "common_mistake": "Потерять исходное ограничение, проверить только числитель или включить нулевой знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-2.1.2-11",
+          "difficulty": 3,
+          "skill_id": "2.1.2.s3",
+          "skill": "проверять допустимость значения",
+          "statement": "Допустимо ли значение $x=3$ для выражения $\\dfrac{\\sqrt{x+1}}{\\sqrt{3-x}}$?",
+          "answer": "нет",
+          "solution": "Числитель определён, но знаменатель $\\sqrt0=0$. Для корня в знаменателе требуется $3-x>0$, а не только $3-x\\ge0$.",
+          "common_mistake": "Потерять исходное ограничение, проверить только числитель или включить нулевой знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-2.1.2-12",
+          "difficulty": 1,
+          "skill_id": "2.1.2.s4",
+          "skill": "учитывать несколько ограничений",
+          "statement": "Найдите ОДЗ выражения $\\dfrac1{x-1}+\\dfrac1{x+3}$.",
+          "answer": "$x\\ne1$, $x\\ne-3$",
+          "solution": "Требуется одновременно $x-1\\ne0$ и $x+3\\ne0$, то есть $x\\ne1$, $x\\ne-3$.",
+          "common_mistake": "Потерять исходное ограничение, проверить только числитель или включить нулевой знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
         }
       ],
       "assessment_pool": [
@@ -647,7 +965,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number_set"
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "2.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$5$",
+                "error_code": "2.1.2.partial",
+                "hint": "$x^2-25=(x-5)(x+5)=0$, поэтому $x=-5$ или $x=5$."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.2-07",
@@ -660,7 +988,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number_set"
+          "answer_type": "number_set",
+          "diagnostic": {
+            "isolates": "2.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$2; 4$",
+                "error_code": "2.1.2.partial",
+                "hint": "Произведение равно нулю при $x=-1$, $x=2$ или $x=4$."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.2-08",
@@ -673,7 +1011,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$x\\ne3$",
+                "error_code": "2.1.2.partial",
+                "hint": "$x^2-9=(x-3)(x+3)\\ne0$, поэтому $x\\ne-3$ и $x\\ne3$."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.2-09",
@@ -686,7 +1034,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "interval"
+          "answer_type": "interval",
+          "diagnostic": {
+            "isolates": "2.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$(1;5)\\cup(5;+\\infty)$",
+                "error_code": "2.1.2.strict",
+                "hint": "Для корня требуется $x\\ge1$, а знаменатель не должен равняться нулю: $x\\ne5$."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.2-10",
@@ -699,7 +1057,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "text"
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "2.1.2.s3",
+            "distractors": [
+              {
+                "answer": "нет",
+                "error_code": "2.1.2.numerator",
+                "hint": "При $x=4$ знаменатель равен $1$, а не нулю, поэтому значение допустимо."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.2-11",
@@ -712,7 +1080,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "text"
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "2.1.2.s3",
+            "distractors": [
+              {
+                "answer": "да",
+                "error_code": "2.1.2.partial",
+                "hint": "Подкоренное выражение допустимо, но $x^2-4=0$ при $x=2$, поэтому значение недопустимо."
+              }
+            ]
+          }
         },
         {
           "id": "A-2.1.2-12",
@@ -725,7 +1103,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$x\\ne0$",
+                "error_code": "2.1.2.partial",
+                "hint": "Оба знаменателя должны быть ненулевыми: $x\\ne0$ и $x+2\\ne0$, то есть $x\\ne-2$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,

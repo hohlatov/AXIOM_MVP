@@ -27,8 +27,8 @@
     }
   },
   "subtopic_count": 3,
-  "example_count": 15,
-  "assessment_task_count": 15,
+  "example_count": 18,
+  "assessment_task_count": 18,
   "subtopics": [
     {
       "subtopic_id": "10.4.1",
@@ -51,6 +51,14 @@
         {
           "skill_id": "10.4.1.s4",
           "title": "находить площадь круга"
+        },
+        {
+          "skill_id": "10.4.1.chord_products",
+          "title": "Применять теорему о произведениях отрезков пересекающихся хорд"
+        },
+        {
+          "skill_id": "10.4.1.inscribed_circumscribed",
+          "title": "Использовать связи вписанных и описанных окружностей с многоугольниками"
         }
       ],
       "difficulty_levels": {
@@ -66,7 +74,7 @@
         "avoid_recent_student_tasks": true,
         "target_student_weak_skills": true,
         "constraints": [
-          "Каждое задание проверяет ровно один навык подтемы: использовать радиус и диаметр; работать с хордами; находить длину окружности; находить площадь круга.",
+          "Каждое задание проверяет ровно один основной навык подтемы: использовать радиус и диаметр; работать с хордами; находить длину окружности; находить площадь круга; Применять теорему о произведениях отрезков пересекающихся хорд; Использовать связи вписанных и описанных окружностей с многоугольниками.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: r_d, length_area, chord_half, pi.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
           "Ответы с $\\pi$ оставлять в виде $k\\pi$; дуги и углы — целые градусы, вписанный угол — половина дуги.",
@@ -236,6 +244,34 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.1-chord_products",
+          "difficulty": 1,
+          "skill_id": "10.4.1.chord_products",
+          "skill": "Применять теорему о произведениях отрезков пересекающихся хорд",
+          "statement": "Хорды $AB$ и $CD$ пересекаются в точке $E$. $AE=3$, $EB=8$, $CE=4$. Найдите $ED$.",
+          "answer": "6",
+          "solution": "$AE\\cdot EB=CE\\cdot ED$, поэтому $ED=3\\cdot8/4=6$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте, какие элементы входят в применяемую формулу."
+        },
+        {
+          "id": "E-10.4.1-inscribed_circumscribed",
+          "difficulty": 1,
+          "skill_id": "10.4.1.inscribed_circumscribed",
+          "skill": "Использовать связи вписанных и описанных окружностей с многоугольниками",
+          "statement": "В квадрат вписана окружность радиуса 7. Найдите сторону квадрата.",
+          "answer": "14",
+          "solution": "Сторона квадрата равна диаметру вписанной окружности: $a=2r=14$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте, какие элементы входят в применяемую формулу."
         }
       ],
       "assessment_pool": [
@@ -363,6 +399,40 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-10.4.1-chord_products",
+          "difficulty": 1,
+          "skill_id": "10.4.1.chord_products",
+          "skill": "Применять теорему о произведениях отрезков пересекающихся хорд",
+          "statement": "Хорды $AB$ и $CD$ пересекаются в точке $E$. $AE=5$, $EB=9$, $CE=3$. Найдите $ED$.",
+          "answer": "15",
+          "solution": "$ED=AE\\cdot EB/CE=5\\cdot9/3=15$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.4.1.chord_products",
+            "distractors": []
+          }
+        },
+        {
+          "id": "A-10.4.1-inscribed_circumscribed",
+          "difficulty": 1,
+          "skill_id": "10.4.1.inscribed_circumscribed",
+          "skill": "Использовать связи вписанных и описанных окружностей с многоугольниками",
+          "statement": "Четырёхугольник вписан в окружность. Один из его углов равен $73^\\circ$. Найдите противоположный угол в градусах.",
+          "answer": "107",
+          "solution": "Сумма противоположных углов вписанного четырёхугольника равна $180^\\circ$: $180-73=107$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.4.1.inscribed_circumscribed",
+            "distractors": []
+          }
         }
       ],
       "common_errors_generic": false,
@@ -870,6 +940,10 @@
         {
           "skill_id": "10.4.3.s4",
           "title": "решать задачи на углы"
+        },
+        {
+          "skill_id": "10.4.3.secant_product",
+          "title": "Применять теорему о касательной и секущей"
         }
       ],
       "difficulty_levels": {
@@ -885,7 +959,7 @@
         "avoid_recent_student_tasks": true,
         "target_student_weak_skills": true,
         "constraints": [
-          "Каждое задание проверяет ровно один навык подтемы: использовать перпендикулярность радиуса касательной; использовать равенство касательных; решать задачи на длины; решать задачи на углы.",
+          "Каждое задание проверяет ровно один основной навык подтемы: использовать перпендикулярность радиуса касательной; использовать равенство касательных; решать задачи на длины; решать задачи на углы; Применять теорему о касательной и секущей.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: perp, tangent_eq, hyp, angle.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
           "Ответы с $\\pi$ оставлять в виде $k\\pi$; дуги и углы — целые градусы, вписанный угол — половина дуги.",
@@ -1050,6 +1124,20 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "expression"
+        },
+        {
+          "id": "E-10.4.3-secant_product",
+          "difficulty": 1,
+          "skill_id": "10.4.3.secant_product",
+          "skill": "Применять теорему о касательной и секущей",
+          "statement": "Из точки $P$ проведены касательная $PT$ и секущая $PAB$; $PA=4$, $PB=25$. Найдите $PT$.",
+          "answer": "10",
+          "solution": "$PT^2=PA\\cdot PB=100$, поэтому $PT=10$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "common_mistake": "Проверьте, какие элементы входят в применяемую формулу."
         }
       ],
       "assessment_pool": [
@@ -1263,6 +1351,23 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "expression"
+        },
+        {
+          "id": "A-10.4.3-secant_product",
+          "difficulty": 1,
+          "skill_id": "10.4.3.secant_product",
+          "skill": "Применять теорему о касательной и секущей",
+          "statement": "Из точки $P$ проведены касательная $PT$ и секущая $PAB$; $PA=9$, $PB=16$. Найдите $PT$.",
+          "answer": "12",
+          "solution": "$PT^2=9\\cdot16=144$, поэтому $PT=12$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.4.3.secant_product",
+            "distractors": []
+          }
         }
       ],
       "common_errors_generic": false,

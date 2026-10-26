@@ -294,7 +294,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.1.s1"
+          }
         },
         {
           "id": "A-2.3.1-07",
@@ -307,7 +310,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.1.s1"
+          }
         },
         {
           "id": "A-2.3.1-08",
@@ -320,7 +326,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.1.s2"
+          }
         },
         {
           "id": "A-2.3.1-09",
@@ -333,7 +342,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.1.s2"
+          }
         },
         {
           "id": "A-2.3.1-10",
@@ -346,7 +358,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "text"
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "2.3.1.s3"
+          }
         },
         {
           "id": "A-2.3.1-11",
@@ -359,7 +374,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "text"
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "2.3.1.s3"
+          }
         },
         {
           "id": "A-2.3.1-12",
@@ -372,7 +390,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "2.3.1.s4"
+          }
         }
       ],
       "common_errors_generic": false,
@@ -647,7 +668,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.2.s1"
+          }
         },
         {
           "id": "A-2.3.2-07",
@@ -660,7 +684,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.2.s1"
+          }
         },
         {
           "id": "A-2.3.2-08",
@@ -673,7 +700,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.2.s2"
+          }
         },
         {
           "id": "A-2.3.2-09",
@@ -686,7 +716,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.2.s3"
+          }
         },
         {
           "id": "A-2.3.2-10",
@@ -699,7 +732,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.2.s3"
+          }
         },
         {
           "id": "A-2.3.2-11",
@@ -712,7 +748,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.2.s4"
+          }
         },
         {
           "id": "A-2.3.2-12",
@@ -725,7 +764,10 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "2.3.2.s4"
+          }
         }
       ],
       "common_errors_generic": false,

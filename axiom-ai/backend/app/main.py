@@ -19,7 +19,18 @@ from .repository import TaskRepository
 from .schemas import GradeRequest, GradeResponse, TaskGradeRequest, ShortAnswerRequest, ShortAnswerResponse, TutorRequest, TutorTaskRequest, TutorResponse, TogetherRequest, TogetherResponse, SkillGenerateRequest, SkillTheoryRequest, SkillCheckRequest, SkillTaskCheckRequest, AITutorRequest, AITutorResponse
 from .skills import SkillsService
 from .together import SolveTogether
+from .knowledge_graph import KnowledgeGraph
+from .practice_graph import all_practice_graphs
 from .structural import structural_check
+from .diagnostics import DiagnosticPilot
+from .task6_diagnostics import Task6Diagnostics
+from .schemas import Task6DiagnosticRequest, Task6AnalysisRequest, Task6BlitzRequest
+from .task6_analysis import Task6SolutionAnalyzer
+from .schemas import DiagnosticRequest, WrittenAnalysisRequest
+from .written_analysis import analyze_solution, analyze_for_task
+from .bank_practice import BankPractice
+from .schemas import BankPracticeNextRequest, BankPracticeCheckRequest, BankPracticeCoachRequest, BankPracticeProgressRequest
+from .practice_progress import progress as practice_progress
 from .exam import check_short_answer
 
 load_dotenv()
@@ -30,6 +41,12 @@ tutor = ShortTaskTutor()
 together = SolveTogether()
 skills = SkillsService(ROOT/"data"/"kb")
 ai_tutor = AITutorService(ROOT/"data"/"kb")
+
+diagnostics = DiagnosticPilot()
+task6_diagnostics = Task6Diagnostics()
+task6_analyzer = Task6SolutionAnalyzer(task6_diagnostics, repo.raw)
+bank_practice = BankPractice(skills)
+knowledge_graph = KnowledgeGraph(skills._topics, repo.raw, all_practice_graphs(bank_practice.cards, bank_practice.policy))
 
 app = FastAPI(title="AXIOM OGE MVP API", version="1.0.0")
 app.mount("/task-assets", StaticFiles(directory=ROOT/"assets"), name="task-assets")
@@ -85,6 +102,145 @@ def ai_tutor_chat(req: AITutorRequest):
         raise HTTPException(502, f"AI-репетитор временно недоступен: {exc}") from exc
 
 
+@app.get("/api/diagnostics/pilot")
+def diagnostic_catalogue():
+    return diagnostics.catalogue()
+
+
+@app.post("/api/diagnostics/pilot/next")
+def diagnostic_next(req: DiagnosticRequest):
+    try:
+        return diagnostics.run([answer.model_dump() for answer in req.answers], req.version, req.analysis_context.model_dump() if req.analysis_context else None, req.case_id)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.get("/api/diagnostics/task6")
+def task6_catalogue():
+    return {**task6_diagnostics.catalogue(), "analysis_enabled": task6_analyzer.enabled}
+
+
+@app.get("/api/diagnostics/task6/{task_id}/steps")
+def task6_step_lessons(task_id: str):
+    try:
+        return task6_diagnostics.step_lessons(task_id)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/diagnostics/task6/blitz")
+def task6_blitz(req: Task6BlitzRequest):
+    expected_ids = list(task6_diagnostics.profiles)
+    if [a.task_id for a in req.answers] != expected_ids:
+        raise HTTPException(422, "Заверши все задания блица по порядку.")
+    # Reload the fixed bank independently of the in-memory exam cache.
+    bank = {t['id']: t for t in repo.review_variants(6)}
+    results = [{'task_id': a.task_id, 'answer': a.answer,
+                'correct': bool(a.answer.strip()) and check_short_answer(a.answer, repo.get_private(a.task_id).get('answer')),
+                'skipped': not bool(a.answer.strip())}
+               for a in req.answers if a.task_id in bank]
+    correct = sum(r['correct'] for r in results)
+    return {'results': results, 'correct': correct, 'incorrect': sum(not r['correct'] and not r['skipped'] for r in results),
+            'skipped': sum(r['skipped'] for r in results),
+            'total': len(results), 'mastery_claim': False}
+
+
+@app.post("/api/diagnostics/task6/next")
+def task6_next(req: Task6DiagnosticRequest):
+    try:
+        seed = task6_analyzer.verify(req.analysis_token, req.task_id, req.source_solution, req.source_answer) if req.analysis_token else None
+        return task6_diagnostics.run(req.task_id, [a.model_dump() for a in req.answers],
+                                     req.version, req.source_answer, req.source_solution, req.source_assisted, seed, req.automatic)
+    except (ValueError, ZeroDivisionError) as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/diagnostics/task6/help/start")
+def task6_help_start(req: Task6AnalysisRequest):
+    try:
+        if req.task_id not in task6_diagnostics.profiles:
+            raise ValueError("Для этого задания помощь пока не подготовлена.")
+        result = task6_analyzer.analyze(req.task_id, req.student_solution, req.final_answer) if req.student_solution.strip() and req.focus_step is None else {}
+        token = result.get("analysis_token")
+        if req.focus_step is not None:
+            method = task6_diagnostics.profiles[req.task_id]['methods'][0]
+            if req.focus_step >= len(method['steps']):
+                raise ValueError("Такого шага нет в этом задании.")
+            token = task6_analyzer._sign({'task_id': req.task_id,
+                'source_hash': task6_analyzer._source_hash(req.student_solution, req.final_answer),
+                'version': task6_diagnostics.data['version'], 'method_id': method['id'],
+                'step_index': req.focus_step, 'explicit_focus': True, 'after_explanation': req.after_explanation})
+        if not token:
+            method = task6_diagnostics.profiles[req.task_id]['methods'][0]
+            token = task6_analyzer._sign({'task_id': req.task_id,
+                'source_hash': task6_analyzer._source_hash(req.student_solution, req.final_answer),
+                'version': task6_diagnostics.data['version'], 'method_id': method['id'], 'step_index': 0})
+        seed = task6_analyzer.verify(token, req.task_id, req.student_solution, req.final_answer)
+        view = task6_diagnostics.run(req.task_id, [], source_answer=req.final_answer,
+            source_solution=req.student_solution, analysis_seed=seed, automatic=True)
+        return {**view, 'analysis_token': token}
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/diagnostics/task6/analyze")
+def task6_analyze(req: Task6AnalysisRequest):
+    try:
+        return task6_analyzer.analyze(req.task_id, req.student_solution, req.final_answer)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/diagnostics/analyze-solution")
+def analyze_written_solution(req: WrittenAnalysisRequest):
+    statement = req.statement
+    if req.task_id:
+        task = repo.get_private(req.task_id) or skills._generated.get(req.task_id)
+        if not task:
+            raise HTTPException(404, "Исходное задание не найдено.")
+        statement = task.get("condition") or task.get("statement") or statement
+    return analyze_solution(statement, req.student_solution, req.final_answer)
+
+
+@app.get("/api/practice/bank/catalogue")
+def bank_practice_catalogue():
+    return bank_practice.catalogue()
+
+
+@app.post("/api/practice/bank/progress")
+def bank_practice_progress(req: BankPracticeProgressRequest):
+    try:
+        return practice_progress(bank_practice,req.branch,req.receipts,req.context_token,req.progress_token,req.number)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+
+
+@app.post("/api/practice/bank/next")
+def bank_practice_next(req: BankPracticeNextRequest):
+    try:
+        return bank_practice.next(req.number, req.difficulty, req.previous_ids, req.receipts, req.restart, req.context_token, req.branch, req.dev_stage_id)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/practice/bank/check")
+def bank_practice_check(req: BankPracticeCheckRequest):
+    if not req.dev_accept_correct and not req.answer.strip() and not req.solution.strip():
+        raise HTTPException(422, "Запиши ответ или решение.")
+    try:
+        return bank_practice.check(req.task_id, req.answer, req.solution, req.context_token, req.help_token, req.assisted, req.dev_accept_correct)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/practice/bank/hint")
+def bank_practice_hint(req: BankPracticeCoachRequest):
+    try:
+        return bank_practice.hint(req.task_id, req.answer, req.solution, req.level)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
 @app.get("/api/skills/catalogue")
 def skills_catalogue():
     return skills.catalogue()
@@ -95,9 +251,11 @@ def generate_skill_task(req: SkillGenerateRequest):
     if not skills.enabled:
         raise HTTPException(503, "Для генерации нужен OPENAI_API_KEY.")
     try:
-        return skills.generate(req.subtopic_id, req.skill_id, req.difficulty, req.previous_statements, req.generation_index, req.lesson_phase, req.secondary_topic)
+        return skills.generate(req.subtopic_id, req.skill_id, req.difficulty, req.previous_statements, req.generation_index, req.lesson_phase, req.secondary_topic, req.oge_task_number)
     except KeyError as exc:
         raise HTTPException(404, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
     except Exception as exc:
         raise HTTPException(502, f"Не удалось сгенерировать задание: {exc}") from exc
 
@@ -121,7 +279,12 @@ def check_skill_task(req: SkillCheckRequest):
     if not req.answer.strip() and not req.solution.strip():
         raise HTTPException(422, "Введите ответ или решение.")
     try:
-        return skills.check(req.task_id, req.answer, req.solution)
+        result = skills.check(req.task_id, req.answer, req.solution)
+        analysis = analyze_for_task(skills._generated[req.task_id], req.solution, req.answer)
+        if analysis:
+            result["diagnostic_analysis"] = analysis
+            result["skill_observations"] = analysis["skill_observations"]
+        return result
     except KeyError as exc:
         raise HTTPException(404, str(exc)) from exc
     except Exception as exc:
@@ -242,13 +405,18 @@ def _grade_task(task: dict, req: GradeRequest | TaskGradeRequest) -> GradeRespon
     if not has_steps and not req.graph and not req.geometry:
         raise HTTPException(422,"Сначала запишите решение или построение.")
     structural = structural_check(task, req.graph, req.geometry)
-    return grader.grade(
+    result = grader.grade(
         task=task,
         solution=req.solution.model_dump(),
         graph=req.graph,
         geometry=req.geometry,
         structural=structural,
     )
+    analysis = analyze_for_task(task, req.solution.model_dump())
+    if analysis:
+        result.diagnostic_analysis = analysis
+        result.skill_observations = analysis["skill_observations"]
+    return result
 
 
 @app.post("/api/grade", response_model=GradeResponse)
@@ -271,14 +439,29 @@ DIST_DIR = ROOT / "frontend_dist"
 if DIST_DIR.exists():
     app.mount("/assets", StaticFiles(directory=DIST_DIR / "assets"), name="frontend-assets")
 
+    def frontend_index_response() -> FileResponse:
+        # Vite gives JS/CSS content-hashed filenames. The HTML entry point must
+        # therefore be revalidated after every deploy; otherwise a sleeping or
+        # long-open Space can keep requesting assets from the previous build.
+        return FileResponse(
+            DIST_DIR / "index.html",
+            headers={
+                "Cache-Control": "no-cache, no-store, must-revalidate",
+                "Pragma": "no-cache",
+                "Expires": "0",
+            },
+        )
+
     @app.get("/", include_in_schema=False)
     def frontend_root():
-        return FileResponse(DIST_DIR / "index.html")
+        return frontend_index_response()
 
     @app.get("/{full_path:path}", include_in_schema=False)
     def frontend_spa(full_path: str):
-        # API and assets have explicit routes above; this is only SPA fallback.
+        # Unknown API paths must not return the student application HTML.
+        if full_path=="api" or full_path.startswith("api/"):
+            raise HTTPException(404,"API route not found")
         target = DIST_DIR / full_path
         if target.is_file():
             return FileResponse(target)
-        return FileResponse(DIST_DIR / "index.html")
+        return frontend_index_response()

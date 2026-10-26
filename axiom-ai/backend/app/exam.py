@@ -5,6 +5,7 @@ import hashlib
 import random
 from collections import defaultdict
 from typing import Any
+from .curriculum import diagnostic_profiles
 
 REQUIRED_1_5 = (1,2,3,4,5)
 
@@ -58,10 +59,20 @@ def answer_format_hint(task: dict[str, Any]) -> str | None:
 
 
 
+def curriculum_references(task: dict[str, Any]) -> dict[str, Any]:
+    references = {key: task[key] for key in (
+        "topic_id", "subtopic_id", "skill_id", "topic_ids", "subtopic_ids", "skill_ids", "curriculum_mapping"
+    ) if key in task}
+    profile = diagnostic_profiles().get(task.get("id"))
+    if profile:
+        references["diagnostic_case_id"] = profile["case_id"]
+    return references
+
+
 def public_standalone_task(task: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     """Build a public standalone task payload and its private stored counterpart."""
     n = int(task.get("task_number", 0) or 0)
-    tid = _task_id(n, task.get("condition", ""), str(task.get("task_number_in_subtopic", "")))
+    tid = task.get("id") or _task_id(n, task.get("condition", ""), str(task.get("task_number_in_subtopic", "")))
     stored = dict(task)
     stored["_id"] = tid
     pub = {
@@ -85,6 +96,7 @@ def public_standalone_task(task: dict[str, Any]) -> tuple[dict[str, Any], dict[s
                     for img in value
                 ]
             pub[visual_key] = value
+    pub.update(curriculum_references(task))
     hint = answer_format_hint(task)
     if hint:
         pub["answer_format"] = hint
@@ -113,21 +125,24 @@ def build_exam(raw: list[dict[str, Any]], rng: random.Random | None=None) -> tup
         stored["_id"] = tid
         stored["_context_block"] = block
         private[tid] = stored
-        public_tasks.append({
+        public_task = {
             "id": tid,
             "task_number": n,
             "topic": block.get("topic"),
             "subtopic": block.get("subtopic"),
             "difficulty": block.get("difficulty"),
             "condition": task.get("condition",""),
-        })
+        }
+        if task.get("table"):
+            public_task["table"] = task["table"]
+        public_tasks.append(public_task)
 
     grouped = standalone_variants(raw)
     for n in range(6,26):
         if not grouped.get(n):
             raise ValueError(f"Нет вариантов задания №{n}")
         task = rng.choice(grouped[n])
-        tid = _task_id(n, task.get("condition",""), str(task.get("task_number_in_subtopic","")))
+        tid = task.get("id") or _task_id(n, task.get("condition",""), str(task.get("task_number_in_subtopic","")))
         stored = dict(task)
         stored["_id"] = tid
         private[tid] = stored
@@ -156,6 +171,7 @@ def build_exam(raw: list[dict[str, Any]], rng: random.Random | None=None) -> tup
                     ]
                 pub[visual_key] = value
 
+        pub.update(curriculum_references(task))
         hint = answer_format_hint(task)
         if hint:
             pub["answer_format"] = hint

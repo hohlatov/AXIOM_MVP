@@ -1,0 +1,3072 @@
+{
+  "metadata": {
+    "version": "preparation-graph-v1",
+    "numbers": [
+      11
+    ],
+    "internal_only": true,
+    "mastery_claim": false,
+    "relation_semantics": {
+      "contains": "Раздел → тема → подтема → навык.",
+      "helpful_before": "Навык → полезная предварительная основа; кандидат для проверки, а не доказанный пробел.",
+      "requires": "Заявленная зависимость конкретного способа решения; учитывать её область применения.",
+      "course_before": "Порядок курса из банка; не использовать как подтверждение диагностической зависимости.",
+      "diagnostic_prerequisite": "Что проверить отдельно при затруднении в текущем маршруте.",
+      "route_stage": "Позиция навыка в маршруте конкретной подготовки и ветки.",
+      "has_level": "Уровни тренировки навыка и доступное количество карточек.",
+      "harder": "Переход к следующему уровню того же навыка.",
+      "next_skill": "Порядок обучения; не равен обязательной зависимости навыков.",
+      "advances_to": "Переход к первому уровню следующего навыка после самостоятельных успехов.",
+      "available_at": "Карточка доступна на уровне маршрута; целевой навык не означает изолирующую диагностическую пробу."
+    },
+    "nodes": {
+      "practice_level": 39,
+      "practice_path": 1,
+      "section": 3,
+      "skill": 16,
+      "subtopic": 9,
+      "topic": 6
+    },
+    "edges": {
+      "advances_to": 12,
+      "contains": 31,
+      "course_before": 7,
+      "diagnostic_prerequisite": 21,
+      "harder": 26,
+      "has_level": 39,
+      "helpful_before": 24,
+      "next_skill": 12,
+      "route_stage": 13
+    },
+    "routes": [
+      {
+        "number": 11,
+        "branch": null,
+        "route_version": "function-practice-v1",
+        "ordered_skills": [
+          "5.4.2.s1",
+          "5.1.1.s1",
+          "graph_family",
+          "linear_slope_sign",
+          "linear_intercept",
+          "5.2.1.s1",
+          "5.2.2.s4",
+          "5.3.1.s1",
+          "quadratic_signs",
+          "5.3.2.s4",
+          "5.4.1.s4",
+          "graph_shift_formula",
+          "graph_formula_match"
+        ],
+        "entry_node": "practice_level:11:5.4.2.s1:1",
+        "rules": {
+          "independent_successes": 2,
+          "failures_before_prerequisite_probe": 2,
+          "max_remedial_depth": 8
+        },
+        "stage_count": 13,
+        "skills_including_remediation": 13,
+        "mastery_claim": false
+      }
+    ],
+    "source_policy": "Generated snapshot. Edit route configs, knowledge-bank hierarchy or preparation_skill_links.json, then regenerate. No student history, answers or solutions."
+  },
+  "nodes": [
+    {
+      "id": "practice_level:11:5.1.1.s1:1",
+      "kind": "practice_level",
+      "source_id": "11:5.1.1.s1:1",
+      "title": "Значение по формуле",
+      "skill_id": "5.1.1.s1",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 24,
+      "path_position": 2,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.1.1.s1:2",
+      "kind": "practice_level",
+      "source_id": "11:5.1.1.s1:2",
+      "title": "Значение по формуле",
+      "skill_id": "5.1.1.s1",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 24,
+      "path_position": 2,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.1.1.s1:3",
+      "kind": "practice_level",
+      "source_id": "11:5.1.1.s1:3",
+      "title": "Значение по формуле",
+      "skill_id": "5.1.1.s1",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 24,
+      "path_position": 2,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.2.1.s1:1",
+      "kind": "practice_level",
+      "source_id": "11:5.2.1.s1:1",
+      "title": "Знаки k и b",
+      "skill_id": "5.2.1.s1",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 24,
+      "path_position": 6,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.2.1.s1:2",
+      "kind": "practice_level",
+      "source_id": "11:5.2.1.s1:2",
+      "title": "Знаки k и b",
+      "skill_id": "5.2.1.s1",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 24,
+      "path_position": 6,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.2.1.s1:3",
+      "kind": "practice_level",
+      "source_id": "11:5.2.1.s1:3",
+      "title": "Знаки k и b",
+      "skill_id": "5.2.1.s1",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 24,
+      "path_position": 6,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.2.2.s4:1",
+      "kind": "practice_level",
+      "source_id": "11:5.2.2.s4:1",
+      "title": "Формула прямой",
+      "skill_id": "5.2.2.s4",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 24,
+      "path_position": 7,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.2.2.s4:2",
+      "kind": "practice_level",
+      "source_id": "11:5.2.2.s4:2",
+      "title": "Формула прямой",
+      "skill_id": "5.2.2.s4",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 24,
+      "path_position": 7,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.2.2.s4:3",
+      "kind": "practice_level",
+      "source_id": "11:5.2.2.s4:3",
+      "title": "Формула прямой",
+      "skill_id": "5.2.2.s4",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 24,
+      "path_position": 7,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.3.1.s1:1",
+      "kind": "practice_level",
+      "source_id": "11:5.3.1.s1:1",
+      "title": "Ветви параболы",
+      "skill_id": "5.3.1.s1",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 16,
+      "path_position": 8,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.3.1.s1:2",
+      "kind": "practice_level",
+      "source_id": "11:5.3.1.s1:2",
+      "title": "Ветви параболы",
+      "skill_id": "5.3.1.s1",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 24,
+      "path_position": 8,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.3.1.s1:3",
+      "kind": "practice_level",
+      "source_id": "11:5.3.1.s1:3",
+      "title": "Ветви параболы",
+      "skill_id": "5.3.1.s1",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 16,
+      "path_position": 8,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.3.2.s4:1",
+      "kind": "practice_level",
+      "source_id": "11:5.3.2.s4:1",
+      "title": "Формула параболы",
+      "skill_id": "5.3.2.s4",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 16,
+      "path_position": 10,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.3.2.s4:2",
+      "kind": "practice_level",
+      "source_id": "11:5.3.2.s4:2",
+      "title": "Формула параболы",
+      "skill_id": "5.3.2.s4",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 24,
+      "path_position": 10,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.3.2.s4:3",
+      "kind": "practice_level",
+      "source_id": "11:5.3.2.s4:3",
+      "title": "Формула параболы",
+      "skill_id": "5.3.2.s4",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 16,
+      "path_position": 10,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.4.1.s4:1",
+      "kind": "practice_level",
+      "source_id": "11:5.4.1.s4:1",
+      "title": "Гипербола",
+      "skill_id": "5.4.1.s4",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 8,
+      "path_position": 11,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.4.1.s4:2",
+      "kind": "practice_level",
+      "source_id": "11:5.4.1.s4:2",
+      "title": "Гипербола",
+      "skill_id": "5.4.1.s4",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 8,
+      "path_position": 11,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.4.1.s4:3",
+      "kind": "practice_level",
+      "source_id": "11:5.4.1.s4:3",
+      "title": "Гипербола",
+      "skill_id": "5.4.1.s4",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 8,
+      "path_position": 11,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.4.2.s1:1",
+      "kind": "practice_level",
+      "source_id": "11:5.4.2.s1:1",
+      "title": "Чтение координат",
+      "skill_id": "5.4.2.s1",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 8,
+      "path_position": 1,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.4.2.s1:2",
+      "kind": "practice_level",
+      "source_id": "11:5.4.2.s1:2",
+      "title": "Чтение координат",
+      "skill_id": "5.4.2.s1",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 16,
+      "path_position": 1,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:5.4.2.s1:3",
+      "kind": "practice_level",
+      "source_id": "11:5.4.2.s1:3",
+      "title": "Чтение координат",
+      "skill_id": "5.4.2.s1",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 16,
+      "path_position": 1,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:graph_family:1",
+      "kind": "practice_level",
+      "source_id": "11:graph_family:1",
+      "title": "Узнаём графики",
+      "skill_id": "graph_family",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 24,
+      "path_position": 3,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:graph_family:2",
+      "kind": "practice_level",
+      "source_id": "11:graph_family:2",
+      "title": "Узнаём графики",
+      "skill_id": "graph_family",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 24,
+      "path_position": 3,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:graph_family:3",
+      "kind": "practice_level",
+      "source_id": "11:graph_family:3",
+      "title": "Узнаём графики",
+      "skill_id": "graph_family",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 24,
+      "path_position": 3,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:graph_formula_match:1",
+      "kind": "practice_level",
+      "source_id": "11:graph_formula_match:1",
+      "title": "Смешанные графики",
+      "skill_id": "graph_formula_match",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 23,
+      "path_position": 13,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:graph_formula_match:2",
+      "kind": "practice_level",
+      "source_id": "11:graph_formula_match:2",
+      "title": "Смешанные графики",
+      "skill_id": "graph_formula_match",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 23,
+      "path_position": 13,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:graph_formula_match:3",
+      "kind": "practice_level",
+      "source_id": "11:graph_formula_match:3",
+      "title": "Смешанные графики",
+      "skill_id": "graph_formula_match",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 23,
+      "path_position": 13,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:graph_shift_formula:1",
+      "kind": "practice_level",
+      "source_id": "11:graph_shift_formula:1",
+      "title": "Корень и модуль",
+      "skill_id": "graph_shift_formula",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 8,
+      "path_position": 12,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:graph_shift_formula:2",
+      "kind": "practice_level",
+      "source_id": "11:graph_shift_formula:2",
+      "title": "Корень и модуль",
+      "skill_id": "graph_shift_formula",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 24,
+      "path_position": 12,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:graph_shift_formula:3",
+      "kind": "practice_level",
+      "source_id": "11:graph_shift_formula:3",
+      "title": "Корень и модуль",
+      "skill_id": "graph_shift_formula",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 24,
+      "path_position": 12,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:linear_intercept:1",
+      "kind": "practice_level",
+      "source_id": "11:linear_intercept:1",
+      "title": "Знак b",
+      "skill_id": "linear_intercept",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 24,
+      "path_position": 5,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:linear_intercept:2",
+      "kind": "practice_level",
+      "source_id": "11:linear_intercept:2",
+      "title": "Знак b",
+      "skill_id": "linear_intercept",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 24,
+      "path_position": 5,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:linear_intercept:3",
+      "kind": "practice_level",
+      "source_id": "11:linear_intercept:3",
+      "title": "Знак b",
+      "skill_id": "linear_intercept",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 24,
+      "path_position": 5,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:linear_slope_sign:1",
+      "kind": "practice_level",
+      "source_id": "11:linear_slope_sign:1",
+      "title": "Знак k",
+      "skill_id": "linear_slope_sign",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 6,
+      "path_position": 4,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:linear_slope_sign:2",
+      "kind": "practice_level",
+      "source_id": "11:linear_slope_sign:2",
+      "title": "Знак k",
+      "skill_id": "linear_slope_sign",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 24,
+      "path_position": 4,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:linear_slope_sign:3",
+      "kind": "practice_level",
+      "source_id": "11:linear_slope_sign:3",
+      "title": "Знак k",
+      "skill_id": "linear_slope_sign",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 24,
+      "path_position": 4,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:quadratic_signs:1",
+      "kind": "practice_level",
+      "source_id": "11:quadratic_signs:1",
+      "title": "Знаки a и c",
+      "skill_id": "quadratic_signs",
+      "task_number": 11,
+      "difficulty": 1,
+      "level_title": "Базовые действия",
+      "description": "Один признак, целые числа и знакомый график.",
+      "task_count": 24,
+      "path_position": 9,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:quadratic_signs:2",
+      "kind": "practice_level",
+      "source_id": "11:quadratic_signs:2",
+      "title": "Знаки a и c",
+      "skill_id": "quadratic_signs",
+      "task_number": 11,
+      "difficulty": 2,
+      "level_title": "Связь признаков",
+      "description": "Отрицательные значения и сдвиги графиков.",
+      "task_count": 20,
+      "path_position": 9,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_level:11:quadratic_signs:3",
+      "kind": "practice_level",
+      "source_id": "11:quadratic_signs:3",
+      "title": "Знаки a и c",
+      "skill_id": "quadratic_signs",
+      "task_number": 11,
+      "difficulty": 3,
+      "level_title": "Применение",
+      "description": "Дробные коэффициенты и сочетание нескольких признаков.",
+      "task_count": 21,
+      "path_position": 9,
+      "remedial_only": false
+    },
+    {
+      "id": "practice_path:11",
+      "kind": "practice_path",
+      "source_id": "11",
+      "title": "Маршрут подготовки №11",
+      "task_number": 11,
+      "rules": {
+        "independent_successes": 2,
+        "failures_before_prerequisite_probe": 2,
+        "max_remedial_depth": 8
+      },
+      "route_version": "function-practice-v1"
+    },
+    {
+      "id": "section:1",
+      "kind": "section",
+      "source_id": "1",
+      "title": "Числа и вычисления"
+    },
+    {
+      "id": "section:2",
+      "kind": "section",
+      "source_id": "2",
+      "title": "Алгебраические выражения"
+    },
+    {
+      "id": "section:5",
+      "kind": "section",
+      "source_id": "5",
+      "title": "Функции и графики"
+    },
+    {
+      "id": "skill:2.1.1.s1",
+      "kind": "skill",
+      "source_id": "2.1.1.s1",
+      "title": "подставлять значения переменных"
+    },
+    {
+      "id": "skill:2.1.1.s3",
+      "kind": "skill",
+      "source_id": "2.1.1.s3",
+      "title": "работать с отрицательными значениями"
+    },
+    {
+      "id": "skill:5.1.1.s1",
+      "kind": "skill",
+      "source_id": "5.1.1.s1",
+      "title": "находить значение функции по формуле"
+    },
+    {
+      "id": "skill:5.2.1.s1",
+      "kind": "skill",
+      "source_id": "5.2.1.s1",
+      "title": "определять k и b"
+    },
+    {
+      "id": "skill:5.2.2.s4",
+      "kind": "skill",
+      "source_id": "5.2.2.s4",
+      "title": "составлять уравнение прямой"
+    },
+    {
+      "id": "skill:5.3.1.s1",
+      "kind": "skill",
+      "source_id": "5.3.1.s1",
+      "title": "определять направление ветвей"
+    },
+    {
+      "id": "skill:5.3.2.s4",
+      "kind": "skill",
+      "source_id": "5.3.2.s4",
+      "title": "сопоставлять формулу и график"
+    },
+    {
+      "id": "skill:5.4.1.s4",
+      "kind": "skill",
+      "source_id": "5.4.1.s4",
+      "title": "сопоставлять график и формулу"
+    },
+    {
+      "id": "skill:5.4.2.s1",
+      "kind": "skill",
+      "source_id": "5.4.2.s1",
+      "title": "читать координаты точек"
+    },
+    {
+      "id": "skill:coordinate_from_position",
+      "kind": "skill",
+      "source_id": "coordinate_from_position",
+      "title": "Определение координаты точки"
+    },
+    {
+      "id": "skill:graph_family",
+      "kind": "skill",
+      "source_id": "graph_family",
+      "title": "узнавать вид графика"
+    },
+    {
+      "id": "skill:graph_formula_match",
+      "kind": "skill",
+      "source_id": "graph_formula_match",
+      "title": "сопоставлять формулу и график разных функций"
+    },
+    {
+      "id": "skill:graph_shift_formula",
+      "kind": "skill",
+      "source_id": "graph_shift_formula",
+      "title": "сопоставлять сдвиги корня и модуля с формулой"
+    },
+    {
+      "id": "skill:linear_intercept",
+      "kind": "skill",
+      "source_id": "linear_intercept",
+      "title": "определять знак b по прямой"
+    },
+    {
+      "id": "skill:linear_slope_sign",
+      "kind": "skill",
+      "source_id": "linear_slope_sign",
+      "title": "определять знак k по прямой"
+    },
+    {
+      "id": "skill:quadratic_signs",
+      "kind": "skill",
+      "source_id": "quadratic_signs",
+      "title": "определять знаки a и c по параболе"
+    },
+    {
+      "id": "subtopic:1.1.4",
+      "kind": "subtopic",
+      "source_id": "1.1.4",
+      "title": "Координатная прямая"
+    },
+    {
+      "id": "subtopic:2.1.1",
+      "kind": "subtopic",
+      "source_id": "2.1.1",
+      "title": "Значение алгебраического выражения"
+    },
+    {
+      "id": "subtopic:5.1.1",
+      "kind": "subtopic",
+      "source_id": "5.1.1",
+      "title": "Значение функции и аргумента"
+    },
+    {
+      "id": "subtopic:5.2.1",
+      "kind": "subtopic",
+      "source_id": "5.2.1",
+      "title": "График y=kx+b"
+    },
+    {
+      "id": "subtopic:5.2.2",
+      "kind": "subtopic",
+      "source_id": "5.2.2",
+      "title": "Взаимное расположение прямых"
+    },
+    {
+      "id": "subtopic:5.3.1",
+      "kind": "subtopic",
+      "source_id": "5.3.1",
+      "title": "Парабола y=ax²"
+    },
+    {
+      "id": "subtopic:5.3.2",
+      "kind": "subtopic",
+      "source_id": "5.3.2",
+      "title": "График y=ax²+bx+c"
+    },
+    {
+      "id": "subtopic:5.4.1",
+      "kind": "subtopic",
+      "source_id": "5.4.1",
+      "title": "Обратная пропорциональность y=k/x"
+    },
+    {
+      "id": "subtopic:5.4.2",
+      "kind": "subtopic",
+      "source_id": "5.4.2",
+      "title": "Графическое чтение и анализ"
+    },
+    {
+      "id": "topic:1.1",
+      "kind": "topic",
+      "source_id": "1.1",
+      "title": "Натуральные и целые числа"
+    },
+    {
+      "id": "topic:2.1",
+      "kind": "topic",
+      "source_id": "2.1",
+      "title": "Буквенные и числовые выражения"
+    },
+    {
+      "id": "topic:5.1",
+      "kind": "topic",
+      "source_id": "5.1",
+      "title": "Понятие функции"
+    },
+    {
+      "id": "topic:5.2",
+      "kind": "topic",
+      "source_id": "5.2",
+      "title": "Линейная функция"
+    },
+    {
+      "id": "topic:5.3",
+      "kind": "topic",
+      "source_id": "5.3",
+      "title": "Квадратичная функция"
+    },
+    {
+      "id": "topic:5.4",
+      "kind": "topic",
+      "source_id": "5.4",
+      "title": "Другие элементарные графики"
+    }
+  ],
+  "edges": [
+    {
+      "id": "00a805396a770d976fd98a6f",
+      "source": "skill:linear_slope_sign",
+      "target": "practice_level:11:linear_slope_sign:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "00b26ee6c1637eef1486468c",
+      "source": "practice_level:11:5.4.1.s4:3",
+      "target": "practice_level:11:graph_shift_formula:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "01c576551b69868aefae342c",
+      "source": "practice_level:11:5.3.1.s1:2",
+      "target": "practice_level:11:5.3.1.s1:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "01d14baf61638459463fc958",
+      "source": "skill:linear_intercept",
+      "target": "practice_level:11:linear_intercept:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "026ea49cd2443c9d08d80170",
+      "source": "practice_level:11:5.1.1.s1:3",
+      "target": "practice_level:11:graph_family:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "0546163661527c48adea4cb9",
+      "source": "subtopic:5.4.2",
+      "target": "skill:graph_family",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "08e76ab7c6027460cc9899b8",
+      "source": "skill:5.2.1.s1",
+      "target": "skill:5.2.2.s4",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "0d2dfc59d46d654714cd0812",
+      "source": "skill:5.2.1.s1",
+      "target": "skill:linear_slope_sign",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "0d42d378eceaa91b4dac812a",
+      "source": "skill:5.3.2.s4",
+      "target": "skill:quadratic_signs",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "0d5f96334b3096c433f05994",
+      "source": "practice_level:11:graph_shift_formula:1",
+      "target": "practice_level:11:graph_shift_formula:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "102af83de8592bddedf153c3",
+      "source": "skill:5.4.1.s4",
+      "target": "skill:5.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "10f8b7eec2dcaf2f64cb7884",
+      "source": "skill:5.2.2.s4",
+      "target": "skill:5.3.1.s1",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "115ea32703255c760b7f4472",
+      "source": "topic:5.3",
+      "target": "topic:5.2",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "120f0b292696b20bfd0c4c62",
+      "source": "skill:5.2.1.s1",
+      "target": "skill:linear_slope_sign",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "12c158a4976980d02741fd4c",
+      "source": "skill:5.1.1.s1",
+      "target": "practice_level:11:5.1.1.s1:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "12f1723f3c693931c588784f",
+      "source": "skill:graph_family",
+      "target": "skill:5.4.2.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "1358986069f0f5fe8197e2fe",
+      "source": "skill:linear_intercept",
+      "target": "skill:5.4.2.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "138da3c2563f9f51ee158c60",
+      "source": "practice_path:11",
+      "target": "skill:5.3.2.s4",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 10,
+      "task_number": 11
+    },
+    {
+      "id": "14c70379d34841d5a29cd65d",
+      "source": "skill:5.3.1.s1",
+      "target": "skill:graph_family",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "157eb80b8e9ee5a940ed574a",
+      "source": "practice_level:11:linear_slope_sign:2",
+      "target": "practice_level:11:linear_slope_sign:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "1720f61970f3da28d5e0fb3a",
+      "source": "skill:graph_formula_match",
+      "target": "skill:5.3.2.s4",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "17d6f70e50f8451c11dfc5ed",
+      "source": "subtopic:5.3.2",
+      "target": "subtopic:5.3.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "1821ff61bdbb1d0d26cc7aab",
+      "source": "skill:5.3.2.s4",
+      "target": "skill:quadratic_signs",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "19ceb7817dc08955a47ca784",
+      "source": "subtopic:1.1.4",
+      "target": "skill:coordinate_from_position",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "1c45a84e279daa87eff2045e",
+      "source": "topic:5.3",
+      "target": "subtopic:5.3.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "1d4ed6b88dd3d8fbc478bad3",
+      "source": "topic:5.4",
+      "target": "subtopic:5.4.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "1e8beb170bed40e737d1ff5b",
+      "source": "practice_level:11:5.3.2.s4:3",
+      "target": "practice_level:11:5.4.1.s4:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "23d4291cca89a5b14e4a5d62",
+      "source": "practice_level:11:quadratic_signs:3",
+      "target": "practice_level:11:5.3.2.s4:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "25addb1182d9838622ed4e38",
+      "source": "skill:graph_formula_match",
+      "target": "practice_level:11:graph_formula_match:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "264ad8621dba47017a3e5b0a",
+      "source": "skill:graph_formula_match",
+      "target": "practice_level:11:graph_formula_match:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "274d3121ac14b98e9d1b6525",
+      "source": "skill:5.2.1.s1",
+      "target": "practice_level:11:5.2.1.s1:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "2789fe6e14786ef13deeb43a",
+      "source": "skill:5.3.2.s4",
+      "target": "skill:5.4.1.s4",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "290737afd0967de16e41a542",
+      "source": "skill:5.1.1.s1",
+      "target": "practice_level:11:5.1.1.s1:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "293eb09bb943e33d177f66e4",
+      "source": "skill:graph_family",
+      "target": "skill:linear_slope_sign",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "296c274b6f2f6948f9f96160",
+      "source": "practice_path:11",
+      "target": "skill:5.1.1.s1",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 2,
+      "task_number": 11
+    },
+    {
+      "id": "29ba5c342376c08986dd814d",
+      "source": "topic:5.2",
+      "target": "subtopic:5.2.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "2b0dea1584e9f5588f62f90b",
+      "source": "skill:5.4.1.s4",
+      "target": "practice_level:11:5.4.1.s4:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "2b70f576759874de640423ee",
+      "source": "skill:5.3.1.s1",
+      "target": "practice_level:11:5.3.1.s1:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "2c3e5d36adbdaab3adc38ccd",
+      "source": "practice_level:11:5.2.1.s1:2",
+      "target": "practice_level:11:5.2.1.s1:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "2faf7d350f7099ff5c61e8ab",
+      "source": "skill:graph_shift_formula",
+      "target": "skill:graph_family",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "314c37fade0398e3602e8eb6",
+      "source": "practice_level:11:5.2.2.s4:1",
+      "target": "practice_level:11:5.2.2.s4:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "327f7a5e2057494a181a42dd",
+      "source": "subtopic:5.2.1",
+      "target": "skill:linear_slope_sign",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "33fc151517fc0b814893eb33",
+      "source": "skill:graph_shift_formula",
+      "target": "practice_level:11:graph_shift_formula:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "343069920a329b978fe27ac1",
+      "source": "skill:graph_family",
+      "target": "skill:5.4.2.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "36994c9088ba57783b869a40",
+      "source": "skill:5.2.1.s1",
+      "target": "practice_level:11:5.2.1.s1:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "39327f30b770efc2c6e08de3",
+      "source": "topic:5.2",
+      "target": "topic:5.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "393475c646c0356964c745da",
+      "source": "practice_level:11:5.1.1.s1:2",
+      "target": "practice_level:11:5.1.1.s1:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "3a026785b6cf8cdc3a88f8df",
+      "source": "skill:linear_intercept",
+      "target": "practice_level:11:linear_intercept:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "3a032a4df9a05ba5ad54da6d",
+      "source": "subtopic:2.1.1",
+      "target": "skill:2.1.1.s3",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "3adc86f54ff72634196fe464",
+      "source": "skill:linear_intercept",
+      "target": "skill:5.2.1.s1",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "3c22fe49e1c2bb939593c45b",
+      "source": "skill:5.4.2.s1",
+      "target": "practice_level:11:5.4.2.s1:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "3d66378f49a08cd4241e4b52",
+      "source": "skill:graph_formula_match",
+      "target": "skill:graph_shift_formula",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "3ed4de1831726c36bd3aca16",
+      "source": "subtopic:5.4.2",
+      "target": "skill:graph_formula_match",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "3f54170ef660d079d62ca6c7",
+      "source": "practice_path:11",
+      "target": "skill:5.3.1.s1",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 8,
+      "task_number": 11
+    },
+    {
+      "id": "44b38e5b9267fc094ac23bf9",
+      "source": "practice_path:11",
+      "target": "skill:5.2.1.s1",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 6,
+      "task_number": 11
+    },
+    {
+      "id": "46fa56f161e9a15bce743c6d",
+      "source": "skill:5.2.2.s4",
+      "target": "skill:5.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "476a9fd42aec9874cce73616",
+      "source": "skill:5.4.2.s1",
+      "target": "skill:5.1.1.s1",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "480c09ad6a626ea105c5a401",
+      "source": "skill:5.2.2.s4",
+      "target": "skill:5.1.1.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "481e6c67ce260c27b3198bb4",
+      "source": "skill:5.4.1.s4",
+      "target": "skill:graph_shift_formula",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "4848bcc1fc011794afe6ae74",
+      "source": "practice_path:11",
+      "target": "skill:graph_formula_match",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 13,
+      "task_number": 11
+    },
+    {
+      "id": "4acbc5cbafd516789752df68",
+      "source": "section:1",
+      "target": "topic:1.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "4bdd2434e7c1d7be02d281c6",
+      "source": "practice_level:11:linear_intercept:3",
+      "target": "practice_level:11:5.2.1.s1:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "4e8482e8e74bd328ae378c42",
+      "source": "skill:5.3.1.s1",
+      "target": "skill:graph_family",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "5020df5d6afbc7ed842a3dd5",
+      "source": "practice_level:11:graph_shift_formula:2",
+      "target": "practice_level:11:graph_shift_formula:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "512e8410d0f786b651c12268",
+      "source": "practice_level:11:5.4.1.s4:2",
+      "target": "practice_level:11:5.4.1.s4:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "524c79c7d3f5410b404c8928",
+      "source": "practice_level:11:linear_intercept:2",
+      "target": "practice_level:11:linear_intercept:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "52b68c8f876a2b5becffc2a9",
+      "source": "skill:5.4.2.s1",
+      "target": "practice_level:11:5.4.2.s1:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "54bb3d674f6d076b47403a9a",
+      "source": "skill:graph_formula_match",
+      "target": "skill:5.4.1.s4",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "56e986ec524dc9a58c7df7e8",
+      "source": "skill:5.2.1.s1",
+      "target": "skill:linear_intercept",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "574c8384d2f23e8e3d26fa59",
+      "source": "subtopic:2.1.1",
+      "target": "skill:2.1.1.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "580bab35ebc77efa17f8d6ac",
+      "source": "skill:5.3.2.s4",
+      "target": "practice_level:11:5.3.2.s4:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "584dc9d24fbf48420055bb12",
+      "source": "topic:1.1",
+      "target": "subtopic:1.1.4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "5d22ecd87d8d1f44bd269e3c",
+      "source": "practice_path:11",
+      "target": "skill:quadratic_signs",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 9,
+      "task_number": 11
+    },
+    {
+      "id": "5f33af177f2c98f6d1ea023c",
+      "source": "practice_level:11:5.2.2.s4:2",
+      "target": "practice_level:11:5.2.2.s4:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "64858988e7c7fe08cf17b75a",
+      "source": "skill:linear_slope_sign",
+      "target": "practice_level:11:linear_slope_sign:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "64a2b7037cf81dbfd46dcfed",
+      "source": "skill:5.1.1.s1",
+      "target": "skill:5.4.2.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "64df47a1fc008f93e48bf002",
+      "source": "practice_path:11",
+      "target": "skill:graph_family",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 3,
+      "task_number": 11
+    },
+    {
+      "id": "69a49d7e977f0571c2d065ce",
+      "source": "skill:graph_family",
+      "target": "practice_level:11:graph_family:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "6c80d0ff36aab2b6b08240b7",
+      "source": "practice_level:11:linear_slope_sign:1",
+      "target": "practice_level:11:linear_slope_sign:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "6da496afe6ae2651626708aa",
+      "source": "skill:graph_formula_match",
+      "target": "practice_level:11:graph_formula_match:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "6f6129e40080ace0504751d6",
+      "source": "skill:5.3.1.s1",
+      "target": "practice_level:11:5.3.1.s1:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "6ff6f6c06ee866dfbde1e267",
+      "source": "skill:quadratic_signs",
+      "target": "skill:5.3.2.s4",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "73422d09c32ee938536369ba",
+      "source": "skill:quadratic_signs",
+      "target": "skill:5.3.1.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "76dedbf30dedc3d46c067432",
+      "source": "skill:graph_shift_formula",
+      "target": "skill:graph_formula_match",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "76e18ac5b8c884c229a38bd9",
+      "source": "skill:5.3.1.s1",
+      "target": "skill:quadratic_signs",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "77e6f777e847c26264dc6924",
+      "source": "skill:quadratic_signs",
+      "target": "skill:5.3.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "79933136f7fbe85b06bfe5c6",
+      "source": "skill:5.1.1.s1",
+      "target": "skill:graph_family",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "7d4abb0a95d38d83d0c486a9",
+      "source": "skill:5.4.1.s4",
+      "target": "skill:graph_family",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "7e0efa5c87844b95228060f2",
+      "source": "skill:5.3.1.s1",
+      "target": "practice_level:11:5.3.1.s1:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "7fb9602c767d905908f0622b",
+      "source": "skill:quadratic_signs",
+      "target": "skill:linear_intercept",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "8092da984e133ca6a1d576c2",
+      "source": "practice_path:11",
+      "target": "skill:linear_intercept",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 5,
+      "task_number": 11
+    },
+    {
+      "id": "80aa9ea3234f6a84b9411ee2",
+      "source": "subtopic:5.3.2",
+      "target": "skill:quadratic_signs",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "820948b285a00e7f23e1c362",
+      "source": "skill:quadratic_signs",
+      "target": "practice_level:11:quadratic_signs:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "82ea82d200fd031feeb99067",
+      "source": "skill:5.4.2.s1",
+      "target": "skill:coordinate_from_position",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если затруднение связано с масштабом и чтением координаты на оси.",
+      "rationale": "Если затруднение связано с масштабом и чтением координаты на оси. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "86c2fae89859bc7e24943126",
+      "source": "skill:5.4.1.s4",
+      "target": "skill:5.1.1.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "8746d063aba839f89feb449c",
+      "source": "practice_level:11:5.1.1.s1:1",
+      "target": "practice_level:11:5.1.1.s1:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "886a151116976d83ff6c0c29",
+      "source": "skill:5.2.1.s1",
+      "target": "skill:linear_intercept",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "88e07ef4cabb7b5ef5cb7447",
+      "source": "practice_level:11:5.4.1.s4:1",
+      "target": "practice_level:11:5.4.1.s4:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "8a003d867cc81ae12efb5c01",
+      "source": "skill:quadratic_signs",
+      "target": "practice_level:11:quadratic_signs:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "8dbf94c720c268b2c9b0a31f",
+      "source": "subtopic:5.2.2",
+      "target": "subtopic:5.2.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "8dd3a8e9cf41659d8b05dbd4",
+      "source": "practice_path:11",
+      "target": "skill:5.4.2.s1",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 1,
+      "task_number": 11
+    },
+    {
+      "id": "8f6129d9ff9f55307dd99409",
+      "source": "skill:graph_family",
+      "target": "practice_level:11:graph_family:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "8ff27848578bf3aa8be34069",
+      "source": "practice_level:11:graph_family:2",
+      "target": "practice_level:11:graph_family:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "905ff9659f9d3cc08b6c2ae8",
+      "source": "skill:graph_family",
+      "target": "practice_level:11:graph_family:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "920f06e536c8bcd577de5860",
+      "source": "skill:5.1.1.s1",
+      "target": "practice_level:11:5.1.1.s1:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "929fab5a6af5e55906b29826",
+      "source": "subtopic:5.3.2",
+      "target": "skill:5.3.2.s4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "92b7c7f276a0bba8e3076012",
+      "source": "practice_level:11:5.3.2.s4:2",
+      "target": "practice_level:11:5.3.2.s4:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "931121069f556772739fdea2",
+      "source": "skill:5.2.2.s4",
+      "target": "practice_level:11:5.2.2.s4:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "93b4b9d3c4b397b5dd89e51d",
+      "source": "skill:5.3.2.s4",
+      "target": "practice_level:11:5.3.2.s4:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "946fba7c655a12758808852e",
+      "source": "skill:graph_shift_formula",
+      "target": "skill:5.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "97a7c6a76bddd76800b5c05f",
+      "source": "subtopic:5.2.2",
+      "target": "skill:5.2.2.s4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "97ee6206d14fe1a3c281ec71",
+      "source": "skill:linear_slope_sign",
+      "target": "skill:graph_family",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "97f4824e9fb97a803626d3ff",
+      "source": "practice_level:11:graph_formula_match:2",
+      "target": "practice_level:11:graph_formula_match:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "9983c35f1d67e2da7547b384",
+      "source": "practice_path:11",
+      "target": "skill:graph_shift_formula",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 12,
+      "task_number": 11
+    },
+    {
+      "id": "9b4620cca1ecd090c6465432",
+      "source": "practice_level:11:5.2.2.s4:3",
+      "target": "practice_level:11:5.3.1.s1:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "9b66b837688479dc203bacbc",
+      "source": "practice_path:11",
+      "target": "skill:linear_slope_sign",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 4,
+      "task_number": 11
+    },
+    {
+      "id": "9bc4558d9d2d1b91c3e5818f",
+      "source": "skill:linear_intercept",
+      "target": "practice_level:11:linear_intercept:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "9db85ebc737ef815bb10dd9d",
+      "source": "subtopic:5.1.1",
+      "target": "skill:5.1.1.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "9e597c265728d2d55794d136",
+      "source": "skill:quadratic_signs",
+      "target": "skill:linear_intercept",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "9e8aeb030d12dd2a554cb475",
+      "source": "skill:5.2.2.s4",
+      "target": "practice_level:11:5.2.2.s4:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "a0c9494724e99fe1d61a8186",
+      "source": "subtopic:5.3.1",
+      "target": "skill:5.3.1.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "a3c9a97a899952bb99f92508",
+      "source": "subtopic:5.4.2",
+      "target": "subtopic:5.4.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "a6356cdd6d46684aa19b5358",
+      "source": "skill:graph_formula_match",
+      "target": "skill:5.3.2.s4",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "a6f24ff70b34c754a95d2603",
+      "source": "skill:graph_formula_match",
+      "target": "skill:graph_shift_formula",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "a85b96ccc010b63a5616ed56",
+      "source": "skill:graph_formula_match",
+      "target": "skill:5.2.2.s4",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "aaabc2fd96591936c0020ad6",
+      "source": "practice_level:11:linear_intercept:1",
+      "target": "practice_level:11:linear_intercept:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "aab42bcb4a746a3527494417",
+      "source": "skill:5.2.2.s4",
+      "target": "skill:5.2.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "ab21ee43ac76c3cea743a0ad",
+      "source": "skill:linear_slope_sign",
+      "target": "practice_level:11:linear_slope_sign:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "b08ad4c473ccf55f1b9fd54c",
+      "source": "practice_level:11:5.4.2.s1:1",
+      "target": "practice_level:11:5.4.2.s1:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "b0d6ae08beb0bc295f139ba2",
+      "source": "practice_level:11:5.3.1.s1:1",
+      "target": "practice_level:11:5.3.1.s1:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "b1a2527953743b0bcd897116",
+      "source": "practice_level:11:5.3.2.s4:1",
+      "target": "practice_level:11:5.3.2.s4:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "b5cac0e710beb2bd2c283b42",
+      "source": "practice_level:11:quadratic_signs:1",
+      "target": "practice_level:11:quadratic_signs:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "b7b73f8288dc2312b93f9c6b",
+      "source": "skill:linear_slope_sign",
+      "target": "skill:graph_family",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "b81f7b448e17a1de80158a09",
+      "source": "topic:2.1",
+      "target": "subtopic:2.1.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "b868d59adc7d3df99d679215",
+      "source": "topic:5.2",
+      "target": "subtopic:5.2.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "b9a4596db23193ffc573aa5e",
+      "source": "skill:graph_shift_formula",
+      "target": "practice_level:11:graph_shift_formula:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "bd28c49c5d2c689c594610f4",
+      "source": "skill:linear_intercept",
+      "target": "skill:5.4.2.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "bf41456531844da5a01c92e2",
+      "source": "practice_level:11:linear_slope_sign:3",
+      "target": "practice_level:11:linear_intercept:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "c134ac6993ed9493ec1a6917",
+      "source": "skill:5.4.1.s4",
+      "target": "practice_level:11:5.4.1.s4:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "c1e234b8b65a410d239810c5",
+      "source": "practice_level:11:graph_shift_formula:3",
+      "target": "practice_level:11:graph_formula_match:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "c3504161a97f099dc286ce55",
+      "source": "section:5",
+      "target": "topic:5.4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "c388f9688f6893eada460c25",
+      "source": "topic:5.1",
+      "target": "subtopic:5.1.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "c7a58d6ad500be64f71eb84b",
+      "source": "skill:quadratic_signs",
+      "target": "practice_level:11:quadratic_signs:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "c80980b5076cc97ac0a1a3fb",
+      "source": "skill:graph_formula_match",
+      "target": "skill:5.2.2.s4",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "c82176b3686bdc0c6ab4a882",
+      "source": "skill:5.4.1.s4",
+      "target": "practice_level:11:5.4.1.s4:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "c84171aaa782a81c3c98d05f",
+      "source": "section:5",
+      "target": "topic:5.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "ceb7eec823fb2b4466043763",
+      "source": "practice_level:11:5.2.1.s1:3",
+      "target": "practice_level:11:5.2.2.s4:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "cfa6fbd5f15ebe92139b2f19",
+      "source": "skill:linear_slope_sign",
+      "target": "skill:linear_intercept",
+      "relation": "next_skill",
+      "source_file": "function_practice_routes.json",
+      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
+    },
+    {
+      "id": "cfef3398cf6dbc1dd706ea19",
+      "source": "section:2",
+      "target": "topic:2.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "d2543d8d85e19e5ca84f63ef",
+      "source": "skill:graph_shift_formula",
+      "target": "skill:graph_family",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "d2cdc283107496d0c5b42f4e",
+      "source": "skill:graph_shift_formula",
+      "target": "skill:5.1.1.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "d42312b5ac30d0e5ddae95fc",
+      "source": "subtopic:5.2.1",
+      "target": "skill:linear_intercept",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "d42e7a3189f3497788871980",
+      "source": "practice_level:11:graph_family:1",
+      "target": "practice_level:11:graph_family:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "d675fe976273fd7955645979",
+      "source": "practice_path:11",
+      "target": "skill:5.2.2.s4",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 7,
+      "task_number": 11
+    },
+    {
+      "id": "d71785b1197d7d3b852c360d",
+      "source": "topic:5.4",
+      "target": "subtopic:5.4.1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "d8571f56e0f732a863b2ce36",
+      "source": "skill:5.3.2.s4",
+      "target": "practice_level:11:5.3.2.s4:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "d8c8f225737fc695750b9297",
+      "source": "subtopic:5.4.2",
+      "target": "skill:5.4.2.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "d9b6a6f72dac51c6f6477024",
+      "source": "subtopic:5.4.1",
+      "target": "skill:5.4.1.s4",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "d9e65898452ede5bb891762d",
+      "source": "skill:5.4.2.s1",
+      "target": "practice_level:11:5.4.2.s1:1",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "d9eed4ccd0ab5597de657a01",
+      "source": "skill:5.1.1.s1",
+      "target": "skill:5.4.2.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "da37a8b19458a4f8890b8b7e",
+      "source": "practice_level:11:5.2.1.s1:1",
+      "target": "practice_level:11:5.2.1.s1:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "db23d633c0ae811c35a2a176",
+      "source": "practice_level:11:5.3.1.s1:3",
+      "target": "practice_level:11:quadratic_signs:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "de4c83471cb2b97bd6d61559",
+      "source": "section:5",
+      "target": "topic:5.3",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "df7220b626e3804b137cbbd6",
+      "source": "practice_path:11",
+      "target": "skill:5.4.1.s4",
+      "relation": "route_stage",
+      "source_file": "function_practice_routes.json",
+      "order": 11,
+      "task_number": 11
+    },
+    {
+      "id": "e053e3077da10078df13dbd5",
+      "source": "skill:5.4.1.s4",
+      "target": "skill:graph_family",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "e3c10d93adf0edd39be4a5e1",
+      "source": "skill:5.1.1.s1",
+      "target": "skill:2.1.1.s3",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "Если аргумент или коэффициент отрицательный.",
+      "rationale": "Если аргумент или коэффициент отрицательный. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "e40ee2c701521361f0f9e899",
+      "source": "subtopic:5.4.2",
+      "target": "skill:graph_shift_formula",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "e60381785b0c74c1354403ab",
+      "source": "practice_level:11:5.4.2.s1:3",
+      "target": "practice_level:11:5.1.1.s1:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "e603920ef0c299c4e102201f",
+      "source": "practice_level:11:5.4.2.s1:2",
+      "target": "practice_level:11:5.4.2.s1:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "e6927ea326510cc5a0847e5b",
+      "source": "skill:5.2.2.s4",
+      "target": "practice_level:11:5.2.2.s4:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "e9257d075127c7bd3bf13d7d",
+      "source": "skill:5.2.2.s4",
+      "target": "skill:5.2.1.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "eae110c659c84ae42c8e1b5c",
+      "source": "skill:5.3.2.s4",
+      "target": "skill:5.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "ec40b469489fb6367a04fc34",
+      "source": "skill:graph_shift_formula",
+      "target": "practice_level:11:graph_shift_formula:2",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "ec79144d0d979bf7674acf99",
+      "source": "topic:5.3",
+      "target": "subtopic:5.3.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "ed90d995c06b2f0de1d29076",
+      "source": "practice_level:11:graph_formula_match:1",
+      "target": "practice_level:11:graph_formula_match:2",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "ef34411b661496f383474a51",
+      "source": "subtopic:5.2.1",
+      "target": "skill:5.2.1.s1",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "ef9b4dd79ea274d1d6fff3e9",
+      "source": "practice_level:11:graph_family:3",
+      "target": "practice_level:11:linear_slope_sign:1",
+      "relation": "advances_to",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
+    },
+    {
+      "id": "f0289a8248681f3f2bd405c1",
+      "source": "practice_level:11:quadratic_signs:2",
+      "target": "practice_level:11:quadratic_signs:3",
+      "relation": "harder",
+      "source_file": "function_practice_routes.json",
+      "condition": {
+        "independent_successes": 2,
+        "assisted": false,
+        "distinct_tasks": true,
+        "remediation_stack_empty": true
+      },
+      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
+    },
+    {
+      "id": "f163c740b28690d25979af9f",
+      "source": "section:5",
+      "target": "topic:5.2",
+      "relation": "contains",
+      "source_file": "kb"
+    },
+    {
+      "id": "f37402ca80158b20723af5fd",
+      "source": "subtopic:5.3.1",
+      "target": "subtopic:5.2.2",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    },
+    {
+      "id": "f4636d536b521311e4b5a115",
+      "source": "skill:graph_formula_match",
+      "target": "skill:5.4.1.s4",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored_route",
+      "diagnostic_use": true,
+      "provenance": "function_practice_routes.json",
+      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "function_practice_routes.json"
+      ]
+    },
+    {
+      "id": "f4725eff214f03cdfb95e4fc",
+      "source": "skill:5.1.1.s1",
+      "target": "skill:2.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "preparation_11",
+      "review_status": "authored",
+      "diagnostic_use": true,
+      "applies_when": "При подстановке аргумента в формулу функции.",
+      "rationale": "При подстановке аргумента в формулу функции. Проверять отдельно по наблюдаемой ошибке; альтернативные записи и способы не требуют всех перечисленных основ одновременно.",
+      "provenance": "preparation_skill_links.json",
+      "contexts": [
+        "preparation_11"
+      ],
+      "sources": [
+        "preparation_skill_links.json"
+      ]
+    },
+    {
+      "id": "f7d726e92e4841285b0e8faf",
+      "source": "skill:5.3.2.s4",
+      "target": "skill:5.1.1.s1",
+      "relation": "diagnostic_prerequisite",
+      "source_file": "function_practice_routes.json",
+      "diagnostic_use": true,
+      "mastery_claim": false,
+      "entry_level": 1,
+      "return_to": "saved_parent_skill_and_level",
+      "condition": {
+        "any_of": [
+          {
+            "grounded_focus_on_prerequisite": true
+          },
+          {
+            "independent_failures": 2
+          }
+        ],
+        "prerequisite_not_yet_supported": true
+      },
+      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
+    },
+    {
+      "id": "f804c238e148bcd059c02679",
+      "source": "skill:5.2.1.s1",
+      "target": "practice_level:11:5.2.1.s1:3",
+      "relation": "has_level",
+      "source_file": "function_practice_routes.json",
+      "task_number": 11
+    },
+    {
+      "id": "fc7c9b5056c3984cba315753",
+      "source": "topic:5.4",
+      "target": "topic:5.1",
+      "relation": "course_before",
+      "source_file": "kb.prerequisites",
+      "review_status": "legacy",
+      "diagnostic_use": false
+    }
+  ]
+}

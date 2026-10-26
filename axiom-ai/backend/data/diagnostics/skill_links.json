@@ -1,0 +1,430 @@
+{
+  "version": "skill-links-v1",
+  "policy": "Связи — предметные гипотезы для выбора проверок, не доказательство пробела и не универсальная обязательность метода.",
+  "links": [
+    {
+      "skill_id": "equivalent_fractions",
+      "prerequisite_id": "fraction_meaning",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Основное свойство сохраняет значение дроби.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "fraction_reduction",
+      "prerequisite_id": "equivalent_fractions",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Сокращение опирается на основное свойство дроби.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "gcd_basic",
+      "prerequisite_id": "divisor_recognition",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Для НОД нужно понимать делитель числа.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "gcd_prime_factorization",
+      "prerequisite_id": "prime_factorization_basic",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Метод НОД по разложению использует простые множители.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "common_denominator",
+      "prerequisite_id": "equivalent_fractions",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Приведение к знаменателю сохраняет значение дроби.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "common_denominator",
+      "prerequisite_id": "lcm_basic",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "НОК помогает выбрать наименьший общий знаменатель.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "different_denominators",
+      "prerequisite_id": "common_denominator",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Перед сложением нужны одинаковые знаменатели.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "different_denominators",
+      "prerequisite_id": "same_denominator",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "После приведения выполняется сложение числителей.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "fraction_comparison",
+      "prerequisite_id": "common_denominator",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Один из способов сравнения — общий знаменатель.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "cross_cancellation",
+      "prerequisite_id": "fraction_reduction",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Сокращаются общие множители числителя и знаменателя.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "fraction_division",
+      "prerequisite_id": "fraction_multiplication",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Деление заменяется умножением на обратную дробь.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "mixed_multiplication",
+      "prerequisite_id": "mixed_conversion",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Для этого способа смешанные числа переводятся в неправильные дроби.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "mixed_multiplication",
+      "prerequisite_id": "fraction_multiplication",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "После перевода выполняется умножение дробей.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "mixed_division",
+      "prerequisite_id": "mixed_conversion",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Перед делением выполняется перевод смешанных чисел.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "mixed_division",
+      "prerequisite_id": "fraction_division",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Затем применяется правило деления дробей.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "1.4.4.s1",
+      "prerequisite_id": "fraction_of_number",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Процент можно представить дробью со знаменателем 100.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "1.4.5.s1",
+      "prerequisite_id": "number_by_fraction",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "По процентной части восстанавливается целое.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "1.4.6.s3",
+      "prerequisite_id": "1.4.4.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Каждое процентное изменение применяется к текущему значению.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "1.4.2.s2",
+      "prerequisite_id": "3.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "После перекрёстного умножения возникает линейное уравнение.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "2.2.2.s2",
+      "prerequisite_id": "2.2.1.s4",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Для приведения необходимо распознать подобные слагаемые.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "2.2.3.s2",
+      "prerequisite_id": "2.2.3.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Распределительное свойство применяется к каждому слагаемому.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "2.2.4.s1",
+      "prerequisite_id": "2.2.3.s2",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Раскрытие произведения позволяет восстановить и проверить формулу.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "2.2.4.s2",
+      "prerequisite_id": "2.2.3.s2",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Квадрат разности проверяется умножением скобок.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "2.2.5.s2",
+      "prerequisite_id": "2.2.5.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Группировка использует вынесение общего множителя.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "2.3.1.s1",
+      "prerequisite_id": "2.2.5.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Общий множитель помогает разложить части дроби.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "2.3.1.s3",
+      "prerequisite_id": "2.1.2.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "При сокращении сохраняются ограничения исходного знаменателя.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "2.3.2.s1",
+      "prerequisite_id": "2.3.2.s3",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Сложение рациональных дробей требует общего знаменателя.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "2.3.2.s3",
+      "prerequisite_id": "common_denominator",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Числовой общий знаменатель служит простой моделью алгебраического.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "3.1.1.s1",
+      "prerequisite_id": "integer_add_different_signs",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Вычисление свободного члена требует действий со знаками.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "3.1.1.s4",
+      "prerequisite_id": "fraction_division",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "При делении на дробный коэффициент используется правило деления дробей.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "3.1.2.s1",
+      "prerequisite_id": "2.2.2.s2",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Упрощение сторон включает приведение подобных.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "3.2.2.s2",
+      "prerequisite_id": "3.2.2.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "При решении по формуле сначала вычисляется дискриминант.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "3.2.2.s1",
+      "prerequisite_id": "2.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "В формулу дискриминанта подставляются коэффициенты.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "3.2.1.s3",
+      "prerequisite_id": "2.2.5.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Для неполного уравнения выносится общий множитель.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "3.3.1.s1",
+      "prerequisite_id": "3.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "После подстановки решается уравнение с одной переменной.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "3.3.1.s2",
+      "prerequisite_id": "3.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "После исключения переменной решается линейное уравнение.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "4.2.1.s2",
+      "prerequisite_id": "4.1.1.s3",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Смена знака основана на свойстве числового неравенства.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "4.2.2.s1",
+      "prerequisite_id": "4.2.1.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Система начинается с решения отдельных неравенств.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "11.1.1.s2",
+      "prerequisite_id": "2.1.2.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Ограничения сложной дроби начинаются с её знаменателей.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "11.1.1.s3",
+      "prerequisite_id": "2.3.1.s2",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Сложное сокращение использует тот же принцип общих множителей.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "11.1.2.s1",
+      "prerequisite_id": "2.1.2.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "ОДЗ рационального уравнения определяется исходными знаменателями.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "11.1.2.s2",
+      "prerequisite_id": "2.3.2.s3",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Уравнение с дробями использует общий знаменатель выражений.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "10.2.3.s2",
+      "prerequisite_id": "10.2.3.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Катет выражается из равенства Пифагора.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "10.2.3.s3",
+      "prerequisite_id": "10.2.3.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Гипотенуза вычисляется по сумме квадратов катетов.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "10.2.4.s2",
+      "prerequisite_id": "1.4.2.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Соответствующие стороны подобных треугольников образуют пропорцию.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "10.2.4.s3",
+      "prerequisite_id": "1.4.1.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Коэффициент подобия является отношением соответствующих сторон.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "10.2.3.sin_ratio",
+      "prerequisite_id": "1.4.1.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Синус выражает отношение катета к гипотенузе.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "10.2.3.tan_ratio",
+      "prerequisite_id": "1.4.1.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Тангенс выражает отношение двух катетов.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "14.1.1.s2",
+      "prerequisite_id": "10.2.4.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "В многошаговой задаче нужно обосновать подобие треугольников.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "14.1.1.s3",
+      "prerequisite_id": "10.2.3.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Многошаговое решение использует базовую теорему Пифагора.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "14.2.2.s1",
+      "prerequisite_id": "10.4.2.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Доказательство опирается на свойства вписанных углов.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "6.2.1.s2",
+      "prerequisite_id": "2.1.1.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "В формулу n-го члена подставляются значения.",
+      "review_status": "authored"
+    },
+    {
+      "skill_id": "6.2.2.s2",
+      "prerequisite_id": "6.2.2.s1",
+      "relation": "helpful_before",
+      "scope": "general",
+      "rationale": "Для суммы сначала выбирается подходящая формула.",
+      "review_status": "authored"
+    }
+  ]
+}

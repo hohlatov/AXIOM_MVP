@@ -42,7 +42,7 @@
         },
         {
           "skill_id": "1.5.1.s2",
-          "title": "определять основание и показатель"
+          "title": "определять число и степень"
         },
         {
           "skill_id": "1.5.1.s3",
@@ -70,7 +70,10 @@
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: multiply, swap, sign, compare.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
           "Показатели и основания подбирать так, чтобы результат вычислялся без калькулятора (степени 2, 3, 5, 10).",
-          "Отрицательные основания в скобках; отдельно проверять различие $(-a)^n$ и $-a^n$."
+          "Отрицательные основания в скобках; отдельно проверять различие $(-a)^n$ и $-a^n$.",
+          "Натуральный показатель — положительное целое число; нулевой и отрицательный показатели в эту подтему не включать. Основание может быть дробным, нулевым или отрицательным.",
+          "При сравнении степеней учитывать основание между 0 и 1 и чётность показателя. Рост показателя не всегда увеличивает значение.",
+          "Для пары основание/показатель и нескольких вычислений явно задавать порядок ответа. Если натуральный показатель восстанавливается по значению, выбирать основание с единственным подходящим натуральным показателем."
         ],
         "constraints_generic": false
       },
@@ -129,14 +132,14 @@
           "difficulty": 2,
           "skill_id": "1.5.1.s3",
           "skill": "работать со знаком основания",
-          "statement": "Вычислите $(-3)^4$ и $-3^4$.",
-          "answer": "$81$ и $-81$",
+          "statement": "Вычислите $(-3)^4$ и $-3^4$. Запишите ответы в порядке выражений через точку с запятой.",
+          "answer": "$81$; $-81$",
           "solution": "$(-3)^4 = 81$ (чётная степень отрицательного числа положительна); $-3^4 = -(3^4) = -81$.",
           "common_mistake": "Считать, что оба равны $81$.",
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number_set"
+          "answer_type": "expression"
         },
         {
           "id": "E-1.5.1-04",
@@ -165,6 +168,104 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.1-06",
+          "difficulty": 2,
+          "skill_id": "1.5.1.s1",
+          "skill": "вычислять степень",
+          "statement": "Вычислите $(0{,}3)^3$.",
+          "answer": "$0{,}027$",
+          "solution": "$(0{,}3)^3=0{,}3\\cdot0{,}3\\cdot0{,}3=0{,}027$.",
+          "common_mistake": "Умножить основание на показатель вместо повторного умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.1-07",
+          "difficulty": 3,
+          "skill_id": "1.5.1.s1",
+          "skill": "вычислять степень",
+          "statement": "Вычислите $(2^3-6)^4$.",
+          "answer": "$16$",
+          "solution": "$2^3=8$, $8-6=2$, затем $2^4=16$.",
+          "common_mistake": "Умножить основание на показатель вместо повторного умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.1-08",
+          "difficulty": 2,
+          "skill_id": "1.5.1.s2",
+          "skill": "определять основание и показатель",
+          "statement": "В записи $\\left(-\\dfrac{2}{3}\\right)^5$ укажите сначала основание, затем показатель. Запишите два числа через точку с запятой.",
+          "answer": "$-\\dfrac{2}{3}$; $5$",
+          "solution": "Всё число в скобках — основание $-\\dfrac{2}{3}$. Показатель $5$ указывает количество одинаковых множителей.",
+          "common_mistake": "Перепутать основание и показатель или потерять знак основания.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.1-09",
+          "difficulty": 3,
+          "skill_id": "1.5.1.s2",
+          "skill": "определять основание и показатель",
+          "statement": "Найдите натуральный показатель $n$, если $3^n=729$.",
+          "answer": "$6$",
+          "solution": "$729=3\\cdot3\\cdot3\\cdot3\\cdot3\\cdot3=3^6$, поэтому $n=6$.",
+          "common_mistake": "Перепутать основание и показатель или потерять знак основания.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.1-10",
+          "difficulty": 1,
+          "skill_id": "1.5.1.s3",
+          "skill": "работать со знаком основания",
+          "statement": "Вычислите $(-5)^3$.",
+          "answer": "$-125$",
+          "solution": "Три отрицательных множителя дают отрицательное произведение: $(-5)\\cdot(-5)\\cdot(-5)=-125$.",
+          "common_mistake": "Потерять знак отрицательного основания при нечётном показателе.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.1-11",
+          "difficulty": 1,
+          "skill_id": "1.5.1.s4",
+          "skill": "сравнивать значения степеней",
+          "statement": "Сравните $2^4$ и $4^2$. Укажите только знак сравнения.",
+          "answer": "$=$",
+          "solution": "$2^4=16$ и $4^2=16$, поэтому значения равны.",
+          "common_mistake": "Сравнить только показатели, не учитывая основание.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-1.5.1-12",
+          "difficulty": 3,
+          "skill_id": "1.5.1.s4",
+          "skill": "сравнивать значения степеней",
+          "statement": "Сравните $(0{,}5)^3$ и $(0{,}5)^5$. Укажите только знак сравнения.",
+          "answer": "$>$",
+          "solution": "$(0{,}5)^3=0{,}125$, а $(0{,}5)^5=0{,}03125$. Для этого основания увеличение натурального показателя уменьшает значение.",
+          "common_mistake": "Сравнить только показатели, не учитывая основание.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         }
       ],
       "assessment_pool": [
@@ -284,61 +385,172 @@
           "answer_type": "number"
         },
         {
-          "id": "A-1.5.1-06", "difficulty": 2,
-          "skill_id": "1.5.1.s1", "skill": "вычислять степень",
+          "id": "A-1.5.1-06",
+          "difficulty": 2,
+          "skill_id": "1.5.1.s1",
+          "skill": "вычислять степень",
           "statement": "Вычислите $(0{,}2)^3$.",
-          "answer": "$0{,}008$", "solution": "$(0{,}2)^3=0{,}2\\cdot0{,}2\\cdot0{,}2=0{,}008$.",
+          "answer": "$0{,}008$",
+          "solution": "$(0{,}2)^3=0{,}2\\cdot0{,}2\\cdot0{,}2=0{,}008$.",
           "common_mistake": "Умножить 0,2 на 3 вместо возведения в степень.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.5.1.s1",
+            "distractors": [
+              {
+                "answer": "$0{,}6$",
+                "error_code": "1.5.1.multiply",
+                "hint": "$(0{,}2)^3=0{,}2\\cdot0{,}2\\cdot0{,}2=0{,}008$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.1-07", "difficulty": 3,
-          "skill_id": "1.5.1.s1", "skill": "вычислять степень",
+          "id": "A-1.5.1-07",
+          "difficulty": 3,
+          "skill_id": "1.5.1.s1",
+          "skill": "вычислять степень",
           "statement": "Вычислите $(3^2-5)^3$.",
-          "answer": "$64$", "solution": "$3^2-5=9-5=4$, затем $4^3=64$.",
+          "answer": "$64$",
+          "solution": "$3^2-5=9-5=4$, затем $4^3=64$.",
           "common_mistake": "Возвести в куб только одно слагаемое внутри скобок.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.5.1.s1",
+            "distractors": [
+              {
+                "answer": "$12$",
+                "error_code": "1.5.1.multiply",
+                "hint": "$3^2-5=9-5=4$, затем $4^3=64$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.1-08", "difficulty": 2,
-          "skill_id": "1.5.1.s2", "skill": "определять основание и показатель",
+          "id": "A-1.5.1-08",
+          "difficulty": 2,
+          "skill_id": "1.5.1.s2",
+          "skill": "определять основание и показатель",
           "statement": "В записи $(-4)^7$ укажите основание и показатель степени, затем определите знак значения.",
           "answer": "основание $-4$, показатель $7$, значение отрицательное",
           "solution": "Основание заключено в скобки и равно $-4$. Показатель равен $7$. Нечётная степень отрицательного числа отрицательна.",
           "common_mistake": "Считать основанием число 4 без знака минус.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "1.5.1.s2",
+            "distractors": [
+              {
+                "answer": "основание $4$, показатель $7$, значение положительное",
+                "error_code": "1.5.1.sign",
+                "hint": "Основание заключено в скобки и равно $-4$. Показатель равен $7$. Нечётная степень отрицательного числа отрицательна."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.1-09", "difficulty": 3,
-          "skill_id": "1.5.1.s2", "skill": "определять основание и показатель",
+          "id": "A-1.5.1-09",
+          "difficulty": 3,
+          "skill_id": "1.5.1.s2",
+          "skill": "определять основание и показатель",
           "statement": "Найдите натуральный показатель $n$, если $5^n=3125$.",
-          "answer": "$5$", "solution": "$3125=5\\cdot5\\cdot5\\cdot5\\cdot5=5^5$, поэтому $n=5$.",
+          "answer": "$5$",
+          "solution": "$3125=5\\cdot5\\cdot5\\cdot5\\cdot5=5^5$, поэтому $n=5$.",
           "common_mistake": "Разделить 3125 на 5 и принять частное за показатель.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.5.1.s2",
+            "distractors": [
+              {
+                "answer": "$625$",
+                "error_code": "1.5.1.swap",
+                "hint": "$3125=5\\cdot5\\cdot5\\cdot5\\cdot5=5^5$, поэтому $n=5$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.1-10", "difficulty": 1,
-          "skill_id": "1.5.1.s3", "skill": "работать со знаком основания",
+          "id": "A-1.5.1-10",
+          "difficulty": 1,
+          "skill_id": "1.5.1.s3",
+          "skill": "работать со знаком основания",
           "statement": "Вычислите $(-3)^2$.",
-          "answer": "$9$", "solution": "$(-3)^2=(-3)\\cdot(-3)=9$.",
+          "answer": "$9$",
+          "solution": "$(-3)^2=(-3)\\cdot(-3)=9$.",
           "common_mistake": "Получить -9, не учитывая скобки вокруг отрицательного основания.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.5.1.s3",
+            "distractors": [
+              {
+                "answer": "$-9$",
+                "error_code": "1.5.1.sign",
+                "hint": "$(-3)^2=(-3)\\cdot(-3)=9$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.1-11", "difficulty": 1,
-          "skill_id": "1.5.1.s4", "skill": "сравнивать значения степеней",
+          "id": "A-1.5.1-11",
+          "difficulty": 1,
+          "skill_id": "1.5.1.s4",
+          "skill": "сравнивать значения степеней",
           "statement": "Сравните $2^3$ и $3^2$. В ответ запишите знак $<$, $>$ или $=$.",
-          "answer": "$<$", "solution": "$2^3=8$, а $3^2=9$, поэтому $2^3<3^2$.",
+          "answer": "$<$",
+          "solution": "$2^3=8$, а $3^2=9$, поэтому $2^3<3^2$.",
           "common_mistake": "Сравнить только основания или показатели.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "1.5.1.s4",
+            "distractors": [
+              {
+                "answer": "$>$",
+                "error_code": "1.5.1.compare",
+                "hint": "$2^3=8$, а $3^2=9$, поэтому $2^3<3^2$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.1-12", "difficulty": 3,
-          "skill_id": "1.5.1.s4", "skill": "сравнивать значения степеней",
+          "id": "A-1.5.1-12",
+          "difficulty": 3,
+          "skill_id": "1.5.1.s4",
+          "skill": "сравнивать значения степеней",
           "statement": "Сравните $2^{15}$ и $8^5$, не вычисляя большие числа. В ответ запишите знак $<$, $>$ или $=$.",
-          "answer": "$=$", "solution": "$8^5=(2^3)^5=2^{15}$, поэтому значения равны.",
+          "answer": "$=$",
+          "solution": "$8^5=(2^3)^5=2^{15}$, поэтому значения равны.",
           "common_mistake": "Считать выражение с большим основанием автоматически большим.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "text"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "1.5.1.s4",
+            "distractors": [
+              {
+                "answer": "$<$",
+                "error_code": "1.5.1.compare",
+                "hint": "$8^5=(2^3)^5=2^{15}$, поэтому значения равны."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -389,7 +601,10 @@
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: mult_exp, div_exp, add_exp, coef.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
           "Показатели и основания подбирать так, чтобы результат вычислялся без калькулятора (степени 2, 3, 5, 10).",
-          "Отрицательные основания в скобках; отдельно проверять различие $(-a)^n$ и $-a^n$."
+          "Отрицательные основания в скобках; отдельно проверять различие $(-a)^n$ и $-a^n$.",
+          "Для деления степеней основание ненулевое; сохранять ограничения после сокращения. В этой подтеме использовать положительные целые показатели, а при буквенных показателях явно задавать допустимые значения параметра.",
+          "При умножении степеней одного основания показатели складывать, при делении — вычитать, при возведении степени в степень — перемножать. Не переносить эти правила на сложение степеней.",
+          "В степень возводится каждый множитель произведения и обе части дроби; знаменатель дроби ненулевой. Если требуется одна степень, явно задавать основание, чтобы форма ответа была определённой."
         ],
         "constraints_generic": false
       },
@@ -434,9 +649,9 @@
           "difficulty": 1,
           "skill_id": "1.5.2.s2",
           "skill": "делить степени",
-          "statement": "Представьте в виде степени: $x^9 : x^4$.",
+          "statement": "Представьте в виде степени: $x^9 : x^4$. Считайте $x\\ne0$.",
           "answer": "$x^5$",
-          "solution": "При делении показатели вычитаются.",
+          "solution": "При делении показатели вычитаются. Условие $x\\ne0$ нужно для деления; оно сохраняется после упрощения.",
           "common_mistake": "Разделить показатели.",
           "requires_graph": false,
           "notation": "latex",
@@ -484,6 +699,104 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.2-06",
+          "difficulty": 2,
+          "skill_id": "1.5.2.s1",
+          "skill": "умножать степени с одинаковым основанием",
+          "statement": "Представьте $(0{,}4)^2\\cdot(0{,}4)^3$ в виде одной степени с основанием $0{,}4$.",
+          "answer": "$(0{,}4)^5$",
+          "solution": "Основания одинаковы, показатели складываются: $2+3=5$.",
+          "common_mistake": "Перемножить показатели вместо сложения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.2-07",
+          "difficulty": 3,
+          "skill_id": "1.5.2.s1",
+          "skill": "умножать степени с одинаковым основанием",
+          "statement": "Упростите $a^{2n+1}\\cdot a^{n+3}$, где $a$ — действительное число, $n$ — натуральное. Ответ запишите как одну степень с основанием $a$.",
+          "answer": "$a^{3n+4}$",
+          "solution": "Показатели складываются: $(2n+1)+(n+3)=3n+4$. Все показатели положительные.",
+          "common_mistake": "Перемножить показатели вместо сложения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.2-08",
+          "difficulty": 2,
+          "skill_id": "1.5.2.s2",
+          "skill": "делить степени",
+          "statement": "Представьте $\\dfrac{(-3)^8}{(-3)^5}$ в виде одной степени с основанием $-3$.",
+          "answer": "$(-3)^3$",
+          "solution": "Основание ненулевое. Вычитаем показатели: $8-5=3$, сохраняя скобки у отрицательного основания.",
+          "common_mistake": "Разделить показатели вместо вычитания или потерять ограничение на знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.2-09",
+          "difficulty": 3,
+          "skill_id": "1.5.2.s2",
+          "skill": "делить степени",
+          "statement": "Упростите $\\dfrac{x^{15}}{x^6}:x^2$ при $x\\ne0$.",
+          "answer": "$x^7$",
+          "solution": "Последовательно вычитаем показатели: $15-6-2=7$. Ограничение $x\\ne0$ сохраняется.",
+          "common_mistake": "Разделить показатели вместо вычитания или потерять ограничение на знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.2-10",
+          "difficulty": 1,
+          "skill_id": "1.5.2.s3",
+          "skill": "возводить степень в степень",
+          "statement": "Упростите $(a^4)^2$.",
+          "answer": "$a^8$",
+          "solution": "При возведении степени в степень показатели перемножаются: $4\\cdot2=8$.",
+          "common_mistake": "Сложить показатели вместо умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.2-11",
+          "difficulty": 3,
+          "skill_id": "1.5.2.s3",
+          "skill": "возводить степень в степень",
+          "statement": "Упростите $((x^3)^2)^5$.",
+          "answer": "$x^{30}$",
+          "solution": "Последовательно перемножаем показатели: $3\\cdot2\\cdot5=30$.",
+          "common_mistake": "Сложить показатели вместо умножения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.2-12",
+          "difficulty": 1,
+          "skill_id": "1.5.2.s4",
+          "skill": "возводить произведение и дробь в степень",
+          "statement": "Вычислите $(-2\\cdot5)^2$.",
+          "answer": "$100$",
+          "solution": "$(-2\\cdot5)^2=(-10)^2=100$. В квадрат возводится всё произведение.",
+          "common_mistake": "Возвести в степень только один множитель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
         }
       ],
       "assessment_pool": [
@@ -515,7 +828,7 @@
           "difficulty": 1,
           "skill_id": "1.5.2.s2",
           "skill": "делить степени",
-          "statement": "Представьте в виде степени: $\\dfrac{c^{10}}{c^7}$.",
+          "statement": "Представьте в виде степени: $\\dfrac{c^{10}}{c^7}$. Считайте $c\\ne0$.",
           "answer": "$c^3$",
           "solution": "$10 - 7 = 3$.",
           "requires_graph": false,
@@ -603,60 +916,172 @@
           "answer_type": "number"
         },
         {
-          "id": "A-1.5.2-06", "difficulty": 2,
-          "skill_id": "1.5.2.s1", "skill": "умножать степени с одинаковым основанием",
+          "id": "A-1.5.2-06",
+          "difficulty": 2,
+          "skill_id": "1.5.2.s1",
+          "skill": "умножать степени с одинаковым основанием",
           "statement": "Представьте выражение $2^4\\cdot2^7$ в виде одной степени.",
-          "answer": "$2^{11}$", "solution": "При умножении степеней с одинаковым основанием показатели складываются: $2^{4+7}=2^{11}$.",
+          "answer": "$2^{11}$",
+          "solution": "При умножении степеней с одинаковым основанием показатели складываются: $2^{4+7}=2^{11}$.",
           "common_mistake": "Перемножить показатели и получить степень 28.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.2.s1",
+            "distractors": [
+              {
+                "answer": "$2^{28}$",
+                "error_code": "1.5.2.mult_exp",
+                "hint": "При умножении степеней с одинаковым основанием показатели складываются: $2^{4+7}=2^{11}$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.2-07", "difficulty": 3,
-          "skill_id": "1.5.2.s1", "skill": "умножать степени с одинаковым основанием",
-          "statement": "Упростите $a^{n+2}\\cdot a^{3n-1}$.",
-          "answer": "$a^{4n+1}$", "solution": "Складываем показатели: $(n+2)+(3n-1)=4n+1$.",
+          "id": "A-1.5.2-07",
+          "difficulty": 3,
+          "skill_id": "1.5.2.s1",
+          "skill": "умножать степени с одинаковым основанием",
+          "statement": "Упростите $a^{n+2}\\cdot a^{3n-1}$. Здесь $a$ — действительное число, $n$ — натуральное.",
+          "answer": "$a^{4n+1}$",
+          "solution": "Складываем показатели: $(n+2)+(3n-1)=4n+1$.",
           "common_mistake": "Сложить только коэффициенты при n и потерять свободные слагаемые.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.2.s1",
+            "distractors": [
+              {
+                "answer": "$a^{4n+2}$",
+                "error_code": "1.5.2.mult_exp",
+                "hint": "Складываем показатели: $(n+2)+(3n-1)=4n+1$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.2-08", "difficulty": 2,
-          "skill_id": "1.5.2.s2", "skill": "делить степени",
+          "id": "A-1.5.2-08",
+          "difficulty": 2,
+          "skill_id": "1.5.2.s2",
+          "skill": "делить степени",
           "statement": "Упростите $x^{12}:x^5$ при $x\\ne0$.",
-          "answer": "$x^7$", "solution": "При делении степеней показатели вычитаются: $x^{12-5}=x^7$.",
+          "answer": "$x^7$",
+          "solution": "При делении степеней показатели вычитаются: $x^{12-5}=x^7$.",
           "common_mistake": "Разделить показатели 12 и 5.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.2.s2",
+            "distractors": [
+              {
+                "answer": "$x^{17}$",
+                "error_code": "1.5.2.div_exp",
+                "hint": "При делении степеней показатели вычитаются: $x^{12-5}=x^7$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.2-09", "difficulty": 3,
-          "skill_id": "1.5.2.s2", "skill": "делить степени",
+          "id": "A-1.5.2-09",
+          "difficulty": 3,
+          "skill_id": "1.5.2.s2",
+          "skill": "делить степени",
           "statement": "Упростите $(a^{10}b^7):(a^3b^2)$ при $a\\ne0$, $b\\ne0$.",
-          "answer": "$a^7b^5$", "solution": "$a^{10-3}b^{7-2}=a^7b^5$.",
+          "answer": "$a^7b^5$",
+          "solution": "$a^{10-3}b^{7-2}=a^7b^5$.",
           "common_mistake": "Вычесть показатели только у одной переменной.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.2.s2",
+            "distractors": [
+              {
+                "answer": "$a^7b^9$",
+                "error_code": "1.5.2.div_exp",
+                "hint": "$a^{10-3}b^{7-2}=a^7b^5$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.2-10", "difficulty": 1,
-          "skill_id": "1.5.2.s3", "skill": "возводить степень в степень",
+          "id": "A-1.5.2-10",
+          "difficulty": 1,
+          "skill_id": "1.5.2.s3",
+          "skill": "возводить степень в степень",
           "statement": "Упростите $(x^2)^3$.",
-          "answer": "$x^6$", "solution": "При возведении степени в степень показатели перемножаются: $x^{2\\cdot3}=x^6$.",
+          "answer": "$x^6$",
+          "solution": "При возведении степени в степень показатели перемножаются: $x^{2\\cdot3}=x^6$.",
           "common_mistake": "Сложить показатели и получить x в пятой степени.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.2.s3",
+            "distractors": [
+              {
+                "answer": "$x^5$",
+                "error_code": "1.5.2.add_exp",
+                "hint": "При возведении степени в степень показатели перемножаются: $x^{2\\cdot3}=x^6$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.2-11", "difficulty": 3,
-          "skill_id": "1.5.2.s3", "skill": "возводить степень в степень",
+          "id": "A-1.5.2-11",
+          "difficulty": 3,
+          "skill_id": "1.5.2.s3",
+          "skill": "возводить степень в степень",
           "statement": "Упростите $((a^2)^3)^4$.",
-          "answer": "$a^{24}$", "solution": "Показатели перемножаются: $2\\cdot3\\cdot4=24$.",
+          "answer": "$a^{24}$",
+          "solution": "Показатели перемножаются: $2\\cdot3\\cdot4=24$.",
           "common_mistake": "Сложить показатели 2, 3 и 4.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "expression"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.2.s3",
+            "distractors": [
+              {
+                "answer": "$a^9$",
+                "error_code": "1.5.2.add_exp",
+                "hint": "Показатели перемножаются: $2\\cdot3\\cdot4=24$."
+              }
+            ]
+          }
         },
         {
-          "id": "A-1.5.2-12", "difficulty": 1,
-          "skill_id": "1.5.2.s4", "skill": "возводить произведение и дробь в степень",
+          "id": "A-1.5.2-12",
+          "difficulty": 1,
+          "skill_id": "1.5.2.s4",
+          "skill": "возводить произведение и дробь в степень",
           "statement": "Вычислите $(2\\cdot3)^2$.",
-          "answer": "$36$", "solution": "$(2\\cdot3)^2=6^2=36$. Также $2^2\\cdot3^2=4\\cdot9=36$.",
+          "answer": "$36$",
+          "solution": "$(2\\cdot3)^2=6^2=36$. Также $2^2\\cdot3^2=4\\cdot9=36$.",
           "common_mistake": "Возвести в квадрат только один множитель.",
-          "requires_graph": false, "notation": "latex", "status": "authored", "answer_type": "number"
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.5.2.s4",
+            "distractors": [
+              {
+                "answer": "$18$",
+                "error_code": "1.5.2.coef",
+                "hint": "$(2\\cdot3)^2=6^2=36$. Также $2^2\\cdot3^2=4\\cdot9=36$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -707,7 +1132,10 @@
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: negative_value, flip, compare, exp_sum.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
           "Показатели и основания подбирать так, чтобы результат вычислялся без калькулятора (степени 2, 3, 5, 10).",
-          "Отрицательные основания в скобках; отдельно проверять различие $(-a)^n$ и $-a^n$."
+          "Отрицательные основания в скобках; отдельно проверять различие $(-a)^n$ и $-a^n$.",
+          "При нулевом и отрицательном целых показателях основание ненулевое; 0^0 и отрицательные степени нуля в этой теме не определяются. Нулевой показатель даёт 1, отрицательный — обратную величину соответствующей положительной степени.",
+          "Для дробного основания с отрицательным показателем проверять ненулевые числитель и знаменатель. Сохранять оба исходных ограничения после преобразования.",
+          "При сравнении учитывать основание между 0 и 1, отрицательные основания и равные значения в разных записях. Упорядоченные ответы не трактовать как множество; явно отмечать равенства."
         ],
         "constraints_generic": false
       },
@@ -752,7 +1180,7 @@
           "difficulty": 1,
           "skill_id": "1.5.3.s2",
           "skill": "преобразовывать степени с отрицательным показателем",
-          "statement": "Запишите $\\dfrac{1}{x^4}$ в виде степени с отрицательным показателем.",
+          "statement": "Запишите $\\dfrac{1}{x^4}$ в виде степени с отрицательным показателем. Считайте $x\\ne0$.",
           "answer": "$x^{-4}$",
           "solution": "По определению.",
           "common_mistake": "Записать $-x^4$.",
@@ -802,6 +1230,104 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.3-06",
+          "difficulty": 2,
+          "skill_id": "1.5.3.s1",
+          "skill": "понимать отрицательный показатель",
+          "statement": "Вычислите $(-2)^{-3}$.",
+          "answer": "$-\\dfrac{1}{8}$",
+          "solution": "$(-2)^{-3}=\\dfrac{1}{(-2)^3}=\\dfrac{1}{-8}=-\\dfrac18$. Знак определяется основанием и чётностью, а не минусом показателя.",
+          "common_mistake": "Принять отрицательный показатель за знак результата или не перейти к обратной величине.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.3-07",
+          "difficulty": 3,
+          "skill_id": "1.5.3.s1",
+          "skill": "понимать отрицательный показатель",
+          "statement": "Найдите натуральное число $n$, если $3^{-n}=\\dfrac{1}{81}$.",
+          "answer": "$4$",
+          "solution": "$81=3^4$, поэтому $3^{-n}=3^{-4}$, откуда $n=4$.",
+          "common_mistake": "Принять отрицательный показатель за знак результата или не перейти к обратной величине.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.3-08",
+          "difficulty": 2,
+          "skill_id": "1.5.3.s2",
+          "skill": "преобразовывать степени с отрицательным показателем",
+          "statement": "Запишите $a^{-5}b^2$ без отрицательных показателей при $a\\ne0$.",
+          "answer": "$\\dfrac{b^2}{a^5}$",
+          "solution": "$a^{-5}=\\dfrac1{a^5}$, поэтому результат $\\dfrac{b^2}{a^5}$. Ограничение $a\\ne0$ сохраняется.",
+          "common_mistake": "Принять отрицательный показатель за знак результата или не перейти к обратной величине.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.3-09",
+          "difficulty": 3,
+          "skill_id": "1.5.3.s2",
+          "skill": "преобразовывать степени с отрицательным показателем",
+          "statement": "Преобразуйте $\\left(\\dfrac{2x}{5y}\\right)^{-3}$ так, чтобы показатели были неотрицательными. Считайте $x\\ne0$, $y\\ne0$.",
+          "answer": "$\\dfrac{125y^3}{8x^3}$",
+          "solution": "Переворачиваем ненулевую дробь и возводим в куб: $\\left(\\dfrac{5y}{2x}\\right)^3=\\dfrac{125y^3}{8x^3}$. Оба исходных ограничения сохраняются.",
+          "common_mistake": "Принять отрицательный показатель за знак результата или не перейти к обратной величине.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.3-10",
+          "difficulty": 1,
+          "skill_id": "1.5.3.s3",
+          "skill": "вычислять значения",
+          "statement": "Вычислите $(-7)^0$.",
+          "answer": "$1$",
+          "solution": "Нулевая степень любого ненулевого числа равна $1$. Основание $-7$ ненулевое.",
+          "common_mistake": "Принять отрицательный показатель за знак результата или не перейти к обратной величине.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.3-11",
+          "difficulty": 1,
+          "skill_id": "1.5.3.s4",
+          "skill": "сравнивать степенные выражения",
+          "statement": "Сравните $5^{-1}$ и $5^0$. Укажите только знак сравнения.",
+          "answer": "$<$",
+          "solution": "$5^{-1}=\\dfrac15$, $5^0=1$, поэтому первое значение меньше.",
+          "common_mistake": "Принять отрицательный показатель за знак результата или не перейти к обратной величине.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-1.5.3-12",
+          "difficulty": 3,
+          "skill_id": "1.5.3.s4",
+          "skill": "сравнивать степенные выражения",
+          "statement": "Сравните $(0{,}5)^{-2}$ и $(0{,}5)^{-3}$. Укажите только знак сравнения.",
+          "answer": "$<$",
+          "solution": "$(0{,}5)^{-2}=2^2=4$, $(0{,}5)^{-3}=2^3=8$. Поэтому первое значение меньше.",
+          "common_mistake": "Принять отрицательный показатель за знак результата или не перейти к обратной величине.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
         }
       ],
       "assessment_pool": [
@@ -833,7 +1359,7 @@
           "difficulty": 1,
           "skill_id": "1.5.3.s2",
           "skill": "преобразовывать степени с отрицательным показателем",
-          "statement": "Запишите $a^{-3} b^2$ без отрицательного показателя.",
+          "statement": "Запишите $a^{-3} b^2$ без отрицательного показателя. Считайте $a\\ne0$.",
           "answer": "$\\dfrac{b^2}{a^3}$",
           "solution": "$a^{-3} = \\dfrac{1}{a^3}$.",
           "requires_graph": false,
@@ -932,7 +1458,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.3.s1",
+            "distractors": [
+              {
+                "answer": "$-343$",
+                "error_code": "1.5.3.negative_value",
+                "hint": "$7^{-3}=\\dfrac{1}{7^3}=\\dfrac{1}{343}$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.3-07",
@@ -946,7 +1482,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.5.3.s1",
+            "distractors": [
+              {
+                "answer": "$-5$",
+                "error_code": "1.5.3.negative_value",
+                "hint": "$\\dfrac{1}{32}=\\dfrac{1}{2^5}=2^{-5}$, поэтому $n=5$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.3-08",
@@ -960,7 +1506,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.3.s2",
+            "distractors": [
+              {
+                "answer": "$a^6$",
+                "error_code": "1.5.3.flip",
+                "hint": "По определению отрицательного показателя $a^{-6}=\\dfrac{1}{a^6}$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.3-09",
@@ -974,7 +1530,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.3.s2",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{9x^2}{4y^2}$",
+                "error_code": "1.5.3.flip",
+                "hint": "При отрицательном показателе дробь переворачивается: $\\left(\\dfrac{2y}{3x}\\right)^2=\\dfrac{4y^2}{9x^2}$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.3-10",
@@ -988,7 +1554,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.5.3.s3",
+            "distractors": [
+              {
+                "answer": "$-100$",
+                "error_code": "1.5.3.negative_value",
+                "hint": "$10^{-2}=\\dfrac{1}{10^2}=\\dfrac{1}{100}=0{,}01$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.3-11",
@@ -1002,7 +1578,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "text"
+          "answer_type": "text",
+          "diagnostic": {
+            "isolates": "1.5.3.s4",
+            "distractors": [
+              {
+                "answer": "$>$",
+                "error_code": "1.5.3.compare",
+                "hint": "$2^{-1}=\\dfrac12$, а $\\dfrac12<1$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.3-12",
@@ -1016,7 +1602,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.3.s4",
+            "distractors": [
+              {
+                "answer": "$3^{-2}=9^{-1};\\ 27^{-1}$",
+                "error_code": "1.5.3.compare",
+                "hint": "$3^{-2}=\\dfrac19$, $9^{-1}=\\dfrac19$, $27^{-1}=\\dfrac1{27}$. Поэтому $\\dfrac1{27}<\\dfrac19$."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -1066,8 +1662,10 @@
           "Каждое задание проверяет ровно один навык подтемы: записывать число в стандартном виде; читать стандартную запись; выполнять действия с числами в стандартном виде; решать практические задачи с большими и малыми величинами.",
           "Distractors и подсказки строятся вокруг кодов ошибок подтемы: mantissa, exponent_sign, operations, units.",
           "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
-          "Показатели и основания подбирать так, чтобы результат вычислялся без калькулятора (степени 2, 3, 5, 10).",
-          "Отрицательные основания в скобках; отдельно проверять различие $(-a)^n$ и $-a^n$."
+          "Для положительного числа стандартный вид a·10^n требует 1≤a<10 и целый n. Проверять одновременно равенство значению и нормализацию; равная по значению ненормализованная запись ошибочна только при явном требовании стандартного вида.",
+          "При переводе из стандартной записи сохранять все внутренние нули и знак порядка. При сложении/вычитании сначала приводить к одному порядку; после действий нормализовать результат.",
+          "В практических задачах явно задавать числовые данные, единицы ответа и необходимые допущения (отсутствие зазоров, масса упаковки). При переводе единиц менять и коэффициент, и порядок, если требуется.",
+          "Все новые задачи этой подтемы используют положительные числа. Ноль не имеет нормализованного вида с коэффициентом в [1;10). При приближённых данных явно задавать требуемое округление."
         ],
         "constraints_generic": false
       },
@@ -1140,7 +1738,7 @@
           "difficulty": 2,
           "skill_id": "1.5.4.s4",
           "skill": "решать практические задачи с большими и малыми величинами",
-          "statement": "Масса Земли около $6 \\cdot 10^{24}$ кг, масса Луны около $7{,}4 \\cdot 10^{22}$ кг. Во сколько раз масса Земли больше (округлите до целых)?",
+          "statement": "Масса Земли около $6 \\cdot 10^{24}$ кг, масса Луны около $7{,}4 \\cdot 10^{22}$ кг. Во сколько раз масса Земли больше (округлите до целых)? Вычисляйте по указанным приближённым данным.",
           "answer": "примерно в $81$ раз",
           "solution": "$\\dfrac{6 \\cdot 10^{24}}{7{,}4 \\cdot 10^{22}} = \\dfrac{600}{7{,}4} \\approx 81$.",
           "common_mistake": "Разделить только мантиссы: $6 : 7{,}4$.",
@@ -1158,6 +1756,104 @@
           "answer": "$3{,}25 \\cdot 10^4$",
           "solution": "$30\\,000 + 2500 = 32\\,500 = 3{,}25 \\cdot 10^4$.",
           "common_mistake": "Сложить мантиссы при разных показателях.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.4-06",
+          "difficulty": 2,
+          "skill_id": "1.5.4.s1",
+          "skill": "записывать число в стандартном виде",
+          "statement": "Запишите число $0{,}0000905$ в стандартном виде.",
+          "answer": "$9{,}05\\cdot10^{-5}$",
+          "solution": "$0{,}0000905=9{,}05\\cdot10^{-5}$. Коэффициент $9{,}05$ находится в промежутке $[1;10)$.",
+          "common_mistake": "Потерять знак порядка, внутренние нули или не нормализовать коэффициент.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.4-07",
+          "difficulty": 3,
+          "skill_id": "1.5.4.s1",
+          "skill": "записывать число в стандартном виде",
+          "statement": "Приведите запись $72{,}5\\cdot10^{-6}$ к стандартному виду.",
+          "answer": "$7{,}25\\cdot10^{-5}$",
+          "solution": "Уменьшаем коэффициент в $10$ раз, увеличивая показатель на $1$: $72{,}5\\cdot10^{-6}=7{,}25\\cdot10^{-5}$.",
+          "common_mistake": "Потерять знак порядка, внутренние нули или не нормализовать коэффициент.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.4-08",
+          "difficulty": 2,
+          "skill_id": "1.5.4.s2",
+          "skill": "читать стандартную запись",
+          "statement": "Запишите число $1{,}008\\cdot10^{-3}$ в обычной десятичной записи.",
+          "answer": "$0{,}001008$",
+          "solution": "Переносим запятую на три позиции влево, сохраняя нули внутри числа.",
+          "common_mistake": "Потерять знак порядка, внутренние нули или не нормализовать коэффициент.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.4-09",
+          "difficulty": 3,
+          "skill_id": "1.5.4.s2",
+          "skill": "читать стандартную запись",
+          "statement": "Во сколько раз число $6{,}4\\cdot10^{-2}$ больше числа $6{,}4\\cdot10^{-5}$?",
+          "answer": "$1000$",
+          "solution": "Отношение равно $10^{-2-(-5)}=10^3=1000$.",
+          "common_mistake": "Потерять знак порядка, внутренние нули или не нормализовать коэффициент.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-1.5.4-10",
+          "difficulty": 1,
+          "skill_id": "1.5.4.s3",
+          "skill": "выполнять действия с числами в стандартном виде",
+          "statement": "Вычислите $(2\\cdot10^{-2})\\cdot(4\\cdot10^3)$ и запишите результат в стандартном виде.",
+          "answer": "$8\\cdot10^1$",
+          "solution": "Коэффициенты перемножаем, показатели складываем: $2\\cdot4=8$, $-2+3=1$.",
+          "common_mistake": "Потерять знак порядка, внутренние нули или не нормализовать коэффициент.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.4-11",
+          "difficulty": 1,
+          "skill_id": "1.5.4.s4",
+          "skill": "решать практические задачи с большими и малыми величинами",
+          "statement": "По условию толщина одной плёнки равна $2\\cdot10^{-5}$ м. Десять таких плёнок плотно сложены без зазоров и сжатия. Найдите общую толщину в метрах и запишите в стандартном виде.",
+          "answer": "$2\\cdot10^{-4}$",
+          "solution": "Толщину одной плёнки умножаем на $10$: $2\\cdot10^{-5}\\cdot10=2\\cdot10^{-4}$ м.",
+          "common_mistake": "Потерять знак порядка, внутренние нули или не нормализовать коэффициент.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-1.5.4-12",
+          "difficulty": 3,
+          "skill_id": "1.5.4.s4",
+          "skill": "решать практические задачи с большими и малыми величинами",
+          "statement": "По условию масса одной детали равна $3\\cdot10^{-4}$ кг. В ящике $2\\cdot10^5$ таких деталей. Найдите их общую массу в граммах и запишите в стандартном виде. Массу ящика не учитывайте.",
+          "answer": "$6\\cdot10^4$",
+          "solution": "Масса деталей $3\\cdot10^{-4}\\cdot2\\cdot10^5=6\\cdot10^1$ кг. В граммах это $6\\cdot10^4$ г.",
+          "common_mistake": "Потерять знак порядка, внутренние нули или не нормализовать коэффициент.",
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
@@ -1216,7 +1912,7 @@
           "difficulty": 2,
           "skill_id": "1.5.4.s3",
           "skill": "выполнять действия с числами в стандартном виде",
-          "statement": "Вычислите $\\dfrac{8{,}4 \\cdot 10^7}{2 \\cdot 10^3}$.",
+          "statement": "Вычислите $\\dfrac{8{,}4 \\cdot 10^7}{2 \\cdot 10^3}$. Ответ запишите в стандартном виде.",
           "answer": "$4{,}2 \\cdot 10^4$",
           "solution": "$4{,}2 \\cdot 10^{4}$.",
           "requires_graph": false,
@@ -1239,7 +1935,7 @@
           "difficulty": 2,
           "skill_id": "1.5.4.s4",
           "skill": "решать практические задачи с большими и малыми величинами",
-          "statement": "Скорость света $3 \\cdot 10^5$ км/с. Какое расстояние свет проходит за $500$ с? Запишите в стандартном виде.",
+          "statement": "По условию задачи скорость света принимается равной $3 \\cdot 10^5$ км/с. Какое расстояние свет проходит за $500$ с? Запишите в стандартном виде.",
           "answer": "$1{,}5 \\cdot 10^8$ км",
           "solution": "$3 \\cdot 500 = 1500$; $1500 \\cdot 10^5 = 1{,}5 \\cdot 10^8$.",
           "requires_graph": false,
@@ -1292,7 +1988,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.4.s1",
+            "distractors": [
+              {
+                "answer": "$7{,}2\\cdot10^5$",
+                "error_code": "1.5.4.exponent_sign",
+                "hint": "Переносим запятую на 5 знаков вправо, поэтому показатель равен $-5$: $0{,}000072=7{,}2\\cdot10^{-5}$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.4-07",
@@ -1306,7 +2012,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.4.s1",
+            "distractors": [
+              {
+                "answer": "$0{,}48\\cdot10^7$",
+                "error_code": "1.5.4.mantissa",
+                "hint": "Коэффициент должен быть не меньше 1 и меньше 10: $0{,}48\\cdot10^7=4{,}8\\cdot10^6$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.4-08",
@@ -1320,7 +2036,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.5.4.s2",
+            "distractors": [
+              {
+                "answer": "$0{,}00603$",
+                "error_code": "1.5.4.exponent_sign",
+                "hint": "Показатель $-4$ означает перенос запятой на 4 позиции влево: $6{,}03\\cdot10^{-4}=0{,}000603$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.4-09",
@@ -1334,7 +2060,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "number"
+          "answer_type": "number",
+          "diagnostic": {
+            "isolates": "1.5.4.s2",
+            "distractors": [
+              {
+                "answer": "$3$",
+                "error_code": "1.5.4.exponent_sign",
+                "hint": "$\\dfrac{4{,}5\\cdot10^8}{4{,}5\\cdot10^5}=10^{8-5}=10^3=1000$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.4-10",
@@ -1348,21 +2084,41 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.4.s3",
+            "distractors": [
+              {
+                "answer": "$6\\cdot10^6$",
+                "error_code": "1.5.4.operations",
+                "hint": "$2\\cdot3=6$, а $10^3\\cdot10^2=10^5$."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.4-11",
           "difficulty": 1,
           "skill_id": "1.5.4.s4",
           "skill": "решать практические задачи с большими и малыми величинами",
-          "statement": "Толщина одного листа бумаги равна $1\\cdot10^{-4}$ м. Какова толщина стопки из 100 листов? Ответ запишите в метрах.",
+          "statement": "Толщина одного листа бумаги равна $1\\cdot10^{-4}$ м. Какова толщина стопки из 100 листов? Ответ запишите в метрах. Листы сложены без зазоров и сжатия.",
           "answer": "$1\\cdot10^{-2}$ м",
           "solution": "$100=10^2$, поэтому $10^{-4}\\cdot10^2=10^{-2}$ м.",
           "common_mistake": "Разделить толщину одного листа на количество листов.",
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.4.s4",
+            "distractors": [
+              {
+                "answer": "$1\\cdot10^{-6}$",
+                "error_code": "1.5.4.units",
+                "hint": "$100=10^2$, поэтому $10^{-4}\\cdot10^2=10^{-2}$ м."
+              }
+            ]
+          }
         },
         {
           "id": "A-1.5.4-12",
@@ -1376,7 +2132,17 @@
           "requires_graph": false,
           "notation": "latex",
           "status": "authored",
-          "answer_type": "expression"
+          "answer_type": "expression",
+          "diagnostic": {
+            "isolates": "1.5.4.s4",
+            "distractors": [
+              {
+                "answer": "$10\\cdot10^{-2}$",
+                "error_code": "1.5.4.mantissa",
+                "hint": "$(2{,}5\\cdot10^{-8})(4\\cdot10^6)=10\\cdot10^{-2}=1\\cdot10^{-1}$ г."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,

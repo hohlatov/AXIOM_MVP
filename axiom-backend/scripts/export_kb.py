@@ -30,12 +30,13 @@ AUTO_TYPES = ("number", "number_set", "interval", "point", "point_set")
 OUT = ROOT / "app" / "content" / "kb_tasks.json"
 
 
-def _hints(item: dict, titles: dict[str, str]) -> list[dict]:
+def _hints(item: dict, titles: dict[str, str], prefix: str) -> list[dict]:
     """Дистракторы задания: неверный ответ → код ошибки, её название из каталога и подсказка."""
     out = []
     for d in (item.get("diagnostic") or {}).get("distractors") or []:
         if d.get("answer") and d.get("error_code"):
-            out.append({"answer": d["answer"], "error_code": d["error_code"],
+            code = d["error_code"]               # в БЗ встречаются коды без номера подтемы; в журнале все вида «3.2.1.…»
+            out.append({"answer": d["answer"], "error_code": code if code.startswith(prefix) else prefix + code,
                         "title": titles.get(d["error_code"], ""), "hint": d.get("hint", "")})
     return out
 
@@ -45,7 +46,7 @@ def _convert(item: dict, topic: str, subtopic: dict, kind: str, titles: dict[str
         return None
     if not str(item.get("answer", "")).strip() or not str(item.get("statement", "")).strip():
         return None
-    hints = _hints(item, titles)
+    hints = _hints(item, titles, subtopic["subtopic_id"] + ".")
     if kind == "task" and not hints:
         return None
     return {

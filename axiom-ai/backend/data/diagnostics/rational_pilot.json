@@ -1,0 +1,1152 @@
+{
+  "version": "rational-branch-v2",
+  "title": "Основа рациональных уравнений: от дробей до отбора корней",
+  "scope": "Два типа рациональных уравнений: разность квадратов в числителе и уже разложенный числитель. Способы решения проверяются отдельно; общий знаменатель нескольких дробей не входит в эти два случая.",
+  "evidence_policy": {
+    "assessment_rule": "Две согласованные пробы из максимум трёх; эвристика пилота, не калиброванная вероятность освоения.",
+    "mastery_claim": false,
+    "max_events": 100,
+    "method_policy": "Выбранный учеником способ определяет набор проверок; верный итог не требует совпадения способа с эталоном."
+  },
+  "screening_order": [
+    "2.2.4.s3",
+    "2.3.1.s2",
+    "2.1.2.s1",
+    "3.1.1.s1",
+    "11.1.2.s4"
+  ],
+  "nodes": {
+    "2.2.4.s3": {
+      "skill_id": "2.2.4.s3",
+      "title": "Разложение разности квадратов",
+      "prerequisites": [
+        {
+          "skill_id": "2.2.3.s2",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        }
+      ],
+      "lesson": "Разность квадратов раскладывается по формуле $a^2-b^2=(a-b)(a+b)$. Например, $x^2-9=(x-3)(x+3)$. Проверить результат можно умножением скобок.",
+      "probes": [
+        {
+          "id": "2.2.4.s3:v1",
+          "family_id": "2.2.4.s3:0",
+          "statement": "Разложите на множители $x^2-16$.",
+          "options": [
+            "$(x-4)(x+4)$",
+            "$(x-4)^2$",
+            "$(x-8)(x+8)$",
+            "$x(x-16)$"
+          ],
+          "correct_option": "1",
+          "explanation": "$16=4^2$, поэтому $x^2-16=(x-4)(x+4)$."
+        },
+        {
+          "id": "2.2.4.s3:v2",
+          "family_id": "2.2.4.s3:1",
+          "statement": "Какое выражение равно $25-y^2$?",
+          "options": [
+            "$(5-y)^2$",
+            "$(y-5)(y+5)$",
+            "$(5-y)(5+y)$",
+            "$(25-y)(25+y)$"
+          ],
+          "correct_option": "3",
+          "explanation": "$25-y^2=5^2-y^2=(5-y)(5+y)$. Порядок слагаемых и знак существенны."
+        },
+        {
+          "id": "2.2.4.s3:v3",
+          "family_id": "2.2.4.s3:0",
+          "statement": "Ученик записал $z^2-49=(z-7)^2$. Как исправить правую часть?",
+          "options": [
+            "$(z-49)(z+49)$",
+            "$(z-7)(z+7)$",
+            "$z(z-49)$",
+            "$(z+7)^2$"
+          ],
+          "correct_option": "2",
+          "explanation": "В разности квадратов нужны два сопряжённых множителя: $(z-7)(z+7)$."
+        },
+        {
+          "id": "2.2.4.s3:v4",
+          "family_id": "2.2.4.s3:1",
+          "statement": "Разложите $36-t^2$ на множители.",
+          "options": [
+            "$(t-6)(t+6)$",
+            "$(6-t)^2$",
+            "$(6-t)(6+t)$",
+            "$(36-t)(36+t)$"
+          ],
+          "correct_option": "3",
+          "explanation": "$36-t^2=6^2-t^2=(6-t)(6+t)$."
+        }
+      ],
+      "topic_id": "2.2",
+      "subtopic_id": "2.2.4"
+    },
+    "2.2.3.s2": {
+      "skill_id": "2.2.3.s2",
+      "title": "Умножение двух многочленов",
+      "prerequisites": [
+        {
+          "skill_id": "integer_multiply_different_signs",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        }
+      ],
+      "lesson": "Каждое слагаемое первой скобки умножаем на каждое слагаемое второй. Например, $(x-2)(x+3)=x^2+3x-2x-6=x^2+x-6$. Отдельно проверяем знаки произведений.",
+      "probes": [
+        {
+          "id": "2.2.3.s2:v1",
+          "family_id": "2.2.3.s2:0",
+          "statement": "Раскройте скобки $(x-2)(x+5)$.",
+          "options": [
+            "$x^2+3x-10$",
+            "$x^2+7x-10$",
+            "$x^2+3x+10$",
+            "$x^2-10$"
+          ],
+          "correct_option": "1",
+          "explanation": "Получаем $x^2+5x-2x-10=x^2+3x-10$."
+        },
+        {
+          "id": "2.2.3.s2:v2",
+          "family_id": "2.2.3.s2:1",
+          "statement": "Какое выражение получится из $(3-y)(3+y)$?",
+          "options": [
+            "$9+y^2$",
+            "$9-y^2$",
+            "$y^2-9$",
+            "$6-y^2$"
+          ],
+          "correct_option": "2",
+          "explanation": "$9+3y-3y-y^2=9-y^2$."
+        },
+        {
+          "id": "2.2.3.s2:v3",
+          "family_id": "2.2.3.s2:0",
+          "statement": "Упростите $(t+1)(t-4)$.",
+          "options": [
+            "$t^2-5t-4$",
+            "$t^2-3t+4$",
+            "$t^2-3t-4$",
+            "$t^2-4$"
+          ],
+          "correct_option": "3",
+          "explanation": "$t^2-4t+t-4=t^2-3t-4$."
+        },
+        {
+          "id": "2.2.3.s2:v4",
+          "family_id": "2.2.3.s2:1",
+          "statement": "Раскройте скобки $(y-3)(y+2)$.",
+          "options": [
+            "$y^2-y-6$",
+            "$y^2+y-6$",
+            "$y^2-y+6$",
+            "$y^2-6$"
+          ],
+          "correct_option": "1",
+          "explanation": "$y^2+2y-3y-6=y^2-y-6$."
+        }
+      ],
+      "topic_id": "2.2",
+      "subtopic_id": "2.2.3"
+    },
+    "integer_multiply_different_signs": {
+      "skill_id": "integer_multiply_different_signs",
+      "title": "Знаки при умножении",
+      "prerequisites": [],
+      "lesson": "Произведение чисел разных знаков отрицательное. Например, $(-4)\\cdot3=-12$. Сначала умножаем модули, затем определяем знак.",
+      "probes": [
+        {
+          "id": "integer_multiply_different_signs:v1",
+          "family_id": "integer_multiply_different_signs:0",
+          "statement": "Вычислите $(-3)\\cdot5$.",
+          "options": [
+            "15",
+            "-15",
+            "-8",
+            "8"
+          ],
+          "correct_option": "2",
+          "explanation": "Модули дают 15, знаки разные: ответ $-15$."
+        },
+        {
+          "id": "integer_multiply_different_signs:v2",
+          "family_id": "integer_multiply_different_signs:1",
+          "statement": "Чему равно $7\\cdot(-2)$?",
+          "options": [
+            "-9",
+            "9",
+            "14",
+            "-14"
+          ],
+          "correct_option": "4",
+          "explanation": "$7\\cdot2=14$, произведение отрицательно."
+        },
+        {
+          "id": "integer_multiply_different_signs:v3",
+          "family_id": "integer_multiply_different_signs:0",
+          "statement": "Ученик получил $(-6)\\cdot4=24$. Какой ответ верный?",
+          "options": [
+            "-24",
+            "24",
+            "-10",
+            "10"
+          ],
+          "correct_option": "1",
+          "explanation": "Множители разных знаков, поэтому $-24$."
+        },
+        {
+          "id": "integer_multiply_different_signs:v4",
+          "family_id": "integer_multiply_different_signs:1",
+          "statement": "Вычислите $9\\cdot(-3)$.",
+          "options": [
+            "27",
+            "-27",
+            "-12",
+            "12"
+          ],
+          "correct_option": "2",
+          "explanation": "$9\\cdot3=27$, знаки разные, результат $-27$."
+        }
+      ],
+      "topic_id": "1.1",
+      "subtopic_id": "1.1.6"
+    },
+    "2.3.1.s2": {
+      "skill_id": "2.3.1.s2",
+      "title": "Сокращение общего множителя",
+      "prerequisites": [
+        {
+          "skill_id": "fraction_reduction",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        }
+      ],
+      "lesson": "Сокращать можно общий множитель всего числителя и знаменателя. Если $a\\ne2$, то $\\frac{(a-2)(a+5)}{a-2}=a+5$. Отдельные слагаемые суммы сокращать нельзя.",
+      "probes": [
+        {
+          "id": "2.3.1.s2:v1",
+          "family_id": "2.3.1.s2:0",
+          "statement": "Известно $x\\ne4$. Сократите $\\dfrac{(x-4)(x+4)}{x-4}$.",
+          "options": [
+            "$x-4$",
+            "$x+4$",
+            "$1$",
+            "$x^2-16$"
+          ],
+          "correct_option": "2",
+          "explanation": "Общий множитель $(x-4)$ сокращается целиком; остаётся $x+4$."
+        },
+        {
+          "id": "2.3.1.s2:v2",
+          "family_id": "2.3.1.s2:1",
+          "statement": "При $y\\ne-2$ упростите $\\dfrac{(y+2)(y-6)}{y+2}$.",
+          "options": [
+            "$y+2$",
+            "$y+6$",
+            "$y-6$",
+            "$1$"
+          ],
+          "correct_option": "3",
+          "explanation": "Сокращается множитель $(y+2)$, остаётся $y-6$."
+        },
+        {
+          "id": "2.3.1.s2:v3",
+          "family_id": "2.3.1.s2:0",
+          "statement": "Какое преобразование верно при $t\\ne0$?",
+          "options": [
+            "$\\frac{t+3}{t}=3$",
+            "$\\frac{t(t+3)}{t}=t+3$",
+            "$\\frac{t+3}{t}=t+3$",
+            "$\\frac{3t}{t}=3t$"
+          ],
+          "correct_option": "2",
+          "explanation": "Во втором равенстве сокращается множитель $t$. Слагаемое в сумме сокращать нельзя."
+        },
+        {
+          "id": "2.3.1.s2:v4",
+          "family_id": "2.3.1.s2:1",
+          "statement": "При $z\\ne7$ сократите $\\dfrac{(z+1)(z-7)}{z-7}$.",
+          "options": [
+            "$z-7$",
+            "$z+1$",
+            "$1$",
+            "$z-1$"
+          ],
+          "correct_option": "2",
+          "explanation": "Общий ненулевой множитель $(z-7)$ сокращается; результат $z+1$."
+        }
+      ],
+      "topic_id": "2.3",
+      "subtopic_id": "2.3.1"
+    },
+    "fraction_reduction": {
+      "skill_id": "fraction_reduction",
+      "title": "Сокращение числовой дроби",
+      "prerequisites": [
+        {
+          "skill_id": "gcd_basic",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        },
+        {
+          "skill_id": "equivalent_fractions",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        }
+      ],
+      "lesson": "При сокращении числитель и знаменатель делят на одно и то же ненулевое число. Например, $\\frac{20}{30}=\\frac{2}{3}$ после деления обеих частей на 10.",
+      "probes": [
+        {
+          "id": "fraction_reduction:v1",
+          "family_id": "fraction_reduction:0",
+          "statement": "Сократите $\\dfrac{18}{24}$ до несократимого вида.",
+          "options": [
+            "$\\frac34$",
+            "$\\frac68$",
+            "$\\frac{9}{24}$",
+            "$\\frac23$"
+          ],
+          "correct_option": "1",
+          "explanation": "Обе части делим на 6: $18/24=3/4$. Дробь $6/8$ ещё сократима."
+        },
+        {
+          "id": "fraction_reduction:v2",
+          "family_id": "fraction_reduction:1",
+          "statement": "Какую дробь получим, разделив числитель и знаменатель $\\dfrac{35}{49}$ на 7?",
+          "options": [
+            "$\\frac57$",
+            "$\\frac{5}{49}$",
+            "$\\frac{35}{7}$",
+            "$\\frac75$"
+          ],
+          "correct_option": "1",
+          "explanation": "$35:7=5$, $49:7=7$, результат $5/7$."
+        },
+        {
+          "id": "fraction_reduction:v3",
+          "family_id": "fraction_reduction:0",
+          "statement": "Найдите несократимую дробь, равную $\\dfrac{28}{42}$.",
+          "options": [
+            "$\\frac{14}{21}$",
+            "$\\frac23$",
+            "$\\frac32$",
+            "$\\frac{2}{42}$"
+          ],
+          "correct_option": "2",
+          "explanation": "Делим на 14: $28/42=2/3$."
+        },
+        {
+          "id": "fraction_reduction:v4",
+          "family_id": "fraction_reduction:1",
+          "statement": "Сократите $\\dfrac{45}{60}$ до несократимого вида.",
+          "options": [
+            "$\\frac34$",
+            "$\\frac9{12}$",
+            "$\\frac43$",
+            "$\\frac35$"
+          ],
+          "correct_option": "1",
+          "explanation": "Числитель и знаменатель делим на 15: $3/4$."
+        }
+      ],
+      "topic_id": "1.2",
+      "subtopic_id": "1.2.2"
+    },
+    "gcd_basic": {
+      "skill_id": "gcd_basic",
+      "title": "Общий делитель числителя и знаменателя",
+      "prerequisites": [
+        {
+          "skill_id": "divisor_recognition",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        }
+      ],
+      "lesson": "Общий делитель делит оба числа без остатка. НОД — наибольший общий делитель. У 12 и 18 общие делители 1, 2, 3, 6; НОД равен 6.",
+      "probes": [
+        {
+          "id": "gcd_basic:v1",
+          "family_id": "gcd_basic:0",
+          "statement": "На какое наибольшее натуральное число делятся без остатка и 18, и 24?",
+          "options": [
+            "2",
+            "3",
+            "6",
+            "12"
+          ],
+          "correct_option": "3",
+          "explanation": "НОД чисел 18 и 24 равен 6."
+        },
+        {
+          "id": "gcd_basic:v2",
+          "family_id": "gcd_basic:1",
+          "statement": "Выберите общий делитель чисел 35 и 49, больший 1.",
+          "options": [
+            "5",
+            "7",
+            "14",
+            "35"
+          ],
+          "correct_option": "2",
+          "explanation": "Оба числа делятся на 7: $35=7\\cdot5$, $49=7\\cdot7$."
+        },
+        {
+          "id": "gcd_basic:v3",
+          "family_id": "gcd_basic:0",
+          "statement": "Чему равен НОД чисел 20 и 30?",
+          "options": [
+            "5",
+            "10",
+            "20",
+            "60"
+          ],
+          "correct_option": "2",
+          "explanation": "Наибольший общий делитель равен 10."
+        },
+        {
+          "id": "gcd_basic:v4",
+          "family_id": "gcd_basic:1",
+          "statement": "Найдите НОД чисел 15 и 25.",
+          "options": [
+            "3",
+            "5",
+            "15",
+            "25"
+          ],
+          "correct_option": "2",
+          "explanation": "Оба числа делятся на 5, большего общего делителя нет."
+        }
+      ],
+      "topic_id": "1.1",
+      "subtopic_id": "1.1.12"
+    },
+    "2.1.2.s1": {
+      "skill_id": "2.1.2.s1",
+      "title": "Запрещённое значение знаменателя",
+      "prerequisites": [
+        {
+          "skill_id": "3.1.1.s1",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        }
+      ],
+      "lesson": "Делить на ноль нельзя. Чтобы найти запрещённое значение в дроби $\\frac{1}{x-6}$, решаем $x-6=0$: исключаем $x=6$. Ограничение сохраняется после сокращения.",
+      "probes": [
+        {
+          "id": "2.1.2.s1:v1",
+          "family_id": "2.1.2.s1:0",
+          "statement": "При каком $x$ дробь $\\dfrac1{x-4}$ не определена?",
+          "options": [
+            "-4",
+            "0",
+            "4",
+            "1"
+          ],
+          "correct_option": "3",
+          "explanation": "Знаменатель равен нулю при $x=4$."
+        },
+        {
+          "id": "2.1.2.s1:v2",
+          "family_id": "2.1.2.s1:1",
+          "statement": "Какое значение нужно исключить для дроби $\\dfrac3{y+5}$?",
+          "options": [
+            "5",
+            "-5",
+            "0",
+            "3"
+          ],
+          "correct_option": "2",
+          "explanation": "$y+5=0$ при $y=-5$."
+        },
+        {
+          "id": "2.1.2.s1:v3",
+          "family_id": "2.1.2.s1:0",
+          "statement": "После сокращения $\\dfrac{(t-2)(t+1)}{t-2}$ получили $t+1$. Какое ограничение нужно сохранить?",
+          "options": [
+            "$t\\ne-1$",
+            "Ограничений нет",
+            "$t\\ne0$",
+            "$t\\ne2$"
+          ],
+          "correct_option": "4",
+          "explanation": "Исходный знаменатель $t-2$ не должен равняться нулю: $t\\ne2$."
+        },
+        {
+          "id": "2.1.2.s1:v4",
+          "family_id": "2.1.2.s1:1",
+          "statement": "При каком $z$ нельзя вычислить $\\dfrac2{z+7}$?",
+          "options": [
+            "7",
+            "-7",
+            "0",
+            "2"
+          ],
+          "correct_option": "2",
+          "explanation": "$z+7=0$ при $z=-7$."
+        }
+      ],
+      "topic_id": "2.1",
+      "subtopic_id": "2.1.2"
+    },
+    "3.1.1.s1": {
+      "skill_id": "3.1.1.s1",
+      "title": "Решение линейного уравнения",
+      "prerequisites": [],
+      "lesson": "Чтобы решить $x+5=9$, вычтем 5 из обеих частей: $x=4$. Для $3x=12$ делим обе части на 3: $x=4$. Проверяем результат подстановкой.",
+      "probes": [
+        {
+          "id": "3.1.1.s1:v1",
+          "family_id": "3.1.1.s1:0",
+          "statement": "Решите $x+4=7$.",
+          "options": [
+            "11",
+            "-3",
+            "3",
+            "4"
+          ],
+          "correct_option": "3",
+          "explanation": "Вычитаем 4: $x=7-4=3$."
+        },
+        {
+          "id": "3.1.1.s1:v2",
+          "family_id": "3.1.1.s1:1",
+          "statement": "Решите $2y-6=0$.",
+          "options": [
+            "-3",
+            "3",
+            "6",
+            "12"
+          ],
+          "correct_option": "2",
+          "explanation": "$2y=6$, значит $y=3$."
+        },
+        {
+          "id": "3.1.1.s1:v3",
+          "family_id": "3.1.1.s1:0",
+          "statement": "Решите $t-5=-2$.",
+          "options": [
+            "-7",
+            "7",
+            "-3",
+            "3"
+          ],
+          "correct_option": "4",
+          "explanation": "Прибавляем 5: $t=3$."
+        },
+        {
+          "id": "3.1.1.s1:v4",
+          "family_id": "3.1.1.s1:1",
+          "statement": "Решите $3z+6=0$.",
+          "options": [
+            "2",
+            "-2",
+            "6",
+            "-6"
+          ],
+          "correct_option": "2",
+          "explanation": "$3z=-6$, поэтому $z=-2$."
+        }
+      ],
+      "topic_id": "3.1",
+      "subtopic_id": "3.1.1"
+    },
+    "11.1.2.s4": {
+      "skill_id": "11.1.2.s4",
+      "title": "Проверка кандидата по исходному ОДЗ",
+      "prerequisites": [
+        {
+          "skill_id": "2.1.2.s1",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        }
+      ],
+      "lesson": "Полученный после преобразования корень проверяют по исходному условию. Если исключено $x=2$, кандидат $x=2$ не подходит, даже если он решает упрощённое уравнение. Можно проверить и подстановкой в исходную запись.",
+      "probes": [
+        {
+          "id": "11.1.2.s4:v1",
+          "family_id": "11.1.2.s4:0",
+          "statement": "После преобразования найден кандидат $x=4$. Исходное условие требует $x\\ne4$. Какой итог?",
+          "options": [
+            "Корень 4 подходит",
+            "Корней нет",
+            "Нужно взять -4",
+            "ОДЗ можно не учитывать"
+          ],
+          "correct_option": "2",
+          "explanation": "Кандидат запрещён исходным условием, поэтому корней нет."
+        },
+        {
+          "id": "11.1.2.s4:v2",
+          "family_id": "11.1.2.s4:1",
+          "statement": "Для исходного уравнения запрещено $y=-3$. Получены кандидаты $-3$ и 2. Какие остаются?",
+          "options": [
+            "Только -3",
+            "Оба",
+            "Только 2",
+            "Ни одного"
+          ],
+          "correct_option": "3",
+          "explanation": "Исключаем $-3$, кандидат 2 не противоречит данному ОДЗ."
+        },
+        {
+          "id": "11.1.2.s4:v3",
+          "family_id": "11.1.2.s4:0",
+          "statement": "Исходная дробь $\\frac{t^2-9}{t-3}$ запрещает $t=3$. После сокращения найден только кандидат 3. Есть ли решение?",
+          "options": [
+            "Да, 3",
+            "Да, -3",
+            "Да, любое число",
+            "Нет"
+          ],
+          "correct_option": "4",
+          "explanation": "Кандидат 3 обращает исходный знаменатель в ноль и исключается."
+        },
+        {
+          "id": "11.1.2.s4:v4",
+          "family_id": "11.1.2.s4:1",
+          "statement": "Запрещено $z=5$. После преобразования получен только кандидат $z=1$. Что следует из проверки ОДЗ?",
+          "options": [
+            "Кандидат 1 допустим",
+            "Кандидат 1 запрещён",
+            "Нужно заменить 1 на 5",
+            "Все числа запрещены"
+          ],
+          "correct_option": "1",
+          "explanation": "Кандидат 1 не равен 5 и удовлетворяет данному ограничению."
+        }
+      ],
+      "topic_id": "11.1",
+      "subtopic_id": "11.1.2"
+    },
+    "3.2.2.s2": {
+      "skill_id": "3.2.2.s2",
+      "title": "Нахождение корней квадратного уравнения",
+      "topic_id": "3.2",
+      "subtopic_id": "3.2.2",
+      "prerequisites": [
+        {
+          "skill_id": "3.1.1.s1",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        }
+      ],
+      "lesson": "Квадратное уравнение можно решить по формуле корней или разложением на множители. Например, $x^2-3x+2=(x-1)(x-2)$, поэтому корни 1 и 2. Нужно найти все корни и проверить ограничения исходного уравнения.",
+      "probes": [
+        {
+          "id": "3.2.2.s2:v1",
+          "family_id": "3.2.2.s2:0",
+          "statement": "Решите $x^2-5x+6=0$. Укажите все корни.",
+          "options": [
+            "2 и 3",
+            "Только 2",
+            "-2 и -3",
+            "Корней нет"
+          ],
+          "correct_option": "1",
+          "explanation": "Сумма корней 5, произведение 6: корни 2 и 3."
+        },
+        {
+          "id": "3.2.2.s2:v2",
+          "family_id": "3.2.2.s2:1",
+          "statement": "Решите $y^2-9=0$. Укажите все корни.",
+          "options": [
+            "Только 3",
+            "Только -3",
+            "-3 и 3",
+            "Корней нет"
+          ],
+          "correct_option": "3",
+          "explanation": "$y^2=9$, поэтому $y=-3$ или $y=3$."
+        },
+        {
+          "id": "3.2.2.s2:v3",
+          "family_id": "3.2.2.s2:0",
+          "statement": "Решите $t^2+2t-3=0$. Укажите все корни.",
+          "options": [
+            "-1 и 3",
+            "1 и -3",
+            "Только 1",
+            "Корней нет"
+          ],
+          "correct_option": "2",
+          "explanation": "$(t-1)(t+3)=0$, поэтому корни 1 и -3."
+        },
+        {
+          "id": "3.2.2.s2:v4",
+          "family_id": "3.2.2.s2:1",
+          "statement": "Решите $z^2-7z+12=0$. Укажите все корни.",
+          "options": [
+            "-3 и -4",
+            "Только 3",
+            "3 и 4",
+            "Корней нет"
+          ],
+          "correct_option": "3",
+          "explanation": "$(z-3)(z-4)=0$, поэтому корни 3 и 4."
+        }
+      ]
+    },
+    "divisor_recognition": {
+      "skill_id": "divisor_recognition",
+      "title": "Понимать делитель числа",
+      "topic_id": "1.1",
+      "subtopic_id": "1.1.8",
+      "lesson": "Число $d$ — делитель числа $n$, если $n:d$ даёт целое число без остатка. Например, 4 — делитель 28, потому что $28=4\\cdot7$. Число 8 не является делителем 28.",
+      "prerequisites": [],
+      "probes": [
+        {
+          "id": "divisor_recognition:v1",
+          "family_id": "divisor_recognition:0",
+          "statement": "Какое число является делителем 21?",
+          "options": [
+            "2",
+            "6",
+            "7",
+            "10"
+          ],
+          "correct_option": "3",
+          "explanation": "$21=7\\cdot3$."
+        },
+        {
+          "id": "divisor_recognition:v2",
+          "family_id": "divisor_recognition:1",
+          "statement": "Является ли 6 делителем 32?",
+          "options": [
+            "Да, 32 больше 6",
+            "Нет, при делении остаётся остаток",
+            "Да, 6 — чётное",
+            "Нет, делитель должен быть нечётным"
+          ],
+          "correct_option": "2",
+          "explanation": "$32=6\\cdot5+2$: остаток ненулевой."
+        },
+        {
+          "id": "divisor_recognition:v3",
+          "family_id": "divisor_recognition:0",
+          "statement": "Какое равенство доказывает, что 5 — делитель 35?",
+          "options": [
+            "35=5+30",
+            "35=5⋅7",
+            "35−5=30",
+            "35>5"
+          ],
+          "correct_option": "2",
+          "explanation": "$35:5=7$ — целое число без остатка."
+        },
+        {
+          "id": "divisor_recognition:v4",
+          "family_id": "divisor_recognition:1",
+          "statement": "Какое число является делителем 26?",
+          "options": [
+            "4",
+            "8",
+            "13",
+            "12"
+          ],
+          "correct_option": "3",
+          "explanation": "$26=13\\cdot2$."
+        }
+      ]
+    },
+    "fraction_meaning": {
+      "skill_id": "fraction_meaning",
+      "title": "Понимать числитель и знаменатель",
+      "topic_id": "1.2",
+      "subtopic_id": "1.2.1",
+      "lesson": "В дроби $\\frac ab$ знаменатель $b$ показывает, на сколько равных частей разделено целое, а числитель $a$ — сколько таких частей взято. Если взяты 2 из 9 равных частей, это $\\frac29$.",
+      "prerequisites": [],
+      "probes": [
+        {
+          "id": "fraction_meaning:v1",
+          "family_id": "fraction_meaning:0",
+          "statement": "Целое разделили на 7 равных частей. Взяли 3 части. Какая это доля целого?",
+          "options": [
+            "$\\frac73$",
+            "$\\frac37$",
+            "$\\frac34$",
+            "$\\frac17$"
+          ],
+          "correct_option": "2",
+          "explanation": "Знаменатель 7, числитель 3: $\\frac37$."
+        },
+        {
+          "id": "fraction_meaning:v2",
+          "family_id": "fraction_meaning:1",
+          "statement": "Что означает знаменатель 5 в дроби $\\frac25$?",
+          "options": [
+            "Взяты 5 частей",
+            "Целое разделено на 5 равных частей",
+            "Взяты 5 целых",
+            "Целое разделено на 2 равные части"
+          ],
+          "correct_option": "2",
+          "explanation": "Знаменатель задаёт число равных частей целого."
+        },
+        {
+          "id": "fraction_meaning:v3",
+          "family_id": "fraction_meaning:0",
+          "statement": "Что означает числитель 4 в дроби $\\frac49$?",
+          "options": [
+            "Целое разделено на 4 части",
+            "Взяты 9 частей",
+            "Взяты 4 из 9 равных частей",
+            "Взяты 4 целых"
+          ],
+          "correct_option": "3",
+          "explanation": "Числитель указывает количество взятых частей."
+        },
+        {
+          "id": "fraction_meaning:v4",
+          "family_id": "fraction_meaning:1",
+          "statement": "Целое разделили на 8 равных частей и взяли 5. Укажите долю.",
+          "options": [
+            "$\\frac85$",
+            "$\\frac35$",
+            "$\\frac58$",
+            "$\\frac18$"
+          ],
+          "correct_option": "3",
+          "explanation": "Взяты 5 из 8 частей: $\\frac58$."
+        }
+      ]
+    },
+    "equivalent_fractions": {
+      "skill_id": "equivalent_fractions",
+      "title": "Сохранять значение дроби при изменении её записи",
+      "topic_id": "1.2",
+      "subtopic_id": "1.2.2",
+      "lesson": "Если числитель и знаменатель умножить или разделить на одно и то же ненулевое число, значение дроби не меняется. Например, $\\frac49=\\frac8{18}$. Изменение только знаменателя меняет величину доли.",
+      "prerequisites": [
+        {
+          "skill_id": "fraction_meaning",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        }
+      ],
+      "probes": [
+        {
+          "id": "equivalent_fractions:v1",
+          "family_id": "equivalent_fractions:0",
+          "statement": "Числитель дроби $\\frac25$ умножили на 3. Как изменить знаменатель, чтобы дробь сохранила значение?",
+          "options": [
+            "Прибавить 3",
+            "Умножить на 3",
+            "Оставить 5",
+            "Разделить на 3"
+          ],
+          "correct_option": "2",
+          "explanation": "$\\frac25=\\frac6{15}$: умножены обе части."
+        },
+        {
+          "id": "equivalent_fractions:v2",
+          "family_id": "equivalent_fractions:1",
+          "statement": "Какая дробь равна $\\frac37$?",
+          "options": [
+            "$\\frac6{14}$",
+            "$\\frac67$",
+            "$\\frac3{14}$",
+            "$\\frac{10}{14}$"
+          ],
+          "correct_option": "1",
+          "explanation": "Умножены числитель и знаменатель на 2."
+        },
+        {
+          "id": "equivalent_fractions:v3",
+          "family_id": "equivalent_fractions:0",
+          "statement": "Верно ли $\\frac{12}{20}=\\frac35$ и почему?",
+          "options": [
+            "Нет, числа различаются",
+            "Да, из обеих частей вычли 9",
+            "Да, обе части разделили на 4",
+            "Да, достаточно разделить числитель"
+          ],
+          "correct_option": "3",
+          "explanation": "$12:4=3$, $20:4=5$."
+        },
+        {
+          "id": "equivalent_fractions:v4",
+          "family_id": "equivalent_fractions:1",
+          "statement": "Какая дробь равна $\\frac56$?",
+          "options": [
+            "$\\frac{10}6$",
+            "$\\frac5{12}$",
+            "$\\frac{10}{12}$",
+            "$\\frac{11}{12}$"
+          ],
+          "correct_option": "3",
+          "explanation": "Обе части умножены на 2."
+        }
+      ]
+    },
+    "3.2.1.zero_product": {
+      "skill_id": "3.2.1.zero_product",
+      "title": "Находить корни по нулевому произведению",
+      "topic_id": "3.2",
+      "subtopic_id": "3.2.1",
+      "lesson": "Произведение равно нулю, когда хотя бы один множитель равен нулю. Для $(t-6)(t+2)=0$ получаем $t=6$ или $t=-2$. Если это числитель дроби, после этого отдельно проверяют исходный знаменатель.",
+      "prerequisites": [
+        {
+          "skill_id": "3.1.1.s1",
+          "relation": "helpful_before",
+          "scope": "rational_equation_pilot"
+        }
+      ],
+      "probes": [
+        {
+          "id": "3.2.1.zero_product:v1",
+          "family_id": "3.2.1.zero_product:0",
+          "statement": "Решите $(x-2)(x+5)=0$. Укажите все корни.",
+          "options": [
+            "2 и 5",
+            "−2 и −5",
+            "2 и −5",
+            "Только 2"
+          ],
+          "correct_option": "3",
+          "explanation": "$x-2=0$ или $x+5=0$."
+        },
+        {
+          "id": "3.2.1.zero_product:v2",
+          "family_id": "3.2.1.zero_product:1",
+          "statement": "Из $A\\cdot B=0$ следует…",
+          "options": [
+            "A и B обязательно оба равны нулю",
+            "Хотя бы один из множителей равен нулю",
+            "A=B",
+            "A+B=0"
+          ],
+          "correct_option": "2",
+          "explanation": "Достаточно одного нулевого множителя."
+        },
+        {
+          "id": "3.2.1.zero_product:v3",
+          "family_id": "3.2.1.zero_product:0",
+          "statement": "Решите $(y+4)(y-3)=0$.",
+          "options": [
+            "4 и 3",
+            "Только −4",
+            "−4 и 3",
+            "−4 и −3"
+          ],
+          "correct_option": "3",
+          "explanation": "$y+4=0$ или $y-3=0$."
+        },
+        {
+          "id": "3.2.1.zero_product:v4",
+          "family_id": "3.2.1.zero_product:1",
+          "statement": "Решите $(z-7)(z+1)=0$.",
+          "options": [
+            "−7 и 1",
+            "7 и −1",
+            "7 и 1",
+            "Только −1"
+          ],
+          "correct_option": "2",
+          "explanation": "$z=7$ или $z=-1$."
+        }
+      ]
+    }
+  },
+  "root": {
+    "id": "root",
+    "family_id": "rational_equation:factor_cancel",
+    "statement": "Решите уравнение $\\dfrac{x^2-16}{x-4}=7$. Можно использовать любой верный способ.",
+    "options": [
+      "3",
+      "4",
+      "-3",
+      "Корней нет"
+    ],
+    "correct_option": "1",
+    "explanation": "При $x\\ne4$ дробь равна $x+4$. Получаем $x+4=7$, откуда $x=3$; исходный знаменатель ненулевой."
+  },
+  "transfer": {
+    "id": "transfer",
+    "family_id": "rational_equation:excluded_candidate",
+    "statement": "Решите новое уравнение $\\dfrac{y^2-25}{y-5}=10$.",
+    "options": [
+      "5",
+      "-5",
+      "Корней нет",
+      "Любое число, кроме 5"
+    ],
+    "correct_option": "3",
+    "explanation": "Исходное ОДЗ: $y\\ne5$. После сокращения $y+5=10$, кандидат $y=5$ запрещён. Корней нет."
+  },
+  "method_routes": {
+    "factor_cancel": [
+      "2.2.4.s3",
+      "2.3.1.s2",
+      "2.1.2.s1",
+      "3.1.1.s1",
+      "11.1.2.s4"
+    ],
+    "clear_denominator": [
+      "2.1.2.s1",
+      "3.2.2.s2",
+      "11.1.2.s4"
+    ],
+    "cancel_linear": [
+      "2.3.1.s2",
+      "2.1.2.s1",
+      "3.1.1.s1",
+      "11.1.2.s4"
+    ],
+    "numerator_zero": [
+      "3.2.1.zero_product",
+      "2.1.2.s1",
+      "11.1.2.s4"
+    ]
+  },
+  "cases": {
+    "difference_squares": {
+      "title": "Разность квадратов в числителе",
+      "root": {
+        "id": "root",
+        "family_id": "rational_equation:factor_cancel",
+        "statement": "Решите уравнение $\\dfrac{x^2-16}{x-4}=7$. Можно использовать любой верный способ.",
+        "options": [
+          "3",
+          "4",
+          "-3",
+          "Корней нет"
+        ],
+        "correct_option": "1",
+        "explanation": "При $x\\ne4$ дробь равна $x+4$. Получаем $x+4=7$, откуда $x=3$; исходный знаменатель ненулевой."
+      },
+      "transfer": {
+        "id": "transfer",
+        "family_id": "rational_equation:excluded_candidate",
+        "statement": "Решите новое уравнение $\\dfrac{y^2-25}{y-5}=10$.",
+        "options": [
+          "5",
+          "-5",
+          "Корней нет",
+          "Любое число, кроме 5"
+        ],
+        "correct_option": "3",
+        "explanation": "Исходное ОДЗ: $y\\ne5$. После сокращения $y+5=10$, кандидат $y=5$ запрещён. Корней нет."
+      },
+      "methods": [
+        "factor_cancel",
+        "clear_denominator",
+        "factor_cancel"
+      ],
+      "method_options": [
+        "Сокращал дробь после разложения числителя",
+        "Умножил на знаменатель и получил квадратное уравнение",
+        "Пока не выбрал способ; проверим путь через сокращение"
+      ]
+    },
+    "factored_zero": {
+      "title": "Произведение в числителе, дробь равна нулю",
+      "root": {
+        "id": "root:factored_zero",
+        "family_id": "rational:factored_zero:root",
+        "statement": "Решите $\\frac{(x-3)(x+2)}{x-3}=0$. Можно использовать любой верный способ.",
+        "options": [
+          "3 и −2",
+          "Только 3",
+          "Только −2",
+          "Корней нет"
+        ],
+        "correct_option": "3",
+        "explanation": "$x\\ne3$. Числитель равен нулю при $x=3$ или $x=-2$; первое значение запрещено. Ответ: $-2$."
+      },
+      "transfer": {
+        "id": "transfer:factored_zero",
+        "family_id": "rational:factored_zero:repeated_factor",
+        "statement": "Решите новое уравнение $\\frac{(y+4)^2}{y+4}=0$.",
+        "options": [
+          "−4",
+          "4",
+          "Любое число, кроме −4",
+          "Корней нет"
+        ],
+        "correct_option": "4",
+        "explanation": "$y\\ne-4$. Единственный кандидат $y=-4$ запрещён. Корней нет."
+      },
+      "methods": [
+        "cancel_linear",
+        "numerator_zero",
+        "cancel_linear"
+      ],
+      "method_options": [
+        "Сокращал дробь и решал линейное уравнение",
+        "Приравнял множители числителя к нулю и проверил знаменатель",
+        "Пока не выбрал способ; проверим путь через сокращение"
+      ]
+    }
+  },
+  "exam_profiles": [
+    {
+      "task_id": "oge-20-8ffb6076b69512",
+      "case_id": "factored_zero",
+      "methods": [
+        "cancel_linear",
+        "numerator_zero"
+      ],
+      "combination": "any_of",
+      "review_status": "authored",
+      "rationale": "Числитель уже разложен на линейные множители. Допустимы сокращение с сохранением ОДЗ или поиск нулей числителя с отбором."
+    },
+    {
+      "task_id": "oge-20-30c5df25707eba",
+      "case_id": "factored_zero",
+      "methods": [
+        "cancel_linear",
+        "numerator_zero"
+      ],
+      "combination": "any_of",
+      "review_status": "authored",
+      "rationale": "Числитель уже разложен на линейные множители. Допустимы сокращение с сохранением ОДЗ или поиск нулей числителя с отбором."
+    },
+    {
+      "task_id": "oge-20-e953e4f6625421",
+      "case_id": "factored_zero",
+      "methods": [
+        "cancel_linear",
+        "numerator_zero"
+      ],
+      "combination": "any_of",
+      "review_status": "authored",
+      "rationale": "Числитель уже разложен на линейные множители. Допустимы сокращение с сохранением ОДЗ или поиск нулей числителя с отбором."
+    },
+    {
+      "task_id": "oge-20-914d9b314012be",
+      "case_id": "factored_zero",
+      "methods": [
+        "cancel_linear",
+        "numerator_zero"
+      ],
+      "combination": "any_of",
+      "review_status": "authored",
+      "rationale": "Числитель уже разложен на линейные множители. Допустимы сокращение с сохранением ОДЗ или поиск нулей числителя с отбором."
+    },
+    {
+      "task_id": "oge-20-6c52071b7359fe",
+      "case_id": "factored_zero",
+      "methods": [
+        "cancel_linear",
+        "numerator_zero"
+      ],
+      "combination": "any_of",
+      "review_status": "authored",
+      "rationale": "Числитель уже разложен на линейные множители. Допустимы сокращение с сохранением ОДЗ или поиск нулей числителя с отбором."
+    },
+    {
+      "task_id": "oge-20-f0a1a81aefd045",
+      "case_id": "factored_zero",
+      "methods": [
+        "cancel_linear",
+        "numerator_zero"
+      ],
+      "combination": "any_of",
+      "review_status": "authored",
+      "rationale": "Числитель уже разложен на линейные множители. Допустимы сокращение с сохранением ОДЗ или поиск нулей числителя с отбором."
+    }
+  ]
+}
