@@ -300,14 +300,20 @@ class PracticeRejected(Exception):
 
 
 PRACTICE_PATHS = ("catalogue", "progress", "next", "check", "hint")
+# быстрая проверка №6: 5 заданий ОГЭ, у каждого маршрут по навыкам (её task6_profiles)
+BLITZ_PATHS = {"blitz_catalogue": "/api/diagnostics/task6", "blitz_tasks": "/api/review/6",
+               "blitz": "/api/diagnostics/task6/blitz"}
 
 
 async def practice(path: str, payload: dict | None = None) -> dict:
     """Один вызов её движка практики. payload собирает наш сервер: её отладочные поля (dev_stage_id,
     dev_accept_correct) сюда не попадают никогда. Токены в ответе подписаны её ключом; храним их у себя."""
-    if path not in PRACTICE_PATHS:
+    if path in BLITZ_PATHS:
+        url = f"{settings.ai_service_url}{BLITZ_PATHS[path]}"
+    elif path in PRACTICE_PATHS:
+        url = f"{settings.ai_service_url}/api/practice/bank/{path}"
+    else:
         raise ValueError(path)
-    url = f"{settings.ai_service_url}/api/practice/bank/{path}"
     async with httpx.AsyncClient(timeout=settings.ai_grade_timeout_seconds) as client:
         try:
             resp = await (client.get(url, headers=_headers()) if payload is None

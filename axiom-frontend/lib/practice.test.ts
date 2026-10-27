@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hintSteps } from "./practice";
+import { blitzSummary, hintSteps } from "./practice";
 
 describe("hintSteps", () => {
   it("берёт шаги из урока и склеивает действие с пояснением", () => {
@@ -14,5 +14,13 @@ describe("hintSteps", () => {
 
   it("пустая подсказка — нет шагов", () => {
     expect(hintSteps("", null)).toEqual([]);
+  });
+});
+
+describe("blitzSummary", () => {
+  it("хвалит за всё верно и мягко говорит про ошибки", () => {
+    expect(blitzSummary(5, 5)).toMatch(/^Всё верно/);
+    expect(blitzSummary(3, 5)).toMatch(/^Хорошее начало/);
+    expect(blitzSummary(1, 5)).toMatch(/^Начнём с основ/);
   });
 });

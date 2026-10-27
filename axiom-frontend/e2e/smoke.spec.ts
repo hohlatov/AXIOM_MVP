@@ -678,6 +678,29 @@ test("практика по шагам: №8 из тренировки, ветк
   await expect(page.getByRole("article", { name: "Задание" }).locator("p").first()).toHaveText(statement!);
 });
 
+test("быстрая проверка №6: 5 заданий, итог по темам, «Тренировать» открывает слабую тему", async ({ session: page }) => {
+  await page.goto("/practice?number=6");
+  await page.getByRole("button", { name: /Не знаешь, с чего начать/ }).click();
+  const task = page.getByRole("article", { name: "Задание" });
+  const answer = task.getByRole("textbox", { name: "Ответ" });
+  // её банк: три задания на обыкновенные дроби, два на десятичные; в десятичных одна ошибка и один пропуск
+  for (const [i, value] of ["3,91", "0,32", "1,8", "1"].entries()) {
+    await expect(page.getByText(`${i + 1} из 5. Ответы покажем в конце.`)).toBeVisible({ timeout: 30_000 });
+    await answer.fill(value);
+    await task.getByRole("button", { name: "Дальше" }).click();
+  }
+  await task.getByRole("button", { name: "Не знаю, пропустить" }).click();
+
+  await expect(page.getByText("3 из 5", { exact: true })).toBeVisible({ timeout: 30_000 });
+  const groups = page.getByRole("list", { name: "По темам" });
+  await expect(groups.getByRole("listitem").filter({ hasText: "Обыкновенные дроби" })).toContainText("3 из 3");
+  await expect(groups.getByRole("listitem").filter({ hasText: "Десятичные дроби" })).toContainText("0 из 2");
+  await page.getByText("Посмотреть ответы").click();
+  await expect(page.getByText("Пропущено")).toBeVisible();
+  await page.getByRole("button", { name: "Тренировать" }).click();
+  await expect(page.getByText(/^Десятичные дроби · шаг \d+ из \d+$/)).toBeVisible({ timeout: 30_000 });
+});
+
 test("позови друга: своя ссылка в профиле, счётчики, ссылка /r/… ведёт вошедшего на главную", async ({ session: page }) => {
   await page.goto("/account");
   const card = page.getByRole("region", { name: "Позови друга" });

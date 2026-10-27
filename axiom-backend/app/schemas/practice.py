@@ -94,3 +94,44 @@ class PracticeHintIn(BaseModel):
 class PracticeHintOut(BaseModel):
     hint: str = ""
     lesson: PracticeLessonOut | None = None
+
+
+class BlitzTaskOut(BaseModel):
+    id: str
+    statement: str
+
+
+class BlitzTasksOut(BaseModel):
+    tasks: list[BlitzTaskOut]
+
+
+class BlitzAnswer(BaseModel):
+    task_id: str = Field(min_length=1, max_length=100)
+    answer: str = Field(default="", max_length=500)       # пусто — «Не знаю, пропустить»
+
+
+class BlitzIn(BaseModel):
+    answers: list[BlitzAnswer] = Field(min_length=1, max_length=5)
+
+
+class BlitzResultOut(BaseModel):
+    task_id: str
+    statement: str
+    answer: str
+    correct: bool
+    skipped: bool
+
+
+class BlitzGroupOut(BaseModel):
+    branch: str
+    title: str
+    correct: int
+    total: int
+
+
+class BlitzOut(BaseModel):
+    correct: int
+    total: int
+    results: list[BlitzResultOut]
+    groups: list[BlitzGroupOut]
+    recommended: str                                      # ветка, с которой начать

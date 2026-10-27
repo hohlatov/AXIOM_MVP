@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { Skeleton } from "@/components/Skeleton";
+import { PracticeBlitz } from "@/components/practice/PracticeBlitz";
 import { PracticeRun } from "@/components/practice/PracticeRun";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
@@ -13,6 +14,7 @@ import { LEVELS, NUMBER_TITLE, type PracticeCatalogue, type PracticeNumber, type
 /**
  * Практика по шагам (макет 26.10.2026, экран 1): номер ОГЭ → ветка (№8: «Степени», «Корни») → сложность → решаем.
  * Открыт с /training (номера из PRACTICE_NUMBERS) как /practice?number=8. Прогресс хранит сервер.
+ * У №6 есть быстрая проверка (экраны 4–5): 5 заданий, по итогу открываем ветку, с которой начать.
  */
 export default function PracticePage() {
   const { user, loading } = useRequireAuth();
@@ -23,6 +25,7 @@ export default function PracticePage() {
   const [level, setLevel] = useState(1);
   const [state, setState] = useState<"loading" | "ready" | "closed" | "error">("loading");
   const [running, setRunning] = useState<PracticeProgress | null>(null);
+  const [blitz, setBlitz] = useState(false);
 
   useEffect(() => {
     const n = Number(new URLSearchParams(window.location.search).get("number"));
@@ -58,6 +61,23 @@ export default function PracticePage() {
       <Shell>
         <PracticeRun number={number} branch={running.branch} level={level} start={running}
                      onExit={() => { setRunning(null); void load(number); }} />
+      </Shell>
+    );
+  }
+
+  if (blitz && entry) {
+    return (
+      <Shell>
+        <PracticeBlitz branches={entry.branches} onExit={() => setBlitz(false)}
+                       onTrain={(b) => {
+                         setBlitz(false);
+                         const p = progress[b];
+                         if (!p) return;
+                         setBranch(b);
+                         setLevel(1);
+                         track("plan_number_opened", { number, from: "practice_blitz", branch: b });
+                         setRunning(p);
+                       }} />
       </Shell>
     );
   }
@@ -99,6 +119,16 @@ export default function PracticePage() {
 
         {state === "ready" && entry && current && (
           <>
+            {number === 6 && (
+              <button type="button" onClick={() => setBlitz(true)}
+                      className="focus-ring mt-6 flex w-full items-center gap-3.5 rounded-2xl bg-indigo-soft p-4 text-left">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[17px] font-semibold text-ink">Не знаешь, с чего начать?</span>
+                  <span className="mt-1 block text-[15px] text-muted">Быстрая проверка: 5 заданий</span>
+                </span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="shrink-0 text-ink"><path d="M9 6l6 6-6 6" /></svg>
+              </button>
+            )}
             {entry.branches.length > 0 && (
               <fieldset className="mt-6">
                 <legend className="sr-only">Что тренируем</legend>

@@ -12,6 +12,7 @@ practice_attempts: попытки, ошибки и подсказки остаю
 без готового урока, такие вызовы (ai_used) учитываются в дневном бюджете подсказок (app/core/ai_budget.py).
 """
 import logging
+import re
 import time
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -27,7 +28,7 @@ from app.db.session import get_db
 from app.models.practice import PracticeAttempt, PracticeState
 from app.models.user import User
 from app.schemas.practice import (
-    PracticeAnswerIn, PracticeCatalogueOut, PracticeCheckOut, PracticeHintIn, PracticeHintOut, PracticeLessonOut,
+    BlitzIn, BlitzOut, BlitzTasksOut, PracticeAnswerIn, PracticeCatalogueOut, PracticeCheckOut, PracticeHintIn, PracticeHintOut, PracticeLessonOut,
     PracticeNextIn, PracticeProgressOut, PracticeTaskOut,
 )
 
@@ -40,6 +41,11 @@ CATALOGUE_TTL = 600       # секунд: её каталог меняется �
 UNAVAILABLE = "Практика сейчас недоступна. Попробуй чуть позже."
 
 _catalogue_cache: dict = {"at": 0.0, "data": None}
+_blitz_cache: dict = {"at": 0.0, "data": None}
+
+# Быстрая проверка №6: подтема задания ОГЭ → ветка практики, с которой её тренировать
+BLITZ_BRANCH = {"1.2.6": "ordinary", "1.3.6": "decimal"}
+BLITZ_FALLBACK = "mixed"           # всё верно: дальше обыкновенные и десятичные вместе
 
 
 def open_numbers() -> set[int]:
@@ -216,3 +222,59 @@ async def hint(number: int, body: PracticeHintIn, user: User = Depends(get_curre
     state.help_token = data.get("help_token") or state.help_token
     await db.commit()
     return PracticeHintOut(hint=str(data.get("hint") or "")[:3000], lesson=_lesson(data.get("lesson")))
+
+
+async def _blitz_tasks() -> list[dict]:
+    """5 заданий быстрой проверки в её порядке (так их принимает её проверка): id, условие, подтема. Без ответов."""
+    if _blitz_cache["data"] is None or time.monotonic() - _blitz_cache["at"] > CATALOGUE_TTL:
+        ids = (await _call("blitz_catalogue")).get("task_ids") or []
+        bank = {t.get("id"): t for t in (await _call("blitz_tasks")).get("tasks") or [] if isinstance(t, dict)}
+        # «… $$\frac{4}{25}$$.» — точка после формулы на телефоне висит отдельной строкой, убираем
+        tasks = [{"id": i, "statement": re.sub(r"\$\$\s*\.\s*$", "$$", str(bank[i].get("condition") or "")[:2000]),
+                  "subtopic": bank[i].get("subtopic_id")}
+                 for i in ids if i in bank]
+        if not tasks or len(tasks) != len(ids):
+            logger.warning("practice blitz: %s of %s tasks in bank", len(tasks), len(ids))
+            raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=UNAVAILABLE)
+        _blitz_cache.update(at=time.monotonic(), data=tasks)
+    return _blitz_cache["data"]
+
+
+@router.get("/6/blitz", response_model=BlitzTasksOut, dependencies=[Depends(require_practice)])
+async def blitz_tasks(user: User = Depends(get_current_user)):
+    """Быстрая проверка перед №6: 5 заданий как на ОГЭ, ответы покажем в конце."""
+    await _branch(6, "")
+    return {"tasks": [{"id": t["id"], "statement": t["statement"]} for t in await _blitz_tasks()]}
+
+
+@router.post("/6/blitz", response_model=BlitzOut, dependencies=[Depends(require_practice), Depends(user_write_limit)])
+async def blitz_check(body: BlitzIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Проверяет все 5 ответов у неё (без модели) и советует ветку: первая группа с ошибкой, иначе «вместе».
+    Каждый ответ пишется в practice_attempts с веткой blitz."""
+    await _branch(6, "")                         # №6 открыт в каталоге
+    entry = next(n for n in (await _catalogue())["numbers"] if n["number"] == 6)
+    branches = {b["id"]: b["title"] for b in entry["branches"]}
+    tasks = await _blitz_tasks()
+    given = {a.task_id: a.answer.strip() for a in body.answers}
+    if set(given) != {t["id"] for t in tasks}:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Ответь на все задания проверки.")
+    data = await _call("blitz", {"answers": [{"task_id": t["id"], "answer": given[t["id"]]} for t in tasks]})
+    verdict = {r.get("task_id"): r for r in data.get("results") or [] if isinstance(r, dict)}
+    results, groups = [], {}
+    for t in tasks:
+        r = verdict.get(t["id"], {})
+        answer = given[t["id"]]
+        correct, skipped = bool(r.get("correct")) and bool(answer), not answer
+        results.append({"task_id": t["id"], "statement": t["statement"], "answer": answer, "correct": correct, "skipped": skipped})
+        db.add(PracticeAttempt(user_id=user.id, number=6, branch="blitz", task_id=t["id"], answer=answer,
+                               assessment="correct" if correct else "skipped" if skipped else "incorrect"))
+        branch = BLITZ_BRANCH.get(t["subtopic"])
+        if branch in branches:
+            g = groups.setdefault(branch, {"branch": branch, "title": branches[branch], "correct": 0, "total": 0})
+            g["correct"] += correct
+            g["total"] += 1
+    await db.commit()
+    weak = next((g["branch"] for g in groups.values() if g["correct"] < g["total"]), None)
+    recommended = weak or (BLITZ_FALLBACK if BLITZ_FALLBACK in branches else next(iter(branches), ""))
+    return {"correct": sum(r["correct"] for r in results), "total": len(results), "results": results,
+            "groups": list(groups.values()), "recommended": recommended}

@@ -23,7 +23,8 @@ class FakeEngine:
         if path == "catalogue":
             return {"numbers": [
                 {"number": 6, "levels": [1, 2, 3], "branches": [{"id": "ordinary", "title": "Обыкновенные дроби", "stages": 14},
-                                                                 {"id": "decimal", "title": "Десятичные дроби", "stages": 6}]},
+                                                                 {"id": "decimal", "title": "Десятичные дроби", "stages": 6},
+                                                                 {"id": "mixed", "title": "Вместе", "stages": 7}]},
                 {"number": 7, "levels": [1, 2, 3]},
                 {"number": 9, "levels": [1, 2, 3], "branches": [{"id": "linear", "title": "Линейные"}]},
             ]}
@@ -49,6 +50,15 @@ class FakeEngine:
                     "remedial": False, "progress_token": f"pt-{done}",
                     "stages": [{"id": "same_denominator", "title": "Одинаковые знаменатели", "fraction": 0.5,
                                 "completed": False, "current": True}]}
+        if path == "blitz_catalogue":
+            return {"task_ids": [f"oge-6-{i}" for i in range(1, 6)], "mastery_claim": False}
+        if path == "blitz_tasks":
+            return {"tasks": [{"id": f"oge-6-{i}", "condition": f"Вычислите: $${i}$$.", "answer": "секрет",
+                               "subtopic_id": "1.2.6" if i <= 3 else "1.3.6"} for i in range(0, 6)]}
+        if path == "blitz":
+            assert [a["task_id"] for a in payload["answers"]] == [f"oge-6-{i}" for i in range(1, 6)]
+            return {"results": [{"task_id": a["task_id"], "correct": a["answer"] == "1", "skipped": not a["answer"]}
+                                for a in payload["answers"]]}
         raise AssertionError(path)
 
 
@@ -58,8 +68,10 @@ def engine(monkeypatch):
     monkeypatch.setattr(settings, "ai_service_mock", False)
     monkeypatch.setattr(ai_client, "practice", fake)
     practice_api._catalogue_cache.update(at=0.0, data=None)
+    practice_api._blitz_cache.update(at=0.0, data=None)
     yield fake
     practice_api._catalogue_cache.update(at=0.0, data=None)
+    practice_api._blitz_cache.update(at=0.0, data=None)
 
 
 async def test_closed_in_demo_mode(client, auth_headers):
@@ -75,7 +87,7 @@ async def test_catalogue_shows_only_open_numbers(client, auth_headers, engine):
     headers, _ = auth_headers
     data = (await client.get("/api/v1/practice/catalogue", headers=headers)).json()
     assert [n["number"] for n in data["numbers"]] == [6, 7]
-    assert [b["id"] for b in data["numbers"][0]["branches"]] == ["ordinary", "decimal"]
+    assert [b["id"] for b in data["numbers"][0]["branches"]] == ["ordinary", "decimal", "mixed"]
     assert data["numbers"][1]["branches"] == []
     assert (await client.get("/api/v1/practice/9/progress", headers=headers)).status_code == 404
     assert (await client.get("/api/v1/practice/6/progress?branch=nope", headers=headers)).status_code == 422
@@ -170,3 +182,42 @@ async def test_engine_down_is_503(client, auth_headers, engine, monkeypatch):
     monkeypatch.setattr(ai_client, "practice", down)
     resp = await client.post("/api/v1/practice/7/next", json={}, headers=headers)
     assert resp.status_code == 503 and "недоступна" in resp.json()["detail"]
+
+
+async def test_blitz_tasks_have_no_answers(client, auth_headers, engine):
+    headers, _ = auth_headers
+    data = (await client.get("/api/v1/practice/6/blitz", headers=headers)).json()
+    assert [t["id"] for t in data["tasks"]] == [f"oge-6-{i}" for i in range(1, 6)]
+    assert set(data["tasks"][0]) == {"id", "statement"}
+
+
+async def test_blitz_recommends_first_weak_group_and_logs_attempts(client, auth_headers, engine):
+    headers, _ = auth_headers
+    # обыкновенные все верно, в десятичных одна ошибка и один пропуск; порядок ответов любой
+    answers = [{"task_id": "oge-6-5", "answer": ""}, {"task_id": "oge-6-4", "answer": "2"},
+               *({"task_id": f"oge-6-{i}", "answer": "1"} for i in (3, 2, 1))]
+    data = (await client.post("/api/v1/practice/6/blitz", json={"answers": answers}, headers=headers)).json()
+    assert data["correct"] == 3 and data["total"] == 5 and data["recommended"] == "decimal"
+    assert [(g["branch"], g["correct"], g["total"]) for g in data["groups"]] == [("ordinary", 3, 3), ("decimal", 0, 2)]
+    assert data["results"][4] == {"task_id": "oge-6-5", "statement": "Вычислите: $$5$$", "answer": "",
+                                  "correct": False, "skipped": True}
+    async with db_session.AsyncSessionLocal() as db:
+        attempts = (await db.scalars(select(PracticeAttempt))).all()
+    assert sorted((a.task_id, a.assessment) for a in attempts) == [
+        ("oge-6-1", "correct"), ("oge-6-2", "correct"), ("oge-6-3", "correct"), ("oge-6-4", "incorrect"), ("oge-6-5", "skipped")]
+    assert {a.branch for a in attempts} == {"blitz"}
+
+
+async def test_blitz_all_right_goes_to_mixed_and_needs_all_answers(client, auth_headers, engine):
+    headers, _ = auth_headers
+    every = [{"task_id": f"oge-6-{i}", "answer": "1"} for i in range(1, 6)]
+    data = (await client.post("/api/v1/practice/6/blitz", json={"answers": every}, headers=headers)).json()
+    assert data["correct"] == 5 and data["recommended"] == "mixed"
+    wrong_first = [{"task_id": "oge-6-1", "answer": "9"}, *every[1:]]
+    data = (await client.post("/api/v1/practice/6/blitz", json={"answers": wrong_first}, headers=headers)).json()
+    assert data["recommended"] == "ordinary"
+    short = await client.post("/api/v1/practice/6/blitz", json={"answers": every[:4]}, headers=headers)
+    assert short.status_code == 422
+    foreign = await client.post("/api/v1/practice/6/blitz", json={"answers": [*every[:4], {"task_id": "x", "answer": "1"}]},
+                                headers=headers)
+    assert foreign.status_code == 422

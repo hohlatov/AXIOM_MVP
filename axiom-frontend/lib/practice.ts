@@ -41,3 +41,18 @@ export function hintSteps(hint: string, lesson: PracticeLesson | null): string[]
   if (lesson?.steps.length) return lesson.steps.map((s) => (s.detail ? `${s.action} ${s.detail}` : s.action).trim());
   return hint.split(/\n\s*\n/).map((s) => s.replace(/^\s*\d+\.\s*/, "").trim()).filter(Boolean);
 }
+
+/** Быстрая проверка №6: 5 заданий как на ОГЭ, итог по группам и ветка, с которой начать. */
+export type BlitzTask = { id: string; statement: string };
+export type BlitzResult = {
+  correct: number; total: number; recommended: string;
+  results: { task_id: string; statement: string; answer: string; correct: boolean; skipped: boolean }[];
+  groups: { branch: string; title: string; correct: number; total: number }[];
+};
+
+/** Одна строка под счётом. */
+export function blitzSummary(correct: number, total: number): string {
+  if (total > 0 && correct === total) return "Всё верно. Дальше задания вместе, как на ОГЭ.";
+  if (correct * 2 >= total) return "Хорошее начало. Вот что тренировать.";
+  return "Начнём с основ. Вот что тренировать.";
+}
