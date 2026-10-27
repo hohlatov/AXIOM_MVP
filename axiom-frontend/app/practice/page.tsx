@@ -176,7 +176,8 @@ export default function PracticePage() {
               </div>
             </fieldset>
 
-            <div className="mt-8 space-y-2 pb-2">
+            {/* на телефоне кнопка всегда над нижним меню: у №6 с проверкой и тремя ветками иначе она под ним */}
+            <div className="sticky bottom-[calc(72px+env(safe-area-inset-bottom))] -mx-4 mt-8 space-y-1 bg-paper/95 px-4 pb-2 pt-3 backdrop-blur md:static md:mx-0 md:bg-transparent md:px-0 md:pt-0 md:backdrop-blur-none">
               <button type="button"
                       onClick={() => { track("plan_number_opened", { number, from: "practice", branch }); setRunning(current); }}
                       className="focus-ring h-14 w-full rounded-2xl bg-indigo text-[17px] font-bold text-onprimary">
