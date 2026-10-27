@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     skills_enabled: bool = True
     # Практика по шагам из движка Валентины (/api/v1/practice): какие номера открыты ученикам. Её движок знает 6–15;
     # начинаем с 6–8, где больше всего карточек и подсказки написаны заранее, без модели.
-    practice_numbers: str = "6,7,8"
+    practice_numbers: str = "6,7,8,9,10,11,12,13,14,15"
 
     # AI service (Valentina)
     ai_service_url: str = "http://localhost:8100"

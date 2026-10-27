@@ -5,13 +5,15 @@ import { AnswerKeys } from "@/components/AnswerKeys";
 import { MathText } from "@/components/MathText";
 import { ReportProblem } from "@/components/ReportProblem";
 import { Skeleton } from "@/components/Skeleton";
-import { VisualSpec } from "@/components/VisualSpec";
-import { PracticeLine } from "@/components/practice/PracticeLine";
+import { PracticeVisual } from "@/components/practice/PracticeVisual";
 import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import {
   hintSteps, type PracticeCheck, type PracticeHint, type PracticeLesson, type PracticeProgress, type PracticeTask,
 } from "@/lib/practice";
+
+// как записать ответ, если в нём не одно число (её проверка понимает и другие записи)
+const PLACEHOLDER: Record<string, string> = { number_set: "Например: -2; 3", interval: "Например: (-∞; 5]" };
 
 type Help = { steps: string[]; shown: number; lesson: PracticeLesson | null };
 
@@ -138,9 +140,8 @@ export function PracticeRun({ number, branch, level, start, onExit }: {
         <article aria-label="Задание" className="mt-7 flex flex-1 flex-col">
           {task.skill && <span className="self-start rounded-lg bg-raised px-2.5 py-1 text-[13px] text-muted">{task.skill}</span>}
           <p className="mt-3 text-[19px] leading-relaxed text-ink"><MathText text={task.statement} /></p>
-          {task.graph_spec?.type === "number_line" ? (
-            <div className="mt-4"><PracticeLine spec={task.graph_spec} /></div>
-          ) : task.graph_spec ? <VisualSpec spec={task.graph_spec} /> : null}
+          {task.graph_spec && <PracticeVisual spec={task.graph_spec} />}
+          {task.diagram && <PracticeVisual spec={task.diagram} />}
 
           {result && !solved && (
             <div role="status" className="mt-5 flex gap-3 rounded-2xl bg-amber-soft px-4 py-3.5">
@@ -181,14 +182,35 @@ export function PracticeRun({ number, branch, level, start, onExit }: {
             </section>
           )}
 
+          {!solved && !!task.options?.length && (
+            <ol aria-label="Варианты" className="mt-5 space-y-2">
+              {task.options.map((o, i) => {
+                const picked = answer.trim() === String(i + 1);
+                return (
+                  <li key={i}>
+                    <button type="button" onClick={() => setAnswer(String(i + 1))} aria-pressed={picked}
+                            className={`focus-ring flex min-h-12 w-full items-center gap-3 rounded-2xl border bg-card px-4 py-2.5 text-left text-base text-ink ${picked ? "border-2 border-indigo" : "border-hairline"}`}>
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-raised text-sm font-semibold">{i + 1}</span>
+                      <MathText text={o} />
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+
           {!solved && (
             <div className="mt-6">
               <AnswerKeys question={task.statement} ogeNumber={number} inputId="practice-answer" value={answer} onChange={setAnswer} />
               <label htmlFor="practice-answer" className="text-sm text-muted">Ответ</label>
-              <input id="practice-answer" ref={input} value={answer} autoComplete="off" inputMode="text" placeholder="Твой ответ"
+              <input id="practice-answer" ref={input} value={answer} autoComplete="off" inputMode="text" placeholder={PLACEHOLDER[task.answer_type] ?? "Твой ответ"}
                      onChange={(e) => setAnswer(e.target.value)}
                      onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void check(); } }}
                      className="focus-ring mt-1 block h-14 w-full rounded-2xl border border-hairline bg-card px-4 text-[20px] font-semibold text-ink" />
+              {/* как записать ответ: короткое сразу, длинное (№15, три строки) — только после ошибки */}
+              {task.unit_help && (task.unit_help.length <= 60 || result) && (
+                <p className="mt-1.5 text-sm text-muted"><MathText text={task.unit_help} /></p>
+              )}
             </div>
           )}
 

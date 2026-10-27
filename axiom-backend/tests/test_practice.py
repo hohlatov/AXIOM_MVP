@@ -17,6 +17,7 @@ class FakeEngine:
         self.calls: list[tuple[str, dict | None]] = []
         self.n = 0
         self.ai_used = False
+        self.visual = None
 
     async def __call__(self, path, payload=None):
         self.calls.append((path, payload))
@@ -30,7 +31,8 @@ class FakeEngine:
             ]}
         if path == "next":
             self.n += 1
-            return {"id": f"card-{self.n}", "statement": "Вычисли $3+4$.", "skill_id": "same_denominator", "skill": "Сложение",
+            return {"id": f"card-{self.n}", "statement": "Вычисли $3+4$.", "graph_spec": self.visual,
+                    "options": ["прямая", "парабола"], "unit_help": "Ответ дай числом.", "skill_id": "same_denominator", "skill": "Сложение",
                     "topic": "Дроби", "difficulty": payload["difficulty"], "answer_type": "number", "workspace_type": "short",
                     "context_token": f"ctx-{self.n}", "practice_branch": payload["branch"], "reason": ""}
         if path == "check":
@@ -66,6 +68,7 @@ class FakeEngine:
 def engine(monkeypatch):
     fake = FakeEngine()
     monkeypatch.setattr(settings, "ai_service_mock", False)
+    monkeypatch.setattr(settings, "practice_numbers", "6,7,8")      # №9 остаётся закрытым
     monkeypatch.setattr(ai_client, "practice", fake)
     practice_api._catalogue_cache.update(at=0.0, data=None)
     practice_api._blitz_cache.update(at=0.0, data=None)
@@ -98,6 +101,7 @@ async def test_task_hides_tokens_and_resumes(client, auth_headers, engine):
     headers, _ = auth_headers
     task = (await client.post("/api/v1/practice/6/next", json={"branch": "decimal", "difficulty": 2}, headers=headers)).json()
     assert task["id"] == "card-1" and task["difficulty"] == 2
+    assert task["options"] == ["прямая", "парабола"] and task["unit_help"] == "Ответ дай числом."
     assert "context_token" not in task and "skill_id" not in task
     assert engine.calls[-1][1]["branch"] == "decimal"
     progress = (await client.get("/api/v1/practice/6/progress?branch=decimal", headers=headers)).json()
@@ -221,3 +225,14 @@ async def test_blitz_all_right_goes_to_mixed_and_needs_all_answers(client, auth_
     foreign = await client.post("/api/v1/practice/6/blitz", json={"answers": [*every[:4], {"task_id": "x", "answer": "1"}]},
                                 headers=headers)
     assert foreign.status_code == 422
+
+
+async def test_task_keeps_known_visuals_only(client, auth_headers, engine):
+    headers, _ = auth_headers
+    engine.visual = {"type": "triangle_practice", "points": {"A": [0, 0], "B": [4, 0], "C": [0, 3]}, "segments": [["A", "B"]]}
+    task = (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()
+    assert task["graph_spec"]["type"] == "triangle_practice"
+    engine.visual = {"type": "script", "src": "x"}
+    assert (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()["graph_spec"] is None
+    engine.visual = {"type": "euler", "pad": "x" * 100_000}
+    assert (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()["graph_spec"] is None

@@ -7,7 +7,7 @@ export type PracticeCatalogue = { numbers: PracticeNumber[] };
 export type PracticeTask = {
   id: string; statement: string; skill: string; topic: string; difficulty: number; answer_type: string;
   workspace_type: string; requires_solution: boolean; graph_spec: Record<string, any> | null;
-  diagram: Record<string, any> | null; reason: string;
+  diagram: Record<string, any> | null; reason: string; options?: string[]; unit_help?: string;
 };
 
 export type PracticeStage = { id: string; title: string; fraction: number; completed: boolean; current: boolean };

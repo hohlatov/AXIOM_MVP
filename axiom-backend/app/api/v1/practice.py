@@ -7,7 +7,7 @@
 их не видит, поэтому прогресс нельзя подделать или потерять со сменой устройства. Каждая проверка пишется ещё и в
 practice_attempts: попытки, ошибки и подсказки остаются у нас для прогресса и аналитики.
 
-Открыты номера из PRACTICE_NUMBERS (сначала 6–8). Её отладочные поля (dev_stage_id, dev_accept_correct) наш сервер
+Открыты номера из PRACTICE_NUMBERS (6–15). Её отладочные поля (dev_stage_id, dev_accept_correct) наш сервер
 не передаёт никогда. Проверка у неё почти всегда без модели; подсказку моделью она пишет только для редких карточек
 без готового урока, такие вызовы (ai_used) учитываются в дневном бюджете подсказок (app/core/ai_budget.py).
 """
@@ -104,9 +104,13 @@ async def _state(db: AsyncSession, user: User, number: int, branch: str) -> Prac
         PracticeState.user_id == user.id, PracticeState.number == number, PracticeState.branch == branch).with_for_update())
 
 
+# рисунки её движка сверх общих (cartesian, figure): №7 и №13 — прямая, №10 — Эйлер и дерево, №15 — треугольник
+PRACTICE_VISUALS = ("number_line", "euler", "probability_tree", "triangle_practice")
+
+
 def _visual(spec) -> dict | None:
-    """Рисунок к условию (№7 — координатная прямая) приходит из внешнего сервиса: только известные типы и размер."""
-    if isinstance(spec, dict) and spec.get("type") == "number_line" and len(str(spec)) <= ai_client.VISUAL_MAX_BYTES:
+    """Рисунок к условию приходит из внешнего сервиса: только известные типы и размер. Фронт рисует их без eval."""
+    if isinstance(spec, dict) and spec.get("type") in PRACTICE_VISUALS and len(str(spec)) <= ai_client.VISUAL_MAX_BYTES:
         return spec
     return ai_client.sanitize_visual_spec(spec)
 
@@ -119,6 +123,8 @@ def _task_out(task: dict) -> dict:
         difficulty=int(task.get("difficulty") or 1), answer_type=task.get("answer_type") or "text",
         workspace_type=task.get("workspace_type") or "short", requires_solution=bool(task.get("requires_solution")),
         graph_spec=_visual(task.get("graph_spec")), diagram=_visual(task.get("diagram")), reason=task.get("reason") or "",
+        options=[str(o)[:200] for o in task.get("options") or [] if isinstance(o, (str, int, float))][:8],
+        unit_help=str(task.get("unit_help") or "")[:300],
     ).model_dump()
     return {**public, "skill_id": str(task.get("skill_id") or "")[:64] or None}
 

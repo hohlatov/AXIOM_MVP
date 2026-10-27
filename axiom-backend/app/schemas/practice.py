@@ -37,6 +37,8 @@ class PracticeTaskOut(BaseModel):
     graph_spec: dict | None = None
     diagram: dict | None = None
     reason: str = ""
+    options: list[str] = []                    # №11: варианты, в ответ — номер варианта
+    unit_help: str = ""                        # как записать ответ: «без единиц», «знак < или >»
 
 
 class PracticeProgressOut(BaseModel):
