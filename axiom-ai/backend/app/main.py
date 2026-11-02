@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import hmac
+import logging
 import os
+import time
 from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
@@ -50,6 +52,22 @@ knowledge_graph = KnowledgeGraph(skills._topics, repo.raw, all_practice_graphs(b
 
 app = FastAPI(title="AXIOM OGE MVP API", version="1.0.0")
 app.mount("/task-assets", StaticFiles(directory=ROOT/"assets"), name="task-assets")
+
+
+@app.on_event("startup")
+def warm_up_pedagogy_search():
+    """Модель эмбеддингов грузится при первом поиске: на сервере это 11 с + 4 с на первый поиск (замер 02.11), и первый
+    вопрос ассистенту не укладывался в тайм-аут backend. Грузим при старте — сервис начинает принимать запросы чуть
+    позже, зато первый ученик не ждёт. AXIOM_WARMUP=0 отключает (тесты событие startup не вызывают)."""
+    if os.getenv("AXIOM_WARMUP", "1") == "0" or not ai_tutor.enabled:
+        return
+    log = logging.getLogger("uvicorn.error")
+    started = time.monotonic()
+    try:
+        ai_tutor.pedagogy.search("разогрев поиска", top_k=1)
+        log.info("pedagogy search warmed up in %.1f s", time.monotonic() - started)
+    except Exception as exc:  # прогрев не должен мешать сервису стартовать
+        log.warning("pedagogy search warm-up skipped: %s", exc)
 
 origin = os.getenv("AXIOM_FRONTEND_ORIGIN","http://localhost:5173")
 app.add_middleware(

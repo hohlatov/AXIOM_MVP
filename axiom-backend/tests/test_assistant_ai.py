@@ -151,6 +151,22 @@ async def test_client_maps_http_errors_to_service_error(monkeypatch, status):
         await ai_client.get_chat_answer("вопрос", [])
 
 
+async def test_chat_waits_with_its_own_timeout(monkeypatch):
+    """Первый вопрос (загрузка модели поиска + генерация) не укладывался в общие 20 с — у чата свой таймаут."""
+    seen = {}
+
+    def client(**kw):
+        seen["timeout"] = kw.get("timeout")
+        return _REAL_ASYNC_CLIENT(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={"answer": "ok"})), **kw)
+
+    _patch_http(monkeypatch, lambda request: httpx.Response(200))
+    monkeypatch.setattr(ai_client.httpx, "AsyncClient", client)
+    monkeypatch.setattr(settings, "ai_chat_timeout_seconds", 60)
+    monkeypatch.setattr(settings, "ai_service_timeout_seconds", 20)
+    await ai_client.get_chat_answer("вопрос", [])
+    assert seen["timeout"] == 60
+
+
 async def test_client_rejects_empty_answer_and_non_json(monkeypatch):
     _patch_http(monkeypatch, lambda request: httpx.Response(200, json={"answer": "  "}))
     with pytest.raises(ai_client.AIServiceError):

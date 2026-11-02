@@ -128,7 +128,7 @@ async def get_chat_answer(
         payload["subtopic_id"] = subtopic_id
     if student_context:
         payload["student_context"] = student_context
-    async with httpx.AsyncClient(timeout=settings.ai_service_timeout_seconds) as client:
+    async with httpx.AsyncClient(timeout=settings.ai_chat_timeout_seconds) as client:
         try:
             resp = await client.post(f"{settings.ai_service_url}/api/ai-tutor/chat", json=payload, headers=_headers())
             resp.raise_for_status()
