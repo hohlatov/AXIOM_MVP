@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitMath } from "./mathSplit";
+import { normalizeTex, splitMath } from "./mathSplit";
 
 // Разбор текста на обычные куски и формулы $...$ / $$...$$ (components/MathText.tsx). Обычный текст React экранирует
 // сам, а в KaTeX уходят только куски формул — поэтому граница между ними должна быть точной.
@@ -60,5 +60,28 @@ describe("splitMath", () => {
 
   it("пробелы вокруг содержимого формулы обрезаются", () => {
     expect(splitMath("$ x + 1 $")[0]).toMatchObject({ math: true, text: "x + 1" });
+  });
+});
+
+describe("normalizeTex — двойная косая из ответа модели", () => {
+  it("пример из ассистента: \\\\frac рисовался как «frac23» с переносами строк", () => {
+    expect(normalizeTex("\\\\frac{2}{3}\\cdot\\\\frac{4}{5}=\\\\frac{8}{15}")).toBe("\\frac{2}{3}\\cdot\\frac{4}{5}=\\frac{8}{15}");
+  });
+
+  it("splitMath нормализует только формулы, текст вокруг не меняется", () => {
+    const parts = splitMath("Умножим: $\\\\dfrac{2}{3}\\\\cdot 3$, путь C:\\\\frac");
+    expect(parts[1]).toMatchObject({ math: true, text: "\\dfrac{2}{3}\\cdot 3" });
+    expect(parts[2]).toMatchObject({ math: false, text: ", путь C:\\\\frac" });
+  });
+
+  it("правильная запись не меняется", () => {
+    const tex = "\\frac{7}{4}+\\sqrt{2}\\le\\left(x\\right)";
+    expect(normalizeTex(tex)).toBe(tex);
+  });
+
+  it("настоящий перенос строки \\\\ и неизвестные команды не трогаем", () => {
+    expect(normalizeTex("x=1 \\\\ y=2")).toBe("x=1 \\\\ y=2");
+    expect(normalizeTex("a\\\\b")).toBe("a\\\\b");
+    expect(normalizeTex("\\\\lefty")).toBe("\\\\lefty");   // не команда left: дальше буква
   });
 });
