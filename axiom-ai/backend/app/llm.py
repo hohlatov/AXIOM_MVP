@@ -237,7 +237,9 @@ def extract_json_object(text: str) -> str:
         return text
     body = cleaned[start:end + 1] if end > start else None
     dequoted = re.sub(r'(?<=[^:\s\[,{\\])""(?=\s*[,}\]])', '"', body) if body else None
-    for candidate in (body, dequoted, _balance_brackets(cleaned[start:])):
+    for candidate in (body, dequoted, _balance_brackets(cleaned[start:]),
+                      repair_latex_escapes(body) if body else None,
+                      _balance_brackets(repair_latex_escapes(cleaned[start:]))):
         if not candidate:
             continue
         try:
@@ -246,6 +248,44 @@ def extract_json_object(text: str) -> str:
         except json.JSONDecodeError:
             pass
     return text
+
+
+# Команды LaTeX, которые модель пишет в JSON с одной косой. Часть из них начинается с допустимого JSON-экранирования
+# (\frac — «\f», \text — «\t», \neq — «\n», \right — «\r», \beta — «\b») и без починки молча портится.
+_LATEX_COMMANDS = frozenset((
+    "frac dfrac tfrac sqrt cdot cdots ldots dots times div pm mp le leq ge geq ne neq approx equiv left right text "
+    "mathrm mathbf infty pi alpha beta gamma delta Delta theta varphi phi lambda mu angle circ overline underline vec "
+    "hat bar sin cos tg ctg tan cot arcsin arccos log ln lg in notin cup cap subset varnothing emptyset Rightarrow "
+    "Leftrightarrow Leftarrow rightarrow to quad qquad begin end cases boxed parallel perp triangle cdotp"
+).split())
+
+
+def repair_latex_escapes(text: str) -> str:
+    r"""Обратные косые LaTeX внутри JSON-строк: GigaChat пишет «\cdot» вместо «\\cdot», и из-за одного «\c» весь
+    ответ не разбирается — ученик видел сырой JSON с «\n\n» (02.11). Одиночную косую перед командой LaTeX и перед
+    символом, который в JSON не экранируется, удваиваем; «\\», «\"», «\n» перед обычным текстом и «\uXXXX» не трогаем."""
+    def fix(m: re.Match) -> str:
+        tail = m.group(1)
+        if tail == "\\" or tail in '"/':
+            return m.group(0)
+        if tail[0].isascii() and tail[0].isalpha():
+            if tail in _LATEX_COMMANDS or tail[0] not in "bfnrtu":
+                return "\\\\" + tail
+            return m.group(0)
+        return "\\\\" + tail
+    return re.sub(r"\\(\\|[A-Za-z]+|.)", fix, text, flags=re.DOTALL)
+
+
+_CONTROL_LETTER = {"\b": "b", "\f": "f", "\t": "t", "\r": "r"}
+
+
+def restore_mangled_latex(text: str) -> str:
+    r"""Обратная сторона той же ошибки: если остальной JSON корректен, «\frac» разбирается как перевод страницы
+    + «rac». Управляющий символ перед буквами, которые вместе с ним дают команду LaTeX, возвращаем в «\frac»."""
+    def fix(m: re.Match) -> str:
+        word = _CONTROL_LETTER[m.group(1)] + m.group(2)
+        return "\\" + word if word in _LATEX_COMMANDS else m.group(0)
+    return re.sub(r"([\b\f\t\r])([A-Za-z]+)", fix, text)
 
 
 def _balance_brackets(text: str) -> str:

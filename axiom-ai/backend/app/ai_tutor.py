@@ -12,6 +12,19 @@ from .pedagogy_rag import PedagogyRAG
 from .skills import SkillsService
 
 
+def _answer_from_broken_json(raw: str) -> str:
+    r"""Ответ модели так и не разобрался как JSON. Ученику — только текст поля answer, а не сырой JSON с «\n\n» и
+    хвостом «", "visual_spec": …» (02.11). Нет такого поля — значит модель ответила просто текстом: отдаём как есть."""
+    m = re.search(r'"answer"\s*:\s*"((?:[^"\\]|\\.)*)', raw, flags=re.DOTALL)
+    if not m:
+        return raw
+    body = m.group(1)
+    try:
+        return json.loads('"' + llm.repair_latex_escapes(body) + '"').strip()
+    except json.JSONDecodeError:
+        return body.replace("\\n", "\n").replace('\\"', '"').strip()
+
+
 class AITutorService:
     def __init__(self, kb_dir: Path):
         self.kb_dir = kb_dir
@@ -201,11 +214,12 @@ class AITutorService:
         raw = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.MULTILINE).strip()
         visual_spec = None
         try:
-            generated = json.loads(raw)
+            generated = json.loads(llm.extract_json_object(raw))
             answer = str(generated.get("answer", "")).strip()
             visual_spec = SkillsService._normalize_graph_spec(generated.get("visual_spec"), answer)
         except (json.JSONDecodeError, AttributeError, TypeError):
-            answer = raw
+            answer = _answer_from_broken_json(raw)
+        answer = llm.restore_mangled_latex(answer)
         if not answer:
             answer = "Не удалось сформировать объяснение. Попробуй задать вопрос ещё раз."
         return {"answer": answer, "sources": sources, "ai_used": True, "visual_spec": visual_spec}
