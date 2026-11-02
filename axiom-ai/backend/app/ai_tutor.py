@@ -219,7 +219,7 @@ class AITutorService:
             visual_spec = SkillsService._normalize_graph_spec(generated.get("visual_spec"), answer)
         except (json.JSONDecodeError, AttributeError, TypeError):
             answer = _answer_from_broken_json(raw)
-        answer = llm.restore_mangled_latex(answer)
+        answer = llm.trim_answer_tail(llm.restore_mangled_latex(answer))
         if not answer:
             answer = "Не удалось сформировать объяснение. Попробуй задать вопрос ещё раз."
         return {"answer": answer, "sources": sources, "ai_used": True, "visual_spec": visual_spec}

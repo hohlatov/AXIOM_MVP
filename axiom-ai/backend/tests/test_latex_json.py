@@ -48,3 +48,16 @@ def test_tutor_never_shows_raw_json(monkeypatch):
     monkeypatch.setattr(llm, "complete", lambda **kw: RAW)
     answer = tutor.ask(message="Как умножить дроби 2/3 и 4/5?", history=[], subtopic_id=None)["answer"]
     assert FORMULA in answer and "\\n" not in answer and "visual_spec" not in answer and not answer.endswith('"')
+
+
+def test_json_debris_at_the_end_of_answer_is_trimmed():
+    # 02.11, ассистент: «…Какова координата точки C?\n    ',»
+    assert llm.trim_answer_tail("Какова координата точки C?\n    ',") == "Какова координата точки C?"
+    assert llm.trim_answer_tail("Ответ готов.\n  \",\n  }\n") == "Ответ готов."
+    assert llm.trim_answer_tail('Слово "координата"') == 'Слово "координата"'   # кавычка в тексте — не обломок
+
+
+def test_text_field_keeps_closing_dollar_and_drops_field_tail():
+    fields = {"answer": "text", "visual_spec": "json"}
+    assert llm._text_field("Ответ: $-5$", fields) == "Ответ: $-5$"
+    assert llm._text_field("Точка C левее нуля на 5.\n    ',\n    'visual_spec': None", fields) == "Точка C левее нуля на 5."

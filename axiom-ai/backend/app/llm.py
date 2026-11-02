@@ -422,8 +422,15 @@ def _text_field(value: Any, fields: dict[str, str]) -> str:
     names = "|".join(re.escape(name).replace("_", r"\\?_") for name in fields)
     match = re.search(rf"(?:\$\$\s*)?(?:\\text\{{)?\**`?(?:{names})\b", text)
     if match and match.start() > 0:
-        text = text[:match.start()]
-    return text.rstrip(" \n$:=*`")
+        text = text[:match.start()].rstrip(" \t\n$:=*`'\",{[")
+    # «$» срезаем только вместе со служебным хвостом: иначе ответ «…: $-5$» терял закрывающий знак формулы
+    return trim_answer_tail(text).rstrip(" \t\n:=*`")
+
+
+def trim_answer_tail(text: str) -> str:
+    r"""Строки из одних кавычек, запятых и скобок в конце ответа — обломок JSON, а не текст: GigaChat заканчивал
+    ответ на «…точки C?\n    ',» (02.11, ассистент). Срезаем их и пробелы; обычный текст и формулы не трогаем."""
+    return re.sub(r"(?:\n[ \t]*[\"',\]}]+[ \t]*|\s)+$", "", text)
 
 
 def _json_field(value: Any) -> Any:
