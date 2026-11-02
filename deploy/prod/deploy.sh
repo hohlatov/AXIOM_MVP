@@ -23,9 +23,11 @@ case "$PUBLIC_URL" in
 esac
 
 echo "== сборка образов, тег $TAG"
-docker build -q -t "axiom-backend:$TAG" axiom-backend
-docker build -q -t "axiom-ai:$TAG" axiom-ai
-docker build -q --build-arg NEXT_PUBLIC_API_URL= -t "axiom-frontend:$TAG" axiom-frontend   # API на том же адресе
+# Сервер — linux/amd64; без --platform на Mac с Apple Silicon соберутся arm64-образы, и контейнеры не стартуют (30.10)
+PLATFORM=(--platform linux/amd64)
+docker build -q "${PLATFORM[@]}" -t "axiom-backend:$TAG" axiom-backend
+docker build -q "${PLATFORM[@]}" -t "axiom-ai:$TAG" axiom-ai
+docker build -q "${PLATFORM[@]}" --build-arg NEXT_PUBLIC_API_URL= -t "axiom-frontend:$TAG" axiom-frontend   # API на том же адресе
 
 # Передача кусками по 100 МБ с повтором: один поток в 2 ГБ рвётся на медленном канале (10.10 — оборвался на
 # середине образа ИИ). Уже переданные куски при повторном запуске не отправляются; на сервере сверяется sha256.
@@ -42,7 +44,7 @@ send_image() {
     "${SSH[@]}" "sudo ls /var/lib/containerd/io.containerd.content.v1.content/blobs/sha256 2>/dev/null" > "$work.remote" || true
     : > "$work/axiom-reuse.txt"
     while read -r digest; do
-      if [ -f "$work/blobs/sha256/$digest" ] && [ "$(stat -c %s "$work/blobs/sha256/$digest")" -gt 1048576 ]; then
+      if [ -f "$work/blobs/sha256/$digest" ] && [ "$(wc -c < "$work/blobs/sha256/$digest" | tr -d " ")" -gt 1048576 ]; then
         rm "$work/blobs/sha256/$digest"
         echo "$digest" >> "$work/axiom-reuse.txt"
       fi
@@ -58,7 +60,7 @@ send_image() {
   "${SSH[@]}" "mkdir -p $remote"
   for part in "${parts[@]}"; do
     i=$((i + 1))
-    local base size; base="$(basename "$part")"; size="$(stat -c %s "$part")"
+    local base size; base="$(basename "$part")"; size="$(wc -c < "$part" | tr -d " ")"   # не stat -c: в macOS его нет
     if [ "$("${SSH[@]}" "stat -c %s $remote/$base 2>/dev/null || echo 0")" = "$size" ]; then
       continue   # кусок уже на сервере
     fi
