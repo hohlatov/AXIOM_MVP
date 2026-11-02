@@ -87,7 +87,9 @@ REMOTE_BUILD="${REMOTE_BUILD:-axiom-ai}"
 build_on_server() {
   local name="$1" dir="${1#axiom-}"; dir="axiom-$dir"
   echo "$name: собираю на сервере (передаю исходный код)…"
-  tar -c --exclude='__pycache__' --exclude='.pytest_cache' --exclude='.env' "$dir" | gzip -1 \
+  # COPYFILE_DISABLE и ._*: tar на macOS кладёт к файлам с атрибутами копии «._имя» (AppleDouble). В образ ИИ они
+  # попали как ._*.json, и сервис падал при чтении базы знаний (02.11)
+  COPYFILE_DISABLE=1 tar -c --exclude='__pycache__' --exclude='.pytest_cache' --exclude='.env' --exclude='._*' "$dir" | gzip -1 \
     | "${SSH[@]}" "rm -rf $REMOTE_DIR/build/$dir && mkdir -p $REMOTE_DIR/build && tar -xz -C $REMOTE_DIR/build"
   # cd отдельной командой: в «cd … && nohup … &» в фон уходит вся цепочка, и PID-файл писался в домашнюю папку
   "${SSH[@]}" "cd $REMOTE_DIR/build || exit 1; nohup docker build -q -t $name:$TAG $dir > $name-$TAG.log 2>&1 & echo \$! > $name-$TAG.pid"
