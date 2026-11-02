@@ -20,23 +20,23 @@
       "available_at": "Карточка доступна на уровне маршрута; целевой навык не означает изолирующую диагностическую пробу."
     },
     "nodes": {
-      "practice_level": 33,
+      "practice_level": 30,
       "practice_path": 1,
       "section": 3,
-      "skill": 35,
+      "skill": 34,
       "subtopic": 16,
       "topic": 9
     },
     "edges": {
-      "advances_to": 10,
-      "contains": 60,
+      "advances_to": 9,
+      "contains": 59,
       "course_before": 16,
-      "diagnostic_prerequisite": 52,
-      "harder": 22,
-      "has_level": 33,
-      "helpful_before": 50,
-      "next_skill": 15,
-      "route_stage": 11
+      "diagnostic_prerequisite": 48,
+      "harder": 20,
+      "has_level": 30,
+      "helpful_before": 46,
+      "next_skill": 14,
+      "route_stage": 10
     },
     "routes": [
       {
@@ -53,8 +53,7 @@
           "calc_unknown_fraction",
           "calc_unknown_linear",
           "calc_unknown_square",
-          "calc_percent",
-          "calc_mixed"
+          "calc_percent"
         ],
         "entry_node": "practice_level:12:calc_product:1",
         "rules": {
@@ -62,8 +61,8 @@
           "failures_before_prerequisite_probe": 2,
           "max_remedial_depth": 8
         },
-        "stage_count": 11,
-        "skills_including_remediation": 11,
+        "stage_count": 10,
+        "skills_including_remediation": 10,
         "mastery_claim": false
       }
     ],
@@ -110,48 +109,6 @@
       "description": "Разные формулы и сочетание изученных действий.",
       "task_count": 24,
       "path_position": 3,
-      "remedial_only": false
-    },
-    {
-      "id": "practice_level:12:calc_mixed:1",
-      "kind": "practice_level",
-      "source_id": "12:calc_mixed:1",
-      "title": "Смешанные расчёты",
-      "skill_id": "calc_mixed",
-      "task_number": 12,
-      "difficulty": 1,
-      "level_title": "Базовые действия",
-      "description": "Простая формула и небольшие целые числа.",
-      "task_count": 36,
-      "path_position": 11,
-      "remedial_only": false
-    },
-    {
-      "id": "practice_level:12:calc_mixed:2",
-      "kind": "practice_level",
-      "source_id": "12:calc_mixed:2",
-      "title": "Смешанные расчёты",
-      "skill_id": "calc_mixed",
-      "task_number": 12,
-      "difficulty": 2,
-      "level_title": "Связь действий",
-      "description": "Несколько действий, дробные значения и обратные вычисления.",
-      "task_count": 36,
-      "path_position": 11,
-      "remedial_only": false
-    },
-    {
-      "id": "practice_level:12:calc_mixed:3",
-      "kind": "practice_level",
-      "source_id": "12:calc_mixed:3",
-      "title": "Смешанные расчёты",
-      "skill_id": "calc_mixed",
-      "task_number": 12,
-      "difficulty": 3,
-      "level_title": "Применение",
-      "description": "Разные формулы и сочетание изученных действий.",
-      "task_count": 36,
-      "path_position": 11,
       "remedial_only": false
     },
     {
@@ -642,12 +599,6 @@
       "title": "Скобки и порядок действий"
     },
     {
-      "id": "skill:calc_mixed",
-      "kind": "skill",
-      "source_id": "calc_mixed",
-      "title": "Смешанные расчёты"
-    },
-    {
       "id": "skill:calc_percent",
       "kind": "skill",
       "source_id": "calc_percent",
@@ -979,29 +930,6 @@
       "task_number": 12
     },
     {
-      "id": "078ee829c6974ab90df5f391",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_percent",
-      "relation": "diagnostic_prerequisite",
-      "source_file": "formula_practice_routes.json",
-      "diagnostic_use": true,
-      "mastery_claim": false,
-      "entry_level": 1,
-      "return_to": "saved_parent_skill_and_level",
-      "condition": {
-        "any_of": [
-          {
-            "grounded_focus_on_prerequisite": true
-          },
-          {
-            "independent_failures": 2
-          }
-        ],
-        "prerequisite_not_yet_supported": true
-      },
-      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
-    },
-    {
       "id": "0803ad08f09e86c1996b8d25",
       "source": "topic:1.6",
       "target": "topic:1.5",
@@ -1118,13 +1046,6 @@
         "prerequisite_not_yet_supported": true
       },
       "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
-    },
-    {
-      "id": "0de1d43f9c40a018592db735",
-      "source": "subtopic:2.1.1",
-      "target": "skill:calc_mixed",
-      "relation": "contains",
-      "source_file": "kb"
     },
     {
       "id": "110afdc0100bed2540910d0a",
@@ -1788,14 +1709,6 @@
       "diagnostic_use": false
     },
     {
-      "id": "3c96aec93f04df879183450d",
-      "source": "skill:calc_mixed",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "has_level",
-      "source_file": "formula_practice_routes.json",
-      "task_number": 12
-    },
-    {
       "id": "3d7ed7380e230a2ee2d4a44b",
       "source": "practice_level:12:calc_brackets:2",
       "target": "practice_level:12:calc_brackets:3",
@@ -1808,23 +1721,6 @@
         "remediation_stack_empty": true
       },
       "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
-    },
-    {
-      "id": "3de2960d7b17db2b8846a85a",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_unknown_square",
-      "relation": "helpful_before",
-      "scope": "preparation_12",
-      "review_status": "authored_route",
-      "diagnostic_use": true,
-      "provenance": "formula_practice_routes.json",
-      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-      "contexts": [
-        "preparation_12"
-      ],
-      "sources": [
-        "formula_practice_routes.json"
-      ]
     },
     {
       "id": "3e1dfcc65bc6534174c6ec63",
@@ -2255,15 +2151,6 @@
       ]
     },
     {
-      "id": "5870ba4f0650e85d0cd373dd",
-      "source": "practice_path:12",
-      "target": "skill:calc_mixed",
-      "relation": "route_stage",
-      "source_file": "formula_practice_routes.json",
-      "order": 11,
-      "task_number": 12
-    },
-    {
       "id": "5a1143627887feae5b300fb0",
       "source": "skill:calc_product",
       "target": "practice_level:12:calc_product:1",
@@ -2318,14 +2205,6 @@
         "prerequisite_not_yet_supported": true
       },
       "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
-    },
-    {
-      "id": "5e65e1d9ae001c64bb3dfa3c",
-      "source": "skill:calc_mixed",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "has_level",
-      "source_file": "formula_practice_routes.json",
-      "task_number": 12
     },
     {
       "id": "5ea18494bbf4039a436b55ea",
@@ -2583,29 +2462,6 @@
       "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
     },
     {
-      "id": "7c9bee603f6a43cc7e08f782",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_unknown_linear",
-      "relation": "diagnostic_prerequisite",
-      "source_file": "formula_practice_routes.json",
-      "diagnostic_use": true,
-      "mastery_claim": false,
-      "entry_level": 1,
-      "return_to": "saved_parent_skill_and_level",
-      "condition": {
-        "any_of": [
-          {
-            "grounded_focus_on_prerequisite": true
-          },
-          {
-            "independent_failures": 2
-          }
-        ],
-        "prerequisite_not_yet_supported": true
-      },
-      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
-    },
-    {
       "id": "7d1719fbc3d85574f65b6741",
       "source": "subtopic:1.5.1",
       "target": "skill:1.5.1.s1",
@@ -2803,14 +2659,6 @@
       "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
     },
     {
-      "id": "8d5ed9e36bd366f2a34a80f4",
-      "source": "skill:calc_mixed",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "has_level",
-      "source_file": "formula_practice_routes.json",
-      "task_number": 12
-    },
-    {
       "id": "8d61d9e175eac5181d02fcaf",
       "source": "topic:1.5",
       "target": "topic:1.1",
@@ -2850,23 +2698,6 @@
       "target": "subtopic:1.2.4",
       "relation": "contains",
       "source_file": "kb"
-    },
-    {
-      "id": "8e5fd36ecb43b3d23a02113c",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_units",
-      "relation": "helpful_before",
-      "scope": "preparation_12",
-      "review_status": "authored_route",
-      "diagnostic_use": true,
-      "provenance": "formula_practice_routes.json",
-      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-      "contexts": [
-        "preparation_12"
-      ],
-      "sources": [
-        "formula_practice_routes.json"
-      ]
     },
     {
       "id": "9211f998856fe71d0df0b8b0",
@@ -3152,29 +2983,6 @@
       "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
     },
     {
-      "id": "ab83fcdc994d35eb25584b92",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_units",
-      "relation": "diagnostic_prerequisite",
-      "source_file": "formula_practice_routes.json",
-      "diagnostic_use": true,
-      "mastery_claim": false,
-      "entry_level": 1,
-      "return_to": "saved_parent_skill_and_level",
-      "condition": {
-        "any_of": [
-          {
-            "grounded_focus_on_prerequisite": true
-          },
-          {
-            "independent_failures": 2
-          }
-        ],
-        "prerequisite_not_yet_supported": true
-      },
-      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
-    },
-    {
       "id": "ab86707e68522a22f6d03e38",
       "source": "topic:1.5",
       "target": "subtopic:1.5.1",
@@ -3266,20 +3074,6 @@
       "target": "skill:calc_unknown_product",
       "relation": "contains",
       "source_file": "kb"
-    },
-    {
-      "id": "b47bfee62b21206f19fe9e72",
-      "source": "practice_level:12:calc_percent:3",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "advances_to",
-      "source_file": "formula_practice_routes.json",
-      "condition": {
-        "independent_successes": 2,
-        "assisted": false,
-        "distinct_tasks": true,
-        "remediation_stack_empty": true
-      },
-      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
     },
     {
       "id": "b4b082078f2cf87cefb02c3c",
@@ -3663,40 +3457,12 @@
       "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
     },
     {
-      "id": "cd9d97df258ce9023068e9c0",
-      "source": "practice_level:12:calc_mixed:2",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "harder",
-      "source_file": "formula_practice_routes.json",
-      "condition": {
-        "independent_successes": 2,
-        "assisted": false,
-        "distinct_tasks": true,
-        "remediation_stack_empty": true
-      },
-      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
-    },
-    {
       "id": "cef29bbd46130ebd788cc830",
       "source": "skill:calc_unknown_product",
       "target": "practice_level:12:calc_unknown_product:2",
       "relation": "has_level",
       "source_file": "formula_practice_routes.json",
       "task_number": 12
-    },
-    {
-      "id": "cf725d7b242a0ac96dba4a03",
-      "source": "practice_level:12:calc_mixed:1",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "harder",
-      "source_file": "formula_practice_routes.json",
-      "condition": {
-        "independent_successes": 2,
-        "assisted": false,
-        "distinct_tasks": true,
-        "remediation_stack_empty": true
-      },
-      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
     },
     {
       "id": "cfef3398cf6dbc1dd706ea19",
@@ -3826,46 +3592,6 @@
         "remediation_stack_empty": true
       },
       "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
-    },
-    {
-      "id": "d50ca7e3a7a2ab9bc1fb2491",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_unknown_square",
-      "relation": "diagnostic_prerequisite",
-      "source_file": "formula_practice_routes.json",
-      "diagnostic_use": true,
-      "mastery_claim": false,
-      "entry_level": 1,
-      "return_to": "saved_parent_skill_and_level",
-      "condition": {
-        "any_of": [
-          {
-            "grounded_focus_on_prerequisite": true
-          },
-          {
-            "independent_failures": 2
-          }
-        ],
-        "prerequisite_not_yet_supported": true
-      },
-      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
-    },
-    {
-      "id": "d6502543aeb0adca300a53c5",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_unknown_linear",
-      "relation": "helpful_before",
-      "scope": "preparation_12",
-      "review_status": "authored_route",
-      "diagnostic_use": true,
-      "provenance": "formula_practice_routes.json",
-      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-      "contexts": [
-        "preparation_12"
-      ],
-      "sources": [
-        "formula_practice_routes.json"
-      ]
     },
     {
       "id": "d6dae4d668d79cb61a2d98e1",
@@ -4116,14 +3842,6 @@
       "source_file": "kb"
     },
     {
-      "id": "e75f2027720745b970c6c755",
-      "source": "skill:calc_percent",
-      "target": "skill:calc_mixed",
-      "relation": "next_skill",
-      "source_file": "formula_practice_routes.json",
-      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
-    },
-    {
       "id": "e8fb0f4aa0b99e52e898367d",
       "source": "subtopic:1.2.2",
       "target": "skill:common_denominator",
@@ -4272,23 +3990,6 @@
       "source_file": "formula_practice_routes.json",
       "order": 8,
       "task_number": 12
-    },
-    {
-      "id": "ee801e63bce4fcb714847a71",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_percent",
-      "relation": "helpful_before",
-      "scope": "preparation_12",
-      "review_status": "authored_route",
-      "diagnostic_use": true,
-      "provenance": "formula_practice_routes.json",
-      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-      "contexts": [
-        "preparation_12"
-      ],
-      "sources": [
-        "formula_practice_routes.json"
-      ]
     },
     {
       "id": "eeaf9b9143e227395310aeba",

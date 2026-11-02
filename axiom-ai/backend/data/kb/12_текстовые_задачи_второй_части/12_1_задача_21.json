@@ -1,0 +1,1184 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "advanced",
+  "section_id": "12",
+  "section": "Текстовые задачи второй части",
+  "topic_id": "12.1",
+  "topic": "Задача 21",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "11.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 4,
+  "example_count": 20,
+  "assessment_task_count": 20,
+  "subtopics": [
+    {
+      "subtopic_id": "12.1.1",
+      "title": "Сложные задачи на движение",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "12.1.1.s1",
+          "title": "составлять рациональное уравнение"
+        },
+        {
+          "skill_id": "12.1.1.s2",
+          "title": "работать с изменением скорости"
+        },
+        {
+          "skill_id": "12.1.1.s3",
+          "title": "связывать несколько этапов движения"
+        },
+        {
+          "skill_id": "12.1.1.s4",
+          "title": "проверять смысл корней"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: составлять рациональное уравнение; работать с изменением скорости; связывать несколько этапов движения; проверять смысл корней.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: variable, time_diff, units, extraneous, equation.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Условие переводится в рациональное уравнение с целым положительным корнем; дискриминант — полный квадрат.",
+          "Обязательна проверка смысла корней (скорость, время, масса положительны) и итоговая подстановка."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "12.1.1.variable",
+          "description": "Переменная введена неудачно или не указано, что она обозначает."
+        },
+        {
+          "error_code": "12.1.1.time_diff",
+          "description": "Разность времён составлена с неверным знаком (кто быстрее)."
+        },
+        {
+          "error_code": "12.1.1.units",
+          "description": "Минуты не переведены в часы."
+        },
+        {
+          "error_code": "12.1.1.extraneous",
+          "description": "Отрицательный или нереальный корень не отброшен."
+        },
+        {
+          "error_code": "12.1.1.equation",
+          "description": "Ошибка при решении рационального уравнения."
+        }
+      ],
+      "prerequisites": [
+        "7.1.3",
+        "7.2.1",
+        "7.3.1",
+        "11.1.4"
+      ],
+      "examples": [
+        {
+          "id": "E-12.1.1-01",
+          "difficulty": 1,
+          "skill_id": "12.1.1.s1",
+          "skill": "составлять рациональное уравнение",
+          "statement": "Велосипедист проехал $30$ км со скоростью $x$ км/ч. Составьте выражение для времени в пути и найдите его при $x = 12$.",
+          "answer": "$\\dfrac{30}{x}$; $2{,}5$ ч",
+          "solution": "$t = \\dfrac{s}{v}$.",
+          "common_mistake": "Умножить путь на скорость.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-12.1.1-02",
+          "difficulty": 1,
+          "skill_id": "12.1.1.s2",
+          "skill": "работать с изменением скорости",
+          "statement": "Автомобиль проехал $120$ км. Если бы его скорость была на $10$ км/ч больше, он затратил бы на $1$ ч меньше. Составьте уравнение (не решайте).",
+          "answer": "$\\dfrac{120}{x} - \\dfrac{120}{x + 10} = 1$",
+          "solution": "Время при скорости $x$ больше времени при $x + 10$ на $1$ ч.",
+          "common_mistake": "Записать разность в обратном порядке.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-12.1.1-03",
+          "difficulty": 2,
+          "skill_id": "12.1.1.s4",
+          "skill": "проверять смысл корней",
+          "statement": "Решите уравнение $\\dfrac{120}{x} - \\dfrac{120}{x + 10} = 1$ и объясните, какой корень имеет смысл.",
+          "answer": "$30$",
+          "solution": "$1200 = x^2 + 10x$, $x^2 + 10x - 1200 = 0$, $D = 4900$, $x = 30$ или $x = -40$; скорость положительна.",
+          "common_mistake": "Оставить $-40$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-12.1.1-04",
+          "difficulty": 2,
+          "skill_id": "12.1.1.s3",
+          "skill": "связывать несколько этапов движения",
+          "statement": "Из А в В ($60$ км) выехал велосипедист. Через $1$ ч из А выехал мотоциклист, скорость которого на $30$ км/ч больше, и прибыл в В одновременно с велосипедистом. Найдите скорость велосипедиста.",
+          "answer": "$30$ км/ч",
+          "solution": "$\\dfrac{60}{x} - \\dfrac{60}{x + 30} = 1$; $1800 = x^2 + 30x$; $x = 30$ ($x = -60$ не подходит).",
+          "common_mistake": "Составить сумму времён вместо разности.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-12.1.1-05",
+          "difficulty": 3,
+          "skill_id": "12.1.1.s1",
+          "skill": "составлять рациональное уравнение",
+          "statement": "Лодка прошла $20$ км по течению и $20$ км против течения, затратив на весь путь $4$ ч $10$ мин. Скорость течения $2$ км/ч. Найдите собственную скорость лодки.",
+          "answer": "$10$ км/ч",
+          "solution": "Пусть $x$ — собственная скорость: $\\dfrac{20}{x + 2} + \\dfrac{20}{x - 2} = \\dfrac{25}{6}$. $240x = 25(x^2 - 4)$, $25x^2 - 240x - 100 = 0$, $5x^2 - 48x - 20 = 0$, $D = 2304 + 400 = 2704 = 52^2$, $x = \\dfrac{48 + 52}{10} = 10$; второй корень отрицателен. Проверка: $\\dfrac{20}{12} + \\dfrac{20}{8} = \\dfrac53 + \\dfrac52 = \\dfrac{25}{6}$.",
+          "common_mistake": "Не перевести $4$ ч $10$ мин в $\\dfrac{25}{6}$ ч.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-12.1.1-01",
+          "difficulty": 1,
+          "skill_id": "12.1.1.s1",
+          "skill": "составлять рациональное уравнение",
+          "statement": "Пешеход прошёл $s$ км со скоростью $v$ км/ч, а обратно — со скоростью на $1$ км/ч меньше. Запишите выражение для времени обратного пути.",
+          "answer": "$\\dfrac{s}{v - 1}$",
+          "solution": "$t = \\dfrac{s}{v_2}$, $v_2 = v - 1$.",
+          "diagnostic": {
+            "isolates": "12.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{s}{v} - 1$",
+                "error_code": "12.1.1.variable",
+                "hint": "На $1$ км/ч меньше скорость, а не время."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-12.1.1-02",
+          "difficulty": 1,
+          "skill_id": "12.1.1.s2",
+          "skill": "работать с изменением скорости",
+          "statement": "Поезд проехал $300$ км. Увеличив скорость на $10$ км/ч, он проехал бы этот путь на $1$ ч быстрее. Составьте уравнение.",
+          "answer": "$\\dfrac{300}{x} - \\dfrac{300}{x + 10} = 1$",
+          "solution": "Время при меньшей скорости больше.",
+          "diagnostic": {
+            "isolates": "12.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{300}{x + 10} - \\dfrac{300}{x} = 1$",
+                "error_code": "12.1.1.time_diff",
+                "hint": "При большей скорости время меньше — разность отрицательна."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-12.1.1-03",
+          "difficulty": 2,
+          "skill_id": "12.1.1.s4",
+          "skill": "проверять смысл корней",
+          "statement": "Решите задачу: катер прошёл $48$ км по реке и вернулся, затратив на весь путь $5$ ч. Скорость течения $4$ км/ч. Найдите собственную скорость катера.",
+          "answer": "$20$ км/ч",
+          "solution": "$\\dfrac{48}{x + 4} + \\dfrac{48}{x - 4} = 5 \\Rightarrow 96x = 5(x^2 - 16) \\Rightarrow 5x^2 - 96x - 80 = 0$, $D = 9216 + 1600 = 10816 = 104^2$, $x = 20$ (второй корень $-0{,}8$).",
+          "diagnostic": {
+            "isolates": "12.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$20$ и $-0{,}8$",
+                "error_code": "12.1.1.extraneous",
+                "hint": "Скорость не может быть отрицательной."
+              },
+              {
+                "answer": "$16$",
+                "error_code": "12.1.1.equation",
+                "hint": "Проверьте: $\\dfrac{48}{20} + \\dfrac{48}{12} = 6{,}4 \\ne 5$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-12.1.1-04",
+          "difficulty": 2,
+          "skill_id": "12.1.1.s3",
+          "skill": "связывать несколько этапов движения",
+          "statement": "Из двух городов, расстояние между которыми $180$ км, одновременно навстречу выехали два автомобиля и встретились через $1{,}5$ ч. Скорость первого на $20$ км/ч больше второго. Найдите скорость первого.",
+          "answer": "$70$ км/ч",
+          "solution": "$(x + x + 20) \\cdot 1{,}5 = 180$, $2x + 20 = 120$, $x = 50$; первый $70$.",
+          "diagnostic": {
+            "isolates": "12.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$50$ км/ч",
+                "error_code": "12.1.1.variable",
+                "hint": "$50$ — скорость второго; первый на $20$ больше."
+              },
+              {
+                "answer": "$120$ км/ч",
+                "error_code": "12.1.1.equation",
+                "hint": "$120$ — сумма скоростей."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-12.1.1-05",
+          "difficulty": 3,
+          "skill_id": "12.1.1.s4",
+          "skill": "проверять смысл корней",
+          "statement": "Велосипедист выехал из А в В ($24$ км). На обратном пути он увеличил скорость на $4$ км/ч и затратил на $30$ мин меньше. Найдите скорость на пути из А в В.",
+          "answer": "$12$ км/ч",
+          "solution": "$\\dfrac{24}{x} - \\dfrac{24}{x + 4} = \\dfrac12 \\Rightarrow 192 = x^2 + 4x \\Rightarrow x = 12$ ($x = -16$ отбрасываем).",
+          "diagnostic": {
+            "isolates": "12.1.1.s4",
+            "distractors": [
+              {
+                "answer": "$-16$",
+                "error_code": "12.1.1.extraneous",
+                "hint": "Отрицательный корень не имеет смысла."
+              },
+              {
+                "answer": "$\\dfrac{24}{x} - \\dfrac{24}{x+4} = 30$",
+                "error_code": "12.1.1.units",
+                "hint": "$30$ мин $= 0{,}5$ ч."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "12.1.2",
+      "title": "Сложные задачи на работу",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "12.1.2.s1",
+          "title": "моделировать производительность"
+        },
+        {
+          "skill_id": "12.1.2.s2",
+          "title": "составлять уравнение"
+        },
+        {
+          "skill_id": "12.1.2.s3",
+          "title": "работать с изменением времени или производительности"
+        },
+        {
+          "skill_id": "12.1.2.s4",
+          "title": "отбирать физически допустимый ответ"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: моделировать производительность; составлять уравнение; работать с изменением времени или производительности; отбирать физически допустимый ответ.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: model, equation, diff_sign, extraneous, which.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Условие переводится в рациональное уравнение с целым положительным корнем; дискриминант — полный квадрат.",
+          "Обязательна проверка смысла корней (скорость, время, масса положительны) и итоговая подстановка."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "12.1.2.model",
+          "description": "Работа не принята за $1$ или производительность выражена неверно."
+        },
+        {
+          "error_code": "12.1.2.equation",
+          "description": "Ошибка при составлении уравнения (сумма производительностей)."
+        },
+        {
+          "error_code": "12.1.2.diff_sign",
+          "description": "Разность времён с неверным знаком (кто быстрее)."
+        },
+        {
+          "error_code": "12.1.2.extraneous",
+          "description": "Отрицательный корень не отброшен."
+        },
+        {
+          "error_code": "12.1.2.which",
+          "description": "Найдено время не того рабочего."
+        }
+      ],
+      "prerequisites": [
+        "12.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-12.1.2-01",
+          "difficulty": 1,
+          "skill_id": "12.1.2.s1",
+          "skill": "моделировать производительность",
+          "statement": "Рабочий выполняет заказ за $x$ часов. Какую часть заказа он выполняет за $1$ час? за $3$ часа?",
+          "answer": "$\\dfrac{1}{x}$; $\\dfrac{3}{x}$",
+          "solution": "Производительность $\\dfrac1x$.",
+          "common_mistake": "Ответить $x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-12.1.2-02",
+          "difficulty": 1,
+          "skill_id": "12.1.2.s2",
+          "skill": "составлять уравнение",
+          "statement": "Первый рабочий выполняет заказ за $x$ ч, второй — за $x + 5$ ч, вместе — за $6$ ч. Составьте уравнение.",
+          "answer": "$\\dfrac{1}{x} + \\dfrac{1}{x + 5} = \\dfrac{1}{6}$",
+          "solution": "Сумма производительностей равна совместной.",
+          "common_mistake": "Складывать времена.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-12.1.2-03",
+          "difficulty": 2,
+          "skill_id": "12.1.2.s4",
+          "skill": "отбирать физически допустимый ответ",
+          "statement": "Решите уравнение $\\dfrac{1}{x} + \\dfrac{1}{x + 5} = \\dfrac{1}{6}$ и укажите ответ задачи.",
+          "answer": "$10$ ч",
+          "solution": "$6(2x + 5) = x^2 + 5x$, $x^2 - 7x - 30 = 0$, $x = 10$ или $x = -3$.",
+          "common_mistake": "Оставить $-3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-12.1.2-04",
+          "difficulty": 2,
+          "skill_id": "12.1.2.s3",
+          "skill": "работать с изменением времени или производительности",
+          "statement": "Двое рабочих вместе выполняют работу за $12$ дней. Первый один — на $10$ дней быстрее второго. За сколько дней выполнит работу второй?",
+          "answer": "$30$ дней",
+          "solution": "$\\dfrac{1}{x - 10} + \\dfrac1x = \\dfrac{1}{12} \\Rightarrow 12(2x - 10) = x^2 - 10x \\Rightarrow x^2 - 34x + 120 = 0 \\Rightarrow x = 30$ ($x = 4$ даёт $x - 10 < 0$).",
+          "common_mistake": "Взять $x = 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-12.1.2-05",
+          "difficulty": 3,
+          "skill_id": "12.1.2.s3",
+          "skill": "работать с изменением времени или производительности",
+          "statement": "Бассейн наполняется первой трубой на $3$ ч дольше, чем второй. Первая труба работала $4$ ч одна, затем к ней подключили вторую, и ещё через $2$ ч бассейн был полон. За сколько часов наполнит бассейн одна вторая труба?",
+          "answer": "$6$ ч",
+          "solution": "Пусть вторая труба наполняет бассейн за $x$ ч, первая — за $x + 3$ ч. Первая работала всего $6$ ч, вторая $2$ ч: $\\dfrac{6}{x + 3} + \\dfrac{2}{x} = 1$. $6x + 2(x + 3) = x(x + 3)$, $x^2 - 5x - 6 = 0$, $x = 6$ ($x = -1$ отбрасываем). Проверка: $\\dfrac69 + \\dfrac26 = 1$.",
+          "common_mistake": "Считать, что первая труба работала только $4$ ч.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-12.1.2-01",
+          "difficulty": 1,
+          "skill_id": "12.1.2.s1",
+          "skill": "моделировать производительность",
+          "statement": "Насос откачивает бассейн за $x$ часов. Какую часть бассейна он откачает за $2{,}5$ часа?",
+          "answer": "$\\dfrac{2{,}5}{x}$",
+          "solution": "Производительность $\\dfrac1x$, умножаем на время.",
+          "diagnostic": {
+            "isolates": "12.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$2{,}5x$",
+                "error_code": "12.1.2.model",
+                "hint": "Часть работы — это $\\dfrac{\\text{время}}{\\text{полное время}}$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-12.1.2-02",
+          "difficulty": 1,
+          "skill_id": "12.1.2.s2",
+          "skill": "составлять уравнение",
+          "statement": "Первая бригада выполняет заказ за $x$ дней, вторая — за $x - 4$ дня, а вместе они выполняют его за $4{,}8$ дня. Составьте уравнение.",
+          "answer": "$\\dfrac{1}{x} + \\dfrac{1}{x - 4} = \\dfrac{5}{24}$",
+          "solution": "$\\dfrac{1}{4{,}8} = \\dfrac{5}{24}$; сумма производительностей равна совместной.",
+          "diagnostic": {
+            "isolates": "12.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$x + (x - 4) = 4{,}8$",
+                "error_code": "12.1.2.equation",
+                "hint": "Складываются производительности $\\dfrac1x$ и $\\dfrac{1}{x-4}$, а не времена."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-12.1.2-03",
+          "difficulty": 2,
+          "skill_id": "12.1.2.s4",
+          "skill": "отбирать физически допустимый ответ",
+          "statement": "Решите уравнение $\\dfrac{1}{x} + \\dfrac{1}{x - 4} = \\dfrac{5}{24}$ и укажите время первой бригады.",
+          "answer": "$12$ дней",
+          "solution": "$24(2x - 4) = 5x(x - 4)$, $5x^2 - 68x + 96 = 0$, $D = 4624 - 1920 = 2704 = 52^2$, $x = 12$ или $x = 1{,}6$; при $x = 1{,}6$ время второй отрицательно.",
+          "diagnostic": {
+            "isolates": "12.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$12$ и $1{,}6$",
+                "error_code": "12.1.2.extraneous",
+                "hint": "При $x = 1{,}6$ получаем $x - 4 < 0$."
+              },
+              {
+                "answer": "$8$",
+                "error_code": "12.1.2.which",
+                "hint": "$8$ дней — время второй бригады."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-12.1.2-04",
+          "difficulty": 2,
+          "skill_id": "12.1.2.s3",
+          "skill": "работать с изменением времени или производительности",
+          "statement": "Двое рабочих вместе выполняют работу за $6$ ч. Первый один — на $5$ ч быстрее второго. За сколько часов выполнит работу первый?",
+          "answer": "$10$ ч",
+          "solution": "$\\dfrac1x + \\dfrac{1}{x + 5} = \\dfrac16 \\Rightarrow x^2 - 7x - 30 = 0 \\Rightarrow x = 10$.",
+          "diagnostic": {
+            "isolates": "12.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$15$ ч",
+                "error_code": "12.1.2.which",
+                "hint": "$15$ — время второго."
+              },
+              {
+                "answer": "$-3$",
+                "error_code": "12.1.2.extraneous",
+                "hint": "Отрицательный корень отбрасывается."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-12.1.2-05",
+          "difficulty": 3,
+          "skill_id": "12.1.2.s3",
+          "skill": "работать с изменением времени или производительности",
+          "statement": "Первая труба наполняет бак на $6$ ч дольше, чем вторая. Первая труба работала $3$ ч одна, затем к ней подключили вторую, и ещё через $2$ ч бак был полон. За сколько часов наполнит бак одна вторая труба?",
+          "answer": "$4$ ч",
+          "solution": "Вторая — $x$ ч, первая — $x + 6$ ч; первая работала $5$ ч, вторая $2$ ч: $\\dfrac{5}{x + 6} + \\dfrac{2}{x} = 1 \\Rightarrow 5x + 2x + 12 = x^2 + 6x \\Rightarrow x^2 - x - 12 = 0 \\Rightarrow x = 4$ ($x = -3$ отбрасываем). Проверка: $\\dfrac{5}{10} + \\dfrac{2}{4} = 1$.",
+          "diagnostic": {
+            "isolates": "12.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$-3$",
+                "error_code": "12.1.2.extraneous",
+                "hint": "Отрицательный корень не подходит."
+              },
+              {
+                "answer": "$10$ ч",
+                "error_code": "12.1.2.which",
+                "hint": "$10$ ч — время первой трубы."
+              },
+              {
+                "answer": "$3$ ч",
+                "error_code": "12.1.2.model",
+                "hint": "Первая труба работала не $3$, а $3 + 2 = 5$ ч."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "12.1.3",
+      "title": "Сложные задачи на смеси и проценты",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "12.1.3.s1",
+          "title": "составлять баланс вещества"
+        },
+        {
+          "skill_id": "12.1.3.s2",
+          "title": "работать с последовательными изменениями"
+        },
+        {
+          "skill_id": "12.1.3.s3",
+          "title": "строить алгебраическую модель"
+        },
+        {
+          "skill_id": "12.1.3.s4",
+          "title": "проверять ограничения"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: составлять баланс вещества; работать с последовательными изменениями; строить алгебраическую модель; проверять ограничения.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: balance, base, sequential, variable, check.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Условие переводится в рациональное уравнение с целым положительным корнем; дискриминант — полный квадрат.",
+          "Обязательна проверка смысла корней (скорость, время, масса положительны) и итоговая подстановка."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "12.1.3.balance",
+          "description": "Масса вещества после смешивания найдена неверно."
+        },
+        {
+          "error_code": "12.1.3.base",
+          "description": "Процент взят от неверной массы."
+        },
+        {
+          "error_code": "12.1.3.sequential",
+          "description": "Последовательные изменения сложены как проценты."
+        },
+        {
+          "error_code": "12.1.3.variable",
+          "description": "Неудачный выбор переменной (концентрация вместо массы или наоборот)."
+        },
+        {
+          "error_code": "12.1.3.check",
+          "description": "Ответ не проверен на допустимость (концентрация $0$–$100\\%$)."
+        }
+      ],
+      "prerequisites": [
+        "12.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-12.1.3-01",
+          "difficulty": 1,
+          "skill_id": "12.1.3.s1",
+          "skill": "составлять баланс вещества",
+          "statement": "Смешали $x$ г $20\\%$-го раствора и $200$ г $50\\%$-го. Составьте выражение для массы вещества в смеси.",
+          "answer": "$0{,}2x + 100$",
+          "solution": "$20\\%$ от $x$ плюс $50\\%$ от $200$.",
+          "common_mistake": "Взять $0{,}2 + 0{,}5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-12.1.3-02",
+          "difficulty": 1,
+          "skill_id": "12.1.3.s3",
+          "skill": "строить алгебраическую модель",
+          "statement": "Сколько граммов $20\\%$-го раствора надо смешать с $200$ г $50\\%$-го, чтобы получить $30\\%$-й?",
+          "answer": "$400$ г",
+          "solution": "$0{,}2x + 100 = 0{,}3(x + 200)$, $0{,}1x = 40$, $x = 400$.",
+          "common_mistake": "Приравнять массы растворов.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-12.1.3-03",
+          "difficulty": 2,
+          "skill_id": "12.1.3.s2",
+          "skill": "работать с последовательными изменениями",
+          "statement": "Цену товара повысили на $x\\%$, а затем снизили на $x\\%$, после чего она стала на $9\\%$ меньше исходной. Найдите $x$.",
+          "answer": "$30$",
+          "solution": "$(1 + 0{,}01x)(1 - 0{,}01x) = 0{,}91$, $1 - (0{,}01x)^2 = 0{,}91$, $0{,}01x = 0{,}3$, $x = 30$.",
+          "common_mistake": "Считать, что цена вернулась к исходной.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-12.1.3-04",
+          "difficulty": 2,
+          "skill_id": "12.1.3.s4",
+          "skill": "проверять ограничения",
+          "statement": "Имеется два сплава: в первом $30\\%$ меди, во втором $50\\%$. Сколько кг каждого нужно взять, чтобы получить $10$ кг сплава с $42\\%$ меди?",
+          "answer": "$4$ кг и $6$ кг",
+          "solution": "$0{,}3x + 0{,}5(10 - x) = 4{,}2$, $-0{,}2x = -0{,}8$, $x = 4$.",
+          "common_mistake": "Взять $42\\%$ от каждого.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-12.1.3-05",
+          "difficulty": 3,
+          "skill_id": "12.1.3.s2",
+          "skill": "работать с последовательными изменениями",
+          "statement": "В первом сосуде $10$ кг $20\\%$-го раствора кислоты, во втором — некоторое количество $50\\%$-го раствора. Если слить оба раствора, получится $30\\%$-й раствор. Найдите массу раствора во втором сосуде.",
+          "answer": "$5$ кг",
+          "solution": "Пусть во втором сосуде $y$ кг. Кислоты: $2 + 0{,}5y$ кг в $10 + y$ кг смеси: $\\dfrac{2 + 0{,}5y}{10 + y} = 0{,}3 \\Rightarrow 2 + 0{,}5y = 3 + 0{,}3y \\Rightarrow y = 5$. Проверка: $\\dfrac{4{,}5}{15} = 0{,}3$.",
+          "common_mistake": "Использовать среднее арифметическое концентраций для общего слива.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-12.1.3-01",
+          "difficulty": 1,
+          "skill_id": "12.1.3.s1",
+          "skill": "составлять баланс вещества",
+          "statement": "К $x$ г $12\\%$-го раствора соли добавили $100$ г воды. Запишите концентрацию нового раствора.",
+          "answer": "$\\dfrac{0{,}12x}{x + 100}$",
+          "solution": "Соль не изменилась, масса раствора выросла на $100$.",
+          "diagnostic": {
+            "isolates": "12.1.3.s1",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{0{,}12x}{x}$",
+                "error_code": "12.1.3.balance",
+                "hint": "Масса раствора стала $x + 100$."
+              },
+              {
+                "answer": "$\\dfrac{0{,}12(x + 100)}{x + 100}$",
+                "error_code": "12.1.3.base",
+                "hint": "Вода соли не добавляет."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-12.1.3-02",
+          "difficulty": 1,
+          "skill_id": "12.1.3.s3",
+          "skill": "строить алгебраическую модель",
+          "statement": "Сколько граммов воды надо добавить к $300$ г $15\\%$-го раствора, чтобы получить $9\\%$-й?",
+          "answer": "$200$ г",
+          "solution": "$45 = 0{,}09(300 + x)$, $300 + x = 500$.",
+          "diagnostic": {
+            "isolates": "12.1.3.s3",
+            "distractors": [
+              {
+                "answer": "$6$ г",
+                "error_code": "12.1.3.variable",
+                "hint": "Ищется масса воды, а не разность процентов."
+              },
+              {
+                "answer": "$500$ г",
+                "error_code": "12.1.3.balance",
+                "hint": "$500$ — итоговая масса раствора; добавить $200$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-12.1.3-03",
+          "difficulty": 2,
+          "skill_id": "12.1.3.s2",
+          "skill": "работать с последовательными изменениями",
+          "statement": "Цену дважды снижали на одно и то же число процентов, и она уменьшилась на $36\\%$. На сколько процентов снижали цену каждый раз?",
+          "answer": "на $20\\%$",
+          "solution": "$(1 - 0{,}01x)^2 = 0{,}64$, $1 - 0{,}01x = 0{,}8$, $x = 20$.",
+          "diagnostic": {
+            "isolates": "12.1.3.s2",
+            "distractors": [
+              {
+                "answer": "на $18\\%$",
+                "error_code": "12.1.3.sequential",
+                "hint": "Проценты не делятся пополам: $0{,}82^2 \\ne 0{,}64$."
+              },
+              {
+                "answer": "на $80\\%$",
+                "error_code": "12.1.3.check",
+                "hint": "$0{,}8$ — коэффициент остатка, снижение $20\\%$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-12.1.3-04",
+          "difficulty": 2,
+          "skill_id": "12.1.3.s4",
+          "skill": "проверять ограничения",
+          "statement": "Первый сплав содержит $10\\%$ никеля, второй — $30\\%$. Из них получили $200$ кг сплава с $25\\%$ никеля. На сколько кг масса второго сплава больше массы первого?",
+          "answer": "на $100$ кг",
+          "solution": "$0{,}1x + 0{,}3(200 - x) = 50 \\Rightarrow x = 50$; второй $150$.",
+          "diagnostic": {
+            "isolates": "12.1.3.s4",
+            "distractors": [
+              {
+                "answer": "на $50$ кг",
+                "error_code": "12.1.3.variable",
+                "hint": "Первый $50$ кг, второй $150$ кг — разница $100$."
+              },
+              {
+                "answer": "на $150$ кг",
+                "error_code": "12.1.3.check",
+                "hint": "$150$ — масса второго сплава, а не разность."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-12.1.3-05",
+          "difficulty": 3,
+          "skill_id": "12.1.3.s2",
+          "skill": "работать с последовательными изменениями",
+          "statement": "Смешав $40\\%$-й и $15\\%$-й растворы кислоты и добавив $3$ кг чистой воды, получили $20\\%$-й раствор. Если бы вместо воды добавили $3$ кг $80\\%$-го раствора, получили бы $50\\%$-й. Сколько килограммов $40\\%$-го раствора было использовано?",
+          "answer": "$3{,}4$ кг",
+          "solution": "Пусть $x$ и $y$ — массы $40\\%$-го и $15\\%$-го растворов. Кислота: $0{,}4x + 0{,}15y$. Первый случай: $0{,}4x + 0{,}15y = 0{,}2(x + y + 3)$; второй: $0{,}4x + 0{,}15y + 2{,}4 = 0{,}5(x + y + 3)$. Вычитая, получаем $2{,}4 = 0{,}3(x + y + 3)$, откуда $x + y = 5$. Тогда $0{,}4x + 0{,}15y = 1{,}6$; подставляя $y = 5 - x$: $0{,}25x + 0{,}75 = 1{,}6$, $x = 3{,}4$. Проверка: $y = 1{,}6$, кислота $1{,}36 + 0{,}24 = 1{,}6$, что равно $20\\%$ от $8$ кг.",
+          "diagnostic": {
+            "isolates": "12.1.3.s2",
+            "distractors": [
+              {
+                "answer": "$5$ кг",
+                "error_code": "12.1.3.variable",
+                "hint": "$5$ — суммарная масса двух растворов; нужна масса $40\\%$-го."
+              },
+              {
+                "answer": "$1{,}6$ кг",
+                "error_code": "12.1.3.variable",
+                "hint": "$1{,}6$ кг — масса $15\\%$-го раствора."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "12.1.4",
+      "title": "Числовые и прикладные задачи",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "12.1.4.s1",
+          "title": "вводить переменную"
+        },
+        {
+          "skill_id": "12.1.4.s2",
+          "title": "переводить условие в уравнение"
+        },
+        {
+          "skill_id": "12.1.4.s3",
+          "title": "работать с целочисленными ограничениями"
+        },
+        {
+          "skill_id": "12.1.4.s4",
+          "title": "обосновывать ответ"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: вводить переменную; переводить условие в уравнение; работать с целочисленными ограничениями; обосновывать ответ.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: variable, translate, integer, justify, both.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Условие переводится в рациональное уравнение с целым положительным корнем; дискриминант — полный квадрат.",
+          "Обязательна проверка смысла корней (скорость, время, масса положительны) и итоговая подстановка."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "12.1.4.variable",
+          "description": "Не обозначено, что означает переменная."
+        },
+        {
+          "error_code": "12.1.4.translate",
+          "description": "Условие переведено в уравнение с ошибкой («на» и «в» раз)."
+        },
+        {
+          "error_code": "12.1.4.integer",
+          "description": "Не отброшен нецелый/отрицательный корень там, где нужно натуральное число."
+        },
+        {
+          "error_code": "12.1.4.justify",
+          "description": "Ответ не обоснован (не показано, почему других решений нет)."
+        },
+        {
+          "error_code": "12.1.4.both",
+          "description": "Найдена одна величина вместо двух."
+        }
+      ],
+      "prerequisites": [
+        "12.1.3"
+      ],
+      "examples": [
+        {
+          "id": "E-12.1.4-01",
+          "difficulty": 1,
+          "skill_id": "12.1.4.s1",
+          "skill": "вводить переменную",
+          "statement": "Одно число на $7$ больше другого, их сумма $45$. Обозначьте меньшее число через $x$ и составьте уравнение.",
+          "answer": "$x + (x + 7) = 45$",
+          "solution": "Большее равно $x + 7$.",
+          "common_mistake": "Записать $x + 7x = 45$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-12.1.4-02",
+          "difficulty": 1,
+          "skill_id": "12.1.4.s2",
+          "skill": "переводить условие в уравнение",
+          "statement": "Произведение двух последовательных натуральных чисел равно $56$. Найдите эти числа.",
+          "answer": "$7$ и $8$",
+          "solution": "$x(x + 1) = 56$, $x^2 + x - 56 = 0$, $x = 7$ ($x = -8$ не натуральное).",
+          "common_mistake": "Оставить $-8$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-12.1.4-03",
+          "difficulty": 2,
+          "skill_id": "12.1.4.s3",
+          "skill": "работать с целочисленными ограничениями",
+          "statement": "Сумма квадратов двух последовательных чётных натуральных чисел равна $100$. Найдите их.",
+          "answer": "$6$ и $8$",
+          "solution": "$x^2 + (x + 2)^2 = 100$, $2x^2 + 4x - 96 = 0$, $x^2 + 2x - 48 = 0$, $x = 6$ ($x = -8$ отбрасываем).",
+          "common_mistake": "Взять последовательные натуральные $x$, $x + 1$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-12.1.4-04",
+          "difficulty": 2,
+          "skill_id": "12.1.4.s4",
+          "skill": "обосновывать ответ",
+          "statement": "Двузначное число в $4$ раза больше суммы своих цифр, а цифра десятков на $1$ меньше цифры единиц. Найдите число.",
+          "answer": "$12$",
+          "solution": "Цифры $a$ и $a + 1$: $10a + a + 1 = 4(2a + 1)$, $11a + 1 = 8a + 4$, $a = 1$; число $12$; проверка: $12 = 4 \\cdot 3$.",
+          "common_mistake": "Записать число как $a \\cdot b$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-12.1.4-05",
+          "difficulty": 3,
+          "skill_id": "12.1.4.s4",
+          "skill": "обосновывать ответ",
+          "statement": "Периметр прямоугольника $28$ см, а его площадь $48$ см². Найдите стороны прямоугольника и обоснуйте, что других вариантов нет.",
+          "answer": "$6$ см и $8$ см",
+          "solution": "$a + b = 14$, $ab = 48$; $a$ и $b$ — корни $t^2 - 14t + 48 = 0$: $t = 6$, $t = 8$. Единственность следует из того, что квадратное уравнение имеет ровно два корня.",
+          "common_mistake": "Подобрать без обоснования.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-12.1.4-01",
+          "difficulty": 1,
+          "skill_id": "12.1.4.s1",
+          "skill": "вводить переменную",
+          "statement": "Одно число в $3$ раза больше другого, а их разность равна $18$. Обозначьте меньшее число через $x$ и составьте уравнение.",
+          "answer": "$3x - x = 18$",
+          "solution": "Большее — $3x$.",
+          "diagnostic": {
+            "isolates": "12.1.4.s1",
+            "distractors": [
+              {
+                "answer": "$x + 3 - x = 18$",
+                "error_code": "12.1.4.translate",
+                "hint": "«В $3$ раза больше» — умножение, а не сложение."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-12.1.4-02",
+          "difficulty": 1,
+          "skill_id": "12.1.4.s2",
+          "skill": "переводить условие в уравнение",
+          "statement": "Произведение двух последовательных натуральных чисел на $19$ больше их суммы. Найдите эти числа.",
+          "answer": "$5$ и $6$",
+          "solution": "$x(x + 1) = 2x + 1 + 19$, $x^2 - x - 20 = 0$, $x = 5$ ($x = -4$ отбрасываем).",
+          "diagnostic": {
+            "isolates": "12.1.4.s2",
+            "distractors": [
+              {
+                "answer": "$-4$ и $-3$",
+                "error_code": "12.1.4.integer",
+                "hint": "Числа натуральные."
+              },
+              {
+                "answer": "$4$ и $5$",
+                "error_code": "12.1.4.translate",
+                "hint": "Проверка: $20 - 9 = 11 \\ne 19$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-12.1.4-03",
+          "difficulty": 2,
+          "skill_id": "12.1.4.s3",
+          "skill": "работать с целочисленными ограничениями",
+          "statement": "Сумма квадратов двух последовательных нечётных натуральных чисел равна $130$. Найдите их.",
+          "answer": "$7$ и $9$",
+          "solution": "$x^2 + (x + 2)^2 = 130$, $x^2 + 2x - 63 = 0$, $x = 7$.",
+          "diagnostic": {
+            "isolates": "12.1.4.s3",
+            "distractors": [
+              {
+                "answer": "$-9$ и $-7$",
+                "error_code": "12.1.4.integer",
+                "hint": "Нужны натуральные числа."
+              },
+              {
+                "answer": "$8$ и $9$",
+                "error_code": "12.1.4.translate",
+                "hint": "Последовательные нечётные отличаются на $2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-12.1.4-04",
+          "difficulty": 2,
+          "skill_id": "12.1.4.s4",
+          "skill": "обосновывать ответ",
+          "statement": "Сумма цифр двузначного числа равна $11$. Если цифры переставить, число уменьшится на $27$. Найдите число.",
+          "answer": "$74$",
+          "solution": "$a + b = 11$, $(10a + b) - (10b + a) = 27 \\Rightarrow a - b = 3$; $a = 7$, $b = 4$.",
+          "diagnostic": {
+            "isolates": "12.1.4.s4",
+            "distractors": [
+              {
+                "answer": "$47$",
+                "error_code": "12.1.4.translate",
+                "hint": "При перестановке число должно уменьшаться: исходное $74$."
+              },
+              {
+                "answer": "$83$",
+                "error_code": "12.1.4.both",
+                "hint": "$8 - 3 = 5 \\ne 3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-12.1.4-05",
+          "difficulty": 3,
+          "skill_id": "12.1.4.s4",
+          "skill": "обосновывать ответ",
+          "statement": "Периметр прямоугольного треугольника равен $24$ см, гипотенуза $10$ см. Найдите катеты и обоснуйте, что других вариантов нет.",
+          "answer": "$6$ см и $8$ см",
+          "solution": "$a + b = 14$, $a^2 + b^2 = 100$; $(a + b)^2 - 2ab = 100 \\Rightarrow ab = 48$; $a, b$ — корни $t^2 - 14t + 48 = 0$, то есть $6$ и $8$; других корней у квадратного уравнения нет.",
+          "diagnostic": {
+            "isolates": "12.1.4.s4",
+            "distractors": [
+              {
+                "answer": "$6$ и $8$ подобраны",
+                "error_code": "12.1.4.justify",
+                "hint": "Нужно показать, что система имеет единственное решение (квадратное уравнение с двумя корнями)."
+              },
+              {
+                "answer": "$7$ и $7$",
+                "error_code": "12.1.4.translate",
+                "hint": "$49 + 49 = 98 \\ne 100$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1127 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "basic",
+  "section_id": "10",
+  "section": "Геометрия",
+  "topic_id": "10.3",
+  "topic": "Четырёхугольники",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "10.2"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 3,
+  "example_count": 15,
+  "assessment_task_count": 15,
+  "subtopics": [
+    {
+      "subtopic_id": "10.3.1",
+      "title": "Параллелограмм",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.3.1.s1",
+          "title": "использовать свойства сторон и углов"
+        },
+        {
+          "skill_id": "10.3.1.s2",
+          "title": "использовать свойства диагоналей"
+        },
+        {
+          "skill_id": "10.3.1.s3",
+          "title": "находить периметр"
+        },
+        {
+          "skill_id": "10.3.1.s4",
+          "title": "находить площадь"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать свойства сторон и углов; использовать свойства диагоналей; находить периметр; находить площадь.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: adjacent_angles, perimeter, height, diagonal.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Стороны и диагонали — целые; углы 30°, 45°, 60° для площадей через синус.",
+          "Для трапеции — равнобедренная или прямоугольная с целыми отсекаемыми отрезками."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.3.1.adjacent_angles",
+          "description": "Считать соседние углы параллелограмма равными (они в сумме $180^\\circ$)."
+        },
+        {
+          "error_code": "10.3.1.perimeter",
+          "description": "Считать периметр как сумму двух сторон."
+        },
+        {
+          "error_code": "10.3.1.height",
+          "description": "Использовать боковую сторону вместо высоты в формуле площади."
+        },
+        {
+          "error_code": "10.3.1.diagonal",
+          "description": "Считать диагонали параллелограмма равными."
+        }
+      ],
+      "prerequisites": [
+        "10.2.5"
+      ],
+      "examples": [
+        {
+          "id": "E-10.3.1-01",
+          "difficulty": 1,
+          "skill_id": "10.3.1.s1",
+          "skill": "использовать свойства сторон и углов",
+          "statement": "Один из углов параллелограмма $68^\\circ$. Найдите остальные.",
+          "answer": "$112^\\circ,\\ 68^\\circ,\\ 112^\\circ$",
+          "solution": "Противоположные равны, соседние в сумме $180^\\circ$.",
+          "common_mistake": "Считать все углы равными $68^\\circ$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-10.3.1-02",
+          "difficulty": 1,
+          "skill_id": "10.3.1.s3",
+          "skill": "находить периметр",
+          "statement": "Стороны параллелограмма $7$ и $11$. Найдите периметр.",
+          "answer": "$36$",
+          "solution": "$P = 2(7 + 11)$.",
+          "common_mistake": "Сложить две стороны.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.1-03",
+          "difficulty": 2,
+          "skill_id": "10.3.1.s2",
+          "skill": "использовать свойства диагоналей",
+          "statement": "Диагонали параллелограмма $ABCD$ пересекаются в точке $O$, $AC = 14$, $BD = 10$. Найдите $AO$ и $BO$.",
+          "answer": "$AO = 7$; $BO = 5$",
+          "solution": "Диагонали точкой пересечения делятся пополам.",
+          "common_mistake": "Считать $AO = BO$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-10.3.1-04",
+          "difficulty": 2,
+          "skill_id": "10.3.1.s4",
+          "skill": "находить площадь",
+          "statement": "Сторона параллелограмма $9$, высота к ней $4$. Найдите площадь.",
+          "answer": "$36$",
+          "solution": "$S = a \\cdot h$.",
+          "common_mistake": "Умножить на $\\frac12$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.1-05",
+          "difficulty": 3,
+          "skill_id": "10.3.1.s4",
+          "skill": "находить площадь",
+          "statement": "На рисунке $ABCD$ — параллелограмм, $AB = 6$, $AD = 10$, $\\angle A = 30^\\circ$. Найдите площадь.",
+          "answer": "$30$",
+          "solution": "Высота $BH = AB \\cdot \\sin 30^\\circ = 3$; $S = 10 \\cdot 3$.",
+          "common_mistake": "Взять $S = 6 \\cdot 10$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                5.2,
+                3
+              ],
+              "C": [
+                15.2,
+                3
+              ],
+              "D": [
+                10,
+                0
+              ],
+              "H": [
+                5.2,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "H",
+                "style": "dashed"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "H",
+                "from": "B",
+                "to": "D",
+                "right": true
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "D",
+                "to": "B",
+                "label": "30°"
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "A",
+                  "D"
+                ],
+                "text": "10",
+                "side": -1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "A",
+                  "B"
+                ],
+                "text": "6",
+                "side": -1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.3.1-01",
+          "difficulty": 1,
+          "skill_id": "10.3.1.s1",
+          "skill": "использовать свойства сторон и углов",
+          "statement": "Углы параллелограмма $A$ и $B$ соседние, $\\angle A = 115^\\circ$. Найдите $\\angle B$.",
+          "answer": "$65^\\circ$",
+          "solution": "$180 - 115$.",
+          "diagnostic": {
+            "isolates": "10.3.1.s1",
+            "distractors": [
+              {
+                "answer": "$115^\\circ$",
+                "error_code": "10.3.1.adjacent_angles",
+                "hint": "Равны противоположные углы; соседние в сумме дают $180^\\circ$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.1-02",
+          "difficulty": 1,
+          "skill_id": "10.3.1.s3",
+          "skill": "находить периметр",
+          "statement": "Периметр параллелограмма $50$, одна сторона $12$. Найдите другую.",
+          "answer": "$13$",
+          "solution": "$50 : 2 - 12$.",
+          "diagnostic": {
+            "isolates": "10.3.1.s3",
+            "distractors": [
+              {
+                "answer": "$38$",
+                "error_code": "10.3.1.perimeter",
+                "hint": "Периметр — сумма четырёх сторон: $2(a + b) = 50$."
+              },
+              {
+                "answer": "$26$",
+                "error_code": "10.3.1.perimeter",
+                "hint": "$26$ — сумма двух других сторон, нужна одна."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.1-03",
+          "difficulty": 2,
+          "skill_id": "10.3.1.s2",
+          "skill": "использовать свойства диагоналей",
+          "statement": "Диагонали параллелограмма пересекаются в точке $O$, $BO = 4{,}5$, $AC = 12$. Найдите $BD$ и $AO$.",
+          "answer": "$BD = 9$; $AO = 6$",
+          "solution": "Диагонали делятся пополам.",
+          "diagnostic": {
+            "isolates": "10.3.1.s2",
+            "distractors": [
+              {
+                "answer": "$BD = 12$; $AO = 6$",
+                "error_code": "10.3.1.diagonal",
+                "hint": "Диагонали параллелограмма не обязательно равны; $BD = 2 \\cdot BO$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-10.3.1-04",
+          "difficulty": 2,
+          "skill_id": "10.3.1.s4",
+          "skill": "находить площадь",
+          "statement": "Площадь параллелограмма $72$, одна из сторон $8$. Найдите высоту, проведённую к этой стороне.",
+          "answer": "$9$",
+          "solution": "$h = S : a$.",
+          "diagnostic": {
+            "isolates": "10.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$18$",
+                "error_code": "10.3.1.height",
+                "hint": "Для параллелограмма $S = ah$ без множителя $\\frac12$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.1-05",
+          "difficulty": 3,
+          "skill_id": "10.3.1.s4",
+          "skill": "находить площадь",
+          "statement": "В параллелограмме $ABCD$ $AB = 8$, $BC = 12$, $\\angle B = 150^\\circ$. Найдите площадь.",
+          "answer": "$48$",
+          "solution": "$S = AB \\cdot BC \\cdot \\sin 150^\\circ = 96 \\cdot \\dfrac12$.",
+          "diagnostic": {
+            "isolates": "10.3.1.s4",
+            "distractors": [
+              {
+                "answer": "$96$",
+                "error_code": "10.3.1.height",
+                "hint": "Стороны не перпендикулярны — нужна высота ($AB \\sin 150^\\circ = 4$)."
+              },
+              {
+                "answer": "$24$",
+                "error_code": "10.3.1.height",
+                "hint": "Лишний множитель $\\frac12$: у параллелограмма $S = ah$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "10.3.2",
+      "title": "Прямоугольник, ромб и квадрат",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.3.2.s1",
+          "title": "различать свойства фигур"
+        },
+        {
+          "skill_id": "10.3.2.s2",
+          "title": "работать с диагоналями"
+        },
+        {
+          "skill_id": "10.3.2.s3",
+          "title": "находить площадь"
+        },
+        {
+          "skill_id": "10.3.2.s4",
+          "title": "решать задачи на стороны и углы"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: различать свойства фигур; работать с диагоналями; находить площадь; решать задачи на стороны и углы.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: rhombus_diag, properties, half_diag, square_diag.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Стороны и диагонали — целые; углы 30°, 45°, 60° для площадей через синус.",
+          "Для трапеции — равнобедренная или прямоугольная с целыми отсекаемыми отрезками."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.3.2.rhombus_diag",
+          "description": "Забыть $\\frac12$ в формуле площади ромба через диагонали."
+        },
+        {
+          "error_code": "10.3.2.properties",
+          "description": "Приписать фигуре свойство, которого у неё нет."
+        },
+        {
+          "error_code": "10.3.2.half_diag",
+          "description": "Использовать целую диагональ вместо половины в треугольнике при центре."
+        },
+        {
+          "error_code": "10.3.2.square_diag",
+          "description": "Ошибка в связи стороны и диагонали квадрата."
+        }
+      ],
+      "prerequisites": [
+        "10.3.1"
+      ],
+      "examples": [
+        {
+          "id": "E-10.3.2-01",
+          "difficulty": 1,
+          "skill_id": "10.3.2.s1",
+          "skill": "различать свойства фигур",
+          "statement": "Какая из фигур обязательно имеет равные диагонали: параллелограмм, ромб, прямоугольник?",
+          "answer": "прямоугольник",
+          "solution": "Диагонали прямоугольника равны; у ромба они перпендикулярны, но не обязательно равны.",
+          "common_mistake": "Назвать ромб.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-10.3.2-02",
+          "difficulty": 1,
+          "skill_id": "10.3.2.s3",
+          "skill": "находить площадь",
+          "statement": "Диагонали ромба $10$ и $24$. Найдите площадь.",
+          "answer": "$120$",
+          "solution": "$S = \\dfrac12 d_1 d_2$.",
+          "common_mistake": "Получить $240$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.2-03",
+          "difficulty": 2,
+          "skill_id": "10.3.2.s2",
+          "skill": "работать с диагоналями",
+          "statement": "Диагонали ромба $16$ и $12$. Найдите сторону.",
+          "answer": "$10$",
+          "solution": "Половины диагоналей $8$ и $6$ — катеты; сторона $\\sqrt{64 + 36}$.",
+          "common_mistake": "Взять катеты $16$ и $12$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.2-04",
+          "difficulty": 2,
+          "skill_id": "10.3.2.s4",
+          "skill": "решать задачи на стороны и углы",
+          "statement": "Сторона квадрата $5\\sqrt{2}$. Найдите диагональ.",
+          "answer": "$10$",
+          "solution": "$d = a\\sqrt2$.",
+          "common_mistake": "Записать $d = 5$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.2-05",
+          "difficulty": 3,
+          "skill_id": "10.3.2.s4",
+          "skill": "решать задачи на стороны и углы",
+          "statement": "На рисунке $ABCD$ — ромб, $\\angle BAD = 60^\\circ$, $AB = 8$. Найдите меньшую диагональ.",
+          "answer": "$8$",
+          "solution": "$\\triangle ABD$ равнобедренный с углом $60^\\circ$ — равносторонний, $BD = AB$.",
+          "common_mistake": "Считать, что меньшая диагональ вдвое меньше стороны.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                4,
+                6.93
+              ],
+              "C": [
+                12,
+                6.93
+              ],
+              "D": [
+                8,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "D",
+                "style": "dashed"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "D",
+                "to": "B",
+                "label": "60°"
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "A",
+                  "B"
+                ],
+                "text": "8",
+                "side": -1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.3.2-01",
+          "difficulty": 1,
+          "skill_id": "10.3.2.s1",
+          "skill": "различать свойства фигур",
+          "statement": "Верно ли, что диагонали любого прямоугольника перпендикулярны?",
+          "answer": "нет",
+          "solution": "Перпендикулярны диагонали ромба; у прямоугольника они равны.",
+          "diagnostic": {
+            "isolates": "10.3.2.s1",
+            "distractors": [
+              {
+                "answer": "да",
+                "error_code": "10.3.2.properties",
+                "hint": "Перпендикулярность диагоналей — свойство ромба."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-10.3.2-02",
+          "difficulty": 1,
+          "skill_id": "10.3.2.s3",
+          "skill": "находить площадь",
+          "statement": "Диагонали ромба $7$ и $8$. Найдите площадь.",
+          "answer": "$28$",
+          "solution": "$\\dfrac12 \\cdot 56$.",
+          "diagnostic": {
+            "isolates": "10.3.2.s3",
+            "distractors": [
+              {
+                "answer": "$56$",
+                "error_code": "10.3.2.rhombus_diag",
+                "hint": "$S = \\frac12 d_1 d_2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.2-03",
+          "difficulty": 2,
+          "skill_id": "10.3.2.s2",
+          "skill": "работать с диагоналями",
+          "statement": "Диагонали ромба $30$ и $40$. Найдите периметр.",
+          "answer": "$100$",
+          "solution": "Сторона $\\sqrt{15^2 + 20^2} = 25$; $P = 100$.",
+          "diagnostic": {
+            "isolates": "10.3.2.s2",
+            "distractors": [
+              {
+                "answer": "$200$",
+                "error_code": "10.3.2.half_diag",
+                "hint": "Катеты треугольника — половины диагоналей: $15$ и $20$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.2-04",
+          "difficulty": 2,
+          "skill_id": "10.3.2.s4",
+          "skill": "решать задачи на стороны и углы",
+          "statement": "Диагональ квадрата $12$. Найдите площадь.",
+          "answer": "$72$",
+          "solution": "$S = \\dfrac{d^2}{2}$.",
+          "diagnostic": {
+            "isolates": "10.3.2.s4",
+            "distractors": [
+              {
+                "answer": "$144$",
+                "error_code": "10.3.2.square_diag",
+                "hint": "$d^2 = 2a^2$, поэтому $S = d^2/2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.2-05",
+          "difficulty": 3,
+          "skill_id": "10.3.2.s4",
+          "skill": "решать задачи на стороны и углы",
+          "statement": "В прямоугольнике $ABCD$ диагонали пересекаются в точке $O$, $\\angle AOB = 60^\\circ$, $AB = 7$. Найдите диагональ $AC$.",
+          "answer": "$14$",
+          "solution": "$\\triangle AOB$ равнобедренный ($AO = BO$) с углом $60^\\circ$ — равносторонний, $AO = 7$; $AC = 14$.",
+          "diagnostic": {
+            "isolates": "10.3.2.s4",
+            "distractors": [
+              {
+                "answer": "$7$",
+                "error_code": "10.3.2.half_diag",
+                "hint": "$7$ — половина диагонали."
+              },
+              {
+                "answer": "$7\\sqrt{3}$",
+                "error_code": "10.3.2.properties",
+                "hint": "Диагонали прямоугольника равны и делятся пополам, значит $AO = BO$, и треугольник $AOB$ равносторонний."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "10.3.3",
+      "title": "Трапеция",
+      "level": "basic",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "10.3.3.s1",
+          "title": "использовать свойства трапеции"
+        },
+        {
+          "skill_id": "10.3.3.s2",
+          "title": "работать со средней линией"
+        },
+        {
+          "skill_id": "10.3.3.s3",
+          "title": "находить площадь"
+        },
+        {
+          "skill_id": "10.3.3.s4",
+          "title": "решать задачи с равнобедренной трапецией"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Задание, близкое к первой части ОГЭ по форме и нагрузке."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать свойства трапеции; работать со средней линией; находить площадь; решать задачи с равнобедренной трапецией.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: midline, area, base_angles, isosceles_cut.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Стороны и диагонали — целые; углы 30°, 45°, 60° для площадей через синус.",
+          "Для трапеции — равнобедренная или прямоугольная с целыми отсекаемыми отрезками."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "10.3.3.midline",
+          "description": "Считать среднюю линию суммой или разностью оснований без деления на $2$."
+        },
+        {
+          "error_code": "10.3.3.area",
+          "description": "Забыть полусумму оснований или $\\frac12$ в формуле площади."
+        },
+        {
+          "error_code": "10.3.3.base_angles",
+          "description": "Считать сумму углов при боковой стороне отличной от $180^\\circ$."
+        },
+        {
+          "error_code": "10.3.3.isosceles_cut",
+          "description": "Ошибиться при разбиении равнобедренной трапеции высотами."
+        }
+      ],
+      "prerequisites": [
+        "10.3.2"
+      ],
+      "examples": [
+        {
+          "id": "E-10.3.3-01",
+          "difficulty": 1,
+          "skill_id": "10.3.3.s2",
+          "skill": "работать со средней линией",
+          "statement": "Основания трапеции $6$ и $14$. Найдите среднюю линию.",
+          "answer": "$10$",
+          "solution": "$m = \\dfrac{6 + 14}{2}$.",
+          "common_mistake": "Ответить $20$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.3-02",
+          "difficulty": 1,
+          "skill_id": "10.3.3.s1",
+          "skill": "использовать свойства трапеции",
+          "statement": "Угол при большем основании трапеции равен $70^\\circ$. Найдите угол при меньшем основании, прилежащий к той же боковой стороне.",
+          "answer": "$110^\\circ$",
+          "solution": "Сумма углов при боковой стороне $180^\\circ$.",
+          "common_mistake": "Ответить $70^\\circ$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.3-03",
+          "difficulty": 2,
+          "skill_id": "10.3.3.s3",
+          "skill": "находить площадь",
+          "statement": "Основания трапеции $9$ и $15$, высота $4$. Найдите площадь.",
+          "answer": "$48$",
+          "solution": "$S = \\dfrac{9 + 15}{2} \\cdot 4$.",
+          "common_mistake": "Не разделить сумму оснований на $2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.3-04",
+          "difficulty": 2,
+          "skill_id": "10.3.3.s4",
+          "skill": "решать задачи с равнобедренной трапецией",
+          "statement": "В равнобедренной трапеции основания $10$ и $18$, боковая сторона $5$. Найдите высоту.",
+          "answer": "$3$",
+          "solution": "Высоты отсекают отрезки по $\\dfrac{18 - 10}{2} = 4$; $h = \\sqrt{25 - 16}$.",
+          "common_mistake": "Отсечь $8$ вместо $4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.3-05",
+          "difficulty": 3,
+          "skill_id": "10.3.3.s3",
+          "skill": "находить площадь",
+          "statement": "На рисунке $ABCD$ — трапеция с основаниями $AD = 12$, $BC = 4$, $\\angle A = 45^\\circ$, $\\angle D = 90^\\circ$. Найдите площадь.",
+          "answer": "$64$",
+          "solution": "Высота $CD$: отрезок $AH = 12 - 4 = 8$, $\\angle A = 45^\\circ \\Rightarrow BH = 8$; $S = \\dfrac{12 + 4}{2} \\cdot 8$.",
+          "common_mistake": "Взять высоту равной $4$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "D": [
+                12,
+                0
+              ],
+              "C": [
+                12,
+                8
+              ],
+              "B": [
+                8,
+                8
+              ],
+              "H": [
+                8,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "H",
+                "style": "dashed"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "D",
+                "from": "A",
+                "to": "C",
+                "right": true
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "H",
+                "from": "B",
+                "to": "D",
+                "right": true
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "D",
+                "to": "B",
+                "label": "45°"
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "A",
+                  "D"
+                ],
+                "text": "12",
+                "side": -1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "B",
+                  "C"
+                ],
+                "text": "4",
+                "side": 1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-10.3.3-01",
+          "difficulty": 1,
+          "skill_id": "10.3.3.s2",
+          "skill": "работать со средней линией",
+          "statement": "Средняя линия трапеции $11$, одно основание $7$. Найдите другое.",
+          "answer": "$15$",
+          "solution": "$2 \\cdot 11 - 7$.",
+          "diagnostic": {
+            "isolates": "10.3.3.s2",
+            "distractors": [
+              {
+                "answer": "$4$",
+                "error_code": "10.3.3.midline",
+                "hint": "Средняя линия — полусумма: $\\dfrac{7 + b}{2} = 11$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.3-02",
+          "difficulty": 1,
+          "skill_id": "10.3.3.s1",
+          "skill": "использовать свойства трапеции",
+          "statement": "Углы трапеции при одной боковой стороне: один $54^\\circ$. Найдите другой.",
+          "answer": "$126^\\circ$",
+          "solution": "$180 - 54$.",
+          "diagnostic": {
+            "isolates": "10.3.3.s1",
+            "distractors": [
+              {
+                "answer": "$54^\\circ$",
+                "error_code": "10.3.3.base_angles",
+                "hint": "Углы при боковой стороне трапеции в сумме дают $180^\\circ$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.3-03",
+          "difficulty": 2,
+          "skill_id": "10.3.3.s3",
+          "skill": "находить площадь",
+          "statement": "Площадь трапеции $60$, высота $6$. Найдите сумму оснований.",
+          "answer": "$20$",
+          "solution": "$S = \\dfrac{a + b}{2} h \\Rightarrow a + b = 2S : h$.",
+          "diagnostic": {
+            "isolates": "10.3.3.s3",
+            "distractors": [
+              {
+                "answer": "$10$",
+                "error_code": "10.3.3.area",
+                "hint": "$S : h$ даёт полусумму оснований, а не сумму."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.3-04",
+          "difficulty": 2,
+          "skill_id": "10.3.3.s4",
+          "skill": "решать задачи с равнобедренной трапецией",
+          "statement": "В равнобедренной трапеции основания $8$ и $20$, высота $8$. Найдите боковую сторону.",
+          "answer": "$10$",
+          "solution": "Отсекаемый отрезок $6$; $\\sqrt{36 + 64}$.",
+          "diagnostic": {
+            "isolates": "10.3.3.s4",
+            "distractors": [
+              {
+                "answer": "$\\sqrt{208}$",
+                "error_code": "10.3.3.isosceles_cut",
+                "hint": "Высоты отсекают по $\\dfrac{20 - 8}{2} = 6$, а не $12$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.3-05",
+          "difficulty": 3,
+          "skill_id": "10.3.3.s3",
+          "skill": "находить площадь",
+          "statement": "На рисунке $ABCD$ — равнобедренная трапеция, $AD = 16$, $BC = 6$, $\\angle A = 60^\\circ$. Найдите площадь.",
+          "answer": "$55\\sqrt{3}$",
+          "solution": "Отсекаемый отрезок $5$, высота $5\\sqrt3$; $S = \\dfrac{16 + 6}{2} \\cdot 5\\sqrt3$.",
+          "diagnostic": {
+            "isolates": "10.3.3.s3",
+            "distractors": [
+              {
+                "answer": "$110\\sqrt{3}$",
+                "error_code": "10.3.3.area",
+                "hint": "Нужна полусумма оснований: $\\dfrac{16 + 6}{2} = 11$."
+              },
+              {
+                "answer": "$55$",
+                "error_code": "10.3.3.isosceles_cut",
+                "hint": "Высота при угле $60^\\circ$ равна $5\\sqrt3$, а не $5$."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "D": [
+                16,
+                0
+              ],
+              "C": [
+                11,
+                8.66
+              ],
+              "B": [
+                5,
+                8.66
+              ],
+              "H": [
+                5,
+                0
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "H",
+                "style": "dashed"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "H",
+                "from": "B",
+                "to": "D",
+                "right": true
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "A",
+                "from": "D",
+                "to": "B",
+                "label": "60°"
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "A",
+                  "D"
+                ],
+                "text": "16",
+                "side": -1
+              },
+              {
+                "kind": "length_label",
+                "on": [
+                  "B",
+                  "C"
+                ],
+                "text": "6",
+                "side": 1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

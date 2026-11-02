@@ -26,25 +26,25 @@
       "available_at": "Карточка доступна на уровне маршрута; целевой навык не означает изолирующую диагностическую пробу."
     },
     "nodes": {
-      "practice_level": 469,
+      "practice_level": 466,
       "practice_path": 13,
-      "practice_task": 13179,
+      "practice_task": 13071,
       "section": 5,
-      "skill": 141,
+      "skill": 140,
       "subtopic": 45,
       "topic": 15
     },
     "edges": {
-      "advances_to": 123,
-      "available_at": 18553,
-      "contains": 201,
+      "advances_to": 122,
+      "available_at": 18445,
+      "contains": 200,
       "course_before": 58,
-      "diagnostic_prerequisite": 204,
-      "harder": 312,
-      "has_level": 469,
-      "helpful_before": 227,
-      "next_skill": 123,
-      "route_stage": 136
+      "diagnostic_prerequisite": 200,
+      "harder": 310,
+      "has_level": 466,
+      "helpful_before": 223,
+      "next_skill": 122,
+      "route_stage": 135
     },
     "routes": [
       {
@@ -446,8 +446,7 @@
           "calc_unknown_fraction",
           "calc_unknown_linear",
           "calc_unknown_square",
-          "calc_percent",
-          "calc_mixed"
+          "calc_percent"
         ],
         "entry_node": "practice_level:12:calc_product:1",
         "rules": {
@@ -455,8 +454,8 @@
           "failures_before_prerequisite_probe": 2,
           "max_remedial_depth": 8
         },
-        "stage_count": 11,
-        "skills_including_remediation": 11,
+        "stage_count": 10,
+        "skills_including_remediation": 10,
         "mastery_claim": false
       }
     ],
@@ -1469,48 +1468,6 @@
       "description": "Разные формулы и сочетание изученных действий.",
       "task_count": 24,
       "path_position": 3,
-      "remedial_only": false
-    },
-    {
-      "id": "practice_level:12:calc_mixed:1",
-      "kind": "practice_level",
-      "source_id": "12:calc_mixed:1",
-      "title": "Смешанные расчёты",
-      "skill_id": "calc_mixed",
-      "task_number": 12,
-      "difficulty": 1,
-      "level_title": "Базовые действия",
-      "description": "Простая формула и небольшие целые числа.",
-      "task_count": 36,
-      "path_position": 11,
-      "remedial_only": false
-    },
-    {
-      "id": "practice_level:12:calc_mixed:2",
-      "kind": "practice_level",
-      "source_id": "12:calc_mixed:2",
-      "title": "Смешанные расчёты",
-      "skill_id": "calc_mixed",
-      "task_number": 12,
-      "difficulty": 2,
-      "level_title": "Связь действий",
-      "description": "Несколько действий, дробные значения и обратные вычисления.",
-      "task_count": 36,
-      "path_position": 11,
-      "remedial_only": false
-    },
-    {
-      "id": "practice_level:12:calc_mixed:3",
-      "kind": "practice_level",
-      "source_id": "12:calc_mixed:3",
-      "title": "Смешанные расчёты",
-      "skill_id": "calc_mixed",
-      "task_number": 12,
-      "difficulty": 3,
-      "level_title": "Применение",
-      "description": "Разные формулы и сочетание изученных действий.",
-      "task_count": 36,
-      "path_position": 11,
       "remedial_only": false
     },
     {
@@ -24003,1086 +23960,6 @@
       "bank_task_id": "kb:2.1.1:P12-calc_brackets-3-9",
       "title": "Ускорение вычисляют по формуле $a=\\dfrac{v-v_0}{t}$. Известно: $t=1{,}2$ с, $v=6$ м/с, $v_0=2$ м/с. Найди $a$ в м/с².",
       "skill_id": "calc_brackets",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-0",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-0",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-0",
-      "title": "Путь вычисляют по формуле $S=vt$. Известно: $v=3$ км/ч, $t=2$ ч. Найди $S$ в км.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-1",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-1",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-1",
-      "title": "Работу вычисляют по формуле $A=Fs$. Известно: $F=14$ Н, $s=3$ м. Найди $A$ в Дж.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-10",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-10",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-10",
-      "title": "Площадь ромба вычисляют по формуле $S=\\dfrac{d_1d_2}{2}$. Известно: $d_1=8$ см, $d_2=6$ см. Найди $S$ в см².",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-11",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-11",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-11",
-      "title": "Площадь трапеции вычисляют по формуле $S=\\dfrac{(a+b)h}{2}$. Известно: $h=7$ см, $a=6$ см, $b=7$ см. Найди $S$ в см².",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-12",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-12",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-12",
-      "title": "Периметр прямоугольника вычисляют по формуле $P=2(a+b)$. Известно: $a=7$ см, $b=3$ см. Найди $P$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-13",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-13",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-13",
-      "title": "Среднее трёх чисел вычисляют по формуле $z=\\dfrac{a+b+c}{3}$. Известно: $c=5$, $a=8$, $b=6$. Найди $z$.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-14",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-14",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-14",
-      "title": "Ускорение вычисляют по формуле $a=\\dfrac{v-v_0}{t}$. Известно: $t=6$ с, $v=5$ м/с, $v_0=3$ м/с. Найди $a$ в м/с².",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-15",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-15",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-15",
-      "title": "Длину пружины вычисляют по формуле $l=l_0+\\dfrac{F}{k}$. Известно: $l_0=8$ см, $F=42$ Н, $k=2$ Н/см. Найди $l$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-16",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-16",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-16",
-      "title": "Температуры двух шкал связаны формулой $F=1{,}8C+32$. Известно: $C=37$. Найди $F$.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-17",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-17",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-17",
-      "title": "Кинетическую энергию вычисляют по формуле $E=\\dfrac{mv^2}{2}$. Известно: $m=4$ кг, $v=8$ м/с. Найди $E$ в Дж.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-18",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-18",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-18",
-      "title": "Площадь круга вычисляют по формуле $S=\\pi r^2$. Известно: $\\pi=3{,}14$, $r=3$ см. Найди $S$ в см².",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-19",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-19",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-19",
-      "title": "Объём цилиндра вычисляют по формуле $V=\\pi r^2h$. Известно: $h=3$ см, $\\pi=3{,}14$, $r=4$ см. Найди $V$ в см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-2",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-2",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-2",
-      "title": "Массу вычисляют по формуле $m=\\rho V$. Известно: $\\rho=4$ г/см³, $V=6$ см³. Найди $m$ в г.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-20",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-20",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-20",
-      "title": "Период колебаний вычисляют по формуле $T=2\\pi\\sqrt{\\dfrac{l}{g}}$. Известно: $\\pi=3{,}14$, $l=0{,}9$ м, $g=10$ м/с². Найди $T$ в с.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-21",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-21",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-21",
-      "title": "Расход топлива на путь вычисляют по формуле $V=\\dfrac{qS}{100}$. Известно: $q=8$ л на 100 км, $S=3$ км. Найди $V$ в л.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-22",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-22",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-22",
-      "title": "Цену после скидки вычисляют по формуле $C=C_0\\left(1-\\dfrac{p}{100}\\right)$. Известно: $C_0=3200$ руб., $p=25$ %. Найди $C$ в руб..",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-23",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-23",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-23",
-      "title": "Сумму после увеличения на p процентов вычисляют по формуле $B=B_0\\left(1+\\dfrac{p}{100}\\right)$. Известно: $B_0=3500$ руб., $p=30$ %. Найди $B$ в руб..",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-24",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-24",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-24",
-      "title": "Площадь четырёхугольника вычисляют по формуле $S=\\dfrac{d_1d_2\\sin\\alpha}{2}$. Известно: $\\sin\\alpha=0{,}5$, $d_1=4$ см, $d_2=6$ см. Найди $S$ в см².",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-25",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-25",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-25",
-      "title": "Путь вычисляют по формуле $S=vt$. Известно: $v=4$ км/ч, $t=2$ ч. Найди $S$ в км.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-26",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-26",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-26",
-      "title": "Работу вычисляют по формуле $A=Fs$. Известно: $F=64$ Н, $s=7$ м. Найди $A$ в Дж.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-27",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-27",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-27",
-      "title": "Массу вычисляют по формуле $m=\\rho V$. Известно: $\\rho=5$ г/см³, $V=7$ см³. Найди $m$ в г.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-28",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-28",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-28",
-      "title": "Объём прямоугольного параллелепипеда вычисляют по формуле $V=abc$. Известно: $c=5$ см, $a=7$ см, $b=2$ см. Найди $V$ в см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-29",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-29",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-29",
-      "title": "Давление вычисляют по формуле $p=\\dfrac{F}{S}$. Известно: $F=70$ Н, $S=3$ м². Найди $p$ в Па.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-3",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-3",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-3",
-      "title": "Объём прямоугольного параллелепипеда вычисляют по формуле $V=abc$. Известно: $c=5$ см, $a=6$ см, $b=4$ см. Найди $V$ в см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-30",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-30",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-30",
-      "title": "Силу тока вычисляют по формуле $I=\\dfrac{U}{R}$. Известно: $U=12$ В, $R=4$ Ом. Найди $I$ в А.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-31",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-31",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-31",
-      "title": "Мощность вычисляют по формуле $P=\\dfrac{A}{t}$. Известно: $A=138$ Дж, $t=3$ с. Найди $P$ в Вт.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-32",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-32",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-32",
-      "title": "Среднюю скорость вычисляют по формуле $v=\\dfrac{S}{t}$. Известно: $S=2$ км, $t=4$ ч. Найди $v$ в км/ч.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-33",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-33",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-33",
-      "title": "Плотность вычисляют по формуле $\\rho=\\dfrac{m}{V}$. Известно: $m=5$ г, $V=7$ см³. Найди $\\rho$ в г/см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-34",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-34",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-34",
-      "title": "Площадь треугольника вычисляют по формуле $S=\\dfrac{ah}{2}$. Известно: $a=5$ см, $h=6$ см. Найди $S$ в см².",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-35",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-35",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-35",
-      "title": "Площадь ромба вычисляют по формуле $S=\\dfrac{d_1d_2}{2}$. Известно: $d_1=9$ см, $d_2=3$ см. Найди $S$ в см².",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-4",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-4",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-4",
-      "title": "Давление вычисляют по формуле $p=\\dfrac{F}{S}$. Известно: $F=20$ Н, $S=2$ м². Найди $p$ в Па.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-5",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-5",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-5",
-      "title": "Силу тока вычисляют по формуле $I=\\dfrac{U}{R}$. Известно: $U=24$ В, $R=3$ Ом. Найди $I$ в А.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-6",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-6",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-6",
-      "title": "Мощность вычисляют по формуле $P=\\dfrac{A}{t}$. Известно: $A=63$ Дж, $t=3$ с. Найди $P$ в Вт.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-7",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-7",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-7",
-      "title": "Среднюю скорость вычисляют по формуле $v=\\dfrac{S}{t}$. Известно: $S=5$ км, $t=4$ ч. Найди $v$ в км/ч.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-8",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-8",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-8",
-      "title": "Плотность вычисляют по формуле $\\rho=\\dfrac{m}{V}$. Известно: $m=5$ г, $V=6$ см³. Найди $\\rho$ в г/см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-1-9",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-1-9",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-1-9",
-      "title": "Площадь треугольника вычисляют по формуле $S=\\dfrac{ah}{2}$. Известно: $a=4$ см, $h=5$ см. Найди $S$ в см².",
-      "skill_id": "calc_mixed",
-      "difficulty": 1,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-0",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-0",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-0",
-      "title": "Путь вычисляют по формуле $S=vt$. Известно: $S=6$ км, $t=2$ ч. Найди $v$ в км/ч.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-1",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-1",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-1",
-      "title": "Работу вычисляют по формуле $A=Fs$. Известно: $A=42$ Дж, $s=3$ м. Найди $F$ в Н.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-10",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-10",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-10",
-      "title": "Площадь ромба вычисляют по формуле $S=\\dfrac{d_1d_2}{2}$. Известно: $S=24$ см², $d_1=8$ см. Найди $d_2$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-11",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-11",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-11",
-      "title": "Площадь трапеции вычисляют по формуле $S=\\dfrac{(a+b)h}{2}$. Известно: $S=45{,}5$ см², $a=6$ см, $b=7$ см. Найди $h$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-12",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-12",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-12",
-      "title": "Периметр прямоугольника вычисляют по формуле $P=2(a+b)$. Известно: $P=20$ см, $b=3$ см. Найди $a$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-13",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-13",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-13",
-      "title": "Среднее трёх чисел вычисляют по формуле $z=\\dfrac{a+b+c}{3}$. Известно: $z=\\dfrac{19}{3}$, $a=8$, $b=6$. Найди $c$.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-14",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-14",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-14",
-      "title": "Ускорение вычисляют по формуле $a=\\dfrac{v-v_0}{t}$. Известно: $a=\\dfrac{1}{3}$ м/с², $t=6$ с, $v_0=3$ м/с. Найди $v$ в м/с.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-15",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-15",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-15",
-      "title": "Длину пружины вычисляют по формуле $l=l_0+\\dfrac{F}{k}$. Известно: $l=29$ см, $l_0=8$ см, $k=2$ Н/см. Найди $F$ в Н.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-16",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-16",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-16",
-      "title": "Температуры двух шкал связаны формулой $F=1{,}8C+32$. Известно: $F=98{,}6$. Найди $C$.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-17",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-17",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-17",
-      "title": "Кинетическую энергию вычисляют по формуле $E=\\dfrac{mv^2}{2}$. Известно: $E=128$ Дж, $v=8$ м/с. Найди $m$ в кг.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-18",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-18",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-18",
-      "title": "Площадь круга вычисляют по формуле $S=\\pi r^2$. Известно: $S=28{,}26$ см², $\\pi=3{,}14$. Найди $r$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-19",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-19",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-19",
-      "title": "Объём цилиндра вычисляют по формуле $V=\\pi r^2h$. Известно: $V=150{,}72$ см³, $\\pi=3{,}14$, $r=4$ см. Найди $h$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-2",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-2",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-2",
-      "title": "Массу вычисляют по формуле $m=\\rho V$. Известно: $m=24$ г, $V=6$ см³. Найди $\\rho$ в г/см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-20",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-20",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-20",
-      "title": "Период колебаний вычисляют по формуле $T=2\\pi\\sqrt{\\dfrac{l}{g}}$. Известно: $\\pi=3{,}14$, $l=0{,}9$ м, $g=10$ м/с². Найди $T$ в с.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-21",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-21",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-21",
-      "title": "Расход топлива на путь вычисляют по формуле $V=\\dfrac{qS}{100}$. Известно: $V=0{,}24$ л, $S=3$ км. Найди $q$ в л на 100 км.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-22",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-22",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-22",
-      "title": "Цену после скидки вычисляют по формуле $C=C_0\\left(1-\\dfrac{p}{100}\\right)$. Известно: $C=2400$ руб., $p=25$ %. Найди $C_0$ в руб..",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-23",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-23",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-23",
-      "title": "Сумму после увеличения на p процентов вычисляют по формуле $B=B_0\\left(1+\\dfrac{p}{100}\\right)$. Известно: $B=4550$ руб., $p=30$ %. Найди $B_0$ в руб..",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-24",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-24",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-24",
-      "title": "Площадь четырёхугольника вычисляют по формуле $S=\\dfrac{d_1d_2\\sin\\alpha}{2}$. Известно: $S=6$ см², $\\sin\\alpha=0{,}5$, $d_1=4$ см. Найди $d_2$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-25",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-25",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-25",
-      "title": "Путь вычисляют по формуле $S=vt$. Известно: $S=8$ км, $v=4$ км/ч. Найди $t$ в ч.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-26",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-26",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-26",
-      "title": "Работу вычисляют по формуле $A=Fs$. Известно: $A=448$ Дж, $F=64$ Н. Найди $s$ в м.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-27",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-27",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-27",
-      "title": "Массу вычисляют по формуле $m=\\rho V$. Известно: $m=35$ г, $\\rho=5$ г/см³. Найди $V$ в см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-28",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-28",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-28",
-      "title": "Объём прямоугольного параллелепипеда вычисляют по формуле $V=abc$. Известно: $V=70$ см³, $c=5$ см, $a=7$ см. Найди $b$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-29",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-29",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-29",
-      "title": "Давление вычисляют по формуле $p=\\dfrac{F}{S}$. Известно: $p=\\dfrac{70}{3}$ Па, $F=70$ Н. Найди $S$ в м².",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-3",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-3",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-3",
-      "title": "Объём прямоугольного параллелепипеда вычисляют по формуле $V=abc$. Известно: $V=120$ см³, $c=5$ см, $b=4$ см. Найди $a$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-30",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-30",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-30",
-      "title": "Силу тока вычисляют по формуле $I=\\dfrac{U}{R}$. Известно: $I=3$ А, $U=12$ В. Найди $R$ в Ом.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-31",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-31",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-31",
-      "title": "Мощность вычисляют по формуле $P=\\dfrac{A}{t}$. Известно: $P=46$ Вт, $A=138$ Дж. Найди $t$ в с.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-32",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-32",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-32",
-      "title": "Среднюю скорость вычисляют по формуле $v=\\dfrac{S}{t}$. Известно: $v=0{,}5$ км/ч, $S=2$ км. Найди $t$ в ч.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-33",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-33",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-33",
-      "title": "Плотность вычисляют по формуле $\\rho=\\dfrac{m}{V}$. Известно: $\\rho=\\dfrac{5}{7}$ г/см³, $m=5$ г. Найди $V$ в см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-34",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-34",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-34",
-      "title": "Площадь треугольника вычисляют по формуле $S=\\dfrac{ah}{2}$. Известно: $S=15$ см², $a=5$ см. Найди $h$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-35",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-35",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-35",
-      "title": "Площадь ромба вычисляют по формуле $S=\\dfrac{d_1d_2}{2}$. Известно: $S=13{,}5$ см², $d_1=9$ см. Найди $d_2$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-4",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-4",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-4",
-      "title": "Давление вычисляют по формуле $p=\\dfrac{F}{S}$. Известно: $p=10$ Па, $S=2$ м². Найди $F$ в Н.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-5",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-5",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-5",
-      "title": "Силу тока вычисляют по формуле $I=\\dfrac{U}{R}$. Известно: $I=8$ А, $R=3$ Ом. Найди $U$ в В.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-6",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-6",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-6",
-      "title": "Мощность вычисляют по формуле $P=\\dfrac{A}{t}$. Известно: $P=21$ Вт, $t=3$ с. Найди $A$ в Дж.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-7",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-7",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-7",
-      "title": "Среднюю скорость вычисляют по формуле $v=\\dfrac{S}{t}$. Известно: $v=1{,}25$ км/ч, $t=4$ ч. Найди $S$ в км.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-8",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-8",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-8",
-      "title": "Плотность вычисляют по формуле $\\rho=\\dfrac{m}{V}$. Известно: $\\rho=\\dfrac{5}{6}$ г/см³, $V=6$ см³. Найди $m$ в г.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-2-9",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-2-9",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-2-9",
-      "title": "Площадь треугольника вычисляют по формуле $S=\\dfrac{ah}{2}$. Известно: $S=10$ см², $h=5$ см. Найди $a$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 2,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-0",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-0",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-0",
-      "title": "Путь вычисляют по формуле $S=vt$. Известно: $S=6$ км, $t=2$ ч. Найди $v$ в км/ч.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-1",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-1",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-1",
-      "title": "Работу вычисляют по формуле $A=Fs$. Известно: $A=42$ Дж, $s=3$ м. Найди $F$ в Н.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-10",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-10",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-10",
-      "title": "Площадь ромба вычисляют по формуле $S=\\dfrac{d_1d_2}{2}$. Известно: $S=24$ см², $d_1=8$ см. Найди $d_2$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-11",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-11",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-11",
-      "title": "Площадь трапеции вычисляют по формуле $S=\\dfrac{(a+b)h}{2}$. Известно: $S=45{,}5$ см², $a=6$ см, $b=7$ см. Найди $h$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-12",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-12",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-12",
-      "title": "Периметр прямоугольника вычисляют по формуле $P=2(a+b)$. Известно: $P=20$ см, $b=3$ см. Найди $a$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-13",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-13",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-13",
-      "title": "Среднее трёх чисел вычисляют по формуле $z=\\dfrac{a+b+c}{3}$. Известно: $z=\\dfrac{19}{3}$, $a=8$, $b=6$. Найди $c$.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-14",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-14",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-14",
-      "title": "Ускорение вычисляют по формуле $a=\\dfrac{v-v_0}{t}$. Известно: $a=\\dfrac{1}{3}$ м/с², $t=6$ с, $v_0=3$ м/с. Найди $v$ в м/с.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-15",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-15",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-15",
-      "title": "Длину пружины вычисляют по формуле $l=l_0+\\dfrac{F}{k}$. Известно: $l=29$ см, $l_0=8$ см, $k=2$ Н/см. Найди $F$ в Н.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-16",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-16",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-16",
-      "title": "Температуры двух шкал связаны формулой $F=1{,}8C+32$. Известно: $F=98{,}6$. Найди $C$.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-17",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-17",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-17",
-      "title": "Кинетическую энергию вычисляют по формуле $E=\\dfrac{mv^2}{2}$. Известно: $E=128$ Дж, $v=8$ м/с. Найди $m$ в кг.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-18",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-18",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-18",
-      "title": "Площадь круга вычисляют по формуле $S=\\pi r^2$. Известно: $S=28{,}26$ см², $\\pi=3{,}14$. Найди $r$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-19",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-19",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-19",
-      "title": "Объём цилиндра вычисляют по формуле $V=\\pi r^2h$. Известно: $V=150{,}72$ см³, $\\pi=3{,}14$, $r=4$ см. Найди $h$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-2",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-2",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-2",
-      "title": "Массу вычисляют по формуле $m=\\rho V$. Известно: $m=24$ г, $V=6$ см³. Найди $\\rho$ в г/см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-20",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-20",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-20",
-      "title": "Период колебаний вычисляют по формуле $T=2\\pi\\sqrt{\\dfrac{l}{g}}$. Известно: $\\pi=3{,}14$, $l=0{,}9$ м, $g=10$ м/с². Найди $T$ в с.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-21",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-21",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-21",
-      "title": "Расход топлива на путь вычисляют по формуле $V=\\dfrac{qS}{100}$. Известно: $V=0{,}24$ л, $S=3$ км. Найди $q$ в л на 100 км.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-22",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-22",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-22",
-      "title": "Цену после скидки вычисляют по формуле $C=C_0\\left(1-\\dfrac{p}{100}\\right)$. Известно: $C=2400$ руб., $p=25$ %. Найди $C_0$ в руб..",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-23",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-23",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-23",
-      "title": "Сумму после увеличения на p процентов вычисляют по формуле $B=B_0\\left(1+\\dfrac{p}{100}\\right)$. Известно: $B=4550$ руб., $p=30$ %. Найди $B_0$ в руб..",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-24",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-24",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-24",
-      "title": "Площадь четырёхугольника вычисляют по формуле $S=\\dfrac{d_1d_2\\sin\\alpha}{2}$. Известно: $S=6$ см², $\\sin\\alpha=0{,}5$, $d_1=4$ см. Найди $d_2$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-25",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-25",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-25",
-      "title": "Путь вычисляют по формуле $S=vt$. Известно: $S=8$ км, $v=4$ км/ч. Найди $t$ в ч.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-26",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-26",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-26",
-      "title": "Работу вычисляют по формуле $A=Fs$. Известно: $A=448$ Дж, $F=64$ Н. Найди $s$ в м.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-27",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-27",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-27",
-      "title": "Массу вычисляют по формуле $m=\\rho V$. Известно: $m=35$ г, $\\rho=5$ г/см³. Найди $V$ в см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-28",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-28",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-28",
-      "title": "Объём прямоугольного параллелепипеда вычисляют по формуле $V=abc$. Известно: $V=70$ см³, $c=5$ см, $a=7$ см. Найди $b$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-29",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-29",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-29",
-      "title": "Давление вычисляют по формуле $p=\\dfrac{F}{S}$. Известно: $p=\\dfrac{70}{3}$ Па, $F=70$ Н. Найди $S$ в м².",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-3",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-3",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-3",
-      "title": "Объём прямоугольного параллелепипеда вычисляют по формуле $V=abc$. Известно: $V=120$ см³, $c=5$ см, $b=4$ см. Найди $a$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-30",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-30",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-30",
-      "title": "Силу тока вычисляют по формуле $I=\\dfrac{U}{R}$. Известно: $I=3$ А, $U=12$ В. Найди $R$ в Ом.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-31",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-31",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-31",
-      "title": "Мощность вычисляют по формуле $P=\\dfrac{A}{t}$. Известно: $P=46$ Вт, $A=138$ Дж. Найди $t$ в с.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-32",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-32",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-32",
-      "title": "Среднюю скорость вычисляют по формуле $v=\\dfrac{S}{t}$. Известно: $v=0{,}5$ км/ч, $S=2$ км. Найди $t$ в ч.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-33",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-33",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-33",
-      "title": "Плотность вычисляют по формуле $\\rho=\\dfrac{m}{V}$. Известно: $\\rho=\\dfrac{5}{7}$ г/см³, $m=5$ г. Найди $V$ в см³.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-34",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-34",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-34",
-      "title": "Площадь треугольника вычисляют по формуле $S=\\dfrac{ah}{2}$. Известно: $S=15$ см², $a=5$ см. Найди $h$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-35",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-35",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-35",
-      "title": "Площадь ромба вычисляют по формуле $S=\\dfrac{d_1d_2}{2}$. Известно: $S=13{,}5$ см², $d_1=9$ см. Найди $d_2$ в см.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-4",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-4",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-4",
-      "title": "Давление вычисляют по формуле $p=\\dfrac{F}{S}$. Известно: $p=10$ Па, $S=2$ м². Найди $F$ в Н.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-5",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-5",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-5",
-      "title": "Силу тока вычисляют по формуле $I=\\dfrac{U}{R}$. Известно: $I=8$ А, $R=3$ Ом. Найди $U$ в В.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-6",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-6",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-6",
-      "title": "Мощность вычисляют по формуле $P=\\dfrac{A}{t}$. Известно: $P=21$ Вт, $t=3$ с. Найди $A$ в Дж.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-7",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-7",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-7",
-      "title": "Среднюю скорость вычисляют по формуле $v=\\dfrac{S}{t}$. Известно: $v=1{,}25$ км/ч, $t=4$ ч. Найди $S$ в км.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-8",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-8",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-8",
-      "title": "Плотность вычисляют по формуле $\\rho=\\dfrac{m}{V}$. Известно: $\\rho=\\dfrac{5}{6}$ г/см³, $V=6$ см³. Найди $m$ в г.",
-      "skill_id": "calc_mixed",
-      "difficulty": 3,
-      "subtopic_id": "2.1.1"
-    },
-    {
-      "id": "practice_task:kb:2.1.1:P12-calc_mixed-3-9",
-      "kind": "practice_task",
-      "source_id": "kb:2.1.1:P12-calc_mixed-3-9",
-      "bank_task_id": "kb:2.1.1:P12-calc_mixed-3-9",
-      "title": "Площадь треугольника вычисляют по формуле $S=\\dfrac{ah}{2}$. Известно: $S=10$ см², $h=5$ см. Найди $a$ в см.",
-      "skill_id": "calc_mixed",
       "difficulty": 3,
       "subtopic_id": "2.1.1"
     },
@@ -139609,12 +138486,6 @@
       "title": "Скобки и порядок действий"
     },
     {
-      "id": "skill:calc_mixed",
-      "kind": "skill",
-      "source_id": "calc_mixed",
-      "title": "Смешанные расчёты"
-    },
-    {
       "id": "skill:calc_percent",
       "kind": "skill",
       "source_id": "calc_percent",
@@ -142319,17 +141190,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "024e2841c14c0f281d18b165",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-34",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "024ef35aabf4c2eaaa7ff2d3",
       "source": "practice_task:kb:variant-v1:1.3.3.s1:1:21",
       "target": "practice_level:6:decimal:1.3.3.s1:1",
@@ -144913,17 +143773,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "0516c4d5e96d387228101572",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-12",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "051c5c3dc024bf4edb3cbc01",
       "source": "practice_task:kb:2.1.1:P12-calc_powers-3-23",
       "target": "practice_level:12:calc_powers:3",
@@ -146319,17 +145168,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "0699e4309f6b2a97d64c916b",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-13",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "069a581f76da5c6a7fa03c62",
       "source": "practice_level:6:ordinary:same_denominator:3",
       "target": "practice_level:6:ordinary:different_denominators:1",
@@ -147158,29 +145996,6 @@
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "078ee829c6974ab90df5f391",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_percent",
-      "relation": "diagnostic_prerequisite",
-      "source_file": "formula_practice_routes.json",
-      "diagnostic_use": true,
-      "mastery_claim": false,
-      "entry_level": 1,
-      "return_to": "saved_parent_skill_and_level",
-      "condition": {
-        "any_of": [
-          {
-            "grounded_focus_on_prerequisite": true
-          },
-          {
-            "independent_failures": 2
-          }
-        ],
-        "prerequisite_not_yet_supported": true
-      },
-      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
     },
     {
       "id": "07905c96a5d9925c28ff24d3",
@@ -149899,17 +148714,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "0ae95e6cb05d5eed92f15ccd",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-3",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "0aea3fac53b2a996e35fc536",
       "source": "practice_task:kb:5.4.2:P11-5.4.2.s1-3-18",
       "target": "practice_level:11:5.4.2.s1:3",
@@ -151728,17 +150532,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "0d048a1c60039679c20246ac",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-31",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "0d095c6b4115a6ebd697e7fb",
       "source": "practice_task:kb:variant-v1:mixed_operations:2:25",
       "target": "practice_level:6:mixed_operations:2",
@@ -151901,17 +150694,6 @@
       "relation": "available_at",
       "task_number": 8,
       "branch": "roots",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "0d2db0d79d062d36d1b74a7b",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-15",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -152246,17 +151028,6 @@
         "prerequisite_not_yet_supported": true
       },
       "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
-    },
-    {
-      "id": "0d85b0d0fd4672a924e99cc5",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-0",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
     },
     {
       "id": "0d88a25118a9bfbc6b76197b",
@@ -152617,13 +151388,6 @@
         "remediation_stack_empty": true
       },
       "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
-    },
-    {
-      "id": "0de1d43f9c40a018592db735",
-      "source": "subtopic:2.1.1",
-      "target": "skill:calc_mixed",
-      "relation": "contains",
-      "source_file": "kb"
     },
     {
       "id": "0de1ee48ec7714c832c44af9",
@@ -153301,17 +152065,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "0eac92758f2ad0bf2883959f",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-15",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "0eb0864877a6643631b6e51c",
       "source": "practice_task:kb:power-root-v2:1.6.3.s1:1:41",
       "target": "practice_level:8:roots:1.6.3.s1:1",
@@ -153516,17 +152269,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "ordinary",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "0eed9f45e2e510edd24f9759",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-5",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -154609,17 +153351,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "mixed",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "104d4df0ced6b0ecafc0751e",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-27",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -156864,17 +155595,6 @@
       "target": "practice_level:6:1.3.5.s2:2",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "12c7e648ee4d601d1b503130",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-35",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -162608,17 +161328,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "19582b095ffa3e6a05c8d064",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-21",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "195e4e840ea2b3307e96fffe",
       "source": "practice_task:kb:variant-v1:1.3.6.s2:3:11",
       "target": "practice_level:6:decimal:1.3.6.s2:3",
@@ -164351,17 +163060,6 @@
       "target": "practice_level:10:9.3.1.s9:3",
       "relation": "available_at",
       "task_number": 10,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "1b486138f58bc775be263618",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-5",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -166655,17 +165353,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "1db07f78f530a0ddf18d25b2",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-7",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "1db092a8793e371397fdb828",
       "source": "section:3",
       "target": "topic:3.1",
@@ -167836,17 +166523,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "1ecb501ee040c2fa5a1058ea",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-22",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "1ecc578a8ec2c2381ed46262",
       "source": "practice_task:kb:variant-v1:1.3.3.s1:3:30",
       "target": "practice_level:6:decimal:1.3.3.s1:3",
@@ -168375,17 +167051,6 @@
       "target": "practice_level:6:mixed_subtraction:1",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "1f70fee89e34e4a202a1438c",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-11",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -172581,17 +171246,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "24132d85cc852acf1dea50b0",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-34",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "2414799fc4c3d9e5cf96e4a6",
       "source": "practice_task:kb:variant-v1:complex_fraction_expression:3:35",
       "target": "practice_level:6:complex_fraction_expression:3",
@@ -173863,17 +172517,6 @@
       "target": "practice_level:6:different_denominators:3",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "258c105e3c766896584d2180",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-17",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -177423,17 +176066,6 @@
       "task_number": 8
     },
     {
-      "id": "298b594eacf15b61360b1a79",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-21",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "298c53ab0979ee2af1388774",
       "source": "practice_task:kb:power-root-v2:1.6.3.s4:1:6",
       "target": "practice_level:8:mixed:1.6.3.s4:1",
@@ -178268,17 +176900,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "ordinary",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "2a4fa1c80f0938be709eeb33",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-19",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -180244,17 +178865,6 @@
       "target": "practice_level:10:9.3.2.s1:2",
       "relation": "available_at",
       "task_number": 10,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "2c7df22401cbcd4252f7a9c8",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-33",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -182718,17 +181328,6 @@
       "target": "practice_level:6:1.3.6.s2:2",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "2f256e236b5f50b866618c4d",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-26",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -185951,17 +184550,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "329b9c4aad61a0fa8b038b40",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-2",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "329c0212380661b4c2403f5c",
       "source": "practice_task:kb:variant-v1:fraction_division:3:31",
       "target": "practice_level:6:fraction_division:3",
@@ -187154,17 +185742,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "ordinary",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "33e38b275558fe034ce6077a",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-6",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -191727,17 +190304,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "3889487c59f094d3ee730644",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-3",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "388bad4f1c8f04c1d958efc4",
       "source": "subtopic:1.3.6",
       "target": "skill:fraction_decimal_divide",
@@ -192230,17 +190796,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "391d0d307f92694a73ff86b9",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-24",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "391ed5c4d62c5584788fbed0",
       "source": "practice_task:kb:power-root-v2:1.6.3.s4:2:38",
       "target": "practice_level:8:mixed:1.6.3.s4:2",
@@ -192577,17 +191132,6 @@
       "target": "practice_level:6:equivalent_fractions:2",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "398834d02aaf8a5b0424af73",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-30",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -193882,17 +192426,6 @@
       "target": "practice_level:6:1.3.3.s1:2",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "3ad0767062134b5c6d2bbee8",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-16",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -195287,14 +193820,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "3c96aec93f04df879183450d",
-      "source": "skill:calc_mixed",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "has_level",
-      "source_file": "formula_practice_routes.json",
-      "task_number": 12
-    },
-    {
       "id": "3c9739745ca891e4a9841337",
       "source": "skill:1.5.2.s3",
       "target": "practice_level:8:powers:1.5.2.s3:3",
@@ -196129,23 +194654,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "3de2960d7b17db2b8846a85a",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_unknown_square",
-      "relation": "helpful_before",
-      "scope": "preparation_12",
-      "review_status": "authored_route",
-      "diagnostic_use": true,
-      "provenance": "formula_practice_routes.json",
-      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-      "contexts": [
-        "preparation_12"
-      ],
-      "sources": [
-        "formula_practice_routes.json"
-      ]
-    },
-    {
       "id": "3de610cba41f1697eb190167",
       "source": "practice_task:kb:variant-v1:common_denominator:3:25",
       "target": "practice_level:6:mixed:common_denominator:3",
@@ -196385,17 +194893,6 @@
       "target": "practice_level:6:fraction_meaning:3",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "3e3682a8f86d267f53a8a68c",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-9",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -196963,17 +195460,6 @@
       "relation": "available_at",
       "task_number": 9,
       "branch": "linear",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "3ed25ab029b4bbd1b1b528d8",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-32",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -201174,17 +199660,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "43e5e5a33d0242bc9d6330cc",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-23",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "43f1cfa834e5b9b7d3294408",
       "source": "practice_task:kb:decimal-smooth:1.3.3.s1:3:30",
       "target": "practice_level:6:decimal:1.3.3.s1:3",
@@ -203756,17 +202231,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "46cebce09a4b85d3081a13ac",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-6",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "46d099c8c216d1618dc3103f",
       "source": "practice_task:kb:variant-v1:order_of_operations:1:45",
       "target": "practice_level:6:order_of_operations:1",
@@ -203975,17 +202439,6 @@
       "relation": "available_at",
       "task_number": 8,
       "branch": "powers",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "4704a39d395ad325b249d9cb",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-19",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -206642,17 +205095,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "4a0aae2c11773ba07e077bd5",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-26",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "4a18b2b064e4feb6e8b06c2c",
       "source": "practice_task:kb:1.3.6:P6-combined-fraction_decimal_add-1-13",
       "target": "practice_level:6:mixed:fraction_decimal_add:1",
@@ -206884,17 +205326,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "4a610c87f4ad6fff1f4c6236",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-34",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "4a65db2a2cdfaa9dc77eb810",
       "source": "practice_task:kb:2.1.1:P12-calc_unknown_product-1-14",
       "target": "practice_level:12:calc_unknown_product:1",
@@ -206922,17 +205353,6 @@
       "target": "practice_level:11:5.2.1.s1:1",
       "relation": "available_at",
       "task_number": 11,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "4a7b12fcaa6f7f6063488f9c",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-32",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -209587,17 +208007,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "4dcd6cdae15281fb289dfff5",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-11",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "4dcdb341c5c2c3d77041ce14",
       "source": "practice_task:kb:1.6.1:P7-roots-v2-1-23",
       "target": "practice_level:7:1.6.1.s2:1",
@@ -211070,17 +209479,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "mixed",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "4f83236fd3da50e5e4a94593",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-20",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -213031,17 +211429,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "51c6dc45c5e6172b48f15586",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-21",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "51c76121dd04bd4361da78f2",
       "source": "practice_task:kb:variant-v1:common_denominator:2:46",
       "target": "practice_level:6:common_denominator:2",
@@ -213453,17 +211840,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "52314a86112184f87003cf07",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-17",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "523d346e663d0a6db63351ee",
       "source": "practice_task:kb:variant-v1:mixed_conversion:3:25",
       "target": "practice_level:6:mixed_conversion:3",
@@ -213744,17 +212120,6 @@
       "relation": "available_at",
       "task_number": 8,
       "branch": "powers",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "5287dff19a113d941abfdc08",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-6",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -214048,17 +212413,6 @@
       "relation": "available_at",
       "task_number": 8,
       "branch": "mixed",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "52d0f9cb7429ecad9b544320",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-0",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -216847,17 +215201,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "5607ed1a3f4724bc0f9e7f58",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-20",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "56080183e5d65efae6b66a02",
       "source": "practice_task:kb:power-root-v2:1.5.2.s3:3:14",
       "target": "practice_level:8:mixed:1.5.2.s3:3",
@@ -218874,15 +217217,6 @@
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "5870ba4f0650e85d0cd373dd",
-      "source": "practice_path:12",
-      "target": "skill:calc_mixed",
-      "relation": "route_stage",
-      "source_file": "formula_practice_routes.json",
-      "order": 11,
-      "task_number": 12
     },
     {
       "id": "5870f49795014be01da15529",
@@ -223922,14 +222256,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "5e65e1d9ae001c64bb3dfa3c",
-      "source": "skill:calc_mixed",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "has_level",
-      "source_file": "formula_practice_routes.json",
-      "task_number": 12
-    },
-    {
       "id": "5e663c38a1fed0cba0288305",
       "source": "practice_task:kb:variant-v1:equivalent_fractions:2:45",
       "target": "practice_level:6:ordinary:equivalent_fractions:2",
@@ -224442,17 +222768,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "5ef036da054b576d96c27389",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-31",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "5ef09f023751f0f09ad3acfe",
       "source": "practice_task:kb:variant-v1:fraction_division:2:26",
       "target": "practice_level:6:ordinary:fraction_division:2",
@@ -224683,17 +222998,6 @@
       "target": "practice_level:6:1.3.4.s1:2",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "5f2884fe6de95b198b319de8",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-12",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -226186,17 +224490,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "60c8d28a4ae0c9f78419d068",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-15",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "60ca0ff4db582a52aba5c5bf",
       "source": "practice_task:kb:variant-v1:order_of_operations:3:5",
       "target": "practice_level:6:order_of_operations:3",
@@ -226704,17 +224997,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "ordinary",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "6169ec6fd1ffe85294fca393",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-33",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -229662,17 +227944,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "655973e745342440ef9d8e76",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-23",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "6561b4abd4e8e3abdca8cc91",
       "source": "practice_task:kb:variant-v1:fraction_division:1:24",
       "target": "practice_level:6:mixed:fraction_division:1",
@@ -231278,17 +229549,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "6738fd6f271aeb7ba57f106e",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-35",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "673905c058d3f7a95cfda296",
       "source": "practice_task:kb:1.3.6:P6-combined-fraction_decimal_expression-3-29",
       "target": "practice_level:6:mixed:fraction_decimal_expression:3",
@@ -231990,17 +230250,6 @@
       "target": "practice_level:10:9.3.2.s1:3",
       "relation": "available_at",
       "task_number": 10,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "6819374f335667e670f21ede",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-28",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -233720,17 +231969,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "6a20f439cd5374d934475786",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-7",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "6a221356fa1b91f5d9135e84",
       "source": "practice_task:kb:variant-v1:complex_fraction_expression:1:3",
       "target": "practice_level:6:ordinary:complex_fraction_expression:1",
@@ -234984,17 +233222,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "mixed",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "6b66165b2be75655e241cf4f",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-27",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -238413,17 +236640,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "6f960ffba324b82d670aa313",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-27",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "6f964cc5bac61940b3004732",
       "source": "practice_task:kb:power-root-v2:1.5.4.s3:1:26",
       "target": "practice_level:8:powers:1.5.4.s3:1",
@@ -240138,17 +238354,6 @@
       "target": "practice_level:6:1.3.6.s2:3",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "71d9d43d2fc0793ddcee0b2b",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-8",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -242043,17 +240248,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "740d3669b87ea9ee86b69735",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-0",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "7414f40cbb4ee303ba556641",
       "source": "practice_task:kb:variant-v1:common_denominator:1:10",
       "target": "practice_level:6:mixed:common_denominator:1",
@@ -243576,17 +241770,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "75e9a2bc515bd4e590650999",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-8",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "75ec4722c95826f1c7b5cb54",
       "source": "practice_task:kb:1.3.6:P6-combined-fraction_decimal_multiply-1-37",
       "target": "practice_level:6:mixed:fraction_decimal_multiply:1",
@@ -243669,17 +241852,6 @@
       "target": "practice_level:6:proper_improper:1",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "76080914152076864893d3b8",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-16",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -247842,17 +246014,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "7ac9b9cd80d48f633c297cba",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-1",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "7ad4e9e2dd026f44c9a6434f",
       "source": "practice_task:kb:variant-v1:1.3.6.s2:3:37",
       "target": "practice_level:6:decimal:1.3.6.s2:3",
@@ -249419,29 +247580,6 @@
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "7c9bee603f6a43cc7e08f782",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_unknown_linear",
-      "relation": "diagnostic_prerequisite",
-      "source_file": "formula_practice_routes.json",
-      "diagnostic_use": true,
-      "mastery_claim": false,
-      "entry_level": 1,
-      "return_to": "saved_parent_skill_and_level",
-      "condition": {
-        "any_of": [
-          {
-            "grounded_focus_on_prerequisite": true
-          },
-          {
-            "independent_failures": 2
-          }
-        ],
-        "prerequisite_not_yet_supported": true
-      },
-      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
     },
     {
       "id": "7c9c07fe891193a0d2218291",
@@ -254554,17 +252692,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "823573a9401b7698bb80783a",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-35",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "823a009c9d86ed4ea3233eeb",
       "source": "practice_task:kb:decimal-smooth:1.3.6.s1:2:44",
       "target": "practice_level:6:decimal:1.3.6.s1:2",
@@ -256749,17 +254876,6 @@
       "relation": "available_at",
       "task_number": 8,
       "branch": "mixed",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "84a8b45413d69fe9ed7d5cb7",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-20",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -261790,17 +259906,6 @@
       "task_number": 6
     },
     {
-      "id": "8a122ac77b1765c809e940ba",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-12",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "8a129f09d7955dcd51b427f9",
       "source": "skill:order_of_operations",
       "target": "practice_level:6:mixed:order_of_operations:3",
@@ -262103,17 +260208,6 @@
       "relation": "available_at",
       "task_number": 8,
       "branch": "roots",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "8a66d4df642bca247733a465",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-14",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -262928,17 +261022,6 @@
       "target": "practice_level:6:fraction_multiplication:3",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "8b63198810dcd334c90c54c5",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-29",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -264293,17 +262376,6 @@
       "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
     },
     {
-      "id": "8d06747585e3973dc2469379",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-25",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "8d155ea9125d53d7f710e6e4",
       "source": "practice_task:kb:2.1.1:P12-calc_unknown_product-1-0",
       "target": "practice_level:12:calc_unknown_product:1",
@@ -264564,17 +262636,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "8d55a61813dfbfb6e274b64b",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-30",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "8d55cd2e7cf24facf8875c42",
       "source": "practice_task:kb:variant-v1:mixed_addition:3:42",
       "target": "practice_level:6:mixed_addition:3",
@@ -264628,14 +262689,6 @@
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "8d5ed9e36bd366f2a34a80f4",
-      "source": "skill:calc_mixed",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "has_level",
-      "source_file": "formula_practice_routes.json",
-      "task_number": 12
     },
     {
       "id": "8d5f973357513a6f2db17fdc",
@@ -265666,23 +263719,6 @@
       "task_number": 6
     },
     {
-      "id": "8e5fd36ecb43b3d23a02113c",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_units",
-      "relation": "helpful_before",
-      "scope": "preparation_12",
-      "review_status": "authored_route",
-      "diagnostic_use": true,
-      "provenance": "formula_practice_routes.json",
-      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-      "contexts": [
-        "preparation_12"
-      ],
-      "sources": [
-        "formula_practice_routes.json"
-      ]
-    },
-    {
       "id": "8e60533e7adf7306429b2923",
       "source": "practice_task:kb:power-root-v2:1.5.4.s2:3:7",
       "target": "practice_level:8:powers:1.5.4.s2:3",
@@ -265711,17 +263747,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "ordinary",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "8e65fa7bbf51f780947d451c",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-9",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -269733,17 +267758,6 @@
       "target": "practice_level:11:5.3.1.s1:3",
       "relation": "available_at",
       "task_number": 11,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "92d71654a607a177396f5d19",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-4",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -280238,17 +278252,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "9e84d1eaf64db79976c4a079",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-2",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "9e8828a50411466f37d3b9bc",
       "source": "practice_task:kb:1.6.2:A-1.6.2-03",
       "target": "practice_level:8:roots:1.6.2.s4:2",
@@ -284692,17 +282695,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "a32dcf6200b9f33648474581",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-14",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "a3300fc2e76b6157bf7b95ec",
       "source": "practice_task:kb:equations-mix-v2:3.1.1.s1:1:9",
       "target": "practice_level:9:linear:3.1.1.s1:1",
@@ -285158,17 +283150,6 @@
       "target": "practice_level:11:5.3.1.s1:3",
       "relation": "available_at",
       "task_number": 11,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "a3b203d472aef2bdf4123dfd",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-22",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -287471,17 +285452,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "ordinary",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "a64e3de11316146c73045cd5",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-13",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -290042,17 +288012,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "a928182ed63b4a467c7e83b4",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-4",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "a9310b7b60ce2e3ef9a8505a",
       "source": "practice_task:kb:9.3.1:P10-s3-1-deck-7",
       "target": "practice_level:10:9.3.1.s3:1",
@@ -290879,17 +288838,6 @@
       "target": "practice_level:6:mixed_conversion:2",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "aa2643cd58ea03191f877dbe",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-25",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -291979,29 +289927,6 @@
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "ab83fcdc994d35eb25584b92",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_units",
-      "relation": "diagnostic_prerequisite",
-      "source_file": "formula_practice_routes.json",
-      "diagnostic_use": true,
-      "mastery_claim": false,
-      "entry_level": 1,
-      "return_to": "saved_parent_skill_and_level",
-      "condition": {
-        "any_of": [
-          {
-            "grounded_focus_on_prerequisite": true
-          },
-          {
-            "independent_failures": 2
-          }
-        ],
-        "prerequisite_not_yet_supported": true
-      },
-      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
     },
     {
       "id": "ab86707e68522a22f6d03e38",
@@ -300129,20 +298054,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "b47bfee62b21206f19fe9e72",
-      "source": "practice_level:12:calc_percent:3",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "advances_to",
-      "source_file": "formula_practice_routes.json",
-      "condition": {
-        "independent_successes": 2,
-        "assisted": false,
-        "distinct_tasks": true,
-        "remediation_stack_empty": true
-      },
-      "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
-    },
-    {
       "id": "b483bb2e64211c95b0dc1db0",
       "source": "practice_task:kb:variant-v1:proper_improper:2:27",
       "target": "practice_level:6:ordinary:proper_improper:2",
@@ -301747,17 +299658,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "b635dfb2bb38ebf090176a02",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-25",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "b637f5f463930aae15e88a23",
       "source": "practice_task:kb:1.2.2:B-1.2.2-005",
       "target": "practice_level:6:ordinary:equivalent_fractions:2",
@@ -301813,17 +299713,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "b6416994d53ef6d79d5c6a25",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-30",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "b64878bf3367741c12bf6d49",
       "source": "practice_task:kb:variant-v1:fraction_division:1:8",
       "target": "practice_level:6:fraction_division:1",
@@ -301874,17 +299763,6 @@
       "relation": "available_at",
       "task_number": 8,
       "branch": "powers",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "b659bf7079a05e1b587a17fb",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-29",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -303684,17 +301562,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "b82f2e012f5f899dae7d2fbc",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-31",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "b82f4b5be5212c73ad7b87b4",
       "source": "practice_task:kb:variant-v1:different_denominators:3:14",
       "target": "practice_level:6:mixed:different_denominators:3",
@@ -304110,17 +301977,6 @@
       "relation": "has_level",
       "source_file": "fraction_practice_routes.json",
       "task_number": 6
-    },
-    {
-      "id": "b8d69f9f6f4a254e3d9fde8b",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-13",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
     },
     {
       "id": "b8d6f70c2b13b30f788bda0b",
@@ -305043,17 +302899,6 @@
       "target": "practice_level:6:1.3.4.s1:1",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "b9cbb296784c3bf9aaf2e22a",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-10",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -315479,17 +313324,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "c641bb36944d30070c8d0535",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-29",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "c64a3c0a8b587aef3ad44b5b",
       "source": "practice_task:kb:equations-mix-v2:3.1.1.s1:1:19",
       "target": "practice_level:9:linear:3.1.1.s1:1",
@@ -318057,17 +315891,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "c8e89ff9b460478a92047120",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-24",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "c8e8f5ea0165016d86e7ecea",
       "source": "practice_task:kb:variant-v1:common_denominator:1:25",
       "target": "practice_level:6:ordinary:common_denominator:1",
@@ -320458,17 +318281,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "cb7840d7e80887994e833bde",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-16",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "cb7adfb4ebdc081aac070bd7",
       "source": "practice_task:kb:variant-v1:mixed_conversion:3:14",
       "target": "practice_level:6:mixed_conversion:3",
@@ -321033,17 +318845,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "decimal",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "cc37e2714eee178c42a4148f",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-33",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -322407,20 +320208,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "cd9d97df258ce9023068e9c0",
-      "source": "practice_level:12:calc_mixed:2",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "harder",
-      "source_file": "formula_practice_routes.json",
-      "condition": {
-        "independent_successes": 2,
-        "assisted": false,
-        "distinct_tasks": true,
-        "remediation_stack_empty": true
-      },
-      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
-    },
-    {
       "id": "cda1098115e838979cf9c3cb",
       "source": "practice_task:kb:1.2.5:small-mixed_multiplication-40",
       "target": "practice_level:6:ordinary:mixed_multiplication:1",
@@ -323710,17 +321497,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "cf3c6ad86d7757822e49cd62",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-18",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "cf3e90c7842c4ebd42535908",
       "source": "practice_task:kb:decimal-smooth:1.3.6.s1:3:79",
       "target": "practice_level:6:decimal:1.3.6.s1:3",
@@ -323827,20 +321603,6 @@
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "cf725d7b242a0ac96dba4a03",
-      "source": "practice_level:12:calc_mixed:1",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "harder",
-      "source_file": "formula_practice_routes.json",
-      "condition": {
-        "independent_successes": 2,
-        "assisted": false,
-        "distinct_tasks": true,
-        "remediation_stack_empty": true
-      },
-      "rationale": "После 2 самостоятельных успехов на разных заданиях — следующий уровень того же навыка."
     },
     {
       "id": "cf770673dedecb7857ad2219",
@@ -327705,17 +325467,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "d3b2cec8fdd3c1f73fecd7c5",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-5",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "d3b6f84037be681d28f174a5",
       "source": "practice_task:kb:variant-v1:1.3.4.s2:3:11",
       "target": "practice_level:6:decimal:1.3.4.s2:3",
@@ -328048,17 +325799,6 @@
       "relation": "available_at",
       "task_number": 9,
       "branch": "linear",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "d42b0b0d90fcd40f641b6744",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-19",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -328938,29 +326678,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "d50ca7e3a7a2ab9bc1fb2491",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_unknown_square",
-      "relation": "diagnostic_prerequisite",
-      "source_file": "formula_practice_routes.json",
-      "diagnostic_use": true,
-      "mastery_claim": false,
-      "entry_level": 1,
-      "return_to": "saved_parent_skill_and_level",
-      "condition": {
-        "any_of": [
-          {
-            "grounded_focus_on_prerequisite": true
-          },
-          {
-            "independent_failures": 2
-          }
-        ],
-        "prerequisite_not_yet_supported": true
-      },
-      "rationale": "При затруднении проверить этот навык отдельно. Связь не означает, что пробел уже подтверждён."
-    },
-    {
       "id": "d50cc90fda2c68b22a47e9dd",
       "source": "practice_task:kb:variant-v1:common_denominator:3:24",
       "target": "practice_level:6:ordinary:common_denominator:3",
@@ -329047,17 +326764,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "mixed",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "d521b5fb19596e88036d251f",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-9",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -330008,23 +327714,6 @@
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "d6502543aeb0adca300a53c5",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_unknown_linear",
-      "relation": "helpful_before",
-      "scope": "preparation_12",
-      "review_status": "authored_route",
-      "diagnostic_use": true,
-      "provenance": "formula_practice_routes.json",
-      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-      "contexts": [
-        "preparation_12"
-      ],
-      "sources": [
-        "formula_practice_routes.json"
-      ]
     },
     {
       "id": "d653a02e4c96619a4a8b76b9",
@@ -333015,17 +330704,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "d9d8ee9532bc0570ce2b4eb5",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-3",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "d9da27f5a531dacd66381db5",
       "source": "practice_task:kb:variant-v1:mixed_operations:1:6",
       "target": "practice_level:6:ordinary:mixed_operations:1",
@@ -334296,17 +331974,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "mixed",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "db2784b1b64d22fc0fa685a0",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-28",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -336510,17 +334177,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "dd75c0ddb31f992f69001b60",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-1",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "dd7c7492901f285a6d0f8283",
       "source": "practice_task:kb:equations-v1:3.1.1.s4:1:15",
       "target": "practice_level:9:linear:3.1.1.s4:1",
@@ -336614,17 +334270,6 @@
       "target": "practice_level:6:mixed_multiplication:3",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "dd8ad9c15e1b170546b5b5fb",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-26",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -337830,17 +335475,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "df0271f9f7cd83bd6676ee2a",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-11",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "df054a327a7959e68c1daf36",
       "source": "practice_task:kb:equations-v1:3.2.1.s2:3:17",
       "target": "practice_level:9:quadratic:3.2.1.s2:3",
@@ -338299,17 +335933,6 @@
       "target": "practice_level:6:mixed_conversion:1",
       "relation": "available_at",
       "task_number": 6,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "df7c9b2238e1c84fed8afce0",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-2",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
@@ -339413,17 +337036,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "e0ca175782982e7af0d9440a",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-1",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "e0cd35ef09f74639caef18b9",
       "source": "practice_task:kb:variant-v1:same_denominator:1:32",
       "target": "practice_level:6:mixed:same_denominator:1",
@@ -339998,17 +337610,6 @@
       "sources": [
         "preparation_skill_links.json"
       ]
-    },
-    {
-      "id": "e13b35e4f7dcd9b2abd6f915",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-7",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
     },
     {
       "id": "e13eb529300d101f3086dde5",
@@ -345278,14 +342879,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "e75f2027720745b970c6c755",
-      "source": "skill:calc_percent",
-      "target": "skill:calc_mixed",
-      "relation": "next_skill",
-      "source_file": "formula_practice_routes.json",
-      "rationale": "Следующий этап обучения; это порядок маршрута, а не обязательная математическая зависимость."
-    },
-    {
       "id": "e7612e39717b4b9cf5b3eca1",
       "source": "practice_level:6:mixed_addition:1",
       "target": "practice_level:6:mixed_addition:2",
@@ -346584,17 +344177,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "e90adc2cb9ea1dcf96d516cc",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-28",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "e90ec51cd7734f6f9096576c",
       "source": "practice_task:kb:decimal-smooth:1.3.3.s2:1:72",
       "target": "practice_level:6:decimal:1.3.3.s2:1",
@@ -347230,17 +344812,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "mixed",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "e9bf98b0cb30dbfd873f8f33",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-23",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -350587,17 +348158,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "ed73821411a3aec126f13fa7",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-24",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "ed7c65fa0c7dd63539478042",
       "source": "practice_task:kb:9.3.1:P10-s2-1-spinner-4",
       "target": "practice_level:10:9.3.1.s2:1",
@@ -351313,17 +348873,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "ee2ef0658b33d22ab047376b",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-8",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "ee305bd7310564af25b81988",
       "source": "practice_task:kb:equations-v1:3.1.1.s3:3:15",
       "target": "practice_level:9:linear:3.1.1.s3:3",
@@ -351643,23 +349192,6 @@
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "ee801e63bce4fcb714847a71",
-      "source": "skill:calc_mixed",
-      "target": "skill:calc_percent",
-      "relation": "helpful_before",
-      "scope": "preparation_12",
-      "review_status": "authored_route",
-      "diagnostic_use": true,
-      "provenance": "formula_practice_routes.json",
-      "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-      "contexts": [
-        "preparation_12"
-      ],
-      "sources": [
-        "formula_practice_routes.json"
-      ]
     },
     {
       "id": "ee82cee53b3a0f56e63d053b",
@@ -352595,17 +350127,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "ef93db4b546e47ec0009c6cd",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-32",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "ef96529fdb2cf29bfb750ca2",
       "source": "practice_task:kb:power-root-v2:1.6.1.s3:1:36",
       "target": "practice_level:8:roots:1.6.1.s3:1",
@@ -352657,17 +350178,6 @@
         "remediation_stack_empty": true
       },
       "rationale": "После закрепления сложного уровня — следующий навык с простого уровня. При временном спуске сначала вернуться к исходному навыку."
-    },
-    {
-      "id": "efa268475d5ec62bd6181325",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-18",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
     },
     {
       "id": "efa836e93743e5cc1a38be31",
@@ -358109,17 +355619,6 @@
       "task_number": 6
     },
     {
-      "id": "f54039816eabcb0d63a259d5",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-4",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "f542b1de52043ae5ea6e1a55",
       "source": "topic:1.1",
       "target": "subtopic:1.1.6",
@@ -358624,17 +356123,6 @@
       "relation": "available_at",
       "task_number": 8,
       "branch": "roots",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "f5e539b046dac59976d9a465",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-14",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -360085,17 +357573,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "f771e29f68cfeb8475cab875",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-10",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "f7756c7113252f1ca114a250",
       "source": "practice_task:kb:5.3.2:P11-quadratic_signs-2-16",
       "target": "practice_level:11:quadratic_signs:2",
@@ -360408,17 +357885,6 @@
       "relation": "available_at",
       "task_number": 6,
       "branch": "ordinary",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "f7d2bd24df255e6ee629eb00",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-2-18",
-      "target": "practice_level:12:calc_mixed:2",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -361396,17 +358862,6 @@
       "review_status": "practice_target_not_isolation"
     },
     {
-      "id": "f8efea7f8699deb7781ebcc8",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-10",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
       "id": "f8f50fa8a43854146d353d85",
       "source": "practice_task:kb:variant-v1:mixed_subtraction:1:25",
       "target": "practice_level:6:mixed_subtraction:1",
@@ -361979,17 +359434,6 @@
       "relation": "available_at",
       "task_number": 8,
       "branch": "mixed",
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "f9c1be6f3b4456921d4e4739",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-3-17",
-      "target": "practice_level:12:calc_mixed:3",
-      "relation": "available_at",
-      "task_number": 12,
-      "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,
       "review_status": "practice_target_not_isolation"
@@ -366147,17 +363591,6 @@
       "target": "practice_level:10:9.3.1.s5:2",
       "relation": "available_at",
       "task_number": 10,
-      "branch": null,
-      "source_file": "BankPractice.policy.pool",
-      "diagnostic_use": false,
-      "review_status": "practice_target_not_isolation"
-    },
-    {
-      "id": "fe45a212056bd8e694a72708",
-      "source": "practice_task:kb:2.1.1:P12-calc_mixed-1-22",
-      "target": "practice_level:12:calc_mixed:1",
-      "relation": "available_at",
-      "task_number": 12,
       "branch": null,
       "source_file": "BankPractice.policy.pool",
       "diagnostic_use": false,

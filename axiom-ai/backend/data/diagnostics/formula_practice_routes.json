@@ -33,8 +33,7 @@
     "calc_unknown_fraction",
     "calc_unknown_linear",
     "calc_unknown_square",
-    "calc_percent",
-    "calc_mixed"
+    "calc_percent"
   ],
   "prerequisites": {
     "calc_product": [],
@@ -72,12 +71,6 @@
     "calc_percent": [
       "calc_brackets",
       "calc_unknown_linear"
-    ],
-    "calc_mixed": [
-      "calc_units",
-      "calc_unknown_linear",
-      "calc_unknown_square",
-      "calc_percent"
     ]
   }
 }

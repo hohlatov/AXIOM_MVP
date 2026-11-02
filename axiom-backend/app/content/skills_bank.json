@@ -1,5 +1,5 @@
 {
- "bank_version": "4f5a916c4c15",
+ "bank_version": "27c0fca4fa28",
  "catalogue": {
   "sections": [
    {
@@ -5781,68 +5781,7 @@
           "available_difficulties": [],
           "exam_task_numbers": [],
           "graph_node_id": "skill:calc_mixed",
-          "prerequisite_links": [
-           {
-            "skill_id": "calc_units",
-            "relation": "helpful_before",
-            "scope": "preparation_12",
-            "review_status": "authored_route",
-            "diagnostic_use": true,
-            "provenance": "formula_practice_routes.json",
-            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-            "contexts": [
-             "preparation_12"
-            ],
-            "sources": [
-             "formula_practice_routes.json"
-            ]
-           },
-           {
-            "skill_id": "calc_unknown_linear",
-            "relation": "helpful_before",
-            "scope": "preparation_12",
-            "review_status": "authored_route",
-            "diagnostic_use": true,
-            "provenance": "formula_practice_routes.json",
-            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-            "contexts": [
-             "preparation_12"
-            ],
-            "sources": [
-             "formula_practice_routes.json"
-            ]
-           },
-           {
-            "skill_id": "calc_unknown_square",
-            "relation": "helpful_before",
-            "scope": "preparation_12",
-            "review_status": "authored_route",
-            "diagnostic_use": true,
-            "provenance": "formula_practice_routes.json",
-            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-            "contexts": [
-             "preparation_12"
-            ],
-            "sources": [
-             "formula_practice_routes.json"
-            ]
-           },
-           {
-            "skill_id": "calc_percent",
-            "relation": "helpful_before",
-            "scope": "preparation_12",
-            "review_status": "authored_route",
-            "diagnostic_use": true,
-            "provenance": "formula_practice_routes.json",
-            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
-            "contexts": [
-             "preparation_12"
-            ],
-            "sources": [
-             "formula_practice_routes.json"
-            ]
-           }
-          ]
+          "prerequisite_links": []
          }
         ],
         "difficulty_levels": {

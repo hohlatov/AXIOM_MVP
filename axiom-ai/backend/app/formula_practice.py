@@ -3,8 +3,8 @@ import ast
 import math
 from fractions import Fraction as F
 
-REVISION='formula-path-v6-unit-glossary'
-STAGES=[('calc_product','Подстановка и умножение'),('calc_quotient','Деление в формуле'),('calc_brackets','Скобки и порядок действий'),('calc_powers','Степени и корни в формулах'),('calc_units','Единицы измерения'),('calc_unknown_product','Неизвестный множитель'),('calc_unknown_fraction','Неизвестное в дроби'),('calc_unknown_linear','Несколько обратных действий'),('calc_unknown_square','Неизвестное в квадрате'),('calc_percent','Формулы с процентами'),('calc_mixed','Смешанные расчёты')]
+REVISION='formula-path-v7-without-mixed'
+STAGES=[('calc_product','Подстановка и умножение'),('calc_quotient','Деление в формуле'),('calc_brackets','Скобки и порядок действий'),('calc_powers','Степени и корни в формулах'),('calc_units','Единицы измерения'),('calc_unknown_product','Неизвестный множитель'),('calc_unknown_fraction','Неизвестное в дроби'),('calc_unknown_linear','Несколько обратных действий'),('calc_unknown_square','Неизвестное в квадрате'),('calc_percent','Формулы с процентами')]
 TITLES=dict(STAGES)
 # name: (left side, right side, displayed formula, context, units, inverse rules)
 FAMILIES={

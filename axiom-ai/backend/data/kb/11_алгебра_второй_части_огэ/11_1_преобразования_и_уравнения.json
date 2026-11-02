@@ -1,0 +1,1180 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "advanced",
+  "section_id": "11",
+  "section": "Алгебра второй части ОГЭ",
+  "topic_id": "11.1",
+  "topic": "Преобразования и уравнения",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "2.3",
+    "3.2"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 4,
+  "example_count": 20,
+  "assessment_task_count": 20,
+  "subtopics": [
+    {
+      "subtopic_id": "11.1.1",
+      "title": "Сложные рациональные выражения",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "11.1.1.s1",
+          "title": "раскладывать на множители"
+        },
+        {
+          "skill_id": "11.1.1.s2",
+          "title": "работать с ОДЗ"
+        },
+        {
+          "skill_id": "11.1.1.s3",
+          "title": "сокращать сложные дроби"
+        },
+        {
+          "skill_id": "11.1.1.s4",
+          "title": "доказывать тождества"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: раскладывать на множители; работать с ОДЗ; сокращать сложные дроби; доказывать тождества.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: factor, odz, cancel_terms, sign, identity.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Все дроби раскладываются на линейные множители; ОДЗ указывать явно; посторонние корни отсеивать с обоснованием.",
+          "Замена переменной — с обратным переходом к $x$; биквадратные уравнения с $t \\ge 0$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "11.1.1.factor",
+          "description": "Ошибка при разложении на множители (ФСУ, группировка)."
+        },
+        {
+          "error_code": "11.1.1.odz",
+          "description": "ОДЗ не указано или указано неполно."
+        },
+        {
+          "error_code": "11.1.1.cancel_terms",
+          "description": "Сокращены слагаемые, а не множители."
+        },
+        {
+          "error_code": "11.1.1.sign",
+          "description": "Потерян знак при работе с противоположными множителями."
+        },
+        {
+          "error_code": "11.1.1.identity",
+          "description": "Тождество «доказано» подстановкой числа."
+        }
+      ],
+      "prerequisites": [
+        "2.3.2",
+        "3.2.3"
+      ],
+      "examples": [
+        {
+          "id": "E-11.1.1-01",
+          "difficulty": 1,
+          "skill_id": "11.1.1.s1",
+          "skill": "раскладывать на множители",
+          "statement": "Разложите на множители: $a^2 - 4ab + 4b^2 - 9$.",
+          "answer": "$(a - 2b - 3)(a - 2b + 3)$",
+          "solution": "$(a - 2b)^2 - 3^2$ — разность квадратов.",
+          "common_mistake": "Группировать по два слагаемых без выделения квадрата.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-11.1.1-02",
+          "difficulty": 1,
+          "skill_id": "11.1.1.s2",
+          "skill": "работать с ОДЗ",
+          "statement": "Укажите ОДЗ выражения $\\dfrac{x + 3}{x^2 - x} - \\dfrac{2}{x - 1}$.",
+          "answer": "$x \\ne 0,\\ x \\ne 1$",
+          "solution": "$x^2 - x = x(x - 1) \\ne 0$; $x - 1 \\ne 0$.",
+          "common_mistake": "Учесть только один знаменатель.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-11.1.1-03",
+          "difficulty": 2,
+          "skill_id": "11.1.1.s3",
+          "skill": "сокращать сложные дроби",
+          "statement": "Сократите дробь $\\dfrac{x^3 - 8}{x^2 + 2x + 4}$.",
+          "answer": "$x - 2$",
+          "solution": "$x^3 - 8 = (x - 2)(x^2 + 2x + 4)$; знаменатель — неполный квадрат, всегда положителен.",
+          "common_mistake": "Сокращать $x^3$ и $x^2$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-11.1.1-04",
+          "difficulty": 2,
+          "skill_id": "11.1.1.s3",
+          "skill": "сокращать сложные дроби",
+          "statement": "Упростите $\\dfrac{a^2 - b^2}{a^2 + ab} : \\dfrac{a - b}{a}$.",
+          "answer": "$1$",
+          "solution": "$\\dfrac{(a - b)(a + b)}{a(a + b)} \\cdot \\dfrac{a}{a - b} = 1$ при $a \\ne 0$, $a \\ne \\pm b$.",
+          "common_mistake": "Умножить на дробь без переворота.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-11.1.1-05",
+          "difficulty": 3,
+          "skill_id": "11.1.1.s4",
+          "skill": "доказывать тождества",
+          "statement": "Докажите тождество $\\dfrac{1}{x - 1} - \\dfrac{1}{x + 1} - \\dfrac{2}{x^2 - 1} = 0$ при $x \\ne \\pm 1$.",
+          "answer": "тождество верно",
+          "solution": "Общий знаменатель $(x - 1)(x + 1)$: $\\dfrac{(x + 1) - (x - 1) - 2}{x^2 - 1} = \\dfrac{0}{x^2 - 1} = 0$.",
+          "common_mistake": "Проверить при одном значении $x$ и считать доказанным.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-11.1.1-01",
+          "difficulty": 1,
+          "skill_id": "11.1.1.s1",
+          "skill": "раскладывать на множители",
+          "statement": "Разложите на множители: $x^2 - 6x + 9 - y^2$.",
+          "answer": "$(x - 3 - y)(x - 3 + y)$",
+          "solution": "$(x - 3)^2 - y^2$.",
+          "diagnostic": {
+            "isolates": "11.1.1.s1",
+            "distractors": [
+              {
+                "answer": "$(x - 3)^2 - y^2$",
+                "error_code": "11.1.1.factor",
+                "hint": "Это ещё не произведение — примените разность квадратов."
+              },
+              {
+                "answer": "$(x - 3 - y)^2$",
+                "error_code": "11.1.1.factor",
+                "hint": "Разность квадратов даёт два разных множителя."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-11.1.1-02",
+          "difficulty": 1,
+          "skill_id": "11.1.1.s2",
+          "skill": "работать с ОДЗ",
+          "statement": "Найдите ОДЗ выражения $\\dfrac{5}{x^2 - 9} + \\dfrac{x}{x + 3}$.",
+          "answer": "$x \\ne \\pm 3$",
+          "solution": "$x^2 - 9 = (x-3)(x+3)$.",
+          "diagnostic": {
+            "isolates": "11.1.1.s2",
+            "distractors": [
+              {
+                "answer": "$x \\ne 3$",
+                "error_code": "11.1.1.odz",
+                "hint": "$x^2 - 9 = 0$ также при $x = -3$."
+              },
+              {
+                "answer": "$x \\ne -3$",
+                "error_code": "11.1.1.odz",
+                "hint": "Первый знаменатель обращается в нуль и при $x = 3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-11.1.1-03",
+          "difficulty": 2,
+          "skill_id": "11.1.1.s3",
+          "skill": "сокращать сложные дроби",
+          "statement": "Сократите дробь $\\dfrac{2x^2 - 8}{x^2 - 4x + 4}$.",
+          "answer": "$\\dfrac{2(x + 2)}{x - 2}$",
+          "solution": "$\\dfrac{2(x - 2)(x + 2)}{(x - 2)^2}$.",
+          "diagnostic": {
+            "isolates": "11.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$\\dfrac{2x^2}{x^2 - 4x}$",
+                "error_code": "11.1.1.cancel_terms",
+                "hint": "Сокращать можно только общие множители после разложения."
+              },
+              {
+                "answer": "$\\dfrac{x + 2}{x - 2}$",
+                "error_code": "11.1.1.factor",
+                "hint": "Потерян множитель $2$ из числителя."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-11.1.1-04",
+          "difficulty": 2,
+          "skill_id": "11.1.1.s3",
+          "skill": "сокращать сложные дроби",
+          "statement": "Упростите $\\left(\\dfrac{a}{a - 2} - \\dfrac{a}{a + 2}\\right) \\cdot \\dfrac{a^2 - 4}{4}$.",
+          "answer": "$a$",
+          "solution": "В скобке $\\dfrac{4a}{(a-2)(a+2)}$; умножаем на $\\dfrac{(a-2)(a+2)}{4}$.",
+          "diagnostic": {
+            "isolates": "11.1.1.s3",
+            "distractors": [
+              {
+                "answer": "$0$",
+                "error_code": "11.1.1.sign",
+                "hint": "Дроби с разными знаменателями не сокращаются до нуля: $a(a+2) - a(a-2) = 4a$."
+              },
+              {
+                "answer": "$a^2$",
+                "error_code": "11.1.1.factor",
+                "hint": "$\\dfrac{4a}{4} = a$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-11.1.1-05",
+          "difficulty": 3,
+          "skill_id": "11.1.1.s4",
+          "skill": "доказывать тождества",
+          "statement": "Докажите, что при $x \\ne 0$, $x \\ne 2$ значение выражения $\\dfrac{x}{x - 2} - \\dfrac{4}{x^2 - 2x} - \\dfrac{x + 2}{x}$ не зависит от $x$.",
+          "answer": "равно $0$",
+          "solution": "Общий знаменатель $x(x - 2)$: числитель $x^2 - 4 - (x + 2)(x - 2) = x^2 - 4 - x^2 + 4 = 0$.",
+          "diagnostic": {
+            "isolates": "11.1.1.s4",
+            "distractors": [
+              {
+                "answer": "равно $1$",
+                "error_code": "11.1.1.sign",
+                "hint": "$(x+2)(x-2) = x^2 - 4$, и $x^2 - 4 - (x^2 - 4) = 0$."
+              },
+              {
+                "answer": "при $x = 1$ получается $0$, значит доказано",
+                "error_code": "11.1.1.identity",
+                "hint": "Нужно преобразование для любого $x$ из ОДЗ, а не проверка одного значения."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "11.1.2",
+      "title": "Рациональные уравнения",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "11.1.2.s1",
+          "title": "находить ОДЗ"
+        },
+        {
+          "skill_id": "11.1.2.s2",
+          "title": "приводить к общему знаменателю"
+        },
+        {
+          "skill_id": "11.1.2.s3",
+          "title": "решать полученное уравнение"
+        },
+        {
+          "skill_id": "11.1.2.s4",
+          "title": "отсеивать посторонние корни"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: находить ОДЗ; приводить к общему знаменателю; решать полученное уравнение; отсеивать посторонние корни.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: odz, common_denom, solve, extraneous, lost.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Все дроби раскладываются на линейные множители; ОДЗ указывать явно; посторонние корни отсеивать с обоснованием.",
+          "Замена переменной — с обратным переходом к $x$; биквадратные уравнения с $t \\ge 0$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "11.1.2.odz",
+          "description": "ОДЗ не найдено."
+        },
+        {
+          "error_code": "11.1.2.common_denom",
+          "description": "Неверный общий знаменатель или потеря множителя при умножении."
+        },
+        {
+          "error_code": "11.1.2.solve",
+          "description": "Ошибка при решении полученного целого уравнения."
+        },
+        {
+          "error_code": "11.1.2.extraneous",
+          "description": "Посторонний корень не отсеян."
+        },
+        {
+          "error_code": "11.1.2.lost",
+          "description": "Потерян корень при делении на выражение с $x$."
+        }
+      ],
+      "prerequisites": [
+        "11.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-11.1.2-01",
+          "difficulty": 1,
+          "skill_id": "11.1.2.s1",
+          "skill": "находить ОДЗ",
+          "statement": "Найдите ОДЗ уравнения $\\dfrac{x}{x - 3} = \\dfrac{9}{x - 3} - 1$.",
+          "answer": "$x \\ne 3$",
+          "solution": "Единственный знаменатель $x - 3$.",
+          "common_mistake": "Не находить ОДЗ до решения.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-11.1.2-02",
+          "difficulty": 1,
+          "skill_id": "11.1.2.s4",
+          "skill": "отсеивать посторонние корни",
+          "statement": "Решите уравнение $\\dfrac{x^2}{x - 3} = \\dfrac{9}{x - 3}$.",
+          "answer": "$-3$",
+          "solution": "ОДЗ: $x \\ne 3$. $x^2 = 9 \\Rightarrow x = \\pm 3$; $x = 3$ не входит в ОДЗ, остаётся $x = -3$.",
+          "common_mistake": "Оставить оба корня.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-11.1.2-03",
+          "difficulty": 2,
+          "skill_id": "11.1.2.s2",
+          "skill": "приводить к общему знаменателю",
+          "statement": "Решите уравнение $\\dfrac{2}{x - 1} + \\dfrac{3}{x + 1} = \\dfrac{5}{x^2 - 1}$.",
+          "answer": "$1{,}2$",
+          "solution": "ОДЗ: $x \\ne \\pm 1$. Умножаем на $(x-1)(x+1)$: $2(x + 1) + 3(x - 1) = 5$, $5x - 1 = 5$, $x = 1{,}2$. Проверяем: $1{,}2 \\in$ ОДЗ. Ответ: $1{,}2$.",
+          "common_mistake": "Умножить только левую часть.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "E-11.1.2-04",
+          "difficulty": 2,
+          "skill_id": "11.1.2.s3",
+          "skill": "решать полученное уравнение",
+          "statement": "Решите уравнение $\\dfrac{x + 5}{x - 2} = \\dfrac{2x}{x - 2} - 1$.",
+          "answer": "корней нет",
+          "solution": "ОДЗ: $x \\ne 2$. Умножаем на $x - 2$: $x + 5 = 2x - (x - 2)$, то есть $x + 5 = x + 2$ — неверно при любом $x$. Корней нет.",
+          "common_mistake": "Не раскрыть $-(x - 2)$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-11.1.2-05",
+          "difficulty": 3,
+          "skill_id": "11.1.2.s4",
+          "skill": "отсеивать посторонние корни",
+          "statement": "Решите уравнение $\\dfrac{x^2 - 3x}{x - 3} = \\dfrac{x^2 - 9}{x - 3}$.",
+          "answer": "корней нет",
+          "solution": "ОДЗ: $x \\ne 3$. $x^2 - 3x = x^2 - 9$, $x = 3$ — не входит в ОДЗ.",
+          "common_mistake": "Записать ответ $3$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-11.1.2-01",
+          "difficulty": 1,
+          "skill_id": "11.1.2.s1",
+          "skill": "находить ОДЗ",
+          "statement": "Найдите ОДЗ уравнения $\\dfrac{3}{x + 4} - \\dfrac{x}{x^2 + 4x} = 1$.",
+          "answer": "$x \\ne 0,\\ x \\ne -4$",
+          "solution": "$x^2 + 4x = x(x + 4)$.",
+          "diagnostic": {
+            "isolates": "11.1.2.s1",
+            "distractors": [
+              {
+                "answer": "$x \\ne -4$",
+                "error_code": "11.1.2.odz",
+                "hint": "Второй знаменатель $x(x + 4)$ обращается в нуль и при $x = 0$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-11.1.2-02",
+          "difficulty": 1,
+          "skill_id": "11.1.2.s4",
+          "skill": "отсеивать посторонние корни",
+          "statement": "Решите уравнение $\\dfrac{x^2 - 16}{x + 4} = 0$.",
+          "answer": "$4$",
+          "solution": "ОДЗ: $x \\ne -4$. $x^2 = 16$, $x = \\pm 4$; $-4$ посторонний.",
+          "diagnostic": {
+            "isolates": "11.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$-4;\\ 4$",
+                "error_code": "11.1.2.extraneous",
+                "hint": "При $x = -4$ знаменатель равен нулю."
+              },
+              {
+                "answer": "$-4$",
+                "error_code": "11.1.2.extraneous",
+                "hint": "Нужно оставить корень, входящий в ОДЗ: $4$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number"
+        },
+        {
+          "id": "A-11.1.2-03",
+          "difficulty": 2,
+          "skill_id": "11.1.2.s2",
+          "skill": "приводить к общему знаменателю",
+          "statement": "Решите уравнение $\\dfrac{1}{x} + \\dfrac{1}{x + 2} = \\dfrac{3}{4}$.",
+          "answer": "$2;\\ -\\dfrac{4}{3}$",
+          "solution": "ОДЗ: $x \\ne 0, -2$. $4(x + 2) + 4x = 3x(x + 2)$, $3x^2 - 2x - 8 = 0$, $D = 100$, $x = 2$ или $x = -\\dfrac43$; оба в ОДЗ.",
+          "diagnostic": {
+            "isolates": "11.1.2.s2",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "11.1.2.solve",
+                "hint": "Квадратное уравнение $3x^2 - 2x - 8 = 0$ имеет два корня."
+              },
+              {
+                "answer": "$-\\dfrac{4}{3}$",
+                "error_code": "11.1.2.solve",
+                "hint": "$x = \\dfrac{2 + 10}{6} = 2$ — второй корень."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-11.1.2-04",
+          "difficulty": 2,
+          "skill_id": "11.1.2.s3",
+          "skill": "решать полученное уравнение",
+          "statement": "Решите уравнение $\\dfrac{x}{x - 2} - \\dfrac{8}{x^2 - 4} = 1$.",
+          "answer": "корней нет",
+          "solution": "ОДЗ: $x \\ne \\pm 2$. $x(x + 2) - 8 = x^2 - 4$, $2x = 4$, $x = 2$ — посторонний.",
+          "diagnostic": {
+            "isolates": "11.1.2.s3",
+            "distractors": [
+              {
+                "answer": "$2$",
+                "error_code": "11.1.2.extraneous",
+                "hint": "$x = 2$ не входит в ОДЗ."
+              },
+              {
+                "answer": "$-2$",
+                "error_code": "11.1.2.solve",
+                "hint": "Из $2x = 4$ следует $x = 2$, и он посторонний."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-11.1.2-05",
+          "difficulty": 3,
+          "skill_id": "11.1.2.s4",
+          "skill": "отсеивать посторонние корни",
+          "statement": "Решите уравнение $\\dfrac{x^2 + x}{x + 1} = \\dfrac{x^2 - 1}{x + 1} + 2$.",
+          "answer": "корней нет",
+          "solution": "ОДЗ: $x \\ne -1$. $x^2 + x = x^2 - 1 + 2x + 2$, $-x = 1$, $x = -1$ — посторонний.",
+          "diagnostic": {
+            "isolates": "11.1.2.s4",
+            "distractors": [
+              {
+                "answer": "$-1$",
+                "error_code": "11.1.2.extraneous",
+                "hint": "Знаменатель обращается в нуль при $x = -1$."
+              },
+              {
+                "answer": "$1$",
+                "error_code": "11.1.2.common_denom",
+                "hint": "Число $2$ надо умножить на $(x + 1)$: получаем $2x + 2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "11.1.3",
+      "title": "Уравнения высших степеней, сводимые к квадратным",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "11.1.3.s1",
+          "title": "использовать замену переменной"
+        },
+        {
+          "skill_id": "11.1.3.s2",
+          "title": "решать биквадратные уравнения"
+        },
+        {
+          "skill_id": "11.1.3.s3",
+          "title": "раскладывать на множители"
+        },
+        {
+          "skill_id": "11.1.3.s4",
+          "title": "отбирать допустимые корни"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать замену переменной; решать биквадратные уравнения; раскладывать на множители; отбирать допустимые корни.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: substitution, negative_t, lost, factor, count.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Все дроби раскладываются на линейные множители; ОДЗ указывать явно; посторонние корни отсеивать с обоснованием.",
+          "Замена переменной — с обратным переходом к $x$; биквадратные уравнения с $t \\ge 0$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "11.1.3.substitution",
+          "description": "Замена сделана, но обратный переход к $x$ не выполнен."
+        },
+        {
+          "error_code": "11.1.3.negative_t",
+          "description": "Не отброшено отрицательное значение $t = x^2$."
+        },
+        {
+          "error_code": "11.1.3.lost",
+          "description": "Потерян корень при делении на $x$ или на множитель."
+        },
+        {
+          "error_code": "11.1.3.factor",
+          "description": "Ошибка при разложении на множители."
+        },
+        {
+          "error_code": "11.1.3.count",
+          "description": "Часть корней потеряна при извлечении квадратного корня."
+        }
+      ],
+      "prerequisites": [
+        "11.1.2"
+      ],
+      "examples": [
+        {
+          "id": "E-11.1.3-01",
+          "difficulty": 1,
+          "skill_id": "11.1.3.s2",
+          "skill": "решать биквадратные уравнения",
+          "statement": "Решите уравнение $x^4 - 5x^2 + 4 = 0$.",
+          "answer": "$-2;\\ -1;\\ 1;\\ 2$",
+          "solution": "Замена $t = x^2 \\ge 0$: $t^2 - 5t + 4 = 0$, $t = 1$ или $t = 4$; $x = \\pm 1$, $x = \\pm 2$.",
+          "common_mistake": "Записать ответ $1;\\ 4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-11.1.3-02",
+          "difficulty": 1,
+          "skill_id": "11.1.3.s3",
+          "skill": "раскладывать на множители",
+          "statement": "Решите уравнение $x^3 - 4x = 0$.",
+          "answer": "$-2;\\ 0;\\ 2$",
+          "solution": "$x(x^2 - 4) = 0$, $x(x - 2)(x + 2) = 0$.",
+          "common_mistake": "Разделить на $x$ и потерять корень $0$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-11.1.3-03",
+          "difficulty": 2,
+          "skill_id": "11.1.3.s2",
+          "skill": "решать биквадратные уравнения",
+          "statement": "Решите уравнение $x^4 + 3x^2 - 4 = 0$.",
+          "answer": "$-1;\\ 1$",
+          "solution": "$t = x^2$: $t^2 + 3t - 4 = 0$, $t = 1$ или $t = -4$; $t = -4 < 0$ не подходит; $x^2 = 1$.",
+          "common_mistake": "Получить $x = \\pm 2$ из $t = -4$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-11.1.3-04",
+          "difficulty": 2,
+          "skill_id": "11.1.3.s1",
+          "skill": "использовать замену переменной",
+          "statement": "Решите уравнение $(x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0$.",
+          "answer": "$-1;\\ 1;\\ 2;\\ 4$",
+          "solution": "$t = x^2 - 3x$: $t^2 - 2t - 8 = 0$, $t = 4$ или $t = -2$. $x^2 - 3x = 4 \\Rightarrow x = 4, -1$; $x^2 - 3x = -2 \\Rightarrow x = 1, 2$. Ответ: $-1;\\ 1;\\ 2;\\ 4$.",
+          "common_mistake": "Остановиться на значениях $t$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "E-11.1.3-05",
+          "difficulty": 3,
+          "skill_id": "11.1.3.s4",
+          "skill": "отбирать допустимые корни",
+          "statement": "Решите уравнение $x^3 - 2x^2 - 9x + 18 = 0$.",
+          "answer": "$-3;\\ 2;\\ 3$",
+          "solution": "Группировка: $x^2(x - 2) - 9(x - 2) = (x - 2)(x^2 - 9) = (x - 2)(x - 3)(x + 3)$.",
+          "common_mistake": "Найти один корень подбором и остановиться.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-11.1.3-01",
+          "difficulty": 1,
+          "skill_id": "11.1.3.s2",
+          "skill": "решать биквадратные уравнения",
+          "statement": "Решите уравнение $x^4 - 13x^2 + 36 = 0$.",
+          "answer": "$-3;\\ -2;\\ 2;\\ 3$",
+          "solution": "$t^2 - 13t + 36 = 0$, $t = 4$ или $t = 9$.",
+          "diagnostic": {
+            "isolates": "11.1.3.s2",
+            "distractors": [
+              {
+                "answer": "$4;\\ 9$",
+                "error_code": "11.1.3.substitution",
+                "hint": "Это значения $t = x^2$; вернитесь к $x$."
+              },
+              {
+                "answer": "$2;\\ 3$",
+                "error_code": "11.1.3.count",
+                "hint": "$x^2 = 4$ даёт $x = \\pm 2$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-11.1.3-02",
+          "difficulty": 1,
+          "skill_id": "11.1.3.s3",
+          "skill": "раскладывать на множители",
+          "statement": "Решите уравнение $x^3 = 9x$.",
+          "answer": "$-3;\\ 0;\\ 3$",
+          "solution": "$x(x^2 - 9) = 0$.",
+          "diagnostic": {
+            "isolates": "11.1.3.s3",
+            "distractors": [
+              {
+                "answer": "$-3;\\ 3$",
+                "error_code": "11.1.3.lost",
+                "hint": "При делении на $x$ теряется корень $0$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-11.1.3-03",
+          "difficulty": 2,
+          "skill_id": "11.1.3.s2",
+          "skill": "решать биквадратные уравнения",
+          "statement": "Решите уравнение $x^4 - x^2 - 12 = 0$.",
+          "answer": "$-2;\\ 2$",
+          "solution": "$t^2 - t - 12 = 0$, $t = 4$ или $t = -3$ (не подходит).",
+          "diagnostic": {
+            "isolates": "11.1.3.s2",
+            "distractors": [
+              {
+                "answer": "$-2;\\ 2;\\ \\pm\\sqrt{3}$",
+                "error_code": "11.1.3.negative_t",
+                "hint": "$x^2 = -3$ решений не имеет."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-11.1.3-04",
+          "difficulty": 2,
+          "skill_id": "11.1.3.s1",
+          "skill": "использовать замену переменной",
+          "statement": "Решите уравнение $(x^2 + x)^2 - 8(x^2 + x) + 12 = 0$.",
+          "answer": "$-3;\\ -2;\\ 1;\\ 2$",
+          "solution": "$t = x^2 + x$: $t = 2$ или $t = 6$. $x^2 + x - 2 = 0 \\Rightarrow 1, -2$; $x^2 + x - 6 = 0 \\Rightarrow 2, -3$.",
+          "diagnostic": {
+            "isolates": "11.1.3.s1",
+            "distractors": [
+              {
+                "answer": "$2;\\ 6$",
+                "error_code": "11.1.3.substitution",
+                "hint": "Найдены только значения $t$."
+              },
+              {
+                "answer": "$1;\\ -2$",
+                "error_code": "11.1.3.count",
+                "hint": "Случай $t = 6$ даёт ещё два корня."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        },
+        {
+          "id": "A-11.1.3-05",
+          "difficulty": 3,
+          "skill_id": "11.1.3.s4",
+          "skill": "отбирать допустимые корни",
+          "statement": "Решите уравнение $x^3 + 3x^2 - 4x - 12 = 0$.",
+          "answer": "$-3;\\ -2;\\ 2$",
+          "solution": "$x^2(x + 3) - 4(x + 3) = (x + 3)(x - 2)(x + 2)$.",
+          "diagnostic": {
+            "isolates": "11.1.3.s4",
+            "distractors": [
+              {
+                "answer": "$-3$",
+                "error_code": "11.1.3.factor",
+                "hint": "После вынесения $(x + 3)$ остаётся $x^2 - 4$ с двумя корнями."
+              },
+              {
+                "answer": "$3;\\ 2;\\ -2$",
+                "error_code": "11.1.3.factor",
+                "hint": "Множитель $(x + 3)$ даёт корень $-3$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "number_set"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "11.1.4",
+      "title": "Системы нелинейных уравнений",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "11.1.4.s1",
+          "title": "использовать подстановку"
+        },
+        {
+          "skill_id": "11.1.4.s2",
+          "title": "использовать алгебраическое сложение"
+        },
+        {
+          "skill_id": "11.1.4.s3",
+          "title": "интерпретировать пересечение графиков"
+        },
+        {
+          "skill_id": "11.1.4.s4",
+          "title": "отбирать решения"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать подстановку; использовать алгебраическое сложение; интерпретировать пересечение графиков; отбирать решения.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: substitution, pairs, graph, select, add.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "Все дроби раскладываются на линейные множители; ОДЗ указывать явно; посторонние корни отсеивать с обоснованием.",
+          "Замена переменной — с обратным переходом к $x$; биквадратные уравнения с $t \\ge 0$."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "11.1.4.substitution",
+          "description": "Ошибка при подстановке."
+        },
+        {
+          "error_code": "11.1.4.pairs",
+          "description": "Найдены $x$, но не найдены соответствующие $y$ (или перепутаны пары)."
+        },
+        {
+          "error_code": "11.1.4.graph",
+          "description": "Неверная интерпретация числа решений."
+        },
+        {
+          "error_code": "11.1.4.select",
+          "description": "Не отброшено решение, не удовлетворяющее условию."
+        },
+        {
+          "error_code": "11.1.4.add",
+          "description": "Ошибка при сложении уравнений."
+        }
+      ],
+      "prerequisites": [
+        "11.1.3"
+      ],
+      "examples": [
+        {
+          "id": "E-11.1.4-01",
+          "difficulty": 1,
+          "skill_id": "11.1.4.s1",
+          "skill": "использовать подстановку",
+          "statement": "Решите систему $\\begin{cases} y = x + 1, \\\\ x^2 + y = 3. \\end{cases}$",
+          "answer": "$(-2;\\ -1),\\ (1;\\ 2)$",
+          "solution": "$x^2 + x + 1 = 3$, $x^2 + x - 2 = 0$, $x = 1$ или $x = -2$; $y = 2$ или $y = -1$.",
+          "common_mistake": "Найти только $x$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point_set"
+        },
+        {
+          "id": "E-11.1.4-02",
+          "difficulty": 1,
+          "skill_id": "11.1.4.s3",
+          "skill": "интерпретировать пересечение графиков",
+          "statement": "Сколько общих точек имеют парабола $y = x^2$ и прямая $y = 4$?",
+          "answer": "две",
+          "solution": "$x^2 = 4$ — два решения.",
+          "common_mistake": "Ответить «одна».",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "E-11.1.4-03",
+          "difficulty": 2,
+          "skill_id": "11.1.4.s2",
+          "skill": "использовать алгебраическое сложение",
+          "statement": "Решите систему $\\begin{cases} x^2 + y^2 = 25, \\\\ x^2 - y^2 = 7. \\end{cases}$",
+          "answer": "$(\\pm 4;\\ \\pm 3)$ — четыре пары",
+          "solution": "Складываем: $2x^2 = 32$, $x^2 = 16$, $x = \\pm 4$; $y^2 = 9$, $y = \\pm 3$. Все четыре комбинации подходят.",
+          "common_mistake": "Записать только $(4;3)$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "E-11.1.4-04",
+          "difficulty": 2,
+          "skill_id": "11.1.4.s1",
+          "skill": "использовать подстановку",
+          "statement": "Решите систему $\\begin{cases} xy = 6, \\\\ x + y = 5. \\end{cases}$",
+          "answer": "$(2;\\ 3),\\ (3;\\ 2)$",
+          "solution": "$y = 5 - x$: $x(5 - x) = 6$, $x^2 - 5x + 6 = 0$.",
+          "common_mistake": "Считать $(2;3)$ и $(3;2)$ одним решением.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point_set"
+        },
+        {
+          "id": "E-11.1.4-05",
+          "difficulty": 3,
+          "skill_id": "11.1.4.s4",
+          "skill": "отбирать решения",
+          "statement": "Решите систему $\\begin{cases} x^2 - y = 1, \\\\ x - y = -1. \\end{cases}$ Укажите решение с наибольшим $x$.",
+          "answer": "$(2;\\ 3)$",
+          "solution": "$y = x + 1$: $x^2 - x - 1 = 1$, $x^2 - x - 2 = 0$, $x = 2$ или $x = -1$; пары $(2;3)$, $(-1;0)$.",
+          "common_mistake": "Не проверить, какое решение просят.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-11.1.4-01",
+          "difficulty": 1,
+          "skill_id": "11.1.4.s1",
+          "skill": "использовать подстановку",
+          "statement": "Решите систему $\\begin{cases} y = 2x, \\\\ x^2 + y^2 = 20. \\end{cases}$",
+          "answer": "$(2;\\ 4),\\ (-2;\\ -4)$",
+          "solution": "$5x^2 = 20$, $x = \\pm 2$.",
+          "diagnostic": {
+            "isolates": "11.1.4.s1",
+            "distractors": [
+              {
+                "answer": "$(2;\\ 4)$",
+                "error_code": "11.1.4.pairs",
+                "hint": "$x^2 = 4$ даёт и $x = -2$."
+              },
+              {
+                "answer": "$(\\pm 2;\\ \\pm 4)$ — четыре пары",
+                "error_code": "11.1.4.pairs",
+                "hint": "$y = 2x$ фиксирует знак $y$ по знаку $x$: только две пары."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point_set"
+        },
+        {
+          "id": "A-11.1.4-02",
+          "difficulty": 1,
+          "skill_id": "11.1.4.s3",
+          "skill": "интерпретировать пересечение графиков",
+          "statement": "Сколько решений имеет система $\\begin{cases} y = x^2, \\\\ y = -1? \\end{cases}$",
+          "answer": "ни одного",
+          "solution": "$x^2 = -1$ невозможно; парабола выше прямой.",
+          "diagnostic": {
+            "isolates": "11.1.4.s3",
+            "distractors": [
+              {
+                "answer": "одно",
+                "error_code": "11.1.4.graph",
+                "hint": "$x^2 = -1$ не имеет решений."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "text"
+        },
+        {
+          "id": "A-11.1.4-03",
+          "difficulty": 2,
+          "skill_id": "11.1.4.s2",
+          "skill": "использовать алгебраическое сложение",
+          "statement": "Решите систему $\\begin{cases} x^2 + y^2 = 13, \\\\ x^2 - y^2 = 5. \\end{cases}$",
+          "answer": "$(\\pm 3;\\ \\pm 2)$ — четыре пары",
+          "solution": "$2x^2 = 18$, $x = \\pm 3$; $y^2 = 4$.",
+          "diagnostic": {
+            "isolates": "11.1.4.s2",
+            "distractors": [
+              {
+                "answer": "$(3;\\ 2)$",
+                "error_code": "11.1.4.pairs",
+                "hint": "Знаки $x$ и $y$ независимы — четыре решения."
+              },
+              {
+                "answer": "$x^2 = 9,\\ y^2 = 4$",
+                "error_code": "11.1.4.substitution",
+                "hint": "Нужно указать пары $(x; y)$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "expression"
+        },
+        {
+          "id": "A-11.1.4-04",
+          "difficulty": 2,
+          "skill_id": "11.1.4.s1",
+          "skill": "использовать подстановку",
+          "statement": "Решите систему $\\begin{cases} x - y = 2, \\\\ xy = 15. \\end{cases}$",
+          "answer": "$(5;\\ 3),\\ (-3;\\ -5)$",
+          "solution": "$x = y + 2$: $y^2 + 2y - 15 = 0$, $y = 3$ или $y = -5$.",
+          "diagnostic": {
+            "isolates": "11.1.4.s1",
+            "distractors": [
+              {
+                "answer": "$(5;\\ 3)$",
+                "error_code": "11.1.4.pairs",
+                "hint": "Квадратное уравнение даёт и $y = -5$."
+              },
+              {
+                "answer": "$(3;\\ 5),\\ (-5;\\ -3)$",
+                "error_code": "11.1.4.pairs",
+                "hint": "$x = y + 2$: при $y = 3$ будет $x = 5$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point_set"
+        },
+        {
+          "id": "A-11.1.4-05",
+          "difficulty": 3,
+          "skill_id": "11.1.4.s4",
+          "skill": "отбирать решения",
+          "statement": "Решите систему $\\begin{cases} x^2 + y = 7, \\\\ x + y = 5, \\end{cases}$ и укажите решение, в котором $x < 0$.",
+          "answer": "$(-1;\\ 6)$",
+          "solution": "$y = 5 - x$: $x^2 - x - 2 = 0$, $x = 2$ или $x = -1$; пары $(2;3)$ и $(-1;6)$.",
+          "diagnostic": {
+            "isolates": "11.1.4.s4",
+            "distractors": [
+              {
+                "answer": "$(2;\\ 3)$",
+                "error_code": "11.1.4.select",
+                "hint": "Просят решение с отрицательным $x$."
+              },
+              {
+                "answer": "$(-1;\\ 4)$",
+                "error_code": "11.1.4.substitution",
+                "hint": "$y = 5 - (-1) = 6$."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "point"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}

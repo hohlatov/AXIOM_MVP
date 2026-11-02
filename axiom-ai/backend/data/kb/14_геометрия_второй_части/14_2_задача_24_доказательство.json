@@ -1,0 +1,943 @@
+{
+  "schema_version": "2.1",
+  "course": "ОГЭ по математике",
+  "level": "advanced",
+  "section_id": "14",
+  "section": "Геометрия второй части",
+  "topic_id": "14.2",
+  "topic": "Задача 24 — доказательство",
+  "architecture": "hybrid_llm_generation",
+  "notation": "latex",
+  "prerequisites": [
+    "14.1"
+  ],
+  "oge_kim_relevance": true,
+  "content_status": "authored",
+  "generation_policy": {
+    "primary_training_source": "llm_generation",
+    "use_examples_as_few_shot": true,
+    "avoid_recent_student_tasks": true,
+    "validate_answer_before_delivery": true,
+    "fixed_tasks_for_assessment": true,
+    "assessment_policy": "Использовать только фиксированные задания из assessment_pool; тренировочные задания генерировать LLM.",
+    "adaptive_generation": {
+      "use_student_error_history": true,
+      "adjust_difficulty_by_performance": true,
+      "target_weak_skills": true
+    }
+  },
+  "subtopic_count": 2,
+  "example_count": 10,
+  "assessment_task_count": 10,
+  "subtopics": [
+    {
+      "subtopic_id": "14.2.1",
+      "title": "Доказательства в треугольниках",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "14.2.1.s1",
+          "title": "выбирать признак равенства или подобия"
+        },
+        {
+          "skill_id": "14.2.1.s2",
+          "title": "строить логическую цепочку"
+        },
+        {
+          "skill_id": "14.2.1.s3",
+          "title": "обосновывать равенства углов и отрезков"
+        },
+        {
+          "skill_id": "14.2.1.s4",
+          "title": "оформлять доказательство"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: выбирать признак равенства или подобия; строить логическую цепочку; обосновывать равенства углов и отрезков; оформлять доказательство.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: criterion, missing, circular, conclusion, format.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "answer = «доказано»; solution — доказательство со ссылками на признаки/теоремы; distractors — дефектные рассуждения (порочный круг, несуществующий признак, пропущенный вывод)."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "14.2.1.criterion",
+          "description": "Выбран неверный или несуществующий признак равенства."
+        },
+        {
+          "error_code": "14.2.1.missing",
+          "description": "Не указан один из равных элементов (общая сторона, вертикальные углы)."
+        },
+        {
+          "error_code": "14.2.1.circular",
+          "description": "Использовано доказываемое утверждение."
+        },
+        {
+          "error_code": "14.2.1.conclusion",
+          "description": "После доказательства равенства треугольников не сделан вывод о нужных элементах."
+        },
+        {
+          "error_code": "14.2.1.format",
+          "description": "Утверждения приведены без ссылок на теоремы."
+        }
+      ],
+      "prerequisites": [
+        "14.1.1"
+      ],
+      "examples": [
+        {
+          "id": "E-14.2.1-01",
+          "difficulty": 1,
+          "skill_id": "14.2.1.s1",
+          "skill": "выбирать признак равенства или подобия",
+          "statement": "В равнобедренном треугольнике $ABC$ ($AB = BC$) проведены медианы $AM$ и $CK$. Докажите, что $AM = CK$.",
+          "answer": "доказано",
+          "solution": "$BM = BK$ как половины равных сторон, $AB = CB$, $\\angle B$ общий. $\\triangle ABM = \\triangle CBK$ по двум сторонам и углу между ними, значит $AM = CK$.",
+          "common_mistake": "Считать $AM$ и $CK$ высотами.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "E-14.2.1-02",
+          "difficulty": 1,
+          "skill_id": "14.2.1.s3",
+          "skill": "обосновывать равенства углов и отрезков",
+          "statement": "В треугольнике $ABC$ биссектриса $BD$ является высотой. Докажите, что $AB = BC$.",
+          "answer": "доказано",
+          "solution": "В $\\triangle ABD$ и $\\triangle CBD$: $BD$ общая, $\\angle ABD = \\angle CBD$, $\\angle ADB = \\angle CDB = 90^\\circ$. Треугольники равны по стороне и двум прилежащим углам, откуда $AB = BC$.",
+          "common_mistake": "Ссылаться на свойство равнобедренного треугольника — это доказываемый факт.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "E-14.2.1-03",
+          "difficulty": 2,
+          "skill_id": "14.2.1.s2",
+          "skill": "строить логическую цепочку",
+          "statement": "Отрезки $AB$ и $CD$ пересекаются в точке $O$, являющейся серединой каждого из них. Докажите, что $AC \\parallel BD$.",
+          "answer": "доказано",
+          "solution": "$AO = OB$, $CO = OD$, $\\angle AOC = \\angle BOD$ (вертикальные). $\\triangle AOC = \\triangle BOD$ по двум сторонам и углу между ними, значит $\\angle CAO = \\angle DBO$. Это накрест лежащие углы при прямых $AC$, $BD$ и секущей $AB$, поэтому $AC \\parallel BD$.",
+          "common_mistake": "Не назвать углы накрест лежащими.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "E-14.2.1-04",
+          "difficulty": 2,
+          "skill_id": "14.2.1.s4",
+          "skill": "оформлять доказательство",
+          "statement": "Докажите, что медиана, проведённая к основанию равнобедренного треугольника, является его биссектрисой.",
+          "answer": "доказано",
+          "solution": "$\\triangle ABC$, $AB = BC$, $BM$ — медиана. $\\triangle ABM = \\triangle CBM$ по трём сторонам ($AB = CB$, $AM = MC$, $BM$ общая), значит $\\angle ABM = \\angle CBM$.",
+          "common_mistake": "Пропустить общую сторону $BM$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "E-14.2.1-05",
+          "difficulty": 3,
+          "skill_id": "14.2.1.s2",
+          "skill": "строить логическую цепочку",
+          "statement": "В треугольнике $ABC$ $AB = AC$. На сторонах $AB$ и $AC$ отмечены точки $K$ и $M$ так, что $AK = AM$; отрезки $BM$ и $CK$ пересекаются в точке $O$. Докажите, что треугольник $BOC$ равнобедренный.",
+          "answer": "доказано",
+          "solution": "$\\triangle ABM = \\triangle ACK$ по двум сторонам и углу между ними ($AB = AC$, $AM = AK$, $\\angle A$ общий), значит $\\angle ABM = \\angle ACK$. Так как $\\angle ABC = \\angle ACB$, то $\\angle OBC = \\angle ABC - \\angle ABM = \\angle ACB - \\angle ACK = \\angle OCB$; треугольник $BOC$ равнобедренный.",
+          "common_mistake": "Остановиться на равенстве $\\angle ABM = \\angle ACK$.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                4,
+                7
+              ],
+              "B": [
+                0,
+                0
+              ],
+              "C": [
+                8,
+                0
+              ],
+              "K": [
+                1.6,
+                2.8
+              ],
+              "M": [
+                6.4,
+                2.8
+              ],
+              "O": [
+                4,
+                1.75
+              ]
+            },
+            "elements": [
+              {
+                "kind": "polygon",
+                "vertices": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "kind": "segment",
+                "from": "B",
+                "to": "M"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "K"
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "A",
+                  "K"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "A",
+                  "M"
+                ],
+                "count": 1
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-14.2.1-01",
+          "difficulty": 1,
+          "skill_id": "14.2.1.s1",
+          "skill": "выбирать признак равенства или подобия",
+          "statement": "В треугольнике $ABC$ $AB = AC$, точка $D$ — середина $BC$. Докажите, что $\\angle BAD = \\angle CAD$.",
+          "answer": "доказано",
+          "solution": "$\\triangle ABD = \\triangle ACD$ по трём сторонам ($AB = AC$, $BD = DC$, $AD$ общая), откуда $\\angle BAD = \\angle CAD$.",
+          "diagnostic": {
+            "isolates": "14.2.1.s1",
+            "distractors": [
+              {
+                "answer": "$AD$ — биссектриса, так как в равнобедренном треугольнике медиана является биссектрисой",
+                "error_code": "14.2.1.circular",
+                "hint": "Это и требуется доказать; нужно равенство треугольников."
+              },
+              {
+                "answer": "$\\triangle ABD = \\triangle ACD$ по двум сторонам ($AB = AC$, $BD = DC$)",
+                "error_code": "14.2.1.missing",
+                "hint": "Двух сторон недостаточно: добавьте общую сторону $AD$ или угол между сторонами."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "A-14.2.1-02",
+          "difficulty": 1,
+          "skill_id": "14.2.1.s3",
+          "skill": "обосновывать равенства углов и отрезков",
+          "statement": "Четырёхугольник $ABCD$: $AB = CD$, $AD = BC$. Докажите, что $\\angle ABD = \\angle CDB$.",
+          "answer": "доказано",
+          "solution": "$\\triangle ABD = \\triangle CDB$ по трём сторонам ($BD$ общая), значит соответственные углы $ABD$ и $CDB$ равны.",
+          "diagnostic": {
+            "isolates": "14.2.1.s3",
+            "distractors": [
+              {
+                "answer": "$ABCD$ — параллелограмм, поэтому углы равны как накрест лежащие",
+                "error_code": "14.2.1.circular",
+                "hint": "Параллельность сторон ещё не установлена; используйте равенство треугольников."
+              },
+              {
+                "answer": "$\\triangle ABD = \\triangle CBD$",
+                "error_code": "14.2.1.conclusion",
+                "hint": "Соответствие вершин: $A \\to C$, $B \\to D$, $D \\to B$; иначе выводится не тот угол."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "A-14.2.1-03",
+          "difficulty": 2,
+          "skill_id": "14.2.1.s2",
+          "skill": "строить логическую цепочку",
+          "statement": "В треугольнике $ABC$ высоты $AA_1$ и $CC_1$ равны. Докажите, что $AB = BC$.",
+          "answer": "доказано",
+          "solution": "Прямоугольные $\\triangle ABA_1$ и $\\triangle CBC_1$: $\\angle B$ общий, катеты $AA_1 = CC_1$. Треугольники равны по катету и противолежащему острому углу, значит гипотенузы $AB = CB$.",
+          "diagnostic": {
+            "isolates": "14.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$\\triangle ABA_1 = \\triangle CBC_1$ по катету и гипотенузе",
+                "error_code": "14.2.1.criterion",
+                "hint": "Гипотенузы $AB$ и $CB$ — это то, что доказывается."
+              },
+              {
+                "answer": "Высоты равны, значит треугольник равнобедренный",
+                "error_code": "14.2.1.format",
+                "hint": "Нужно обосновать через равенство треугольников."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "A-14.2.1-04",
+          "difficulty": 2,
+          "skill_id": "14.2.1.s4",
+          "skill": "оформлять доказательство",
+          "statement": "Докажите, что биссектрисы углов при основании равнобедренного треугольника равны.",
+          "answer": "доказано",
+          "solution": "$\\triangle ABC$, $AB = BC$, биссектрисы $AA_1$ и $CC_1$. $\\triangle AA_1C = \\triangle CC_1A$ по стороне и двум прилежащим углам: $AC$ общая, $\\angle A_1AC = \\angle C_1CA$ (половины равных углов), $\\angle ACA_1 = \\angle CAC_1$. Значит $AA_1 = CC_1$.",
+          "diagnostic": {
+            "isolates": "14.2.1.s4",
+            "distractors": [
+              {
+                "answer": "$\\triangle ABA_1 = \\triangle CBC_1$ по трём сторонам",
+                "error_code": "14.2.1.missing",
+                "hint": "Равенство $AA_1 = CC_1$ — доказываемое; третьей стороны нет."
+              },
+              {
+                "answer": "Биссектрисы равны по симметрии",
+                "error_code": "14.2.1.format",
+                "hint": "Симметрию нужно обосновать — проще через признак равенства."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "A-14.2.1-05",
+          "difficulty": 3,
+          "skill_id": "14.2.1.s2",
+          "skill": "строить логическую цепочку",
+          "statement": "Через середину $M$ отрезка $AB$ проведена прямая, пересекающая прямые $a \\ni A$ и $b \\ni B$, $a \\parallel b$, в точках $C$ и $D$. Докажите, что $CM = MD$.",
+          "answer": "доказано",
+          "solution": "$\\triangle AMC$ и $\\triangle BMD$: $AM = MB$, $\\angle AMC = \\angle BMD$ (вертикальные), $\\angle CAM = \\angle DBM$ (накрест лежащие при $a \\parallel b$). Треугольники равны по стороне и двум прилежащим углам, откуда $CM = MD$.",
+          "diagnostic": {
+            "isolates": "14.2.1.s2",
+            "distractors": [
+              {
+                "answer": "$\\triangle AMC = \\triangle BMD$ по двум сторонам и углу между ними",
+                "error_code": "14.2.1.missing",
+                "hint": "Вторая пара сторон ($CM = MD$) — доказываемое; используйте два угла."
+              },
+              {
+                "answer": "Углы $CAM$ и $DBM$ равны как соответственные",
+                "error_code": "14.2.1.criterion",
+                "hint": "При секущей $AB$ они накрест лежащие."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "A": [
+                0,
+                2
+              ],
+              "B": [
+                6,
+                -2
+              ],
+              "M": [
+                3,
+                0
+              ],
+              "C": [
+                -2,
+                2
+              ],
+              "D": [
+                8,
+                -2
+              ],
+              "_a1": [
+                -4,
+                2
+              ],
+              "_a2": [
+                4,
+                2
+              ],
+              "_b1": [
+                2,
+                -2
+              ],
+              "_b2": [
+                10,
+                -2
+              ]
+            },
+            "elements": [
+              {
+                "kind": "segment",
+                "from": "_a1",
+                "to": "_a2"
+              },
+              {
+                "kind": "segment",
+                "from": "_b1",
+                "to": "_b2"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D"
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "A",
+                  "M"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "M",
+                  "B"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "M",
+                "from": "A",
+                "to": "C"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "M",
+                "from": "B",
+                "to": "D"
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    },
+    {
+      "subtopic_id": "14.2.2",
+      "title": "Доказательства с окружностью",
+      "level": "advanced",
+      "oge_relevance": true,
+      "skills": [
+        {
+          "skill_id": "14.2.2.s1",
+          "title": "использовать свойства вписанных углов"
+        },
+        {
+          "skill_id": "14.2.2.s2",
+          "title": "использовать касательные"
+        },
+        {
+          "skill_id": "14.2.2.s3",
+          "title": "применять свойства хорд"
+        },
+        {
+          "skill_id": "14.2.2.s4",
+          "title": "оформлять доказательство"
+        }
+      ],
+      "difficulty_levels": {
+        "1": "Прямое применение одного ключевого навыка; вычисления не должны заслонять математическую идею.",
+        "2": "Комбинация двух навыков или дополнительное преобразование; уровень уверенной практики.",
+        "3": "Многошаговое задание соответствующего уровня с необходимостью выбрать способ решения."
+      },
+      "generation_rules": {
+        "primary_source": "llm",
+        "avoid_trivial_tasks": true,
+        "unique_answer": true,
+        "validate_answer_before_delivery": true,
+        "avoid_recent_student_tasks": true,
+        "target_student_weak_skills": true,
+        "constraints": [
+          "Каждое задание проверяет ровно один навык подтемы: использовать свойства вписанных углов; использовать касательные; применять свойства хорд; оформлять доказательство.",
+          "Distractors и подсказки строятся вокруг кодов ошибок подтемы: inscribed, tangent, chord, conclusion, diameter.",
+          "Формулы — LaTeX в $...$; ответ однозначный и проверяемый; перед выдачей независимо перепроверить ответ.",
+          "answer = «доказано»; solution — доказательство со ссылками на признаки/теоремы; distractors — дефектные рассуждения (порочный круг, несуществующий признак, пропущенный вывод)."
+        ],
+        "constraints_generic": false
+      },
+      "common_errors": [
+        {
+          "error_code": "14.2.2.inscribed",
+          "description": "Неверно указана дуга, на которую опирается вписанный угол."
+        },
+        {
+          "error_code": "14.2.2.tangent",
+          "description": "Не использована перпендикулярность радиуса и касательной."
+        },
+        {
+          "error_code": "14.2.2.chord",
+          "description": "Свойство хорды применено без доказательства."
+        },
+        {
+          "error_code": "14.2.2.conclusion",
+          "description": "Нет итогового вывода."
+        },
+        {
+          "error_code": "14.2.2.diameter",
+          "description": "Не использовано, что угол, опирающийся на диаметр, прямой."
+        }
+      ],
+      "prerequisites": [
+        "14.2.1"
+      ],
+      "examples": [
+        {
+          "id": "E-14.2.2-01",
+          "difficulty": 1,
+          "skill_id": "14.2.2.s1",
+          "skill": "использовать свойства вписанных углов",
+          "statement": "Хорды $AB$ и $CD$ окружности пересекаются в точке $E$. Докажите, что $\\triangle AEC \\sim \\triangle DEB$.",
+          "answer": "доказано",
+          "solution": "$\\angle AEC = \\angle DEB$ (вертикальные); $\\angle CAB = \\angle CDB$ (вписанные, опираются на дугу $CB$). Подобие по двум углам.",
+          "common_mistake": "Назвать углы $CAB$ и $CDB$ равными без указания дуги.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "E-14.2.2-02",
+          "difficulty": 1,
+          "skill_id": "14.2.2.s2",
+          "skill": "использовать касательные",
+          "statement": "Из точки $M$ проведены касательные $MA$ и $MB$ к окружности с центром $O$. Докажите, что $MO$ — биссектриса угла $AMB$.",
+          "answer": "доказано",
+          "solution": "$\\angle OAM = \\angle OBM = 90^\\circ$, $OA = OB$, $OM$ общая. Прямоугольные треугольники равны по гипотенузе и катету, значит $\\angle AMO = \\angle BMO$.",
+          "common_mistake": "Пропустить прямые углы.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "E-14.2.2-03",
+          "difficulty": 2,
+          "skill_id": "14.2.2.s3",
+          "skill": "применять свойства хорд",
+          "statement": "Докажите, что перпендикуляр, опущенный из центра окружности на хорду, делит её пополам.",
+          "answer": "доказано",
+          "solution": "$OH \\perp AB$. $\\triangle OAH = \\triangle OBH$ по гипотенузе ($OA = OB$ — радиусы) и катету ($OH$ общий), значит $AH = HB$.",
+          "common_mistake": "Использовать симметрию без обоснования.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "E-14.2.2-04",
+          "difficulty": 2,
+          "skill_id": "14.2.2.s1",
+          "skill": "использовать свойства вписанных углов",
+          "statement": "$AB$ — диаметр окружности, $C$ — точка на ней, $CH$ — высота треугольника $ABC$. Докажите, что $CH^2 = AH \\cdot HB$.",
+          "answer": "доказано",
+          "solution": "$\\angle ACB = 90^\\circ$ (опирается на диаметр). $\\angle ACH = 90^\\circ - \\angle CAH = \\angle CBH$, поэтому $\\triangle ACH \\sim \\triangle CBH$ по двум углам: $\\dfrac{CH}{HB} = \\dfrac{AH}{CH}$.",
+          "common_mistake": "Не доказать прямой угол $C$.",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "E-14.2.2-05",
+          "difficulty": 3,
+          "skill_id": "14.2.2.s4",
+          "skill": "оформлять доказательство",
+          "statement": "Две окружности пересекаются в точках $A$ и $B$. Через $A$ проведены диаметры $AC$ и $AD$ этих окружностей. Докажите, что точки $C$, $B$, $D$ лежат на одной прямой.",
+          "answer": "доказано",
+          "solution": "$\\angle ABC = 90^\\circ$ (опирается на диаметр $AC$ первой окружности), $\\angle ABD = 90^\\circ$ (диаметр $AD$ второй). $\\angle CBD = \\angle ABC + \\angle ABD = 180^\\circ$, значит $C$, $B$, $D$ на одной прямой.",
+          "common_mistake": "Не суммировать углы.",
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "O1": [
+                0,
+                0
+              ],
+              "O2": [
+                4,
+                0
+              ],
+              "A": [
+                2,
+                2.45
+              ],
+              "B": [
+                2,
+                -2.45
+              ],
+              "C": [
+                -2,
+                -2.45
+              ],
+              "D": [
+                6,
+                -2.45
+              ]
+            },
+            "elements": [
+              {
+                "kind": "circle",
+                "center": "O1",
+                "radius": 3.16
+              },
+              {
+                "kind": "circle",
+                "center": "O2",
+                "radius": 3.16
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "C"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "D"
+              },
+              {
+                "kind": "segment",
+                "from": "C",
+                "to": "D",
+                "style": "dashed"
+              },
+              {
+                "kind": "segment",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "B",
+                "from": "A",
+                "to": "C",
+                "right": true
+              },
+              {
+                "kind": "angle_mark",
+                "vertex": "B",
+                "from": "A",
+                "to": "D",
+                "right": true
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        }
+      ],
+      "assessment_pool": [
+        {
+          "id": "A-14.2.2-01",
+          "difficulty": 1,
+          "skill_id": "14.2.2.s1",
+          "skill": "использовать свойства вписанных углов",
+          "statement": "Точки $A$, $B$, $C$, $D$ лежат на окружности, $AB \\parallel CD$. Докажите, что $AD = BC$.",
+          "answer": "доказано",
+          "solution": "$\\angle ACD = \\angle CAB$ (накрест лежащие). Это вписанные углы, опирающиеся на дуги $AD$ и $CB$; равные вписанные углы опираются на равные дуги, а равные дуги стягиваются равными хордами.",
+          "diagnostic": {
+            "isolates": "14.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$ABCD$ — прямоугольник, поэтому $AD = BC$",
+                "error_code": "14.2.2.chord",
+                "hint": "Параллельность одной пары сторон не даёт прямоугольника."
+              },
+              {
+                "answer": "Углы $ACD$ и $CAB$ опираются на одну дугу",
+                "error_code": "14.2.2.inscribed",
+                "hint": "Они опираются на разные дуги ($AD$ и $BC$), равные из-за равенства углов."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "A-14.2.2-02",
+          "difficulty": 1,
+          "skill_id": "14.2.2.s2",
+          "skill": "использовать касательные",
+          "statement": "Из точки $M$ к окружности с центром $O$ проведены касательные $MA$ и $MB$. Докажите, что $OM \\perp AB$.",
+          "answer": "доказано",
+          "solution": "$MA = MB$ (отрезки касательных), $MO$ — биссектриса $\\angle AMB$ (из равенства $\\triangle OAM$ и $\\triangle OBM$). В равнобедренном $\\triangle AMB$ биссектриса угла при вершине — высота, значит $OM \\perp AB$.",
+          "diagnostic": {
+            "isolates": "14.2.2.s2",
+            "distractors": [
+              {
+                "answer": "$OM \\perp AB$, так как $OM$ — радиус, а $AB$ — касательная",
+                "error_code": "14.2.2.tangent",
+                "hint": "$AB$ — хорда, а не касательная; $OM$ — не радиус."
+              },
+              {
+                "answer": "$MA = MB$, следовательно $OM \\perp AB$",
+                "error_code": "14.2.2.conclusion",
+                "hint": "Нужно указать, что $OM$ — биссектриса (или медиана) равнобедренного треугольника."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "A-14.2.2-03",
+          "difficulty": 2,
+          "skill_id": "14.2.2.s3",
+          "skill": "применять свойства хорд",
+          "statement": "Хорды $AB$ и $CD$ одной окружности равны. Докажите, что они равноудалены от центра.",
+          "answer": "доказано",
+          "solution": "$\\triangle OAB = \\triangle OCD$ по трём сторонам ($OA = OB = OC = OD$, $AB = CD$). В равных треугольниках равны высоты, проведённые к равным сторонам: $OH_1 = OH_2$.",
+          "diagnostic": {
+            "isolates": "14.2.2.s3",
+            "distractors": [
+              {
+                "answer": "Расстояния равны, потому что хорды равны",
+                "error_code": "14.2.2.chord",
+                "hint": "Это и доказывается; нужно равенство треугольников $OAB$ и $OCD$."
+              },
+              {
+                "answer": "$\\triangle OAH_1 = \\triangle OCH_2$ по катету и гипотенузе",
+                "error_code": "14.2.2.conclusion",
+                "hint": "Верно, если сначала показать $AH_1 = CH_2$ (половины равных хорд)."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "A-14.2.2-04",
+          "difficulty": 2,
+          "skill_id": "14.2.2.s1",
+          "skill": "использовать свойства вписанных углов",
+          "statement": "$AB$ — диаметр окружности, точка $C$ лежит на окружности, $AC = BC$. Докажите, что $\\angle CAB = 45^\\circ$.",
+          "answer": "доказано",
+          "solution": "$\\angle ACB = 90^\\circ$ (опирается на диаметр); треугольник равнобедренный прямоугольный, углы при основании $\\dfrac{180^\\circ - 90^\\circ}{2} = 45^\\circ$.",
+          "diagnostic": {
+            "isolates": "14.2.2.s1",
+            "distractors": [
+              {
+                "answer": "$\\angle CAB = 45^\\circ$ как вписанный, опирающийся на дугу $90^\\circ$",
+                "error_code": "14.2.2.inscribed",
+                "hint": "Дуга $CB$ действительно $90^\\circ$, но это нужно вывести: из $AC = BC$ следует равенство дуг $AC$ и $CB$ полуокружности."
+              },
+              {
+                "answer": "$\\triangle ACB$ равносторонний",
+                "error_code": "14.2.2.diameter",
+                "hint": "Угол $C$ прямой, треугольник не может быть равносторонним."
+              }
+            ]
+          },
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        },
+        {
+          "id": "A-14.2.2-05",
+          "difficulty": 3,
+          "skill_id": "14.2.2.s4",
+          "skill": "оформлять доказательство",
+          "statement": "Окружность вписана в угол с вершиной $M$ и касается его сторон в точках $A$ и $B$. Прямая, касающаяся окружности в точке $C$, пересекает $MA$ и $MB$ в точках $K$ и $L$. Докажите, что периметр треугольника $MKL$ равен $2MA$.",
+          "answer": "доказано",
+          "solution": "$KA = KC$, $LB = LC$ (отрезки касательных из $K$ и $L$). $P = MK + KL + LM = MK + KC + CL + LM = MK + KA + LB + LM = MA + MB = 2MA$, так как $MA = MB$.",
+          "diagnostic": {
+            "isolates": "14.2.2.s4",
+            "distractors": [
+              {
+                "answer": "$P = MA + MB$, так как $KL$ параллельна $AB$",
+                "error_code": "14.2.2.chord",
+                "hint": "Параллельности нет; используйте равенство отрезков касательных из $K$ и $L$."
+              },
+              {
+                "answer": "$KA = KC$ и $LB = LC$, значит $P = 2MA$",
+                "error_code": "14.2.2.conclusion",
+                "hint": "Нужно явно расписать периметр как сумму отрезков и сгруппировать."
+              }
+            ]
+          },
+          "requires_graph": true,
+          "graph_spec": {
+            "type": "figure",
+            "points": {
+              "O": [
+                0,
+                0
+              ],
+              "M": [
+                7,
+                0
+              ],
+              "A": [
+                0.857,
+                2.295
+              ],
+              "B": [
+                0.857,
+                -2.295
+              ],
+              "C": [
+                2.302,
+                0.838
+              ],
+              "K": [
+                1.915,
+                1.899
+              ],
+              "L": [
+                3.133,
+                -1.445
+              ]
+            },
+            "elements": [
+              {
+                "kind": "circle",
+                "center": "O",
+                "radius": 2.449
+              },
+              {
+                "kind": "segment",
+                "from": "M",
+                "to": "A"
+              },
+              {
+                "kind": "segment",
+                "from": "M",
+                "to": "B"
+              },
+              {
+                "kind": "segment",
+                "from": "K",
+                "to": "L"
+              },
+              {
+                "kind": "segment",
+                "from": "O",
+                "to": "C",
+                "style": "dashed"
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "K",
+                  "A"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "K",
+                  "C"
+                ],
+                "count": 1
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "L",
+                  "B"
+                ],
+                "count": 2
+              },
+              {
+                "kind": "tick",
+                "on": [
+                  "L",
+                  "C"
+                ],
+                "count": 2
+              }
+            ],
+            "show_labels": true
+          },
+          "notation": "latex",
+          "status": "authored",
+          "answer_type": "proof"
+        }
+      ],
+      "common_errors_generic": false,
+      "content_status": "authored",
+      "skill_coverage": {
+        "covered": 4,
+        "total": 4,
+        "missing": []
+      }
+    }
+  ]
+}
