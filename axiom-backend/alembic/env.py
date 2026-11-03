@@ -12,7 +12,7 @@ from app.models.diagnostics import DiagnosticSession, DiagnosticResult, Diagnost
 from app.models.assistant import ChatSession, ChatMessage  # noqa: F401
 from app.models.knowledge import KnowledgeState  # noqa: F401
 from app.models.feedback import Feedback  # noqa: F401
-from app.models.analytics import AnalyticsEvent  # noqa: F401
+from app.models.analytics import AnalyticsEvent, UserAction  # noqa: F401
 from app.models.progress import Achievement, Mistake, XpEvent  # noqa: F401
 from app.models.session import LearningSession, RhythmPause  # noqa: F401
 from app.models.classroom import Classroom, ClassMember, ClassAssignment, ClassChallenge  # noqa: F401

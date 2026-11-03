@@ -18,6 +18,7 @@ from app.core.auth_cookies import (
     set_auth_cookies,
     verify_cookie_request,
 )
+from app.core.action_log import remember_user
 from app.core.config import settings
 from app.core.email import send_password_reset_email
 from app.core.legal import CONSENT_VERSION
@@ -225,6 +226,7 @@ async def get_current_user(
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Сессия завершена. Войдите заново")
     if user.blocked_at:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=BLOCKED_DETAIL)
+    remember_user(request, user.id)   # журнал действий: запрос этого пользователя (app/core/action_log.py)
     return user
 
 

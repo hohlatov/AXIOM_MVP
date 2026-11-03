@@ -16,6 +16,7 @@ ALLOWED_EVENTS: set[str] = {
     "password_reset_requested", "password_reset_completed",
     # Навигация / основные экраны
     "landing_viewed",  # + utm_source/utm_medium/utm_campaign первого визита и домен referrer
+    "page_viewed",     # каждый переход по сайту, путь без параметров (журнал действий, docs/security/user-action-log.md)
     "dashboard_viewed",
     "recommendation_clicked",
     # Диагностика

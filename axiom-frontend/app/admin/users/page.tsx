@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { AdminShell } from "@/components/AdminShell";
 import { Button, Notice, TextField } from "@/components/ui";
@@ -22,7 +23,8 @@ const COUNT_LABEL: Record<string, string> = {
   attempts: "ответов", mistakes: "ошибок в журнале", knowledge: "тем в карте", learning_sessions: "занятий",
   oge_submissions: "решений части 2", chat_sessions: "диалогов с ассистентом", chat_messages: "сообщений в диалогах",
   feedback: "отзывов", class_memberships: "классов", analytics_events: "событий", xp_events: "начислений XP",
-  diagnostic_sessions: "диагностик", rhythm_pauses: "пауз",
+  diagnostic_sessions: "диагностик", rhythm_pauses: "пауз", practice_attempts: "ответов в практике",
+  user_actions: "действий в журнале",
 };
 
 const date = (s: string | null) => (s ? new Date(s).toLocaleString("ru-RU") : "—");
@@ -127,6 +129,10 @@ function Users() {
             {Object.entries(card.counts).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${COUNT_LABEL[k] ?? k}`).join(" · ") || "Данных активности нет."}
           </p>
           <div className="flex flex-wrap gap-2">
+            <Link href={`/admin/actions?user=${card.id}`}
+                  className="focus-ring inline-flex items-center justify-center rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
+              Лента действий
+            </Link>
             <Button variant="secondary" disabled={busy} onClick={() => run(() => exportData(card), "Файл с данными сохранён. Отправьте его заявителю.", false)}>
               Выгрузить данные
             </Button>

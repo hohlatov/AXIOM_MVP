@@ -25,7 +25,8 @@ TEAM_PERMISSIONS = {
     "content.edit",
     "ai.settings",
 }
-OWNER_ONLY = {"users.manage", "staff.manage", "system.read", "audit.read"}
+# actions.read — журнал действий учеников (docs/security/user-action-log.md): только владелец и админы из ADMIN_EMAILS
+OWNER_ONLY = {"users.manage", "staff.manage", "system.read", "audit.read", "actions.read"}
 PERMISSIONS: dict[str, set[str]] = {
     OWNER: TEAM_PERMISSIONS | OWNER_ONLY,
     TEAM: TEAM_PERMISSIONS,

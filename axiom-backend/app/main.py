@@ -30,6 +30,7 @@ from app.api.v1.practice import router as practice_router
 from app.api.v1.admin import router as admin_router
 from app.api.v1.content import router as content_router
 from app.api.v1.users_admin import router as users_admin_router
+from app.api.v1.actions_admin import router as actions_admin_router
 from app.api.v1.overview import router as overview_router
 from app.api.v1.ai_admin import router as ai_admin_router
 from app.api.v1.parent import router as parent_router
@@ -43,6 +44,7 @@ from app.api.v1.staff import router as staff_router
 from app.api.v1.metrics import router as metrics_router
 from app.api.v1.path import router as path_router
 from app.api.v1.trainer import router as trainer_router
+from app.core.action_log import log_user_actions
 from app.core.config import settings
 from app.core.redis import get_redis
 
@@ -67,6 +69,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="AXIOM API", version="0.1.0", lifespan=lifespan, **docs_kwargs(settings.docs_enabled))
 
+app.middleware("http")(log_user_actions)   # журнал действий пользователей (app/core/action_log.py)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[settings.frontend_url],
@@ -98,6 +101,7 @@ app.include_router(metrics_router, prefix="/api/v1")
 app.include_router(admin_router, prefix="/api/v1")
 app.include_router(content_router, prefix="/api/v1")
 app.include_router(users_admin_router, prefix="/api/v1")
+app.include_router(actions_admin_router, prefix="/api/v1")
 app.include_router(overview_router, prefix="/api/v1")
 app.include_router(ai_admin_router, prefix="/api/v1")
 app.include_router(parent_router, prefix="/api/v1")

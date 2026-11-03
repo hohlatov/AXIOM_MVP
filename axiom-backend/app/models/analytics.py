@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import DateTime, ForeignKey, Index, String, func
+from sqlalchemy import DateTime, ForeignKey, Index, Integer, String, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -40,3 +40,21 @@ class AnalyticsEvent(Base):
     page: Mapped[str | None] = mapped_column(String(255), nullable=True)
     occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class UserAction(Base):
+    """Каждое действие пользователя, которое что-то меняет (POST/PUT/PATCH/DELETE к /api/v1), — пишет сервер
+    (app/core/action_log.py), а не фронтенд: журнал полон, даже если в новом разделе забыли track(). Без тела запроса:
+    ответы и вопросы ассистенту лежат в своих таблицах. Удаляется вместе с аккаунтом и через 180 дней
+    (docs/security/user-action-log.md)."""
+    __tablename__ = "user_actions"
+    __table_args__ = (Index("ix_user_actions_user_time", "user_id", "created_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"))
+    method: Mapped[str] = mapped_column(String(8))
+    route: Mapped[str] = mapped_column(String(160))            # шаблон: /api/v1/practice/{number}/check
+    params: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict)   # параметры пути, кроме токенов
+    status: Mapped[int] = mapped_column(Integer)
+    duration_ms: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)

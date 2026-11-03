@@ -27,12 +27,13 @@ from app.core.redis import get_redis
 from app.core.security import verify_password
 from app.core.staff import staff_role
 from app.db.session import get_db
-from app.models.analytics import AnalyticsEvent
+from app.models.analytics import AnalyticsEvent, UserAction
 from app.models.assistant import ChatMessage, ChatSession
 from app.models.classroom import ClassMember, Classroom
 from app.models.diagnostics import DiagnosticAnswer, DiagnosticResult, DiagnosticSession
 from app.models.feedback import Feedback
 from app.models.knowledge import KnowledgeState
+from app.models.practice import PracticeAttempt
 from app.models.progress import Achievement, Mistake, XpEvent
 from app.models.session import LearningSession, RhythmPause
 from app.models.trainer import OgeSubmission, TaskAttempt, TrainerTask
@@ -47,6 +48,8 @@ USER_TABLES = {
     "rhythm_pauses": RhythmPause, "xp_events": XpEvent, "oge_submissions": OgeSubmission, "chat_sessions": ChatSession,
     "diagnostic_sessions": DiagnosticSession, "feedback": Feedback, "class_memberships": ClassMember,
     "analytics_events": AnalyticsEvent, "achievements": Achievement,
+    # практика по шагам и журнал действий — тоже данные ученика: в выгрузку по запросу (их здесь не было до 03.11)
+    "practice_attempts": PracticeAttempt, "user_actions": UserAction,
 }
 USER_FIELDS_HIDDEN = {"password_hash", "token_version"}
 

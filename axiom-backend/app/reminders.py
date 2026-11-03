@@ -143,6 +143,11 @@ async def loop() -> None:
             await run_referral_rewards()
         except Exception:
             logger.exception("награды за друзей упали — повтор через минуту")
+        try:
+            from app.core.action_log import purge_old_actions   # журнал действий: срок хранения 180 дней
+            await purge_old_actions()
+        except Exception:
+            logger.exception("очистка журнала действий упала — повтор через минуту")
         await asyncio.sleep(60)
 
 
