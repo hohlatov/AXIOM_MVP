@@ -50,7 +50,7 @@ send_image() {
       fi
     done < "$work.remote"
     echo "  слоёв уже на сервере: $(wc -l < "$work/axiom-reuse.txt"), передаю $(du -sm "$work" | cut -f1) МБ до сжатия"
-    tar -c -C "$work" . | gzip -1 > "$file.tmp" && mv "$file.tmp" "$file"
+    COPYFILE_DISABLE=1 tar -c --exclude='._*' -C "$work" . | gzip -1 > "$file.tmp" && mv "$file.tmp" "$file"
     rm -rf "$work" "$work.remote"
   fi
   local sum; sum="$(sha256sum "$file" | cut -d' ' -f1)"
@@ -105,6 +105,12 @@ build_on_server() {
 }
 
 echo "== передача изменившихся образов"
+# Диск сервера 30 ГБ: 10.11 загрузка образа упала на «No space left on device» (кеш сборки ИИ разросся до 9,5 ГБ).
+# Меньше 5 ГБ свободно — не начинаем: распаковка образа требует места, а без него может встать и база.
+FREE_GB=$("${SSH[@]}" "df -BG --output=avail / | tail -1 | tr -dc 0-9")
+if [ "${FREE_GB:-0}" -lt 5 ]; then
+  echo "на сервере свободно ${FREE_GB} ГБ, нужно не меньше 5: освободите место (docker builder prune, docker image prune)"; exit 1
+fi
 for name in axiom-backend axiom-ai axiom-frontend; do
   if "${SSH[@]}" "docker image inspect $name:$TAG >/dev/null 2>&1"; then
     echo "$name: уже на сервере"
@@ -162,6 +168,7 @@ done
 echo "== ежедневный бэкап (cron, 03:30), самопроверка (каждые 10 мин) и уборка старых образов"
 "${SSH[@]}" "(crontab -l 2>/dev/null | grep -v -e axiom/backup.sh -e axiom/selfcheck.sh; echo '30 3 * * * \$HOME/$REMOTE_DIR/backup.sh >> \$HOME/$REMOTE_DIR/backups/backup.log 2>&1'; echo '*/10 * * * * \$HOME/$REMOTE_DIR/selfcheck.sh >/dev/null 2>&1') | crontab -"
 # Все образы, не занятые запущенными контейнерами: прошлые версии копятся по 1–5 ГБ на диске 30 ГБ (13.10 — 73 %).
-# Откат — повторная выкладка нужного коммита: слои передаются только недостающие. Кеш сборки ИИ остаётся.
-"${SSH[@]}" "docker image prune -a -f >/dev/null; rm -rf $REMOTE_DIR/incoming"
+# Откат — повторная выкладка нужного коммита: слои передаются только недостающие. Кеш сборки ИИ — за последние 3 дня
+# (ускоряет следующую сборку); старше — удаляем, иначе он копит гигабайты (10.11 — 9,5 ГБ).
+"${SSH[@]}" "docker image prune -a -f >/dev/null; docker builder prune -f --filter until=72h >/dev/null; rm -rf $REMOTE_DIR/incoming"
 echo "готово: $PUBLIC_URL (тег $TAG)"
