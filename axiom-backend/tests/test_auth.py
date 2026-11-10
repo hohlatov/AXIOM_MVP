@@ -1,5 +1,13 @@
+from urllib.parse import parse_qsl
+
+import httpx
+import pytest
+
+from app.core import vk_oauth
+from app.core.config import settings
 from app.core.legal import CONSENT_VERSION
 from app.core.redis import get_redis
+from app.core.vk_oauth import code_challenge
 
 
 async def _register(client, email, password="testpassword123", grade=9, parental_consent=True):
@@ -129,39 +137,46 @@ async def test_register_records_consent_timestamp(client):
 
 
 async def test_vk_registration_records_consent_version(client, monkeypatch):
-    async def _fake_exchange_code(code):
-        return {"user_id": 777001, "email": None}
+    seen = {}
+
+    async def _fake_exchange_code(code, verifier, device_id, state):
+        seen.update(code=code, verifier=verifier, device_id=device_id, state=state)
+        return {"user_id": "777001", "email": None}
 
     monkeypatch.setattr("app.api.v1.auth.exchange_code", _fake_exchange_code)
     state = (await client.get("/api/v1/auth/vk/login")).json()["state"]
+    stored_verifier = await get_redis().get(f"vkstate:{state}")
     resp = await client.get("/api/v1/auth/vk/callback",
-                            params={"code": "c", "state": state, "parental_consent": "true"})
+                            params={"code": "c", "state": state, "device_id": "dev1", "parental_consent": "true"})
     assert resp.status_code == 200
+    # PKCE: на обмен уходит тот verifier, что сервер сохранил при старте входа, и device_id из редиректа VK ID
+    assert seen == {"code": "c", "verifier": stored_verifier, "device_id": "dev1", "state": state}
     me = await client.get("/api/v1/auth/me")
     assert me.json()["consent_version"] == CONSENT_VERSION
 
 
-async def test_vk_login_issues_and_stores_state(client):
+async def test_vk_login_issues_state_and_pkce_challenge(client):
     resp = await client.get("/api/v1/auth/vk/login")
     assert resp.status_code == 200
     body = resp.json()
-    state = body["state"]
-    assert state in body["authorize_url"]
-
-    redis = get_redis()
-    assert await redis.get(f"vkstate:{state}") is not None
+    state, url = body["state"], body["authorize_url"]
+    assert url.startswith("https://id.vk.ru/authorize?") and len(state) >= 32 and f"state={state}" in url
+    verifier = await get_redis().get(f"vkstate:{state}")
+    assert 43 <= len(verifier) <= 128
+    assert f"code_challenge={code_challenge(verifier)}" in url and "code_challenge_method=S256" in url
+    assert verifier not in url and "scope=email" in url   # сам verifier браузер не видит
 
 
 async def test_vk_callback_rejects_unknown_state(client):
     resp = await client.get(
         "/api/v1/auth/vk/callback",
-        params={"code": "whatever", "state": "never-issued", "parental_consent": "true"},
+        params={"code": "whatever", "state": "never-issued", "device_id": "d", "parental_consent": "true"},
     )
     assert resp.status_code == 400
 
 
 async def test_vk_callback_state_is_one_time_use(client, monkeypatch):
-    async def _fake_exchange_code(code):
+    async def _fake_exchange_code(code, verifier, device_id, state):
         raise ValueError("stub — реального обращения к VK в тестах не делаем")
 
     monkeypatch.setattr("app.api.v1.auth.exchange_code", _fake_exchange_code)
@@ -173,7 +188,7 @@ async def test_vk_callback_state_is_one_time_use(client, monkeypatch):
     # эндпоинт, а что state после первого использования удаляется из Redis.
     await client.get(
         "/api/v1/auth/vk/callback",
-        params={"code": "whatever", "state": state, "parental_consent": "true"},
+        params={"code": "whatever", "state": state, "device_id": "d", "parental_consent": "true"},
     )
 
     redis = get_redis()
@@ -181,9 +196,51 @@ async def test_vk_callback_state_is_one_time_use(client, monkeypatch):
 
     reuse = await client.get(
         "/api/v1/auth/vk/callback",
-        params={"code": "whatever", "state": state, "parental_consent": "true"},
+        params={"code": "whatever", "state": state, "device_id": "d", "parental_consent": "true"},
     )
     assert reuse.status_code == 400
+
+
+_REAL_ASYNC_CLIENT = httpx.AsyncClient
+
+
+def _vk_http(monkeypatch, token_reply, info_reply):
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        form = dict(parse_qsl(request.content.decode()))
+        calls.append((str(request.url), form))
+        return httpx.Response(200, json=token_reply if request.url.path == "/oauth2/auth" else info_reply)
+
+    monkeypatch.setattr(vk_oauth.httpx, "AsyncClient",
+                        lambda **kw: _REAL_ASYNC_CLIENT(transport=httpx.MockTransport(handler), **kw))
+    monkeypatch.setattr(settings, "vk_client_id", "54887574")
+    monkeypatch.setattr(settings, "vk_redirect_uri", "https://goaxiom.ru/auth/vk/callback")
+    return calls
+
+
+async def test_vk_exchange_uses_pkce_device_id_and_service_token(monkeypatch):
+    calls = _vk_http(monkeypatch, {"access_token": "at", "user_id": 42},
+                     {"user": {"user_id": "42", "email": "kid@mail.ru"}})
+    monkeypatch.setattr(settings, "vk_service_token", "svc")
+    out = await vk_oauth.exchange_code("c0de", "v" * 50, "dev1", "s" * 40)
+    assert out == {"user_id": "42", "email": "kid@mail.ru"}
+    (token_url, token_form), (info_url, info_form) = calls
+    assert token_url == "https://id.vk.ru/oauth2/auth" and info_url == "https://id.vk.ru/oauth2/user_info"
+    assert token_form == {"grant_type": "authorization_code", "code": "c0de", "code_verifier": "v" * 50,
+                          "device_id": "dev1", "redirect_uri": "https://goaxiom.ru/auth/vk/callback",
+                          "client_id": "54887574", "state": "s" * 40, "service_token": "svc"}
+    assert info_form == {"client_id": "54887574", "access_token": "at"}
+
+
+async def test_vk_exchange_without_service_token_and_errors(monkeypatch):
+    calls = _vk_http(monkeypatch, {"access_token": "at", "user_id": 42}, {"user": {"user_id": "42"}})
+    monkeypatch.setattr(settings, "vk_service_token", "")
+    assert (await vk_oauth.exchange_code("c", "v" * 50, "d", "s" * 40)) == {"user_id": "42", "email": None}
+    assert "service_token" not in calls[0][1]                      # публичное приложение: только PKCE
+    _vk_http(monkeypatch, {"error": "invalid_grant", "error_description": "code expired"}, {})
+    with pytest.raises(ValueError, match="code expired"):
+        await vk_oauth.exchange_code("c", "v" * 50, "d", "s" * 40)
 
 
 async def test_refresh_issues_new_working_access_token(client):

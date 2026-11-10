@@ -33,7 +33,7 @@ from app.core.security import (
     hash_password,
     verify_password,
 )
-from app.core.vk_oauth import build_authorize_url, exchange_code
+from app.core.vk_oauth import build_authorize_url, exchange_code, new_code_verifier
 from app.db.session import get_db
 from app.models.analytics import AnalyticsEvent
 from app.models.user import User
@@ -300,11 +300,13 @@ async def vk_login():
     state — одноразовый nonce против login CSRF: сохраняем его в Redis,
     чтобы на /vk/callback убедиться, что запрос — продолжение именно этого
     инициированного нами флоу, а не подделанный сторонним сайтом редирект
-    с чужим code (см. docs/security/security-audit.md, находка 7)."""
-    state = secrets.token_urlsafe(16)
+    с чужим code (см. docs/security/security-audit.md, находка 7).
+    Под тем же ключом — code_verifier (PKCE, VK ID): он не покидает сервер, VK получает только его хеш."""
+    state = secrets.token_urlsafe(32)   # VK ID: не короче 32 символов из a-z, A-Z, 0-9, «_», «-»
+    verifier = new_code_verifier()
     redis = get_redis()
-    await redis.setex(f"{VK_STATE_KEY_PREFIX}{state}", VK_STATE_TTL_SECONDS, "1")
-    return {"authorize_url": build_authorize_url(state), "state": state}
+    await redis.setex(f"{VK_STATE_KEY_PREFIX}{state}", VK_STATE_TTL_SECONDS, verifier)
+    return {"authorize_url": build_authorize_url(state, verifier), "state": state}
 
 
 @router.get(
@@ -313,11 +315,13 @@ async def vk_login():
     dependencies=[Depends(rate_limit_by_ip("vk-callback", max_requests=VK_CALLBACK_PER_IP_HOUR, window_seconds=3600))],
 )
 async def vk_callback(
-    code: str, state: str, parental_consent: bool, response: Response, db: AsyncSession = Depends(get_db),
+    code: str, state: str, device_id: str, parental_consent: bool, response: Response,
+    db: AsyncSession = Depends(get_db),
 ):
     redis = get_redis()
     state_key = f"{VK_STATE_KEY_PREFIX}{state}"
-    if not await redis.get(state_key):
+    verifier = await redis.get(state_key)
+    if not verifier:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Сессия авторизации через VK истекла или недействительна. Попробуйте войти ещё раз.",
@@ -325,8 +329,9 @@ async def vk_callback(
     await redis.delete(state_key)  # одноразовый — использован независимо от исхода exchange_code ниже
 
     try:
-        vk_data = await exchange_code(code)
+        vk_data = await exchange_code(code, verifier, device_id, state)
     except Exception:
+        logger.warning("VK ID: обмен кода не удался", exc_info=True)
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Не удалось авторизоваться через VK")
 
     vk_id = str(vk_data["user_id"])

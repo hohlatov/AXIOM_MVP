@@ -19,8 +19,9 @@ class Settings(BaseSettings):
 
     # VK OAuth
     vk_client_id: str = ""
-    vk_client_secret: str = ""
+    vk_client_secret: str = ""   # не нужен VK ID (id.vk.ru): обмен кода — PKCE и, для конфиденциального приложения, service_token
     vk_redirect_uri: str = ""
+    vk_service_token: str = ""   # «Сервисный ключ доступа» из кабинета VK ID (app/core/vk_oauth.py)
 
     # Secure-флаг cookie сессии (app/core/auth_cookies.py). None — по схеме FRONTEND_URL (https → Secure);
     # явное значение нужно, если TLS завершается на прокси, а FRONTEND_URL задан иначе.

@@ -50,6 +50,11 @@ services:
       SMTP_USERNAME: ${SMTP_USERNAME:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-no-reply@axiom.local}
+      # Вход через VK ID (app/core/vk_oauth.py): ID приложения, адрес возврата и, для конфиденциального приложения,
+      # «Сервисный ключ доступа» из кабинета id.vk.com
+      VK_CLIENT_ID: ${VK_CLIENT_ID:-}
+      VK_REDIRECT_URI: ${VK_REDIRECT_URI:-}
+      VK_SERVICE_TOKEN: ${VK_SERVICE_TOKEN:-}
       PORT: "8000"
       APP_VERSION: ${TAG:-}                    # версия выкладки — в «Обзоре» админки
       BACKUPS_DIR: /backups

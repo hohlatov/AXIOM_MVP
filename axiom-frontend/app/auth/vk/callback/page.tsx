@@ -8,12 +8,27 @@ import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
 import { ConsentText } from "@/components/ConsentText";
 
+type VkPayload = { code?: string; state?: string; device_id?: string };
+
+function parsePayload(raw: string | null): VkPayload {
+  if (!raw) return {};
+  try {
+    const data = JSON.parse(raw) as unknown;
+    return data && typeof data === "object" ? (data as VkPayload) : {};
+  } catch {
+    return {};
+  }
+}
+
 function VkCallbackInner() {
   const router = useRouter();
   const { refreshUser } = useAuth();
   const searchParams = useSearchParams();
-  const code = searchParams.get("code");
-  const state = searchParams.get("state");
+  // VK ID возвращает code, state, device_id в адресе; одна из страниц его документации — одним JSON в «payload»
+  const payload = parsePayload(searchParams.get("payload"));
+  const code = searchParams.get("code") ?? payload.code ?? null;
+  const state = searchParams.get("state") ?? payload.state ?? null;
+  const deviceId = searchParams.get("device_id") ?? payload.device_id ?? null;
   const errorParam = searchParams.get("error");
 
   const [consent, setConsent] = useState(false);
@@ -24,14 +39,14 @@ function VkCallbackInner() {
     if (errorParam) {
       setError("VK не подтвердил авторизацию. Попробуйте войти ещё раз.");
       track("vk_oauth_failed", { error_code: errorParam });
-    } else if (!code || !state) {
+    } else if (!code || !state || !deviceId) {
       setError("Отсутствует код авторизации от VK. Попробуйте войти ещё раз.");
       track("vk_oauth_failed", { error_code: "missing_code_or_state" });
     }
-  }, [code, state, errorParam]);
+  }, [code, state, deviceId, errorParam]);
 
   async function finish() {
-    if (!code || !state) return;
+    if (!code || !state || !deviceId) return;
     if (!consent) {
       setError("Нужно согласие родителя/законного представителя, чтобы продолжить");
       return;
@@ -39,7 +54,7 @@ function VkCallbackInner() {
     setSubmitting(true);
     setError(null);
     try {
-      const params = new URLSearchParams({ code, state, parental_consent: "true" });
+      const params = new URLSearchParams({ code, state, device_id: deviceId, parental_consent: "true" });
       // Сессия приходит в httpOnly-cookie, тело ответа не нужно
       await apiFetch(`/api/v1/auth/vk/callback?${params.toString()}`);
       await refreshUser(); // иначе провайдер остался бы с «пользователя нет», и /path вернул бы на /login
