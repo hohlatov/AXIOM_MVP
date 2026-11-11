@@ -47,6 +47,7 @@ class UserOut(BaseModel):
     consent_version: str | None = None   # редакция /consent, с которой согласились (None — до публикации)
     has_password: bool = False   # вход через VK без пароля: при удалении аккаунта пароль не спрашиваем
     staff_role: str | None = None   # owner | team | viewer — фронтенд показывает ссылку «Админка»; ученику None
+    experiment_group: str = "full"   # full | control — control: интерфейс прячет помощника, подсказки и пояснения
 
     class Config:
         from_attributes = True

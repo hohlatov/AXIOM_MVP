@@ -236,10 +236,12 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
       {review && (
         <div className="mt-4 space-y-3 border-t border-hairline pt-4 text-sm">
           <ErrorHint title={review.mistake.error_title} hint={review.mistake.error_hint} />
-          <p className="text-ink">
-            Ответ: <span className="font-semibold"><MathText text={review.correct_answer} /></span>
-          </p>
-          <p className="text-ink leading-relaxed"><MathText text={review.explanation} /></p>
+          {review.correct_answer && (
+            <p className="text-ink">
+              Ответ: <span className="font-semibold"><MathText text={review.correct_answer} /></span>
+            </p>
+          )}
+          {review.explanation && <p className="text-ink leading-relaxed"><MathText text={review.explanation} /></p>}
 
           {analog ? (
             <div className="rounded-lg bg-paper p-4">
@@ -292,7 +294,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                       `Верно${result.xp_awarded ? ` · +${result.xp_awarded} XP` : ""}`
                     ) : (
                       <>
-                        Не сошлось. Ответ: <MathText text={result.correct_answer} />
+                        Не сошлось.{result.correct_answer && <> Ответ: <MathText text={result.correct_answer} /></>}
                       </>
                     )}
                   </p>
@@ -302,9 +304,9 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                     <p className="text-muted">
                       Верно! Ошибка закроется, когда решишь похожее задание через день.
                     </p>
-                  ) : (
+                  ) : result.explanation ? (
                     <p className="text-muted"><MathText text={result.explanation} /></p>
-                  )}
+                  ) : null}
                   <button onClick={onChanged} className="focus-ring text-sm font-medium text-sigtext hover:underline">
                     Обновить журнал
                   </button>

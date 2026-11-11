@@ -10,6 +10,7 @@ import { OgeHintPanel } from "@/components/oge/OgeHintPanel";
 import { ReportProblem } from "@/components/ReportProblem";
 import { TaskVisual } from "@/components/oge/TaskVisual";
 import { apiFetch } from "@/lib/api";
+import { useHelpEnabled } from "@/lib/auth";
 import { track } from "@/lib/analytics";
 import { taskTable, type OgeAnswer, type OgeTask } from "@/lib/oge";
 
@@ -26,6 +27,7 @@ export function OgeTaskCard({
   solved?: boolean;
   onAnswered?: (result: OgeAnswer) => void;
 }) {
+  const help = useHelpEnabled();   // контрольной группе эксперимента подсказок и «Решим вместе» нет
   const [answer, setAnswer] = useState("");
   const [result, setResult] = useState<OgeAnswer | null>(null);
   const [showSolution, setShowSolution] = useState(false);
@@ -133,7 +135,7 @@ export function OgeTaskCard({
           {!result.is_correct && <ErrorHint title={result.error_title} hint={result.error_hint} className="mt-3" />}
           {showSolution && (
             <div className="mt-3 space-y-2 text-sm">
-              <p className="text-ink">Ответ: <span className="font-semibold"><MathText text={result.correct_answer} /></span></p>
+              {result.correct_answer && <p className="text-ink">Ответ: <span className="font-semibold"><MathText text={result.correct_answer} /></span></p>}
               {result.explanation && <p className="leading-relaxed text-ink"><MathText text={result.explanation} /></p>}
             </div>
           )}
@@ -153,7 +155,7 @@ export function OgeTaskCard({
           </div>
         </div>
       )}
-      {!result?.is_correct && <OgeHintPanel taskId={task.id} number={task.number} />}
+      {!result?.is_correct && help && <OgeHintPanel taskId={task.id} number={task.number} />}
       <ReportProblem kind="task" taskId={task.id} context={result ? { student_answer: sent } : undefined} />
     </article>
   );

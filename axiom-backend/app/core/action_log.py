@@ -27,9 +27,11 @@ MUTATING = {"POST", "PUT", "PATCH", "DELETE"}
 SKIP_ROUTES = {"/api/v1/events", "/api/v1/auth/refresh", "/api/v1/auth/delete-account"}
 
 
-def remember_user(request: Request, user_id) -> None:
-    """Вызывается из проверки авторизации: этот запрос сделал этот пользователь."""
-    request.state.action_user_id = user_id
+def remember_user(request: Request, user) -> None:
+    """Вызывается из проверки авторизации: этот запрос сделал этот пользователь. Группа эксперимента — для
+    app/core/experiment.py (что скрыть от контрольной группы)."""
+    request.state.action_user_id = user.id
+    request.state.experiment_group = user.experiment_group
 
 
 async def log_user_actions(request: Request, call_next):

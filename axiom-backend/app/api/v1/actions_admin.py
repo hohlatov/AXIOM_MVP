@@ -90,6 +90,7 @@ class ActionEntry(BaseModel):
     at: datetime
     user_id: uuid.UUID | None
     user: str | None
+    group: str | None = None     # группа эксперимента: full | control (docs/product/experiment-groups.md)
     kind: str
     title: str
     details: str
@@ -152,8 +153,10 @@ async def collect(db: AsyncSession, user_id: uuid.UUID | None, kind: str, since:
     rows.sort(key=lambda r: r[0], reverse=True)
     rows = rows[:limit]
     ids = {r[1] for r in rows if r[1]}
-    emails = dict((await db.execute(select(User.id, User.email).where(User.id.in_(ids)))).all()) if ids else {}
-    return [ActionEntry(at=at, user_id=uid, user=mask_email(emails.get(uid)), kind=k, title=title, details=details)
+    people = {uid: (email, group) for uid, email, group in (await db.execute(
+        select(User.id, User.email, User.experiment_group).where(User.id.in_(ids)))).all()} if ids else {}
+    return [ActionEntry(at=at, user_id=uid, user=mask_email(people.get(uid, (None, None))[0]),
+                        group=people.get(uid, (None, None))[1], kind=k, title=title, details=details)
             for at, uid, k, title, details in rows]
 
 
@@ -175,9 +178,10 @@ async def export_actions(user_id: uuid.UUID | None = None, kind: Kind = "all", s
     entries = await collect(db, user_id, kind, since, until, limit)
     out = io.StringIO()
     writer = csv.writer(out, delimiter=";")
-    writer.writerow(["Когда (UTC)", "Ученик", "id ученика", "Вид", "Действие", "Подробности"])
+    writer.writerow(["Когда (UTC)", "Ученик", "id ученика", "Группа", "Вид", "Действие", "Подробности"])
     for e in entries:
-        writer.writerow([e.at.isoformat(timespec="seconds"), e.user or "", e.user_id or "", e.kind, e.title, e.details])
+        writer.writerow([e.at.isoformat(timespec="seconds"), e.user or "", e.user_id or "", e.group or "", e.kind,
+                         e.title, e.details])
     audit(db, staff, "actions.export", "user" if user_id else None, user_id, {"kind": kind, "rows": len(entries)})
     await db.commit()
     # BOM — чтобы Excel сразу открыл кириллицу

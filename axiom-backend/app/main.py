@@ -45,6 +45,7 @@ from app.api.v1.metrics import router as metrics_router
 from app.api.v1.path import router as path_router
 from app.api.v1.trainer import router as trainer_router
 from app.core.action_log import log_user_actions
+from app.core.experiment import strip_help_for_control
 from app.core.config import settings
 from app.core.redis import get_redis
 
@@ -70,6 +71,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="AXIOM API", version="0.1.0", lifespan=lifespan, **docs_kwargs(settings.docs_enabled))
 
 app.middleware("http")(log_user_actions)   # журнал действий пользователей (app/core/action_log.py)
+app.middleware("http")(strip_help_for_control)   # эксперимент: контрольной группе — без помощи (app/core/experiment.py)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[settings.frontend_url],

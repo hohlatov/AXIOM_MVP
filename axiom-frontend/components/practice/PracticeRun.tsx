@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/Skeleton";
 import { PracticeVisual } from "@/components/practice/PracticeVisual";
 import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
+import { useHelpEnabled } from "@/lib/auth";
 import {
   hintSteps, type PracticeCheck, type PracticeHint, type PracticeLesson, type PracticeProgress, type PracticeTask,
 } from "@/lib/practice";
@@ -24,6 +25,7 @@ type Help = { steps: string[]; shown: number; lesson: PracticeLesson | null };
 export function PracticeRun({ number, branch, level, start, onExit }: {
   number: number; branch: string; level: number; start: PracticeProgress; onExit: () => void;
 }) {
+  const helpEnabled = useHelpEnabled();   // контрольной группе эксперимента кнопки «?» нет
   const [progress, setProgress] = useState(start);
   const [task, setTask] = useState<PracticeTask | null>(start.task);
   const [answer, setAnswer] = useState("");
@@ -225,11 +227,13 @@ export function PracticeRun({ number, branch, level, start, onExit }: {
               </button>
             ) : (
               <>
-                <button type="button" onClick={() => void askHint()} disabled={busy || (!!help && help.shown >= help.steps.length)}
-                        aria-label="Подсказка"
-                        className="focus-ring grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-hairline bg-card text-[22px] font-bold text-ink disabled:opacity-40">
-                  ?
-                </button>
+                {helpEnabled && (
+                  <button type="button" onClick={() => void askHint()} disabled={busy || (!!help && help.shown >= help.steps.length)}
+                          aria-label="Подсказка"
+                          className="focus-ring grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-hairline bg-card text-[22px] font-bold text-ink disabled:opacity-40">
+                    ?
+                  </button>
+                )}
                 <button type="button" onClick={() => void check()} disabled={busy}
                         className="focus-ring h-14 flex-1 rounded-2xl bg-indigo text-[17px] font-bold text-onprimary disabled:opacity-50">
                   {busy ? "Проверяем…" : result ? "Проверить ещё раз" : "Проверить"}

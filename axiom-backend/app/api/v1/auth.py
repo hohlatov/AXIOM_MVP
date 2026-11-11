@@ -22,7 +22,8 @@ from app.core.action_log import remember_user
 from app.core.config import settings
 from app.core.email import send_password_reset_email
 from app.core.legal import CONSENT_VERSION
-from app.core.staff import staff_role
+from app.core.experiment import assign_group
+from app.core.staff import admin_emails, staff_role
 from app.core.rate_limit import rate_limit_by_ip, rate_limit_by_key
 from app.core.redis import get_redis
 from app.core.security import (
@@ -90,6 +91,8 @@ async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
         consent_version=CONSENT_VERSION,
         parent_email=parent_email,
     )
+    if payload.email.lower() not in admin_emails():   # владелец в эксперименте не участвует
+        await assign_group(db, user)
     db.add(user)
     try:
         await db.commit()
@@ -226,7 +229,7 @@ async def get_current_user(
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Сессия завершена. Войдите заново")
     if user.blocked_at:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=BLOCKED_DETAIL)
-    remember_user(request, user.id)   # журнал действий: запрос этого пользователя (app/core/action_log.py)
+    remember_user(request, user)   # журнал действий и группа эксперимента (app/core/action_log.py)
     return user
 
 
@@ -355,6 +358,7 @@ async def vk_callback(
                 parental_consent_given=True, parental_consent_at=datetime.now(timezone.utc),
                 consent_version=CONSENT_VERSION,
             )
+            await assign_group(db, user)
             db.add(user)
         else:
             user.vk_id = vk_id

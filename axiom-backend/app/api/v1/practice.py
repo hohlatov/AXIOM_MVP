@@ -23,6 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.auth import get_current_user
 from app.core import ai_budget, ai_client
 from app.core.config import settings
+from app.core.experiment import help_guard
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.practice import PracticeAttempt, PracticeState
@@ -217,7 +218,7 @@ async def check(number: int, body: PracticeAnswerIn, user: User = Depends(get_cu
 
 
 @router.post("/{number}/hint", response_model=PracticeHintOut,
-             dependencies=[Depends(require_practice), Depends(user_write_limit)])
+             dependencies=[Depends(require_practice), help_guard(), Depends(user_write_limit)])
 async def hint(number: int, body: PracticeHintIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """Кнопка «?» до ответа или после ошибки. Ответ с подсказкой засчитывается как «с помощью»."""
     state = await _state(db, user, number, await _branch(number, body.branch))

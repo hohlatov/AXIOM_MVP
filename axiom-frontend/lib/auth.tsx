@@ -12,6 +12,8 @@ type User = {
   parental_consent_given: boolean;
   has_password: boolean;
   staff_role: "owner" | "team" | "viewer" | null;   // сотрудник — в шапке ссылка «Админка»
+  // Эксперимент (docs/product/experiment-groups.md): control — без помощника, подсказок и пояснений
+  experiment_group?: "full" | "control";
 };
 
 type AuthContextValue = {
@@ -108,6 +110,12 @@ export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth должен использоваться внутри AuthProvider");
   return ctx;
+}
+
+/** Показывать ли помощь (помощник, подсказки, «Решим вместе», теорию). Контрольной группе эксперимента — нет;
+ * сервер эти эндпоинты для неё и так закрывает, интерфейс просто не показывает кнопки. */
+export function useHelpEnabled(): boolean {
+  return useAuth().user?.experiment_group !== "control";
 }
 
 /**

@@ -7,7 +7,9 @@ import { Skeleton } from "@/components/Skeleton";
 import { Button, Notice, TextField } from "@/components/ui";
 import { ApiError, apiDownload, apiFetch } from "@/lib/api";
 
-type Entry = { at: string; user_id: string | null; user: string | null; kind: string; title: string; details: string };
+type Entry = {
+  at: string; user_id: string | null; user: string | null; group: string | null; kind: string; title: string; details: string;
+};
 type UserRow = { id: string; email: string | null };
 
 const KINDS: [string, string][] = [
@@ -119,6 +121,7 @@ function Actions() {
                         {e.user ?? e.user_id.slice(0, 8)}
                       </button>
                     ) : (e.user ?? "—")}
+                    {e.group === "control" && <span className="ml-1 text-muted">· контроль</span>}
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 text-xs text-muted">{KIND_LABEL[e.kind] ?? e.kind}</td>
                   <td className="px-3 py-2">{e.title}</td>

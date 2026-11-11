@@ -8,7 +8,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Shell } from "@/components/Shell";
-import { useRequireAuth } from "@/lib/auth";
+import { useHelpEnabled, useRequireAuth } from "@/lib/auth";
 import { apiFetch, ApiError } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
@@ -362,6 +362,7 @@ function BlockBreak({ info, busy, onContinue, onFinish }: {
 function Stuck({ info, busy, onAct }: {
   info: NonNullable<LessonStep["stuck"]>; busy: boolean; onAct: (a: string) => void;
 }) {
+  const helpEnabled = useHelpEnabled();   // контрольной группе эксперимента «Объясни иначе» нет
   return (
     <div className="mt-6 rounded-card border border-hairline bg-card p-6">
       <p className="text-sm text-ink leading-relaxed">
@@ -369,7 +370,7 @@ function Stuck({ info, busy, onAct }: {
       </p>
       {info.example && <Example title="Посмотри пример" example={info.example} />}
       <div className="mt-5 flex flex-wrap gap-2">
-        {info.can_explain_again && !info.example && (
+        {info.can_explain_again && !info.example && helpEnabled && (
           <Button disabled={busy} onClick={() => onAct("explain_again")}>Объясни иначе</Button>
         )}
         <Button variant={info.example ? "primary" : "secondary"} disabled={busy} onClick={() => onAct("keep_going")}>
@@ -538,10 +539,12 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
           <ErrorHint title={result.error_title} hint={result.error_hint} className="mt-3" />
           {showSolution && (
             <div className="mt-4 space-y-2 text-sm">
-              <p className="text-ink">
-                Ответ: <span className="font-semibold"><MathText text={result.correct_answer ?? ""} /></span>
-              </p>
-              <p className="text-ink leading-relaxed"><MathText text={result.explanation ?? ""} /></p>
+              {result.correct_answer && (
+                <p className="text-ink">
+                  Ответ: <span className="font-semibold"><MathText text={result.correct_answer} /></span>
+                </p>
+              )}
+              {result.explanation && <p className="text-ink leading-relaxed"><MathText text={result.explanation} /></p>}
               <p className="text-muted">Ошибка в журнале. Через день дадим похожее задание. Решишь, и она закроется.</p>
             </div>
           )}

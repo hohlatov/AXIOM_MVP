@@ -17,7 +17,11 @@ type UserCard = UserRow & {
   last_activity: string | null;
   counts: Record<string, number>;
   classes: string[];
+  experiment_group: "full" | "control";
+  experiment_assigned_at: string | null;
 };
+
+const GROUP_LABEL = { full: "полный функционал", control: "контрольная (без помощи)" } as const;
 
 const COUNT_LABEL: Record<string, string> = {
   attempts: "ответов", mistakes: "ошибок в журнале", knowledge: "тем в карте", learning_sessions: "занятий",
@@ -122,6 +126,10 @@ function Users() {
               {card.consent_version ? ` · редакция ${card.consent_version}` : " · до публикации документов"}
             </p>
             {card.classes.length > 0 && <p className="text-sm text-muted">Классы: {card.classes.join(", ")}</p>}
+            <p className="text-sm text-muted">
+              Группа эксперимента: <span className="text-ink">{GROUP_LABEL[card.experiment_group]}</span>
+              {card.experiment_assigned_at ? ` · с ${date(card.experiment_assigned_at)}` : " · до эксперимента"}
+            </p>
             {card.staff_role && <p className="text-sm text-muted">Сотрудник. Роль меняется в разделе «Сотрудники».</p>}
             {card.blocked && <p className="text-sm text-brick">Вход заблокирован.</p>}
           </div>
@@ -133,6 +141,15 @@ function Users() {
                   className="focus-ring inline-flex items-center justify-center rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
               Лента действий
             </Link>
+            <Button variant="secondary" disabled={busy}
+                    onClick={() => {
+                      const to = card.experiment_group === "control" ? "full" : "control";
+                      if (!confirm(`Перевести в группу «${GROUP_LABEL[to]}»? Смена попадёт в журнал.`)) return;
+                      void run(() => apiFetch(`/api/v1/admin/users/${card.id}/group`, { method: "POST", body: JSON.stringify({ group: to }) }),
+                               "Группа изменена.");
+                    }}>
+              {card.experiment_group === "control" ? "В полную группу" : "В контрольную группу"}
+            </Button>
             <Button variant="secondary" disabled={busy} onClick={() => run(() => exportData(card), "Файл с данными сохранён. Отправьте его заявителю.", false)}>
               Выгрузить данные
             </Button>

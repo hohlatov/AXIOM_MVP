@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
-import { useAuth } from "@/lib/auth";
+import { useAuth, useHelpEnabled } from "@/lib/auth";
 import { FeedbackButton } from "./FeedbackButton";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -24,6 +24,7 @@ const NAV_ITEMS = [
 export function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "";
   const { user, logout } = useAuth();
+  const help = useHelpEnabled();
   const isActive = (match: string[]) => match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
   const profileActive = pathname.startsWith("/account");
 
@@ -45,7 +46,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <nav aria-label="Основная"
              className="fixed inset-x-0 bottom-0 z-30 grid h-[72px] grid-cols-4 border-t border-hairline bg-card pb-[env(safe-area-inset-bottom)]
                         md:static md:flex md:h-auto md:flex-col md:gap-1 md:border-t-0 md:bg-transparent md:px-3 md:pb-0">
-          {NAV_ITEMS.map(({ href, label, icon: Icon, match }) => {
+          {NAV_ITEMS.filter(({ href }) => help || href !== "/assistant").map(({ href, label, icon: Icon, match }) => {
             const active = isActive(match);
             return (
               <Link key={href} href={href} aria-current={active ? "page" : undefined}

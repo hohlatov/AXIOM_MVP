@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Shell } from "@/components/Shell";
-import { useRequireAuth } from "@/lib/auth";
+import { useHelpEnabled, useRequireAuth } from "@/lib/auth";
 import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Notice } from "@/components/ui";
@@ -42,7 +42,21 @@ const STARTERS = [
   "Задай мне вопрос для проверки понимания",
 ];
 
+/** Помощник. Контрольной группе эксперимента его нет (docs/product/experiment-groups.md): в меню пункта нет,
+ * сервер отвечает 404 — по прямой ссылке ученик видит, что раздела нет, а не ошибку. */
 export default function AssistantPage() {
+  const help = useHelpEnabled();
+  if (!help) {
+    return (
+      <Shell>
+        <div className="max-w-xl"><Notice>Этот раздел недоступен.</Notice></div>
+      </Shell>
+    );
+  }
+  return <AssistantChat />;
+}
+
+function AssistantChat() {
   const { user, loading: authLoading } = useRequireAuth();
   const [subject, setSubject] = useState<Subject>("math");
   const [sessionId, setSessionId] = useState<string | null>(null);

@@ -25,6 +25,7 @@ from app.core import ai_budget, ai_client
 from app.content.task_edits import active_task
 from app.core import progress as rules
 from app.core.config import settings
+from app.core.experiment import help_guard
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.session import LearningSession
@@ -309,7 +310,7 @@ async def _hint_task(db: AsyncSession, task: TrainerTask) -> dict:
     return payload
 
 
-@router.post("/hint", response_model=OgeHintOut, dependencies=[Depends(require_oge), Depends(user_write_limit)])
+@router.post("/hint", response_model=OgeHintOut, dependencies=[Depends(require_oge), help_guard(), Depends(user_write_limit)])
 async def hint(payload: OgeHintIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """Подсказка к заданию 1–19 — как у Валентины: уровень растёт с числом ошибок ученика на этом задании
     (1 — направление мысли, 2 — следующий шаг, 3 — первый существенный шаг, 4 — полный разбор). Ученик может задать
@@ -356,7 +357,7 @@ def reveals_answer(reply: str, correct: str) -> bool:
     return re.search(pattern, text) is not None
 
 
-@router.post("/together", response_model=OgeTogetherOut, dependencies=[Depends(require_oge), Depends(user_write_limit)])
+@router.post("/together", response_model=OgeTogetherOut, dependencies=[Depends(require_oge), help_guard(), Depends(user_write_limit)])
 async def together(payload: OgeTogetherIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """«Решаем вместе»: ИИ ведёт к решению вопросами, проверяет каждый шаг ученика, ответ не называет.
     Каждый шаг — вызов модели в рамках дневного бюджета; без модели — подсказки-шаблоны по числу шагов."""

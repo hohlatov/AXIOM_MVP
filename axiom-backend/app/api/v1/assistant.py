@@ -17,6 +17,7 @@ from app.core import ai_budget
 from app.core.ai_client import AIServiceError, get_chat_answer
 from app.core.config import settings
 from app.core.rate_limit import rate_limit_by_key
+from app.core.experiment import help_guard
 from app.core.student_context import build_student_context
 from app.core.subjects import require_enabled
 from app.db.session import get_db
@@ -26,7 +27,8 @@ from app.schemas.assistant import ChatMessageOut, ChatRequest, ChatResponse
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/assistant", tags=["assistant"])
+# Помощник целиком — помощь: контрольной группе эксперимента его нет (app/core/experiment.py)
+router = APIRouter(prefix="/assistant", tags=["assistant"], dependencies=[help_guard()])
 
 
 def known_subtopics() -> set[str]:

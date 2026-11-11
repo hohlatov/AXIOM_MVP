@@ -144,7 +144,7 @@ function DailyCard({ task, index, onAnswered }: { task: DailyTask; index: number
           {result.mistakes_fixed > 0 && <p className="font-medium text-teal">Ошибка из журнала закрыта!</p>}
           {!result.is_correct && (
             <div className="space-y-1 text-ink">
-              <p>Ответ: <span className="font-semibold"><MathText text={result.correct_answer} /></span></p>
+              {result.correct_answer && <p>Ответ: <span className="font-semibold"><MathText text={result.correct_answer} /></span></p>}
               {result.explanation && <p className="whitespace-pre-line leading-relaxed"><MathText text={result.explanation} /></p>}
             </div>
           )}

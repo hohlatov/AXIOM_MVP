@@ -11,7 +11,7 @@
 import secrets
 import uuid
 from datetime import date, datetime, timezone
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import JSONResponse
@@ -90,6 +90,12 @@ class UserCard(UserRow):
     last_activity: datetime | None
     counts: dict[str, int]
     classes: list[str]
+    experiment_group: str = "full"
+    experiment_assigned_at: datetime | None = None
+
+
+class GroupIn(BaseModel):
+    group: Literal["full", "control"]
 
 
 class ReasonIn(BaseModel):
@@ -139,7 +145,21 @@ async def user_card(user_id: uuid.UUID, staff: Staff = Depends(can_manage), db: 
                     staff_role=await staff_role(db, u), grade=u.grade, timezone=u.timezone,
                     parental_consent_given=u.parental_consent_given, parental_consent_at=u.parental_consent_at,
                     consent_version=u.consent_version, reminders_enabled=u.reminders_enabled, last_activity=last,
-                    counts=counts, classes=list(classes))
+                    counts=counts, classes=list(classes), experiment_group=u.experiment_group,
+                    experiment_assigned_at=u.experiment_assigned_at)
+
+
+@router.post("/{user_id}/group", status_code=status.HTTP_204_NO_CONTENT)
+async def set_group(user_id: uuid.UUID, payload: GroupIn, staff: Staff = Depends(can_manage),
+                    db: AsyncSession = Depends(get_db)):
+    """Группа эксперимента вручную (docs/product/experiment-groups.md): исправить ошибку распределения или включить
+    в эксперимент того, кто зарегистрировался до него. Смена — в журнал: для анализа важно, кто и когда был где."""
+    u = await _user(db, user_id)
+    before = u.experiment_group
+    u.experiment_group = payload.group
+    u.experiment_assigned_at = datetime.now(timezone.utc)
+    audit(db, staff, "users.group", "user", u.id, {"from": before, "to": payload.group})
+    await db.commit()
 
 
 @router.get("/{user_id}/export")

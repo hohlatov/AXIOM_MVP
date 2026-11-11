@@ -12,6 +12,7 @@ import { WithRail } from "@/components/WithRail";
 import { Skeleton } from "@/components/Skeleton";
 import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
+import { useHelpEnabled } from "@/lib/auth";
 import { scopeQuery, type NextTask, type Scope, type SkillAnswer, type SkillTask, type Theory } from "@/lib/skills";
 
 const SkillEditors = dynamic(() => import("@/components/oge/editors/SkillEditors"), {
@@ -30,6 +31,7 @@ const LEVELS = [
  * Сложность подбирает сервер по трём последним ответам ученика в этом объёме.
  */
 export function SkillPractice({ scope }: { scope: Scope }) {
+  const helpEnabled = useHelpEnabled();   // контрольной группе эксперимента теории нет
   const [task, setTask] = useState<SkillTask | null>(null);
   const [level, setLevel] = useState(1);
   const [state, setState] = useState<"loading" | "ready" | "empty" | "error">("loading");
@@ -66,7 +68,7 @@ export function SkillPractice({ scope }: { scope: Scope }) {
           ))}
         </ol>
       </div>
-      {state === "ready" && task && <TheoryPanel key={task.skill_id} skillId={task.skill_id} skill={task.skill} />}
+      {state === "ready" && task && helpEnabled && <TheoryPanel key={task.skill_id} skillId={task.skill_id} skill={task.skill} />}
     </>
   );
   return (
@@ -192,12 +194,14 @@ function AnswerResult({ result }: { result: SkillAnswer }) {
       )}
       {result.explanation && <p className="leading-relaxed text-ink"><MathText text={result.explanation} /></p>}
       {result.next_step && <p className="text-ink"><span className="font-medium">Следующий шаг: </span><MathText text={result.next_step} /></p>}
-      <details className="rounded-lg border border-hairline px-4 py-3" open={result.assessment !== "correct"}>
-        <summary className="cursor-pointer font-medium text-ink">Ответ и решение</summary>
-        <p className="mt-2 text-ink">Ответ: <span className="font-semibold"><MathText text={result.correct_answer} /></span></p>
-        {result.solution && <div className="mt-2 whitespace-pre-line leading-relaxed text-ink"><MathText text={result.solution} /></div>}
-        {result.solution_visual && <VisualSpec spec={result.solution_visual} />}
-      </details>
+      {(result.correct_answer || result.solution) && (
+        <details className="rounded-lg border border-hairline px-4 py-3" open={result.assessment !== "correct"}>
+          <summary className="cursor-pointer font-medium text-ink">Ответ и решение</summary>
+          {result.correct_answer && <p className="mt-2 text-ink">Ответ: <span className="font-semibold"><MathText text={result.correct_answer} /></span></p>}
+          {result.solution && <div className="mt-2 whitespace-pre-line leading-relaxed text-ink"><MathText text={result.solution} /></div>}
+          {result.solution_visual && <VisualSpec spec={result.solution_visual} />}
+        </details>
+      )}
       {result.ai_used && <p className="text-xs text-muted">Проверяла модель по эталону, она может ошибаться.</p>}
       {result.ai_checks_left != null && (
         <p className="text-xs text-muted">Автопроверок на сегодня осталось: <span className="font-mono">{result.ai_checks_left}</span></p>

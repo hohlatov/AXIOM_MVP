@@ -27,6 +27,7 @@ from app.content.skills_import import SOURCE, load_bank
 from app.content.task_edits import active_task
 from app.core import ai_budget, ai_client
 from app.core.config import settings
+from app.core.experiment import help_guard
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.trainer import SkillTheory, TaskAttempt, TrainerTask
@@ -216,7 +217,7 @@ async def answer(payload: SkillAnswerIn, user: User = Depends(get_current_user),
     })
 
 
-@router.get("/theory/{skill_id}", response_model=TheoryOut, dependencies=[Depends(require_skills)])
+@router.get("/theory/{skill_id}", response_model=TheoryOut, dependencies=[Depends(require_skills), help_guard()])
 async def theory(skill_id: str, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """Теория по навыку: из кеша, иначе — один раз от модели Валентины (и в кеш для всех учеников)."""
     skill = _catalogue_index()[2].get(skill_id)

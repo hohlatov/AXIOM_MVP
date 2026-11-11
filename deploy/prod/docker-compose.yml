@@ -55,6 +55,8 @@ services:
       VK_CLIENT_ID: ${VK_CLIENT_ID:-}
       VK_REDIRECT_URI: ${VK_REDIRECT_URI:-}
       VK_SERVICE_TOKEN: ${VK_SERVICE_TOKEN:-}
+      # Эксперимент на двух группах (docs/product/experiment-groups.md): true — распределять новых учеников
+      EXPERIMENT_ENABLED: ${EXPERIMENT_ENABLED:-false}
       PORT: "8000"
       APP_VERSION: ${TAG:-}                    # версия выкладки — в «Обзоре» админки
       BACKUPS_DIR: /backups

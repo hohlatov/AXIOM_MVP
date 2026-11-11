@@ -49,4 +49,9 @@ class User(Base):
     reminders_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     reminder_hour: Mapped[int] = mapped_column(Integer, default=17, server_default="17")
     last_reminder_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    # Эксперимент (docs/product/experiment-groups.md): full — весь функционал, control — без помощника, подсказок,
+    # пояснений и правильных ответов. Новым ученикам группу назначает сервер при регистрации (поровну, случайно);
+    # зарегистрированные до эксперимента — full. Сменить может владелец в карточке ученика.
+    experiment_group: Mapped[str] = mapped_column(String(16), default="full", server_default="full")
+    experiment_assigned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
