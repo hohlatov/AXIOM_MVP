@@ -38,6 +38,12 @@ SPECS: dict[str, Spec] = {s.key: s for s in (
     Spec("ai_daily_limit_together_per_user", "Шагов «Решаем вместе» на ученика в день", "int", 0, 1000),
 )}
 
+# Тумблер эксперимента (docs/product/experiment-groups.md) — только владельцу, на странице «Эксперимент»: в SPECS
+# (страница ИИ для команды) его нет, но хранится и восстанавливается при запуске так же.
+EXPERIMENT_SPEC = Spec("experiment_enabled", "Эксперимент: распределять новых учеников по группам", "bool",
+                       group="experiment")
+ALL_SPECS: dict[str, Spec] = {**SPECS, EXPERIMENT_SPEC.key: EXPERIMENT_SPEC}
+
 _env_defaults: dict[str, Any] = {}
 
 
@@ -47,7 +53,7 @@ def env_default(key: str) -> Any:
 
 
 def validate(key: str, value: Any) -> Any:
-    spec = SPECS.get(key)
+    spec = ALL_SPECS.get(key)
     if spec is None:
         raise ValueError("Такой настройки нет")
     if spec.kind == "bool":
@@ -70,7 +76,7 @@ async def load(db: AsyncSession) -> int:
     rows = (await db.scalars(select(AppSetting))).all()
     applied = 0
     for row in rows:
-        if row.key in SPECS:
+        if row.key in ALL_SPECS:
             try:
                 apply(row.key, validate(row.key, row.value))
                 applied += 1

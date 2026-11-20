@@ -91,3 +91,37 @@ async def test_owner_changes_group_with_audit(client, monkeypatch):
     async with db_session.AsyncSessionLocal() as db:
         entry = await db.scalar(select(AdminAuditLog).where(AdminAuditLog.action == "users.group"))
     assert entry.details["to"] == "control"
+
+
+async def test_owner_starts_and_stops_experiment_from_admin(client, monkeypatch):
+    monkeypatch.setattr(settings, "experiment_enabled", False)   # тумблер меняет общий settings — вернуть после теста
+    monkeypatch.setattr(settings, "admin_emails", "owner@axiom-mvp.ru")
+    owner = await login(client, "owner@axiom-mvp.ru")
+    team = await login(client, "valeria@axiom-mvp.ru")
+    async with db_session.AsyncSessionLocal() as db:
+        from app.models.staff import StaffRole
+        db.add(StaffRole(user_id=await db.scalar(select(User.id).where(User.email == "valeria@axiom-mvp.ru")), role="team"))
+        await db.commit()
+    for headers in (team, await login(client, "early@school.ru")):
+        assert (await client.post("/api/v1/admin/experiment", json={"enabled": True}, headers=headers)).status_code == 404
+        assert (await client.get("/api/v1/admin/experiment", headers=headers)).status_code == 404
+
+    assert (await client.post("/api/v1/admin/experiment", json={"enabled": True}, headers=owner)).status_code == 204
+    state = (await client.get("/api/v1/admin/experiment", headers=owner)).json()
+    assert state["enabled"] is True and state["changed_by"] == "owner@axiom-mvp.ru" and state["changed_at"]
+    for i in range(4):
+        await login(client, f"pupil{i}@school.ru")
+    state = (await client.get("/api/v1/admin/experiment", headers=owner)).json()
+    assert state["groups"]["full"]["assigned"] == 2 and state["groups"]["control"]["assigned"] == 2
+    people = (await client.get("/api/v1/admin/experiment/participants", headers=owner)).json()
+    assert len(people) == 4 and "early@school.ru" not in {p["email"] for p in people}   # до старта — не участник
+    everyone = (await client.get("/api/v1/admin/experiment/participants?only_assigned=false", headers=owner)).json()
+    assert "early@school.ru" in {p["email"] for p in everyone}
+
+    assert (await client.post("/api/v1/admin/experiment", json={"enabled": False}, headers=owner)).status_code == 204
+    await login(client, "late@school.ru")
+    async with db_session.AsyncSessionLocal() as db:
+        late = await db.scalar(select(User).where(User.email == "late@school.ru"))
+        actions = [a for (a,) in (await db.execute(select(AdminAuditLog.action).order_by(AdminAuditLog.created_at))).all()]
+    assert late.experiment_group == "full" and late.experiment_assigned_at is None
+    assert actions.count("experiment.start") == 1 and actions.count("experiment.stop") == 1
