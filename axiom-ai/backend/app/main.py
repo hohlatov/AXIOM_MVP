@@ -31,7 +31,10 @@ from .task6_analysis import Task6SolutionAnalyzer
 from .schemas import DiagnosticRequest, WrittenAnalysisRequest
 from .written_analysis import analyze_solution, analyze_for_task
 from .bank_practice import BankPractice
-from .schemas import BankPracticeNextRequest, BankPracticeCheckRequest, BankPracticeCoachRequest, BankPracticeProgressRequest
+from . import adaptive_lesson
+from .lesson_topic_theory import compose_intro
+from .schemas import AdaptiveLessonStartRequest, AdaptiveLessonPrepareRequest
+from .schemas import BankPracticeNextRequest, BankPracticeCheckRequest, BankPracticeCoachRequest, BankPracticeProgressRequest, BankPracticeQuestionRequest
 from .practice_progress import progress as practice_progress
 from .exam import check_short_answer
 
@@ -220,6 +223,30 @@ def analyze_written_solution(req: WrittenAnalysisRequest):
     return analyze_solution(statement, req.student_solution, req.final_answer)
 
 
+@app.get("/api/practice/lesson/topics")
+def adaptive_lesson_topics():
+    return adaptive_lesson.lesson_topics(bank_practice)
+
+
+@app.post("/api/practice/lesson/start")
+def start_adaptive_lesson(req: AdaptiveLessonStartRequest):
+    try:
+        lesson = adaptive_lesson.start(bank_practice,req.number,req.receipts,req.from_beginning,req.skill_id)
+        if req.from_beginning:
+            compose_intro(skills, lesson)
+        return lesson
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+
+
+@app.post("/api/practice/lesson/prepare")
+def prepare_adaptive_lesson(req: AdaptiveLessonPrepareRequest):
+    try:
+        return adaptive_lesson.prepare(bank_practice,req.token,req.receipts)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+
+
 @app.get("/api/practice/bank/catalogue")
 def bank_practice_catalogue():
     return bank_practice.catalogue()
@@ -255,6 +282,14 @@ def bank_practice_check(req: BankPracticeCheckRequest):
 def bank_practice_hint(req: BankPracticeCoachRequest):
     try:
         return bank_practice.hint(req.task_id, req.answer, req.solution, req.level)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/practice/bank/ask")
+def bank_practice_ask(req: BankPracticeQuestionRequest):
+    try:
+        return bank_practice.ask(req.task_id, req.context_token, req.question, req.answer, req.solution, req.previous_questions, [turn.model_dump() for turn in req.dialogue])
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
 
@@ -483,3 +518,5 @@ if DIST_DIR.exists():
         if target.is_file():
             return FileResponse(target)
         return frontend_index_response()
+
+

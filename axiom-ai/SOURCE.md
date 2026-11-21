@@ -26,3 +26,14 @@
   синхронизации 26.10 (совпадают с её репозиторием). Коммиты e515362 и ca20821 (28.10) — чистка её репозитория
   (собранный фронт, черновики RAG, CHANGELOG), к нам не относятся. Её тесты: 6 падений, те же, что до синхронизации
   (test_curriculum_links ×2, test_skill_task_check ×3, test_together ×1).
+- 21.11.2026 — коммит 422a52d (17.11), 68 коммитов после ca20821. Новое: адаптивный урок (adaptive_lesson.py,
+  /api/practice/lesson/*; теория перед уроком — lesson_topic_theory.py), практика по номерам 13–19, 20–25 и 1,
+  банк tasks_1-25 и база знаний (геометрия, неравенства, прогрессии), графы подготовки 16–25. Слияние трёхстороннее
+  от ca20821: наши правки в main.py, schemas.py, practice_coach.py сохранены. lesson_topic_theory.py вызывал OpenAI
+  напрямую — переключён на наш адаптер llm.py. Не скопированы model_pilot.py, provider_check.py и data/model_pilot
+  (пилот и каталог внешних провайдеров моделей; маршруты /api/model-pilot/* не подключены). Граф
+  preparation_graph_6_7_8_9_10_11_12.json хранится у неё в Git LFS — скачан с HF по коммиту, sha256 сверен.
+  Картинки assets/{paper,pech,tanya,tasks_1_5_*}.png у нас по-прежнему указатели LFS (не менялись).
+  Ученикам новые эндпоинты не открыты: наш бэкенд проксирует только /api/practice/bank/{catalogue,progress,next,
+  check,hint} для номеров PRACTICE_NUMBERS. Её тест tests/test_task15_practice.py не собирается и в её репозитории
+  (импортирует clean из triangle_practice, которого там нет) — передать Валентине.

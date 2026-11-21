@@ -1,5 +1,5 @@
 {
-  "version": "triangle-practice-v2-expanded",
+  "version": "triangle-practice-v4-foundations",
   "number": 15,
   "progression": {
     "independent_successes": 2,
@@ -25,6 +25,41 @@
     }
   ],
   "branches": {
+    "guided": {
+      "title": "От простого к сложному",
+      "learning_path": [
+        "10.2.1.s1",
+        "10.2.1.acute",
+        "10.2.1.s3",
+        "10.2.1.s2",
+        "10.2.2.triangle_inequality",
+        "10.2.2.s2",
+        "10.2.6.median",
+        "10.2.4.midline",
+        "10.2.5.s1",
+        "10.2.1.s4",
+        "10.2.3.leg30",
+        "10.2.3.s3",
+        "10.2.3.s2",
+        "10.2.5.s3",
+        "10.2.3.circumradius",
+        "10.2.3.hyp_median",
+        "10.2.4.s2",
+        "10.2.6.bisector",
+        "10.2.4.s4",
+        "10.2.6.equilateral_height",
+        "10.2.5.equilateral",
+        "10.2.6.equilateral_radius",
+        "10.2.3.sin_ratio",
+        "10.2.3.cos_ratio",
+        "10.2.3.tan_ratio",
+        "10.5.1.s1",
+        "10.5.1.midline",
+        "10.5.1.median",
+        "10.5.1.triangle_area",
+        "10.2.6.sines_radius"
+      ]
+    },
     "angles": {
       "title": "Углы треугольника",
       "learning_path": [
@@ -38,22 +73,22 @@
     "right": {
       "title": "Прямоугольный треугольник",
       "learning_path": [
+        "10.2.3.leg30",
         "10.2.3.s3",
         "10.2.3.s2",
-        "10.2.3.leg30",
+        "10.2.3.circumradius",
+        "10.2.3.hyp_median",
         "10.2.3.sin_ratio",
         "10.2.3.cos_ratio",
-        "10.2.3.tan_ratio",
-        "10.2.3.circumradius",
-        "10.2.3.hyp_median"
+        "10.2.3.tan_ratio"
       ]
     },
     "segments": {
       "title": "Отрезки и окружность",
       "learning_path": [
         "10.2.6.median",
-        "10.2.6.bisector",
         "10.2.4.midline",
+        "10.2.6.bisector",
         "10.2.6.equilateral_height",
         "10.2.6.equilateral_radius",
         "10.2.6.sines_radius"
@@ -133,7 +168,7 @@
       "10.2.1.s1"
     ],
     "10.2.3.leg30": [
-      "10.2.3.s2"
+      "10.2.1.acute"
     ],
     "10.2.3.cos_ratio": [
       "10.2.3.sin_ratio"
@@ -142,7 +177,7 @@
       "10.2.3.circumradius"
     ],
     "10.2.6.bisector": [
-      "10.2.6.median"
+      "10.2.4.s2"
     ],
     "10.2.2.s2": [
       "10.2.2.triangle_inequality"

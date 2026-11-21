@@ -7,6 +7,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from .practice_graph import ROUTE_FILES
+
 DATA = Path(__file__).resolve().parents[1] / 'data'
 
 
@@ -23,7 +25,7 @@ def dependency_links():
                            'rationale': 'Проверка более простой основы выбранного способа в пилоте.'})
     # Preserve route prerequisites in the common graph, including dependencies
     # outside the currently selectable bank pool. Route order remains separate.
-    for name,number in [('fraction_practice_routes.json',6),('power_root_practice_routes.json',8),('equation_practice_routes.json',9),('probability_practice_routes.json',10),('number_line_practice_routes.json',7),('function_practice_routes.json',11),('formula_practice_routes.json',12),('progression_practice_routes.json',14),('inequality_practice_routes.json',13),('triangle_practice_routes.json',15)]:
+    for name,number in [('fraction_practice_routes.json',6),('power_root_practice_routes.json',8),('equation_practice_routes.json',9),('probability_practice_routes.json',10),('number_line_practice_routes.json',7),('function_practice_routes.json',11),('formula_practice_routes.json',12),('progression_practice_routes.json',14),('inequality_practice_routes.json',13),('triangle_practice_routes.json',15),*((name,n) for n,name in ROUTE_FILES.items())]:
         route=json.loads((DATA/'diagnostics'/name).read_text())
         for sid,parents in route['prerequisites'].items():
             for prerequisite in parents:

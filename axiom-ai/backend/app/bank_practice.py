@@ -18,6 +18,19 @@ from .inequality_lessons import for_card as inequality_lesson
 from .inequality_math import check as check_inequality
 from .triangle_practice import add_variants as add_triangle_variants, check as check_triangle, rank as triangle_rank, REVISION as TASK15_REVISION
 from .triangle_lessons import for_card as triangle_lesson
+from . import plane_practice as plane
+from .plane_practice import NUMBERS as PLANE_NUMBERS
+from . import algebra20_practice as algebra20
+
+from . import word21_practice as word21
+from . import graph22_practice as graph22
+from . import geometry23_practice as geometry23
+from . import proof24_practice as proof24
+from . import geometry25_practice as geometry25
+
+from . import applied_one_practice as applied_one
+
+BRANCHED_NUMBERS = (applied_one.NUMBER, *PLANE_NUMBERS, algebra20.NUMBER, word21.NUMBER, graph22.NUMBER, geometry23.NUMBER, proof24.NUMBER, geometry25.NUMBER)
 
 from collections import Counter
 from copy import deepcopy
@@ -33,7 +46,7 @@ from .power_root_limits import REVISION as TASK8_REVISION,rank as task8_rank
 
 from .curriculum import oge_task_numbers
 from .practice_math import canonical, number
-from .practice_policy import PracticePolicy
+from .practice_policy import PracticePolicy, WRITTEN_PRACTICE
 from .practice_variants import add_variants
 from .power_root_variants import add_power_root_variants
 from .power_root_math import check as check_power_root
@@ -42,7 +55,7 @@ from .practice_coach import coach, HINTS, GENERAL
 
 
 def practice_lesson(card):
-    return triangle_lesson(card) or inequality_lesson(card) or progression_lesson(card) or equation_lesson(card) or probability_lesson(card) or fraction_lesson(card) or number_line_lesson(card) or power_lesson(card) or function_lesson(card) or formula_lesson(card)
+    return applied_one.lesson(card) or geometry25.lesson(card) or proof24.lesson(card) or geometry23.lesson(card) or graph22.lesson(card) or word21.lesson(card) or algebra20.lesson(card) or plane.lesson(card) or triangle_lesson(card) or inequality_lesson(card) or progression_lesson(card) or equation_lesson(card) or probability_lesson(card) or fraction_lesson(card) or number_line_lesson(card) or power_lesson(card) or function_lesson(card) or formula_lesson(card)
 
 
 class BankPractice:
@@ -89,24 +102,51 @@ class BankPractice:
         add_progression_variants(self.cards)
         add_inequality_variants(self.cards)
         add_triangle_variants(self.cards)
+        plane.add_variants(self.cards)
+        for module in WRITTEN_PRACTICE.values():
+            module.add_variants(self.cards)
+        applied_one.add_variants(self.cards)
         self.policy=PracticePolicy(self.cards)
+        for n,module in WRITTEN_PRACTICE.items():
+            algebra20.add_prerequisite_probes(
+                self.cards,self.policy.written_routes[n]['prerequisites'],task_number=n,
+                revision=module.REVISION,stage_ids=module.TITLES,
+            )
 
     def catalogue(self):
         counts={}
         for card in self.cards.values():
             for n in card['oge_task_numbers']:
+                if n in WRITTEN_PRACTICE and (card.get('written_practice_probe') or not card.get(WRITTEN_PRACTICE[n].CARD_FLAG)):continue
                 if n==10 and not card.get('probability_enabled',True):continue
                 if n==8 and not card.get('practice_enabled',True):continue
                 if n==9 and not card.get('equation_practice_enabled',False):continue
                 counts.setdefault(n,Counter())[card['difficulty']]+=1
         numbers=[{'number':n,'levels':sorted(c),'counts':dict(c)} for n,c in sorted(counts.items())]
         for item in numbers:
+            if item['number']==applied_one.NUMBER:
+                item['practice_revision']=applied_one.REVISION
+                item['branches']=[
+                    dict(id=key,title=title,levels=[1,2,3],stages=len(skills),skill_ids=skills)
+                    for key,(title,skills) in applied_one.BRANCHES.items()
+                ]
             if item['number']==6:
                 item['practice_revision']=TASK6_REVISION
                 item['branches']=[{'id':key,'title':value['title'],'levels':sorted({c['difficulty'] for c in self.policy.pool(6,key)}),'stages':len(value['learning_path']),'skill_ids':value['learning_path'],**({'practice_revision':DECIMAL_REVISION} if key=='decimal' else {'practice_revision':JOINT_REVISION} if key=='mixed' else {})} for key,value in self.policy.routes['branches'].items()]
             if item['number']==15:
                 item['practice_revision']=TASK15_REVISION
                 item['branches']=[{'id':key,'title':value['title'],'levels':[1,2,3],'stages':len(value['learning_path']),'skill_ids':value['learning_path']} for key,value in self.policy.triangle_routes['branches'].items()]
+            if item['number'] in WRITTEN_PRACTICE:
+                n=item['number']
+                item['practice_revision']=WRITTEN_PRACTICE[n].REVISION
+                item['branches']=[
+                    {'id':key,'title':value['title'],'levels':[1,2,3],
+                     'stages':len(value['learning_path']),'skill_ids':value['learning_path']}
+                    for key,value in self.policy.written_routes[n]['branches'].items()
+                ]
+            if item['number'] in PLANE_NUMBERS:
+                item['practice_revision']=plane.practice(item['number']).REVISION
+                item['branches']=[{'id':key,'title':value['title'],'levels':[1,2,3],'stages':len(value['learning_path']),'skill_ids':value['learning_path']} for key,value in self.policy.plane_routes[item['number']]['branches'].items()]
             if item['number']==13:
                 item['practice_revision']=TASK13_REVISION
                 item['branches']=[{'id':key,'title':value['title'],'levels':[1,2,3],'stages':len(value['learning_path']),'skill_ids':value['learning_path']} for key,value in self.policy.inequality_routes['branches'].items()]
@@ -121,6 +161,12 @@ class BankPractice:
                 n=item['number'];config=self.policy.power_routes if n==8 else self.policy.equation_routes
                 item['practice_revision']=TASK8_REVISION if n==8 else TASK9_REVISION
                 item['branches']=[{'id':key,'title':value['title'],'levels':sorted({c['difficulty'] for c in self.policy.pool(n,key)}),'stages':len(value['learning_path'])} for key,value in config['branches'].items()]
+        for item in numbers:
+            if item['number'] in (7,10,11,12):
+                item['route_title']='От простого к сложному'
+            elif item['number'] in (6,8,9,13,14):
+                for branch in item['branches']:
+                    if branch['id']=='guided':branch['practice_revision']='guided-6-14-v1'
         return {'numbers':numbers,'source':'knowledge_bank'}
 
     def task(self, task_id):
@@ -129,10 +175,12 @@ class BankPractice:
 
     def public(self, card, n):
         fields=('id','bank_task_id','statement','skill_id','skill','subtopic_id','subtopic','topic','difficulty',
-                'source','requires_solution','requires_graph','graph_spec','workspace_type','answer_type','practice_revision','diagram','unit_help')
+                'source','requires_solution','requires_graph','graph_spec','workspace_type','answer_type','practice_revision','diagram','unit_help','option_graphs','practice_context')
         result={**{key:card.get(key) for key in fields},'oge_task_number':n}
         if n==11 and card.get('options'):
             result['statement']=result['statement'].split('\n\n1)')[0]
+            result['options']=list(card['options'])
+        if n==proof24.NUMBER and card.get('options'):
             result['options']=list(card['options'])
         if n==8:
             for key in ('statement','skill'):result[key]=student_language(result[key])
@@ -144,14 +192,14 @@ class BankPractice:
         target,difficulty,stack,reason=self.policy.choose(n,difficulty,receipts or [],restart,branch)
         context=self.policy.verify(context_token,'context')
         current=self.cards.get(context.get('task_id')) if context else None
-        if restart and current and context.get('number')==n and n in current['oge_task_numbers'] and (n not in (6,8,9,13,14,15) or context.get('branch')==branch or (n==6 and context.get('branch') is None and current['skill_id'] in self.policy.path(n,branch))):
-            if (n not in (7,10,11,12,13,14,15) or current['skill_id'] in self.policy.path(n,branch)) and (n!=6 or branch is None or current['skill_id'] in self.policy.path(n,branch) or context.get('stack')):
+        if restart and current and context.get('number')==n and n in current['oge_task_numbers'] and (n not in (6,8,9,13,14,15,*BRANCHED_NUMBERS) or context.get('branch')==branch or (n==6 and context.get('branch') is None and current['skill_id'] in self.policy.path(n,branch))):
+            if (n not in (7,10,11,12,13,14,15,*BRANCHED_NUMBERS) or current['skill_id'] in self.policy.path(n,branch)) and (n!=6 or branch is None or current['skill_id'] in self.policy.path(n,branch) or context.get('stack')):
                 target=current['skill_id'];stack=context.get('stack',[])
             reason='Продолжим этот навык на выбранной сложности.'
         if n==9 and target=='3.2.1.s1' and not stack:target='3.2.1.s2'
         # Temporary developer navigation: choose a module without passing earlier ones.
         if dev_stage_id:
-            if n not in (6,7,8,9,10,11,12,13,14,15):raise ValueError('Тестовое переключение доступно для номеров 6–15.')
+            if n not in (6,7,8,9,10,11,12,13,14,15,*BRANCHED_NUMBERS):raise ValueError(f'Тестовое переключение доступно для номеров 6–{max(15,*BRANCHED_NUMBERS)}.')
             target=dev_stage_id
             if n==8 and branch=='mixed' and ':' in target:
                 target,level=target.rsplit(':',1)
@@ -173,7 +221,7 @@ class BankPractice:
         if n==9:pool=equation_case_pool(pool,previous)
         seen=set(previous_ids)
         from json import dumps
-        signature=lambda c:(c['statement'],dumps(c.get('graph_spec'),sort_keys=True)) if n in (7,11) else c['statement']
+        signature=lambda c:(c['statement'],dumps(c.get('graph_spec'),sort_keys=True),dumps(c.get('practice_context'),sort_keys=True)) if n in (1,7,11,18) else c['statement']
         seen_statements={signature(c) for c in previous}
         fresh=[c for c in pool if c['id'] not in seen and signature(c) not in seen_statements]
         candidates=fresh or [c for c in pool if not previous_ids or c['id']!=previous_ids[-1]] or pool
@@ -184,9 +232,10 @@ class BankPractice:
             operations=len(re.findall(r'\\(?:cdot|times|div)|[+−:]|(?<![A-Za-z])-',statement))
             return applied,operations,len(statement)
         recent={ident:i for i,ident in enumerate(previous_ids)}
-        chosen=min(candidates,key=lambda c:((recent.get(c['id'],-1) if (n in (7,8,9,10,11,12) or n==6 and branch=='mixed') and not fresh else 0),(task8_rank(c) if n==8 else equation_rank(c,previous,pool) if n==9 else triangle_rank(c,previous,pool) if n==15 else inequality_rank(c,previous,pool) if n==13 else progression_rank(c,previous,pool) if n==14 else probability_rank(c,previous,pool) if n==10 else number_line_rank(c,previous,pool) if n==7 else function_rank(c,previous,pool) if n==11 else formula_rank(c,previous,pool) if n==12 else decimal_rank(c,previous,pool) if n==6 and branch=='decimal' else joint_rank(c,previous,pool) if n==6 and branch=='mixed' else (not bool(c.get('expression_family')) if c['skill_id'] in ('order_of_operations','fraction_expression_parentheses','mixed_operations','complex_fraction_expression') else False,sum(p.get('expression_family')==c.get('expression_family') for p in previous[-3:]) if c.get('expression_family') else 0)),(bool(c.get('power_root_variant')) if n==8 else False),complexity(c),previous_ids.count(c['id']),c['id']))
-        context=self.policy.sign({'purpose':'context','task_id':chosen['id'],'number':n,'stack':stack,**({'dev_stage_id':dev_stage_id} if dev_stage_id else {}),**({'branch':branch} if n in (6,8,9,13,14,15) else {})})
-        return {**self.public(chosen,n),**({'practice_revision':DECIMAL_REVISION} if n==6 and branch=='decimal' else {'practice_revision':JOINT_REVISION} if n==6 and branch=='mixed' else {}),'context_token':context,'reason':reason,**({'practice_branch':branch} if n in (6,8,9,13,14,15) else {})}
+        fraction_mode=self.policy.guided_sources(n).get(target) if n==6 and branch=='guided' else branch
+        chosen=min(candidates,key=lambda c:((recent.get(c['id'],-1) if (n in (7,8,9,10,11,12,*WRITTEN_PRACTICE) or n==6 and branch=='mixed') and not fresh else 0),(plane.rank(c,previous,pool) if n in PLANE_NUMBERS else task8_rank(c) if n==8 else equation_rank(c,previous,pool) if n==9 else triangle_rank(c,previous,pool) if n==15 else inequality_rank(c,previous,pool) if n==13 else progression_rank(c,previous,pool) if n==14 else probability_rank(c,previous,pool) if n==10 else number_line_rank(c,previous,pool) if n==7 else function_rank(c,previous,pool) if n==11 else formula_rank(c,previous,pool) if n==12 else decimal_rank(c,previous,pool) if n==6 and fraction_mode=='decimal' else joint_rank(c,previous,pool) if n==6 and fraction_mode=='mixed' else (not bool(c.get('expression_family')) if c['skill_id'] in ('order_of_operations','fraction_expression_parentheses','mixed_operations','complex_fraction_expression') else False,sum(p.get('expression_family')==c.get('expression_family') for p in previous[-3:]) if c.get('expression_family') else 0)),(bool(c.get('power_root_variant')) if n==8 else False),complexity(c),previous_ids.count(c['id']),c['id']))
+        context=self.policy.sign({'purpose':'context','task_id':chosen['id'],'number':n,'stack':stack,**({'dev_stage_id':dev_stage_id} if dev_stage_id else {}),**({'branch':branch} if n in (6,8,9,13,14,15,*BRANCHED_NUMBERS) else {})})
+        return {**self.public(chosen,n),**({'practice_revision':'guided-6-14-v1'} if branch=='guided' and n in (6,8,9,13,14) else {}),**({'practice_revision':DECIMAL_REVISION} if n==6 and branch=='decimal' else {'practice_revision':JOINT_REVISION} if n==6 and branch=='mixed' else {}),'context_token':context,'reason':reason,**({'practice_branch':branch} if n in (6,8,9,13,14,15,*BRANCHED_NUMBERS) else {})}
 
     def allowed(self,sid):
         allowed=[sid]
@@ -199,8 +248,8 @@ class BankPractice:
     def check(self, task_id, answer, solution, context_token=None, help_token=None, assisted=False, dev_accept_correct=False):
         card=self.task(task_id)
         # Temporary developer shortcut: retain the normal signed progress receipt.
-        if dev_accept_correct and not set(card['oge_task_numbers']).intersection({6,7,8,9,10,11,12,13,14,15}):
-            raise ValueError('Тестовый зачёт доступен только для заданий 6–15.')
+        if dev_accept_correct and not set(card['oge_task_numbers']).intersection({6,7,8,9,10,11,12,13,14,15,*BRANCHED_NUMBERS}):
+            raise ValueError(f'Тестовый зачёт доступен только для заданий 6–{max(15,*BRANCHED_NUMBERS)}.')
         result={'assessment':'correct'} if dev_accept_correct else self._grade_check(task_id,answer,solution)
         correct=result.get('assessment')=='correct'
         context=self.policy.verify(context_token,'context')
@@ -209,6 +258,8 @@ class BankPractice:
         assisted=False if dev_accept_correct else assisted or bool(help_context and help_context.get('task_id')==task_id)
         hint=({'hint':result['format_hint'],'focus_skill_id':card['skill_id'],'ai_used':False} if result.get('format_hint') else coach(self.skills,card,answer,solution,self.allowed(card['skill_id']))) if not correct else {}
         receipt=self.policy.sign({'purpose':'check','attempt_id':secrets.token_hex(12),'route_version':self.policy.ROUTE_VERSION,'branch':context.get('branch') if context else card.get('practice_branch'),'task_id':task_id,'number':context['number'] if context else card['oge_task_numbers'][0],
+             **({'lesson_id':context['lesson_id']} if context and context.get('lesson_id') else {}),
+             **({'developer':True} if dev_accept_correct else {}),
              'skill_id':card['skill_id'],'difficulty':card['difficulty'],'correct':correct,'assessment':result.get('assessment'),'format_issue':bool(result.get('format_hint')),'assisted':assisted,
              'focus_skill_id':hint.get('focus_skill_id',card['skill_id']), 'stack':context.get('stack',[]) if context else []})
         return {'correct':correct,'assessment':result.get('assessment','incorrect'),
@@ -219,8 +270,23 @@ class BankPractice:
 
     def _grade_check(self, task_id, answer, solution):
         card=self.task(task_id)
+        if card.get(geometry25.CARD_FLAG):
+            return algebra20.check(card,answer,solution,self._review,self.skills.enabled,matches=geometry25.answer_matches)
+        if card.get(proof24.CARD_FLAG):
+            return proof24.check(card,answer,solution,self._review,self.skills.enabled)
+        if card.get(geometry23.CARD_FLAG):
+            return algebra20.check(card,answer,solution,self._review,self.skills.enabled,matches=geometry23.answer_matches)
+        if card.get(graph22.CARD_FLAG):
+            return graph22.check(card,answer,solution)
+        if card.get(word21.CARD_FLAG):
+            return algebra20.check(card,answer,solution,self._review,self.skills.enabled,matches=word21.answer_matches)
+        if card.get('algebra20_kind'):
+            return algebra20.check(card,answer,solution,self._review,self.skills.enabled)
+        if applied_one.NUMBER in card['oge_task_numbers']:
+            return applied_one.check(card,answer)
         fraction_check=check_fraction_form(card,answer,solution)
         if fraction_check is not None:return fraction_check
+        if card.get('geometry_number'):return plane.check(card,answer,solution)
         if card.get('triangle_practice'):return check_triangle(card,answer,solution)
         if card.get('inequality_practice'):return check_inequality(card,answer,solution)
         if card.get('formula_practice'):return check_formula(card,answer,solution)
@@ -300,3 +366,15 @@ class BankPractice:
         card=self.task(task_id)
         result=coach(self.skills,card,answer,solution,self.allowed(card['skill_id']),level)
         return {**result,**({'lesson':practice_lesson(card)} if practice_lesson(card) else {}),'help_token':self.policy.sign({'purpose':'help','task_id':task_id})}
+
+    def ask(self,task_id,context_token,question,answer,solution,previous_questions,dialogue=None):
+        from .practice_question import respond
+        context=self.policy.verify(context_token,'context') or {}
+        if context.get('task_id')!=task_id:
+            raise ValueError('Задание изменилось. Открой новое задание и задай вопрос снова.')
+        if not question.strip():
+            raise ValueError('Напиши вопрос по заданию.')
+        card=self.task(task_id)
+        reply,used=respond(self.skills,card,question.strip(),answer,solution,previous_questions,practice_lesson(card),dialogue=dialogue)
+        return {'reply':reply,'ai_used':used,
+                'help_token':self.policy.sign({'purpose':'help','task_id':task_id}) if used else None}

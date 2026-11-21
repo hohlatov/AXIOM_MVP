@@ -47,9 +47,14 @@ from .inequality_practice import TITLES as INEQUALITY_TITLES
 TITLES.update(INEQUALITY_TITLES)
 from .triangle_practice import TITLES as TRIANGLE_TITLES
 TITLES.update(TRIANGLE_TITLES)
+from .plane_practice import NUMBERS as PLANE_NUMBERS, titles as plane_titles
+TITLES.update(plane_titles())
+from .practice_policy import WRITTEN_PRACTICE
+from .applied_one_practice import TITLES as APPLIED_ONE_TITLES
+TITLES.update(APPLIED_ONE_TITLES)
 
 def progress(bank,branch,receipts,context_token=None,progress_token=None,number=9):
-    if number not in (6,7,8,9,10,11,12,13,14,15):raise ValueError('Для этого номера путь пока не настроен.')
+    if number not in (1,6,7,8,9,10,11,12,13,14,15,*PLANE_NUMBERS,*WRITTEN_PRACTICE):raise ValueError('Для этого номера путь пока не настроен.')
     policy=bank.policy;branch=policy.branch(number,branch)
     events=policy.evidence(receipts,number,branch)
     pool=policy.pool(number,branch);path=policy.path(number,branch)
@@ -77,7 +82,7 @@ def progress(bank,branch,receipts,context_token=None,progress_token=None,number=
             if sid in path[:reached]:count=required
             units[key]=count;fractions.append(count/required)
         fraction=sum(fractions)/len(fractions)
-        stages.append({'id':sid,'title':(NUMBER_LINE_TITLES[sid] if number==7 else TITLES[sid]),'fraction':round(fraction,6),'completed':fraction==1,'current':sid==visual_sid})
+        stages.append({'id':sid,'title':(NUMBER_LINE_TITLES[sid] if number==7 else WRITTEN_PRACTICE[number].TITLES[sid] if number in WRITTEN_PRACTICE else TITLES[sid]),'fraction':round(fraction,6),'completed':fraction==1,'current':sid==visual_sid})
     # The mixed branch has one underlying skill with three successive levels.
     # Show those levels as its three milestones instead of a single giant node.
     if number==8 and branch=='mixed' and len(path)==1:
@@ -93,6 +98,6 @@ def progress(bank,branch,receipts,context_token=None,progress_token=None,number=
     current_stage=next(i for i,s in enumerate(stages) if s['current'])
     total=sum(s['fraction'] for s in stages)/len(stages)
     token=policy.sign({'purpose':'progress','number':number,'branch':branch,'units':units,**({'decimal_policy':'decimal-smooth-v1'} if number==6 and branch=='decimal' else {})})
-    return {'number':number,'branch':branch,'title':((policy.routes['branches'][branch]['title'] if branch else 'Дроби') if number==6 else 'Координатная прямая' if number==7 else 'Расчёты по формулам' if number==12 else 'Функции и графики' if number==11 else 'Вероятность' if number==10 else (policy.triangle_routes if number==15 else policy.inequality_routes if number==13 else policy.progression_routes if number==14 else policy.power_routes if number==8 else policy.equation_routes)['branches'][branch]['title']),
+    return {'number':number,'branch':branch,'title':('От простого к сложному' if number in (7,10,11,12) else (policy.routes['branches'][branch]['title'] if branch else 'Дроби') if number==6 else 'Координатная прямая' if number==7 else 'Расчёты по формулам' if number==12 else 'Функции и графики' if number==11 else 'Вероятность' if number==10 else (policy.branched_routes[number] if number in policy.branched_routes else policy.triangle_routes if number==15 else policy.inequality_routes if number==13 else policy.progression_routes if number==14 else policy.power_routes if number==8 else policy.equation_routes)['branches'][branch]['title']),
             'stages':stages,'percent':round(total*100),'completed_stages':sum(s['completed'] for s in stages),
             'current_stage':current_stage+1,'remedial':bool(stack),'progress_token':token}

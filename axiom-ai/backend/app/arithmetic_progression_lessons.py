@@ -152,6 +152,9 @@ def for_card(card):
     if family=='cooling':source=COOLING
     if family=='seats':source=SEATS
     if family=='braking':source=BRAKING
+    # Амфитеатр по двум рядам — тот же приём, что «два известных члена»; путь поезда и все места — сумма прогрессии.
+    if family=='two_rows':source=TEMPLATES['6.2.1.two_terms']
+    if family in ('train','seats_total'):source=TEMPLATES['6.2.2.s2']
     if family=='adjusted':source={1:SKIPPED,2:PARTIAL,3:ADJUSTED}[card['difficulty']]
     if source is None:return None
     return dict(deepcopy(source),id=sid)

@@ -27,8 +27,8 @@
     }
   },
   "subtopic_count": 3,
-  "example_count": 18,
-  "assessment_task_count": 18,
+  "example_count": 23,
+  "assessment_task_count": 23,
   "subtopics": [
     {
       "subtopic_id": "10.4.1",
@@ -59,6 +59,18 @@
         {
           "skill_id": "10.4.1.inscribed_circumscribed",
           "title": "Использовать связи вписанных и описанных окружностей с многоугольниками"
+        },
+        {
+          "skill_id": "10.4.1.chord_central",
+          "title": "Связывать хорду с центральным углом"
+        },
+        {
+          "skill_id": "10.4.1.incircle",
+          "title": "Использовать свойства описанного четырёхугольника и вписанной окружности"
+        },
+        {
+          "skill_id": "10.4.1.circumradius",
+          "title": "Находить радиус описанной окружности"
         }
       ],
       "difficulty_levels": {
@@ -272,6 +284,45 @@
           "notation": "latex",
           "status": "authored",
           "common_mistake": "Проверьте, какие элементы входят в применяемую формулу."
+        },
+        {
+          "id": "E-10.4.1.chord_central-01",
+          "difficulty": 1,
+          "skill_id": "10.4.1.chord_central",
+          "skill": "Связывать хорду с центральным углом",
+          "statement": "В окружности с центром $O$ радиуса $9$ центральный угол $AOB$ равен $60^\\circ$. Найдите хорду $AB$.",
+          "answer": "9",
+          "solution": "Треугольник $AOB$ равнобедренный с углом $60^\\circ$, значит, равносторонний: $AB=OA=9$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
+        },
+        {
+          "id": "E-10.4.1.incircle-01",
+          "difficulty": 1,
+          "skill_id": "10.4.1.incircle",
+          "skill": "Использовать свойства описанного четырёхугольника и вписанной окружности",
+          "statement": "В четырёхугольник $ABCD$ вписана окружность, $AB=8$, $BC=11$, $CD=14$. Найдите $AD$.",
+          "answer": "11",
+          "solution": "Суммы противоположных сторон равны: $AD=AB+CD-BC=8+14-11=11$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
+        },
+        {
+          "id": "E-10.4.1.circumradius-01",
+          "difficulty": 1,
+          "skill_id": "10.4.1.circumradius",
+          "skill": "Находить радиус описанной окружности",
+          "statement": "Прямоугольный треугольник с катетами $5$ и $12$ вписан в окружность. Найдите радиус этой окружности.",
+          "answer": "6.5",
+          "solution": "Гипотенуза $\\sqrt{5^2+12^2}=13$ — диаметр, радиус $13:2=6{,}5$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
         }
       ],
       "assessment_pool": [
@@ -433,6 +484,75 @@
             "isolates": "10.4.1.inscribed_circumscribed",
             "distractors": []
           }
+        },
+        {
+          "id": "A-10.4.1.chord_central-01",
+          "difficulty": 2,
+          "skill_id": "10.4.1.chord_central",
+          "skill": "Связывать хорду с центральным углом",
+          "statement": "Хорда $AB$ окружности с центром $O$ равна $6\\sqrt{2}$, угол $AOB$ равен $90^\\circ$. Найдите радиус окружности.",
+          "answer": "6",
+          "solution": "Треугольник $AOB$ прямоугольный равнобедренный: $AB=OA\\sqrt2$, поэтому $OA=6$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.4.1.chord_central",
+            "distractors": [
+              {
+                "answer": "12",
+                "error_code": "10.4.1.chord_central_hyp",
+                "hint": "Хорда AB — гипотенуза: раздели её на √2, а не умножай."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-10.4.1.incircle-01",
+          "difficulty": 2,
+          "skill_id": "10.4.1.incircle",
+          "skill": "Использовать свойства описанного четырёхугольника и вписанной окружности",
+          "statement": "Около окружности описана трапеция, периметр которой равен $48$. Найдите её среднюю линию.",
+          "answer": "12",
+          "solution": "Сумма оснований равна сумме боковых сторон, то есть $48:2=24$; средняя линия $24:2=12$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.4.1.incircle",
+            "distractors": [
+              {
+                "answer": "24",
+                "error_code": "10.4.1.incircle_half",
+                "hint": "Сумма оснований — половина периметра, а средняя линия — половина этой суммы."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-10.4.1.circumradius-01",
+          "difficulty": 2,
+          "skill_id": "10.4.1.circumradius",
+          "skill": "Находить радиус описанной окружности",
+          "statement": "Сторона равностороннего треугольника равна $9\\sqrt{3}$. Найдите радиус окружности, описанной около этого треугольника.",
+          "answer": "9",
+          "solution": "$R=\\dfrac{a\\sqrt3}{3}=\\dfrac{9\\sqrt3\\cdot\\sqrt3}{3}=9$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.4.1.circumradius",
+            "distractors": [
+              {
+                "answer": "27",
+                "error_code": "10.4.1.circumradius_formula",
+                "hint": "R = a√3/3: умножь на √3 и раздели на 3."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -464,6 +584,10 @@
         {
           "skill_id": "10.4.2.s4",
           "title": "находить неизвестные углы"
+        },
+        {
+          "skill_id": "10.4.2.radii",
+          "title": "Использовать равнобедренные треугольники из радиусов"
         }
       ],
       "difficulty_levels": {
@@ -706,6 +830,19 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "E-10.4.2.radii-01",
+          "difficulty": 1,
+          "skill_id": "10.4.2.radii",
+          "skill": "Использовать равнобедренные треугольники из радиусов",
+          "statement": "В окружности с центром $O$ проведена хорда $AB$. Угол $OAB$ равен $35^\\circ$. Найдите угол $AOB$.",
+          "answer": "110",
+          "solution": "$OA=OB$ — радиусы, треугольник $AOB$ равнобедренный: $180-2\\cdot35=110$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
         }
       ],
       "assessment_pool": [
@@ -909,6 +1046,29 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "expression"
+        },
+        {
+          "id": "A-10.4.2.radii-01",
+          "difficulty": 2,
+          "skill_id": "10.4.2.radii",
+          "skill": "Использовать равнобедренные треугольники из радиусов",
+          "statement": "Точка $O$ — центр окружности, на которой лежат точки $A$, $B$ и $C$. Угол $ABC$ равен $120^\\circ$, угол $OAB$ равен $70^\\circ$. Найдите угол $BCO$.",
+          "answer": "50",
+          "solution": "Угол $OBA$ равен $OAB$, то есть $70^\\circ$; угол $OBC=120-70=50^\\circ$; треугольник $BOC$ равнобедренный, поэтому $\\angle BCO=50^\\circ$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.4.2.radii",
+            "distractors": [
+              {
+                "answer": "70",
+                "error_code": "10.4.2.radii_part",
+                "hint": "Угол OBC — только часть угла ABC: вычти из него угол OBA."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -944,6 +1104,10 @@
         {
           "skill_id": "10.4.3.secant_product",
           "title": "Применять теорему о касательной и секущей"
+        },
+        {
+          "skill_id": "10.4.3.statements",
+          "title": "Оценивать верность утверждений об окружности"
         }
       ],
       "difficulty_levels": {
@@ -1138,6 +1302,19 @@
           "notation": "latex",
           "status": "authored",
           "common_mistake": "Проверьте, какие элементы входят в применяемую формулу."
+        },
+        {
+          "id": "E-10.4.3.statements-01",
+          "difficulty": 1,
+          "skill_id": "10.4.3.statements",
+          "skill": "Оценивать верность утверждений об окружности",
+          "statement": "Какое из следующих утверждений верно?\n\n1) Вписанный угол, опирающийся на диаметр, прямой.\n2) Вписанный угол равен центральному углу, опирающемуся на ту же дугу.\n3) Касательная к окружности параллельна радиусу, проведённому в точку касания.",
+          "answer": "1",
+          "solution": "1) Верно: Он равен половине развёрнутого центрального угла: 180° : 2 = 90°. 2) Неверно: Вписанный угол равен половине такого центрального угла. 3) Неверно: Касательная перпендикулярна этому радиусу.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
         }
       ],
       "assessment_pool": [
@@ -1367,6 +1544,29 @@
           "diagnostic": {
             "isolates": "10.4.3.secant_product",
             "distractors": []
+          }
+        },
+        {
+          "id": "A-10.4.3.statements-01",
+          "difficulty": 3,
+          "skill_id": "10.4.3.statements",
+          "skill": "Оценивать верность утверждений об окружности",
+          "statement": "Какие из следующих утверждений верны?\n\n1) Центр окружности, вписанной в треугольник, является точкой пересечения его медиан.\n2) Вписанные углы, опирающиеся на одну и ту же дугу, равны.\n3) Касательная к окружности перпендикулярна радиусу, проведённому в точку касания.",
+          "answer": "23",
+          "solution": "1) Неверно: Центр вписанной окружности — точка пересечения биссектрис. 2) Верно: Каждый из них равен половине этой дуги. 3) Верно: Это свойство касательной.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.4.3.statements",
+            "distractors": [
+              {
+                "answer": "123",
+                "error_code": "10.4.3.statements.overtrust",
+                "hint": "Утверждение 1 неверно: Центр вписанной окружности — точка пересечения биссектрис."
+              }
+            ]
           }
         }
       ],

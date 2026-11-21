@@ -27,8 +27,8 @@
     }
   },
   "subtopic_count": 3,
-  "example_count": 15,
-  "assessment_task_count": 15,
+  "example_count": 17,
+  "assessment_task_count": 17,
   "subtopics": [
     {
       "subtopic_id": "10.3.1",
@@ -398,6 +398,10 @@
         {
           "skill_id": "10.3.2.s4",
           "title": "решать задачи на стороны и углы"
+        },
+        {
+          "skill_id": "10.3.2.rect",
+          "title": "Использовать свойства диагоналей и сторон прямоугольника"
         }
       ],
       "difficulty_levels": {
@@ -567,6 +571,19 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.2.rect-01",
+          "difficulty": 1,
+          "skill_id": "10.3.2.rect",
+          "skill": "Использовать свойства диагоналей и сторон прямоугольника",
+          "statement": "Диагональ прямоугольника образует угол $35^\\circ$ с одной из его сторон. Найдите острый угол между диагоналями этого прямоугольника.",
+          "answer": "70",
+          "solution": "Половины диагоналей и сторона образуют равнобедренный треугольник: $180-2\\cdot35=110^\\circ$; острый угол $180-110=70^\\circ$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
         }
       ],
       "assessment_pool": [
@@ -689,6 +706,29 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.2.rect-01",
+          "difficulty": 2,
+          "skill_id": "10.3.2.rect",
+          "skill": "Использовать свойства диагоналей и сторон прямоугольника",
+          "statement": "Одна сторона прямоугольника равна $8$, а диагональ равна $17$. Найдите площадь прямоугольника.",
+          "answer": "120",
+          "solution": "Вторая сторона $\\sqrt{17^2-8^2}=15$, площадь $8\\cdot15=120$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.3.2.rect",
+            "distractors": [
+              {
+                "answer": "136",
+                "error_code": "10.3.2.rect_diag",
+                "hint": "Площадь — произведение двух сторон, а не стороны и диагонали."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,
@@ -720,6 +760,10 @@
         {
           "skill_id": "10.3.3.s4",
           "title": "решать задачи с равнобедренной трапецией"
+        },
+        {
+          "skill_id": "10.3.3.statements",
+          "title": "Оценивать верность утверждений о четырёхугольниках"
         }
       ],
       "difficulty_levels": {
@@ -916,6 +960,19 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "E-10.3.3.statements-01",
+          "difficulty": 1,
+          "skill_id": "10.3.3.statements",
+          "skill": "Оценивать верность утверждений о четырёхугольниках",
+          "statement": "Какое из следующих утверждений верно?\n\n1) Диагонали параллелограмма точкой пересечения делятся пополам.\n2) Диагонали любого параллелограмма равны.\n3) Диагонали любого ромба равны.",
+          "answer": "1",
+          "solution": "1) Верно: Это свойство параллелограмма. 2) Неверно: Равны диагонали прямоугольника; у произвольного параллелограмма — нет. 3) Неверно: Диагонали ромба перпендикулярны, а равны только у квадрата.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
         }
       ],
       "assessment_pool": [
@@ -1113,6 +1170,29 @@
           "notation": "latex",
           "status": "authored",
           "answer_type": "number"
+        },
+        {
+          "id": "A-10.3.3.statements-01",
+          "difficulty": 3,
+          "skill_id": "10.3.3.statements",
+          "skill": "Оценивать верность утверждений о четырёхугольниках",
+          "statement": "Какие из следующих утверждений верны?\n\n1) Любой ромб является квадратом.\n2) Диагонали прямоугольника равны.\n3) Диагонали ромба перпендикулярны.",
+          "answer": "23",
+          "solution": "1) Неверно: У ромба углы не обязательно прямые. 2) Верно: Это свойство прямоугольника. 3) Верно: Это свойство ромба.",
+          "answer_type": "text",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.3.3.statements",
+            "distractors": [
+              {
+                "answer": "123",
+                "error_code": "10.3.3.statements.overtrust",
+                "hint": "Утверждение 1 неверно: У ромба углы не обязательно прямые."
+              }
+            ]
+          }
         }
       ],
       "common_errors_generic": false,

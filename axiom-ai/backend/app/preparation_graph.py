@@ -1,6 +1,8 @@
 """Deterministic internal snapshot: hierarchy, prerequisites and training routes."""
 from collections import Counter
 
+from .practice_graph import ROUTE_FILES
+
 RELATIONS={
  'contains':'Раздел → тема → подтема → навык.',
  'helpful_before':'Навык → полезная предварительная основа; кандидат для проверки, а не доказанный пробел.',
@@ -24,6 +26,7 @@ def export_preparation_graph(graph,numbers=(6,8,9),include_tasks=False):
     if 7 in numbers:declared_sources.add('number_line_practice_routes.json')
     if 12 in numbers:declared_sources.add('formula_practice_routes.json')
     if 15 in numbers:declared_sources.add('triangle_practice_routes.json')
+    declared_sources.update(name for n,name in ROUTE_FILES.items() if n in numbers)
     if 13 in numbers:declared_sources.add('inequality_practice_routes.json')
     if 14 in numbers:declared_sources.add('progression_practice_routes.json')
     if 11 in numbers:declared_sources.add('function_practice_routes.json')

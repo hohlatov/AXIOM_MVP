@@ -1,4 +1,8 @@
 """Readable geometry methods with separately worked examples."""
+from functools import lru_cache
+import json
+from pathlib import Path
+
 from .arithmetic_progression_lessons import template
 
 GUIDES={
@@ -76,8 +80,78 @@ from .triangle_extra_lessons import GUIDES as EXTRA_GUIDES
 GUIDES.update(EXTRA_GUIDES)
 
 
+def angle_lesson(card):
+    family=card.get('triangle_family')
+    statement=card['statement'].lower()
+    total='Вспомни правило. Сумма углов треугольника равна 180°.'
+    acute='Вспомни правило. Сумма двух острых углов прямоугольного треугольника равна 90°.'
+    if family in ('foundation:angle_sum','foundation:extra_acute_separate'):
+        return template('Сумма углов треугольника',[
+            total,'Найди сумму двух неизвестных углов. Вычти известный угол из 180°.'],
+            '', ['В треугольнике ABC угол B равен 40°. Найди сумму углов A и C.',
+                 r'$$180^\circ-40^\circ=140^\circ$$','Ответ — 140°.'],
+            'Чтобы найти сумму двух неизвестных углов треугольника, вычти из 180° известный угол.')
+    if family=='angle_sum':
+        combine='Возьми указанную в условии сумму известных углов.' if 'сумма углов' in statement else 'Сложи известные углы.'
+        return template('Сумма углов треугольника',[
+            total,combine,'Найди неизвестный угол. Вычти сумму известных углов из 180°.'],
+            '', ['В треугольнике два угла равны 50° и 60°. Найди третий угол.',
+                 r'$$50^\circ+60^\circ=110^\circ$$',r'$$180^\circ-110^\circ=70^\circ$$','Ответ — 70°.'],
+            'Чтобы найти неизвестный угол треугольника, вычти из 180° сумму двух известных углов.')
+    if family=='angle_ratio':
+        smallest='наименьший' in statement
+        angle='наименьший' if smallest else 'наибольший'
+        part='наименьшую' if smallest else 'наибольшую'
+        count=2 if smallest else 4
+        return template('Углы треугольника по отношению',[
+            total,'Сложи числа отношения. Так ты узнаешь общее количество частей.',
+            'Найди величину одной части. Раздели 180° на сумму частей.',
+            f'Найди {angle} угол. Умножь величину одной части на {part} часть отношения.'],
+            '', [f'Углы треугольника относятся как 2:3:4. Найди {angle} угол.',
+                 r'$$2+3+4=9$$',r'$$180^\circ:9=20^\circ$$',
+                 rf'$$20^\circ\cdot{count}={20*count}^\circ$$',f'Ответ — {20*count}°.'],
+            f'Чтобы найти {angle} угол, раздели 180° на сумму частей отношения и умножь результат на {part} часть.')
+    if family=='extra_acute_separate':
+        return template('Углы прямоугольного треугольника',[
+            'Вспомни правило. В прямоугольном треугольнике один угол равен 90°.',
+            'Вспомни сумму углов. Сумма всех углов треугольника равна 180°.',
+            'Найди неизвестный угол. Вычти из 180° прямой угол (90°) и второй известный угол.'],
+            '', ['В прямоугольном треугольнике угол B равен 90°, угол C равен 40°. Найди угол A.',
+                 r'$$180^\circ-90^\circ-40^\circ=50^\circ$$','Ответ — 50°.'],
+            'Чтобы найти неизвестный острый угол прямоугольного треугольника, вычти известный острый угол из 90°.')
+    if family=='extra_acute_ratio':
+        return template('Острые углы прямоугольного треугольника по отношению',[
+            acute,'Сложи числа отношения. Так ты узнаешь общее количество частей.',
+            'Найди величину одной части. Раздели 90° на сумму частей.',
+            'Найди меньший угол. Умножь величину одной части на меньшее число в отношении.'],
+            '', ['Острые углы прямоугольного треугольника относятся как 2:3. Найди меньший угол.',
+                 r'$$2+3=5$$',r'$$90^\circ:5=18^\circ$$',r'$$18^\circ\cdot2=36^\circ$$','Ответ — 36°.'],
+            'Чтобы найти меньший острый угол, раздели 90° на сумму частей отношения и умножь результат на меньшую часть.')
+    if family=='extra_acute_difference':
+        return template('Углы прямоугольного треугольника',[
+            acute,'Учти разницу углов. Вычти из 90° число градусов, на которое один угол больше другого.',
+            'Найди меньший угол. Раздели полученную разность на 2.'],
+            '', ['В прямоугольном треугольнике один острый угол больше другого на 20°. Найди меньший угол.',
+                 r'$$90^\circ-20^\circ=70^\circ$$',r'$$70^\circ:2=35^\circ$$','Ответ — 35°.'],
+            'Чтобы найти меньший острый угол, вычти разницу углов из 90° и раздели результат на 2.')
+
+
+@lru_cache(maxsize=1)
+def authored_by_card():
+    path=Path(__file__).resolve().parents[1]/'data/diagnostics/triangle_authored_hints.json'
+    entries=json.loads(path.read_text(encoding='utf-8'))
+    return {task_id:entry for entry in entries for task_id in entry['card_ids']}
+
+
 def for_card(card):
     if not card.get('triangle_practice'):return None
+    authored=authored_by_card().get(card['id'])
+    if authored:
+        return dict(template(authored['title'],authored['steps'],'',authored['example'],authored['rule']),
+                    id=card['skill_id'])
+    lesson=angle_lesson(card)
+    if lesson:
+        return dict(lesson,id=card['skill_id'])
     from .triangle_practice import TITLES
     formula,example,rule,important=GUIDES[card['skill_id']]
     return dict(template('Как решать: '+TITLES[card['skill_id']],

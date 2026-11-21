@@ -7,11 +7,23 @@ import os
 from pathlib import Path
 import secrets
 
+from . import applied_one_practice as applied_one
+from . import algebra20_practice as algebra20
+from . import word21_practice as word21
+from . import graph22_practice as graph22
+from . import geometry23_practice as geometry23
+from . import proof24_practice as proof24
+from . import geometry25_practice as geometry25
+
+WRITTEN_PRACTICE = {module.NUMBER:module for module in (algebra20,word21,graph22,geometry23,proof24,geometry25)}
+from .plane_practice import NUMBERS as PLANE_NUMBERS, ROUTE_FILES as PLANE_ROUTE_FILES
+
 
 class PracticePolicy:
     ROUTE_VERSION=2
     def __init__(self, cards):
         self.cards=cards
+        self._guided_pools={}
         from .decimal_practice import has_decimal_operand
         self.decimal_eligible={c['id'] for c in cards.values() if has_decimal_operand(c)}
         from .practice_math import number
@@ -34,6 +46,10 @@ class PracticePolicy:
         self.progression_routes=json.loads((path.parent/'progression_practice_routes.json').read_text())
         self.inequality_routes=json.loads((path.parent/'inequality_practice_routes.json').read_text())
         self.triangle_routes=json.loads((path.parent/'triangle_practice_routes.json').read_text())
+        self.plane_routes={n:json.loads((path.parent/name).read_text()) for n,name in PLANE_ROUTE_FILES.items()}
+        self.written_routes={n:json.loads((path.parent/module.ROUTE_FILE).read_text())
+                             for n,module in WRITTEN_PRACTICE.items()}
+        self.branched_routes={applied_one.NUMBER:applied_one.ROUTE,**self.plane_routes,**self.written_routes}
         self.progression=self.routes['progression']
         self.prerequisites=self.routes['prerequisites']
         self.prerequisites.update(self.power_routes['prerequisites'])
@@ -45,6 +61,7 @@ class PracticePolicy:
         self.prerequisites.update(self.progression_routes['prerequisites'])
         self.prerequisites.update(self.inequality_routes['prerequisites'])
         self.prerequisites.update(self.triangle_routes['prerequisites'])
+        for config in self.plane_routes.values():self.prerequisites.update(config['prerequisites'])
         for edge in json.loads((path.parent/'skill_links.json').read_text())['links']:
             self.prerequisites.setdefault(edge['skill_id'],[])
             if edge['prerequisite_id'] not in self.prerequisites[edge['skill_id']]:
@@ -70,7 +87,7 @@ class PracticePolicy:
             if token in seen:continue
             seen.add(token)
             event=self.verify(token,'check')
-            if event and event.get('number')==n and event.get('route_version')==self.ROUTE_VERSION and event.get('task_id') in self.cards and n in self.cards[event['task_id']]['oge_task_numbers'] and (n not in (6,8,9,13,14,15) or event.get('branch')==self.branch(n,branch) and (n!=6 or event['skill_id'] in scope_skills) or (n==6 and branch=='ordinary' and event.get('branch')=='mixed' and event['skill_id'] in self.path(n,branch)) or (n==6 and event.get('branch') is None and event['skill_id'] in self.path(n,branch))):result.append(event)
+            if event and event.get('number')==n and event.get('route_version')==self.ROUTE_VERSION and event.get('task_id') in self.cards and n in self.cards[event['task_id']]['oge_task_numbers'] and (n not in (1,6,8,9,13,14,15,*WRITTEN_PRACTICE) or event.get('branch')==self.branch(n,branch) and (n!=6 or event['skill_id'] in scope_skills) or (n==6 and branch=='ordinary' and event.get('branch')=='mixed' and event['skill_id'] in self.path(n,branch)) or (n==6 and event.get('branch') is None and event['skill_id'] in self.path(n,branch))):result.append(event)
         return result
 
     def independent(self,events,sid):
@@ -89,8 +106,15 @@ class PracticePolicy:
             last_seen[ident]=i
         return [e for e in first.values() if not e['assisted']]
 
+    def guided_sources(self,n):
+        config={6:self.routes,8:self.power_routes,9:self.equation_routes,
+                13:self.inequality_routes,14:self.progression_routes}.get(n)
+        if config is None:return {}
+        return {sid:key for key,branch in config['branches'].items() if key!='guided'
+                for sid in branch['learning_path']}
+
     def required_successes(self,sid,level,number=None,branch=None):
-        if number==6 and branch=='decimal':return self.routes['branches']['decimal']['progression']['stage_successes'].get(str(level),2)
+        if number==6 and (branch=='decimal' or (branch=='guided' and self.guided_sources(number).get(sid)=='decimal')):return self.routes['branches']['decimal']['progression']['stage_successes'].get(str(level),2)
         override=self.power_routes['progression'].get('stage_successes',{}).get(sid,{})
         return override.get(str(level),self.progression['independent_successes'])
 
@@ -101,13 +125,18 @@ class PracticePolicy:
         if n==6:
             if branch is not None and branch not in self.routes['branches']:raise ValueError('Неизвестная ветка подготовки №6.')
             return branch
+        if n in self.branched_routes:
+            config=self.branched_routes[n];branch=branch or next(iter(config['branches']))
+            if branch not in config['branches']:raise ValueError(f'Неизвестная ветка подготовки №{n}.')
+            return branch
         if n not in (8,9,13,14,15):return None
         config=self.triangle_routes if n==15 else self.inequality_routes if n==13 else self.progression_routes if n==14 else self.power_routes if n==8 else self.equation_routes
-        branch=branch or ('angles' if n==15 else 'linear' if n==13 else 'arithmetic' if n==14 else 'powers' if n==8 else 'linear')
+        branch=branch or ('guided' if n==15 else 'linear' if n==13 else 'arithmetic' if n==14 else 'powers' if n==8 else 'linear')
         if branch not in config['branches']:raise ValueError(f'Неизвестная ветка подготовки №{n}.')
         return branch
 
     def path(self,n,branch=None):
+        if n in self.branched_routes:return self.branched_routes[n]['branches'][self.branch(n,branch)]['learning_path']
         if n in (8,9,13,14,15):return (self.triangle_routes if n==15 else self.inequality_routes if n==13 else self.progression_routes if n==14 else self.power_routes if n==8 else self.equation_routes)['branches'][self.branch(n,branch)]['learning_path']
         if n==6:return self.routes['branches'][branch]['learning_path'] if branch else self.routes['learning_path']
         if n==7:return self.number_line_routes['learning_path']
@@ -116,15 +145,41 @@ class PracticePolicy:
         if n==10:return self.probability_routes['learning_path']
         return list(dict.fromkeys(c['skill_id'] for c in self.cards.values() if n in c['oge_task_numbers']))
 
+    def prerequisites_for(self,n,sid):
+        if n in self.written_routes:
+            return self.written_routes[n]['prerequisites'].get(sid,[])
+        return self.prerequisites.get(sid,[])
+
     def pool(self,n,branch=None):
+        if branch=='guided' and n in (6,8,9,13,14):
+            if n not in self._guided_pools:
+                sources=self.guided_sources(n)
+                self._guided_pools[n]=tuple({c['id']:c for key in dict.fromkeys(sources.values())
+                    for c in self.pool(n,key) if sources.get(c['skill_id'])==key}.values())
+            return self._guided_pools[n]
+        if n in WRITTEN_PRACTICE:
+            target_skills=set(self.path(n,branch))
+            reachable=set(target_skills)
+            pending=list(target_skills)
+            while pending:
+                for parent in self.prerequisites_for(n,pending.pop()):
+                    if parent not in reachable:
+                        reachable.add(parent)
+                        pending.append(parent)
+            filters=self.written_routes[n]['branches'][self.branch(n,branch)].get('family_filters',{})
+            return [c for c in self.cards.values() if n in c['oge_task_numbers'] and c['skill_id'] in reachable
+                    and (c.get(WRITTEN_PRACTICE[n].CARD_FLAG) or c.get('written_practice_probe'))
+                    and (c['skill_id'] not in filters or c.get('expression_family') in filters[c['skill_id']])]
         pool=[c for c in self.cards.values() if n in c['oge_task_numbers'] and (n!=8 or c.get('practice_enabled',True)) and (n!=9 or c.get('equation_practice_enabled',False))]
         if n==6:pool=[c for c in pool if not c.get('decimal_practice_only') or branch=='decimal']
         if n==6 and branch=='decimal':pool=[c for c in pool if c['id'] in self.decimal_eligible]
         if n==6 and branch=='mixed':pool=[c for c in pool if c['skill_id'] not in ('1.3.5.s1','1.3.5.s2') or c['id'] in self.fraction_conversion_ids]
         if n==10:return [c for c in pool if c.get('probability_enabled',True)]
         if n==7:return [c for c in pool if c.get('number_line_enabled',True)]
-        if n not in (6,8,9,13,14,15) or (n==6 and branch is None):return pool
-        if n==15:pool=[c for c in pool if c.get('triangle_branch')==self.branch(n,branch)]
+        if n not in (6,8,9,13,14,15,*self.branched_routes) or (n==6 and branch is None):return pool
+        if n in PLANE_NUMBERS and not (n in (17,18,19) and self.branch(n,branch)=='guided'):
+            pool=[c for c in pool if c.get('geometry_branch')==self.branch(n,branch)]
+        if n==15 and self.branch(n,branch)!='guided':pool=[c for c in pool if c.get('triangle_branch')==self.branch(n,branch)]
         if n==13:pool=[c for c in pool if c.get('inequality_branch')==self.branch(n,branch)]
         available={c['skill_id'] for c in pool};reachable=set(self.path(n,branch))
         while True:
@@ -146,7 +201,7 @@ class PracticePolicy:
         if not last['correct']:
             focus=last.get('focus_skill_id',sid)
             failures=sum(not e['correct'] for e in self.independent(events,sid))
-            candidates=[p for p in self.prerequisites.get(sid,[]) if p in available and not self.supported(events,p,number=n,branch=branch)]
+            candidates=[p for p in self.prerequisites_for(n,sid) if p in available and not self.supported(events,p,number=n,branch=branch)]
             if focus in candidates:
                 child=focus
             elif failures>=self.progression['failures_before_prerequisite_probe'] and candidates:

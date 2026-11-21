@@ -13,27 +13,31 @@ EXTRA_TITLES={'similarity':'Свойства и подобие','area':'Площ
 
 
 def add_variants(add):
-    from .triangle_practice import figure,right_figure,angle_figure,cartesian,fmt,label
+    from .triangle_practice import figure,right_figure,angle_figure,cartesian,fmt,label,legs
     def measure(a,b,value):return dict(from_=a,to=b,label=label(value))
     def pair(k=1):
         k=float(k);offset=5
         return figure({'A':[0,0],'B':[3,0],'C':[0,4],'D':[offset,0],'E':[offset+3*k,0],'F':[offset,4*k]},
             [['A','B'],['B','C'],['C','A'],['D','E'],['E','F'],['F','D']])
     for level in (1,2,3):
-        for i in range(12):
-            angle=22+3*i+level
+        for i in range(24):
+            angle=22+(3*i if i<12 else 2*i)+level
             if level==1:
+                plan=['Сумма двух острых углов равна 90°.','Вычти известный острый угол из 90°.']
                 text=f'В прямоугольном треугольнике ABC угол C прямой, угол A равен {angle}°. Найди угол B.';answer=90-angle;family='acute_separate'
             elif level==2:
-                angle=25+i
+                plan=['Сумма двух острых углов равна 90°.','Сложи числа отношения. Раздели 90° на число частей.','Умножь величину одной части на меньшее число отношения.']
+                angle=25+i if i<12 else 10+i%12
                 text=f'Острые углы прямоугольного треугольника ABC относятся как ${angle}:{90-angle}$. Найди меньший угол.';answer=min(angle,90-angle);family='acute_ratio'
             else:
+                plan=['Сумма двух острых углов равна 90°.','Вычти разницу углов из 90°. Останутся два одинаковых меньших угла.','Раздели остаток пополам.']
                 diff=10+2*i;angle=(90-diff)/2
                 text=f'В прямоугольном треугольнике ABC угол B больше угла A на {diff}°. Найди угол A.';answer=sp.Rational(90-diff,2);family='acute_difference'
             add('angles','10.2.1.acute',level,i,text,answer,
-                ['Два острых угла прямоугольного треугольника в сумме равны 90°.','При отношении раздели 90° на сумму частей; при разности вырази больший угол через меньший.','Составь равенство и найди нужный угол.'],'extra_'+family,
-                angle_figure(angle,90-angle,{'A':angle} if level==1 else {}),{'angle':angle,'answer_target':'other' if level==1 else 'min' if level==2 else 'first'})
-            u,v,h=[(3,4,5),(5,12,13),(8,15,17),(7,24,25)][i%4];scale=sp.Rational(i//4+level,2 if level==3 else 1);u*=scale;v*=scale;h*=scale
+                plan,'extra_'+family,
+                right_figure(8,8*math.tan(math.radians(angle))) | {'angles':[dict(vertex='A',label=f'{angle}°')] if level==1 else []},
+                {'angle':angle,'difference':diff if level==3 else None,'answer_target':'other' if level==1 else 'min' if level==2 else 'first'})
+            u,v,h=legs(i,level)
             if level==1:
                 text=rf'В прямоугольном треугольнике ABC угол C прямой, $AC={fmt(u)}$, $AB={fmt(h)}$. Найди $\cos A$.';answer=u/h;target='ratio';measures=[measure('A','C',u),measure('A','B',h)]
             elif level==2:
@@ -48,8 +52,11 @@ def add_variants(add):
             elif level==2:text=rf'В треугольнике ABC угол C прямой, угол A равен 30°, катет BC равен ${fmt(short)}$. Найди AB.';answer=hyp;target='hypotenuse';given=[measure('B','C',short)]
             else:text=rf'В треугольнике ABC угол C прямой, угол A равен 30°, катет BC равен ${fmt(short)}$. Найди AC.';answer=long;target='long';given=[measure('B','C',short)]
             g=right_figure(long,short,given);g['angles']=[dict(vertex='A',label='30°')]
+            if i>=12:
+                text=text.replace('угол A равен 30°','угол B равен 60°')
+                g['angles']=[dict(vertex='B',label='60°')]
             add('right','10.2.3.leg30',level,i,text,answer,
-                ['Найди катет напротив угла 30°. Это половина гипотенузы.','Если известен этот катет, удвой его для гипотенузы; если известна гипотенуза, раздели её пополам.','Другой катет при необходимости найди по теореме Пифагора: он равен короткому катету, умноженному на корень из трёх.'],
+                ['Если дан угол 60°, второй острый угол равен 30°. Найди катет напротив угла 30°. Это половина гипотенузы.','Если известен этот катет, удвой его для гипотенузы; если известна гипотенуза, раздели её пополам.','Другой катет при необходимости найди по теореме Пифагора: он равен короткому катету, умноженному на корень из трёх.'],
                 'extra_leg30',g,{'short':str(short),'target':target})
             g=right_figure(u,v,[measure('A','B',h)] if level==1 else []);g['points']['M']=[float(u)/2,float(v)/2];g['segments'].append(['C','M']);g['equal_sides']=[['A','M'],['M','B']]
             if level==1:text=rf'В треугольнике ABC угол C прямой. CM — медиана к гипотенузе AB, $AB={fmt(h)}$. Найди CM.';answer=h/2;target='median'
@@ -58,7 +65,9 @@ def add_variants(add):
             add('right','10.2.3.hyp_median',level,i,text,answer,
                 ['Убедись, что медиана проведена из вершины прямого угла к гипотенузе.','Такая медиана равна половине гипотенузы.','Если даны только катеты, сначала найди гипотенузу по Пифагору.'],
                 'extra_hyp_median',g,{'u':str(u),'v':str(v),'h':str(h),'target':target})
-            m=3+i+level;n=sp.Rational(m,2);ab=5*n;ac=3*m;bc=2*m;ad=3*n;db=2*n
+            m=3+i+level;n=sp.Rational(m,2)
+            left,right=(3,2) if i<12 else [(4,3),(5,2),(2,3),(5,4)][i%4]
+            ac=left*m;bc=right*m;ad=left*n;db=right*n;ab=ad+db
             cx=sp.simplify((ac**2+ab**2-bc**2)/(2*ab));cy=sp.sqrt(ac**2-cx**2)
             g=figure({'A':[0,0],'B':[float(ab),0],'C':[float(cx),float(cy)],'D':[float(ad),0]},
                 [['A','B'],['B','C'],['C','A'],['C','D']],measures=[measure('A','C',ac),measure('B','C',bc)])
@@ -92,14 +101,17 @@ def add_variants(add):
                 ['Установи соответствующие вершины и стороны по их порядку.','Для перехода от ABC к DEF найди коэффициент: DE : AB.','Каждая соответствующая длина и периметр умножаются на этот же коэффициент.'],
                 'extra_similarity_sides',g,{'u':str(u),'v':str(v),'h':str(h),'k':str(k),'target':target})
             # Different factors give different mathematical probes, not renamed copies.
-            k=[sp.Integer(2),sp.Integer(3),sp.Integer(4),sp.Rational(3,2),sp.Rational(5,2),sp.Rational(7,2),sp.Rational(4,3),sp.Rational(5,3),sp.Rational(7,3),sp.Rational(5,4),sp.Rational(7,4),sp.Rational(9,4)][i]
+            k=[sp.Integer(2),sp.Integer(3),sp.Integer(4),sp.Rational(3,2),sp.Rational(5,2),sp.Rational(7,2),sp.Rational(4,3),sp.Rational(5,3),sp.Rational(7,3),sp.Rational(5,4),sp.Rational(7,4),sp.Rational(9,4)][i%12]+(4 if i>=12 else 0)
             g=pair(k)
             area=7+i+level
             if level==1:text=rf'Треугольники ABC и DEF подобны. Коэффициент подобия от ABC к DEF равен ${fmt(k)}$. Найди отношение площади DEF к площади ABC.';answer=k**2;target='ratio'
             elif level==2:text=rf'Треугольники ABC и DEF подобны, отношение площади DEF к площади ABC равно ${fmt(k**2)}$. Найди коэффициент подобия от ABC к DEF.';answer=k;target='factor'
             else:text=rf'Треугольники ABC и DEF подобны. Коэффициент подобия от ABC к DEF равен ${fmt(k)}$, площадь ABC равна {area}. Найди площадь DEF.';answer=area*k**2;target='area'
+            if i>=12 and level!=2:
+                text=rf'Треугольники ABC и DEF подобны, $AB=2$, $DE={fmt(2*k)}$. '+(
+                    'Найди отношение площади DEF к площади ABC.' if level==1 else f'Площадь ABC равна {area}. Найди площадь DEF.')
             add('similarity','10.2.4.s4',level,i,text,answer,
-                ['Уточни направление отношения: от ABC к DEF.','Отношение площадей равно квадрату коэффициента подобия.','Для коэффициента извлеки положительный корень из отношения площадей; для новой площади умножь исходную на квадрат коэффициента.'],
+                ['Уточни направление отношения: от ABC к DEF. Если даны стороны, коэффициент равен DE : AB.','Отношение площадей равно квадрату коэффициента подобия.','Для коэффициента извлеки положительный корень из отношения площадей; для новой площади умножь исходную на квадрат коэффициента.'],
                 'extra_similarity_areas',g,{'k':str(k),'area':area,'target':target})
             base=5+i+level;height=3+i%5
             if level==3:base=base*sp.sqrt(2);height=height*sp.sqrt(2)
@@ -120,11 +132,16 @@ def add_variants(add):
             side=2*(3+i+level)*(sp.sqrt(3) if level==3 else 1);area=side**2*sp.sqrt(3)/4
             if level==2:text=rf'Площадь равностороннего треугольника равна ${fmt(area)}$. Найди его сторону.';answer=side;target='side'
             else:text=rf'Сторона равностороннего треугольника равна ${fmt(side)}$. Найди его площадь.';answer=area;target='area'
+            if i>=12:
+                if level==2:
+                    text=rf'Площадь равностороннего треугольника равна ${fmt(area)}$. Найди его периметр.';answer=3*side;target='perimeter'
+                else:text=rf'Периметр равностороннего треугольника равен ${fmt(3*side)}$. Найди его площадь.'
             g=figure({'A':[0,0],'B':[8,0],'C':[4,4*math.sqrt(3)]},equal=[['A','B'],['B','C'],['C','A']])
             add('area','10.2.5.equilateral',level,i,text,answer,
-                ['Высота равностороннего треугольника равна стороне, умноженной на корень из трёх и делённой на два.','Подставь высоту в формулу площади: получится квадрат стороны, умноженный на корень из трёх и делённый на четыре.','Для обратной задачи сначала найди квадрат стороны, затем положительную сторону. Сохрани корни точно.'],
+                ['Высота равностороннего треугольника равна стороне, умноженной на корень из трёх и делённой на два.','Подставь высоту в формулу площади: получится квадрат стороны, умноженный на корень из трёх и делённый на четыре.','Периметр равностороннего треугольника в три раза больше стороны. В обратной задаче на площадь сначала найди квадрат стороны, затем извлеки положительный корень.'],
                 'extra_equilateral_area',g,{'side':str(side),'target':target})
-            ax=-2+i%4;ay=-3+i//4;bx=ax+4+level;by=ay if level<3 else ay+2;cx=ax+1;cy=ay+3+i%4
+            ax=-2+i%4;ay=-3+i//4;bx=ax+4+level;by=(ay if level<3 else ay+2) if i<12 else ay+2+i%3;cx=ax+1;cy=ay+3+i%4
+            if i>=12 and i%2==0:bx,by=ax,ay+4+level
             points={'A':[ax,ay],'B':[bx,by],'C':[cx,cy]};area=sp.Rational(abs((bx-ax)*(cy-ay)-(by-ay)*(cx-ax)),2)
             text=f'Вершины треугольника: A({ax}; {ay}), B({bx}; {by}), C({cx}; {cy}). Найди его площадь.'
             add('area','10.5.1.triangle_area',level,i,text,area,

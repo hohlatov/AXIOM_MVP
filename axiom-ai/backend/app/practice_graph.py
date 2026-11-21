@@ -3,28 +3,34 @@ from collections import Counter
 import hashlib
 import json
 
+from .applied_one_practice import TITLES as APPLIED_ONE_TITLES
+from .plane_practice import ROUTE_FILES as PLANE_ROUTE_FILES
+from .practice_policy import WRITTEN_PRACTICE
+
+ROUTE_FILES = {**PLANE_ROUTE_FILES, **{n:module.ROUTE_FILE for n,module in WRITTEN_PRACTICE.items()}}
+
 
 def practice_graph(cards,policy,number=6,branch=None):
     branch=policy.branch(number,branch)
-    config=policy.triangle_routes if number==15 else policy.inequality_routes if number==13 else policy.progression_routes if number==14 else policy.power_routes if number==8 else policy.equation_routes if number==9 else policy.probability_routes if number==10 else policy.number_line_routes if number==7 else policy.formula_routes if number==12 else policy.function_routes if number==11 else policy.routes
+    config=policy.branched_routes[number] if number in policy.branched_routes else policy.triangle_routes if number==15 else policy.inequality_routes if number==13 else policy.progression_routes if number==14 else policy.power_routes if number==8 else policy.equation_routes if number==9 else policy.probability_routes if number==10 else policy.number_line_routes if number==7 else policy.formula_routes if number==12 else policy.function_routes if number==11 else policy.routes
     pool=policy.pool(number,branch)
     index={c['skill_id']:c for c in pool}
     path=[sid for sid in policy.path(number,branch) if sid in index]
     reachable=set(path)
     while True:
-        expanded=reachable|{p for sid in reachable for p in policy.prerequisites.get(sid,[]) if p in index}
+        expanded=reachable|{p for sid in reachable for p in policy.prerequisites_for(number,sid) if p in index}
         if expanded==reachable:break
         reachable=expanded
     counts=Counter((c['skill_id'],c['difficulty']) for c in pool)
     levels={s:sorted(level for sid,level in counts if sid==s) for s in reachable}
-    rules=config['progression'] if number in (8,9,11,12,13,14,15) else policy.progression
+    rules=config['progression'] if number in (8,9,11,12,13,14,15,*ROUTE_FILES) else policy.progression
     if number==6 and branch=='decimal':rules={**rules,**config['branches']['decimal']['progression']}
     scope=f'{number}:{branch}' if branch else str(number)
     root=f'practice_path:{scope}'
     nodes=[{'id':root,'kind':'practice_path','source_id':str(number),'title':f'Маршрут подготовки №{number}'+(' · '+config['branches'][branch]['title'] if branch else ''),'task_number':number,'rules':dict(rules),'route_version':config['version']}]
     edges=[]
     def edge(source,target,relation,**attrs):
-        value={'source':source,'target':target,'relation':relation,'source_file':'triangle_practice_routes.json' if number==15 else 'inequality_practice_routes.json' if number==13 else 'progression_practice_routes.json' if number==14 else 'power_root_practice_routes.json' if number==8 else 'equation_practice_routes.json' if number==9 else 'probability_practice_routes.json' if number==10 else 'number_line_practice_routes.json' if number==7 else 'formula_practice_routes.json' if number==12 else 'function_practice_routes.json' if number==11 else 'fraction_practice_routes.json',**({'branch':branch} if branch else {}),**attrs}
+        value={'source':source,'target':target,'relation':relation,'source_file':ROUTE_FILES[number] if number in ROUTE_FILES else 'applied_one_practice.py' if number==1 else 'triangle_practice_routes.json' if number==15 else 'inequality_practice_routes.json' if number==13 else 'progression_practice_routes.json' if number==14 else 'power_root_practice_routes.json' if number==8 else 'equation_practice_routes.json' if number==9 else 'probability_practice_routes.json' if number==10 else 'number_line_practice_routes.json' if number==7 else 'formula_practice_routes.json' if number==12 else 'function_practice_routes.json' if number==11 else 'fraction_practice_routes.json',**({'branch':branch} if branch else {}),**attrs}
         ident=hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:24]
         edges.append({'id':ident,**value})
     def stage(sid,level):return f'practice_level:{scope}:{sid}:{level}'
@@ -40,7 +46,7 @@ def practice_graph(cards,policy,number=6,branch=None):
         for lower,higher in zip(levels[sid],levels[sid][1:]):
             edge(stage(sid,lower),stage(sid,higher),'harder',condition={'independent_successes':policy.required_successes(sid,lower,number,branch),'assisted':False,'distinct_tasks':True,'remediation_stack_empty':True},
                  rationale=f"После {policy.required_successes(sid,lower,number,branch)} самостоятельных успехов на разных заданиях — следующий уровень того же навыка.")
-        for prerequisite in policy.prerequisites.get(sid,[]):
+        for prerequisite in policy.prerequisites_for(number,sid):
             if prerequisite in reachable:
                 edge(f'skill:{sid}',f'skill:{prerequisite}','diagnostic_prerequisite',diagnostic_use=True,mastery_claim=False,
                      entry_level=min(levels[prerequisite]),return_to='saved_parent_skill_and_level',
@@ -58,6 +64,10 @@ def practice_graph(cards,policy,number=6,branch=None):
 
 def all_practice_graphs(cards,policy):
     result=practice_graph(cards,policy)
+    result['nodes'].extend(
+        dict(id=f'skill:{skill}',kind='skill',source_id=skill,title=title)
+        for skill,title in APPLIED_ONE_TITLES.items()
+    )
     result['metadata']['routes']=[dict(result['metadata'])]
     for branch in policy.routes['branches']:
         extra=practice_graph(cards,policy,6,branch)
@@ -95,6 +105,11 @@ def all_practice_graphs(cards,policy):
         extra=practice_graph(cards,policy,15,branch)
         result['nodes'].extend(extra['nodes']);result['edges'].extend(extra['edges'])
         result['metadata']['routes'].append(extra['metadata'])
+    for number,config in policy.branched_routes.items():
+        for branch in config['branches']:
+            extra=practice_graph(cards,policy,number,branch)
+            result['nodes'].extend(extra['nodes']);result['edges'].extend(extra['edges'])
+            result['metadata']['routes'].append(extra['metadata'])
     # Preserve the exact selectable pool, including generated variants. A card's
     # target skill is a training tag, not proof that it isolates that skill.
     card_nodes = {}

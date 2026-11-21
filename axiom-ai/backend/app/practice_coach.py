@@ -117,12 +117,33 @@ def coach(skills, card, answer, solution, allowed_skills, level=0):
     from .equation_probability_lessons import equation_lesson,probability_lesson
     from .inequality_lessons import for_card as inequality_lesson
     from .triangle_lessons import for_card as triangle_lesson
-    authored=triangle_lesson(card) or inequality_lesson(card) or progression_lesson(card) or equation_lesson(card) or probability_lesson(card) or for_card(card) or line_lesson(card) or power_lesson(card) or function_lesson(card) or formula_lesson(card)
+    from . import algebra20_practice as algebra20
+    from . import word21_practice as word21
+    from . import graph22_practice as graph22
+    from . import geometry23_practice as geometry23
+    from . import proof24_practice as proof24
+    from . import geometry25_practice as geometry25
+    from .applied_one_practice import lesson as applied_one_lesson
+    written_lesson=applied_one_lesson(card) or geometry25.lesson(card) or proof24.lesson(card) or geometry23.lesson(card) or graph22.lesson(card) or word21.lesson(card) or algebra20.lesson(card)
+    if written_lesson:
+        plan=written_lesson['steps']
+        return {'hint':plan[min(level, len(plan)-1)]['action'], 'focus_skill_id':card['skill_id'],
+                'ai_used':False, 'hint_source':'authored', 'hypothesis_only':True}
+    from .plane_practice import lesson as plane_lesson
+    authored=plane_lesson(card) or triangle_lesson(card) or inequality_lesson(card) or progression_lesson(card) or equation_lesson(card) or probability_lesson(card) or for_card(card) or line_lesson(card) or power_lesson(card) or function_lesson(card) or formula_lesson(card)
     if authored and not authored.get('supplementary') and (not solution.strip() or card.get('answer_kind')=='power_parts'):
         return {'hint':format_steps(plain_steps(authored)),'focus_skill_id':card['skill_id'],'ai_used':False,'hint_source':'authored','hypothesis_only':True}
     if card.get('fraction_decimal_practice'):
         from .fraction_decimal_practice import coach as combined_coach
         return combined_coach(skills,card,answer,solution,allowed_skills,level,client_factory=OpenAI)
+    if card.get('circle_practice'):
+        from .practice_hint_steps import first_error
+        error,_=first_error(solution)
+        steps=[f'Проверь равенство ${error[2]}={error[3]}$: значения слева и справа различаются.'] if error else []
+        return {'hint':format_steps(steps+plain_steps(authored)), 'focus_skill_id':card['skill_id'],'ai_used':False,'hint_source':'authored','hypothesis_only':True}
+    if card.get('geometry_number'):
+        from .plane_practice import coach as plane_coach
+        return plane_coach(skills,card,answer,solution,allowed_skills,level,client_factory=OpenAI)
     if card.get('triangle_practice'):
         from .triangle_coach import generate
         return generate(skills,card,answer,solution,allowed_skills,level,client_factory=OpenAI)

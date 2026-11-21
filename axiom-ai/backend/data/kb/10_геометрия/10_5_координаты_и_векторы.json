@@ -27,8 +27,8 @@
     }
   },
   "subtopic_count": 2,
-  "example_count": 15,
-  "assessment_task_count": 15,
+  "example_count": 20,
+  "assessment_task_count": 20,
   "subtopics": [
     {
       "subtopic_id": "10.5.1",
@@ -71,6 +71,26 @@
         {
           "skill_id": "10.5.1.triangle_area",
           "title": "Площадь по координатам"
+        },
+        {
+          "skill_id": "10.5.1.grid_length",
+          "title": "Находить длины отрезков на клетчатой бумаге"
+        },
+        {
+          "skill_id": "10.5.1.grid_midline",
+          "title": "Находить средние линии фигур на клетчатой бумаге"
+        },
+        {
+          "skill_id": "10.5.1.grid_area_quad",
+          "title": "Находить площади четырёхугольников на клетчатой бумаге"
+        },
+        {
+          "skill_id": "10.5.1.grid_tangent",
+          "title": "Находить тангенс угла на клетчатой бумаге"
+        },
+        {
+          "skill_id": "10.5.1.grid_angle",
+          "title": "Находить величину угла на клетчатой бумаге"
         }
       ],
       "difficulty_levels": {
@@ -515,6 +535,71 @@
               }
             ]
           }
+        },
+        {
+          "id": "E-10.5.1.grid_length-01",
+          "difficulty": 1,
+          "skill_id": "10.5.1.grid_length",
+          "skill": "Находить длины отрезков на клетчатой бумаге",
+          "statement": "На клетчатой бумаге с размером клетки $1\\times1$ отрезок AB идёт на 6 клеток вправо и 8 клеток вверх. Найдите его длину.",
+          "answer": "10",
+          "solution": "$\\sqrt{6^2+8^2}=10$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
+        },
+        {
+          "id": "E-10.5.1.grid_midline-01",
+          "difficulty": 1,
+          "skill_id": "10.5.1.grid_midline",
+          "skill": "Находить средние линии фигур на клетчатой бумаге",
+          "statement": "На клетчатой бумаге с размером клетки $1\\times1$ изображён треугольник, сторона AC которого занимает 8 клеток по горизонтали. Найдите среднюю линию, параллельную AC.",
+          "answer": "4",
+          "solution": "$8:2=4$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
+        },
+        {
+          "id": "E-10.5.1.grid_area_quad-01",
+          "difficulty": 1,
+          "skill_id": "10.5.1.grid_area_quad",
+          "skill": "Находить площади четырёхугольников на клетчатой бумаге",
+          "statement": "На клетчатой бумаге с размером клетки $1\\times1$ изображён параллелограмм с основанием 6 клеток и высотой 4 клетки. Найдите его площадь.",
+          "answer": "24",
+          "solution": "$6\\cdot4=24$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
+        },
+        {
+          "id": "E-10.5.1.grid_tangent-01",
+          "difficulty": 1,
+          "skill_id": "10.5.1.grid_tangent",
+          "skill": "Находить тангенс угла на клетчатой бумаге",
+          "statement": "На клетчатой бумаге с размером клетки $1\\times1$ изображён прямоугольный треугольник с катетами 4 клетки (прилежащий к углу A) и 3 клетки (противолежащий). Найдите тангенс угла A.",
+          "answer": "0.75",
+          "solution": "$3:4=0{,}75$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
+        },
+        {
+          "id": "E-10.5.1.grid_angle-01",
+          "difficulty": 1,
+          "skill_id": "10.5.1.grid_angle",
+          "skill": "Находить величину угла на клетчатой бумаге",
+          "statement": "На клетчатой бумаге с размером клетки $1\\times1$ одна сторона угла идёт по линии сетки, другая — по диагоналям клеток. Угол острый. Найдите его величину в градусах.",
+          "answer": "45",
+          "solution": "Диагональ клетки образует с линией сетки угол $45^\\circ$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored"
         }
       ],
       "assessment_pool": [
@@ -989,6 +1074,121 @@
           "diagnostic": {
             "isolates": "10.5.1.triangle_area",
             "distractors": []
+          }
+        },
+        {
+          "id": "A-10.5.1.grid_length-01",
+          "difficulty": 2,
+          "skill_id": "10.5.1.grid_length",
+          "skill": "Находить длины отрезков на клетчатой бумаге",
+          "statement": "На клетчатой бумаге с размером клетки $1\\times1$ изображён прямоугольник 5 × 12 клеток. Найдите длину его диагонали.",
+          "answer": "13",
+          "solution": "$\\sqrt{5^2+12^2}=13$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.5.1.grid_length",
+            "distractors": [
+              {
+                "answer": "17",
+                "error_code": "10.5.1.grid_length.typical",
+                "hint": "Диагональ — гипотенуза, а не сумма сторон."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-10.5.1.grid_midline-01",
+          "difficulty": 2,
+          "skill_id": "10.5.1.grid_midline",
+          "skill": "Находить средние линии фигур на клетчатой бумаге",
+          "statement": "На клетчатой бумаге с размером клетки $1\\times1$ изображена трапеция с основаниями 3 и 9 клеток. Найдите её среднюю линию.",
+          "answer": "6",
+          "solution": "$(3+9):2=6$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.5.1.grid_midline",
+            "distractors": [
+              {
+                "answer": "12",
+                "error_code": "10.5.1.grid_midline.typical",
+                "hint": "Средняя линия — полусумма оснований, а не сумма."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-10.5.1.grid_area_quad-01",
+          "difficulty": 2,
+          "skill_id": "10.5.1.grid_area_quad",
+          "skill": "Находить площади четырёхугольников на клетчатой бумаге",
+          "statement": "На клетчатой бумаге с размером клетки $1\\times1$ изображён ромб с диагоналями 6 и 8 клеток. Найдите его площадь.",
+          "answer": "24",
+          "solution": "$\\dfrac{6\\cdot8}{2}=24$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.5.1.grid_area_quad",
+            "distractors": [
+              {
+                "answer": "48",
+                "error_code": "10.5.1.grid_area_quad.typical",
+                "hint": "Площадь ромба — половина произведения диагоналей."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-10.5.1.grid_tangent-01",
+          "difficulty": 2,
+          "skill_id": "10.5.1.grid_tangent",
+          "skill": "Находить тангенс угла на клетчатой бумаге",
+          "statement": "На клетчатой бумаге с размером клетки $1\\times1$ изображён угол AOB: сторона OA горизонтальна, из точки B до OA 2 клетки, а от O до основания перпендикуляра 5 клеток. Найдите тангенс угла AOB.",
+          "answer": "0.4",
+          "solution": "$2:5=0{,}4$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.5.1.grid_tangent",
+            "distractors": [
+              {
+                "answer": "2.5",
+                "error_code": "10.5.1.grid_tangent.typical",
+                "hint": "Тангенс — противолежащий катет, делённый на прилежащий, а не наоборот."
+              }
+            ]
+          }
+        },
+        {
+          "id": "A-10.5.1.grid_angle-01",
+          "difficulty": 2,
+          "skill_id": "10.5.1.grid_angle",
+          "skill": "Находить величину угла на клетчатой бумаге",
+          "statement": "На клетчатой бумаге с размером клетки $1\\times1$ одна сторона угла идёт по линии сетки, другая — по диагоналям клеток. Угол тупой. Найдите его величину в градусах.",
+          "answer": "135",
+          "solution": "$180^\\circ-45^\\circ=135^\\circ$.",
+          "answer_type": "number",
+          "requires_graph": false,
+          "notation": "latex",
+          "status": "authored",
+          "diagnostic": {
+            "isolates": "10.5.1.grid_angle",
+            "distractors": [
+              {
+                "answer": "45",
+                "error_code": "10.5.1.grid_angle.typical",
+                "hint": "Тупой угол дополняет 45° до 180°."
+              }
+            ]
           }
         }
       ],
