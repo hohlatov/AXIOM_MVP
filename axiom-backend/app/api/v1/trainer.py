@@ -61,6 +61,18 @@ async def _update_knowledge_state(
         state.attempts_count += 1
 
 
+async def update_topic_knowledge(db: AsyncSession, user: User, subject: str, topic: str, is_correct: bool) -> None:
+    """Карта навыков по теме для ответа вне нашего банка (занятие по карточкам Валентины) — та же EWMA."""
+    state = await db.scalar(select(KnowledgeState).where(
+        KnowledgeState.user_id == user.id, KnowledgeState.subject == subject, KnowledgeState.topic == topic))
+    result = 1.0 if is_correct else 0.0
+    if state is None:
+        db.add(KnowledgeState(user_id=user.id, subject=subject, topic=topic, ability_score=result, attempts_count=1))
+    else:
+        state.ability_score = state.ability_score * KNOWLEDGE_STATE_DECAY + result * (1 - KNOWLEDGE_STATE_DECAY)
+        state.attempts_count += 1
+
+
 async def _pick_topic(db: AsyncSession, user: User, subject: str) -> str | None:
     all_topics = (
         await db.scalars(select(TrainerTask.topic).where(TrainerTask.subject == subject, visible_clause()).distinct())

@@ -2,6 +2,7 @@
  * Контракт API «Пути ученика»: цель, ступени, входная диагностика, занятие.
  * Правила — на сервере (axiom-backend/app/core/path.py, lesson.py).
  */
+import type { PracticeLesson, PracticeTask } from "./practice";
 import { Rhythm, Task } from "./progress";
 
 export type StepStatus = "locked" | "available" | "in_progress" | "mastered" | "review_due";
@@ -64,6 +65,10 @@ export type LessonStep = {
   mode: "lesson" | "review";
   phase: Phase;
   task: Task | null;
+  /** Занятие на карточках движка Валентины (темы из CARD_TOPICS на сервере): задание её банка вместо task. */
+  card?: PracticeTask | null;
+  /** Навык — цель урока по карточкам. */
+  skill?: string | null;
   progress: {
     check: { done: number; target: number };
     training: { done: number; target: number };
@@ -80,9 +85,12 @@ export type LessonStep = {
     comment: string;
     example: WorkedExample | null;
     actions: string[];
+    theory?: PracticeLesson | null;
   } | null;
   block_break: { block: number; correct: number; total: number; blocks_left: number; suggest_finish: boolean } | null;
-  stuck: { can_explain_again: boolean; example: WorkedExample | null; prereq: string | null } | null;
+  stuck: {
+    can_explain_again: boolean; example: WorkedExample | null; prereq: string | null; theory?: PracticeLesson | null;
+  } | null;
   outcome: string | null;
 };
 
@@ -99,6 +107,10 @@ export type LessonAnswer = {
   error_code?: string | null;
   error_title?: string | null;
   error_hint?: string | null;
+  /** Занятие по карточкам: что не так и разбор по шагам. */
+  verdict?: string | null;
+  hint?: string | null;
+  lesson?: PracticeLesson | null;
 };
 
 export type LessonSummary = {

@@ -300,6 +300,8 @@ class PracticeRejected(Exception):
 
 
 PRACTICE_PATHS = ("catalogue", "progress", "next", "check", "hint")
+# шаги занятия «Пути» по её карточкам (наш модуль lesson_api.py в axiom-ai): цель, карточка навыка, разбор
+LESSON_PATHS = {"lesson_target": "target", "lesson_card": "card", "lesson_explain": "explain"}
 # быстрая проверка №6: 5 заданий ОГЭ, у каждого маршрут по навыкам (её task6_profiles)
 BLITZ_PATHS = {"blitz_catalogue": "/api/diagnostics/task6", "blitz_tasks": "/api/review/6",
                "blitz": "/api/diagnostics/task6/blitz"}
@@ -312,6 +314,8 @@ async def practice(path: str, payload: dict | None = None) -> dict:
         url = f"{settings.ai_service_url}{BLITZ_PATHS[path]}"
     elif path in PRACTICE_PATHS:
         url = f"{settings.ai_service_url}/api/practice/bank/{path}"
+    elif path in LESSON_PATHS:
+        url = f"{settings.ai_service_url}/api/practice/lesson/{LESSON_PATHS[path]}"
     else:
         raise ValueError(path)
     async with httpx.AsyncClient(timeout=settings.ai_grade_timeout_seconds) as client:

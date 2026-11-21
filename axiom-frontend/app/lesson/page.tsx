@@ -15,6 +15,7 @@ import { Button } from "@/components/ui";
 import { SkillMapTopic } from "@/lib/progress";
 import { Info } from "@/components/Info";
 import { LastError, TutorContext } from "@/components/TutorContext";
+import { LessonCardTask, Theory } from "@/components/lesson/LessonCardTask";
 import {
   lessonHref, LessonAnswer, LessonStep, LessonSummary, PathData, PathStep, STEP_STATUS_LABELS, WorkedExample,
 } from "@/lib/learning";
@@ -186,7 +187,10 @@ function Lesson() {
             {step.phase === "stuck" && step.stuck && (
               <Stuck info={step.stuck} busy={busy} onAct={act} />
             )}
-            {["check", "training", "control", "review"].includes(step.phase) && step.task && (
+            {["check", "training", "control", "review"].includes(step.phase) && step.card && (
+              <LessonCardTask key={step.card.id} step={step} onNext={next} onSkipCheck={() => act("skip_check")} onAnswered={onAnswered} />
+            )}
+            {["check", "training", "control", "review"].includes(step.phase) && step.task && !step.card && (
               <TaskCard key={step.task.id} step={step} onNext={next} onSkipCheck={() => act("skip_check")} onAnswered={onAnswered} />
             )}
             </div>
@@ -197,7 +201,7 @@ function Lesson() {
                 baseAbility={baseAbility}
                 phaseLabel={PHASE_LABELS[step.phase] ?? "Занятие"}
                 {...stageCounts(step)}
-                difficulty={step.task?.difficulty ?? null}
+                difficulty={step.task?.difficulty ?? step.card?.difficulty ?? null}
                 correct={tally.correct}
                 wrong={tally.wrong}
                 lastError={lastError}
@@ -282,7 +286,10 @@ function Header({ step, onFinish, busy }: { step: LessonStep; onFinish: () => vo
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">{step.topic}</h1>
+        <div className="min-w-0">
+          <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">{step.topic}</h1>
+          {step.skill && <p className="mt-0.5 text-sm text-muted">Навык урока: {step.skill}</p>}
+        </div>
         <button onClick={onFinish} disabled={busy} className="focus-ring text-sm font-medium text-muted hover:text-ink">
           Закончить занятие
         </button>
@@ -324,6 +331,7 @@ function Branch({ branch, busy, onAct }: {
   return (
     <div className="mt-6 rounded-card border border-hairline bg-card p-6">
       <p className="text-sm text-ink leading-relaxed">{branch.comment}</p>
+      {branch.theory && <Theory theory={branch.theory} />}
       {branch.example && <Example title={title} example={branch.example} />}
       <div className="mt-5 flex flex-wrap gap-2">
         {branch.actions.map((a, i) => (
@@ -368,6 +376,7 @@ function Stuck({ info, busy, onAct }: {
       <p className="text-sm text-ink leading-relaxed">
         Три подряд не сошлись. Давай иначе.
       </p>
+      {info.theory && <Theory theory={info.theory} />}
       {info.example && <Example title="Посмотри пример" example={info.example} />}
       <div className="mt-5 flex flex-wrap gap-2">
         {info.can_explain_again && !info.example && helpEnabled && (
@@ -545,7 +554,9 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
                 </p>
               )}
               {result.explanation && <p className="text-ink leading-relaxed"><MathText text={result.explanation} /></p>}
-              <p className="text-muted">Ошибка в журнале. Через день дадим похожее задание. Решишь, и она закроется.</p>
+              {result.mistake_id && (
+                <p className="text-muted">Ошибка в журнале. Через день дадим похожее задание. Решишь, и она закроется.</p>
+              )}
             </div>
           )}
           <div className="mt-4 flex flex-wrap gap-2">

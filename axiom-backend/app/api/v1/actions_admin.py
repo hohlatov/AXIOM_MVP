@@ -139,7 +139,9 @@ async def collect(db: AsyncSession, user_id: uuid.UUID | None, kind: str, since:
         for p in (await db.scalars(_bounded(select(PracticeAttempt), PracticeAttempt.created_at,
                                             PracticeAttempt.user_id, user_id, start, end, limit))).all():
             branch = f", ветка {p.branch}" if p.branch else ""
-            rows.append((p.created_at, p.user_id, "practice", f"Практика №{p.number}{branch}",
+            title = (f"Занятие по карточкам №{p.number}, этап {p.session_block}" if p.session_id
+                     else f"Практика №{p.number}{branch}")
+            rows.append((p.created_at, p.user_id, "practice", title,
                          f"ответ «{p.answer[:80]}» — {ASSESSMENT.get(p.assessment, p.assessment)}"
                          f"{', после подсказки' if p.assisted else ''}"))
     if kind in ("all", "assistant"):

@@ -2,8 +2,9 @@
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
+from app.schemas.practice import PracticeLessonOut, PracticeTaskOut
 from app.schemas.session import RhythmOut
 from app.schemas.trainer import TrainerTaskOut
 
@@ -63,6 +64,20 @@ class AnswerIn(BaseModel):
     retry: bool = False                                         # «Ещё раз» после ошибки в тренировке
 
 
+class LessonAnswerIn(BaseModel):
+    """Ответ в занятии: задание нашего банка (task_id) или карточка её банка (card_id) — ровно одно."""
+    task_id: uuid.UUID | None = None
+    card_id: str | None = Field(default=None, min_length=1, max_length=150)
+    answer: str | None = Field(default=None, max_length=255)   # None — «не знаю»
+    retry: bool = False
+
+    @model_validator(mode="after")
+    def one_task(self):
+        if (self.task_id is None) == (self.card_id is None):
+            raise ValueError("Нужен task_id или card_id")
+        return self
+
+
 class PlacementStepOut(BaseModel):
     id: uuid.UUID
     task: TrainerTaskOut | None
@@ -113,6 +128,7 @@ class BranchOut(BaseModel):
     comment: str
     example: WorkedExample | None
     actions: list[str]
+    theory: PracticeLessonOut | None = None   # занятие по её карточкам: правило и шаги навыка
 
 
 class BlockBreakOut(BaseModel):
@@ -127,6 +143,7 @@ class StuckOut(BaseModel):
     can_explain_again: bool
     example: WorkedExample | None
     prereq: str | None
+    theory: PracticeLessonOut | None = None
 
 
 class LessonStepOut(BaseModel):
@@ -135,6 +152,8 @@ class LessonStepOut(BaseModel):
     mode: str                    # lesson | review
     phase: str                   # check | branch | training | block_break | stuck | control | review | done
     task: TrainerTaskOut | None
+    card: PracticeTaskOut | None = None       # задание из её банка (занятие по карточкам) — вместо task
+    skill: str | None = None                  # навык — цель урока по карточкам
     progress: LessonProgress
     branch: BranchOut | None = None
     block_break: BlockBreakOut | None = None
@@ -166,6 +185,10 @@ class LessonAnswerOut(BaseModel):
     error_code: str | None = None
     error_title: str | None = None
     error_hint: str | None = None
+    # занятие по её карточкам: что не так (это и есть «верно/неверно») и разбор по шагам
+    verdict: str | None = None
+    hint: str | None = None
+    lesson: PracticeLessonOut | None = None
 
 
 class LessonBrief(BaseModel):

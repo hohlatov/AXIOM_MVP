@@ -14,6 +14,7 @@
 одного занятия, по ней не строятся запросы. Выданное задание запоминается в
 plan["pending"] — ответ засчитывается только на него.
 """
+import logging
 import random
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -23,28 +24,35 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
-from app.api.v1.progress import xp_total
+from app.api.v1.practice import _lesson as practice_lesson_out, _task_out as practice_task_out
+from app.api.v1.progress import active_seconds_today, xp_total
 from app.api.v1.rhythm import compute_rhythm, local_now
-from app.api.v1.trainer import record_answer
+from app.api.v1.trainer import record_answer, update_topic_knowledge
 from app.content.kb_import import visible_clause
+from app.core import ai_budget, ai_client
 from app.core import lesson as L
+from app.core import lesson_cards as LC
 from app.core import path as P
 from app.core import progress as progress_rules
 from app.core import rhythm as rhythm_rules
+from app.core.config import settings
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
+from app.models.practice import PracticeAttempt, PracticeState
 from app.models.progress import Mistake, XpEvent
 from app.models.session import LearningSession
 from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
 from app.schemas.learning import (
     BlockBreakOut, BranchOut, LessonActionIn, LessonAnswerOut, LessonBrief, LessonProgress, LessonStartIn,
-    LessonStepOut, LessonSummaryOut, StageProgress, StuckOut, WorkedExample, AnswerIn,
+    LessonAnswerIn, LessonStepOut, LessonSummaryOut, StageProgress, StuckOut, WorkedExample,
 )
+from app.schemas.practice import PracticeTaskOut
 from app.schemas.session import RhythmOut
 from app.schemas.trainer import TrainerTaskOut
 
 router = APIRouter(tags=["lessons"])
+logger = logging.getLogger("axiom.lessons")
 
 STALE_AFTER = timedelta(hours=24)
 LESSON_MODES = ("lesson", "review")
@@ -137,6 +145,97 @@ def _example(task: TrainerTask) -> WorkedExample:
     return WorkedExample(question=task.question, answer=task.correct_answer, explanation=task.explanation)
 
 
+# --- Занятие по карточкам Валентины (app/core/lesson_cards.py) ----------------------------
+
+
+def cards_enabled() -> bool:
+    return settings.lesson_cards_enabled and not settings.ai_service_mock
+
+
+async def _ai(path: str, payload: dict) -> dict:
+    """Вызов её движка из занятия. Сбой — 503: состояние занятия не меняется, ученик повторит позже."""
+    try:
+        return await ai_client.practice(path, payload)
+    except (ai_client.PracticeRejected, ai_client.AIServiceError) as e:
+        logger.warning("lesson %s: %s", path, e)
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=LC.UNAVAILABLE) from e
+
+
+async def _card_history(db: AsyncSession, user: User, topic: str, number: int) -> tuple[list[str], list[str]]:
+    """Её квитанции для выбора цели (практика по номеру и прошлые занятия по теме) и навыки прошлых уроков темы."""
+    practice = [r for rs in (await db.scalars(select(PracticeState.receipts).where(
+        PracticeState.user_id == user.id, PracticeState.number == number))).all() for r in (rs or [])]
+    lessons = [s for s in (await db.scalars(select(LearningSession).where(
+        LearningSession.user_id == user.id, LearningSession.mode.in_(LESSON_MODES),
+        LearningSession.plan["topic"].astext == topic).order_by(LearningSession.started_at))).all()
+        if (s.plan or {}).get("source") == "cards"]
+    receipts = [r for s in lessons for r in s.plan.get("receipts") or []]
+    skills = list(dict.fromkeys(s.plan["skill_id"] for s in lessons if s.plan.get("skill_id")))
+    return (practice + receipts)[-LC.MAX_RECEIPTS:], skills
+
+
+async def _card_setup(db: AsyncSession, user: User, topic: str, number: int, review: bool = False) -> dict:
+    """Цель урока из её движка по истории ученика. Сбой — HTTPException: занятие пойдёт на нашем банке."""
+    receipts, skills = await _card_history(db, user, topic, number)
+    goal = await _ai("lesson_target", {"number": number, "receipts": receipts})
+    if not goal.get("skill_id"):
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=LC.UNAVAILABLE)
+    plan = LC.card_plan(number, goal)
+    if review:
+        plan["review_skills"] = skills[-5:] or [goal["skill_id"]]
+    return plan
+
+
+async def _recent_cards(db: AsyncSession, user: User, number: int) -> list[str]:
+    """Карточки номера, которые ученик уже решал (практика и занятия): не повторять их без нужды."""
+    return list((await db.scalars(select(PracticeAttempt.task_id).where(
+        PracticeAttempt.user_id == user.id, PracticeAttempt.number == number)
+        .order_by(PracticeAttempt.created_at.desc()).limit(100))).all())
+
+
+async def _explain(plan: dict, used: set[str], skill_id: str) -> dict:
+    """Теория навыка и разобранный пример. Разобранная карточка больше не выдаётся заданием — решение уже видно."""
+    data = await _ai("lesson_explain", {"number": plan["number"], "skill_id": skill_id,
+                                        "seen": sorted(used)[-LC.MAX_SEEN:]})
+    worked = data.get("worked") if isinstance(data.get("worked"), dict) else None
+    if worked and worked.get("id"):
+        used.add(str(worked["id"]))
+        plan["used"] = sorted(used)
+    return {"skill_id": skill_id, "theory": data.get("theory") if isinstance(data.get("theory"), dict) else None,
+            "worked": worked}
+
+
+def _explained(explain: dict | None) -> tuple[WorkedExample | None, object]:
+    """(разобранный пример, теория) из сохранённого разбора; поля example/theory вычищает фильтр контрольной группы."""
+    if not explain:
+        return None, None
+    w = explain.get("worked")
+    example = WorkedExample(question=str(w.get("statement") or ""), answer=str(w.get("answer") or ""),
+                            explanation=str(w.get("solution") or "")) if w else None
+    return example, practice_lesson_out(explain.get("theory"))
+
+
+async def _card_xp(db: AsyncSession, user: User, session: LearningSession, card_id: str, now: datetime) -> int:
+    """XP за верный ответ на карточку — те же правила, что на нашем банке. Считается до записи текущей попытки."""
+    previous = (await db.scalars(select(PracticeAttempt.assessment).where(
+        PracticeAttempt.user_id == user.id, PracticeAttempt.task_id == card_id))).all()
+    daily = progress_rules.daily_multiplier(await active_seconds_today(db, user, now))
+    base, bonus = progress_rules.xp_for_answer(is_correct=True, already_solved="correct" in previous,
+                                               first_attempt_on_task=not previous, daily=daily)
+    for amount, reason in ((base, "correct_answer"), (bonus, "first_try_bonus")):
+        if amount:
+            db.add(XpEvent(user_id=user.id, amount=amount, reason=reason, session_id=session.id))
+    return base + bonus
+
+
+async def _answer_times(db: AsyncSession, session: LearningSession) -> list[tuple[datetime, bool]]:
+    """Ответы занятия из обоих источников: наш банк (task_attempts) и её карточки (practice_attempts)."""
+    rows = [(a.created_at, a.is_correct) for a in await _attempts(db, session)]
+    rows += [(t, a == "correct") for t, a in (await db.execute(select(
+        PracticeAttempt.created_at, PracticeAttempt.assessment).where(PracticeAttempt.session_id == session.id))).all()]
+    return sorted(rows, key=lambda r: r[0])
+
+
 # --- Состояние занятия -----------------------------------------------------------------
 
 
@@ -181,15 +280,43 @@ async def _serve(db: AsyncSession, user: User, session: LearningSession) -> Less
     plan = dict(session.plan)
     topic = plan["topic"]
     used = set(plan.get("used", []))
-    attempts = await _attempts(db, session)
-    active = progress_rules.active_seconds([a.created_at for a in attempts])
+    cards = plan.get("source") == "cards"
+    active = progress_rules.active_seconds([t for t, _ in await _answer_times(db, session)])
 
-    def out(phase: str, task: TrainerTask | None = None, **extra) -> LessonStepOut:
+    def out(phase: str, task: TrainerTask | dict | None = None, **extra) -> LessonStepOut:
+        card = task if isinstance(task, dict) else None
         return LessonStepOut(id=session.id, topic=topic, mode=session.mode, phase=phase,
-                             task=TrainerTaskOut.model_validate(task) if task else None,
+                             task=TrainerTaskOut.model_validate(task) if task is not None and card is None else None,
+                             card=PracticeTaskOut(**{k: v for k, v in card.items() if k != "skill_id"}) if card else None,
+                             skill=plan.get("skill") if cards else None,
                              progress=_progress(plan, active), outcome=plan.get("outcome"), **extra)
 
-    async def give(stage: str, difficulty: int) -> TrainerTask | None:
+    async def give_card(stage: str, difficulty: int) -> dict | None:
+        pending = plan.get("pending")
+        if pending and pending["stage"] == stage:
+            return pending["card"]
+        index = len((plan.get(stage) or {}).get("results", [])) if stage != "training" else 0
+        skill, level, related = LC.pick(plan, stage, difficulty, index)
+        request = {"number": plan["number"], "skill_id": skill, "level": level, "related": related,
+                   "lesson_id": session.id.hex[:20]}
+        recent = await _recent_cards(db, user, plan["number"])
+        raw = None
+        # сначала — карточки, которых ученик не видел нигде; кончились — можно из прошлых занятий, но не из этого
+        for seen in (list(dict.fromkeys([*used, *recent]))[-LC.MAX_SEEN:], sorted(used)[-LC.MAX_SEEN:]):
+            raw = (await _ai("lesson_card", {**request, "seen": seen})).get("task")
+            if raw or not recent:
+                break
+        if not isinstance(raw, dict) or not raw.get("id"):
+            return None
+        card = practice_task_out(raw)
+        used.add(card["id"])
+        plan["used"] = sorted(used)
+        plan["pending"] = {"task_id": card["id"], "stage": stage, "card": card, "ctx": raw.get("context_token")}
+        return card
+
+    async def give(stage: str, difficulty: int) -> TrainerTask | dict | None:
+        if cards:
+            return await give_card(stage, difficulty)
         pending = plan.get("pending")
         if pending and pending["stage"] == stage:
             # задание уже выдано и не отвечено (перезагрузили страницу) — отдаём его же
@@ -241,9 +368,21 @@ async def _serve(db: AsyncSession, user: User, session: LearningSession) -> Less
         kind = plan["branch"]
         results = plan["check"]["results"]
         correct, total = sum(1 for r in results if r), len(results)
-        example = None
+        example = theory = None
         actions: list[str]
-        if kind == L.ZERO:
+        if cards and kind in (L.ZERO, L.GAP):
+            if kind == L.GAP:
+                wrong = next((tid for tid, r in zip(plan["check"]["tasks"], results) if not r), None)
+                skill = LC.check_skill_of(plan, wrong) if wrong else plan["skill_id"]
+            else:
+                skill = plan["skill_id"]
+            if not plan.get("explain"):
+                plan["explain"] = await _explain(plan, used, skill)
+                plan["examples"] = [*plan.get("examples", []), skill]
+            example, theory = _explained(plan["explain"])
+            actions = (["intro_done"] + (["explain_again"] if len(plan["examples"]) < 2 else [])
+                       if kind == L.ZERO else ["start_training"])
+        elif kind == L.ZERO:
             ids = plan.setdefault("examples", [])
             if not ids:
                 t = await pick_task(db, user, session.subject, topic, 1, used)
@@ -265,7 +404,7 @@ async def _serve(db: AsyncSession, user: User, session: LearningSession) -> Less
         await db.commit()
         return out("branch", branch=BranchOut(
             kind=kind, score=correct, total=total,
-            comment=L.check_comment(topic, correct, total, kind), example=example, actions=actions))
+            comment=L.check_comment(topic, correct, total, kind), example=example, actions=actions, theory=theory))
 
     if phase == "training":
         tr = plan["training"]
@@ -281,14 +420,16 @@ async def _serve(db: AsyncSession, user: User, session: LearningSession) -> Less
                     block=completed_blocks, correct=sum(1 for r in block if r), total=len(block),
                     blocks_left=L.BLOCKS - completed_blocks, suggest_finish=active >= L.SUGGEST_FINISH_SECONDS))
             if L.is_stuck(tr["bad"]):
-                example = None
-                if tr.get("stuck_example"):
+                example = theory = None
+                if cards and tr.get("stuck_explain"):
+                    example, theory = _explained(tr["stuck_explain"])
+                elif tr.get("stuck_example"):
                     example = _example(await db.get(TrainerTask, uuid.UUID(tr["stuck_example"])))
                 step = _step_for(session.subject, topic)
                 facts = await topic_facts(db, user, session.subject)
                 prereq = next((p for p in (step.prereqs if step else ()) if facts[p].confirmations == 0), None)
                 return out("stuck", stuck=StuckOut(
-                    can_explain_again=not tr.get("explain_used"), example=example, prereq=prereq))
+                    can_explain_again=not tr.get("explain_used"), example=example, prereq=prereq, theory=theory))
             task = await give("training", tr["difficulty"])
             if task:
                 _save(session, plan)
@@ -321,8 +462,8 @@ async def _serve(db: AsyncSession, user: User, session: LearningSession) -> Less
 
 async def finalize(db: AsyncSession, user: User, session: LearningSession, now: datetime,
                    default_outcome: str = "partial") -> None:
-    attempts = await _attempts(db, session)
-    active = progress_rules.active_seconds([a.created_at for a in attempts])
+    times = await _answer_times(db, session)
+    active = progress_rules.active_seconds([t for t, _ in times])
     plan = dict(session.plan or {})
     plan["pending"] = None
     if session.mode in LESSON_MODES and not plan.get("outcome"):
@@ -330,7 +471,7 @@ async def finalize(db: AsyncSession, user: User, session: LearningSession, now: 
     session.active_seconds = active
     session.finished_at = now
 
-    if not attempts:
+    if not times:
         session.status = "abandoned"
         plan["not_counted_reason"] = "empty"
     else:
@@ -339,7 +480,7 @@ async def finalize(db: AsyncSession, user: User, session: LearningSession, now: 
         if session.mode == "placement":
             plan["not_counted_reason"] = "placement"  # диагностика в ритм не идёт
         else:
-            local_day = local_now(user, attempts[-1].created_at).date()
+            local_day = local_now(user, times[-1][0]).date()
             completed = plan.get("outcome") in ("passed", "review_ok")
             if not rhythm_rules.is_counted(active, completed):
                 plan["not_counted_reason"] = "too_short"
@@ -361,7 +502,10 @@ async def finalize_stale(db: AsyncSession, user: User, now: datetime) -> None:
         select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.status == "active")
     )).all()
     for session in active:
-        last = await db.scalar(select(func.max(TaskAttempt.created_at)).where(TaskAttempt.session_id == session.id))
+        last = max((t for t in (
+            await db.scalar(select(func.max(TaskAttempt.created_at)).where(TaskAttempt.session_id == session.id)),
+            await db.scalar(select(func.max(PracticeAttempt.created_at)).where(PracticeAttempt.session_id == session.id)),
+        ) if t is not None), default=None)
         if now - (last or session.started_at) > STALE_AFTER:
             await finalize(db, user, session, now, default_outcome="abandoned")
 
@@ -369,6 +513,7 @@ async def finalize_stale(db: AsyncSession, user: User, now: datetime) -> None:
 async def _summary(db: AsyncSession, user: User, session: LearningSession, now: datetime) -> LessonSummaryOut:
     plan = session.plan
     attempts = await _attempts(db, session)
+    times = await _answer_times(db, session)
     ids = [a.id for a in attempts]
     xp_filter = XpEvent.session_id == session.id
     if ids:
@@ -384,7 +529,7 @@ async def _summary(db: AsyncSession, user: User, session: LearningSession, now: 
     return LessonSummaryOut(
         id=session.id, topic=plan["topic"], mode=session.mode, outcome=plan.get("outcome") or "partial",
         status_before=plan.get("status_before", P.AVAILABLE), status_after=after,
-        tasks_answered=len(attempts), correct_answers=sum(1 for a in attempts if a.is_correct),
+        tasks_answered=len(times), correct_answers=sum(1 for _, ok in times if ok),
         xp_earned=xp_earned, active_minutes=round(session.active_seconds / 60),
         counted=session.counted, not_counted_reason=plan.get("not_counted_reason"),
         mistakes_opened=opened or 0, mistakes_fixed=fixed or 0,
@@ -440,17 +585,32 @@ async def start_lesson(payload: LessonStartIn, user: User = Depends(get_current_
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                             detail="Повторение доступно для освоенных тем")
     plan: dict = {"topic": payload.topic, "status_before": before, "used": [], "pending": None, "outcome": None}
+    number = LC.number_for(payload.topic) if cards_enabled() else None
+
+    async def card_fields(review: bool = False) -> dict:
+        """Тема на её карточках: цель урока из её движка. Сервис недоступен — занятие идёт на нашем банке."""
+        if number is None:
+            return {}
+        try:
+            return await _card_setup(db, user, payload.topic, number, review=review)
+        except HTTPException:
+            logger.warning("lesson %s: cards unavailable, using our bank", payload.topic)
+            return {}
+
+    resumable_cards = previous is not None and (previous.plan or {}).get("source") == "cards"
     if payload.mode == "review":
         plan.update(phase="review", review={"results": []})
-    elif previous is not None and _resumable(previous):
+        plan.update(await card_fields(review=True))
+    elif previous is not None and _resumable(previous) and (cards_enabled() or not resumable_cards):
         # продолжаем с того этапа, где ученик остановился: чек, ветка и счётчики блоков сохраняются
-        carried = {k: previous.plan[k] for k in ("phase", "check", "branch", "examples", "training", "control", "used")
-                   if k in previous.plan}
+        keys = ("phase", "check", "branch", "examples", "training", "control", "used") + (LC.CARRY if resumable_cards else ())
+        carried = {k: previous.plan[k] for k in keys if k in previous.plan}
         plan.update(carried, resumed_from=str(previous.id), check_awarded=previous.plan.get("check_awarded", False))
     else:
         plan.update(phase="check", check={"results": [], "tasks": []}, branch=None,
                     training={"results": [], "acked": 0, "difficulty": 1, "ok": 0, "bad": 0,
                               "explain_used": False, "stuck_example": None})
+        plan.update(await card_fields())
     session = LearningSession(id=uuid.uuid4(), user_id=user.id, subject=subject, mode=payload.mode,
                               status="active", plan=plan, skills_before={})
     db.add(session)
@@ -473,12 +633,104 @@ async def next_step(lesson_id: uuid.UUID, user: User = Depends(get_current_user)
     return await _serve(db, user, session)
 
 
+async def _record_stage(db: AsyncSession, user: User, session: LearningSession, plan: dict, stage: str,
+                        result: bool | None, is_correct: bool, task_id: str) -> None:
+    """Ответ в план занятия: результаты этапа, развилка после чека, подстройка тренировки. Общее для обоих банков."""
+    if stage == "check":
+        plan["check"] = {"results": [*plan["check"]["results"], result], "tasks": [*plan["check"]["tasks"], task_id]}
+        results = plan["check"]["results"]
+        if len(results) == len(plan.get("check_plan") or L.CHECK_DIFFICULTIES):
+            plan["phase"] = "branch"
+            plan["branch"] = L.branch_for(sum(1 for r in results if r), len(results))
+            if not await _check_xp_already_given(db, user, plan["topic"], session.id):
+                plan["check_awarded"] = True
+                await _award(db, user, session, XP_TOPIC_CHECK, "topic_check")
+    elif stage == "training":
+        tr = dict(plan["training"])
+        tr["results"] = [*tr["results"], is_correct]
+        a = L.adapt(tr["difficulty"], tr["ok"], tr["bad"], is_correct)
+        tr.update(difficulty=a.difficulty, ok=a.streak_ok, bad=a.streak_bad)
+        if plan.get("source") == "cards":
+            tr = LC.after_training_answer(tr, is_correct, plan.get("prereq_skill"), plan["skill_id"])
+        plan["training"] = tr
+    elif stage == "control":
+        plan["control"] = {"results": [*plan.get("control", {"results": []})["results"], is_correct]}
+    elif stage == "review":
+        plan["review"] = {"results": [*plan["review"]["results"], is_correct]}
+
+
+async def _answer_card(db: AsyncSession, user: User, session: LearningSession, plan: dict,
+                       payload: LessonAnswerIn) -> LessonAnswerOut:
+    """Ответ на карточку её банка: проверяет её движок (по её context_token), попытку и XP пишем мы."""
+    now = datetime.now(timezone.utc)
+    level_before = progress_rules.level_for_xp(await xp_total(db, user.id)).level
+    last = plan.get("last_answered")
+    if payload.retry:
+        # «Ещё раз» — только сразу после ошибки в тренировке и только один раз; после разбора верный ответ — «с помощью»
+        if not (last and last["task_id"] == payload.card_id and last["stage"] == "training"
+                and not last["correct"] and not last.get("retried") and last.get("card")):
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Повторить можно только последнее задание один раз")
+        card, ctx, help_token, stage = last["card"], last.get("ctx"), last.get("help"), "retry"
+    else:
+        pending = plan.get("pending")
+        if not pending or pending["task_id"] != payload.card_id:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание сейчас не выдано")
+        card, ctx, help_token, stage = pending["card"], pending.get("ctx"), None, pending["stage"]
+
+    answer = (payload.answer or "").strip()
+    if not answer and stage != "check":
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Запиши ответ.")
+    data: dict = {}
+    if answer:      # «Не знаю» в чеке — честный сигнал, её движок не вызываем
+        data = await _ai("check", {"task_id": card["id"], "answer": answer, "context_token": ctx, "help_token": help_token})
+        if data.get("ai_used"):
+            await ai_budget.record("hint", user.id)
+    correct = bool(data.get("correct"))
+    assessment = data.get("assessment") if data.get("assessment") in ("correct", "partial", "incorrect") else (
+        "incorrect" if answer else "skipped")
+    xp = await _card_xp(db, user, session, card["id"], now) if correct and stage != "check" else 0
+    db.add(PracticeAttempt(
+        user_id=user.id, number=plan["number"], branch=plan.get("card_branch") or "", task_id=card["id"],
+        skill_id=card.get("skill_id"), difficulty=int(card.get("difficulty") or 1), answer=answer or "не знаю",
+        assessment="correct" if correct else assessment, assisted=bool(data.get("assisted")),
+        ai_used=bool(data.get("ai_used")), session_id=session.id, session_block=stage))
+    if data.get("receipt"):
+        plan["receipts"] = [*plan.get("receipts", []), data["receipt"]][-LC.MAX_RECEIPTS:]
+    await update_topic_knowledge(db, user, session.subject, plan["topic"], correct)
+
+    if stage == "retry":
+        plan["last_answered"] = {**last, "retried": True}
+    else:
+        plan["pending"] = None
+        plan["last_answered"] = {"task_id": card["id"], "stage": stage, "correct": correct, "card": card, "ctx": ctx,
+                                 "help": data.get("help_token")}
+        await _record_stage(db, user, session, plan, stage, None if not answer else correct, correct, card["id"])
+
+    _save(session, plan)
+    await db.commit()
+    total = await xp_total(db, user.id)
+    level = progress_rules.level_for_xp(total).level
+    hide = stage == "check"  # чек — разведка: верность и разбор не показываем
+    return LessonAnswerOut(
+        is_correct=None if hide else correct, correct_answer=None, explanation=None,
+        xp_awarded=xp, xp_total=total, level=level, level_up=level > level_before,
+        mistake_id=None, mistakes_fixed=0,
+        verdict=None if hide else (str(data.get("verdict") or "")[:1000] or None),
+        hint=None if hide else (str(data.get("hint") or "")[:3000] or None),
+        lesson=None if hide else practice_lesson_out(data.get("lesson")),
+    )
+
+
 @router.post("/lessons/{lesson_id}/answer", response_model=LessonAnswerOut, dependencies=[Depends(user_write_limit)])
-async def answer(lesson_id: uuid.UUID, payload: AnswerIn,
+async def answer(lesson_id: uuid.UUID, payload: LessonAnswerIn,
                  user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     session = await _own(db, user, lesson_id)
     _require_active(session)
     plan = dict(session.plan)
+    if (plan.get("source") == "cards") != (payload.card_id is not None):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание сейчас не выдано")
+    if plan.get("source") == "cards":
+        return await _answer_card(db, user, session, plan, payload)
     task = await db.get(TrainerTask, payload.task_id)
     if not task:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Задание не найдено")
@@ -504,27 +756,7 @@ async def answer(lesson_id: uuid.UUID, payload: AnswerIn,
         result = None if payload.answer is None and scouting else attempt.is_correct
         plan["pending"] = None
         plan["last_answered"] = {"task_id": str(task.id), "stage": stage, "correct": attempt.is_correct}
-
-        if stage == "check":
-            plan["check"] = {"results": [*plan["check"]["results"], result],
-                             "tasks": [*plan["check"]["tasks"], str(task.id)]}
-            results = plan["check"]["results"]
-            if len(results) == len(L.CHECK_DIFFICULTIES):
-                plan["phase"] = "branch"
-                plan["branch"] = L.branch_for(sum(1 for r in results if r), len(results))
-                if not await _check_xp_already_given(db, user, plan["topic"], session.id):
-                    plan["check_awarded"] = True
-                    await _award(db, user, session, XP_TOPIC_CHECK, "topic_check")
-        elif stage == "training":
-            tr = dict(plan["training"])
-            tr["results"] = [*tr["results"], attempt.is_correct]
-            a = L.adapt(tr["difficulty"], tr["ok"], tr["bad"], attempt.is_correct)
-            tr.update(difficulty=a.difficulty, ok=a.streak_ok, bad=a.streak_bad)
-            plan["training"] = tr
-        elif stage == "control":
-            plan["control"] = {"results": [*plan.get("control", {"results": []})["results"], attempt.is_correct]}
-        elif stage == "review":
-            plan["review"] = {"results": [*plan["review"]["results"], attempt.is_correct]}
+        await _record_stage(db, user, session, plan, stage, result, attempt.is_correct, str(task.id))
 
     _save(session, plan)
     await db.commit()
@@ -569,6 +801,17 @@ async def action(lesson_id: uuid.UUID, payload: LessonActionIn,
         if phase != "branch" or plan["branch"] != L.STRONG:
             conflict()
         plan.update(phase="control", control={"results": []})
+    elif act == "explain_again" and plan.get("source") == "cards":
+        used = set(plan.get("used", []))
+        if phase == "branch" and plan["branch"] == L.ZERO and len(plan.get("examples", [])) < 2:
+            plan["explain"] = await _explain(plan, used, plan["skill_id"])
+            plan["examples"] = [*plan.get("examples", []), plan["skill_id"]]
+        elif phase == "training" and L.is_stuck(plan["training"]["bad"]) and not plan["training"].get("explain_used"):
+            tr = dict(plan["training"])
+            tr.update(explain_used=True, stuck_explain=await _explain(plan, used, tr.get("focus") or plan["skill_id"]))
+            plan["training"] = tr
+        else:
+            conflict()
     elif act == "explain_again":
         used = set(plan.get("used", []))
         if phase == "branch" and plan["branch"] == L.ZERO and len(plan.get("examples", [])) < 2:
@@ -589,7 +832,7 @@ async def action(lesson_id: uuid.UUID, payload: LessonActionIn,
         if phase != "training" or not L.is_stuck(plan["training"]["bad"]):
             conflict()
         tr = dict(plan["training"])
-        tr.update(bad=0, ok=0, stuck_example=None, difficulty=max(1, tr["difficulty"] - 1))
+        tr.update(bad=0, ok=0, stuck_example=None, stuck_explain=None, focus=None, difficulty=max(1, tr["difficulty"] - 1))
         plan.update(training=tr, pending=None)
     elif act == "postpone":
         if phase != "training" or not L.is_stuck(plan["training"]["bad"]):

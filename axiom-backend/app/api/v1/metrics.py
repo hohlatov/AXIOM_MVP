@@ -22,7 +22,9 @@ from app.core import progress as rules
 from app.core.admin import Staff, require_permission, staff_ids
 from app.core.config import settings
 from app.db.session import get_db
+from app.core.lesson_cards import CARD_TOPICS
 from app.models.knowledge import KnowledgeState
+from app.models.practice import PracticeAttempt
 from app.models.progress import Mistake
 from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
@@ -212,6 +214,13 @@ async def pilot_metrics(
                    TrainerTask.topic)
             .join(TrainerTask, TrainerTask.id == TaskAttempt.task_id)
             .where(TaskAttempt.user_id.in_(ids)))).all()]
+        # ответы занятий «Пути» на карточках Валентины (app/core/lesson_cards.py) — те же занятия, другой банк
+        topic_of = {n: t for t, n in CARD_TOPICS.items()}
+        attempts += [Attempt(uid, at, assessment == "correct", block, topic_of.get(number, f"№{number}"))
+                     for uid, at, assessment, block, number in (await db.execute(
+                         select(PracticeAttempt.user_id, PracticeAttempt.created_at, PracticeAttempt.assessment,
+                                PracticeAttempt.session_block, PracticeAttempt.number)
+                         .where(PracticeAttempt.user_id.in_(ids), PracticeAttempt.session_id.is_not(None)))).all()]
         mistakes = [MistakeRow(*r) for r in (await db.execute(
             select(Mistake.user_id, Mistake.created_at, Mistake.fixed_at).where(Mistake.user_id.in_(ids)))).all()]
         knowledge = [Knowledge(*r) for r in (await db.execute(
