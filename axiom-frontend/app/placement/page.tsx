@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnswerKeys } from "@/components/AnswerKeys";
+import { MathText } from "@/components/MathText";
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { useRequireAuth } from "@/lib/auth";
@@ -123,7 +124,7 @@ export default function PlacementPage() {
             {step.task && (
               <div className="mt-5 rounded-card border border-hairline bg-card p-6">
                 <p className="text-xs font-medium uppercase tracking-wide text-sigtext">{step.task.topic}</p>
-                <p className="mt-3 text-base text-ink leading-relaxed">{step.task.question}</p>
+                <p className="mt-3 text-base text-ink leading-relaxed"><MathText text={step.task.question} /></p>
                 {step.task.options ? (
                   <div className="mt-5 flex flex-col gap-2">
                     {step.task.options.map((o) => (
@@ -133,7 +134,7 @@ export default function PlacementPage() {
                         onClick={() => submit(o)}
                         className="focus-ring rounded-lg border border-hairline px-4 py-2.5 text-left text-sm text-ink hover:bg-paper"
                       >
-                        {o}
+                        <MathText text={o} />
                       </button>
                     ))}
                   </div>

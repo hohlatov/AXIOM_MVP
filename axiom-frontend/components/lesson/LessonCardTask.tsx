@@ -118,7 +118,7 @@ export function LessonCardTask({ step, onNext, onSkipCheck, onAnswered }: {
               })}
             </ol>
           )}
-          <AnswerKeys question={card.statement} inputId="lesson-card-answer" value={answer} onChange={setAnswer} />
+          <AnswerKeys question={card.statement} answerType={card.answer_type} inputId="lesson-card-answer" value={answer} onChange={setAnswer} />
           <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void submit(answer); }}>
             <input id="lesson-card-answer" value={answer} onChange={(e) => setAnswer(e.target.value)} autoComplete="off"
                    aria-label="Ответ" placeholder={PLACEHOLDER[card.answer_type] ?? "Твой ответ"}

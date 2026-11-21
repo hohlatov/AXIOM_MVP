@@ -1,5 +1,6 @@
 "use client";
 
+import { MathText } from "@/components/MathText";
 import { MasteryBar, StateBadge } from "@/components/progress";
 import { SkillMapTopic } from "@/lib/progress";
 
@@ -81,7 +82,7 @@ export function TutorContext({
           {lastError && (lastError.title || lastError.hint) && (
             <div>
               <dt className="font-mono text-xs text-muted">Последняя типовая ошибка</dt>
-              <dd className="text-amber">{lastError.title ?? "опознана"}</dd>
+              <dd className="text-amber">{lastError.title ? <MathText text={lastError.title} /> : "опознана"}</dd>
             </div>
           )}
           <p className="border-t border-hairline pt-3 text-xs leading-relaxed text-muted">

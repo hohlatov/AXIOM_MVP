@@ -203,7 +203,7 @@ export function PracticeRun({ number, branch, level, start, onExit }: {
 
           {!solved && (
             <div className="mt-6">
-              <AnswerKeys question={task.statement} ogeNumber={number} inputId="practice-answer" value={answer} onChange={setAnswer} />
+              <AnswerKeys question={task.statement} ogeNumber={number} answerType={task.answer_type} inputId="practice-answer" value={answer} onChange={setAnswer} />
               <label htmlFor="practice-answer" className="text-sm text-muted">Ответ</label>
               <input id="practice-answer" ref={input} value={answer} autoComplete="off" inputMode="text" placeholder={PLACEHOLDER[task.answer_type] ?? "Твой ответ"}
                      onChange={(e) => setAnswer(e.target.value)}

@@ -317,7 +317,7 @@ function Example({ title, example }: { title: string; example: WorkedExample }) 
       <p className="text-xs font-medium uppercase tracking-wide text-muted">{title}</p>
       <p className="mt-2 text-ink leading-relaxed"><MathText text={example.question} /></p>
       <p className="mt-2 text-ink">
-        Ответ: <span className="font-mono font-semibold">{example.answer}</span>
+        Ответ: <span className="font-semibold"><MathText text={example.answer} /></span>
       </p>
       <p className="mt-2 text-ink leading-relaxed"><MathText text={example.explanation} /></p>
     </div>
@@ -490,7 +490,7 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
                   className="focus-ring flex items-center gap-3 rounded-lg border border-hairline px-4 py-2.5 text-left text-sm text-ink hover:bg-paper"
                 >
                   <span className="kbd hidden sm:inline-block" aria-hidden="true">{i + 1}</span>
-                  {o}
+                  <MathText text={o} />
                 </button>
               ))}
             </div>

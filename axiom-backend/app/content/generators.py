@@ -15,6 +15,7 @@
 Содержание не прошло ревью методиста — перед показом ученикам стоит, чтобы
 кто-то с педагогическим бэкграундом посмотрел формулировки (как и для банка).
 """
+import re
 from dataclasses import dataclass
 from fractions import Fraction
 from math import comb
@@ -136,13 +137,35 @@ def inequalities(rng: Random, difficulty: int) -> GeneratedTask:
 # --- Системы уравнений ------------------------------------------------------------
 
 
+def system_tex(*equations: str) -> str:
+    """Система как в учебнике: фигурная скобка слева, уравнения друг под другом (отдельной строкой формулы)."""
+    return "$$\\begin{cases} " + " \\\\ ".join(equations) + " \\end{cases}$$"
+
+
+# Старая запись в строку через запятую (генератор и seed_tasks до 21.11.2026) — для миграции уже выданных заданий
+_INLINE_SYSTEMS = (
+    re.compile(r"^Решите систему уравнений: (?P<a>[^,$]+=[^,$]+), (?P<b>[^,$]+=[^,$.]+)\. В ответе укажите (?P<v>[xy])$"),
+    re.compile(r"^Решите систему: (?P<a>[^,$]+=[^,$]+), (?P<b>[^,$(]+=[^,$(]+?) \(в ответе укажите (?P<v>[xy])\)$"),
+)
+
+
+def textbook_system(question: str) -> str | None:
+    """«Решите систему: x + y = 10, x - y = 2 (в ответе укажите x)» → запись с фигурной скобкой; не система — None."""
+    for pattern in _INLINE_SYSTEMS:
+        m = pattern.match(question.strip())
+        if m:
+            return (f"Решите систему уравнений {system_tex(m['a'].strip(), m['b'].strip())} "
+                    f"В ответе укажите {m['v']}.")
+    return None
+
+
 def systems(rng: Random, difficulty: int) -> GeneratedTask:
     if difficulty == 1:
         x, y = rng.randint(-9, 9), rng.randint(-9, 9)
         s, d = x + y, x - y
         return GeneratedTask(
             "Системы", 1,
-            f"Решите систему уравнений: x + y = {s}, x - y = {d}. В ответе укажите x", str(x),
+            f"Решите систему уравнений {system_tex(f'x + y = {s}', f'x - y = {d}')} В ответе укажите x.", str(x),
             f"Сложите уравнения: 2x = {s} {signed(d)} = {2 * x}, x = {x}.",
         )
     if difficulty == 2:
@@ -154,8 +177,9 @@ def systems(rng: Random, difficulty: int) -> GeneratedTask:
         c1, c2 = a1 * x + b1 * y, a2 * x + b2 * y
         return GeneratedTask(
             "Системы", 2,
-            f"Решите систему уравнений: {linear(a1, 0)} {signed(b1)}y = {c1}, {linear(a2, 0)} {signed(b2)}y = {c2}. "
-            f"В ответе укажите y",
+            f"Решите систему уравнений "
+            f"{system_tex(f'{linear(a1, 0)} {signed(b1)}y = {c1}', f'{linear(a2, 0)} {signed(b2)}y = {c2}')} "
+            f"В ответе укажите y.",
             str(y),
             f"Решение системы: x = {x}, y = {y}. Проверка: {a1}·({x}) {signed(b1)}·({y}) = {c1} и "
             f"{a2}·({x}) {signed(b2)}·({y}) = {c2}. Найти его удобно сложением: умножьте уравнения так, "

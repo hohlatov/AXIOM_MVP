@@ -65,7 +65,7 @@ def _check(topic: str, difficulty: int, q: str, answer: str) -> None:
         assert ans == sum(1 for v in range(-100, 101) if (v - r1) * (v - r2) < 0)
 
     elif topic == "Системы" and difficulty == 1:
-        s, d = map(int, re.search(r"x \+ y = (-?\d+), x - y = (-?\d+)", q).groups())
+        s, d = map(int, re.search(r"x \+ y = (-?\d+) \\\\ x - y = (-?\d+)", q).groups())
         assert 2 * ans == s + d
     elif topic == "Системы" and difficulty == 2:
         eqs = re.findall(r"(-?\d*x) ([+-] \d+)y = (-?\d+)", q)
@@ -154,3 +154,14 @@ def test_answers_are_finite_decimals_not_float_noise():
             for seed in range(100):
                 answer = gen(Random(seed), difficulty).correct_answer
                 assert re.fullmatch(r"-?\d+(\.\d{1,6})?", answer), (topic, answer)
+
+
+def test_inline_systems_become_textbook_systems():
+    """Старая запись в строку (seed_tasks, генератор до 21.11.2026) → фигурная скобка, уравнения друг под другом."""
+    from app.content.generators import textbook_system
+    assert textbook_system("Решите систему: x + y = 10, x - y = 2 (в ответе укажите x)") == (
+        "Решите систему уравнений $$\\begin{cases} x + y = 10 \\\\ x - y = 2 \\end{cases}$$ В ответе укажите x.")
+    assert textbook_system("Решите систему уравнений: 3x + 2y = -4, x - 5y = 7. В ответе укажите y") == (
+        "Решите систему уравнений $$\\begin{cases} 3x + 2y = -4 \\\\ x - 5y = 7 \\end{cases}$$ В ответе укажите y.")
+    assert textbook_system("Известно, что x + y = 3 и xy = 2. Найдите x² + y²") is None
+    assert textbook_system("Решите систему $\\begin{cases} x = 3y, \\\\ x + 2y = 15. \\end{cases}$") is None

@@ -257,7 +257,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
                         disabled={busy}
                         className="focus-ring text-left rounded-lg border border-hairline bg-card px-4 py-2 text-sm text-ink hover:bg-paper disabled:opacity-50"
                       >
-                        {opt}
+                        <MathText text={opt} />
                       </button>
                     ))}
                   </div>
