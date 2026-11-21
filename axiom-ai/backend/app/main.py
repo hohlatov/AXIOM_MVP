@@ -247,6 +247,11 @@ def prepare_adaptive_lesson(req: AdaptiveLessonPrepareRequest):
         raise HTTPException(422,str(exc)) from exc
 
 
+# Шаги урока для занятия AXIOM: цель, карточка навыка нужного уровня, разбор (наш модуль lesson_api.py)
+from .lesson_api import make_router as lesson_steps_router
+app.include_router(lesson_steps_router(bank_practice))
+
+
 @app.get("/api/practice/bank/catalogue")
 def bank_practice_catalogue():
     return bank_practice.catalogue()
