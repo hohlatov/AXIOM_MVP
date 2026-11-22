@@ -183,8 +183,20 @@ class AITutorRequest(BaseModel):
     student_context: StudentContext | None = None
 
 
+class PlacementAnswer(BaseModel):
+    question_id: str = Field(min_length=1, max_length=200)
+    answer: str = Field(default="", max_length=500)
+
+
+class PlacementRequest(BaseModel):
+    version: str | None = None
+    seed: int | None = Field(default=None, ge=0, le=2**31)
+    answers: list[PlacementAnswer] = Field(default_factory=list, max_length=40)
+    finish: bool = False
+
+
 class AITutorSource(BaseModel):
-    kind: Literal["knowledge", "pedagogy"]
+    kind: Literal["knowledge", "textbook", "pedagogy"]
     title: str
 
 
@@ -255,7 +267,7 @@ class BankPracticeNextRequest(BaseModel):
     dev_stage_id: str | None = Field(default=None, max_length=100)
     branch: str | None = Field(default=None, max_length=30)
     context_token: str | None = Field(default=None, max_length=6000)
-    number: Literal[1,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]
+    number: Literal[1,2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]
     difficulty: int = Field(ge=1, le=3)
     previous_ids: list[str] = Field(default_factory=list, max_length=300)
     receipts: list[str] = Field(default_factory=list, max_length=100)
@@ -304,7 +316,7 @@ class AdaptiveLessonPrepareRequest(BaseModel):
 
 
 class BankPracticeProgressRequest(BaseModel):
-    number: Literal[1,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25] = 9
+    number: Literal[1,2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25] = 9
     branch: str | None = Field(default=None, max_length=30)
     receipts: list[str] = Field(default_factory=list, max_length=100)
     context_token: str | None = Field(default=None, max_length=6000)

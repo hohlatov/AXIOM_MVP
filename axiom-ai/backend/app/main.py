@@ -31,12 +31,14 @@ from .task6_analysis import Task6SolutionAnalyzer
 from .schemas import DiagnosticRequest, WrittenAnalysisRequest
 from .written_analysis import analyze_solution, analyze_for_task
 from .bank_practice import BankPractice
+from .placement import PlacementDiagnostic
+from .schemas import PlacementRequest
 from . import adaptive_lesson
 from .lesson_topic_theory import compose_intro
 from .schemas import AdaptiveLessonStartRequest, AdaptiveLessonPrepareRequest
 from .schemas import BankPracticeNextRequest, BankPracticeCheckRequest, BankPracticeCoachRequest, BankPracticeProgressRequest, BankPracticeQuestionRequest
 from .practice_progress import progress as practice_progress
-from .exam import check_short_answer
+from .exam import check_short_answer, check_task_answer
 
 load_dotenv()
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +53,7 @@ diagnostics = DiagnosticPilot()
 task6_diagnostics = Task6Diagnostics()
 task6_analyzer = Task6SolutionAnalyzer(task6_diagnostics, repo.raw)
 bank_practice = BankPractice(skills)
+placement = PlacementDiagnostic(repo.raw, bank_practice)
 knowledge_graph = KnowledgeGraph(skills._topics, repo.raw, all_practice_graphs(bank_practice.cards, bank_practice.policy))
 
 app = FastAPI(title="AXIOM OGE MVP API", version="1.0.0")
@@ -121,6 +124,19 @@ def ai_tutor_chat(req: AITutorRequest):
         )
     except Exception as exc:
         raise HTTPException(502, f"AI-репетитор временно недоступен: {exc}") from exc
+
+
+@app.get("/api/placement")
+def placement_catalogue():
+    return placement.catalogue()
+
+
+@app.post("/api/placement/next")
+def placement_next(req: PlacementRequest):
+    try:
+        return placement.run([a.model_dump() for a in req.answers], seed=req.seed, version=req.version, finish=req.finish)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
 
 
 @app.get("/api/diagnostics/pilot")
@@ -250,6 +266,8 @@ def prepare_adaptive_lesson(req: AdaptiveLessonPrepareRequest):
 # Шаги урока для занятия AXIOM: цель, карточка навыка нужного уровня, разбор (наш модуль lesson_api.py)
 from .lesson_api import make_router as lesson_steps_router
 app.include_router(lesson_steps_router(bank_practice))
+from .placement_api import make_router as placement_steps_router
+app.include_router(placement_steps_router(placement))
 
 
 @app.get("/api/practice/bank/catalogue")
@@ -395,16 +413,7 @@ def answer(req: ShortAnswerRequest):
     n = int(task.get("task_number",0))
     if not 1 <= n <= 19:
         raise HTTPException(400,"Для 20–25 используется развёрнутая проверка.")
-    correct = check_short_answer(req.answer, task.get("answer"))
-    # Multiple-choice tasks store the semantic option text as the answer, while
-    # pupils naturally enter the option number (for example, "1" in task 11).
-    # Accept both forms without changing the task bank.
-    raw_student = str(req.answer).strip()
-    options = task.get("options") or []
-    if not correct and raw_student.isdigit() and options:
-        option_index = int(raw_student) - 1
-        if 0 <= option_index < len(options):
-            correct = check_short_answer(options[option_index], task.get("answer"))
+    correct = check_task_answer(task, req.answer)
     return ShortAnswerResponse(
         correct=correct,
         task_number=n,

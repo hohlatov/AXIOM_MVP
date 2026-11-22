@@ -29,8 +29,9 @@ from . import proof24_practice as proof24
 from . import geometry25_practice as geometry25
 
 from . import applied_one_practice as applied_one
+from . import applied_two_practice as applied_two
 
-BRANCHED_NUMBERS = (applied_one.NUMBER, *PLANE_NUMBERS, algebra20.NUMBER, word21.NUMBER, graph22.NUMBER, geometry23.NUMBER, proof24.NUMBER, geometry25.NUMBER)
+BRANCHED_NUMBERS = (applied_one.NUMBER, applied_two.NUMBER, *PLANE_NUMBERS, algebra20.NUMBER, word21.NUMBER, graph22.NUMBER, geometry23.NUMBER, proof24.NUMBER, geometry25.NUMBER)
 
 from collections import Counter
 from copy import deepcopy
@@ -55,7 +56,7 @@ from .practice_coach import coach, HINTS, GENERAL
 
 
 def practice_lesson(card):
-    return applied_one.lesson(card) or geometry25.lesson(card) or proof24.lesson(card) or geometry23.lesson(card) or graph22.lesson(card) or word21.lesson(card) or algebra20.lesson(card) or plane.lesson(card) or triangle_lesson(card) or inequality_lesson(card) or progression_lesson(card) or equation_lesson(card) or probability_lesson(card) or fraction_lesson(card) or number_line_lesson(card) or power_lesson(card) or function_lesson(card) or formula_lesson(card)
+    return applied_two.lesson(card) or applied_one.lesson(card) or geometry25.lesson(card) or proof24.lesson(card) or geometry23.lesson(card) or graph22.lesson(card) or word21.lesson(card) or algebra20.lesson(card) or plane.lesson(card) or triangle_lesson(card) or inequality_lesson(card) or progression_lesson(card) or equation_lesson(card) or probability_lesson(card) or fraction_lesson(card) or number_line_lesson(card) or power_lesson(card) or function_lesson(card) or formula_lesson(card)
 
 
 class BankPractice:
@@ -106,6 +107,7 @@ class BankPractice:
         for module in WRITTEN_PRACTICE.values():
             module.add_variants(self.cards)
         applied_one.add_variants(self.cards)
+        applied_two.add_variants(self.cards)
         self.policy=PracticePolicy(self.cards)
         for n,module in WRITTEN_PRACTICE.items():
             algebra20.add_prerequisite_probes(
@@ -124,6 +126,10 @@ class BankPractice:
                 counts.setdefault(n,Counter())[card['difficulty']]+=1
         numbers=[{'number':n,'levels':sorted(c),'counts':dict(c)} for n,c in sorted(counts.items())]
         for item in numbers:
+            if item['number']==applied_two.NUMBER:
+                item['practice_revision']=applied_two.REVISION
+                item['branches']=[dict(id=key,title=title,levels=[1,2,3],stages=len(path),skill_ids=path)
+                                  for key,(title,path) in applied_two.BRANCHES.items()]
             if item['number']==applied_one.NUMBER:
                 item['practice_revision']=applied_one.REVISION
                 item['branches']=[
@@ -221,7 +227,7 @@ class BankPractice:
         if n==9:pool=equation_case_pool(pool,previous)
         seen=set(previous_ids)
         from json import dumps
-        signature=lambda c:(c['statement'],dumps(c.get('graph_spec'),sort_keys=True),dumps(c.get('practice_context'),sort_keys=True)) if n in (1,7,11,18) else c['statement']
+        signature=lambda c:(c['statement'],dumps(c.get('graph_spec'),sort_keys=True),dumps(c.get('practice_context'),sort_keys=True)) if n in (1,2,7,11,18) else c['statement']
         seen_statements={signature(c) for c in previous}
         fresh=[c for c in pool if c['id'] not in seen and signature(c) not in seen_statements]
         candidates=fresh or [c for c in pool if not previous_ids or c['id']!=previous_ids[-1]] or pool
@@ -282,6 +288,8 @@ class BankPractice:
             return algebra20.check(card,answer,solution,self._review,self.skills.enabled,matches=word21.answer_matches)
         if card.get('algebra20_kind'):
             return algebra20.check(card,answer,solution,self._review,self.skills.enabled)
+        if applied_two.NUMBER in card['oge_task_numbers']:
+            return applied_two.check(card,answer)
         if applied_one.NUMBER in card['oge_task_numbers']:
             return applied_one.check(card,answer)
         fraction_check=check_fraction_form(card,answer,solution)

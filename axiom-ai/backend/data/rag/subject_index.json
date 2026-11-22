@@ -1,0 +1,7 @@
+{
+  "model": "intfloat/multilingual-e5-base",
+  "dimensions": 768,
+  "card_count": 1926,
+  "source_hash": "b6dea1e9c026ec80cae8355e2170cbe28d747c56f9cf63b1f609e6a11cdb4ae4",
+  "metric": "cosine"
+}

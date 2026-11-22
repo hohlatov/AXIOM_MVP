@@ -1,0 +1,18 @@
+{
+  "source_id": "kiselev-algebra-1928-archive",
+  "title": "Элементы алгебры и анализа. Ч. 1",
+  "author": "А. П. Киселёв",
+  "year": 1928,
+  "edition": "6-е издание, Государственное издательство, Москва — Ленинград",
+  "language": "ru",
+  "source_type": "scanned_pdf",
+  "rag_role": "subject",
+  "license": "Общественное достояние (автор умер в 1940 году; Public Domain Mark 1.0 на archive.org)",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/1_kiselev_elementy",
+  "permission_confirmed_by_user": true,
+  "public_distribution": true,
+  "scope": "Отделы I–VI, VIII–XI (выражения, функции и графики, неравенства, системы, степени и корни, квадратные уравнения, прогрессии, показатели); без отделов VII, XII, XIII",
+  "excluded_alternatives": "Переиздания «Алгебры» Киселёва (Физматлит, 2005–2006) не используются: текст после 1938 года переработан А. Н. Барсуковым и содержит его охраняемые дополнения.",
+  "notes": "OCR архива искажает формулы, поэтому текст переписан по изображениям страниц (формулы в LaTeX) и проверен выборочно по сканам; фрагменты собирает scripts/build_kiselev_algebra.py."
+}

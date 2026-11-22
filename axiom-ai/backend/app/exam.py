@@ -226,3 +226,20 @@ def check_short_answer(student: str, correct: Any) -> bool:
     if lf is not None and rf is not None:
         return lf == rf
     return left.casefold() == right.casefold()
+
+
+def check_task_answer(task: dict[str, Any], student: str) -> bool:
+    """Short answer for tasks 1–19: the stored answer, or the number of a listed option.
+
+    Multiple-choice tasks store the semantic option text as the answer, while pupils
+    naturally enter the option number (for example, "1" in task 11).
+    """
+    if check_short_answer(student, task.get("answer")):
+        return True
+    raw = str(student).strip()
+    options = task.get("options") or []
+    if raw.isdigit() and options:
+        index = int(raw) - 1
+        if 0 <= index < len(options):
+            return check_short_answer(options[index], task.get("answer"))
+    return False

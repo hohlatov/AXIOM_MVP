@@ -1,0 +1,21 @@
+{
+  "source_id": "openstax-statistics",
+  "title": "Statistics",
+  "author": "Barbara Illowsky, Susan Dean et al. (OpenStax, Rice University)",
+  "year": 2020,
+  "edition": "OpenStax, 2020; CNXML из github.com/openstax/osbooks-statistics",
+  "language": "en",
+  "source_type": "cnxml",
+  "rag_role": "subject",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://openstax.org/details/books/statistics",
+  "section_url_prefix": "https://openstax.org/books/statistics/pages/",
+  "repository": "https://github.com/openstax/osbooks-statistics",
+  "attribution": "Statistics by Barbara Illowsky, Susan Dean et al., OpenStax (Rice University). Access for free at https://openstax.org/details/books/statistics. Licensed under CC BY 4.0.",
+  "changes": "Взяты главы 1–3 (кроме раздела 1.4 об этике эксперимента и лабораторных работ); текст разбит на фрагменты, формулы MathML записаны в строку, таблицы — построчно, суммы в долларах записаны как USD (знак $ в проекте зарезервирован для формул); рисунки и упражнения без решений не включены. Текст не переводился.",
+  "permission_confirmed_by_user": true,
+  "public_distribution": true,
+  "scope": "Главы 1–3: данные и выборки, описательная статистика, основы вероятности",
+  "notes": "Фрагменты собираются скриптом scripts/build_openstax_statistics.py. Вместо предложенной ранее «Contemporary Mathematics» (CC BY-NC-SA 4.0 — некоммерческая лицензия) взят учебник «Statistics» под CC BY 4.0. Название и логотип OpenStax под лицензию не подпадают."
+}

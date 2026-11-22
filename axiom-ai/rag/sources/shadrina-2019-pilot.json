@@ -1,0 +1,31 @@
+{
+  "source_id": "shadrina-2019-math-development",
+  "status": "curated_review_ready",
+  "indexed": false,
+  "public_upload_allowed": false,
+  "sections": [
+    {
+      "title": "Понимание математики младшими школьниками",
+      "pdf_pages": [31, 37],
+      "role": "pedagogy",
+      "review_status": "ocr_needs_human_review"
+    },
+    {
+      "title": "Изучение математики и когнитивное развитие; математическое развитие",
+      "pdf_pages": [115, 125],
+      "role": "pedagogy",
+      "review_status": "ocr_needs_human_review"
+    }
+  ],
+  "curation": {
+    "curated_chunks": 18,
+    "excluded": [
+      "discussion_questions",
+      "independent_assignments",
+      "competency_lists",
+      "bibliographic_footnotes",
+      "repetitions"
+    ]
+  },
+  "next_step": "Approve or edit the curated cards, then create embeddings only for approved cards."
+}

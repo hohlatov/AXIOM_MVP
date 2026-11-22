@@ -8,6 +8,7 @@ from pathlib import Path
 import secrets
 
 from . import applied_one_practice as applied_one
+from . import applied_two_practice as applied_two
 from . import algebra20_practice as algebra20
 from . import word21_practice as word21
 from . import graph22_practice as graph22
@@ -49,8 +50,9 @@ class PracticePolicy:
         self.plane_routes={n:json.loads((path.parent/name).read_text()) for n,name in PLANE_ROUTE_FILES.items()}
         self.written_routes={n:json.loads((path.parent/module.ROUTE_FILE).read_text())
                              for n,module in WRITTEN_PRACTICE.items()}
-        self.branched_routes={applied_one.NUMBER:applied_one.ROUTE,**self.plane_routes,**self.written_routes}
+        self.branched_routes={applied_one.NUMBER:applied_one.ROUTE,applied_two.NUMBER:applied_two.ROUTE,**self.plane_routes,**self.written_routes}
         self.progression=self.routes['progression']
+        self.prerequisites_for_two=applied_two.PREREQUISITES
         self.prerequisites=self.routes['prerequisites']
         self.prerequisites.update(self.power_routes['prerequisites'])
         self.prerequisites.update(self.equation_routes['prerequisites'])
@@ -87,12 +89,12 @@ class PracticePolicy:
             if token in seen:continue
             seen.add(token)
             event=self.verify(token,'check')
-            if event and event.get('number')==n and event.get('route_version')==self.ROUTE_VERSION and event.get('task_id') in self.cards and n in self.cards[event['task_id']]['oge_task_numbers'] and (n not in (1,6,8,9,13,14,15,*WRITTEN_PRACTICE) or event.get('branch')==self.branch(n,branch) and (n!=6 or event['skill_id'] in scope_skills) or (n==6 and branch=='ordinary' and event.get('branch')=='mixed' and event['skill_id'] in self.path(n,branch)) or (n==6 and event.get('branch') is None and event['skill_id'] in self.path(n,branch))):result.append(event)
+            if event and event.get('number')==n and event.get('route_version')==self.ROUTE_VERSION and event.get('task_id') in self.cards and n in self.cards[event['task_id']]['oge_task_numbers'] and (n not in (1,2,6,8,9,13,14,15,*WRITTEN_PRACTICE) or event.get('branch')==self.branch(n,branch) and (n!=6 or event['skill_id'] in scope_skills) or (n==6 and branch=='ordinary' and event.get('branch')=='mixed' and event['skill_id'] in self.path(n,branch)) or (n==6 and event.get('branch') is None and event['skill_id'] in self.path(n,branch))):result.append(event)
         return result
 
     def independent(self,events,sid):
         first={};last_seen={}
-        memory=sid in self.number_line_routes['learning_path'] or sid.startswith(('1.5.','1.6.','3.1.','3.2.','9.3.','6.2.','6.3.','4.','11.2.1.','10.'))
+        memory=sid in self.number_line_routes['learning_path'] or sid.startswith(('oge2.','1.5.','1.6.','3.1.','3.2.','9.3.','6.2.','6.3.','4.','11.2.1.','10.'))
         gap=self.power_routes['progression'].get('spaced_retry_distinct_tasks',3)
         used_attempts=set()
         for i,event in enumerate(events):
@@ -146,6 +148,7 @@ class PracticePolicy:
         return list(dict.fromkeys(c['skill_id'] for c in self.cards.values() if n in c['oge_task_numbers']))
 
     def prerequisites_for(self,n,sid):
+        if n==2:return self.prerequisites_for_two.get(sid,[])
         if n in self.written_routes:
             return self.written_routes[n]['prerequisites'].get(sid,[])
         return self.prerequisites.get(sid,[])

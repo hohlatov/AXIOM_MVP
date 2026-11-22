@@ -11,6 +11,8 @@ import numpy as np
 
 
 DEFAULT_MODEL = "intfloat/multilingual-e5-base"
+# Одна модель на процесс: индексы методики и учебника и все сервисы делят её, чтобы не загружать дважды.
+_SHARED_MODELS: dict[str, Any] = {}
 
 
 class Embedder(Protocol):
@@ -30,6 +32,8 @@ def _source_hash(path: Path, model_name: str) -> str:
 
 
 class PedagogyRAG:
+    name = "pedagogy"
+
     def __init__(
         self,
         data_dir: Path,
@@ -38,9 +42,9 @@ class PedagogyRAG:
         embedder: Embedder | None = None,
     ) -> None:
         self.data_dir = data_dir
-        self.cards_path = data_dir / "pedagogy.jsonl"
-        self.embeddings_path = data_dir / "pedagogy_embeddings.npy"
-        self.manifest_path = data_dir / "pedagogy_index.json"
+        self.cards_path = data_dir / f"{self.name}.jsonl"
+        self.embeddings_path = data_dir / f"{self.name}_embeddings.npy"
+        self.manifest_path = data_dir / f"{self.name}_index.json"
         self.model_name = model_name or os.getenv("AXIOM_EMBEDDING_MODEL", DEFAULT_MODEL)
         self._embedder = embedder
         self._cards: list[dict[str, Any]] | None = None
@@ -52,10 +56,15 @@ class PedagogyRAG:
 
     def _model(self) -> Embedder:
         if self._embedder is None:
-            from sentence_transformers import SentenceTransformer
+            if self.model_name not in _SHARED_MODELS:
+                from sentence_transformers import SentenceTransformer
 
-            self._embedder = SentenceTransformer(self.model_name)
+                _SHARED_MODELS[self.model_name] = SentenceTransformer(self.model_name)
+            self._embedder = _SHARED_MODELS[self.model_name]
         return self._embedder
+
+    def passage(self, card: dict[str, Any]) -> str:
+        return _retrieval_text(card)
 
     def _load_cards(self) -> list[dict[str, Any]]:
         if self._cards is None:
@@ -87,7 +96,7 @@ class PedagogyRAG:
             raise ValueError("No approved pedagogy cards found")
         embeddings = np.asarray(
             self._model().encode(
-                [_retrieval_text(card) for card in cards],
+                [self.passage(card) for card in cards],
                 normalize_embeddings=True,
                 show_progress_bar=False,
             ),

@@ -1,0 +1,17 @@
+{
+  "source_id": "kiselev-geometry-arxiv-1806.06942",
+  "title": "Элементарная геометрия",
+  "author": "А. П. Киселёв",
+  "year": 1938,
+  "edition": "41-е издание под ред. Н. А. Глаголева; электронная редакция Н. Ершова, А. Петрунина, С. Табачникова (arXiv:1806.06942v9, 2025)",
+  "language": "ru",
+  "source_type": "latex",
+  "rag_role": "subject",
+  "license": "CC0 1.0 (общественное достояние; текст в общественном достоянии с 2015 года)",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://arxiv.org/abs/1806.06942",
+  "permission_confirmed_by_user": true,
+  "public_distribution": true,
+  "scope": "Планиметрия (§ 1–275) без упражнений, рисунков и стереометрии",
+  "notes": "Фрагменты собираются из LaTeX-исходника скриптом scripts/build_kiselev_geometry.py; номера § и страницы совпадают с PDF arXiv v9."
+}

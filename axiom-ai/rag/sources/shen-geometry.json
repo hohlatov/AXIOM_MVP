@@ -1,0 +1,20 @@
+{
+  "source_id": "shen-geometry-2020-hal",
+  "title": "Геометрия в задачах",
+  "author": "А. Шень",
+  "year": 2020,
+  "edition": "4-е изд., стереотипное. М.: МЦНМО, 2020. ISBN 978-5-4439-4120-2",
+  "language": "ru",
+  "source_type": "pdf",
+  "rag_role": "subject",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://hal-lirmm.ccsd.cnrs.fr/lirmm-03059734",
+  "file_url": "https://hal-lirmm.ccsd.cnrs.fr/lirmm-03059734/file/geometry.pdf",
+  "attribution": "А. Шень. Геометрия в задачах. 4-е изд. М.: МЦНМО, 2020. HAL lirmm-03059734. Лицензия CC BY 4.0.",
+  "changes": "Текст извлечён из PDF и разбит на фрагменты (теория раздела, задачи с решениями); формулы записаны в строку (A1, a^2, √(…), (a)/(b)); рисунки не включены; исправлена одна опечатка издания с пометкой «Ред.».",
+  "permission_confirmed_by_user": true,
+  "public_distribution": true,
+  "scope": "Разделы 1–33 (планиметрия) без предисловия и послесловия",
+  "notes": "Фрагменты собираются скриптом scripts/build_shen_geometry.py; страницы — печатные номера. В конце книги — примечание автора о возможном статусе «иностранного агента»; пользователь принял решение использовать книгу (2026-11-21)."
+}
