@@ -30,7 +30,7 @@ type ChatResponse = {
   ai_used: boolean;
 };
 
-const SOURCE_KIND: Record<string, string> = { knowledge: "Тема" };
+const SOURCE_KIND: Record<string, string> = { knowledge: "Тема", textbook: "Учебник" };
 // Методические карточки — подсказка модели, как объяснять; ученику их названия ни о чём не говорят.
 const studentSources = (sources?: Source[]) => (sources ?? []).filter((s) => s.kind !== "pedagogy");
 

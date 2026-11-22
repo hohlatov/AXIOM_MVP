@@ -2,6 +2,7 @@
  * Контракт API «Пути ученика»: цель, ступени, входная диагностика, занятие.
  * Правила — на сервере (axiom-backend/app/core/path.py, lesson.py).
  */
+import type { OgeTask } from "./oge";
 import type { PracticeLesson, PracticeTask } from "./practice";
 import { Rhythm, Task } from "./progress";
 
@@ -36,14 +37,43 @@ export type PathData = {
   exam_hint: string;
 };
 
+/** Вопрос диагностики по номерам ОГЭ (движок Валентины): задание ОГЭ из нашего банка или лёгкая карточка-проба. */
+export type PlacementQuestion = {
+  id: string;
+  kind: "oge" | "probe";
+  number: number;
+  number_title: string;
+  reason: string;
+  oge: OgeTask | null;
+  card: PracticeTask | null;
+  number_index: number;
+  numbers_total: number;
+};
+
 export type PlacementStep = {
   id: string;
+  /** Прежняя диагностика (по темам пути) — задание нашего банка. */
   task: Task | null;
   answered: number;
   total: number;
   remaining_minutes: number;
   comment: string | null;
   done: boolean;
+  question?: PlacementQuestion | null;
+};
+
+export type PlacementNumberStatus = "strong" | "basic" | "partial" | "gap" | "not_checked";
+
+export type PlacementNumber = {
+  number: number;
+  title: string;
+  status: PlacementNumberStatus;
+  status_title: string;
+  note: string;
+  /** Тема «Пути» этого номера — занятие по ней. */
+  topic: string | null;
+  /** Номер открыт в «Отработке навыков». */
+  practice: boolean;
 };
 
 export type PlacementResult = {
@@ -53,6 +83,16 @@ export type PlacementResult = {
   growth: string[];
   comment: string;
   xp_awarded: number;
+  oge?: {
+    level: string;
+    expected_points: number;
+    max_points: number;
+    checked_numbers: number;
+    geometry_risk: boolean;
+    summary: string;
+    route: PlacementNumber[];
+    numbers: PlacementNumber[];
+  } | null;
 };
 
 export type Phase = "check" | "branch" | "training" | "block_break" | "stuck" | "control" | "review" | "done";

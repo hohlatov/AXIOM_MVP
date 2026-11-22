@@ -1,0 +1,214 @@
+"""Входная диагностика по номерам ОГЭ на движке Валентины (app/core/placement_oge.py, app/api/v1/path.py).
+Её движок подменён: что он выбирает и как проверяет, охраняют её tests/test_placement.py и наш tests/test_placement_api.py
+в axiom-ai; здесь — хранение сида и ответов, показ заданий из нашего банка, итог, отметки тем пути и запасной путь."""
+import pytest
+import pytest_asyncio
+from sqlalchemy import select
+
+import app.db.session as db_session
+from app.content import oge_import
+from app.core import ai_client
+from app.core import placement_oge as PO
+from app.core.config import settings
+from app.models.session import LearningSession
+from tests.test_learning import _path_tasks  # noqa: F401 — пул нашего банка для прежней диагностики
+
+BANK = oge_import.load_bank()
+OGE9 = next(t for t in BANK["tasks"] if t["oge_number"] == 9 and not t.get("hidden"))
+
+
+@pytest_asyncio.fixture(autouse=True)
+async def oge_bank(_setup_database):
+    async with db_session.AsyncSessionLocal() as db:
+        await oge_import.import_oge(db)
+
+
+class FakePlacement:
+    """Три вопроса: №9 (ОГЭ, есть в нашем банке) → №9 второй (ОГЭ, ключа нет в банке) → №13 проба. Верный ответ — «1»."""
+
+    QUESTIONS = [
+        {"id": "oge:t9a", "kind": "oge", "number": 9, "step": "oge1", "reason": "Задание в формате ОГЭ.",
+         "number_title": "Уравнения", "bank_key": OGE9["external_id"], "task": {"id": "t9a", "condition": "у неё"}},
+        {"id": "oge:t9b", "kind": "oge", "number": 9, "step": "oge2", "reason": "Ещё одно задание этого номера.",
+         "number_title": "Уравнения", "bank_key": "oge-9-нет-в-банке",
+         "task": {"id": "t9b", "condition": "Решите уравнение $x^2=4$.", "options": None, "answer_format": "Корни через ;"}},
+        {"id": "probe:c13", "kind": "probe", "number": 13, "step": "probe", "reason": "Более простое задание.",
+         "number_title": "Неравенства",
+         "task": {"id": "c13", "statement": "Реши $x>2$?", "skill": "s", "difficulty": 1, "answer_type": "interval",
+                  "graph_spec": {"type": "number_line"}, "unit_help": "Промежутком", "context_token": "секрет"}},
+    ]
+
+    def __init__(self):
+        self.calls: list[dict] = []
+        self.down = False
+        self.version = "placement-v1"
+
+    def result(self, answers):
+        right = [a["answer"] == "1" for a in answers]
+        numbers = []
+        if answers:
+            numbers.append({"number": 9, "title": "Уравнения", "status": "strong" if all(right[:2]) and len(right) > 1
+                            else "basic" if right[0] else "gap", "status_title": "…", "note": "…"})
+        if len(answers) == 3:
+            numbers.append({"number": 13, "title": "Неравенства", "status": "partial" if right[2] else "gap",
+                            "status_title": "…", "note": "…"})
+        numbers.append({"number": 16, "title": "Окружность", "status": "not_checked", "status_title": "Не проверено"})
+        route = [x for x in numbers if x["status"] in ("gap", "partial", "basic")]
+        return {"numbers": numbers, "checked_numbers": len(numbers) - 1, "expected_points": 1.1, "max_points": len(numbers) - 1,
+                "level": {"id": "basic", "title": "Базовый", "share": 0.5}, "geometry": {"expected_points": 0, "checked": 0, "risk": False},
+                "route": [{k: x[k] for k in ("number", "title", "status", "status_title")} for x in route],
+                "summary": "Предварительный уровень — «Базовый».", "mastery_claim": False}
+
+    async def __call__(self, path, payload=None):
+        assert path == "placement_step"
+        self.calls.append(payload)
+        if self.down:
+            raise ai_client.AIServiceError("down")
+        if payload.get("version") not in (None, self.version):
+            raise ai_client.PracticeRejected("Версия диагностики изменилась. Начните проверку заново.")
+        answers = payload["answers"]
+        for a, q in zip(answers, self.QUESTIONS):
+            if a["question_id"] != q["id"]:
+                raise ai_client.PracticeRejected("История диагностики нарушена.")
+        complete = len(answers) >= len(self.QUESTIONS) or payload.get("finish")
+        data = {"version": "placement-v1", "seed": payload.get("seed") or 42, "answered": len(answers), "complete": complete,
+                "mastery_claim": False, "question": None}
+        if complete:
+            data["result"] = self.result(answers)
+        else:
+            data["question"] = {**self.QUESTIONS[len(answers)], "progress": {"number_index": 1 + len(answers) // 2,
+                                                                           "numbers_total": 14, "answered": len(answers)}}
+        return data
+
+
+@pytest.fixture
+def engine(monkeypatch):
+    fake = FakePlacement()
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    monkeypatch.setattr(settings, "oge_placement_enabled", True)
+    monkeypatch.setattr(ai_client, "practice", fake)
+    return fake
+
+
+@pytest.fixture
+def headers(auth_headers):
+    return auth_headers[0]
+
+
+async def post(client, headers, url, json=None, expect=200):
+    resp = await client.post(url, headers=headers, json=json)
+    assert resp.status_code == expect, resp.text
+    return resp.json()
+
+
+async def answer(client, headers, step, value, expect=200):
+    return await post(client, headers, f"/api/v1/placement/{step['id']}/answer",
+                      {"question_id": step["question"]["id"], "answer": value}, expect)
+
+
+async def test_placement_by_oge_numbers_marks_the_path(client, headers, engine):
+    step = await post(client, headers, "/api/v1/placement")
+    q = step["question"]
+    assert step["task"] is None and step["total"] == PO.MAX_QUESTIONS and step["answered"] == 0
+    # задание ОГЭ — из нашего банка, как на экране «Варианты ОГЭ»
+    assert q["kind"] == "oge" and q["number"] == 9 and q["oge"]["question"] == OGE9["question"] and q["card"] is None
+    assert "answer" not in q["oge"] and "correct_answer" not in q["oge"]
+
+    await post(client, headers, f"/api/v1/placement/{step['id']}/answer", {"question_id": "oge:чужое", "answer": "1"}, expect=409)
+    step = await answer(client, headers, step, "1")
+    q = step["question"]
+    # ключа нет в нашем банке — условие как у неё, без рисунка
+    assert step["answered"] == 1 and q["oge"] is None and q["card"]["statement"] == "Решите уравнение $x^2=4$."
+    step = await answer(client, headers, step, "1")
+    q = step["question"]
+    assert q["kind"] == "probe" and q["card"]["graph_spec"] == {"type": "number_line"} and q["card"]["answer_type"] == "interval"
+    assert "context_token" not in q["card"]
+    step = await answer(client, headers, step, None)              # «не знаю»
+    assert step["done"] is True and step["question"] is None
+
+    # движку уходят только id и ответ, сид — тот, что он выдал на старте
+    last = engine.calls[-1]
+    assert last["seed"] == 42 and last["version"] == "placement-v1"
+    assert last["answers"] == [{"question_id": "oge:t9a", "answer": "1"}, {"question_id": "oge:t9b", "answer": "1"},
+                               {"question_id": "probe:c13", "answer": ""}]
+
+    result = await post(client, headers, f"/api/v1/placement/{step['id']}/finish")
+    assert result["scores"] == {"Уравнения": 2, "Неравенства": 0} and result["xp_awarded"] == 50
+    oge = result["oge"]
+    assert oge["level"] == "Базовый" and oge["checked_numbers"] == 2 and result["comment"] == oge["summary"]
+    route = {x["number"]: x for x in oge["route"]}
+    assert route[13]["topic"] == "Неравенства" and route[13]["practice"] is True
+    assert {x["number"]: x["topic"] for x in oge["numbers"]}[16] is None
+    again = await post(client, headers, f"/api/v1/placement/{step['id']}/finish")
+    assert again["xp_awarded"] == 0 and again["scores"] == result["scores"]
+
+    path = (await client.get("/api/v1/path", headers=headers)).json()
+    steps = {s["topic"]: s for s in path["steps"]}
+    assert path["placement"]["state"] == "done"
+    assert steps["Уравнения"]["placement"] == "strong" and steps["Неравенства"]["placement"] == "weak"
+    assert steps["Проценты"]["placement"] is None                 # у темы нет своего номера 6–19 — отметки нет
+    async with db_session.AsyncSessionLocal() as db:
+        s = await db.get(LearningSession, step["id"])
+    assert s.status == "completed" and s.active_seconds >= 0
+
+
+async def test_resume_and_path_brief(client, headers, engine):
+    first = await post(client, headers, "/api/v1/placement")
+    await answer(client, headers, first, "1")
+    resumed = await post(client, headers, "/api/v1/placement")
+    assert resumed["id"] == first["id"] and resumed["answered"] == 1 and resumed["question"]["id"] == "oge:t9b"
+    brief = (await client.get("/api/v1/path", headers=headers)).json()["placement"]
+    assert brief == {"state": "in_progress", "answered": 1, "total": PO.MAX_QUESTIONS}
+
+
+async def test_early_finish_asks_engine_and_gives_no_xp(client, headers, engine):
+    step = await post(client, headers, "/api/v1/placement")
+    step = await answer(client, headers, step, "1")
+    result = await post(client, headers, f"/api/v1/placement/{step['id']}/finish")
+    assert engine.calls[-1]["finish"] is True
+    assert result["xp_awarded"] == 0 and result["scores"] == {"Уравнения": 1}
+    path = (await client.get("/api/v1/path", headers=headers)).json()
+    assert path["placement"]["state"] == "done"
+
+
+async def test_engine_down_midway_keeps_answers(client, headers, engine):
+    step = await post(client, headers, "/api/v1/placement")
+    engine.down = True
+    await answer(client, headers, step, "1", expect=503)
+    engine.down = False
+    again = (await client.get(f"/api/v1/placement/{step['id']}/next", headers=headers)).json()
+    assert again["answered"] == 0 and again["question"]["id"] == "oge:t9a"     # ответ не потерян и не задвоен
+    step = await answer(client, headers, again, "1")
+    assert step["answered"] == 1
+
+
+async def test_outdated_version_restarts(client, headers, engine):
+    step = await post(client, headers, "/api/v1/placement")
+    engine.version = "placement-v2"
+    await answer(client, headers, step, "1", expect=409)
+    engine.version = "placement-v1"
+    fresh = await post(client, headers, "/api/v1/placement")
+    assert fresh["id"] != step["id"] and fresh["answered"] == 0
+
+
+async def test_engine_down_at_start_falls_back_to_our_placement(client, headers, engine):
+    engine.down = True
+    step = await post(client, headers, "/api/v1/placement")
+    assert step["question"] is None and step["task"]["id"] and step["total"] >= 7
+    # прежняя диагностика по-прежнему принимает ответ по task_id
+    nxt = await post(client, headers, f"/api/v1/placement/{step['id']}/answer", {"task_id": step["task"]["id"], "answer": None})
+    assert nxt["answered"] == 1
+    # а вопрос по номерам ОГЭ ей не подходит
+    await post(client, headers, f"/api/v1/placement/{step['id']}/answer", {"question_id": "oge:t9a", "answer": "1"}, expect=409)
+
+
+async def test_answer_needs_exactly_one_id(client, headers, engine):
+    step = await post(client, headers, "/api/v1/placement")
+    await post(client, headers, f"/api/v1/placement/{step['id']}/answer", {"answer": "1"}, expect=422)
+
+
+def test_topic_scores_from_statuses():
+    result = {"numbers": [{"number": 9, "status": "partial"}, {"number": 10, "status": "strong"},
+                          {"number": 11, "status": "not_checked"}, {"number": 6, "status": "gap"}]}
+    assert PO.topic_scores(result) == {"Уравнения": 1, "Вероятность": 2}
+    assert PO.remaining_minutes(0) == 23 and PO.remaining_minutes(PO.MAX_QUESTIONS) == 0

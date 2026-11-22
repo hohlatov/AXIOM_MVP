@@ -63,6 +63,9 @@ class Settings(BaseSettings):
     # занятия «Пути» по темам из CARD_TOPICS берут цель и карточки из её движка (app/core/lesson_cards.py);
     # выключено или сервис недоступен — на нашем банке, как раньше
     lesson_cards_enabled: bool = True
+    # Входная диагностика по номерам 6–19 на движке Валентины (app/core/placement_oge.py). false — прежняя: по 2 задания
+    # на тему пути из нашего банка. При сбое её сервиса на старте диагностика тоже идёт по-прежнему.
+    oge_placement_enabled: bool = True
 
     # AI service (Valentina)
     ai_service_url: str = "http://localhost:8100"

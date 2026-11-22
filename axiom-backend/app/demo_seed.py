@@ -22,6 +22,7 @@ from datetime import timedelta
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import Date, DateTime, delete, select, update
 
+from app.core.config import settings
 from app.core.security import create_access_token, hash_password
 from app.core.write_limit import user_write_limit
 import app.db.session as db_session
@@ -189,6 +190,9 @@ def main() -> int:
     if len(password) < 8:
         print("Задайте DEMO_PASSWORD (не короче 8 символов): python -m app.demo_seed", file=sys.stderr)
         return 2
+    # История строится по прежней диагностике (по темам пути, задания нашего банка с известными ответами);
+    # диагностика по номерам ОГЭ (app/core/placement_oge.py) выбирает задания в сервисе Валентины.
+    settings.oge_placement_enabled = False
     asyncio.run(seed(password))
     return 0
 

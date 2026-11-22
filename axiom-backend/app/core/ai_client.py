@@ -305,6 +305,8 @@ LESSON_PATHS = {"lesson_target": "target", "lesson_card": "card", "lesson_explai
 # быстрая проверка №6: 5 заданий ОГЭ, у каждого маршрут по навыкам (её task6_profiles)
 BLITZ_PATHS = {"blitz_catalogue": "/api/diagnostics/task6", "blitz_tasks": "/api/review/6",
                "blitz": "/api/diagnostics/task6/blitz"}
+# входная диагностика по номерам 6–19 (её placement.py через наш placement_api.py: + ключ задания в нашем банке)
+PLACEMENT_PATHS = {"placement_step": "/api/placement/step"}
 
 
 async def practice(path: str, payload: dict | None = None) -> dict:
@@ -312,6 +314,8 @@ async def practice(path: str, payload: dict | None = None) -> dict:
     dev_accept_correct) сюда не попадают никогда. Токены в ответе подписаны её ключом; храним их у себя."""
     if path in BLITZ_PATHS:
         url = f"{settings.ai_service_url}{BLITZ_PATHS[path]}"
+    elif path in PLACEMENT_PATHS:
+        url = f"{settings.ai_service_url}{PLACEMENT_PATHS[path]}"
     elif path in PRACTICE_PATHS:
         url = f"{settings.ai_service_url}/api/practice/bank/{path}"
     elif path in LESSON_PATHS:

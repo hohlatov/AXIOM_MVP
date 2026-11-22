@@ -2,12 +2,14 @@
 «Путь» — главный экран ученика (шаг 03), цель (шаг 02) и входная диагностика
 (шаги 04–05).
 
-Диагностика честная и без ИИ (решение 22.09.2026): по два задания на каждую
-ступень пути — базовое и посложнее — из банка и генераторов. Верность ответов
-по ходу не показываем, «не знаю» — нормальный ответ. Реплики — шаблоны по
-результату; когда появится ИИ-сервис, их можно заменить, не меняя контракт.
+Диагностика честная и без ИИ-модели. С 22.11.2026 — по номерам 6–19 ОГЭ на движке Валентины
+(app/core/placement_oge.py): 1–2 задания на номер, до 28, итог — уровень, ожидаемые баллы, риск по геометрии,
+маршрут по номерам и отметки тем «Пути». Сид и ответы хранит наш сервер. Её сервис недоступен на старте или
+OGE_PLACEMENT_ENABLED=false — прежняя диагностика (решение 22.09.2026): по два задания на ступень пути из нашего
+банка. Верность ответов по ходу не показываем, «не знаю» — нормальный ответ.
 Старый /diagnostics (заглушка ИИ-сервиса) интерфейсом больше не используется.
 """
+import logging
 import uuid
 from datetime import datetime, timezone
 
@@ -17,8 +19,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
 from app.api.v1.lessons import finalize, finalize_stale, path_states, pick_task
+from app.api.v1.oge import task_out as oge_task_out
+from app.api.v1.practice import _task_out as practice_card
 from app.api.v1.trainer import record_answer
+from app.core import ai_client
 from app.core import path as P
+from app.core import placement_oge as PO
+from app.core.config import settings
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.progress import XpEvent
@@ -26,9 +33,13 @@ from app.models.session import LearningSession
 from app.models.trainer import TrainerTask
 from app.models.user import User
 from app.schemas.learning import (
-    AnswerIn, GoalIn, GoalOut, PathOut, PathStepOut, PlacementBrief, PlacementResultOut, PlacementStepOut,
+    GoalIn, GoalOut, PathOut, PathStepOut, PlacementAnswerIn, PlacementBrief, PlacementNumberOut, PlacementOgeOut,
+    PlacementQuestionOut, PlacementResultOut, PlacementStepOut,
 )
+from app.schemas.practice import PracticeTaskOut
 from app.schemas.trainer import TrainerTaskOut
+
+log = logging.getLogger(__name__)
 
 router = APIRouter(tags=["path"])
 
@@ -85,7 +96,9 @@ async def read_path(user: User = Depends(get_current_user), db: AsyncSession = D
         LearningSession.mode.in_(("lesson", "review"))))).all()}
 
     placement = await _active_placement(db, user)
-    if placement:
+    if placement and _is_oge(placement):
+        brief = PlacementBrief(state="in_progress", answered=len(placement.plan.get("answers", [])), total=PO.MAX_QUESTIONS)
+    elif placement:
         brief = PlacementBrief(state="in_progress", answered=len(placement.plan["results"]),
                                total=len(placement.plan["items"]))
     else:
@@ -93,7 +106,7 @@ async def read_path(user: User = Depends(get_current_user), db: AsyncSession = D
         finished = (await db.scalars(select(LearningSession).where(
             LearningSession.user_id == user.id, LearningSession.mode == "placement",
             LearningSession.status == "completed"))).all()
-        done = any((f.plan or {}).get("scores") for f in finished)
+        done = any((f.plan or {}).get("scores") or (f.plan or {}).get("result") for f in finished)
         brief = PlacementBrief(state="done" if done else "none", answered=0, total=0)
 
     steps = []
@@ -132,6 +145,130 @@ def _step_out(s: LearningSession, task: TrainerTask | None, comment: str | None)
     )
 
 
+# --- Диагностика по номерам ОГЭ (движок Валентины) ------------------------------------------------------------------
+
+
+def _oge_placement_enabled() -> bool:
+    return settings.oge_placement_enabled and not settings.ai_service_mock
+
+
+def _is_oge(s: LearningSession) -> bool:
+    return (s.plan or {}).get("engine") == PO.ENGINE
+
+
+async def _engine(plan: dict, finish: bool = False) -> dict:
+    """Шаг её диагностики: она воспроизводит выбор заданий по сиду и проверяет ответы. Сбой — 503, состояние не меняется."""
+    payload = {"answers": PO.answers_for_engine(plan.get("answers", [])), "seed": plan.get("seed"),
+               "version": plan.get("version"), "finish": finish}
+    try:
+        return await ai_client.practice("placement_step", payload)
+    except ai_client.AIServiceError:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                            detail="Проверка сейчас недоступна. Ответы сохранены — попробуй через пару минут")
+    except ai_client.PracticeRejected as e:   # её движок не принял историю: сменилась версия диагностики
+        raise _Outdated(str(e)) from e
+
+
+class _Outdated(Exception):
+    pass
+
+
+async def _close_outdated(db: AsyncSession, s: LearningSession) -> HTTPException:
+    """Версия её диагностики сменилась посреди прохождения: старые ответы ей не воспроизвести — начинаем заново."""
+    s.status, s.finished_at = "abandoned", datetime.now(timezone.utc)
+    s.plan = {**s.plan, "not_counted_reason": "outdated"}
+    await db.commit()
+    return HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Проверка обновилась. Начни её заново")
+
+
+async def _question_out(db: AsyncSession, q: dict) -> PlacementQuestionOut:
+    task = q.get("task") or {}
+    oge = card = None
+    if q.get("kind") == "oge":
+        row = await db.scalar(select(TrainerTask).where(TrainerTask.source == "oge", TrainerTask.external_id == q.get("bank_key")))
+        if row is not None:
+            oge = oge_task_out(row)
+        else:   # банк ещё не пересобран (scripts/export_oge.py): условие и варианты как у неё, без рисунка
+            log.warning("placement: задания %s нет в банке ОГЭ", q.get("bank_key"))
+            card = PracticeTaskOut(id=str(task.get("id") or q.get("id")), statement=str(task.get("condition") or ""), difficulty=2,
+                                   options=[str(o)[:200] for o in task.get("options") or []][:8],
+                                   unit_help=str(task.get("answer_format") or "")[:300])
+    else:
+        card = PracticeTaskOut(**{k: v for k, v in practice_card(task).items() if k != "skill_id"})
+    progress = q.get("progress") or {}
+    return PlacementQuestionOut(
+        id=str(q["id"]), kind=str(q.get("kind")), number=int(q.get("number") or 0), number_title=str(q.get("number_title") or ""),
+        reason=str(q.get("reason") or ""), oge=oge, card=card,
+        number_index=int(progress.get("number_index") or 1), numbers_total=int(progress.get("numbers_total") or 14))
+
+
+async def _oge_step_out(db: AsyncSession, s: LearningSession) -> PlacementStepOut:
+    plan = s.plan
+    answered = len(plan.get("answers", []))
+    done = bool(plan.get("complete"))
+    question = await _question_out(db, plan["question"]) if plan.get("question") and not done else None
+    return PlacementStepOut(id=s.id, task=None, answered=answered, total=PO.MAX_QUESTIONS,
+                            remaining_minutes=0 if done else PO.remaining_minutes(answered), comment=None,
+                            done=done, question=question)
+
+
+def _oge_result_out(s: LearningSession, plan: dict, xp_awarded: int) -> PlacementResultOut:
+    result = plan.get("result") or {}
+    scores = plan.get("scores") or {}
+    strong, growth, _ = P.placement_summary(scores, P.PATHS[SUBJECT])
+    practice = {int(x) for x in settings.practice_numbers.split(",") if x.strip().isdigit()}
+
+    def number(x: dict) -> PlacementNumberOut:
+        n = int(x.get("number") or 0)
+        return PlacementNumberOut(number=n, title=str(x.get("title") or ""), status=str(x.get("status") or ""),
+                                  status_title=str(x.get("status_title") or ""), note=str(x.get("note") or ""),
+                                  topic=PO.NUMBER_TOPIC.get(n), practice=n in practice)
+
+    oge = PlacementOgeOut(
+        level=str((result.get("level") or {}).get("title") or ""), expected_points=float(result.get("expected_points") or 0),
+        max_points=int(result.get("max_points") or 0), checked_numbers=int(result.get("checked_numbers") or 0),
+        geometry_risk=bool((result.get("geometry") or {}).get("risk")), summary=str(result.get("summary") or ""),
+        route=[number(x) for x in result.get("route") or []], numbers=[number(x) for x in result.get("numbers") or []])
+    return PlacementResultOut(id=s.id, scores=scores, strong=strong, growth=growth, comment=oge.summary,
+                              xp_awarded=xp_awarded, oge=oge)
+
+
+async def _start_oge_placement(db: AsyncSession, user: User) -> LearningSession | None:
+    try:
+        data = await ai_client.practice("placement_step", {"answers": [], "finish": False})
+    except (ai_client.AIServiceError, ai_client.PracticeRejected) as e:
+        log.warning("placement: движок Валентины недоступен, прежняя диагностика: %s", e)
+        return None
+    if not data.get("question") or not isinstance(data.get("seed"), int):
+        return None
+    s = LearningSession(id=uuid.uuid4(), user_id=user.id, subject=SUBJECT, mode="placement", status="active",
+                        plan={"engine": PO.ENGINE, "seed": data["seed"], "version": data.get("version"), "answers": [],
+                              "question": data["question"], "complete": False},
+                        skills_before={})
+    db.add(s)
+    await db.commit()
+    return s
+
+
+async def _answer_oge(db: AsyncSession, s: LearningSession, payload: PlacementAnswerIn) -> PlacementStepOut:
+    plan = dict(s.plan)
+    q = plan.get("question")
+    if plan.get("complete") or not q or payload.question_id != q.get("id"):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание сейчас не выдано")
+    answers = [*plan.get("answers", []), {"question_id": q["id"], "answer": (payload.answer or "").strip(),
+                                          "at": datetime.now(timezone.utc).isoformat()}]
+    try:
+        data = await _engine({**plan, "answers": answers})
+    except _Outdated:
+        raise await _close_outdated(db, s)
+    plan.update(answers=answers, question=data.get("question"), complete=bool(data.get("complete")))
+    if plan["complete"]:
+        plan["result"] = data.get("result")
+    s.plan = plan
+    await db.commit()
+    return await _oge_step_out(db, s)
+
+
 @router.post("/placement", response_model=PlacementStepOut, dependencies=[Depends(user_write_limit)])
 async def start_placement(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     """Начать входную диагностику или продолжить прерванную."""
@@ -139,6 +276,10 @@ async def start_placement(user: User = Depends(get_current_user), db: AsyncSessi
     existing = await _active_placement(db, user)
     if existing:
         return await next_placement(existing.id, user, db)
+    if _oge_placement_enabled():
+        s = await _start_oge_placement(db, user)
+        if s is not None:
+            return await _oge_step_out(db, s)
 
     items: list[str] = []
     for step in P.PATHS[SUBJECT]:
@@ -159,6 +300,8 @@ async def start_placement(user: User = Depends(get_current_user), db: AsyncSessi
 async def next_placement(placement_id: uuid.UUID, user: User = Depends(get_current_user),
                          db: AsyncSession = Depends(get_db)):
     s = await _own_placement(db, user, placement_id)
+    if _is_oge(s):
+        return await _oge_step_out(db, s)
     plan = s.plan
     n = len(plan["results"])
     task = await db.get(TrainerTask, uuid.UUID(plan["items"][n])) if n < len(plan["items"]) else None
@@ -169,11 +312,15 @@ async def next_placement(placement_id: uuid.UUID, user: User = Depends(get_curre
 
 
 @router.post("/placement/{placement_id}/answer", response_model=PlacementStepOut, dependencies=[Depends(user_write_limit)])
-async def answer_placement(placement_id: uuid.UUID, payload: AnswerIn,
+async def answer_placement(placement_id: uuid.UUID, payload: PlacementAnswerIn,
                            user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     s = await _own_placement(db, user, placement_id)
     if s.status != "active":
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Диагностика уже завершена")
+    if _is_oge(s):
+        return await _answer_oge(db, s, payload)
+    if payload.task_id is None:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание сейчас не выдано")
     plan = dict(s.plan)
     n = len(plan["results"])
     if n >= len(plan["items"]) or plan["items"][n] != str(payload.task_id):
@@ -197,6 +344,20 @@ async def finish_placement(placement_id: uuid.UUID, user: User = Depends(get_cur
     s = await _own_placement(db, user, placement_id)
     plan = dict(s.plan)
     xp_awarded = 0
+    if _is_oge(s):
+        if s.status == "active":
+            try:
+                result = plan.get("result") or (await _engine(plan, finish=True)).get("result") or {}
+            except _Outdated:
+                raise await _close_outdated(db, s)
+            plan["result"], plan["scores"] = result, PO.topic_scores(result)
+            if plan.get("complete") and not await db.scalar(select(XpEvent.id).where(
+                    XpEvent.user_id == user.id, XpEvent.reason == "placement_done").limit(1)):
+                db.add(XpEvent(user_id=user.id, amount=XP_PLACEMENT, reason="placement_done", session_id=s.id))
+                xp_awarded = XP_PLACEMENT
+            s.plan = plan
+            await finalize(db, user, s, datetime.now(timezone.utc))
+        return _oge_result_out(s, plan, xp_awarded)
     if s.status == "active":
         tasks = {str(t.id): t for t in (await db.scalars(
             select(TrainerTask).where(TrainerTask.id.in_([uuid.UUID(i) for i in plan["items"]]))

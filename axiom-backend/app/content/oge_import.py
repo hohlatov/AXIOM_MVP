@@ -4,8 +4,10 @@
 
 Источник — app/content/oge_bank.json (python -m scripts.export_oge). Импорт идемпотентен, как у базы знаний:
 задание находится по external_id, новое добавляется, у существующего с другой версией банка обновляется содержимое
-(id остаётся — на него ссылаются попытки и ошибки). Пропавшие из файла задания не удаляются. Задания с пометкой hidden
-(нерешаемые по тексту) снимаются с выдачи, если ещё не сняты.
+(id остаётся — на него ссылаются попытки и ошибки). Пропавшие из файла задания не удаляются, а снимаются с выдачи:
+пропадает задание, когда Валентина правит в нём условие или ответ (новое id — новая версия; 22.11.2026 так пришли
+исправленные ответы №17), и старая версия с ошибкой не должна оставаться у учеников. Задания с пометкой hidden
+(нерешаемые по тексту) тоже снимаются с выдачи, если ещё не сняты.
 
 Задания ОГЭ (source="oge") живут отдельно от тем пути: в пулы занятий и практики они не попадают (visible_clause),
 а выдаются только экранами «Варианты ОГЭ». OGE_TASKS_ENABLED=false прячет эти экраны, не удаляя банк.
@@ -21,6 +23,7 @@ from app.models.trainer import OgeContext, TrainerTask
 
 ARTIFACT = Path(__file__).resolve().parent / "oge_bank.json"
 SOURCE = "oge"
+RETIRED = "Нет в текущем банке Валентины: заменено исправленной версией"
 
 
 def load_bank() -> dict:
@@ -71,5 +74,11 @@ async def import_oge(db: AsyncSession) -> dict[str, int]:
         if item.get("hidden") and row.disabled_at is None:
             # нерешаемое задание (export_oge.broken_reason): снимаем с выдачи, как кнопкой в админке; вернуть — там же
             row.disabled_at, row.disabled_reason = datetime.now(timezone.utc), item["hidden"]
+    in_file = {item["external_id"] for item in bank["tasks"]}
+    retired = 0
+    for external_id, row in existing.items():
+        if external_id not in in_file and row.disabled_at is None:
+            row.disabled_at, row.disabled_reason = datetime.now(timezone.utc), RETIRED
+            retired += 1
     await db.commit()
-    return {"added": added, "updated": updated, "unchanged": len(bank["tasks"]) - added - updated}
+    return {"added": added, "updated": updated, "unchanged": len(bank["tasks"]) - added - updated, "retired": retired}

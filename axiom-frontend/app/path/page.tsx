@@ -159,7 +159,7 @@ function Newcomer({ skipHref }: { skipHref: string }) {
         <p className="text-xs font-semibold uppercase tracking-wider text-sigtext">Твой первый шаг</p>
         <p className="mt-2 text-[22px] font-bold text-ink">Узнать свой уровень</p>
         <p className="mt-1.5 text-base leading-relaxed text-muted">
-          10 минут, 14 заданий. Не знаешь ответ, жми «Не знаю».
+          Номера 6–19 первой части ОГЭ, 20–25 минут. Не знаешь ответ, жми «Не знаю».
         </p>
         <Link href="/placement" onClick={() => track("recommendation_clicked", { action: "placement", newcomer: true })}
               className="focus-ring mt-5 grid min-h-14 place-items-center rounded-xl bg-indigo text-lg font-bold text-onprimary hover:bg-indigo-hover">
@@ -193,7 +193,7 @@ function TodayCard({ path, daily, recommended }: { path: PathData; daily: Daily 
   let action: { kind: string; title: string; hint: string; href: string; button: string };
   if (path.placement.state === "in_progress") {
     action = { kind: "placement", title: "Проверка уровня", href: "/placement", button: "Продолжить",
-               hint: `осталось заданий: ${path.placement.total - path.placement.answered}` };
+               hint: `отвечено заданий: ${path.placement.answered}` };
   } else if (daily && !daily.completed) {
     action = { kind: "daily", title: "Пятиминутка", href: "/daily", button: daily.done ? "Продолжить" : "Начать занятие",
                hint: daily.done ? `решено ${daily.done} из ${daily.tasks.length}, осталось немного` : "5 заданий · около 5 минут" };

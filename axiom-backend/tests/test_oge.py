@@ -89,6 +89,23 @@ async def test_import_is_idempotent():
     assert count == len(BANK["tasks"])
 
 
+async def test_import_retires_old_versions_missing_from_bank():
+    """Валентина исправила ответ — у задания новое id; старая версия с ошибкой снимается с выдачи, но не удаляется."""
+    async with db_session.AsyncSessionLocal() as db:
+        old = TrainerTask(subject="math", topic="Четырёхугольники", difficulty=1, question="Сторона ромба равна 12…",
+                          options=None, correct_answer="5", explanation="", source="oge", external_id="oge-17-old-version",
+                          kb_version="old", oge_number=17)
+        db.add(old)
+        await db.commit()
+        stats = await oge_import.import_oge(db)
+        again = await oge_import.import_oge(db)
+        await db.refresh(old)
+        reason = old.disabled_reason
+        await db.delete(old)
+        await db.commit()
+    assert stats["retired"] == 1 and again["retired"] == 0 and reason == oge_import.RETIRED
+
+
 # --- Изоляция от пути и практики -----------------------------------------------------------------------------------
 
 async def test_oge_tasks_never_appear_in_free_practice(client):

@@ -1,9 +1,10 @@
 import { VisualSpec } from "@/components/VisualSpec";
+import { PlaneFigure } from "@/components/practice/PlaneFigure";
 import { PracticeLine } from "@/components/practice/PracticeLine";
 
 /**
  * Рисунок к карточке практики. Типы её движка, которых нет в общих рисунках: №10 — диаграмма Эйлера и дерево
- * вероятностей, №15 — треугольник; №7 и №13 — прямая (PracticeLine). Данные из внешнего сервиса: берём только числа
+ * вероятностей, №15 — треугольник, №16–18 — окружность и фигуры (PlaneFigure); №7 и №13 — прямая (PracticeLine). Данные из внешнего сервиса: берём только числа
  * и короткие строки, ничего не исполняем. Размеры крупные: на телефоне рисунок ужимается вдвое.
  */
 type Spec = Record<string, any>;
@@ -18,6 +19,7 @@ export function PracticeVisual({ spec }: { spec: Spec }) {
   if (spec.type === "euler") return box(<Euler spec={spec} />);
   if (spec.type === "probability_tree") return box(<Tree spec={spec} />);
   if (spec.type === "triangle_practice") return box(<Triangle spec={spec} />);
+  if (spec.type === "circle_practice" || spec.type === "plane_figure") return box(<PlaneFigure spec={spec} />);
   return <VisualSpec spec={spec} />;
 }
 

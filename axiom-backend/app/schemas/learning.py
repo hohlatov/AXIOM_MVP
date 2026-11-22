@@ -4,6 +4,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field, model_validator
 
+from app.schemas.oge import OgeTaskOut
 from app.schemas.practice import PracticeLessonOut, PracticeTaskOut
 from app.schemas.session import RhythmOut
 from app.schemas.trainer import TrainerTaskOut
@@ -78,14 +79,63 @@ class LessonAnswerIn(BaseModel):
         return self
 
 
+class PlacementQuestionOut(BaseModel):
+    """Вопрос диагностики на её движке (app/core/placement_oge.py): задание ОГЭ из нашего банка или карточка-проба."""
+    id: str
+    kind: str                    # oge | probe
+    number: int                  # номер ОГЭ 6–19
+    number_title: str
+    reason: str                  # почему это задание: «Задание в формате ОГЭ», «Более простое задание…»
+    oge: OgeTaskOut | None = None          # задание ОГЭ — как на экране «Варианты ОГЭ»
+    card: PracticeTaskOut | None = None    # проба из её банка (и задание ОГЭ, которого почему-то нет в нашем банке)
+    number_index: int            # какой по счёту номер проверяем
+    numbers_total: int
+
+
 class PlacementStepOut(BaseModel):
     id: uuid.UUID
-    task: TrainerTaskOut | None
+    task: TrainerTaskOut | None  # прежняя диагностика: задание нашего банка
     answered: int
-    total: int
+    total: int                   # у диагностики по номерам — наибольшее число заданий (28), может закончиться раньше
     remaining_minutes: int
     comment: str | None          # реплика каждые 5 ответов
     done: bool
+    question: PlacementQuestionOut | None = None   # диагностика по номерам ОГЭ
+
+
+class PlacementAnswerIn(BaseModel):
+    """Ответ в диагностике: прежняя — task_id задания нашего банка, по номерам ОГЭ — question_id вопроса её движка."""
+    task_id: uuid.UUID | None = None
+    question_id: str | None = Field(default=None, min_length=1, max_length=200)
+    answer: str | None = Field(default=None, max_length=255)   # None — «не знаю»
+
+    @model_validator(mode="after")
+    def _one_kind(self):
+        if (self.task_id is None) == (self.question_id is None):
+            raise ValueError("Нужен ровно один из task_id и question_id")
+        return self
+
+
+class PlacementNumberOut(BaseModel):
+    number: int
+    title: str
+    status: str                  # strong | basic | partial | gap | not_checked
+    status_title: str
+    note: str = ""
+    topic: str | None = None     # тема «Пути» этого номера — занятие по ней
+    practice: bool = False       # номер открыт в «Отработке навыков»
+
+
+class PlacementOgeOut(BaseModel):
+    """Итог её диагностики: предварительный уровень, ожидаемые баллы за 6–19, риск по геометрии, маршрут."""
+    level: str
+    expected_points: float
+    max_points: int
+    checked_numbers: int
+    geometry_risk: bool
+    summary: str
+    route: list[PlacementNumberOut]
+    numbers: list[PlacementNumberOut]
 
 
 class PlacementResultOut(BaseModel):
@@ -95,6 +145,7 @@ class PlacementResultOut(BaseModel):
     growth: list[str]
     comment: str
     xp_awarded: int
+    oge: PlacementOgeOut | None = None    # диагностика по номерам ОГЭ
 
 
 # --- Занятие --------------------------------------------------------------------

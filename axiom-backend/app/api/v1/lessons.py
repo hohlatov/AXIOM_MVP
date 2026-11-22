@@ -229,10 +229,15 @@ async def _card_xp(db: AsyncSession, user: User, session: LearningSession, card_
 
 
 async def _answer_times(db: AsyncSession, session: LearningSession) -> list[tuple[datetime, bool]]:
-    """Ответы занятия из обоих источников: наш банк (task_attempts) и её карточки (practice_attempts)."""
+    """Ответы занятия из обоих источников: наш банк (task_attempts) и её карточки (practice_attempts). Диагностика по
+    номерам ОГЭ (app/core/placement_oge.py) попыток не пишет — её ответы со временем лежат в плане сессии (верность
+    известна только в итоге, здесь она не нужна)."""
     rows = [(a.created_at, a.is_correct) for a in await _attempts(db, session)]
     rows += [(t, a == "correct") for t, a in (await db.execute(select(
         PracticeAttempt.created_at, PracticeAttempt.assessment).where(PracticeAttempt.session_id == session.id))).all()]
+    plan = session.plan or {}
+    if session.mode == "placement" and plan.get("engine") == "oge":
+        rows += [(datetime.fromisoformat(a["at"]), False) for a in plan.get("answers", []) if a.get("at")]
     return sorted(rows, key=lambda r: r[0])
 
 
@@ -502,10 +507,7 @@ async def finalize_stale(db: AsyncSession, user: User, now: datetime) -> None:
         select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.status == "active")
     )).all()
     for session in active:
-        last = max((t for t in (
-            await db.scalar(select(func.max(TaskAttempt.created_at)).where(TaskAttempt.session_id == session.id)),
-            await db.scalar(select(func.max(PracticeAttempt.created_at)).where(PracticeAttempt.session_id == session.id)),
-        ) if t is not None), default=None)
+        last = max((t for t, _ in await _answer_times(db, session)), default=None)
         if now - (last or session.started_at) > STALE_AFTER:
             await finalize(db, user, session, now, default_outcome="abandoned")
 

@@ -274,7 +274,8 @@ async def seed():
             print(f"Задания базы знаний: добавлено {stats['added']}, обновлено {stats['updated']}, без изменений {stats['unchanged']}")
         if settings.oge_tasks_enabled:
             stats = await import_oge(db)
-            print(f"Банк вариантов ОГЭ: добавлено {stats['added']}, обновлено {stats['updated']}, без изменений {stats['unchanged']}")
+            print(f"Банк вариантов ОГЭ: добавлено {stats['added']}, обновлено {stats['updated']}, без изменений {stats['unchanged']}, "
+                  f"снято с выдачи старых версий {stats['retired']}")
         if settings.skills_enabled:
             stats = await import_skills(db)
             print(f"Банк навыков: добавлено {stats['added']}, обновлено {stats['updated']}, без изменений {stats['unchanged']}")

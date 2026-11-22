@@ -14,7 +14,7 @@ class ChatRequest(BaseModel):
 
 
 class Source(BaseModel):
-    kind: str  # "knowledge" (подтема из базы знаний) | "pedagogy" (методическая карточка)
+    kind: str  # "knowledge" (подтема из базы знаний) | "textbook" (фрагмент учебника) | "pedagogy" (методическая карточка)
     title: str
 
 
