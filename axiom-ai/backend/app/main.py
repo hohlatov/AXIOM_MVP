@@ -301,7 +301,7 @@ def prepare_adaptive_lesson(req: AdaptiveLessonPrepareRequest):
 
 # Шаги урока для занятия AXIOM: цель, карточка навыка нужного уровня, разбор (наш модуль lesson_api.py)
 from .lesson_api import make_router as lesson_steps_router
-app.include_router(lesson_steps_router(bank_practice))
+app.include_router(lesson_steps_router(bank_practice, lesson_catalog))
 from .placement_api import make_router as placement_steps_router
 app.include_router(placement_steps_router(placement))
 

@@ -99,6 +99,21 @@ export type Phase = "check" | "branch" | "training" | "block_break" | "stuck" | 
 
 export type WorkedExample = { question: string; answer: string; explanation: string };
 
+/**
+ * Урок каталога Валентины, в который входит навык цели занятия по карточкам: вступление «зачем это нужно», вводная
+ * теория, типичная ошибка, итог. Готовые проверенные тексты. Контрольной группе эксперимента приходит null.
+ */
+export type TopicLesson = {
+  id: string;
+  title: string;
+  goal: string;
+  opening: { situation: string; question: string; answer: string; bridge: string } | null;
+  intro: { title: string; text: string }[];
+  mistake: string | null;
+  summary: string[];
+  stages: { skill_id: string; title: string }[];
+};
+
 export type LessonStep = {
   id: string;
   topic: string;
@@ -132,6 +147,7 @@ export type LessonStep = {
     can_explain_again: boolean; example: WorkedExample | null; prereq: string | null; theory?: PracticeLesson | null;
   } | null;
   outcome: string | null;
+  topic_lesson?: TopicLesson | null;
 };
 
 export type LessonAnswer = {
@@ -173,6 +189,7 @@ export type LessonSummary = {
   postpone_to: string | null;
   next_topic: string | null;
   rhythm: Rhythm;
+  topic_lesson?: TopicLesson | null;
 };
 
 export const STEP_STATUS_LABELS: Record<StepStatus, string> = {

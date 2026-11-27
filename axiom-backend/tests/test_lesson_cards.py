@@ -12,6 +12,13 @@ from app.models.user import User
 from tests.test_learning import _answers, _path_tasks  # noqa: F401 — пул нашего банка для запасного пути
 
 TARGET, BASE = "solve_linear", "move_terms"
+TOPIC_LESSON = {"id": "9-01", "title": "Линейные уравнения: перенос и скобки", "goal": "Научишься решать ax+b=0.",
+                "opening": {"situation": "Такси: посадка 100 ₽ и 20 ₽ за км.", "question": "Сколько км за 300 ₽?",
+                            "answer": "$100+20x=300$, $x=10$.", "bridge": "Это линейное уравнение."},
+                "intro": [{"title": "Перенос", "text": "Слагаемое переходит в другую часть с другим знаком."}],
+                "mistake": "Забывают сменить знак при переносе.", "summary": ["Переноси со сменой знака."],
+                "stages": [{"skill_id": BASE, "title": "переносить"}, {"skill_id": TARGET, "title": "решать"}],
+                "unknown_field": "игнорируется"}
 
 
 class FakeLessonEngine:
@@ -22,6 +29,7 @@ class FakeLessonEngine:
         self.n = 0
         self.down = False
         self.max_seen = 10_000          # больше виденных — «новых карточек навыка нет»
+        self.topic_lesson = TOPIC_LESSON
 
     def cards(self) -> list[dict]:
         return [p for path, p in self.calls if path == "lesson_card"]
@@ -32,7 +40,8 @@ class FakeLessonEngine:
             raise ai_client.AIServiceError("down")
         if path == "lesson_target":
             return {"number": 9, "branch": "guided", "skill_id": TARGET, "skill": "решать ax+b=0", "repeated": False,
-                    "prerequisite": {"skill_id": BASE, "skill": "переносить слагаемые"}, "lesson_id": "x"}
+                    "prerequisite": {"skill_id": BASE, "skill": "переносить слагаемые"}, "lesson_id": "x",
+                    "topic_lesson": self.topic_lesson}
         if path == "lesson_card":
             if len(payload["seen"]) > self.max_seen:
                 return {"task": None}
@@ -95,6 +104,10 @@ async def test_card_lesson_passes_and_is_recorded(client, headers, engine):
     lid = step["id"]
     assert step["phase"] == "check" and step["task"] is None and step["card"]["statement"]
     assert step["skill"] == "решать ax+b=0" and "answer" not in step["card"]      # эталон ученику не уходит
+    # урок каталога Валентины с навыком цели: вступление, теория, ошибка, итог — как пришли из её движка
+    lesson = step["topic_lesson"]
+    assert lesson["title"] == TOPIC_LESSON["title"] and lesson["opening"]["question"] == "Сколько км за 300 ₽?"
+    assert lesson["intro"][0]["title"] == "Перенос" and lesson["mistake"] and "unknown_field" not in lesson
     while step["phase"] == "check":
         out = await answer(client, headers, lid, step, "7")
         assert out["is_correct"] is None and out["verdict"] is None                # чек — разведка
@@ -116,6 +129,7 @@ async def test_card_lesson_passes_and_is_recorded(client, headers, engine):
     summary = await post(client, headers, f"/api/v1/lessons/{lid}/finish")
     assert summary["tasks_answered"] == 7 and summary["correct_answers"] == 7 and summary["xp_earned"] > 0
     assert summary["status_after"] == "mastered"
+    assert summary["topic_lesson"]["summary"] == ["Переноси со сменой знака."]       # «Главное из урока» в итоге
     async with AsyncSessionLocal() as db:
         rows = (await db.scalars(select(PracticeAttempt).where(PracticeAttempt.session_id == lid))).all()
     assert len(rows) == 7 and {r.number for r in rows} == {9} and rows[0].session_block in ("check", "control")
@@ -203,6 +217,7 @@ async def test_control_group_sees_only_right_or_wrong(client, headers, engine):
         await answer(client, headers, lid, step, "1")
         step = await step_of(client, headers, lid)
     assert step["branch"]["theory"] is None and step["branch"]["example"] is None
+    assert step["topic_lesson"] is None                                       # тексты урока — тоже помощь
     step = await post(client, headers, f"/api/v1/lessons/{lid}/action", {"action": "intro_done"})
     out = await answer(client, headers, lid, step, "1")
     assert out["is_correct"] is False and out["verdict"]                     # «верно/неверно» остаётся
@@ -220,3 +235,12 @@ async def test_cards_from_past_lessons_come_back_when_new_ones_run_out(client, h
     assert step["phase"] == "check" and step["card"]                     # урок не обрывается
     first, second = engine.cards()[0]["seen"], engine.cards()[1]["seen"]
     assert len(first) == 5 and second == []                              # сперва без прошлых, потом — разрешили их
+
+
+async def test_lesson_without_catalog_lesson_runs_as_before(client, headers, engine):
+    # у навыка нет урока в каталоге (или формат сломан) — занятие идёт как прежде, без текстов урока
+    for broken in (None, {"title": "без id"}, "строка"):
+        engine.topic_lesson = broken
+        step = await post(client, headers, "/api/v1/lessons", {"topic": "Уравнения"})
+        assert step["phase"] == "check" and step["card"] and step["topic_lesson"] is None
+        await post(client, headers, f"/api/v1/lessons/{step['id']}/finish")

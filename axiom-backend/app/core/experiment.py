@@ -28,7 +28,7 @@ GROUPS = (FULL, CONTROL)
 HELP_FIELDS = frozenset({
     "correct_answer", "explanation", "error_hint", "error_title", "hint", "lesson", "solution", "reference_solution",
     "example", "examples", "strengths", "issues", "next_step", "comment", "recommendations", "recommended_topic",
-    "reason", "theory", "errors", "solution_visual",
+    "reason", "theory", "errors", "solution_visual", "topic_lesson",
 })
 
 

@@ -15,11 +15,15 @@
 Docs: docs/product/lesson-design-discussion.md.
 """
 
+from pydantic import ValidationError
+
+from app.schemas.learning import TopicLessonOut
+
 # ступень «Пути» → номер ОГЭ в её банке. «Проценты» и «Системы» у неё не покрыты — остаются на нашем банке.
 CARD_TOPICS: dict[str, int] = {"Уравнения": 9, "Неравенства": 13, "Функции": 11, "Прогрессии": 14, "Вероятность": 10}
 
 CARRY = ("source", "number", "card_branch", "skill_id", "skill", "prereq_skill", "prereq_title", "check_plan",
-         "explain", "receipts", "review_skills")
+         "explain", "receipts", "review_skills", "topic_lesson")
 MAX_RECEIPTS = 100        # больше её API не принимает
 MAX_SEEN = 200
 UNAVAILABLE = "Занятие сейчас недоступно. Ответы сохранены, попробуй через пару минут."
@@ -44,7 +48,19 @@ def card_plan(number: int, goal: dict) -> dict:
         # чек: основа (или цель), затем цель на трёх уровнях — как её диагностика «предпосылка + цель»
         "check_plan": [list(x) for x in (*first, (target, 1), (target, 2), (target, 3))],
         "explain": None, "receipts": [],
+        # урок каталога Валентины с навыком цели: вступление, теория, типичная ошибка, итог (schemas TopicLessonOut)
+        "topic_lesson": topic_lesson(goal.get("topic_lesson")),
     }
+
+
+def topic_lesson(raw) -> dict | None:
+    """Урок каталога из ответа её /lesson/target в виде для плана; не тот формат — без урока, занятие идёт как прежде."""
+    if not isinstance(raw, dict):
+        return None
+    try:
+        return TopicLessonOut.model_validate(raw).model_dump()
+    except ValidationError:
+        return None
 
 
 def pick(plan: dict, stage: str, difficulty: int, index: int) -> tuple[str, int, str]:

@@ -197,6 +197,37 @@ class StuckOut(BaseModel):
     theory: PracticeLessonOut | None = None
 
 
+class LessonOpeningOut(BaseModel):
+    situation: str = ""
+    question: str = ""
+    answer: str = ""
+    bridge: str = ""
+
+
+class LessonIntroOut(BaseModel):
+    title: str = ""
+    text: str = ""
+
+
+class LessonStageOut(BaseModel):
+    skill_id: str
+    title: str = ""
+
+
+class TopicLessonOut(BaseModel):
+    """Урок каталога Валентины (data/lessons/catalog.json), в который входит навык цели занятия по карточкам:
+    вступление «зачем это нужно», вводная теория, типичная ошибка, итог. Готовые проверенные тексты, не генерация.
+    Это помощь: контрольной группе эксперимента поле приходит пустым (app/core/experiment.py)."""
+    id: str
+    title: str
+    goal: str = ""
+    opening: LessonOpeningOut | None = None
+    intro: list[LessonIntroOut] = Field(default_factory=list)
+    mistake: str | None = None
+    summary: list[str] = Field(default_factory=list)
+    stages: list[LessonStageOut] = Field(default_factory=list)
+
+
 class LessonStepOut(BaseModel):
     id: uuid.UUID
     topic: str
@@ -210,6 +241,7 @@ class LessonStepOut(BaseModel):
     block_break: BlockBreakOut | None = None
     stuck: StuckOut | None = None
     outcome: str | None = None
+    topic_lesson: TopicLessonOut | None = None     # занятие по карточкам: урок каталога для цели занятия
 
 
 class LessonStartIn(BaseModel):
@@ -270,3 +302,4 @@ class LessonSummaryOut(BaseModel):
     postpone_to: str | None
     next_topic: str | None
     rhythm: RhythmOut
+    topic_lesson: TopicLessonOut | None = None     # для итога «Главное из урока»

@@ -16,8 +16,9 @@ import { SkillMapTopic } from "@/lib/progress";
 import { Info } from "@/components/Info";
 import { LastError, TutorContext } from "@/components/TutorContext";
 import { LessonCardTask, Theory } from "@/components/lesson/LessonCardTask";
+import { LessonIntro, LessonMistake, LessonOpening, LessonTakeaways } from "@/components/lesson/TopicLesson";
 import {
-  lessonHref, LessonAnswer, LessonStep, LessonSummary, PathData, PathStep, STEP_STATUS_LABELS, WorkedExample,
+  lessonHref, LessonAnswer, LessonStep, LessonSummary, PathData, PathStep, STEP_STATUS_LABELS, TopicLesson, WorkedExample,
 } from "@/lib/learning";
 
 /**
@@ -179,13 +180,16 @@ function Lesson() {
             <Header step={step} onFinish={() => finish(step.id)} busy={busy} />
             {error && <p className="mt-4 text-sm text-brick">{error}</p>}
             {step.phase === "branch" && step.branch && (
-              <Branch branch={step.branch} busy={busy} onAct={act} />
+              <Branch branch={step.branch} lesson={step.topic_lesson ?? null} busy={busy} onAct={act} />
             )}
             {step.phase === "block_break" && step.block_break && (
               <BlockBreak info={step.block_break} busy={busy} onContinue={() => act("continue")} onFinish={() => finish(step.id)} />
             )}
             {step.phase === "stuck" && step.stuck && (
-              <Stuck info={step.stuck} busy={busy} onAct={act} />
+              <Stuck info={step.stuck} mistake={step.topic_lesson?.mistake ?? null} busy={busy} onAct={act} />
+            )}
+            {step.phase === "check" && step.progress.check.done === 0 && step.topic_lesson && (
+              <LessonOpening lesson={step.topic_lesson} />
             )}
             {["check", "training", "control", "review"].includes(step.phase) && step.card && (
               <LessonCardTask key={step.card.id} step={step} onNext={next} onSkipCheck={() => act("skip_check")} onAnswered={onAnswered} />
@@ -288,7 +292,13 @@ function Header({ step, onFinish, busy }: { step: LessonStep; onFinish: () => vo
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">{step.topic}</h1>
-          {step.skill && <p className="mt-0.5 text-sm text-muted">Навык урока: {step.skill}</p>}
+          {step.topic_lesson ? (
+            <p className="mt-0.5 text-sm text-muted">
+              Урок: {step.topic_lesson.title}{step.skill && ` · навык: ${step.skill}`}
+            </p>
+          ) : (
+            step.skill && <p className="mt-0.5 text-sm text-muted">Навык урока: {step.skill}</p>
+          )}
         </div>
         <button onClick={onFinish} disabled={busy} className="focus-ring text-sm font-medium text-muted hover:text-ink">
           Закончить занятие
@@ -324,13 +334,14 @@ function Example({ title, example }: { title: string; example: WorkedExample }) 
   );
 }
 
-function Branch({ branch, busy, onAct }: {
-  branch: NonNullable<LessonStep["branch"]>; busy: boolean; onAct: (a: string) => void;
+function Branch({ branch, lesson, busy, onAct }: {
+  branch: NonNullable<LessonStep["branch"]>; lesson: TopicLesson | null; busy: boolean; onAct: (a: string) => void;
 }) {
   const title = branch.kind === "zero" ? "Разберём на примере" : "Где не сошлось";
   return (
     <div className="mt-6 rounded-card border border-hairline bg-card p-6">
       <p className="text-sm text-ink leading-relaxed">{branch.comment}</p>
+      {lesson && branch.kind !== "strong" && <LessonIntro lesson={lesson} />}
       {branch.theory && <Theory theory={branch.theory} />}
       {branch.example && <Example title={title} example={branch.example} />}
       <div className="mt-5 flex flex-wrap gap-2">
@@ -367,8 +378,8 @@ function BlockBreak({ info, busy, onContinue, onFinish }: {
   );
 }
 
-function Stuck({ info, busy, onAct }: {
-  info: NonNullable<LessonStep["stuck"]>; busy: boolean; onAct: (a: string) => void;
+function Stuck({ info, mistake, busy, onAct }: {
+  info: NonNullable<LessonStep["stuck"]>; mistake: string | null; busy: boolean; onAct: (a: string) => void;
 }) {
   const helpEnabled = useHelpEnabled();   // контрольной группе эксперимента «Объясни иначе» нет
   return (
@@ -376,6 +387,7 @@ function Stuck({ info, busy, onAct }: {
       <p className="text-sm text-ink leading-relaxed">
         Три подряд не сошлись. Давай иначе.
       </p>
+      {mistake && <div className="mt-4 text-sm text-ink"><LessonMistake text={mistake} /></div>}
       {info.theory && <Theory theory={info.theory} />}
       {info.example && <Example title="Посмотри пример" example={info.example} />}
       <div className="mt-5 flex flex-wrap gap-2">
@@ -650,6 +662,7 @@ function Summary({ summary }: { summary: LessonSummary }) {
           <p className="mt-3 text-sm text-ink">Следующая тема: «{summary.postpone_to}».</p>
         )}
       </section>
+      {summary.topic_lesson && <LessonTakeaways lesson={summary.topic_lesson} />}
 
       <div className="mt-6 flex flex-wrap gap-3">
         {summary.next_topic && summary.next_topic !== summary.topic && (

@@ -39,7 +39,7 @@ ALLOWED_EVENTS: set[str] = {
     "level_up",
     # Путь ученика: цель, путь, входная диагностика, занятие по теме
     "goal_set", "path_viewed", "placement_started", "placement_completed",
-    "lesson_started", "lesson_branch", "lesson_action", "lesson_finished",
+    "lesson_started", "lesson_branch", "lesson_action", "lesson_finished", "lesson_opening_revealed",
     # Варианты ОГЭ (docs/architecture/valentina-ui-migration.md)
     "oge_variant_started", "oge_variant_finished", "oge_part2_checked",
     # Навыки (фаза 3)

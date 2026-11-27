@@ -5,6 +5,10 @@
 - card    — следующую карточку нужного навыка и уровня (её choose_card): без повторов карточек и формы условия;
 - explain — теорию навыка и разобранный пример (как в её prepare).
 
+К цели прикладывается урок её каталога (data/lessons/catalog.json, app/lessons.py), в который входит навык цели:
+вступление «зачем это нужно», вводная теория, типичная ошибка и итог урока. Тексты готовые и проверенные —
+занятие показывает их как есть.
+
 Ничего не хранится: история приходит её подписанными квитанциями, выданные карточки — списком seen. Карточка
 выдаётся с её context_token, поэтому ответ проверяет обычный /api/practice/bank/check и квитанция годится для
 choose_target в следующих уроках.
@@ -33,14 +37,29 @@ def _prerequisite(bank, number, sid, pool):
     return next((p for p in bank.policy.prerequisites_for(number, sid) if p in available and p != sid), None)
 
 
-def target(bank, number, receipts):
+LESSON_FIELDS = ('id', 'title', 'goal', 'opening', 'intro', 'mistake', 'summary')
+
+
+def topic_lesson(catalog, number, sid):
+    """Урок каталога номера, в который входит навык (каждый этап маршрута — ровно в одном уроке), или None."""
+    if catalog is None:
+        return None
+    lesson = next((catalog.lessons[i] for i in catalog.by_number.get(number, ())
+                   if sid in catalog.lessons[i]['stages']), None)
+    if lesson is None:
+        return None
+    return {**{k: lesson.get(k) for k in LESSON_FIELDS},
+            'stages': [dict(skill_id=s, title=t) for s, t in zip(lesson['stages'], lesson['stage_titles'])]}
+
+
+def target(bank, number, receipts, catalog=None):
     branch, pool, path = _route(bank, number)
     sid, repeated = A.choose_target(bank, number, path, receipts)
     titles = _titles(pool)
     prerequisite = _prerequisite(bank, number, sid, pool)
     return dict(number=number, branch=branch, skill_id=sid, skill=titles.get(sid, ''), repeated=repeated,
                 prerequisite=dict(skill_id=prerequisite, skill=titles.get(prerequisite, '')) if prerequisite else None,
-                lesson_id=token_hex(10))
+                lesson_id=token_hex(10), topic_lesson=topic_lesson(catalog, number, sid))
 
 
 def card(bank, number, skill_id, level, seen, related='none', lesson_id=''):
@@ -114,7 +133,7 @@ class ExplainRequest(BaseModel):
     seen: list[CardId] = Field(default_factory=list, max_length=MAX_SEEN)
 
 
-def make_router(bank):
+def make_router(bank, catalog=None):
     router = APIRouter(prefix='/api/practice/lesson')
 
     def run(fn, *args):
@@ -125,7 +144,7 @@ def make_router(bank):
 
     @router.post('/target')
     def lesson_target(req: TargetRequest):
-        return run(target, req.number, req.receipts)
+        return run(target, req.number, req.receipts, catalog)
 
     @router.post('/card')
     def lesson_card(req: CardRequest):

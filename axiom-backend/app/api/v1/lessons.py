@@ -45,7 +45,7 @@ from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
 from app.schemas.learning import (
     BlockBreakOut, BranchOut, LessonActionIn, LessonAnswerOut, LessonBrief, LessonProgress, LessonStartIn,
-    LessonAnswerIn, LessonStepOut, LessonSummaryOut, StageProgress, StuckOut, WorkedExample,
+    LessonAnswerIn, LessonStepOut, LessonSummaryOut, StageProgress, StuckOut, TopicLessonOut, WorkedExample,
 )
 from app.schemas.practice import PracticeTaskOut
 from app.schemas.session import RhythmOut
@@ -280,6 +280,11 @@ async def _check_xp_already_given(db: AsyncSession, user: User, topic: str, curr
     return any((s.plan or {}).get("topic") == topic and (s.plan or {}).get("check_awarded") for s in lessons)
 
 
+def _topic_lesson(plan: dict) -> TopicLessonOut | None:
+    raw = plan.get("topic_lesson") if plan.get("source") == "cards" else None
+    return TopicLessonOut.model_validate(raw) if raw else None
+
+
 async def _serve(db: AsyncSession, user: User, session: LearningSession) -> LessonStepOut:
     """Следующий шаг занятия. Меняет plan (выданное задание, этап) и коммитит."""
     plan = dict(session.plan)
@@ -294,7 +299,8 @@ async def _serve(db: AsyncSession, user: User, session: LearningSession) -> Less
                              task=TrainerTaskOut.model_validate(task) if task is not None and card is None else None,
                              card=PracticeTaskOut(**{k: v for k, v in card.items() if k != "skill_id"}) if card else None,
                              skill=plan.get("skill") if cards else None,
-                             progress=_progress(plan, active), outcome=plan.get("outcome"), **extra)
+                             progress=_progress(plan, active), outcome=plan.get("outcome"),
+                             topic_lesson=_topic_lesson(plan), **extra)
 
     async def give_card(stage: str, difficulty: int) -> dict | None:
         pending = plan.get("pending")
@@ -537,7 +543,7 @@ async def _summary(db: AsyncSession, user: User, session: LearningSession, now: 
         mistakes_opened=opened or 0, mistakes_fixed=fixed or 0,
         level=level, level_up=progress_rules.level_for_xp(total - xp_earned).level < level,
         postpone_to=plan.get("postpone_to"), next_topic=P.recommended_topic(states),
-        rhythm=await compute_rhythm(db, user, now),
+        rhythm=await compute_rhythm(db, user, now), topic_lesson=_topic_lesson(plan),
     )
 
 

@@ -1,7 +1,9 @@
 """Шаги урока для занятия AXIOM (app/lesson_api.py): цель, карточка нужного навыка и уровня, разбор."""
 from fastapi.testclient import TestClient
 
-from app.main import app, bank_practice
+from app import adaptive_lesson as A
+from app.lesson_api import topic_lesson
+from app.main import app, bank_practice, lesson_catalog
 
 client = TestClient(app)
 NUMBERS = (9, 10, 11, 13, 14)   # номера, на которых идут занятия «Пути»
@@ -16,6 +18,19 @@ def test_target_without_history_is_first_skill_of_the_path():
         data = post("target", {"number": number, "receipts": []}).json()
         assert data["skill_id"] and data["skill"] and data["lesson_id"], number
         assert data["repeated"] is False
+        lesson = data["topic_lesson"]                                    # урок каталога, в который входит навык цели
+        assert data["skill_id"] in {s["skill_id"] for s in lesson["stages"]}, number
+        assert lesson["title"] and lesson["opening"]["question"] and lesson["intro"] and lesson["summary"], number
+
+
+def test_every_path_skill_belongs_to_a_catalog_lesson():
+    # цель урока — любой этап маршрута номера; для каждого есть урок с текстами, иначе занятие осталось бы без них
+    for number in NUMBERS:
+        _, _, path = A.route(bank_practice, number)
+        for sid in path:
+            lesson = topic_lesson(lesson_catalog, number, sid)
+            assert lesson and lesson["id"].startswith(f"{number}-"), (number, sid)
+    assert topic_lesson(None, 9, path[0]) is None and topic_lesson(lesson_catalog, 9, "нет-такого") is None
 
 
 def test_card_matches_skill_and_level_and_is_checkable():
