@@ -5,6 +5,9 @@ import json
 
 from .applied_one_practice import TITLES as APPLIED_ONE_TITLES
 from .applied_two_practice import TITLES as APPLIED_TWO_TITLES
+from .applied_three_practice import TITLES as APPLIED_THREE_TITLES
+from .applied_five_practice import TITLES as APPLIED_FIVE_TITLES
+from .applied_four_practice import TITLES as APPLIED_FOUR_TITLES
 from .plane_practice import ROUTE_FILES as PLANE_ROUTE_FILES
 from .practice_policy import WRITTEN_PRACTICE
 
@@ -31,7 +34,7 @@ def practice_graph(cards,policy,number=6,branch=None):
     nodes=[{'id':root,'kind':'practice_path','source_id':str(number),'title':f'Маршрут подготовки №{number}'+(' · '+config['branches'][branch]['title'] if branch else ''),'task_number':number,'rules':dict(rules),'route_version':config['version']}]
     edges=[]
     def edge(source,target,relation,**attrs):
-        value={'source':source,'target':target,'relation':relation,'source_file':ROUTE_FILES[number] if number in ROUTE_FILES else 'applied_two_practice.py' if number==2 else 'applied_one_practice.py' if number==1 else 'triangle_practice_routes.json' if number==15 else 'inequality_practice_routes.json' if number==13 else 'progression_practice_routes.json' if number==14 else 'power_root_practice_routes.json' if number==8 else 'equation_practice_routes.json' if number==9 else 'probability_practice_routes.json' if number==10 else 'number_line_practice_routes.json' if number==7 else 'formula_practice_routes.json' if number==12 else 'function_practice_routes.json' if number==11 else 'fraction_practice_routes.json',**({'branch':branch} if branch else {}),**attrs}
+        value={'source':source,'target':target,'relation':relation,'source_file':ROUTE_FILES[number] if number in ROUTE_FILES else 'applied_five_practice.py' if number==5 else 'applied_four_practice.py' if number==4 else 'applied_three_practice.py' if number==3 else 'applied_two_practice.py' if number==2 else 'applied_one_practice.py' if number==1 else 'triangle_practice_routes.json' if number==15 else 'inequality_practice_routes.json' if number==13 else 'progression_practice_routes.json' if number==14 else 'power_root_practice_routes.json' if number==8 else 'equation_practice_routes.json' if number==9 else 'probability_practice_routes.json' if number==10 else 'number_line_practice_routes.json' if number==7 else 'formula_practice_routes.json' if number==12 else 'function_practice_routes.json' if number==11 else 'fraction_practice_routes.json',**({'branch':branch} if branch else {}),**attrs}
         ident=hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:24]
         edges.append({'id':ident,**value})
     def stage(sid,level):return f'practice_level:{scope}:{sid}:{level}'
@@ -67,7 +70,7 @@ def all_practice_graphs(cards,policy):
     result=practice_graph(cards,policy)
     result['nodes'].extend(
         dict(id=f'skill:{skill}',kind='skill',source_id=skill,title=title)
-        for skill,title in {**APPLIED_ONE_TITLES,**APPLIED_TWO_TITLES}.items()
+        for skill,title in {**APPLIED_ONE_TITLES,**APPLIED_TWO_TITLES,**APPLIED_THREE_TITLES,**APPLIED_FOUR_TITLES,**APPLIED_FIVE_TITLES}.items()
     )
     result['metadata']['routes']=[dict(result['metadata'])]
     for branch in policy.routes['branches']:

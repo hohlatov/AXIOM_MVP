@@ -32,6 +32,8 @@ from .schemas import DiagnosticRequest, WrittenAnalysisRequest
 from .written_analysis import analyze_solution, analyze_for_task
 from .bank_practice import BankPractice
 from .placement import PlacementDiagnostic
+from .lessons import LessonCatalog
+from .schemas import LessonRecommendRequest, LessonBuildRequest, TopicTaskRequest
 from .schemas import PlacementRequest
 from . import adaptive_lesson
 from .lesson_topic_theory import compose_intro
@@ -54,6 +56,7 @@ task6_diagnostics = Task6Diagnostics()
 task6_analyzer = Task6SolutionAnalyzer(task6_diagnostics, repo.raw)
 bank_practice = BankPractice(skills)
 placement = PlacementDiagnostic(repo.raw, bank_practice)
+lesson_catalog = LessonCatalog(bank_practice)
 knowledge_graph = KnowledgeGraph(skills._topics, repo.raw, all_practice_graphs(bank_practice.cards, bank_practice.policy))
 
 app = FastAPI(title="AXIOM OGE MVP API", version="1.0.0")
@@ -124,6 +127,39 @@ def ai_tutor_chat(req: AITutorRequest):
         )
     except Exception as exc:
         raise HTTPException(502, f"AI-репетитор временно недоступен: {exc}") from exc
+
+
+@app.get("/api/lessons")
+def lessons_catalogue():
+    return lesson_catalog.catalogue()
+
+
+@app.post("/api/lessons/recommend")
+def lessons_recommend(req: LessonRecommendRequest):
+    return lesson_catalog.recommend(
+        [a.model_dump() for a in req.attempts], [o.model_dump() for o in req.oge],
+        req.placement.model_dump() if req.placement else None, [c.model_dump() for c in req.completed])
+
+
+@app.post("/api/lessons/build")
+def lessons_build(req: LessonBuildRequest):
+    try:
+        return lesson_catalog.build(req.lesson_id, [a.model_dump() for a in req.attempts])
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.get("/api/topics")
+def topics_catalogue():
+    return lesson_catalog.topics()
+
+
+@app.post("/api/topics/next")
+def topics_next(req: TopicTaskRequest):
+    try:
+        return lesson_catalog.topic_task(req.skill_id, req.difficulty, req.previous_ids)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 @app.get("/api/placement")

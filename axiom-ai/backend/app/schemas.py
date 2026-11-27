@@ -195,6 +195,47 @@ class PlacementRequest(BaseModel):
     finish: bool = False
 
 
+class LessonAttempt(BaseModel):
+    receipt: str = Field(min_length=1, max_length=6000)
+    ts: int | None = None
+
+
+class LessonOgeAttempt(BaseModel):
+    number: int = Field(ge=1, le=25)
+    correct: bool
+    ts: int | None = None
+
+
+class LessonPlacement(BaseModel):
+    numbers: dict[str, str] = Field(default_factory=dict)
+    geometry_risk: bool = False
+
+
+class LessonCompletion(BaseModel):
+    lesson_id: str = Field(min_length=1, max_length=40)
+    completed_at: int
+    correct: int = 0
+    total: int = 0
+
+
+class LessonRecommendRequest(BaseModel):
+    attempts: list[LessonAttempt] = Field(default_factory=list, max_length=300)
+    oge: list[LessonOgeAttempt] = Field(default_factory=list, max_length=300)
+    placement: LessonPlacement | None = None
+    completed: list[LessonCompletion] = Field(default_factory=list, max_length=300)
+
+
+class LessonBuildRequest(BaseModel):
+    lesson_id: str = Field(min_length=1, max_length=40)
+    attempts: list[LessonAttempt] = Field(default_factory=list, max_length=300)
+
+
+class TopicTaskRequest(BaseModel):
+    skill_id: str = Field(min_length=1, max_length=100)
+    difficulty: int | None = Field(default=None, ge=1, le=3)
+    previous_ids: list[str] = Field(default_factory=list, max_length=300)
+
+
 class AITutorSource(BaseModel):
     kind: Literal["knowledge", "textbook", "pedagogy"]
     title: str
@@ -267,7 +308,7 @@ class BankPracticeNextRequest(BaseModel):
     dev_stage_id: str | None = Field(default=None, max_length=100)
     branch: str | None = Field(default=None, max_length=30)
     context_token: str | None = Field(default=None, max_length=6000)
-    number: Literal[1,2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]
+    number: Literal[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]
     difficulty: int = Field(ge=1, le=3)
     previous_ids: list[str] = Field(default_factory=list, max_length=300)
     receipts: list[str] = Field(default_factory=list, max_length=100)
@@ -316,7 +357,7 @@ class AdaptiveLessonPrepareRequest(BaseModel):
 
 
 class BankPracticeProgressRequest(BaseModel):
-    number: Literal[1,2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25] = 9
+    number: Literal[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25] = 9
     branch: str | None = Field(default=None, max_length=30)
     receipts: list[str] = Field(default_factory=list, max_length=100)
     context_token: str | None = Field(default=None, max_length=6000)

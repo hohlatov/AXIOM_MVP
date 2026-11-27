@@ -125,7 +125,10 @@ def coach(skills, card, answer, solution, allowed_skills, level=0):
     from . import geometry25_practice as geometry25
     from .applied_one_practice import lesson as applied_one_lesson
     from .applied_two_practice import lesson as applied_two_lesson
-    written_lesson=applied_two_lesson(card) or applied_one_lesson(card) or geometry25.lesson(card) or proof24.lesson(card) or geometry23.lesson(card) or graph22.lesson(card) or word21.lesson(card) or algebra20.lesson(card)
+    from .applied_three_practice import lesson as applied_three_lesson
+    from .applied_five_practice import lesson as applied_five_lesson
+    from .applied_four_practice import lesson as applied_four_lesson
+    written_lesson=applied_five_lesson(card) or applied_four_lesson(card) or applied_three_lesson(card) or applied_two_lesson(card) or applied_one_lesson(card) or geometry25.lesson(card) or proof24.lesson(card) or geometry23.lesson(card) or graph22.lesson(card) or word21.lesson(card) or algebra20.lesson(card)
     if written_lesson:
         plan=written_lesson['steps']
         return {'hint':plan[min(level, len(plan)-1)]['action'], 'focus_skill_id':card['skill_id'],

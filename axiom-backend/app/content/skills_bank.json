@@ -1,5 +1,5 @@
 {
- "bank_version": "27c0fca4fa28",
+ "bank_version": "17adce3b5509",
  "catalogue": {
   "sections": [
    {
@@ -7854,6 +7854,47 @@
             ]
            }
           ]
+         },
+         {
+          "skill_id": "4.2.1.pick",
+          "title": "Выбор рисунка, как в ОГЭ",
+          "available_difficulties": [
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:4.2.1.pick",
+          "prerequisite_links": [
+           {
+            "skill_id": "4.2.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_13",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "inequality_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_13"
+            ],
+            "sources": [
+             "inequality_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "4.2.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_13",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "inequality_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_13"
+            ],
+            "sources": [
+             "inequality_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -8028,6 +8069,47 @@
           "prerequisite_links": [
            {
             "skill_id": "4.2.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_13",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "inequality_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_13"
+            ],
+            "sources": [
+             "inequality_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "4.2.2.pick",
+          "title": "Выбор рисунка, как в ОГЭ",
+          "available_difficulties": [
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:4.2.2.pick",
+          "prerequisite_links": [
+           {
+            "skill_id": "4.2.2.axis",
+            "relation": "helpful_before",
+            "scope": "preparation_13",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "inequality_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_13"
+            ],
+            "sources": [
+             "inequality_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "4.2.2.s1",
             "relation": "helpful_before",
             "scope": "preparation_13",
             "review_status": "authored_route",
@@ -10852,6 +10934,17 @@
           "exam_task_numbers": [],
           "graph_node_id": "skill:10.1.1.s4",
           "prerequisite_links": []
+         },
+         {
+          "skill_id": "10.1.1.statements",
+          "title": "Оценивать верность геометрических утверждений из разных тем",
+          "available_difficulties": [
+           1,
+           3
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.1.1.statements",
+          "prerequisite_links": []
          }
         ],
         "difficulty_levels": {
@@ -10908,6 +11001,17 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:10.1.2.s4",
+          "prerequisite_links": []
+         },
+         {
+          "skill_id": "10.1.2.statements",
+          "title": "Оценивать верность утверждений о прямых и углах",
+          "available_difficulties": [
+           1,
+           3
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.1.2.statements",
           "prerequisite_links": []
          }
         ],
@@ -11371,7 +11475,7 @@
           "graph_node_id": "skill:10.2.3.leg30",
           "prerequisite_links": [
            {
-            "skill_id": "10.2.3.s2",
+            "skill_id": "10.2.1.acute",
             "relation": "helpful_before",
             "scope": "preparation_15",
             "review_status": "authored_route",
@@ -11846,7 +11950,7 @@
           "graph_node_id": "skill:10.2.6.bisector",
           "prerequisite_links": [
            {
-            "skill_id": "10.2.6.median",
+            "skill_id": "10.2.4.s2",
             "relation": "helpful_before",
             "scope": "preparation_15",
             "review_status": "authored_route",
@@ -11858,6 +11962,33 @@
             ],
             "sources": [
              "triangle_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "10.2.6.statements",
+          "title": "Оценивать верность утверждений о треугольниках",
+          "available_difficulties": [
+           1,
+           3
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.2.6.statements",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.1.2.statements",
+            "relation": "helpful_before",
+            "scope": "preparation_19",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "statements_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_19"
+            ],
+            "sources": [
+             "statements_practice_routes.json"
             ]
            }
           ]
@@ -11928,7 +12059,23 @@
            17
           ],
           "graph_node_id": "skill:10.3.1.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.3.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_17",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "quadrilateral_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_17"
+            ],
+            "sources": [
+             "quadrilateral_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -11989,6 +12136,33 @@
            17
           ],
           "graph_node_id": "skill:10.3.2.s4",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.3.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_17",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "quadrilateral_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_17"
+            ],
+            "sources": [
+             "quadrilateral_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "10.3.2.rect",
+          "title": "Использовать свойства диагоналей и сторон прямоугольника",
+          "available_difficulties": [
+           1,
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.3.2.rect",
           "prerequisite_links": []
          }
         ],
@@ -12044,7 +12218,23 @@
            17
           ],
           "graph_node_id": "skill:10.3.3.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.3.3.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_17",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "quadrilateral_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_17"
+            ],
+            "sources": [
+             "quadrilateral_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "10.3.3.s4",
@@ -12054,6 +12244,33 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:10.3.3.s4",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.3.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_17",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "quadrilateral_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_17"
+            ],
+            "sources": [
+             "quadrilateral_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "10.3.3.statements",
+          "title": "Оценивать верность утверждений о четырёхугольниках",
+          "available_difficulties": [
+           1,
+           3
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.3.3.statements",
           "prerequisite_links": []
          }
         ],
@@ -12097,7 +12314,23 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:10.4.1.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "10.4.1.s3",
@@ -12128,7 +12361,23 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:10.4.1.chord_products",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "10.4.1.inscribed_circumscribed",
@@ -12140,6 +12389,71 @@
            16
           ],
           "graph_node_id": "skill:10.4.1.inscribed_circumscribed",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "10.4.1.chord_central",
+          "title": "Связывать хорду с центральным углом",
+          "available_difficulties": [
+           1,
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.4.1.chord_central",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "10.4.1.incircle",
+          "title": "Использовать свойства описанного четырёхугольника и вписанной окружности",
+          "available_difficulties": [
+           1,
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.4.1.incircle",
+          "prerequisite_links": []
+         },
+         {
+          "skill_id": "10.4.1.circumradius",
+          "title": "Находить радиус описанной окружности",
+          "available_difficulties": [
+           1,
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.4.1.circumradius",
           "prerequisite_links": []
          }
         ],
@@ -12176,7 +12490,23 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:10.4.2.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "10.4.2.s3",
@@ -12186,7 +12516,23 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:10.4.2.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "10.4.2.s4",
@@ -12199,6 +12545,33 @@
            16
           ],
           "graph_node_id": "skill:10.4.2.s4",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "10.4.2.radii",
+          "title": "Использовать равнобедренные треугольники из радиусов",
+          "available_difficulties": [
+           1,
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.4.2.radii",
           "prerequisite_links": []
          }
         ],
@@ -12227,7 +12600,23 @@
            16
           ],
           "graph_node_id": "skill:10.4.3.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "10.4.3.s2",
@@ -12239,7 +12628,23 @@
            16
           ],
           "graph_node_id": "skill:10.4.3.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "10.4.3.s3",
@@ -12250,7 +12655,23 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:10.4.3.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.3.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "10.4.3.s4",
@@ -12260,7 +12681,23 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:10.4.3.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "10.4.3.secant_product",
@@ -12272,7 +12709,65 @@
            16
           ],
           "graph_node_id": "skill:10.4.3.secant_product",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.1.chord_products",
+            "relation": "helpful_before",
+            "scope": "preparation_16",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "circle_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_16"
+            ],
+            "sources": [
+             "circle_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "10.4.3.statements",
+          "title": "Оценивать верность утверждений об окружности",
+          "available_difficulties": [
+           1,
+           3
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.4.3.statements",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.3.3.statements",
+            "relation": "helpful_before",
+            "scope": "preparation_19",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "statements_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_19"
+            ],
+            "sources": [
+             "statements_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -12364,7 +12859,23 @@
            18
           ],
           "graph_node_id": "skill:10.5.1.point_line_distance",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.5.1.grid_length",
+            "relation": "helpful_before",
+            "scope": "preparation_18",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "grid_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_18"
+            ],
+            "sources": [
+             "grid_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "10.5.1.midline",
@@ -12485,6 +12996,109 @@
             ],
             "sources": [
              "triangle_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "10.5.1.grid_length",
+          "title": "Находить длины отрезков на клетчатой бумаге",
+          "available_difficulties": [
+           1,
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.5.1.grid_length",
+          "prerequisite_links": []
+         },
+         {
+          "skill_id": "10.5.1.grid_midline",
+          "title": "Находить средние линии фигур на клетчатой бумаге",
+          "available_difficulties": [
+           1,
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.5.1.grid_midline",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.5.1.grid_length",
+            "relation": "helpful_before",
+            "scope": "preparation_18",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "grid_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_18"
+            ],
+            "sources": [
+             "grid_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "10.5.1.grid_area_quad",
+          "title": "Находить площади четырёхугольников на клетчатой бумаге",
+          "available_difficulties": [
+           1,
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.5.1.grid_area_quad",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.5.1.grid_area",
+            "relation": "helpful_before",
+            "scope": "preparation_18",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "grid_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_18"
+            ],
+            "sources": [
+             "grid_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "10.5.1.grid_tangent",
+          "title": "Находить тангенс угла на клетчатой бумаге",
+          "available_difficulties": [
+           1,
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.5.1.grid_tangent",
+          "prerequisite_links": []
+         },
+         {
+          "skill_id": "10.5.1.grid_angle",
+          "title": "Находить величину угла на клетчатой бумаге",
+          "available_difficulties": [
+           1,
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:10.5.1.grid_angle",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.5.1.grid_tangent",
+            "relation": "helpful_before",
+            "scope": "preparation_18",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "grid_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_18"
+            ],
+            "sources": [
+             "grid_practice_routes.json"
             ]
            }
           ]
@@ -12686,6 +13300,21 @@
             "sources": [
              "skill_links.json"
             ]
+           },
+           {
+            "skill_id": "3.1.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
            }
           ]
          },
@@ -12749,6 +13378,51 @@
             "sources": [
              "rational_pilot.json"
             ]
+           },
+           {
+            "skill_id": "11.1.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.1.3.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.1.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
            }
           ]
          }
@@ -12789,7 +13463,53 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:11.1.3.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "1.5.2.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "1.6.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.2.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "11.1.3.s3",
@@ -12799,7 +13519,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:11.1.3.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "3.2.1.zero_product",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.2.1.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "11.1.3.s4",
@@ -12809,7 +13560,53 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:11.1.3.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "1.6.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.2.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.1.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -12838,7 +13635,53 @@
            20
           ],
           "graph_node_id": "skill:11.1.4.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "11.1.4.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.1.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.2.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "11.1.4.s2",
@@ -12848,7 +13691,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:11.1.4.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "3.2.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.1.1.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "11.1.4.s3",
@@ -12870,7 +13744,38 @@
            20
           ],
           "graph_node_id": "skill:11.1.4.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "11.1.4.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.2.3.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -12931,6 +13836,36 @@
             ],
             "sources": [
              "inequality_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.2.1.product_sign",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.2.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
             ]
            }
           ]
@@ -13065,6 +14000,47 @@
             ]
            }
           ]
+         },
+         {
+          "skill_id": "11.2.1.pick",
+          "title": "Выбор рисунка, как в ОГЭ",
+          "available_difficulties": [
+           2
+          ],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:11.2.1.pick",
+          "prerequisite_links": [
+           {
+            "skill_id": "11.2.1.axis",
+            "relation": "helpful_before",
+            "scope": "preparation_13",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "inequality_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_13"
+            ],
+            "sources": [
+             "inequality_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.2.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_13",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "inequality_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_13"
+            ],
+            "sources": [
+             "inequality_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -13100,7 +14076,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:11.2.2.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "11.1.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "4.2.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "11.2.2.s3",
@@ -13113,7 +14120,38 @@
            20
           ],
           "graph_node_id": "skill:11.2.2.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "11.2.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.2.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "11.2.2.s4",
@@ -13123,7 +14161,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:11.2.2.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "11.2.2.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.2.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_20",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "algebra20_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_20"
+            ],
+            "sources": [
+             "algebra20_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -13165,7 +14234,53 @@
            21
           ],
           "graph_node_id": "skill:12.1.1.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "12.1.1.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.1.2.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.2.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "12.1.1.s2",
@@ -13175,7 +14290,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:12.1.1.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "12.1.1.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.1.2.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "12.1.1.s3",
@@ -13185,7 +14331,23 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:12.1.1.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "fraction_division",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "12.1.1.s4",
@@ -13196,7 +14358,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:12.1.1.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "12.1.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "12.1.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -13222,7 +14415,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:12.1.2.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "different_denominators",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "fraction_division",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "12.1.2.s2",
@@ -13234,7 +14458,53 @@
            21
           ],
           "graph_node_id": "skill:12.1.2.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "12.1.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.1.2.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.2.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "12.1.2.s3",
@@ -13245,7 +14515,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:12.1.2.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "12.1.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "different_denominators",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "12.1.2.s4",
@@ -13283,7 +14584,38 @@
            21
           ],
           "graph_node_id": "skill:12.1.3.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "1.4.4.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "1.4.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "12.1.3.s2",
@@ -13294,7 +14626,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:12.1.3.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "1.4.6.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "1.4.4.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "12.1.3.s3",
@@ -13304,7 +14667,53 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:12.1.3.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "12.1.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.1.4.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.1.1.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "12.1.3.s4",
@@ -13350,7 +14759,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:12.1.4.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "3.1.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.1.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_21",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "word21_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_21"
+            ],
+            "sources": [
+             "word21_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "12.1.4.s3",
@@ -13412,7 +14852,38 @@
            22
           ],
           "graph_node_id": "skill:13.1.1.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "5.1.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "4.2.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "13.1.1.s2",
@@ -13422,7 +14893,53 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:13.1.1.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "13.1.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "13.1.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.2.1.product_sign",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "13.1.1.s3",
@@ -13445,7 +14962,53 @@
            22
           ],
           "graph_node_id": "skill:13.1.1.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "13.1.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "13.1.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.2.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -13471,7 +15034,23 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:13.1.2.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "5.4.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "13.1.2.s2",
@@ -13483,7 +15062,38 @@
            22
           ],
           "graph_node_id": "skill:13.1.2.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "13.1.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.1.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "13.1.2.s3",
@@ -13506,7 +15116,53 @@
            22
           ],
           "graph_node_id": "skill:13.1.2.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "13.1.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.2.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "5.2.2.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -13532,7 +15188,23 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:13.1.3.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "5.3.2.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "13.1.3.s2",
@@ -13542,7 +15214,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:13.1.3.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "13.1.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "11.1.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "13.1.3.s3",
@@ -13565,7 +15268,53 @@
            22
           ],
           "graph_node_id": "skill:13.1.3.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "13.1.3.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "3.2.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "5.2.2.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_22",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "graph22_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_22"
+            ],
+            "sources": [
+             "graph22_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -13605,7 +15354,23 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.1.1.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.1.2.statements",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.1.1.s2",
@@ -13628,6 +15393,36 @@
             ],
             "sources": [
              "skill_links.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.4.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.3.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
             ]
            }
           ]
@@ -13654,6 +15449,36 @@
             "sources": [
              "skill_links.json"
             ]
+           },
+           {
+            "skill_id": "10.2.3.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.3.hyp_median",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
            }
           ]
          },
@@ -13668,7 +15493,38 @@
            23
           ],
           "graph_node_id": "skill:14.1.1.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.2.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -13701,7 +15557,53 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.2.1.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.2.1.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.4.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.6.median",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.2.1.s2",
@@ -13712,7 +15614,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.2.1.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.2.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.4.midline",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.2.1.s3",
@@ -13722,7 +15655,53 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.2.1.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.2.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.3.1.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.1.2.statements",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.2.1.s4",
@@ -13734,7 +15713,68 @@
            24
           ],
           "graph_node_id": "skill:14.2.1.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.2.1.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "14.2.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.3.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "14.3.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -13775,6 +15815,36 @@
             "sources": [
              "skill_links.json"
             ]
+           },
+           {
+            "skill_id": "14.2.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
            }
           ]
          },
@@ -13786,7 +15856,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.2.2.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.2.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.2.2.s3",
@@ -13796,7 +15897,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.2.2.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.2.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.2.2.s4",
@@ -13808,7 +15940,53 @@
            24
           ],
           "graph_node_id": "skill:14.2.2.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.2.2.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "14.2.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.4.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_24",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "proof24_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_24"
+            ],
+            "sources": [
+             "proof24_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -13841,7 +16019,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.3.1.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.3.3.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.3.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.3.1.s2",
@@ -13851,7 +16060,53 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.3.1.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.1.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.3.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.6.bisector",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.3.1.s3",
@@ -13861,7 +16116,53 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.3.1.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.1.1.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.3.2.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.3.sin_ratio",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.3.1.s4",
@@ -13874,7 +16175,287 @@
            25
           ],
           "graph_node_id": "skill:14.3.1.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.3.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.3.sin_ratio",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.1.altitude25",
+          "title": "Высота к гипотенузе и радиус",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.1.altitude25",
+          "prerequisite_links": [
+           {
+            "skill_id": "14.1.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.3.circumradius",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.1.bisector25",
+          "title": "Длина биссектрисы",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.1.bisector25",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.2.6.bisector",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "14.2.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.1.halfangle25",
+          "title": "Биссектриса пересекает высоту",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.1.halfangle25",
+          "prerequisite_links": [
+           {
+            "skill_id": "14.3.1.bisector25",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "14.3.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.3.tan_ratio",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.1.trapezoid25",
+          "title": "Диагональ вписанной трапеции",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.1.trapezoid25",
+          "prerequisite_links": [
+           {
+            "skill_id": "14.3.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.3.3.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.1.diagonals25",
+          "title": "Диагонали параллелограмма",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.1.diagonals25",
+          "prerequisite_links": [
+           {
+            "skill_id": "14.2.1.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.3.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.1.rectangle25",
+          "title": "Прямоугольник и описанная окружность",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.1.rectangle25",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.2.3.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.2.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -13900,7 +16481,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.3.2.s1",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.1.1.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.6.sines_radius",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.3.2.s2",
@@ -13910,7 +16522,53 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.3.2.s2",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "14.1.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.2.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.3.2.s3",
@@ -13920,7 +16578,38 @@
           ],
           "exam_task_numbers": [],
           "graph_node_id": "skill:14.3.2.s3",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.3.secant_product",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.1.chord_products",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           }
+          ]
          },
          {
           "skill_id": "14.3.2.s4",
@@ -13932,7 +16621,263 @@
            25
           ],
           "graph_node_id": "skill:14.3.2.s4",
-          "prerequisite_links": []
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.2.3.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_23",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry23_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_23"
+            ],
+            "sources": [
+             "geometry23_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.2.power25",
+          "title": "Степень точки и отрезки",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.2.power25",
+          "prerequisite_links": [
+           {
+            "skill_id": "14.3.2.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.1.chord_products",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.2.common25",
+          "title": "Общая касательная двух окружностей",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.2.common25",
+          "prerequisite_links": [
+           {
+            "skill_id": "14.2.2.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.3.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.2.orthocenter25",
+          "title": "Полуокружность и ортоцентр",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.2.orthocenter25",
+          "prerequisite_links": [
+           {
+            "skill_id": "14.3.1.altitude25",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "14.3.2.diameter25",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "14.2.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.2.excircle25",
+          "title": "Равнобедренный треугольник и внешняя окружность",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.2.excircle25",
+          "prerequisite_links": [
+           {
+            "skill_id": "14.3.2.common25",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "14.3.2.s4",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "14.3.1.s1",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
+         },
+         {
+          "skill_id": "14.3.2.diameter25",
+          "title": "Вписанный четырёхугольник с диаметром",
+          "available_difficulties": [],
+          "exam_task_numbers": [],
+          "graph_node_id": "skill:14.3.2.diameter25",
+          "prerequisite_links": [
+           {
+            "skill_id": "10.4.2.s3",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           },
+           {
+            "skill_id": "10.4.1.s2",
+            "relation": "helpful_before",
+            "scope": "preparation_25",
+            "review_status": "authored_route",
+            "diagnostic_use": true,
+            "provenance": "geometry25_practice_routes.json",
+            "rationale": "Предварительный навык из маршрута тренировки; проверить отдельно при затруднении, не считать пробел подтверждённым.",
+            "contexts": [
+             "preparation_25"
+            ],
+            "sources": [
+             "geometry25_practice_routes.json"
+            ]
+           }
+          ]
          }
         ],
         "difficulty_levels": {
@@ -31848,6 +34793,35 @@
    "auto_check": true
   },
   {
+   "external_id": "skill:A-10.1.1.statements-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.1",
+   "topic": "Основные геометрические понятия",
+   "subtopic_id": "10.1.1",
+   "subtopic": "Точки, прямые, отрезки и углы",
+   "skill_id": "10.1.1.statements",
+   "skill": "Оценивать верность геометрических утверждений из разных тем",
+   "difficulty": 3,
+   "question": "Какие из следующих утверждений верны?\n\n1) Через точку, не лежащую на данной прямой, можно провести две различные прямые, параллельные этой прямой.\n2) Сумма смежных углов равна $180^\\circ$.\n3) Если угол острый, то смежный с ним угол тупой.",
+   "answer": "23",
+   "solution": "1) Неверно: По аксиоме параллельных такая прямая единственная. 2) Верно: Смежные углы вместе образуют развёрнутый угол, 180°. 3) Верно: Смежные углы дают 180°, поэтому дополнение острого угла больше 90°.",
+   "answer_type": "text",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 15,
+   "error_hints": [
+    {
+     "answer": "123",
+     "error_code": "10.1.1.statements.overtrust",
+     "title": "",
+     "hint": "Утверждение 1 неверно: По аксиоме параллельных такая прямая единственная."
+    }
+   ],
+   "auto_check": false
+  },
+  {
    "external_id": "skill:A-10.1.2-01",
    "kind": "task",
    "section_id": "10",
@@ -32095,6 +35069,35 @@
     }
    ],
    "auto_check": true
+  },
+  {
+   "external_id": "skill:A-10.1.2.statements-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.1",
+   "topic": "Основные геометрические понятия",
+   "subtopic_id": "10.1.2",
+   "subtopic": "Параллельные прямые",
+   "skill_id": "10.1.2.statements",
+   "skill": "Оценивать верность утверждений о прямых и углах",
+   "difficulty": 3,
+   "question": "Какие из следующих утверждений верны?\n\n1) Через точку, не лежащую на данной прямой, можно провести две различные прямые, параллельные этой прямой.\n2) Сумма смежных углов равна $180^\\circ$.\n3) Если угол острый, то смежный с ним угол тупой.",
+   "answer": "23",
+   "solution": "1) Неверно: По аксиоме параллельных такая прямая единственная. 2) Верно: Смежные углы вместе образуют развёрнутый угол, 180°. 3) Верно: Смежные углы дают 180°, поэтому дополнение острого угла больше 90°.",
+   "answer_type": "text",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 15,
+   "error_hints": [
+    {
+     "answer": "123",
+     "error_code": "10.1.2.statements.overtrust",
+     "title": "",
+     "hint": "Утверждение 1 неверно: По аксиоме параллельных такая прямая единственная."
+    }
+   ],
+   "auto_check": false
   },
   {
    "external_id": "skill:A-10.2.1-01",
@@ -34179,6 +37182,35 @@
    "auto_check": true
   },
   {
+   "external_id": "skill:A-10.2.6.statements-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.2",
+   "topic": "Треугольники",
+   "subtopic_id": "10.2.6",
+   "subtopic": "Медиана, высота и описанная окружность треугольника",
+   "skill_id": "10.2.6.statements",
+   "skill": "Оценивать верность утверждений о треугольниках",
+   "difficulty": 3,
+   "question": "Какие из следующих утверждений верны?\n\n1) Если в треугольнике есть острый угол, то этот треугольник остроугольный.\n2) В прямоугольном треугольнике сумма острых углов равна $90^\\circ$.\n3) В любом треугольнике есть хотя бы два острых угла.",
+   "answer": "23",
+   "solution": "1) Неверно: Острые углы есть в любом треугольнике; остроугольный — когда острые все три. 2) Верно: 180° − 90° = 90°. 3) Верно: Тупой или прямой угол в треугольнике может быть только один.",
+   "answer_type": "text",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 15,
+   "error_hints": [
+    {
+     "answer": "123",
+     "error_code": "10.2.6.statements.overtrust",
+     "title": "",
+     "hint": "Утверждение 1 неверно: Острые углы есть в любом треугольнике; остроугольный — когда острые все три."
+    }
+   ],
+   "auto_check": false
+  },
+  {
    "external_id": "skill:A-10.3.1-01",
    "kind": "task",
    "section_id": "10",
@@ -34487,6 +37519,35 @@
    "auto_check": true
   },
   {
+   "external_id": "skill:A-10.3.2.rect-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.3",
+   "topic": "Четырёхугольники",
+   "subtopic_id": "10.3.2",
+   "subtopic": "Прямоугольник, ромб и квадрат",
+   "skill_id": "10.3.2.rect",
+   "skill": "Использовать свойства диагоналей и сторон прямоугольника",
+   "difficulty": 2,
+   "question": "Одна сторона прямоугольника равна $8$, а диагональ равна $17$. Найдите площадь прямоугольника.",
+   "answer": "120",
+   "solution": "Вторая сторона $\\sqrt{17^2-8^2}=15$, площадь $8\\cdot15=120$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 17,
+   "error_hints": [
+    {
+     "answer": "136",
+     "error_code": "10.3.2.rect_diag",
+     "title": "",
+     "hint": "Площадь — произведение двух сторон, а не стороны и диагонали."
+    }
+   ],
+   "auto_check": true
+  },
+  {
    "external_id": "skill:A-10.3.3-01",
    "kind": "task",
    "section_id": "10",
@@ -34713,6 +37774,35 @@
    "auto_check": false
   },
   {
+   "external_id": "skill:A-10.3.3.statements-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.3",
+   "topic": "Четырёхугольники",
+   "subtopic_id": "10.3.3",
+   "subtopic": "Трапеция",
+   "skill_id": "10.3.3.statements",
+   "skill": "Оценивать верность утверждений о четырёхугольниках",
+   "difficulty": 3,
+   "question": "Какие из следующих утверждений верны?\n\n1) Любой ромб является квадратом.\n2) Диагонали прямоугольника равны.\n3) Диагонали ромба перпендикулярны.",
+   "answer": "23",
+   "solution": "1) Неверно: У ромба углы не обязательно прямые. 2) Верно: Это свойство прямоугольника. 3) Верно: Это свойство ромба.",
+   "answer_type": "text",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 17,
+   "error_hints": [
+    {
+     "answer": "123",
+     "error_code": "10.3.3.statements.overtrust",
+     "title": "",
+     "hint": "Утверждение 1 неверно: У ромба углы не обязательно прямые."
+    }
+   ],
+   "auto_check": false
+  },
+  {
    "external_id": "skill:A-10.4.1-01",
    "kind": "task",
    "section_id": "10",
@@ -34911,6 +38001,93 @@
    "workspace_type": "short",
    "oge_number": 16,
    "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:A-10.4.1.chord_central-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.4",
+   "topic": "Окружность и круг",
+   "subtopic_id": "10.4.1",
+   "subtopic": "Окружность, хорда, диаметр и дуга",
+   "skill_id": "10.4.1.chord_central",
+   "skill": "Связывать хорду с центральным углом",
+   "difficulty": 2,
+   "question": "Хорда $AB$ окружности с центром $O$ равна $6\\sqrt{2}$, угол $AOB$ равен $90^\\circ$. Найдите радиус окружности.",
+   "answer": "6",
+   "solution": "Треугольник $AOB$ прямоугольный равнобедренный: $AB=OA\\sqrt2$, поэтому $OA=6$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 16,
+   "error_hints": [
+    {
+     "answer": "12",
+     "error_code": "10.4.1.chord_central_hyp",
+     "title": "",
+     "hint": "Хорда AB — гипотенуза: раздели её на √2, а не умножай."
+    }
+   ],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:A-10.4.1.circumradius-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.4",
+   "topic": "Окружность и круг",
+   "subtopic_id": "10.4.1",
+   "subtopic": "Окружность, хорда, диаметр и дуга",
+   "skill_id": "10.4.1.circumradius",
+   "skill": "Находить радиус описанной окружности",
+   "difficulty": 2,
+   "question": "Сторона равностороннего треугольника равна $9\\sqrt{3}$. Найдите радиус окружности, описанной около этого треугольника.",
+   "answer": "9",
+   "solution": "$R=\\dfrac{a\\sqrt3}{3}=\\dfrac{9\\sqrt3\\cdot\\sqrt3}{3}=9$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 16,
+   "error_hints": [
+    {
+     "answer": "27",
+     "error_code": "10.4.1.circumradius_formula",
+     "title": "",
+     "hint": "R = a√3/3: умножь на √3 и раздели на 3."
+    }
+   ],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:A-10.4.1.incircle-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.4",
+   "topic": "Окружность и круг",
+   "subtopic_id": "10.4.1",
+   "subtopic": "Окружность, хорда, диаметр и дуга",
+   "skill_id": "10.4.1.incircle",
+   "skill": "Использовать свойства описанного четырёхугольника и вписанной окружности",
+   "difficulty": 2,
+   "question": "Около окружности описана трапеция, периметр которой равен $48$. Найдите её среднюю линию.",
+   "answer": "12",
+   "solution": "Сумма оснований равна сумме боковых сторон, то есть $48:2=24$; средняя линия $24:2=12$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 16,
+   "error_hints": [
+    {
+     "answer": "24",
+     "error_code": "10.4.1.incircle_half",
+     "title": "",
+     "hint": "Сумма оснований — половина периметра, а средняя линия — половина этой суммы."
+    }
+   ],
    "auto_check": true
   },
   {
@@ -35146,6 +38323,35 @@
     }
    ],
    "auto_check": false
+  },
+  {
+   "external_id": "skill:A-10.4.2.radii-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.4",
+   "topic": "Окружность и круг",
+   "subtopic_id": "10.4.2",
+   "subtopic": "Углы в окружности",
+   "skill_id": "10.4.2.radii",
+   "skill": "Использовать равнобедренные треугольники из радиусов",
+   "difficulty": 2,
+   "question": "Точка $O$ — центр окружности, на которой лежат точки $A$, $B$ и $C$. Угол $ABC$ равен $120^\\circ$, угол $OAB$ равен $70^\\circ$. Найдите угол $BCO$.",
+   "answer": "50",
+   "solution": "Угол $OBA$ равен $OAB$, то есть $70^\\circ$; угол $OBC=120-70=50^\\circ$; треугольник $BOC$ равнобедренный, поэтому $\\angle BCO=50^\\circ$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 16,
+   "error_hints": [
+    {
+     "answer": "70",
+     "error_code": "10.4.2.radii_part",
+     "title": "",
+     "hint": "Угол OBC — только часть угла ABC: вычти из него угол OBA."
+    }
+   ],
+   "auto_check": true
   },
   {
    "external_id": "skill:A-10.4.3-01",
@@ -35413,6 +38619,35 @@
    "auto_check": true
   },
   {
+   "external_id": "skill:A-10.4.3.statements-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.4",
+   "topic": "Окружность и круг",
+   "subtopic_id": "10.4.3",
+   "subtopic": "Касательная к окружности",
+   "skill_id": "10.4.3.statements",
+   "skill": "Оценивать верность утверждений об окружности",
+   "difficulty": 3,
+   "question": "Какие из следующих утверждений верны?\n\n1) Центр окружности, вписанной в треугольник, является точкой пересечения его медиан.\n2) Вписанные углы, опирающиеся на одну и ту же дугу, равны.\n3) Касательная к окружности перпендикулярна радиусу, проведённому в точку касания.",
+   "answer": "23",
+   "solution": "1) Неверно: Центр вписанной окружности — точка пересечения биссектрис. 2) Верно: Каждый из них равен половине этой дуги. 3) Верно: Это свойство касательной.",
+   "answer_type": "text",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 16,
+   "error_hints": [
+    {
+     "answer": "123",
+     "error_code": "10.4.3.statements.overtrust",
+     "title": "",
+     "hint": "Утверждение 1 неверно: Центр вписанной окружности — точка пересечения биссектрис."
+    }
+   ],
+   "auto_check": false
+  },
+  {
    "external_id": "skill:A-10.5.1-01",
    "kind": "task",
    "section_id": "10",
@@ -35589,6 +38824,151 @@
    "workspace_type": "short",
    "oge_number": 18,
    "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:A-10.5.1.grid_angle-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.5",
+   "topic": "Координаты и векторы",
+   "subtopic_id": "10.5.1",
+   "subtopic": "Координаты на плоскости",
+   "skill_id": "10.5.1.grid_angle",
+   "skill": "Находить величину угла на клетчатой бумаге",
+   "difficulty": 2,
+   "question": "На клетчатой бумаге с размером клетки $1\\times1$ одна сторона угла идёт по линии сетки, другая — по диагоналям клеток. Угол тупой. Найдите его величину в градусах.",
+   "answer": "135",
+   "solution": "$180^\\circ-45^\\circ=135^\\circ$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 18,
+   "error_hints": [
+    {
+     "answer": "45",
+     "error_code": "10.5.1.grid_angle.typical",
+     "title": "",
+     "hint": "Тупой угол дополняет 45° до 180°."
+    }
+   ],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:A-10.5.1.grid_area_quad-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.5",
+   "topic": "Координаты и векторы",
+   "subtopic_id": "10.5.1",
+   "subtopic": "Координаты на плоскости",
+   "skill_id": "10.5.1.grid_area_quad",
+   "skill": "Находить площади четырёхугольников на клетчатой бумаге",
+   "difficulty": 2,
+   "question": "На клетчатой бумаге с размером клетки $1\\times1$ изображён ромб с диагоналями 6 и 8 клеток. Найдите его площадь.",
+   "answer": "24",
+   "solution": "$\\dfrac{6\\cdot8}{2}=24$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 18,
+   "error_hints": [
+    {
+     "answer": "48",
+     "error_code": "10.5.1.grid_area_quad.typical",
+     "title": "",
+     "hint": "Площадь ромба — половина произведения диагоналей."
+    }
+   ],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:A-10.5.1.grid_length-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.5",
+   "topic": "Координаты и векторы",
+   "subtopic_id": "10.5.1",
+   "subtopic": "Координаты на плоскости",
+   "skill_id": "10.5.1.grid_length",
+   "skill": "Находить длины отрезков на клетчатой бумаге",
+   "difficulty": 2,
+   "question": "На клетчатой бумаге с размером клетки $1\\times1$ изображён прямоугольник 5 × 12 клеток. Найдите длину его диагонали.",
+   "answer": "13",
+   "solution": "$\\sqrt{5^2+12^2}=13$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 18,
+   "error_hints": [
+    {
+     "answer": "17",
+     "error_code": "10.5.1.grid_length.typical",
+     "title": "",
+     "hint": "Диагональ — гипотенуза, а не сумма сторон."
+    }
+   ],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:A-10.5.1.grid_midline-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.5",
+   "topic": "Координаты и векторы",
+   "subtopic_id": "10.5.1",
+   "subtopic": "Координаты на плоскости",
+   "skill_id": "10.5.1.grid_midline",
+   "skill": "Находить средние линии фигур на клетчатой бумаге",
+   "difficulty": 2,
+   "question": "На клетчатой бумаге с размером клетки $1\\times1$ изображена трапеция с основаниями 3 и 9 клеток. Найдите её среднюю линию.",
+   "answer": "6",
+   "solution": "$(3+9):2=6$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 18,
+   "error_hints": [
+    {
+     "answer": "12",
+     "error_code": "10.5.1.grid_midline.typical",
+     "title": "",
+     "hint": "Средняя линия — полусумма оснований, а не сумма."
+    }
+   ],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:A-10.5.1.grid_tangent-01",
+   "kind": "task",
+   "section_id": "10",
+   "topic_id": "10.5",
+   "topic": "Координаты и векторы",
+   "subtopic_id": "10.5.1",
+   "subtopic": "Координаты на плоскости",
+   "skill_id": "10.5.1.grid_tangent",
+   "skill": "Находить тангенс угла на клетчатой бумаге",
+   "difficulty": 2,
+   "question": "На клетчатой бумаге с размером клетки $1\\times1$ изображён угол AOB: сторона OA горизонтальна, из точки B до OA 2 клетки, а от O до основания перпендикуляра 5 клеток. Найдите тангенс угла AOB.",
+   "answer": "0.4",
+   "solution": "$2:5=0{,}4$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 18,
+   "error_hints": [
+    {
+     "answer": "2.5",
+     "error_code": "10.5.1.grid_tangent.typical",
+     "title": "",
+     "hint": "Тангенс — противолежащий катет, делённый на прилежащий, а не наоборот."
+    }
+   ],
    "auto_check": true
   },
   {
@@ -36990,6 +40370,28 @@
    "auto_check": false
   },
   {
+   "external_id": "skill:A-11.2.1.pick-01",
+   "kind": "task",
+   "section_id": "11",
+   "topic_id": "11.2",
+   "topic": "Неравенства второй части",
+   "subtopic_id": "11.2.1",
+   "subtopic": "Квадратные неравенства",
+   "skill_id": "11.2.1.pick",
+   "skill": "Выбор рисунка, как в ОГЭ",
+   "difficulty": 2,
+   "question": "Реши неравенство $x^2+2x-8\\ge 0$. На каком рисунке изображено множество его решений? 1) от −4 до 2, точки закрашенные; 2) два луча: левее −4 и правее 2, точки пустые; 3) от −2 до 4, точки закрашенные; 4) два луча: левее −4 и правее 2, точки закрашенные. В ответ запиши номер рисунка.",
+   "answer": "4",
+   "solution": "Нули: x=−4 и x=2; старший коэффициент положительный.; Трёхчлен неотрицателен снаружи корней, знак нестрогий — точки закрашенные. Ответ: 4.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "solution",
+   "oge_number": 20,
+   "error_hints": [],
+   "auto_check": false
+  },
+  {
    "external_id": "skill:A-11.2.1.product_sign-01",
    "kind": "task",
    "section_id": "11",
@@ -37000,7 +40402,7 @@
    "skill_id": "11.2.1.product_sign",
    "skill": "Знаки произведения",
    "difficulty": 1,
-   "question": "Реши неравенство $(x-(-2))(x-(1))>0$.",
+   "question": "Реши неравенство $(x+2)(x-1)>0$.",
    "answer": "(-∞; -2) ∪ (1; +∞)",
    "solution": "Найди нули каждого множителя и расположи их на прямой.; На каждом промежутке определи знаки множителей: одинаковые дают плюс, разные — минус.; Выбери промежутки нужного знака. Корни включаются только при нестрогом знаке. Ответ: (-∞; -2) ∪ (1; +∞).",
    "answer_type": "interval",
@@ -37022,7 +40424,7 @@
    "skill_id": "11.2.1.special",
    "skill": "Один корень или нет корней",
    "difficulty": 1,
-   "question": "Реши неравенство $-(x-(-4))^2>0$.",
+   "question": "Реши неравенство $-(x+4)^2>0$.",
    "answer": "∅",
    "solution": "Квадрат любого действительного числа неотрицателен. Он равен нулю только тогда, когда выражение в скобках равно нулю.; Учти знак перед квадратом и прибавленное число. Проверь, возможно ли равенство нулю.; Сравни со знаком условия: могут подойти все числа, ни одного, одно число или все, кроме одной точки. Ответ: ∅.",
    "answer_type": "interval",
@@ -49833,7 +53235,7 @@
    "skill_id": "4.2.1.both_sides",
    "skill": "Переменная в обеих частях",
    "difficulty": 1,
-   "question": "Реши неравенство $3x+2>5x+(10)$.",
+   "question": "Реши неравенство $3x+2>5x+10$.",
    "answer": "(-∞; -4)",
    "solution": "Перенеси слагаемые с x в одну часть, числа — в другую. При переносе слагаемое меняет знак.; Приведи подобные. Раздели на коэффициент при x: если он отрицательный, поменяй знак неравенства.; Запиши ответ промежутком. Ответ: (-∞; -4).",
    "answer_type": "interval",
@@ -49859,6 +53261,28 @@
    "answer": "(-4; +∞)",
    "solution": "Раскрой скобки: множитель относится к каждому слагаемому. Можно сначала разделить обе части на общий ненулевой множитель.; Собери слагаемые с x и числа отдельно. При делении на отрицательное число поменяй знак.; Запиши ответ промежутком, учитывая строгий или нестрогий знак. Ответ: (-4; +∞).",
    "answer_type": "interval",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 13,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:A-4.2.1.pick-01",
+   "kind": "task",
+   "section_id": "4",
+   "topic_id": "4.2",
+   "topic": "Линейные неравенства",
+   "subtopic_id": "4.2.1",
+   "subtopic": "Линейные неравенства",
+   "skill_id": "4.2.1.pick",
+   "skill": "Выбор рисунка, как в ОГЭ",
+   "difficulty": 2,
+   "question": "Реши неравенство $-3x-2\\ge 4$. На каком рисунке изображено множество его решений? 1) точка −2 закрашенная, выделено всё правее неё; 2) точка −2 закрашенная, выделено всё левее неё; 3) точка −2 пустая, выделено всё левее неё; 4) точка 2 закрашенная, выделено всё левее неё. В ответ запиши номер рисунка.",
+   "answer": "2",
+   "solution": "Перенеси −2 вправо: −3x≥6. Раздели на −3 и поменяй знак: x≤−2.; Граница входит (знак нестрогий) — точка закрашенная, выделено влево. Ответ: 2.",
+   "answer_type": "number",
    "requires_solution": false,
    "graph_spec": null,
    "workspace_type": "short",
@@ -50108,6 +53532,28 @@
    "answer": "∅",
    "solution": "Реши квадратное неравенство: найди корни, знаки промежутков и включение границ.; Реши линейное неравенство.; Оставь только общую часть двух множеств, даже если квадратное неравенство дало два луча. Ответ: ∅.",
    "answer_type": "interval",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 13,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:A-4.2.2.pick-01",
+   "kind": "task",
+   "section_id": "4",
+   "topic_id": "4.2",
+   "topic": "Линейные неравенства",
+   "subtopic_id": "4.2.2",
+   "subtopic": "Системы линейных неравенств",
+   "skill_id": "4.2.2.pick",
+   "skill": "Выбор рисунка, как в ОГЭ",
+   "difficulty": 2,
+   "question": "Реши систему неравенств $\\begin{cases}3x-1\\ge 2,\\\\-2x+4>-6.\\end{cases}$ На каком рисунке изображено множество её решений? 1) точка 1 закрашенная, выделено всё правее неё; 2) точка 5 пустая, выделено всё левее неё; 3) от 1 до 5: точка 1 закрашенная, точка 5 пустая; 4) от 1 до 5: обе точки пустые. В ответ запиши номер рисунка.",
+   "answer": "3",
+   "solution": "Первое: 3x≥3, x≥1. Второе: −2x>−10, x<5.; Общая часть — от 1 до 5: точка 1 входит, точка 5 не входит. Ответ: 3.",
+   "answer_type": "number",
    "requires_solution": false,
    "graph_spec": null,
    "workspace_type": "short",
@@ -55196,7 +58642,7 @@
    "skill_id": "6.2.2.adjusted",
    "skill": "Сумма с изменениями",
    "difficulty": 1,
-   "question": "В первый день изготовили 12 деталей, каждый следующий день планировали на 4 детали больше. За 7 дней план выполнен, кроме дня с номером 3: в этот день производство остановили. Сколько деталей изготовили? План остальных дней не меняли.",
+   "question": "В первый день изготовили 12 деталей, каждый следующий день планировали на 4 детали больше. За 7 дней план выполнен, кроме третьего дня: в этот день производство остановили. Сколько деталей изготовили? План остальных дней не меняли.",
    "answer": "148",
    "solution": "Сначала найди сумму по исходному плану: $S=\\dfrac{2\\cdot 12+(7-1)\\cdot 4}{2}\\cdot 7$.; План дня или недели с номером 3: $12+(3-1)\\cdot 4$.; Вычти из общей суммы весь план пропущенного дня. Ответ: 148.",
    "answer_type": "number",
@@ -68157,6 +71603,28 @@
    "auto_check": true
   },
   {
+   "external_id": "skill:E-10.1.1.statements-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.1",
+   "topic": "Основные геометрические понятия",
+   "subtopic_id": "10.1.1",
+   "subtopic": "Точки, прямые, отрезки и углы",
+   "skill_id": "10.1.1.statements",
+   "skill": "Оценивать верность геометрических утверждений из разных тем",
+   "difficulty": 1,
+   "question": "Какое из следующих утверждений верно?\n\n1) Вертикальные углы равны.\n2) Смежные углы равны.\n3) Если угол острый, то смежный с ним угол также является острым.",
+   "answer": "1",
+   "solution": "1) Верно: Вертикальные углы равны. 2) Неверно: Смежные углы в сумме дают 180°; равны они, только если оба прямые. 3) Неверно: Смежный с острым угол тупой: вместе они дают 180°.",
+   "answer_type": "text",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 15,
+   "error_hints": [],
+   "auto_check": false
+  },
+  {
    "external_id": "skill:E-10.1.2-01",
    "kind": "example",
    "section_id": "10",
@@ -68443,6 +71911,28 @@
    "oge_number": 15,
    "error_hints": [],
    "auto_check": true
+  },
+  {
+   "external_id": "skill:E-10.1.2.statements-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.1",
+   "topic": "Основные геометрические понятия",
+   "subtopic_id": "10.1.2",
+   "subtopic": "Параллельные прямые",
+   "skill_id": "10.1.2.statements",
+   "skill": "Оценивать верность утверждений о прямых и углах",
+   "difficulty": 1,
+   "question": "Какое из следующих утверждений верно?\n\n1) Вертикальные углы равны.\n2) Смежные углы равны.\n3) Если угол острый, то смежный с ним угол также является острым.",
+   "answer": "1",
+   "solution": "1) Верно: Вертикальные углы равны. 2) Неверно: Смежные углы в сумме дают 180°; равны они, только если оба прямые. 3) Неверно: Смежный с острым угол тупой: вместе они дают 180°.",
+   "answer_type": "text",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 15,
+   "error_hints": [],
+   "auto_check": false
   },
   {
    "external_id": "skill:E-10.2.1-01",
@@ -70340,6 +73830,28 @@
    "auto_check": true
   },
   {
+   "external_id": "skill:E-10.2.6.statements-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.2",
+   "topic": "Треугольники",
+   "subtopic_id": "10.2.6",
+   "subtopic": "Медиана, высота и описанная окружность треугольника",
+   "skill_id": "10.2.6.statements",
+   "skill": "Оценивать верность утверждений о треугольниках",
+   "difficulty": 1,
+   "question": "Какое из следующих утверждений верно?\n\n1) Сумма углов любого треугольника равна $180^\\circ$.\n2) Сумма углов прямоугольного треугольника равна $90^\\circ$.\n3) В прямоугольном треугольнике два угла прямые.",
+   "answer": "1",
+   "solution": "1) Верно: Это теорема о сумме углов треугольника. 2) Неверно: Сумма углов любого треугольника 180°; 90° — сумма только острых углов прямоугольного. 3) Неверно: Если бы прямых углов было два, сумма углов превысила бы 180°.",
+   "answer_type": "text",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 15,
+   "error_hints": [],
+   "auto_check": false
+  },
+  {
    "external_id": "skill:E-10.3.1-01",
    "kind": "example",
    "section_id": "10",
@@ -70690,6 +74202,28 @@
    "auto_check": true
   },
   {
+   "external_id": "skill:E-10.3.2.rect-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.3",
+   "topic": "Четырёхугольники",
+   "subtopic_id": "10.3.2",
+   "subtopic": "Прямоугольник, ромб и квадрат",
+   "skill_id": "10.3.2.rect",
+   "skill": "Использовать свойства диагоналей и сторон прямоугольника",
+   "difficulty": 1,
+   "question": "Диагональ прямоугольника образует угол $35^\\circ$ с одной из его сторон. Найдите острый угол между диагоналями этого прямоугольника.",
+   "answer": "70",
+   "solution": "Половины диагоналей и сторона образуют равнобедренный треугольник: $180-2\\cdot35=110^\\circ$; острый угол $180-110=70^\\circ$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 17,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
    "external_id": "skill:E-10.3.3-01",
    "kind": "example",
    "section_id": "10",
@@ -70880,6 +74414,28 @@
    "oge_number": 17,
    "error_hints": [],
    "auto_check": true
+  },
+  {
+   "external_id": "skill:E-10.3.3.statements-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.3",
+   "topic": "Четырёхугольники",
+   "subtopic_id": "10.3.3",
+   "subtopic": "Трапеция",
+   "skill_id": "10.3.3.statements",
+   "skill": "Оценивать верность утверждений о четырёхугольниках",
+   "difficulty": 1,
+   "question": "Какое из следующих утверждений верно?\n\n1) Диагонали параллелограмма точкой пересечения делятся пополам.\n2) Диагонали любого параллелограмма равны.\n3) Диагонали любого ромба равны.",
+   "answer": "1",
+   "solution": "1) Верно: Это свойство параллелограмма. 2) Неверно: Равны диагонали прямоугольника; у произвольного параллелограмма — нет. 3) Неверно: Диагонали ромба перпендикулярны, а равны только у квадрата.",
+   "answer_type": "text",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 17,
+   "error_hints": [],
+   "auto_check": false
   },
   {
    "external_id": "skill:E-10.4.1-01",
@@ -71098,6 +74654,72 @@
    "question": "В квадрат вписана окружность радиуса 7. Найдите сторону квадрата.",
    "answer": "14",
    "solution": "Сторона квадрата равна диаметру вписанной окружности: $a=2r=14$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 16,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:E-10.4.1.chord_central-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.4",
+   "topic": "Окружность и круг",
+   "subtopic_id": "10.4.1",
+   "subtopic": "Окружность, хорда, диаметр и дуга",
+   "skill_id": "10.4.1.chord_central",
+   "skill": "Связывать хорду с центральным углом",
+   "difficulty": 1,
+   "question": "В окружности с центром $O$ радиуса $9$ центральный угол $AOB$ равен $60^\\circ$. Найдите хорду $AB$.",
+   "answer": "9",
+   "solution": "Треугольник $AOB$ равнобедренный с углом $60^\\circ$, значит, равносторонний: $AB=OA=9$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 16,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:E-10.4.1.circumradius-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.4",
+   "topic": "Окружность и круг",
+   "subtopic_id": "10.4.1",
+   "subtopic": "Окружность, хорда, диаметр и дуга",
+   "skill_id": "10.4.1.circumradius",
+   "skill": "Находить радиус описанной окружности",
+   "difficulty": 1,
+   "question": "Прямоугольный треугольник с катетами $5$ и $12$ вписан в окружность. Найдите радиус этой окружности.",
+   "answer": "6.5",
+   "solution": "Гипотенуза $\\sqrt{5^2+12^2}=13$ — диаметр, радиус $13:2=6{,}5$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 16,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:E-10.4.1.incircle-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.4",
+   "topic": "Окружность и круг",
+   "subtopic_id": "10.4.1",
+   "subtopic": "Окружность, хорда, диаметр и дуга",
+   "skill_id": "10.4.1.incircle",
+   "skill": "Использовать свойства описанного четырёхугольника и вписанной окружности",
+   "difficulty": 1,
+   "question": "В четырёхугольник $ABCD$ вписана окружность, $AB=8$, $BC=11$, $CD=14$. Найдите $AD$.",
+   "answer": "11",
+   "solution": "Суммы противоположных сторон равны: $AD=AB+CD-BC=8+14-11=11$.",
    "answer_type": "number",
    "requires_solution": false,
    "graph_spec": null,
@@ -71345,6 +74967,28 @@
    "auto_check": true
   },
   {
+   "external_id": "skill:E-10.4.2.radii-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.4",
+   "topic": "Окружность и круг",
+   "subtopic_id": "10.4.2",
+   "subtopic": "Углы в окружности",
+   "skill_id": "10.4.2.radii",
+   "skill": "Использовать равнобедренные треугольники из радиусов",
+   "difficulty": 1,
+   "question": "В окружности с центром $O$ проведена хорда $AB$. Угол $OAB$ равен $35^\\circ$. Найдите угол $AOB$.",
+   "answer": "110",
+   "solution": "$OA=OB$ — радиусы, треугольник $AOB$ равнобедренный: $180-2\\cdot35=110$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 16,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
    "external_id": "skill:E-10.4.3-01",
    "kind": "example",
    "section_id": "10",
@@ -71543,6 +75187,28 @@
    "auto_check": true
   },
   {
+   "external_id": "skill:E-10.4.3.statements-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.4",
+   "topic": "Окружность и круг",
+   "subtopic_id": "10.4.3",
+   "subtopic": "Касательная к окружности",
+   "skill_id": "10.4.3.statements",
+   "skill": "Оценивать верность утверждений об окружности",
+   "difficulty": 1,
+   "question": "Какое из следующих утверждений верно?\n\n1) Вписанный угол, опирающийся на диаметр, прямой.\n2) Вписанный угол равен центральному углу, опирающемуся на ту же дугу.\n3) Касательная к окружности параллельна радиусу, проведённому в точку касания.",
+   "answer": "1",
+   "solution": "1) Верно: Он равен половине развёрнутого центрального угла: 180° : 2 = 90°. 2) Неверно: Вписанный угол равен половине такого центрального угла. 3) Неверно: Касательная перпендикулярна этому радиусу.",
+   "answer_type": "text",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 16,
+   "error_hints": [],
+   "auto_check": false
+  },
+  {
    "external_id": "skill:E-10.5.1-01",
    "kind": "example",
    "section_id": "10",
@@ -71688,6 +75354,116 @@
    "question": "Найдите расстояние от точки $A(3;8)$ до прямой $y=2$.",
    "answer": "6",
    "solution": "Расстояние измеряется по перпендикуляру: $|8-2|=6$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 18,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:E-10.5.1.grid_angle-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.5",
+   "topic": "Координаты и векторы",
+   "subtopic_id": "10.5.1",
+   "subtopic": "Координаты на плоскости",
+   "skill_id": "10.5.1.grid_angle",
+   "skill": "Находить величину угла на клетчатой бумаге",
+   "difficulty": 1,
+   "question": "На клетчатой бумаге с размером клетки $1\\times1$ одна сторона угла идёт по линии сетки, другая — по диагоналям клеток. Угол острый. Найдите его величину в градусах.",
+   "answer": "45",
+   "solution": "Диагональ клетки образует с линией сетки угол $45^\\circ$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 18,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:E-10.5.1.grid_area_quad-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.5",
+   "topic": "Координаты и векторы",
+   "subtopic_id": "10.5.1",
+   "subtopic": "Координаты на плоскости",
+   "skill_id": "10.5.1.grid_area_quad",
+   "skill": "Находить площади четырёхугольников на клетчатой бумаге",
+   "difficulty": 1,
+   "question": "На клетчатой бумаге с размером клетки $1\\times1$ изображён параллелограмм с основанием 6 клеток и высотой 4 клетки. Найдите его площадь.",
+   "answer": "24",
+   "solution": "$6\\cdot4=24$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 18,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:E-10.5.1.grid_length-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.5",
+   "topic": "Координаты и векторы",
+   "subtopic_id": "10.5.1",
+   "subtopic": "Координаты на плоскости",
+   "skill_id": "10.5.1.grid_length",
+   "skill": "Находить длины отрезков на клетчатой бумаге",
+   "difficulty": 1,
+   "question": "На клетчатой бумаге с размером клетки $1\\times1$ отрезок AB идёт на 6 клеток вправо и 8 клеток вверх. Найдите его длину.",
+   "answer": "10",
+   "solution": "$\\sqrt{6^2+8^2}=10$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 18,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:E-10.5.1.grid_midline-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.5",
+   "topic": "Координаты и векторы",
+   "subtopic_id": "10.5.1",
+   "subtopic": "Координаты на плоскости",
+   "skill_id": "10.5.1.grid_midline",
+   "skill": "Находить средние линии фигур на клетчатой бумаге",
+   "difficulty": 1,
+   "question": "На клетчатой бумаге с размером клетки $1\\times1$ изображён треугольник, сторона AC которого занимает 8 клеток по горизонтали. Найдите среднюю линию, параллельную AC.",
+   "answer": "4",
+   "solution": "$8:2=4$.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 18,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:E-10.5.1.grid_tangent-01",
+   "kind": "example",
+   "section_id": "10",
+   "topic_id": "10.5",
+   "topic": "Координаты и векторы",
+   "subtopic_id": "10.5.1",
+   "subtopic": "Координаты на плоскости",
+   "skill_id": "10.5.1.grid_tangent",
+   "skill": "Находить тангенс угла на клетчатой бумаге",
+   "difficulty": 1,
+   "question": "На клетчатой бумаге с размером клетки $1\\times1$ изображён прямоугольный треугольник с катетами 4 клетки (прилежащий к углу A) и 3 клетки (противолежащий). Найдите тангенс угла A.",
+   "answer": "0.75",
+   "solution": "$3:4=0{,}75$.",
    "answer_type": "number",
    "requires_solution": false,
    "graph_spec": null,
@@ -72683,6 +76459,28 @@
    "auto_check": false
   },
   {
+   "external_id": "skill:E-11.2.1.pick-01",
+   "kind": "example",
+   "section_id": "11",
+   "topic_id": "11.2",
+   "topic": "Неравенства второй части",
+   "subtopic_id": "11.2.1",
+   "subtopic": "Квадратные неравенства",
+   "skill_id": "11.2.1.pick",
+   "skill": "Выбор рисунка, как в ОГЭ",
+   "difficulty": 2,
+   "question": "Реши неравенство $x^2-x-6<0$. На каком рисунке изображено множество его решений? 1) от −2 до 3, точки пустые; 2) два луча: левее −2 и правее 3, точки пустые; 3) от −2 до 3, точки закрашенные; 4) от −3 до 2, точки пустые. В ответ запиши номер рисунка.",
+   "answer": "1",
+   "solution": "Нули: x=−2 и x=3; старший коэффициент положительный.; Трёхчлен отрицателен между корнями, знак строгий — точки пустые. Ответ: 1.",
+   "answer_type": "number",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "solution",
+   "oge_number": 20,
+   "error_hints": [],
+   "auto_check": false
+  },
+  {
    "external_id": "skill:E-11.2.1.product_sign-01",
    "kind": "example",
    "section_id": "11",
@@ -72693,7 +76491,7 @@
    "skill_id": "11.2.1.product_sign",
    "skill": "Знаки произведения",
    "difficulty": 1,
-   "question": "Реши неравенство $(x-(-1))(x-(1))<0$.",
+   "question": "Реши неравенство $(x+1)(x-1)<0$.",
    "answer": "(-1; 1)",
    "solution": "Найди нули каждого множителя и расположи их на прямой.; На каждом промежутке определи знаки множителей: одинаковые дают плюс, разные — минус.; Выбери промежутки нужного знака. Корни включаются только при нестрогом знаке. Ответ: (-1; 1).",
    "answer_type": "interval",
@@ -72715,7 +76513,7 @@
    "skill_id": "11.2.1.special",
    "skill": "Один корень или нет корней",
    "difficulty": 1,
-   "question": "Реши неравенство $(x-(-5))^2+1<0$.",
+   "question": "Реши неравенство $(x+5)^2+1<0$.",
    "answer": "∅",
    "solution": "Квадрат любого действительного числа неотрицателен. Он равен нулю только тогда, когда выражение в скобках равно нулю.; Учти знак перед квадратом и прибавленное число. Проверь, возможно ли равенство нулю.; Сравни со знаком условия: могут подойти все числа, ни одного, одно число или все, кроме одной точки. Ответ: ∅.",
    "answer_type": "interval",
@@ -81438,7 +85236,7 @@
    "skill_id": "4.2.1.both_sides",
    "skill": "Переменная в обеих частях",
    "difficulty": 1,
-   "question": "Реши неравенство $2x+1<0x+(-9)$.",
+   "question": "Реши неравенство $2x+1<-x-14$.",
    "answer": "(-∞; -5)",
    "solution": "Перенеси слагаемые с x в одну часть, числа — в другую. При переносе слагаемое меняет знак.; Приведи подобные. Раздели на коэффициент при x: если он отрицательный, поменяй знак неравенства.; Запиши ответ промежутком. Ответ: (-∞; -5).",
    "answer_type": "interval",
@@ -81464,6 +85262,28 @@
    "answer": "(-∞; -5)",
    "solution": "Раскрой скобки: множитель относится к каждому слагаемому. Можно сначала разделить обе части на общий ненулевой множитель.; Собери слагаемые с x и числа отдельно. При делении на отрицательное число поменяй знак.; Запиши ответ промежутком, учитывая строгий или нестрогий знак. Ответ: (-∞; -5).",
    "answer_type": "interval",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 13,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:E-4.2.1.pick-01",
+   "kind": "example",
+   "section_id": "4",
+   "topic_id": "4.2",
+   "topic": "Линейные неравенства",
+   "subtopic_id": "4.2.1",
+   "subtopic": "Линейные неравенства",
+   "skill_id": "4.2.1.pick",
+   "skill": "Выбор рисунка, как в ОГЭ",
+   "difficulty": 2,
+   "question": "Реши неравенство $-2x+1<7$. На каком рисунке изображено множество его решений? 1) точка −3 пустая, выделено всё правее неё; 2) точка −3 пустая, выделено всё левее неё; 3) точка −3 закрашенная, выделено всё правее неё; 4) точка 3 пустая, выделено всё правее неё. В ответ запиши номер рисунка.",
+   "answer": "1",
+   "solution": "Перенеси 1 вправо: −2x<6. Раздели на −2 и поменяй знак: x>−3.; Граница −3 не входит (знак строгий) — точка пустая, выделено вправо. Ответ: 1.",
+   "answer_type": "number",
    "requires_solution": false,
    "graph_spec": null,
    "workspace_type": "short",
@@ -81640,6 +85460,28 @@
    "answer": "(-1; 0]",
    "solution": "Реши квадратное неравенство: найди корни, знаки промежутков и включение границ.; Реши линейное неравенство.; Оставь только общую часть двух множеств, даже если квадратное неравенство дало два луча. Ответ: (-1; 0].",
    "answer_type": "interval",
+   "requires_solution": false,
+   "graph_spec": null,
+   "workspace_type": "short",
+   "oge_number": 13,
+   "error_hints": [],
+   "auto_check": true
+  },
+  {
+   "external_id": "skill:E-4.2.2.pick-01",
+   "kind": "example",
+   "section_id": "4",
+   "topic_id": "4.2",
+   "topic": "Линейные неравенства",
+   "subtopic_id": "4.2.2",
+   "subtopic": "Системы линейных неравенств",
+   "skill_id": "4.2.2.pick",
+   "skill": "Выбор рисунка, как в ОГЭ",
+   "difficulty": 2,
+   "question": "Реши систему неравенств $\\begin{cases}2x+3>1,\\\\-x+5\\ge 1.\\end{cases}$ На каком рисунке изображено множество её решений? 1) точка −1 пустая, выделено всё правее неё; 2) от −1 до 4: точка −1 пустая, точка 4 закрашенная; 3) точка 4 закрашенная, выделено всё левее неё; 4) от −1 до 4: обе точки закрашенные. В ответ запиши номер рисунка.",
+   "answer": "2",
+   "solution": "Первое неравенство: 2x>−2, x>−1. Второе: −x≥−4, x≤4.; Общая часть — от −1 до 4, точка −1 не входит, точка 4 входит. Ответ: 2.",
+   "answer_type": "number",
    "requires_solution": false,
    "graph_spec": null,
    "workspace_type": "short",
@@ -85313,7 +89155,7 @@
    "skill_id": "6.2.2.adjusted",
    "skill": "Сумма с изменениями",
    "difficulty": 1,
-   "question": "В первый день изготовили 10 деталей, каждый следующий день планировали на 2 детали больше. За 6 дней план выполнен, кроме дня с номером 2: в этот день производство остановили. Сколько деталей изготовили? План остальных дней не меняли.",
+   "question": "В первый день изготовили 10 деталей, каждый следующий день планировали на 2 детали больше. За 6 дней план выполнен, кроме второго дня: в этот день производство остановили. Сколько деталей изготовили? План остальных дней не меняли.",
    "answer": "78",
    "solution": "Сначала найди сумму по исходному плану: $S=\\dfrac{2\\cdot 10+(6-1)\\cdot 2}{2}\\cdot 6$.; План дня или недели с номером 2: $10+(2-1)\\cdot 2$.; Вычти из общей суммы весь план пропущенного дня. Ответ: 78.",
    "answer_type": "number",

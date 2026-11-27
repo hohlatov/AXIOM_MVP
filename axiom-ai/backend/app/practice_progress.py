@@ -54,9 +54,15 @@ from .applied_one_practice import TITLES as APPLIED_ONE_TITLES
 TITLES.update(APPLIED_ONE_TITLES)
 from .applied_two_practice import TITLES as APPLIED_TWO_TITLES
 TITLES.update(APPLIED_TWO_TITLES)
+from .applied_three_practice import TITLES as APPLIED_THREE_TITLES
+TITLES.update(APPLIED_THREE_TITLES)
+from .applied_five_practice import TITLES as APPLIED_FIVE_TITLES
+from .applied_four_practice import TITLES as APPLIED_FOUR_TITLES
+TITLES.update(APPLIED_FOUR_TITLES)
+TITLES.update(APPLIED_FIVE_TITLES)
 
 def progress(bank,branch,receipts,context_token=None,progress_token=None,number=9):
-    if number not in (1,2,6,7,8,9,10,11,12,13,14,15,*PLANE_NUMBERS,*WRITTEN_PRACTICE):raise ValueError('Для этого номера путь пока не настроен.')
+    if number not in (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,*PLANE_NUMBERS,*WRITTEN_PRACTICE):raise ValueError('Для этого номера путь пока не настроен.')
     policy=bank.policy;branch=policy.branch(number,branch)
     events=policy.evidence(receipts,number,branch)
     pool=policy.pool(number,branch);path=policy.path(number,branch)

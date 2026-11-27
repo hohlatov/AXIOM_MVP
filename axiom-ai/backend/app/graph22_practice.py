@@ -54,7 +54,14 @@ def line(a,b,**domain):
 
 
 def draw(formula, parameter, count):
-    return f'Построй график функции $y={formula}$. При каких значениях параметра прямая ${parameter}$ имеет с графиком {count}?'
+    verb = 'не имеет' if count.startswith('ни ') else 'имеет'
+    return f'Построй график функции $y={formula}$. При каких значениях параметра прямая ${parameter}$ {verb} с графиком {count}?'
+
+
+def tidy(text):
+    """Единичный множитель и лишние скобки в сгенерированных формулах: 1(x-1) → (x-1), y=1x → y=x, (x)(…) → x(…)."""
+    text = re.sub(r'(?<![\d.,}\w])1(?=x\b|\()', '', text)
+    return re.sub(r'\(x\)\(', 'x(', text)
 
 
 def fraction(a,b):
@@ -173,7 +180,7 @@ def add_variants(cards):
                 cards[ident]=dict(
                     id=ident,bank_task_id=ident,source='knowledge_bank',subtopic_id=sub,
                     topic='Графики второй части ОГЭ',subtopic=TITLES[sid],skill_id=sid,skill=TITLES[sid],
-                    statement=statement,answer=answer,solution=solution,answer_type=kind,
+                    statement=tidy(statement),answer=answer,solution=tidy(solution),answer_type=kind,
                     workspace_type='graph' if graph else 'short',requires_graph=bool(graph),
                     requires_solution=False,graph_spec=None,graph22_reference=graph,
                     oge_task_numbers=[NUMBER],difficulty=level,practice_revision=REVISION,graph22_card=True,
