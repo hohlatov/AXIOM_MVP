@@ -1,5 +1,5 @@
 {
- "bank_version": "17adce3b5509",
+ "bank_version": "e58b107700da",
  "catalogue": {
   "sections": [
    {
@@ -26349,7 +26349,7 @@
      "hint": "$\\frac{19}{12} = 1\\frac{7}{12}$ — перенесите единицу."
     }
    ],
-   "auto_check": true
+   "auto_check": false
   },
   {
    "external_id": "skill:A-1.2.5-012",

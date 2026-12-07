@@ -11,6 +11,7 @@ import { Button } from "@/components/ui";
 import { WithRail } from "@/components/WithRail";
 import { Skeleton } from "@/components/Skeleton";
 import { ApiError, apiFetch } from "@/lib/api";
+import { clarification } from "@/lib/answerNotation";
 import { track } from "@/lib/analytics";
 import { useHelpEnabled } from "@/lib/auth";
 import { scopeQuery, type NextTask, type Scope, type SkillAnswer, type SkillTask, type Theory } from "@/lib/skills";
@@ -113,9 +114,9 @@ function SkillTaskCard({ task, onNext }: { task: SkillTask; onNext: () => void }
       setResult(r);
     } catch (e) {
       const status = e instanceof ApiError ? e.status : 0;
-      setError(status === 422 ? (e as ApiError).message
+      setError(clarification(e, "skills") ?? (status === 422 ? (e as ApiError).message
         : status === 503 ? "Проверка сейчас недоступна. Попробуй через минуту."
-        : "Не получилось проверить. Проверь соединение и попробуй ещё раз.");
+        : "Не получилось проверить. Проверь соединение и попробуй ещё раз."));
     } finally {
       setBusy(false);
     }

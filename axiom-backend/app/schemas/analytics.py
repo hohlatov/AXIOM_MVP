@@ -44,6 +44,8 @@ ALLOWED_EVENTS: set[str] = {
     "oge_variant_started", "oge_variant_finished", "oge_part2_checked",
     # Навыки (фаза 3)
     "skill_theory_opened",
+    # Запись ответа (гипотеза E1): сервер вернул «уточни запись» — из него доля уточнений, порог ≤ 5 %
+    "answer_clarification_shown",
     # «Решаем вместе» — пошаговый разбор (гипотеза: после него чаще закрывают ошибку похожим заданием)
     "together_started", "together_step", "together_done",
     # «Пятиминутка» (гипотеза: ежедневный короткий ритуал поднимает D1/D7)

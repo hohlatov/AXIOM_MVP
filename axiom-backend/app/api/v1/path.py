@@ -23,6 +23,7 @@ from app.api.v1.oge import task_out as oge_task_out
 from app.api.v1.practice import _task_out as practice_card
 from app.api.v1.trainer import record_answer
 from app.core import ai_client
+from app.core import answer_notation as notation
 from app.core import path as P
 from app.core import placement_oge as PO
 from app.core.config import settings
@@ -250,12 +251,37 @@ async def _start_oge_placement(db: AsyncSession, user: User) -> LearningSession 
     return s
 
 
+async def _placement_engine_answer(db: AsyncSession, q: dict, typed: str) -> str:
+    """Единое правило записи (гипотеза E1): неоднозначную запись — 422 на уточнение, распознанную — в её движок без
+    «x =» и единиц. Вид ответа: у карточки-пробы — её answer_type, у задания ОГЭ — по эталону в нашем банке
+    (её публичное задание эталона не содержит). Варианты ответа или нет задания в банке — запись как есть."""
+    if not typed:
+        return typed
+    task = q.get("task") or {}
+    if q.get("kind") != "oge":
+        kind = notation.engine_kind(task)
+        notation.raise_if_ambiguous(notation.ambiguity(typed, kind))
+        return notation.for_engine(typed, kind)
+    if task.get("options"):
+        return typed
+    correct = await db.scalar(select(TrainerTask.correct_answer).where(
+        TrainerTask.source == "oge", TrainerTask.external_id == q.get("bank_key")))
+    ref = notation.reference(correct) if correct else None
+    if ref is None:
+        return typed
+    kind = notation.NUMBER if len(ref.values) == 1 else notation.NUMBER_SET
+    notation.raise_if_ambiguous(notation.ambiguity(typed, kind, len(ref.values)))
+    return notation.for_engine(typed, kind, ref)
+
+
 async def _answer_oge(db: AsyncSession, s: LearningSession, payload: PlacementAnswerIn) -> PlacementStepOut:
     plan = dict(s.plan)
     q = plan.get("question")
     if plan.get("complete") or not q or payload.question_id != q.get("id"):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание сейчас не выдано")
-    answers = [*plan.get("answers", []), {"question_id": q["id"], "answer": (payload.answer or "").strip(),
+    typed = (payload.answer or "").strip()
+    answer = await _placement_engine_answer(db, q, typed)
+    answers = [*plan.get("answers", []), {"question_id": q["id"], "answer": answer, "typed": typed,
                                           "at": datetime.now(timezone.utc).isoformat()}]
     try:
         data = await _engine({**plan, "answers": answers})

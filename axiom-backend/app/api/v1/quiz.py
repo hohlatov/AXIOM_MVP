@@ -24,7 +24,8 @@ from app.api.v1.oge import SOURCE as OGE_SOURCE, task_out
 from app.api.v1.plan import SCALE_FROM
 from app.api.v1.trainer import record_answer
 from app.content.task_edits import active_task
-from app.core.answer_check import task_answer_matches
+from app.core import answer_notation as notation
+from app.core.answer_check import ambiguity_for_task, task_answer_matches
 from app.core.rate_limit import rate_limit_by_ip
 from app.core.redis import get_redis
 from app.db.session import get_db
@@ -97,6 +98,7 @@ async def answer(quiz_id: str, payload: AnswerIn, db: AsyncSession = Depends(get
     if tid in data["answers"]:
         return {"accepted": True}                       # первый ответ окончательный — как на экзамене
     task = await db.get(TrainerTask, payload.task_id)
+    notation.raise_if_ambiguous(ambiguity_for_task(payload.answer, task.correct_answer, task.options))
     correct = task_answer_matches(payload.answer, task.correct_answer, task.options)
     data["answers"][tid] = {"answer": payload.answer[:255], "correct": correct}
     await _save(quiz_id, data)

@@ -10,6 +10,7 @@ import { useSearchParams } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { useHelpEnabled, useRequireAuth } from "@/lib/auth";
 import { apiFetch, ApiError } from "@/lib/api";
+import { clarification } from "@/lib/answerNotation";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
 import { SkillMapTopic } from "@/lib/progress";
@@ -444,8 +445,8 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
         return;
       }
       setResult(r);
-    } catch {
-      setError("Не получилось отправить ответ. Проверь соединение");
+    } catch (e) {
+      setError(clarification(e, "lesson") ?? "Не получилось отправить ответ. Проверь соединение");
     } finally {
       setBusy(false);
     }

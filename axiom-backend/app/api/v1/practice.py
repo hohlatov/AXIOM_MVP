@@ -22,6 +22,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
 from app.core import ai_budget, ai_client
+from app.core import answer_notation as notation
 from app.core.config import settings
 from app.core.experiment import help_guard
 from app.core.write_limit import user_write_limit
@@ -197,7 +198,11 @@ async def check(number: int, body: PracticeAnswerIn, user: User = Depends(get_cu
     answer = body.answer.strip()
     if not answer:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Запиши ответ.")
-    data = await _call("check", {"task_id": task["id"], "answer": answer, "context_token": state.context_token,
+    # Единое правило записи (гипотеза E1): неоднозначную запись уточняем, распознанную отдаём без «x =» и единиц
+    kind = notation.engine_kind(task)
+    notation.raise_if_ambiguous(notation.ambiguity(answer, kind))
+    data = await _call("check", {"task_id": task["id"], "answer": notation.for_engine(answer, kind),
+                                 "context_token": state.context_token,
                                  "help_token": state.help_token})
     if data.get("ai_used"):
         await ai_budget.record("hint", user.id)
@@ -223,7 +228,8 @@ async def hint(number: int, body: PracticeHintIn, user: User = Depends(get_curre
     """Кнопка «?» до ответа или после ошибки. Ответ с подсказкой засчитывается как «с помощью»."""
     state = await _state(db, user, number, await _branch(number, body.branch))
     task = _current(state, body.task_id)
-    data = await _call("hint", {"task_id": task["id"], "answer": body.answer.strip(), "level": 0})
+    data = await _call("hint", {"task_id": task["id"], "answer": notation.for_engine(body.answer.strip(), notation.engine_kind(task)),
+                                "level": 0})
     if data.get("ai_used"):
         await ai_budget.record("hint", user.id)
     state.help_token = data.get("help_token") or state.help_token

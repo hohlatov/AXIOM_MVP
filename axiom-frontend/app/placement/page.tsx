@@ -10,6 +10,7 @@ import { TaskVisual } from "@/components/oge/TaskVisual";
 import { PracticeVisual } from "@/components/practice/PracticeVisual";
 import { useRequireAuth } from "@/lib/auth";
 import { apiFetch, ApiError } from "@/lib/api";
+import { clarification } from "@/lib/answerNotation";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui";
 import { taskTable } from "@/lib/oge";
@@ -88,7 +89,8 @@ export default function PlacementPage() {
         setStep(null);      // версия её диагностики сменилась — начинаем заново с экрана «Поехали»
         setError(err.message);
       } else {
-        setError(err instanceof ApiError && err.status === 503 ? err.message : "Не получилось отправить ответ. Проверь соединение");
+        setError(clarification(err, "placement")
+          ?? (err instanceof ApiError && err.status === 503 ? err.message : "Не получилось отправить ответ. Проверь соединение"));
       }
     } finally {
       setBusy(false);

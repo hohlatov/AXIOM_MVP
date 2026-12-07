@@ -236,3 +236,21 @@ async def test_task_keeps_known_visuals_only(client, auth_headers, engine):
     assert (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()["graph_spec"] is None
     engine.visual = {"type": "euler", "pad": "x" * 100_000}
     assert (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()["graph_spec"] is None
+
+
+async def test_answer_notation_before_her_engine(client, auth_headers, engine):
+    """Гипотеза E1: неоднозначная запись не уходит в её движок (422, попытки нет); распознанная уходит без «x =» и
+    единиц, а у нас в попытке остаётся запись ученика как есть."""
+    headers, _ = auth_headers
+    task = (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()
+    unclear = await client.post("/api/v1/practice/7/check", json={"task_id": task["id"], "answer": "7 0"}, headers=headers)
+    assert unclear.status_code == 422 and unclear.json()["detail"]["code"] == "answer_ambiguous"
+    assert not [p for path, p in engine.calls if path == "check"]
+
+    right = (await client.post("/api/v1/practice/7/check", json={"task_id": task["id"], "answer": "x = 7 см"},
+                               headers=headers)).json()
+    assert right["correct"] is True
+    assert [p for path, p in engine.calls if path == "check"][-1]["answer"] == "7"
+    async with db_session.AsyncSessionLocal() as db:
+        attempts = (await db.scalars(select(PracticeAttempt))).all()
+    assert [a.answer for a in attempts] == ["x = 7 см"]

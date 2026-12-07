@@ -10,6 +10,7 @@ import { OgeHintPanel } from "@/components/oge/OgeHintPanel";
 import { ReportProblem } from "@/components/ReportProblem";
 import { TaskVisual } from "@/components/oge/TaskVisual";
 import { apiFetch } from "@/lib/api";
+import { clarification } from "@/lib/answerNotation";
 import { useHelpEnabled } from "@/lib/auth";
 import { track } from "@/lib/analytics";
 import { taskTable, type OgeAnswer, type OgeTask } from "@/lib/oge";
@@ -62,8 +63,8 @@ export function OgeTaskCard({
       setResult(r);
       setShowSolution(false);
       onAnswered?.(r);
-    } catch {
-      setError("Не получилось проверить ответ. Проверь соединение и попробуй ещё раз.");
+    } catch (e) {
+      setError(clarification(e, "oge") ?? "Не получилось проверить ответ. Проверь соединение и попробуй ещё раз.");
     } finally {
       setBusy(false);
     }

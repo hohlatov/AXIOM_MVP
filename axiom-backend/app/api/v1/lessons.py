@@ -30,6 +30,7 @@ from app.api.v1.rhythm import compute_rhythm, local_now
 from app.api.v1.trainer import record_answer, update_topic_knowledge
 from app.content.kb_import import visible_clause
 from app.core import ai_budget, ai_client
+from app.core import answer_notation as notation
 from app.core import lesson as L
 from app.core import lesson_cards as LC
 from app.core import path as P
@@ -690,7 +691,11 @@ async def _answer_card(db: AsyncSession, user: User, session: LearningSession, p
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Запиши ответ.")
     data: dict = {}
     if answer:      # «Не знаю» в чеке — честный сигнал, её движок не вызываем
-        data = await _ai("check", {"task_id": card["id"], "answer": answer, "context_token": ctx, "help_token": help_token})
+        # Единое правило записи (гипотеза E1): неоднозначную запись уточняем, распознанную отдаём без «x =» и единиц
+        kind = notation.engine_kind(card)
+        notation.raise_if_ambiguous(notation.ambiguity(answer, kind))
+        data = await _ai("check", {"task_id": card["id"], "answer": notation.for_engine(answer, kind),
+                                   "context_token": ctx, "help_token": help_token})
         if data.get("ai_used"):
             await ai_budget.record("hint", user.id)
     correct = bool(data.get("correct"))

@@ -19,7 +19,8 @@ from app.api.v1.auth import get_current_user
 from app.api.v1.progress import AttemptProgress, record_attempt_progress, state_of, topic_stats, xp_total
 from app.core import progress as rules
 from app.content.kb_import import visible_clause
-from app.core.answer_check import task_answer_matches
+from app.core import answer_notation as notation
+from app.core.answer_check import ambiguity_for_task, task_answer_matches
 from app.core.error_match import match_error
 from app.core.subjects import require_enabled
 from app.core.write_limit import user_write_limit
@@ -142,6 +143,8 @@ async def record_answer(
     is_correct задан — результат уже известен (развёрнутое решение ОГЭ проверил ИИ-сервис), сверять ответ не нужно."""
     now = datetime.now(timezone.utc)
     if is_correct is None:
+        # Неоднозначная запись числового ответа («-6 0») не оценивается: 422 до любой записи в базу (гипотеза E1)
+        notation.raise_if_ambiguous(ambiguity_for_task(answer, task.correct_answer, task.options))
         is_correct = answer is not None and task_answer_matches(answer, task.correct_answer, task.options)
     attempt = TaskAttempt(
         id=uuid.uuid4(), user_id=user.id, task_id=task.id,

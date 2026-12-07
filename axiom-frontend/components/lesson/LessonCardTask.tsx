@@ -7,6 +7,7 @@ import { ReportProblem } from "@/components/ReportProblem";
 import { Button } from "@/components/ui";
 import { PracticeVisual } from "@/components/practice/PracticeVisual";
 import { ApiError, apiFetch } from "@/lib/api";
+import { clarification } from "@/lib/answerNotation";
 import { track } from "@/lib/analytics";
 import { useHelpEnabled } from "@/lib/auth";
 import type { LessonAnswer, LessonStep } from "@/lib/learning";
@@ -70,9 +71,9 @@ export function LessonCardTask({ step, onNext, onSkipCheck, onAnswered }: {
       if (phase === "check") { onNext(); return; }   // чек — разведка: без обратной связи по каждому заданию
       setResult(r);
     } catch (e) {
-      setError(e instanceof ApiError && e.status === 503 ? e.message
+      setError(clarification(e, "lesson_card") ?? (e instanceof ApiError && e.status === 503 ? e.message
         : e instanceof ApiError && e.status === 409 ? "Задание уже сменилось. Нажми «Дальше»."
-        : "Не получилось отправить ответ. Проверь соединение");
+        : "Не получилось отправить ответ. Проверь соединение"));
     } finally {
       setBusy(false);
     }

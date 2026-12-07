@@ -12,6 +12,7 @@ import { Info } from "@/components/Info";
 import { TaskVisual } from "@/components/oge/TaskVisual";
 import { Button } from "@/components/ui";
 import { apiFetch } from "@/lib/api";
+import { clarification } from "@/lib/answerNotation";
 import { track } from "@/lib/analytics";
 import { useRequireAuth } from "@/lib/auth";
 import { REASON_LABEL, type Daily, type DailyAnswer, type DailyTask } from "@/lib/daily";
@@ -93,8 +94,8 @@ function DailyCard({ task, index, onAnswered }: { task: DailyTask; index: number
       setResult(r);
       track(r.is_correct ? "task_completed" : "task_failed", { task_id: task.id, topic: task.topic, source: "daily", reason: task.reason });
       if (r.completed) track("daily_completed", { streak: r.streak });
-    } catch {
-      setError("Не получилось проверить. Попробуй ещё раз.");
+    } catch (e) {
+      setError(clarification(e, "daily") ?? "Не получилось проверить. Попробуй ещё раз.");
     } finally {
       setBusy(false);
     }

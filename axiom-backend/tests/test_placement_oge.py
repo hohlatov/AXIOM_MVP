@@ -212,3 +212,24 @@ def test_topic_scores_from_statuses():
                           {"number": 11, "status": "not_checked"}, {"number": 6, "status": "gap"}]}
     assert PO.topic_scores(result) == {"Уравнения": 1, "Вероятность": 2}
     assert PO.remaining_minutes(0) == 23 and PO.remaining_minutes(PO.MAX_QUESTIONS) == 0
+
+
+async def test_answer_notation_in_placement(client, headers, engine):
+    """Гипотеза E1: у задания ОГЭ вид ответа — по эталону в нашем банке. Неоднозначную запись уточняем (в её движок
+    не уходит), распознанную отдаём без «x =»; нет задания в нашем банке — запись как есть."""
+    step = await post(client, headers, "/api/v1/placement")
+    assert OGE9["answer"] == "-1.75"
+    unclear = await client.post(f"/api/v1/placement/{step['id']}/answer", headers=headers,
+                                json={"question_id": step["question"]["id"], "answer": "-1 75"})
+    assert unclear.status_code == 422 and unclear.json()["detail"]["code"] == "answer_ambiguous"
+    calls = len(engine.calls)
+    step = await post(client, headers, "/api/v1/placement", expect=200)        # продолжение: ответа не прибавилось
+    assert step["answered"] == 0 and len(engine.calls) == calls             # и в её движок ничего не уходило
+
+    step = await answer(client, headers, step, "x = -1,75")
+    step = await answer(client, headers, step, "1 5")                     # ключа нет в банке — не трогаем
+    assert engine.calls[-1]["answers"] == [{"question_id": "oge:t9a", "answer": "-1,75"},
+                                           {"question_id": "oge:t9b", "answer": "1 5"}]
+    async with db_session.AsyncSessionLocal() as db:
+        s = await db.get(LearningSession, step["id"])
+    assert [a["typed"] for a in s.plan["answers"]] == ["x = -1,75", "1 5"]

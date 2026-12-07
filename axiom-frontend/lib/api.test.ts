@@ -229,4 +229,26 @@ describe("apiFetch: текст ошибок для ученика", () => {
   });
 });
 
+describe("apiFetch: неоднозначная запись ответа (гипотеза E1)", () => {
+  it("detail-объект с кодом: текст в message, код в code, isAmbiguousAnswer его узнаёт", async () => {
+    installBrowser();
+    const message = "Запись «-6 0» можно понять по-разному: «-6; 0» или «-60».";
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ detail: { code: "answer_ambiguous", message } }, 422)));
+    const { apiFetch, isAmbiguousAnswer } = await load();
+    const err = await failure(apiFetch("/api/v1/practice/9/check", { method: "POST" }));
+    expect(err.message).toBe(message);
+    expect(err.status).toBe(422);
+    expect(isAmbiguousAnswer(err)).toBe(true);
+  });
+
+  it("обычная 422 (строка или ошибки валидации) — не «уточни запись»", async () => {
+    installBrowser();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ detail: "Запиши ответ." }, 422)));
+    const { apiFetch, isAmbiguousAnswer } = await load();
+    const err = await failure(apiFetch("/api/v1/practice/9/check", { method: "POST" }));
+    expect(err.message).toBe("Запиши ответ.");
+    expect(isAmbiguousAnswer(err)).toBe(false);
+  });
+});
+
 afterEach(() => vi.unstubAllGlobals());

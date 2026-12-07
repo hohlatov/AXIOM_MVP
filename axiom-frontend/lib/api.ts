@@ -2,10 +2,22 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 export class ApiError extends Error {
   status: number;
-  constructor(status: number, message: string) {
+  /** Машинный код ошибки, если сервер его прислал ({"detail": {"code", "message"}}). */
+  code?: string;
+  constructor(status: number, message: string, code?: string) {
     super(message);
     this.status = status;
+    this.code = code;
   }
+}
+
+/** Код ответа сервера «запись ответа неоднозначна» (axiom-backend/app/core/answer_notation.py, гипотеза E1). */
+export const AMBIGUOUS_ANSWER = "answer_ambiguous";
+
+/** Сервер не стал оценивать ответ: запись можно прочитать по-разному («-6 0»). В message — как её можно понять и
+ * как записать; ответ не засчитан и не записан, ученик исправляет запись и отправляет снова. */
+export function isAmbiguousAnswer(e: unknown): e is ApiError {
+  return e instanceof ApiError && e.code === AMBIGUOUS_ANSWER;
 }
 
 /**
@@ -69,6 +81,9 @@ function extractErrorDetail(body: unknown): string | null {
   // форме регистрации показывал бы "[object Object]" вместо текста ошибки.
   const detail = (body as { detail?: unknown } | null)?.detail;
   if (typeof detail === "string") return detail;
+  if (detail && typeof detail === "object" && !Array.isArray(detail) && "message" in detail) {
+    return String((detail as { message: unknown }).message);
+  }
   if (Array.isArray(detail)) {
     const messages = detail
       .map((e) => (e && typeof e === "object" && "msg" in e ? String((e as { msg: unknown }).msg) : null))
@@ -76,6 +91,14 @@ function extractErrorDetail(body: unknown): string | null {
     if (messages.length) return messages.join(", ");
   }
   return null;
+}
+
+function extractErrorCode(body: unknown): string | undefined {
+  const detail = (body as { detail?: unknown } | null)?.detail;
+  if (detail && typeof detail === "object" && !Array.isArray(detail) && "code" in detail) {
+    return String((detail as { code: unknown }).code);
+  }
+  return undefined;
 }
 
 export async function apiFetch<T>(
@@ -97,13 +120,15 @@ export async function apiFetch<T>(
 
   if (!res.ok) {
     let detail = "Что-то пошло не так. Попробуйте ещё раз.";
+    let code: string | undefined;
     try {
       const body = await res.json();
       detail = extractErrorDetail(body) ?? detail;
+      code = extractErrorCode(body);
     } catch {
       // тело не JSON — оставляем сообщение по умолчанию
     }
-    throw new ApiError(res.status, detail);
+    throw new ApiError(res.status, detail, code);
   }
 
   if (res.status === 204) return undefined as T;

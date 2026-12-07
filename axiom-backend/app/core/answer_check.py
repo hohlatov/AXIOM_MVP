@@ -8,16 +8,21 @@
 `(-∞; 2]` = `(-inf, 2]`, объединения (`∪`, латинская `U`, «и»), «беск» = ∞, запись неравенствами
 (`x < -4 или x > 8` = `(-∞; -4) ∪ (8; +∞)`, `-4 ≤ x < 8` = `[-4; 8)`).
 
+Числовые ответы (одно число или набор чисел) сверяются по значению по единому правилу записи
+(app/core/answer_notation.py, гипотеза E1): `x1=-6; x2=0` = `-6; 0`, `2 1/2` = `2,5`, а `-6 0` неоднозначно и не
+засчитывается — его уточняют до проверки (ambiguity_for_task).
+
 Осознанные ограничения: выражения (`2x+1`), текст и доказательства сравниваются как строки
 без пробелов и регистра; `2,3` — это десятичная дробь 2.3, а не два числа (как и раньше).
 """
 import re
 from fractions import Fraction
 
+from app.core import answer_notation as notation
+
 # Единицы, которые можно приписать к числу, не меняя ответа. Список закрытый: `2x` не должно
 # превращаться в `2`.
-_UNITS = ("руб", "р", "г", "кг", "т", "мм", "см", "дм", "км", "м", "л", "мл", "ч", "мин", "сек", "с",
-          "дней", "день", "дня", "шт", "км/ч", "м/с", "%", "м2", "м²", "см2", "см²")
+_UNITS = notation.UNITS   # один закрытый список единиц на оба разбора
 _UNIT_TAIL = re.compile(r"([-+]?\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?)(?:" + "|".join(
     re.escape(u) for u in sorted(_UNITS, key=len, reverse=True)) + r")\.?")
 _NUMBER = re.compile(r"([-+]?\d+(?:\.\d+)?)(?:/(\d+(?:\.\d+)?))?")
@@ -138,6 +143,12 @@ def normalize_answer(raw: str) -> str:
 
 
 def answers_match(submitted: str, correct: str) -> bool:
+    """Числовой эталон (одно число или набор) — по единому правилу записи (app/core/answer_notation.py), как у
+    проверщика её движка; остальное (интервалы, неравенства, выражения, текст) и нераспознанная запись — по
+    канонической форме."""
+    by_value = notation.same_value(submitted, correct)
+    if by_value is not None:
+        return by_value
     return normalize_answer(submitted) == normalize_answer(correct)
 
 
@@ -160,3 +171,15 @@ def task_answer_matches(answer: str, correct: str, options: list[str] | None = N
         return True
     expected = _option(options, correct)         # эталон — номер варианта, ученик написал его текст
     return expected is not None and answers_match(answer, expected)
+
+
+def ambiguity_for_task(answer: str | None, correct: str, options: list[str] | None = None) -> str | None:
+    """Текст «уточни запись», если ответ на числовое задание записан неоднозначно; иначе None. Задания с вариантами
+    не трогаем: там ответ — номер варианта или его текст."""
+    if not answer or options:
+        return None
+    ref = notation.reference(correct)
+    if ref is None:
+        return None
+    kind = notation.NUMBER if len(ref.values) == 1 else notation.NUMBER_SET
+    return notation.ambiguity(answer, kind, len(ref.values))

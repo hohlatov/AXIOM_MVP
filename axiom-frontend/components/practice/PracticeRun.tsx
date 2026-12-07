@@ -7,6 +7,7 @@ import { ReportProblem } from "@/components/ReportProblem";
 import { Skeleton } from "@/components/Skeleton";
 import { PracticeVisual } from "@/components/practice/PracticeVisual";
 import { ApiError, apiFetch } from "@/lib/api";
+import { clarification } from "@/lib/answerNotation";
 import { track } from "@/lib/analytics";
 import { useHelpEnabled } from "@/lib/auth";
 import {
@@ -84,9 +85,9 @@ export function PracticeRun({ number, branch, level, start, onExit }: {
       }
     } catch (e) {
       if (e instanceof ApiError && e.status === 409) { await next(); return; }
-      setError(e instanceof ApiError && e.status === 422 ? e.message
+      setError(clarification(e, "practice") ?? (e instanceof ApiError && e.status === 422 ? e.message
         : e instanceof ApiError && e.status === 503 ? "Проверка сейчас недоступна. Попробуй через минуту."
-        : "Не получилось проверить. Проверь соединение и попробуй ещё раз.");
+        : "Не получилось проверить. Проверь соединение и попробуй ещё раз."));
     } finally {
       setBusy(false);
     }

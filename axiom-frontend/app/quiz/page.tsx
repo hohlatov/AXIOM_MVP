@@ -8,6 +8,7 @@ import { MathText } from "@/components/MathText";
 import { TaskVisual } from "@/components/oge/TaskVisual";
 import { Button } from "@/components/ui";
 import { ApiError, apiFetch } from "@/lib/api";
+import { clarification } from "@/lib/answerNotation";
 import { track } from "@/lib/analytics";
 import type { OgeTask } from "@/lib/oge";
 import { QUIZ_KEY } from "@/lib/quiz";
@@ -62,7 +63,7 @@ export default function QuizPage() {
         track("quiz_finished", { correct: r.correct, estimate: r.part1_estimate });
       }
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Не получилось сохранить ответ");
+      setError(clarification(e, "quiz") ?? (e instanceof ApiError ? e.message : "Не получилось сохранить ответ"));
     } finally {
       setBusy(false);
     }
