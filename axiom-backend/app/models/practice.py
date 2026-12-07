@@ -43,6 +43,7 @@ class PracticeAttempt(Base):
     skill_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     difficulty: Mapped[int] = mapped_column(Integer, default=1)
     answer: Mapped[str] = mapped_column(String(500))
+    task_text: Mapped[str | None] = mapped_column(String(300), nullable=True)   # начало условия — для журнала действий
     assessment: Mapped[str] = mapped_column(String(16))                  # correct | partial | incorrect | skipped (быстрая проверка)
     assisted: Mapped[bool] = mapped_column(Boolean, default=False)       # после подсказки
     ai_used: Mapped[bool] = mapped_column(Boolean, default=False)

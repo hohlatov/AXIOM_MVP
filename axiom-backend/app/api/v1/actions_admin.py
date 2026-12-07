@@ -1,8 +1,13 @@
 """Журнал действий учеников в админке (docs/security/user-action-log.md). Только владелец (право actions.read).
 
-Одна лента из четырёх источников: действия, которые записал сервер (user_actions), события фронтенда
-(analytics_events), попытки практики (practice_attempts — с ответом и вердиктом) и вопросы ассистенту (только факт и
-длина, без текста). Каждый просмотр и выгрузка — запись в журнал сотрудников (admin_audit_log).
+Одна лента из пяти источников, по-русски (названия — app/core/action_titles.py):
+- ответы на задания всех разделов (task_attempts + задание: условие, ответ, эталон, вердикт; ответы входной проверки по
+  номерам ОГЭ — из её сессии);
+- ответы в практике №6–15 и в занятиях «Пути» (practice_attempts — с условием, ответом и вердиктом);
+- действия, которые записал сервер (user_actions); у непринятых ответов — что ввёл ученик и причина отказа;
+- события фронтенда (analytics_events);
+- вопросы ассистенту (только факт и длина, без текста).
+Каждый просмотр и выгрузка — запись в журнал сотрудников (admin_audit_log).
 """
 import csv
 import io
@@ -12,21 +17,24 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, Query, Response
 from pydantic import BaseModel
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.users_admin import mask_email
+from app.core import action_titles as T
 from app.core.admin import Staff, audit, require_permission
 from app.db.session import get_db
 from app.models.analytics import AnalyticsEvent, UserAction
 from app.models.assistant import ChatMessage, ChatSession
 from app.models.practice import PracticeAttempt
+from app.models.session import LearningSession
+from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
 
 router = APIRouter(prefix="/admin/actions", tags=["admin"])
 can_read = require_permission("actions.read")
 
-Kind = Literal["all", "action", "event", "practice", "assistant"]
+Kind = Literal["all", "answer", "action", "event", "practice", "assistant"]
 
 ROUTE_TITLES = {
     "/api/v1/assistant/chat": "Вопрос ассистенту",
@@ -80,8 +88,12 @@ ROUTE_TITLES = {
     "/api/v1/staff/invite/accept": "Принял приглашение в команду",
     "/api/v1/trainer/submit": "Ответ: тренажёр",
 }
-# Эти действия в ленте показаны подробнее своими источниками (попытка с ответом, вопрос ассистенту) — без дублей
-COVERED = {"/api/v1/practice/{number}/check", "/api/v1/assistant/chat"}
+# Принятые ответы видны подробнее своими строками (попытка с заданием, ответом и вердиктом) — действие не дублируем.
+# Непринятый ответ (код ≥ 400) попытки не оставил: его показываем действием — с тем, что ввёл ученик, и причиной.
+ANSWER_ROUTES = {"/api/v1/practice/{number}/check", "/api/v1/trainer/submit", "/api/v1/daily/answer",
+                 "/api/v1/oge/answer", "/api/v1/skills/answer", "/api/v1/lessons/{lesson_id}/answer",
+                 "/api/v1/placement/{placement_id}/answer"}
+CHAT_ROUTE = "/api/v1/assistant/chat"     # вопрос ассистенту — своей строкой (без текста)
 
 ASSESSMENT = {"correct": "верно", "partial": "частично", "incorrect": "неверно", "skipped": "пропущено"}
 
@@ -112,37 +124,106 @@ def _bounded(query, column, user_column, user_id, start, end, limit):
     return query.order_by(column.desc()).limit(limit)
 
 
-def _short(properties: dict) -> str:
-    return ", ".join(f"{k}={str(v)[:60]}" for k, v in list((properties or {}).items())[:6])
+def _action_line(a: UserAction) -> tuple[str, str]:
+    title = ROUTE_TITLES.get(a.route, f"{a.method} {a.route}")
+    params = dict(a.params or {})
+    answer, error = params.pop("answer", None), params.pop("error", None)
+    # id из адреса (занятия, сессии, паузы) читать человеку незачем — они остаются в выгрузке user_actions
+    parts = [f"№{v}" if k == "number" else f"{k}={v}" for k, v in params.items() if not k.endswith("_id")]
+    if a.status >= 400:
+        if a.route in ANSWER_ROUTES or answer is not None:
+            title = f"Ответ не принят · {title.removeprefix('Ответ: ')}"
+        if answer is not None:
+            parts.append(f"ввёл «{answer}»")
+        parts.append(f"{T.status_text(a.status)} (код {a.status})" + (f": {error}" if error else ""))
+    if a.duration_ms >= 3000:
+        parts.append(f"долго: {a.duration_ms / 1000:.1f} с")
+    return title, " · ".join(parts)
+
+
+def _verdict(correct: bool | None) -> str:
+    return {True: "верно", False: "неверно", None: "без проверки"}[correct]
+
+
+async def _task_answers(db: AsyncSession, user_id, start, end, limit) -> list[tuple]:
+    query = (select(TaskAttempt, TrainerTask.oge_number, TrainerTask.topic, TrainerTask.question,
+                    TrainerTask.correct_answer)
+             .join(TrainerTask, TrainerTask.id == TaskAttempt.task_id))
+    rows = []
+    for a, number, topic, question, correct in (await db.execute(_bounded(
+            query, TaskAttempt.created_at, TaskAttempt.user_id, user_id, start, end, limit))).all():
+        where = T.BLOCK_TITLES.get(a.session_block, a.session_block or "Тренажёр")
+        if a.session_block == "oge" and a.session_id:
+            where = "Вариант ОГЭ"
+        task = " ".join(x for x in (f"№{number}" if number else "", topic or "") if x)
+        answer = "«не знаю»" if a.submitted_answer == "не знаю" else f"ответ «{a.submitted_answer[:80]}»"
+        details = " · ".join(x for x in (f"«{T.task_snippet(question)}»", answer, f"эталон «{correct[:60]}»",
+                                         _verdict(a.is_correct)) if x)
+        rows.append((a.created_at, a.user_id, "answer", f"{where} · {task}" if task else where, details))
+    return rows
+
+
+async def _placement_answers(db: AsyncSession, user_id, start, end, limit) -> list[tuple]:
+    """Ответы входной проверки по номерам ОГЭ: лежат в её сессии (вердикт — у её движка, в итоге проверки)."""
+    query = select(LearningSession).where(LearningSession.mode == "placement")
+    if end:
+        query = query.where(LearningSession.started_at < end)
+    if start:
+        query = query.where(or_(LearningSession.finished_at.is_(None), LearningSession.finished_at >= start))
+    if user_id:
+        query = query.where(LearningSession.user_id == user_id)
+    rows = []
+    for s in (await db.scalars(query.order_by(LearningSession.started_at.desc()).limit(limit))).all():
+        if (s.plan or {}).get("engine") != "oge":
+            continue        # прежняя диагностика пишет обычные попытки — они уже в ленте
+        for a in s.plan.get("answers", []):
+            try:
+                at = datetime.fromisoformat(a["at"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if (start and at < start) or (end and at >= end):
+                continue
+            typed = a.get("typed", a.get("answer")) or ""
+            kind = "задание ОГЭ" if str(a.get("question_id", "")).startswith("oge:") else "лёгкое задание-проба"
+            number = f" · №{a['number']}" if a.get("number") else ""
+            details = (f"ответ «{typed[:80]}»" if typed else "«не знаю»") + f" · {kind}"
+            if a.get("answer") and a.get("answer") != typed:
+                details += f" · проверке ушло «{a['answer'][:60]}»"
+            rows.append((at, s.user_id, "answer", f"Входная проверка{number}", details + " · вердикт — в итоге проверки"))
+    return rows
 
 
 async def collect(db: AsyncSession, user_id: uuid.UUID | None, kind: str, since: date | None, until: date | None,
                   limit: int) -> list[ActionEntry]:
     start, end = _window(since, until)
     rows: list[tuple] = []   # (время, user_id, вид, заголовок, подробности)
+    if kind in ("all", "answer"):
+        rows += await _task_answers(db, user_id, start, end, limit)
+        rows += await _placement_answers(db, user_id, start, end, limit)
     if kind in ("all", "action"):
         query = select(UserAction)
         if kind == "all":
-            query = query.where(UserAction.route.not_in(COVERED))
+            query = query.where(UserAction.route != CHAT_ROUTE, or_(
+                UserAction.route.not_in(ANSWER_ROUTES), and_(UserAction.route.in_(ANSWER_ROUTES), UserAction.status >= 400)))
         for a in (await db.scalars(_bounded(query, UserAction.created_at, UserAction.user_id, user_id,
                                             start, end, limit))).all():
-            extra = ", ".join(f"{k}={v}" for k, v in (a.params or {}).items())
-            rows.append((a.created_at, a.user_id, "action", ROUTE_TITLES.get(a.route, f"{a.method} {a.route}"),
-                         f"{extra + ' · ' if extra else ''}код {a.status}, {a.duration_ms} мс"))
+            rows.append((a.created_at, a.user_id, "action", *_action_line(a)))
     if kind in ("all", "event"):
         query = select(AnalyticsEvent).where(AnalyticsEvent.user_id.is_not(None))
+        if kind == "all":
+            query = query.where(AnalyticsEvent.event_name.not_in(T.DUPLICATED_BY_ANSWERS))
         for e in (await db.scalars(_bounded(query, AnalyticsEvent.occurred_at, AnalyticsEvent.user_id, user_id,
                                             start, end, limit))).all():
-            rows.append((e.occurred_at, e.user_id, "event", e.event_name,
-                         " · ".join(x for x in (e.page or "", _short(e.properties)) if x)))
+            rows.append((e.occurred_at, e.user_id, "event", *T.event_line(e.event_name, e.page, e.properties)))
     if kind in ("all", "practice"):
         for p in (await db.scalars(_bounded(select(PracticeAttempt), PracticeAttempt.created_at,
                                             PracticeAttempt.user_id, user_id, start, end, limit))).all():
             branch = f", ветка {p.branch}" if p.branch else ""
-            title = (f"Занятие по карточкам №{p.number}, этап {p.session_block}" if p.session_id
-                     else f"Практика №{p.number}{branch}")
+            title = (f"Занятие «Пути» №{p.number} · {T.LESSON_STAGES.get(p.session_block, p.session_block)}"
+                     if p.session_id else f"Практика №{p.number}{branch}")
+            task = f"«{T.task_snippet(p.task_text)}» · " if p.task_text else ""
             rows.append((p.created_at, p.user_id, "practice", title,
-                         f"ответ «{p.answer[:80]}» — {ASSESSMENT.get(p.assessment, p.assessment)}"
+                         f"{task}ответ «{p.answer[:80]}» — {ASSESSMENT.get(p.assessment, p.assessment)}"
                          f"{', после подсказки' if p.assisted else ''}"))
     if kind in ("all", "assistant"):
         query = (select(ChatMessage.created_at, ChatSession.user_id, ChatSession.subject,

@@ -282,7 +282,7 @@ async def _answer_oge(db: AsyncSession, s: LearningSession, payload: PlacementAn
     typed = (payload.answer or "").strip()
     answer = await _placement_engine_answer(db, q, typed)
     answers = [*plan.get("answers", []), {"question_id": q["id"], "answer": answer, "typed": typed,
-                                          "at": datetime.now(timezone.utc).isoformat()}]
+                                          "number": q.get("number"), "at": datetime.now(timezone.utc).isoformat()}]
     try:
         data = await _engine({**plan, "answers": answers})
     except _Outdated:

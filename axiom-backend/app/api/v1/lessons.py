@@ -704,7 +704,7 @@ async def _answer_card(db: AsyncSession, user: User, session: LearningSession, p
     xp = await _card_xp(db, user, session, card["id"], now) if correct and stage != "check" else 0
     db.add(PracticeAttempt(
         user_id=user.id, number=plan["number"], branch=plan.get("card_branch") or "", task_id=card["id"],
-        skill_id=card.get("skill_id"), difficulty=int(card.get("difficulty") or 1), answer=answer or "не знаю",
+        task_text=str(card.get("statement") or "")[:300] or None, skill_id=card.get("skill_id"), difficulty=int(card.get("difficulty") or 1), answer=answer or "не знаю",
         assessment="correct" if correct else assessment, assisted=bool(data.get("assisted")),
         ai_used=bool(data.get("ai_used")), session_id=session.id, session_block=stage))
     if data.get("receipt"):

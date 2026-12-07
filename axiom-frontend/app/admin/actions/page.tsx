@@ -3,9 +3,15 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { AdminShell } from "@/components/AdminShell";
+import { MathText } from "@/components/MathText";
 import { Skeleton } from "@/components/Skeleton";
 import { Button, Notice, TextField } from "@/components/ui";
 import { ApiError, apiDownload, apiFetch } from "@/lib/api";
+
+/** Строка, на которую стоит посмотреть при разборе ошибок: ответ не принят или сервер упал. */
+function problem(e: Entry): boolean {
+  return e.title.startsWith("Ответ не принят") || /\(код 5\d\d\)/.test(e.details);
+}
 
 type Entry = {
   at: string; user_id: string | null; user: string | null; group: string | null; kind: string; title: string; details: string;
@@ -13,10 +19,11 @@ type Entry = {
 type UserRow = { id: string; email: string | null };
 
 const KINDS: [string, string][] = [
-  ["all", "Все"], ["action", "Действия"], ["event", "Переходы и события"], ["practice", "Практика"], ["assistant", "Ассистент"],
+  ["all", "Все"], ["answer", "Ответы"], ["practice", "Практика и занятия «Пути»"], ["action", "Действия"],
+  ["event", "Переходы и события"], ["assistant", "Ассистент"],
 ];
 const KIND_LABEL: Record<string, string> = {
-  action: "действие", event: "событие", practice: "практика", assistant: "ассистент",
+  answer: "ответ", action: "действие", event: "событие", practice: "практика", assistant: "ассистент",
 };
 
 /**
@@ -124,8 +131,9 @@ function Actions() {
                     {e.group === "control" && <span className="ml-1 text-muted">· контроль</span>}
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 text-xs text-muted">{KIND_LABEL[e.kind] ?? e.kind}</td>
-                  <td className="px-3 py-2">{e.title}</td>
-                  <td className="px-3 py-2 text-xs text-muted">{e.details}</td>
+                  <td className={`px-3 py-2 ${problem(e) ? "text-brick" : ""}`}>{e.title}</td>
+                  {/* условия заданий и ответы — с формулами: KaTeX с trust:false, остальное React экранирует сам */}
+                  <td className="px-3 py-2 text-xs text-muted"><MathText text={e.details} /></td>
                 </tr>
               ))}
             </tbody>

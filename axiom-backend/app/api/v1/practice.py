@@ -208,6 +208,7 @@ async def check(number: int, body: PracticeAnswerIn, user: User = Depends(get_cu
         await ai_budget.record("hint", user.id)
     assessment = data.get("assessment") if data.get("assessment") in ("correct", "partial", "incorrect") else "incorrect"
     db.add(PracticeAttempt(user_id=user.id, number=number, branch=state.branch, task_id=task["id"],
+                           task_text=str(task.get("statement") or "")[:300] or None,
                            skill_id=task.get("skill_id"), difficulty=task["difficulty"], answer=answer,
                            assessment=assessment, assisted=bool(data.get("assisted")), ai_used=bool(data.get("ai_used"))))
     if data.get("receipt"):
