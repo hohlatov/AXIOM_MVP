@@ -254,3 +254,22 @@ async def test_answer_notation_before_her_engine(client, auth_headers, engine):
     async with db_session.AsyncSessionLocal() as db:
         attempts = (await db.scalars(select(PracticeAttempt))).all()
     assert [a.answer for a in attempts] == ["x = 7 см"]
+
+
+async def test_resent_answer_with_the_same_key_is_checked_once(client, auth_headers, engine):
+    """Гипотеза E3: ответ дошёл, ответ сервера — нет, ученик отправил тот же ответ снова. Вторая попытка не пишется,
+    движок второй раз не вызывается, результат тот же. Новый ключ — новая попытка, как раньше."""
+    import uuid
+    headers, _ = auth_headers
+    task = (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()
+    key = {**headers, "Idempotency-Key": str(uuid.uuid4())}
+    body = {"task_id": task["id"], "answer": "5"}
+    first = await client.post("/api/v1/practice/7/check", json=body, headers=key)
+    checks = sum(1 for path, _ in engine.calls if path == "check")
+    again = await client.post("/api/v1/practice/7/check", json=body, headers=key)
+    assert first.status_code == again.status_code == 200 and again.json() == first.json()
+    assert sum(1 for path, _ in engine.calls if path == "check") == checks
+    assert (await client.post("/api/v1/practice/7/check", json=body,
+                              headers={**headers, "Idempotency-Key": str(uuid.uuid4())})).status_code == 200
+    async with db_session.AsyncSessionLocal() as db:
+        assert await db.scalar(select(func.count()).select_from(PracticeAttempt)) == 2

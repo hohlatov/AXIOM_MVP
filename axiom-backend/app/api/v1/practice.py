@@ -14,6 +14,7 @@ practice_attempts: попытки, ошибки и подсказки остаю
 import logging
 import re
 import time
+import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
@@ -21,7 +22,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
-from app.core import ai_budget, ai_client
+from app.core import ai_budget, ai_client, idempotency
 from app.core import answer_notation as notation
 from app.core.config import settings
 from app.core.experiment import help_guard
@@ -192,7 +193,12 @@ async def next_task(number: int, body: PracticeNextIn, user: User = Depends(get_
 
 @router.post("/{number}/check", response_model=PracticeCheckOut,
              dependencies=[Depends(require_practice), Depends(user_write_limit)])
-async def check(number: int, body: PracticeAnswerIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+async def check(number: int, body: PracticeAnswerIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db),
+                key: uuid.UUID | None = Depends(idempotency.idempotency_key)):
+    # Idempotency-Key: повтор того же ответа после обрыва получает сохранённый результат — без второй попытки и без
+    # второго вызова её движка (гипотеза E3, app/core/idempotency.py)
+    if key is not None and (saved := await idempotency.claim(db, user.id, key, "practice_check")) is not None:
+        return PracticeCheckOut(**saved)
     state = await _state(db, user, number, await _branch(number, body.branch))
     task = _current(state, body.task_id)
     answer = body.answer.strip()
@@ -217,10 +223,13 @@ async def check(number: int, body: PracticeAnswerIn, user: User = Depends(get_cu
         state.task, state.help_token = None, None
     elif data.get("help_token"):
         state.help_token = data["help_token"]      # подсказку показали: следующий верный ответ — «с помощью»
-    out = await _progress(state)
+    result = PracticeCheckOut(correct=bool(data.get("correct")), assessment=assessment, verdict=str(data.get("verdict") or ""),
+                              hint=str(data.get("hint") or "")[:3000], lesson=_lesson(data.get("lesson")),
+                              progress=await _progress(state))
+    if key is not None:
+        await idempotency.remember(db, user.id, key, result.model_dump(mode="json"))
     await db.commit()
-    return PracticeCheckOut(correct=bool(data.get("correct")), assessment=assessment, verdict=str(data.get("verdict") or ""),
-                            hint=str(data.get("hint") or "")[:3000], lesson=_lesson(data.get("lesson")), progress=out)
+    return result
 
 
 @router.post("/{number}/hint", response_model=PracticeHintOut,

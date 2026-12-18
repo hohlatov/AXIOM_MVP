@@ -1,6 +1,6 @@
 # Стенд замера E3 (docs/qa/e3-answers-bad-network.md). Накладывается на основной docker-compose.yml:
 #   docker compose -f docker-compose.yml -f docs/qa/e3/docker-compose.e3.yml up -d stand
-#   docker compose -f docker-compose.yml -f docs/qa/e3/docker-compose.e3.yml run --rm runner
+#   docker compose -f docker-compose.yml -f docs/qa/e3/docker-compose.e3.yml --profile e3 run --rm --no-deps runner   (бэкенд уже поднят: иначе compose перезапустит его на старте)
 # Только локально: учётки и база — от разработки, данных учеников здесь нет.
 services:
   backend:

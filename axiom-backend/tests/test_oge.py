@@ -642,3 +642,77 @@ async def test_variant_history_shows_growth_between_mocks(client):
     assert [v["points"] for v in history["variants"]] == [4, 3]
     assert history["delta"] == 1 and history["gained"] == [9, 10] and history["lost"] == [8]
     assert history["mock_due"] is False
+
+
+# --- Ключ повтора (гипотеза E3, docs/qa/e3-answers-bad-network.md) -------------------------------------------------
+
+async def _attempts(task_id) -> int:
+    async with db_session.AsyncSessionLocal() as db:
+        return await db.scalar(select(func.count()).select_from(TaskAttempt).where(TaskAttempt.task_id == task_id))
+
+
+async def test_resent_answer_with_the_same_key_is_recorded_once(client):
+    headers = await login(client, "e3-repeat@example.com")
+    t = await oge_task(9)
+    key = {**headers, "Idempotency-Key": str(uuid.uuid4())}
+    body = {"task_id": str(t.id), "answer": t.correct_answer}
+    before = await _attempts(t.id)
+    first = await client.post("/api/v1/oge/answer", headers=key, json=body)
+    again = await client.post("/api/v1/oge/answer", headers=key, json=body)
+    assert first.status_code == again.status_code == 200
+    assert again.json() == first.json() and first.json()["xp_awarded"] > 0   # тот же вердикт и те же XP, без нового начисления
+    assert await _attempts(t.id) == before + 1
+
+
+async def test_simultaneous_requests_with_one_key_make_one_attempt(client):
+    """Первый запрос задержан обрывом и приходит вместе с повтором: уникальный индекс держит второй до конца первого."""
+    headers = await login(client, "e3-race@example.com")
+    t = await oge_task(10)
+    key = {**headers, "Idempotency-Key": str(uuid.uuid4())}
+    body = {"task_id": str(t.id), "answer": "12345"}
+    before = await _attempts(t.id)
+    a, b = await asyncio.gather(*(client.post("/api/v1/oge/answer", headers=key, json=body) for _ in range(2)))
+    assert a.status_code == b.status_code == 200 and a.json() == b.json()
+    assert await _attempts(t.id) == before + 1
+
+
+async def test_new_key_or_no_key_is_a_new_attempt_and_keys_are_per_student(client):
+    t = await oge_task(11)
+    body = {"task_id": str(t.id), "answer": "1"}
+    shared = str(uuid.uuid4())
+    before = await _attempts(t.id)
+    for email in ("e3-one@example.com", "e3-two@example.com"):     # тот же ключ у другого ученика — его собственный
+        headers = await login(client, email)
+        assert (await client.post("/api/v1/oge/answer", headers={**headers, "Idempotency-Key": shared}, json=body)).status_code == 200
+    headers = await login(client, "e3-one@example.com")
+    assert (await client.post("/api/v1/oge/answer", headers={**headers, "Idempotency-Key": str(uuid.uuid4())}, json=body)).status_code == 200
+    assert (await client.post("/api/v1/oge/answer", headers=headers, json=body)).status_code == 200     # старый клиент без ключа
+    assert (await client.post("/api/v1/oge/answer", headers=headers, json=body)).status_code == 200
+    assert await _attempts(t.id) == before + 5
+
+
+async def test_failed_request_does_not_use_up_the_key_and_bad_key_is_rejected(client):
+    headers = await login(client, "e3-fail@example.com")
+    t20, t9 = await oge_task(20), await oge_task(9)
+    key = {**headers, "Idempotency-Key": str(uuid.uuid4())}
+    assert (await client.post("/api/v1/oge/answer", headers=key, json={"task_id": str(t20.id), "answer": "1"})).status_code == 422
+    before = await _attempts(t9.id)
+    assert (await client.post("/api/v1/oge/answer", headers=key, json={"task_id": str(t9.id), "answer": "1"})).status_code == 200
+    assert await _attempts(t9.id) == before + 1
+    bad = {**headers, "Idempotency-Key": "not-a-uuid"}
+    assert (await client.post("/api/v1/oge/answer", headers=bad, json={"task_id": str(t9.id), "answer": "1"})).status_code == 422
+
+
+async def test_old_keys_are_purged():
+    from datetime import datetime, timedelta, timezone
+    from app.core.idempotency import purge_old_keys
+    from app.models.idempotency import IdempotencyKey
+    async with db_session.AsyncSessionLocal() as db:
+        user = User(email="e3-purge@example.com", password_hash="x", grade=9)
+        db.add(user)
+        await db.flush()
+        db.add(IdempotencyKey(user_id=user.id, key=uuid.uuid4(), scope="oge_answer", response={},
+                              created_at=datetime.now(timezone.utc) - timedelta(hours=25)))
+        db.add(IdempotencyKey(user_id=user.id, key=uuid.uuid4(), scope="oge_answer", response={}))
+        await db.commit()
+    assert await purge_old_keys() == 1

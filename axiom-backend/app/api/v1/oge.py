@@ -26,6 +26,7 @@ from app.content.task_edits import active_task
 from app.core import progress as rules
 from app.core.config import settings
 from app.core.experiment import help_guard
+from app.core import idempotency
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.session import LearningSession
@@ -258,9 +259,15 @@ async def finish_variant(variant_id: uuid.UUID, user: User = Depends(get_current
 
 
 @router.post("/answer", response_model=OgeAnswerOut, dependencies=[Depends(require_oge), Depends(user_write_limit)])
-async def answer(payload: OgeAnswerIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+async def answer(payload: OgeAnswerIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db),
+                 key: uuid.UUID | None = Depends(idempotency.idempotency_key)):
     """Ответ на задание ОГЭ — из варианта или из тренировки по номерам. В варианте номер засчитывается решённым
-    после первого верного ответа; повторные попытки разрешены, как на тренировке."""
+    после первого верного ответа; повторные попытки разрешены, как на тренировке.
+
+    Idempotency-Key: повтор того же ответа после обрыва (ответ сервера не дошёл) получает сохранённый ответ и не
+    записывается второй раз (гипотеза E3, app/core/idempotency.py)."""
+    if key is not None and (saved := await idempotency.claim(db, user.id, key, "oge_answer")) is not None:
+        return OgeAnswerOut(**saved)
     task = await _oge_task(db, payload.task_id)
     if task.oge_number in PART2:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -278,20 +285,23 @@ async def answer(payload: OgeAnswerIn, user: User = Depends(get_current_user), d
     solved = None
     if session:
         answers = dict(session.plan.get("answers", {}))
-        key = str(task.oge_number)
-        answers[key] = bool(answers.get(key)) or attempt.is_correct
+        num = str(task.oge_number)
+        answers[num] = bool(answers.get(num)) or attempt.is_correct
         session.plan = {**session.plan, "answers": answers}   # новый dict: JSONB отслеживается по присваиванию
         solved = sum(1 for ok in answers.values() if ok)
-    await db.commit()
 
-    level_after = rules.level_for_xp(await xp_total(db, user.id))
-    return OgeAnswerOut(
+    level_after = rules.level_for_xp(await xp_total(db, user.id))   # до commit: ответ сохраняется при ключе
+    out = OgeAnswerOut(
         is_correct=attempt.is_correct, correct_answer=task.correct_answer, explanation=task.explanation,
         xp_awarded=progress.xp_awarded, xp_total=level_after.xp_total, level=level_after.level,
         level_up=level_after.level > level_before, mistake_id=progress.mistake_id, mistakes_fixed=progress.mistakes_fixed,
         error_code=progress.error_code, error_title=progress.error_title, error_hint=progress.error_hint,
         variant_solved=solved,
     )
+    if key is not None:
+        await idempotency.remember(db, user.id, key, out.model_dump(mode="json"))
+    await db.commit()
+    return out
 
 
 # --- Подсказки 1–4 (фаза 4) ------------------------------------------------------------------------------------------

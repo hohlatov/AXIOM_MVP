@@ -7,6 +7,7 @@ import { ReportProblem } from "@/components/ReportProblem";
 import { Skeleton } from "@/components/Skeleton";
 import { PracticeVisual } from "@/components/practice/PracticeVisual";
 import { ApiError, apiFetch } from "@/lib/api";
+import { answerKey } from "@/lib/answerKey";
 import { clarification } from "@/lib/answerNotation";
 import { track } from "@/lib/analytics";
 import { useHelpEnabled } from "@/lib/auth";
@@ -69,8 +70,10 @@ export function PracticeRun({ number, branch, level, start, onExit }: {
     setBusy(true);
     setError(null);
     try {
+      // повтор того же ответа после обрыва уходит с тем же ключом — сервер не засчитает его второй раз (E3)
       const r = await apiFetch<PracticeCheck>(`/api/v1/practice/${number}/check`, {
         method: "POST", body: JSON.stringify({ branch, task_id: task.id, answer }),
+        headers: { "Idempotency-Key": answerKey(`practice:${number}:${branch}`, task.id, answer) },
       });
       track(r.correct ? "task_completed" : "task_failed", { task_id: task.id, source: "practice", number, assisted: !!help });
       if (r.correct && r.progress.completed_stages > progress.completed_stages) {

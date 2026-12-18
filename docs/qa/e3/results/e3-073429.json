@@ -1,0 +1,216 @@
+{
+ "report": {
+  "run": "073429",
+  "mode": "clean",
+  "started": 1797579269.245669,
+  "outages": [],
+  "params": {
+   "loss": 0.05,
+   "outage_s": [
+    3,
+    15
+   ],
+   "gap_s": [
+    20,
+    60
+   ],
+   "slow_3g": {
+    "offline": false,
+    "latency": 2000,
+    "downloadThroughput": 50000.0,
+    "uploadThroughput": 50000.0
+   },
+   "patience_s": 60,
+   "retry_pause_s": 5,
+   "max_tries": 5
+  },
+  "sections": {
+   "practice": {
+    "answers": 6,
+    "lost": 0,
+    "lost_pct": 0.0,
+    "duplicated": 0,
+    "extra_rows": 0,
+    "gave_up": 0,
+    "retried": 0,
+    "reloads": 0,
+    "after_outage_n": 0,
+    "after_outage_median_s": null,
+    "after_outage_p95_s": null
+   },
+   "oge": {
+    "answers": 6,
+    "lost": 0,
+    "lost_pct": 0.0,
+    "duplicated": 0,
+    "extra_rows": 0,
+    "gave_up": 0,
+    "retried": 0,
+    "reloads": 0,
+    "after_outage_n": 0,
+    "after_outage_median_s": null,
+    "after_outage_p95_s": null
+   },
+   "all": {
+    "answers": 12,
+    "lost": 0,
+    "lost_pct": 0.0,
+    "duplicated": 0,
+    "extra_rows": 0,
+    "gave_up": 0,
+    "retried": 0,
+    "reloads": 0,
+    "after_outage_n": 0,
+    "after_outage_median_s": null,
+    "after_outage_p95_s": null
+   }
+  },
+  "students_failed": []
+ },
+ "records": [
+  {
+   "student": 0,
+   "email": "e3_073429_00@example.com",
+   "section": "practice",
+   "answer": "742900000",
+   "clicks": [
+    1797579275.011737
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579275.374867
+  },
+  {
+   "student": 1,
+   "email": "e3_073429_01@example.com",
+   "section": "practice",
+   "answer": "742901000",
+   "clicks": [
+    1797579275.0595753
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579275.4215727
+  },
+  {
+   "student": 0,
+   "email": "e3_073429_00@example.com",
+   "section": "practice",
+   "answer": "742900001",
+   "clicks": [
+    1797579277.8200884
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579278.18121
+  },
+  {
+   "student": 1,
+   "email": "e3_073429_01@example.com",
+   "section": "practice",
+   "answer": "742901001",
+   "clicks": [
+    1797579278.2045035
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579278.5670822
+  },
+  {
+   "student": 0,
+   "email": "e3_073429_00@example.com",
+   "section": "practice",
+   "answer": "742900002",
+   "clicks": [
+    1797579280.21219
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579280.564432
+  },
+  {
+   "student": 1,
+   "email": "e3_073429_01@example.com",
+   "section": "practice",
+   "answer": "742901002",
+   "clicks": [
+    1797579283.7574704
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579284.112146
+  },
+  {
+   "student": 0,
+   "email": "e3_073429_00@example.com",
+   "section": "oge",
+   "answer": "842900000",
+   "clicks": [
+    1797579286.6922994
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579287.0736446
+  },
+  {
+   "student": 1,
+   "email": "e3_073429_01@example.com",
+   "section": "oge",
+   "answer": "842901000",
+   "clicks": [
+    1797579288.2738802
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579288.6314862
+  },
+  {
+   "student": 0,
+   "email": "e3_073429_00@example.com",
+   "section": "oge",
+   "answer": "842900001",
+   "clicks": [
+    1797579291.250678
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579291.6094832
+  },
+  {
+   "student": 1,
+   "email": "e3_073429_01@example.com",
+   "section": "oge",
+   "answer": "842901001",
+   "clicks": [
+    1797579291.8742285
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579292.2288811
+  },
+  {
+   "student": 1,
+   "email": "e3_073429_01@example.com",
+   "section": "oge",
+   "answer": "842901002",
+   "clicks": [
+    1797579296.8481195
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579297.2091463
+  },
+  {
+   "student": 0,
+   "email": "e3_073429_00@example.com",
+   "section": "oge",
+   "answer": "842900002",
+   "clicks": [
+    1797579297.4415452
+   ],
+   "reloads": 0,
+   "outcome": "done",
+   "finished": 1797579297.7931702
+  }
+ ]
+}

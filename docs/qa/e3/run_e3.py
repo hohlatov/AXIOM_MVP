@@ -10,7 +10,7 @@
 перезагружает страницу и отправляет тот же ответ заново. После 5 попыток сдаётся. Это и есть «отправлять вручную».
 
 Запуск (из корня репозитория, см. документ): docker compose -f docker-compose.yml -f docs/qa/e3/docker-compose.e3.yml
---profile e3 run --rm runner python run_e3.py [--clean] [--students 10] [--answers 50]
+--profile e3 run --rm --no-deps runner python run_e3.py [--clean] [--students 10] [--answers 50]
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ from playwright.async_api import Browser, Page, async_playwright
 STAND = os.environ.get("STAND_URL", "http://stand")
 HEADERS = {"X-Requested-With": "axiom"}           # защитный заголовок API (axiom-frontend/lib/api.ts)
 SLOW_3G = {"offline": False, "latency": 2000, "downloadThroughput": 400_000 / 8, "uploadThroughput": 400_000 / 8}
-PATIENCE_S = 60        # столько ученик ждёт крутящуюся проверку, потом перезагружает страницу
+PATIENCE = {"s": 60}   # столько ученик ждёт крутящуюся проверку, потом перезагружает страницу (--patience)
 RETRY_PAUSE_S = 5      # пауза перед повторным нажатием после ошибки
 MAX_TRIES = 5          # после стольких попыток ученик сдаётся
 LOSS = 0.05
@@ -171,7 +171,7 @@ async def answer_once(page: Page, section: Section, value: str, rec: dict) -> st
     await section.field(page).fill(value, timeout=30_000)
     rec["clicks"].append(time.time())
     await section.submit(page).click(timeout=30_000)
-    deadline = time.time() + PATIENCE_S
+    deadline = time.time() + PATIENCE["s"]
     await asyncio.sleep(0.3)
     while time.time() < deadline:
         if not await busy(page, section):
@@ -246,7 +246,7 @@ def db_rows(run: str) -> dict[str, list[datetime]]:
 def analyse(run: str, records: list, outages: list[tuple[float, float]], clean: bool, started: float) -> dict:
     rows = db_rows(run)
     out = {"run": run, "mode": "clean" if clean else "bad_network", "started": started, "outages": outages,
-           "params": {"loss": LOSS, "outage_s": OUTAGE_S, "gap_s": GAP_S, "slow_3g": SLOW_3G, "patience_s": PATIENCE_S,
+           "params": {"loss": LOSS, "outage_s": OUTAGE_S, "gap_s": GAP_S, "slow_3g": SLOW_3G, "patience_s": PATIENCE["s"],
                       "retry_pause_s": RETRY_PAUSE_S, "max_tries": MAX_TRIES}, "sections": {}}
     for sec in ("practice", "oge", "all"):
         recs = [r for r in records if sec == "all" or r["section"] == sec]
@@ -279,7 +279,9 @@ async def main() -> None:
     ap.add_argument("--students", type=int, default=10)
     ap.add_argument("--answers", type=int, default=50, help="ответов в каждом разделе на ученика")
     ap.add_argument("--seed", type=int, default=20261218)
+    ap.add_argument("--patience", type=int, default=60, help="через сколько секунд «Проверяем…» ученик обновляет страницу")
     args = ap.parse_args()
+    PATIENCE["s"] = args.patience
     run = datetime.now().strftime("%m%d%H%M%S")[-6:]
     records: list = []
     net = Network(args.seed)

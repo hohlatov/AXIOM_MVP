@@ -148,6 +148,11 @@ async def loop() -> None:
             await purge_old_actions()
         except Exception:
             logger.exception("очистка журнала действий упала — повтор через минуту")
+        try:
+            from app.core.idempotency import purge_old_keys   # ключи повтора ответов (E3): срок хранения сутки
+            await purge_old_keys()
+        except Exception:
+            logger.exception("очистка ключей повтора упала — повтор через минуту")
         await asyncio.sleep(60)
 
 

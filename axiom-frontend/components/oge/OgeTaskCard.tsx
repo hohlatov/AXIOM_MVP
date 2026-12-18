@@ -10,6 +10,7 @@ import { OgeHintPanel } from "@/components/oge/OgeHintPanel";
 import { ReportProblem } from "@/components/ReportProblem";
 import { TaskVisual } from "@/components/oge/TaskVisual";
 import { apiFetch } from "@/lib/api";
+import { answerKey } from "@/lib/answerKey";
 import { clarification } from "@/lib/answerNotation";
 import { useHelpEnabled } from "@/lib/auth";
 import { track } from "@/lib/analytics";
@@ -53,8 +54,10 @@ export function OgeTaskCard({
     setError(null);
     setSent(value);
     try {
+      // повтор того же ответа после обрыва уходит с тем же ключом — сервер не засчитает его второй раз (E3)
       const r = await apiFetch<OgeAnswer>("/api/v1/oge/answer", {
         method: "POST",
+        headers: { "Idempotency-Key": answerKey("oge", task.id, value, variantId ?? "") },
         body: JSON.stringify({ task_id: task.id, answer: value, variant_id: variantId ?? null }),
       });
       track(r.is_correct ? "task_completed" : "task_failed", {
