@@ -1,8 +1,10 @@
-# Стенд E3: сайт и API на одном адресе, как на проде (deploy/prod/Caddyfile), без HTTPS
+# Стенд E2/E3: сайт и API на одном адресе и то же сжатие, как на проде (deploy/prod/Caddyfile), без HTTPS
 {
 	admin off
 }
 :80 {
+	encode zstd gzip
+
 	handle /api/* {
 		reverse_proxy backend:8000
 	}
