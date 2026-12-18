@@ -1,6 +1,6 @@
 """
 Замер задержек API под нагрузкой — инструмент для инженерных гипотез
-(docs/product/hypotheses-engineering.md). Повторяемо: один и тот же сценарий, заданные
+(docs/product/archive/hypotheses-engineering-2026-10.md). Повторяемо: один и тот же сценарий, заданные
 число одновременных учеников и размер истории, на выходе p50/p95/p99 и доля ошибок по каждому запросу.
 
   python -m scripts.bench_api lesson --users 50 --history 0       # цикл занятия

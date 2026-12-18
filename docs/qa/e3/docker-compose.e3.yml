@@ -1,0 +1,42 @@
+# Стенд замера E3 (docs/qa/e3-answers-bad-network.md). Накладывается на основной docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docs/qa/e3/docker-compose.e3.yml up -d stand
+#   docker compose -f docker-compose.yml -f docs/qa/e3/docker-compose.e3.yml run --rm runner
+# Только локально: учётки и база — от разработки, данных учеников здесь нет.
+services:
+  backend:
+    environment:
+      AI_SERVICE_MOCK: "false"          # практика работает на движке axiom-ai из этого же compose
+      FRONTEND_URL: http://stand        # браузеры открывают сайт по этому адресу (CORS и проверка Origin)
+
+  frontend:
+    image: axiom-frontend:e3            # собран с NEXT_PUBLIC_API_URL= (API на том же адресе, как на проде)
+    build:
+      context: ./axiom-frontend
+      args:
+        NEXT_PUBLIC_API_URL: ""
+
+  stand:
+    image: caddy:2.8.4-alpine
+    volumes:
+      - ./docs/qa/e3/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - backend
+      - frontend
+
+  runner:
+    build:
+      context: ./docs/qa/e3
+      dockerfile: Dockerfile.runner
+    image: axiom-e3-runner
+    cap_add:
+      - NET_ADMIN                       # iptables: потеря пакетов и обрывы только между браузерами и stand
+    env_file:
+      - .env                            # DATABASE_URL — для сверки ответов с базой после прогона
+    environment:
+      STAND_URL: http://stand
+    volumes:
+      - ./docs/qa/e3:/e3
+    shm_size: 2gb
+    depends_on:
+      - stand
+    profiles: ["e3"]

@@ -1,0 +1,5 @@
+# Браузеры стенда E3: Playwright той же версии, что в axiom-frontend/package.json, плюс iptables для плохой связи
+FROM mcr.microsoft.com/playwright/python:v1.64.0-noble
+RUN apt-get update && apt-get install -y --no-install-recommends iptables iproute2 && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir playwright==1.64.0 "psycopg[binary]==3.2.3"
+WORKDIR /e3

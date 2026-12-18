@@ -112,7 +112,7 @@
 | E2E (Playwright) | 17 | `npx playwright test` |
 | CI (GitHub Actions) | 7 задач на каждый push | [ci.md](qa/ci.md) |
 
-## 9. Нагрузка (замер, [hypotheses-engineering.md](product/hypotheses-engineering.md))
+## 9. Нагрузка (замер, [hypotheses-engineering.md](product/archive/hypotheses-engineering-2026-10.md))
 
 - Один процесс backend: **200 одновременных учеников**, p95 ответа в занятии ≤ 61 мс, 0% ошибок; колено 200–300; потолок ≈ 35 запросов/с.
 - Наши накладные расходы на чат ≈ 22 мс; задержку определяет модель (p50 4 с, p95 9,5 с).
