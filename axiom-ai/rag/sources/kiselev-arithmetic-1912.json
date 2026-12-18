@@ -1,0 +1,18 @@
+{
+  "source_id": "kiselev-arithmetic-1912",
+  "title": "Систематический курс арифметики",
+  "author": "А. П. Киселёв",
+  "year": 1912,
+  "edition": "Изд. 1912 г. (репринт: Орёл, Изд-во ОГУ, 2002); орфография приведена к современной",
+  "language": "ru",
+  "source_type": "scanned_djvu",
+  "rag_role": "subject",
+  "license": "Общественное достояние (автор умер в 1940 году; текст издания 1912 года)",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://sheba.spb.ru/shkola/arifmetika1912-2002.htm",
+  "permission_confirmed_by_user": true,
+  "public_distribution": true,
+  "scope": "Отдел VI, гл. VII «Задачи на смешение и сплавы» (§ 255–259)",
+  "excluded_alternatives": "Предисловие и оформление репринта 2002 года не используются — только текст Киселёва 1912 года.",
+  "notes": "Текст переписан по изображениям страниц репринта, дореформенная орфография заменена современной без изменения слов автора. Этот раздел убран из переработки А. Я. Хинчина 1938 года."
+}

@@ -1,0 +1,19 @@
+{
+  "source_id": "tumanov-search-1969",
+  "title": "Поиск решения задачи",
+  "author": "С. И. Туманов",
+  "year": 1969,
+  "edition": "М.: Просвещение, 1969",
+  "language": "ru",
+  "source_type": "scanned_pdf",
+  "rag_role": "subject",
+  "license": "Требуется разрешение правообладателя (переговоры ведёт команда проекта)",
+  "license_url": null,
+  "url": "https://sheba.spb.ru/shkola/poisk-reshenia-zadachi-1969.htm",
+  "permission_status": "pending",
+  "rights_holders": "Наследники С. И. Туманова; издательство «Просвещение»",
+  "permission_confirmed_by_user": false,
+  "public_distribution": false,
+  "scope": "§ 13 «Задачи на составление уравнений» — только задачи с решениями",
+  "notes": "Скан из коллекции «Школьные учебники СССР» (sheba.spb.ru). Текст переписан по изображениям страниц (формулы в LaTeX). До подтверждения прав фрагменты нельзя публиковать в открытом Space."
+}

@@ -1,0 +1,20 @@
+{
+  "source_id": "makarychev-algebra8-1981",
+  "title": "Алгебра. Учебник для 8 класса",
+  "author": "Ю. Н. Макарычев, Н. Г. Миндюк, К. С. Муравин и др.",
+  "short_author": "Макарычев и др.",
+  "year": 1981,
+  "edition": "Под ред. С. А. Теляковского. М.: Просвещение, 1981",
+  "language": "ru",
+  "source_type": "scanned_djvu",
+  "rag_role": "subject",
+  "license": "Требуется разрешение правообладателя (переговоры ведёт команда проекта)",
+  "license_url": null,
+  "url": "https://sheba.spb.ru/shkola/algebra-08-1981.htm",
+  "permission_status": "pending",
+  "rights_holders": "Авторы и их наследники; издательство «Просвещение»",
+  "permission_confirmed_by_user": false,
+  "public_distribution": false,
+  "scope": "§ 5 «Последовательности»; решение задач с помощью систем уравнений второй степени",
+  "notes": "Скан из коллекции «Школьные учебники СССР» (sheba.spb.ru). Текст переписан по изображениям страниц (формулы в LaTeX); упражнения не включены. До подтверждения прав фрагменты нельзя публиковать в открытом Space."
+}

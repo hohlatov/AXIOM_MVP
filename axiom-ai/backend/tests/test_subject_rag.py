@@ -80,8 +80,11 @@ def test_shipped_index_covers_oge_topics_from_all_books():
     cards = SubjectRAG(DATA)._load_cards()
     by_source = {}
     for c in cards: by_source.setdefault(c['source']['source_id'], []).append(c)
-    assert set(by_source) == {'kiselev-geometry-arxiv-1806.06942', 'kiselev-algebra-1928-archive', 'shen-geometry-2020-hal', 'openstax-statistics'}
-    topics = {s.rsplit('.', 1)[0] if s.count('.') == 2 else s for c in cards for s in c['skill_ids']}
+    # AXIOM: из советских учебников в индексе только Киселёв 1912 (общественное достояние); книги, по которым разрешение
+    # правообладателей ещё не получено, вырезаны из индекса при синхронизации (см. test_sources_pending_permission_are_not_indexed)
+    assert set(by_source) == {'kiselev-geometry-arxiv-1806.06942', 'kiselev-algebra-1928-archive', 'shen-geometry-2020-hal', 'openstax-statistics',
+                              'kiselev-arithmetic-1912'}
+    topics = {'.'.join(s.split('.')[:2]) for c in cards for s in c['skill_ids']}
     for topic in ('1.4', '1.5', '1.6', '2.1', '2.2', '2.3', '3.1', '3.2', '3.3', '4.1', '4.2', '5.1', '5.2', '5.3', '5.4', '6.2', '6.3',
                   '9.1', '9.2', '9.3', '10.1', '10.2', '10.3', '10.4', '10.5'):
         assert topic in topics, topic
@@ -92,17 +95,44 @@ def test_shipped_index_covers_oge_topics_from_all_books():
     edits = [c for c in by_source['kiselev-algebra-1928-archive'] if '(Ред.:' in c['text']]
     assert len(edits) == 5 and all('опечатка' in c['text'] or 'дефект печати' in c['text'] for c in edits)
     assert sum('(Ред.:' in c['text'] for c in by_source['shen-geometry-2020-hal']) == 1
-    assert not any(marker in c['text'] for c in cards for marker in ('[Таблица пропущена]', '[Схема вычисления пропущена]', '[Нет текста учебника]'))
+    assert not any(marker in c['text'] for c in cards for marker in ('[Таблица пропущена]', '[Схема вычисления пропущена]', '[Нет текста учебника]', '[Упражнения пропущены]'))
+    # Киселёв 1912 — на русском, задачи на смеси и сплавы
+    assert all(c.get('language') == 'ru' for c in by_source['kiselev-arithmetic-1912'])
+    assert {'7.3.1', '12.1.3'} <= {s for c in by_source['kiselev-arithmetic-1912'] for s in c['skill_ids']}
 
 
-def test_every_source_has_an_open_license_passport():
-    """Каждый источник в индексе описан паспортом в rag/sources: открытая лицензия (без NC/ND), публикация разрешена."""
+def test_every_source_has_a_rights_passport():
+    """Каждый источник в индексе описан паспортом в rag/sources. Либо открытая лицензия (без NC/ND) и публикация разрешена,
+    либо охраняемый текст с явным статусом прав: правообладатели названы, разрешение запрашивается или получено."""
     passports = {}
     for path in SOURCES.glob('*.json'):
         data = json.loads(path.read_text(encoding='utf-8'))
         if data.get('rag_role') == 'subject': passports[data['source_id']] = data
     for c in SubjectRAG(DATA)._load_cards():
         s = c['source']; passport = passports[s['source_id']]
-        assert passport['public_distribution'] is True
         assert s['url'] == passport['url'] or s['url'].startswith(passport.get('section_url_prefix', '\0'))
-        assert s['license'].startswith(passport['license'].split(' (')[0]) and not any(x in s['license'] for x in ('-NC', '-ND', 'NonCommercial'))
+        assert s['license'].startswith(passport['license'].split(' (')[0])
+        if 'permission_status' in passport:
+            assert passport['permission_status'] in ('pending', 'granted') and passport['rights_holders']
+            # пока разрешение не получено, паспорт не может объявлять текст свободным для публикации
+            assert passport['public_distribution'] is (passport['permission_status'] == 'granted')
+        else:
+            assert passport['public_distribution'] is True
+            assert not any(x in s['license'] for x in ('-NC', '-ND', 'NonCommercial'))
+
+
+def test_sources_pending_permission_are_listed():
+    """Список книг, по которым ещё нет разрешения правообладателей: тест падает, если такая книга появилась или исчезла незаметно."""
+    pending = sorted(json.loads(p.read_text(encoding='utf-8'))['source_id'] for p in SOURCES.glob('*.json')
+                     if json.loads(p.read_text(encoding='utf-8')).get('permission_status') == 'pending')
+    assert pending == ['barybin-algebra-methods-1965', 'izbrannye-voprosy-9-1979', 'kiselev-arithmetic-1938', 'makarychev-algebra6-1985',
+                       'makarychev-algebra8-1981', 'pogorelov-geometry-1982', 'tumanov-search-1969']
+
+
+def test_sources_pending_permission_are_not_indexed():
+    """AXIOM: репетитор не цитирует ученикам книги, по которым разрешение правообладателей не получено (permission_status != granted)."""
+    blocked = {d['source_id'] for d in (json.loads(p.read_text(encoding='utf-8')) for p in SOURCES.glob('*.json'))
+               if 'permission_status' in d and d['permission_status'] != 'granted'}
+    assert blocked
+    lines = [json.loads(line) for line in (DATA / 'subject.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
+    assert not [c['chunk_id'] for c in lines if c['source']['source_id'] in blocked]

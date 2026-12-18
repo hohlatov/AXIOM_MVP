@@ -1,0 +1,20 @@
+{
+  "source_id": "makarychev-algebra6-1985",
+  "title": "Алгебра. Учебник для 6 класса",
+  "author": "Ю. Н. Макарычев, Н. Г. Миндюк, К. С. Муравин",
+  "short_author": "Макарычев и др.",
+  "year": 1985,
+  "edition": "Под ред. С. А. Теляковского. М.: Просвещение, 1985",
+  "language": "ru",
+  "source_type": "scanned_djvu",
+  "rag_role": "subject",
+  "license": "Требуется разрешение правообладателя (переговоры ведёт команда проекта)",
+  "license_url": null,
+  "url": "https://sheba.spb.ru/shkola/algebra-06-1985.htm",
+  "permission_status": "pending",
+  "rights_holders": "Авторы и их наследники; издательство «Просвещение»",
+  "permission_confirmed_by_user": false,
+  "public_distribution": false,
+  "scope": "Решение задач с помощью уравнений и систем, прямая и обратная пропорциональность",
+  "notes": "Скан из коллекции «Школьные учебники СССР» (sheba.spb.ru). Текст переписан по изображениям страниц (формулы в LaTeX); упражнения не включены. До подтверждения прав фрагменты нельзя публиковать в открытом Space."
+}

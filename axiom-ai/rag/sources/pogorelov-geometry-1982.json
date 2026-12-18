@@ -1,0 +1,19 @@
+{
+  "source_id": "pogorelov-geometry-1982",
+  "title": "Геометрия. Учебное пособие для 6–10 классов",
+  "author": "А. В. Погорелов",
+  "year": 1982,
+  "edition": "М.: Просвещение, 1982",
+  "language": "ru",
+  "source_type": "scanned_djvu",
+  "rag_role": "subject",
+  "license": "Требуется разрешение правообладателя (переговоры ведёт команда проекта)",
+  "license_url": null,
+  "url": "https://sheba.spb.ru/shkola/geometr-06-10-1982.htm",
+  "permission_status": "pending",
+  "rights_holders": "Наследники А. В. Погорелова (ум. 2002); издательство «Просвещение»",
+  "permission_confirmed_by_user": false,
+  "public_distribution": false,
+  "scope": "§ 8 «Декартовы координаты на плоскости», § 10 «Векторы на плоскости»",
+  "notes": "Скан из коллекции «Школьные учебники СССР» (sheba.spb.ru). Текст переписан по изображениям страниц (формулы в LaTeX); упражнения не включены. До подтверждения прав фрагменты нельзя публиковать в открытом Space."
+}
