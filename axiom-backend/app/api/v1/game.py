@@ -4,6 +4,8 @@
 телефоне и компьютере, а коины нельзя нарисовать себе в консоли. Роуты ответов ничего о коинах не знают: sync()
 пересчитывает награды из истории, а уникальный ключ награды не даёт начислить её дважды.
 """
+import base64
+import binascii
 import re
 import secrets
 import uuid
@@ -12,7 +14,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -24,7 +26,7 @@ from app.core.progress import level_for_xp, resolve_timezone
 from app.core.rate_limit import rate_limit_by_key
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
-from app.models.game import CoinEvent, GameProfile, Gift
+from app.models.game import Avatar, CoinEvent, GameProfile, Gift
 from app.models.practice import PracticeAttempt
 from app.models.session import LearningSession
 from app.models.trainer import OgeSubmission, TaskAttempt, TrainerTask
@@ -36,6 +38,8 @@ LOG_SIZE = 40
 PRANK_TIME = timedelta(hours=1)
 GIFTS_PER_DAY = 30
 CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"     # без похожих O/0, I/1/L: код диктуют и переписывают
+AVATAR_MAX_BYTES = 100_000          # браузер присылает квадрат 320×320: 15–40 КБ
+AVATAR_PREFIX = "data:image/jpeg;base64,"
 FINISHED_OUTCOMES = ("passed", "review_ok")
 
 
@@ -160,9 +164,11 @@ async def state(db: AsyncSession, user: User) -> dict:
     total = sum(e.amount for e in events.values())
     quests = rules.quests_for(today)
     await db.flush()
+    avatar_at = await db.scalar(select(Avatar.updated_at).where(Avatar.user_id == user.id))
     return {
         "today": today.isoformat(),
-        "profile": profile_out(p, owned, unlocked, C.level_title(xp.level)),
+        "profile": {**profile_out(p, owned, unlocked, C.level_title(xp.level)),
+                    "avatar_version": avatar_at.isoformat() if avatar_at else None},
         "goal": user.target_grade,
         "coins": total, "earned": earned, "spent": earned - total,
         "level": {"level": xp.level, "title": C.level_title(xp.level), "into": xp.xp_into_level, "next": xp.xp_for_next_level},
@@ -283,6 +289,56 @@ async def update_profile(payload: ProfileIn, user: User = Depends(get_current_us
             for g in await db.scalars(select(Gift).where(Gift.recipient_id == user.id, Gift.effect_id.is_not(None),
                                                          Gift.dismissed.is_(False))):
                 g.dismissed = True
+    await db.flush()
+    out = await state(db, user)
+    await db.commit()
+    return out
+
+
+class AvatarIn(BaseModel):
+    image: str = Field(max_length=len(AVATAR_PREFIX) + AVATAR_MAX_BYTES * 4 // 3 + 4)
+
+
+def read_jpeg(data_url: str) -> bytes:
+    """Принимаем только то, что делает наш редактор: JPEG небольшого размера. SVG и HTML под видом картинки не пройдут."""
+    try:
+        raw = base64.b64decode(data_url.removeprefix(AVATAR_PREFIX), validate=True) if data_url.startswith(AVATAR_PREFIX) else b""
+    except (binascii.Error, ValueError):
+        raw = b""
+    if not (raw.startswith(b"\xff\xd8\xff") and raw.endswith(b"\xff\xd9")):
+        raise bad(422, "Не получилось прочитать картинку. Попробуй JPG или PNG.")
+    return raw
+
+
+# Картинку видит только сам ученик: адреса с чужим id нет. Понадобится показывать другим — сначала решить, кто её проверяет.
+@router.get("/avatar")
+async def get_avatar(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    image = await db.scalar(select(Avatar.image).where(Avatar.user_id == user.id))
+    if image is None:
+        raise bad(404, "Картинки нет")
+    return {"image": AVATAR_PREFIX + base64.b64encode(image).decode()}
+
+
+@router.put("/avatar")
+async def put_avatar(payload: AvatarIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    await rate_limit_by_key("avatar", str(user.id), max_requests=30, window_seconds=3600)
+    image = read_jpeg(payload.image)
+    p = await lock_profile(db, user)
+    now = datetime.now(timezone.utc)
+    await db.execute(insert(Avatar).values(user_id=user.id, image=image, updated_at=now)
+                     .on_conflict_do_update(index_elements=[Avatar.user_id], set_={"image": image, "updated_at": now}))
+    p.settings = {**p.settings, "avatar": "photo"}
+    await db.flush()
+    out = await state(db, user)
+    await db.commit()
+    return out
+
+
+@router.delete("/avatar", dependencies=[Depends(user_write_limit)])
+async def delete_avatar(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    p = await lock_profile(db, user)
+    await db.execute(delete(Avatar).where(Avatar.user_id == user.id))
+    p.settings = {**p.settings, "avatar": "initials"}
     await db.flush()
     out = await state(db, user)
     await db.commit()

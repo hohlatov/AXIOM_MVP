@@ -19,7 +19,7 @@ export type Quest = { id: string; title: string; text: string; coins: number; ta
 export type NoticeType = "coins" | "quest" | "quests_all" | "achievement" | "level" | "freeze" | "info";
 export type GameNotice = { type: NoticeType; coins: number; label: string };
 export type GameProfile = {
-  nickname: string; motto: string; look: Look; title_text: string; avatar: "initials" | "photo"; wall_dim: number; wall_blur: number;
+  nickname: string; motto: string; look: Look; title_text: string; avatar: "initials" | "photo"; avatar_version: string | null; wall_dim: number; wall_blur: number;
   widgets: string[]; showcase: string[]; allow_pranks: boolean;
 };
 export type Game = {
@@ -113,7 +113,7 @@ export function resetGame(): void {
 /** Оформление с прошлого захода: красим экран сразу, не дожидаясь ответа сервера. */
 export const LOOK_CACHE = "axiom-look";
 
-export async function patchProfile(patch: Omit<Partial<GameProfile>, "look" | "title_text"> & { look?: Partial<Look>; stickers?: string[] }): Promise<void> {
+export async function patchProfile(patch: Omit<Partial<GameProfile>, "look" | "title_text" | "avatar_version"> & { look?: Partial<Look>; stickers?: string[] }): Promise<void> {
   setGame(await apiFetch<Game>("/api/v1/game/profile", { method: "PATCH", body: JSON.stringify(patch) }));
 }
 export async function buyItem(itemId: string): Promise<void> {

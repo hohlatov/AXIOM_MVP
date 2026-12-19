@@ -26,7 +26,7 @@ const GROUP_LABEL = { full: "полный функционал", control: "ко�
 const COUNT_LABEL: Record<string, string> = {
   attempts: "ответов", mistakes: "ошибок в журнале", knowledge: "тем в карте", learning_sessions: "занятий",
   oge_submissions: "решений части 2", chat_sessions: "диалогов с ассистентом", chat_messages: "сообщений в диалогах",
-  feedback: "отзывов", class_memberships: "классов", analytics_events: "событий", xp_events: "начислений XP",
+  avatars: "картинка аватара", feedback: "отзывов", class_memberships: "классов", analytics_events: "событий", xp_events: "начислений XP",
   diagnostic_sessions: "диагностик", rhythm_pauses: "пауз", practice_attempts: "ответов в практике",
   user_actions: "действий в журнале",
 };

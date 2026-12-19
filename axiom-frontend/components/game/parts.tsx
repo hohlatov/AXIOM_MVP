@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { ICONS } from "@/lib/gameIcons.mjs";
 import { useAuth } from "@/lib/auth";
+import { useAvatar } from "@/lib/avatar";
 import { plural, useGame, type Game, type Look } from "@/lib/game";
 import { initials } from "@/lib/look";
-import { usePhoto, type Photo } from "@/lib/photos";
+import type { Photo } from "@/lib/photos";
 
 // Разметка и имена классов — как у Валентины (components/game/GameUI.jsx): так её правки переносятся проще.
 
@@ -35,20 +36,19 @@ export function useWallImage(id: string, photo: Photo | null | undefined): strin
   return image;
 }
 
-/** Аватар: своё фото (если оно есть на этом устройстве) или инициалы на градиенте акцента; вокруг — рамка. */
+/** Аватар: своя картинка или инициалы на градиенте акцента; вокруг — рамка. */
 export function UserAvatar({ size, frame, potato = false }: { size: number; frame?: string; potato?: boolean }) {
   const { user } = useAuth();
   const profile = useGame()?.profile;
-  const wantsPhoto = profile?.avatar === "photo";
-  const photo = usePhoto(user?.id, "avatar", wantsPhoto);
+  const image = useAvatar(user?.id, profile?.avatar === "photo" ? profile.avatar_version : null);
   const ring = kindOf(frame ?? profile?.look.frame ?? "frame.line");
   const pad = ring === "none" ? 0 : Math.max(2, Math.round(size / 22));
   const box = { width: size, height: size };
   return (
     <span className={`gAvatar frame-${ring}`} style={{ width: size + 2 * pad, height: size + 2 * pad, padding: pad }} aria-hidden="true">
       {potato ? <span className="gAvatarImg" style={{ ...box, background: "#4a2e13", fontSize: size * 0.62 }}>🥔</span>
-        // eslint-disable-next-line @next/next/no-img-element -- data:-картинка из браузера, next/image ей не нужен
-        : wantsPhoto && photo ? <img className="gAvatarImg" src={photo.url} alt="" style={box} />
+        // eslint-disable-next-line @next/next/no-img-element -- data:-картинка, next/image ей не нужен
+        : image ? <img className="gAvatarImg" src={image} alt="" style={box} />
         : <span className="gAvatarImg gMonogram" style={{ ...box, fontSize: Math.round(size * 0.38) }}>{initials(profile?.nickname ?? "")}</span>}
     </span>
   );

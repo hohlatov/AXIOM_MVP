@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
+import { deleteAvatar, uploadAvatar } from "@/lib/avatar";
 import { patchProfile, type Game } from "@/lib/game";
 import { cropSquare, openPhoto, savePhoto, toPhoto, usePhoto, type Crop } from "@/lib/photos";
 import { Icon, UserAvatar, type Act } from "./parts";
@@ -17,12 +18,14 @@ export function FileButton({ label, onFile, disabled, primary = false }: { label
 
 export function AvatarCard({ game, act, busy }: { game: Game; act: Act; busy: boolean }) {
   const { user } = useAuth();
-  const photo = usePhoto(user?.id, "avatar");
+  const has = !!game.profile.avatar_version;
+  const old = usePhoto(user?.id, "avatar", !has);     // выбрана до переноса аватаров на сервер
+  const save = async (image: string) => { await uploadAvatar(image); await savePhoto(user!.id, "avatar", null).catch(() => {}); };
   const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [crop, setCrop] = useState<Crop>({ zoom: 1, x: 0, y: 0 });
   const [preview, setPreview] = useState("");
   useEffect(() => { setPreview(source ? cropSquare(source, crop, 200).toDataURL("image/jpeg", 0.8) : ""); }, [source, crop]);
-  const usesPhoto = game.profile.avatar === "photo" && !!photo;
+  const usesPhoto = game.profile.avatar === "photo" && has;
   const slider = (label: string, key: keyof Crop, min: number, max: number, step: number) => (
     <label>{label}<input type="range" min={min} max={max} step={step} value={crop[key]} onChange={(e) => { const v = Number(e.target.value); setCrop((c) => ({ ...c, [key]: v })); }} /></label>
   );
@@ -32,13 +35,13 @@ export function AvatarCard({ game, act, busy }: { game: Game; act: Act; busy: bo
       <div className="avatarChoice">
         <UserAvatar size={64} />
         <div className="segmented" role="group" aria-label="Вид аватара">
-          <button type="button" disabled={busy || !photo} aria-pressed={usesPhoto} className={usesPhoto ? "active" : ""} onClick={() => void act(() => patchProfile({ avatar: "photo" }))}>Фото</button>
+          <button type="button" disabled={busy || !has} aria-pressed={usesPhoto} className={usesPhoto ? "active" : ""} onClick={() => void act(() => patchProfile({ avatar: "photo" }))}>Картинка</button>
           <button type="button" disabled={busy} aria-pressed={!usesPhoto} className={usesPhoto ? "" : "active"} onClick={() => void act(() => patchProfile({ avatar: "initials" }))}>Инициалы</button>
         </div>
-        <FileButton label={photo ? "Заменить фото" : "Загрузить фото"} disabled={busy}
+        <FileButton label={has ? "Заменить картинку" : "Загрузить картинку"} disabled={busy}
                     onFile={(f) => void act(async () => { setSource(await openPhoto(f, 1024)); setCrop({ zoom: 1, x: 0, y: 0 }); })} />
-        {photo && <button type="button" className="ghostDanger" disabled={busy}
-                          onClick={() => void act(async () => { await patchProfile({ avatar: "initials" }); await savePhoto(user!.id, "avatar", null); })}>Удалить фото</button>}
+        {has && <button type="button" className="ghostDanger" disabled={busy} onClick={() => void act(deleteAvatar)}>Удалить картинку</button>}
+        {!has && old && !source && <button type="button" disabled={busy} onClick={() => void act(() => save(old.url))}>Вернуть прежнюю картинку</button>}
       </div>
       <div className={source ? "photoEditor" : "mt-3"}>
         {source && (
@@ -51,8 +54,7 @@ export function AvatarCard({ game, act, busy }: { game: Game; act: Act; busy: bo
               {slider("По вертикали", "y", -1, 1, 0.02)}
               <div className="flex flex-wrap gap-2">
                 <button type="button" className="primary" disabled={busy} onClick={() => void act(async () => {
-                  await savePhoto(user!.id, "avatar", toPhoto(cropSquare(source, crop, 320)));
-                  await patchProfile({ avatar: "photo" });
+                  await save(toPhoto(cropSquare(source, crop, 320)).url);
                   setSource(null);
                 })}>Сохранить аватар</button>
                 <button type="button" onClick={() => setSource(null)}>Отмена</button>
@@ -60,7 +62,7 @@ export function AvatarCard({ game, act, busy }: { game: Game; act: Act; busy: bo
             </div>
           </div>
         )}
-        <p className="formHint">Фото хранится только в этом браузере — никуда не отправляется. На другом устройстве его нужно выбрать заново.</p>
+        <p className="formHint">Картинка сохранится в твоём аккаунте и появится на всех устройствах. Видишь её только ты. Лучше взять рисунок или персонажа, а не своё фото.</p>
       </div>
     </section>
   );

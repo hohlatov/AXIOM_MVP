@@ -8,6 +8,7 @@
 - блокировка входа (данные остаются), письмо со ссылкой на сброс пароля.
 Каждое действие — в журнал; почта в журнале — замаскированная: запись доказывает исполнение запроса, не храня адрес.
 """
+import base64
 import secrets
 import uuid
 from datetime import date, datetime, timezone
@@ -32,7 +33,7 @@ from app.models.assistant import ChatMessage, ChatSession
 from app.models.classroom import ClassMember, Classroom
 from app.models.diagnostics import DiagnosticAnswer, DiagnosticResult, DiagnosticSession
 from app.models.feedback import Feedback
-from app.models.game import CoinEvent, GameProfile, Gift
+from app.models.game import Avatar, CoinEvent, GameProfile, Gift
 from app.models.knowledge import KnowledgeState
 from app.models.practice import PracticeAttempt
 from app.models.progress import Achievement, Mistake, XpEvent
@@ -52,7 +53,7 @@ USER_TABLES = {
     # практика по шагам и журнал действий — тоже данные ученика: в выгрузку по запросу (их здесь не было до 03.11)
     "practice_attempts": PracticeAttempt, "user_actions": UserAction,
     # «Моя страница»: ник и оформление, коины, отправленные подарки
-    "game_profile": GameProfile, "coin_events": CoinEvent, "gifts": Gift,
+    "game_profile": GameProfile, "coin_events": CoinEvent, "gifts": Gift, "avatars": Avatar,
 }
 USER_FIELDS_HIDDEN = {"password_hash", "token_version"}
 
@@ -70,6 +71,8 @@ def _plain(row) -> dict[str, Any]:
         value = getattr(row, col.key)
         if isinstance(value, (uuid.UUID, datetime, date)):
             value = value.isoformat() if not isinstance(value, uuid.UUID) else str(value)
+        elif isinstance(value, bytes):          # картинка аватара
+            value = base64.b64encode(value).decode()
         out[col.key] = value
     return out
 

@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, UniqueConstraint, func
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, LargeBinary, String, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -9,8 +9,8 @@ from app.db.session import Base
 
 
 class GameProfile(Base):
-    """«Моя страница» ученика: ник, девиз, выбранное оформление, заморозки серии. Фото аватара и обоев сюда не попадают —
-    они остаются в браузере ученика (axiom-frontend/lib/photos.ts)."""
+    """«Моя страница» ученика: ник, девиз, выбранное оформление, заморозки серии. Картинка аватара — в Avatar;
+    фото обложки и обоев остаются в браузере ученика (axiom-frontend/lib/photos.ts)."""
     __tablename__ = "game_profiles"
 
     user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
@@ -25,6 +25,16 @@ class GameProfile(Base):
     last_level: Mapped[int] = mapped_column(Integer, default=0, server_default="0")       # 0 — ещё не считали
     allow_pranks: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class Avatar(Base):
+    """Картинка аватара: маленький квадратный JPEG. В базе, а не файлом — попадает в бэкап и удаляется вместе с аккаунтом.
+    Отдельно от профиля: профиль читается на каждой странице, картинка — один раз."""
+    __tablename__ = "avatars"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    image: Mapped[bytes] = mapped_column(LargeBinary)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
 class CoinEvent(Base):

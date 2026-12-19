@@ -1,13 +1,14 @@
 """«Моя страница» через API: начисления из истории, магазин, профиль, подарки (app/api/v1/game.py)."""
 import asyncio
+import base64
 import uuid
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 import app.db.session as db_session
 from app.core import game_catalog as C
-from app.models.game import CoinEvent, GameProfile, Gift
+from app.models.game import Avatar, CoinEvent, GameProfile, Gift
 from app.models.progress import XpEvent
 from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
@@ -183,3 +184,55 @@ async def test_control_group_sees_the_same_page(client):
     state = await page(client, await login(client, "k@x.ru"))
     cat = (await client.get(f"{URL}/catalogue", headers=await login(client, "k@x.ru"))).json()
     assert strip_help(state) == state and strip_help(cat) == cat
+
+
+# --- Картинка аватара ------------------------------------------------------------------------------------------------
+
+
+def picture(body=b"one", head=b"\xff\xd8\xff\xe0", mime="image/jpeg"):
+    return f"data:{mime};base64," + base64.b64encode(head + body + b"\xff\xd9").decode()
+
+
+async def test_avatar_is_kept_on_server_and_private(client):
+    a, b = await login(client, "a@x.ru"), await login(client, "b@x.ru")
+    url = f"{URL}/avatar"
+    assert (await client.get(url)).status_code == 401
+    assert (await client.put(url, json={"image": picture()})).status_code == 401
+    assert (await client.get(url, headers=a)).status_code == 404
+    assert (await page(client, a))["profile"]["avatar_version"] is None
+
+    first = (await client.put(url, headers=a, json={"image": picture()})).json()["profile"]
+    assert first["avatar"] == "photo" and first["avatar_version"]
+    assert (await client.get(url, headers=a)).json()["image"] == picture()
+    assert (await client.get(url, headers=b)).status_code == 404           # чужую не видно
+
+    second = (await client.put(url, headers=a, json={"image": picture(b"two")})).json()["profile"]
+    assert second["avatar_version"] != first["avatar_version"]
+    assert (await client.get(url, headers=a)).json()["image"] == picture(b"two")
+
+    gone = (await client.delete(url, headers=a)).json()["profile"]
+    assert gone["avatar"] == "initials" and gone["avatar_version"] is None
+    assert (await client.get(url, headers=a)).status_code == 404
+
+
+async def test_avatar_accepts_only_small_jpeg(client):
+    h = await login(client, "a@x.ru")
+    for image in ("", "https://x.ru/a.jpg", picture(mime="image/svg+xml"), picture(head=b"<svg onload=1>"),
+                  "data:image/jpeg;base64,не-base64", picture(b"0" * 100_001)):
+        assert (await client.put(f"{URL}/avatar", headers=h, json={"image": image})).status_code == 422, image[:40]
+    assert (await page(client, h))["profile"]["avatar_version"] is None
+
+
+async def test_avatar_is_deleted_with_account(client):
+    h = await login(client, "a@x.ru")
+    await client.put(f"{URL}/avatar", headers=h, json={"image": picture()})
+    async with db_session.AsyncSessionLocal() as db:
+        await db.execute(delete(User).where(User.email == "a@x.ru"))
+        await db.commit()
+        assert (await db.scalars(select(Avatar))).all() == []
+
+
+def test_avatar_goes_into_user_export():
+    from app.api.v1.users_admin import USER_TABLES, _plain
+    assert USER_TABLES["avatars"] is Avatar
+    assert _plain(Avatar(user_id=uuid.uuid4(), image=b"abc"))["image"] == "YWJj"      # байты иначе сломали бы JSON
