@@ -7,9 +7,11 @@ import { ReportProblem } from "@/components/ReportProblem";
 import { Button } from "@/components/ui";
 import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
+import { takeSubmission } from "@/lib/part2Preload";
 import { EMPTY_WORK, workIsEmpty, type OgeGrade, type OgeSubmission, type OgeTask, type OgeWork } from "@/lib/oge";
 
-// Редакторы и mathlive (~1 МБ) грузятся только на заданиях 20–25 и только в браузере.
+// Редакторы и mathlive (~1 МБ) грузятся только в браузере: при открытии 20–25 или заранее, пока ученик решает
+// вариант (lib/part2Preload.ts, гипотеза E2).
 const Part2Editors = dynamic(() => import("@/components/oge/editors/Part2Editors"), {
   ssr: false,
   loading: () => <p className="mt-5 text-sm text-muted">Загружаем редактор…</p>,
@@ -35,7 +37,7 @@ export function OgePart2Card({
 
   useEffect(() => {
     let alive = true;
-    apiFetch<OgeSubmission | null>(`/api/v1/oge/tasks/${task.id}/submission`)
+    (takeSubmission(task.id) ?? apiFetch<OgeSubmission | null>(`/api/v1/oge/tasks/${task.id}/submission`))
       .then((s) => {
         if (!alive) return;
         setWork(s?.work ?? EMPTY_WORK);

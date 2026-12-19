@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { Shell } from "@/components/Shell";
 import { Button } from "@/components/ui";
@@ -13,6 +14,7 @@ import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { useRequireAuth } from "@/lib/auth";
 import { sharePath } from "@/lib/share";
+import { onAnswerShown } from "@/lib/part2Preload";
 import { STANDALONE_NUMBERS, isPart2, type OgeBlock, type OgeGrade, type OgeTask, type OgeVariant, type VariantHistory } from "@/lib/oge";
 
 type Mode = "variant" | "numbers";
@@ -21,6 +23,9 @@ type Mode = "variant" | "numbers";
  * «Варианты ОГЭ» (docs/architecture/valentina-ui-migration.md, фазы 1–2): полный вариант 1–25 и тренировка по номерам
  * на банке Валентины. Вариант, ответы и развёрнутые решения хранятся на сервере — его можно продолжить с другого устройства.
  */
+// Невидимый: подключает редакторы части 2 заранее (гипотеза E2, lib/part2Preload.ts). Без SSR — как сама карточка №20.
+const Part2Preload = dynamic(() => import("@/components/oge/editors/Part2Preload"), { ssr: false });
+
 export default function OgePage() {
   const { user, loading } = useRequireAuth();
   const [mode, setMode] = useState<Mode>("variant");
@@ -106,6 +111,10 @@ function VariantMode() {
       .catch(() => setState("error"));
   }, []);
 
+  // Задания 20–25 варианта: их редактор и сохранённые решения грузятся заранее (lib/part2Preload.ts, гипотеза E2)
+  const part2Ids = variant && !variant.finished ? variant.tasks.filter((t) => isPart2(t.number)).map((t) => t.id).join(",") : "";
+  const [warm, setWarm] = useState(false);
+
   async function start() {
     setBusy(true);
     try {
@@ -152,6 +161,7 @@ function VariantMode() {
   const last = numbers[numbers.length - 1];
   const markSolved = (v: OgeVariant, n: number) => (v.solved.includes(n) ? v.solved : [...v.solved, n].sort((a, b) => a - b));
   const onAnswered = (n: number, ok: boolean) => {
+    if (part2Ids) onAnswerShown(part2Ids.split(","), () => setWarm(true));
     setVariant((v) => (v && ok && !v.solved.includes(n) ? { ...v, solved: markSolved(v, n), points: v.points + 1 } : v));
   };
   const onGraded = (n: number, r: OgeGrade) => {
@@ -202,6 +212,7 @@ function VariantMode() {
         </div>
       </aside>
       <div className="min-w-0 space-y-4">
+        {warm && <Part2Preload />}
         {current <= 5 ? (
           <>
             <OgeContextBlock context={variant.context} />
