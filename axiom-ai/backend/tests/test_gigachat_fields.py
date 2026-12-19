@@ -2,7 +2,7 @@
 import json
 
 from app import llm
-from app.practice_question import respond
+from app.practice_question import clean_tail, respond
 from app.skills import SkillsService
 
 CARD = {"statement": "Вычисли 3/5+1/5.", "skill": "Сложение дробей", "answer": "4/5"}
@@ -47,3 +47,10 @@ def test_review_normalizes_text_fields():
         reviewed = {"errors": empty}
         SkillsService._normalize_review(reviewed)
         assert reviewed["errors"] == []
+
+
+def test_tail_garbage_is_cut_and_text_is_kept():
+    assert clean_tail("Оставь их.\n\\endlinesplitnextlineа дальше?\nendlinesplit") == "Оставь их."
+    assert clean_tail('Сложи числители.\n    }\n"') == "Сложи числители."
+    for text in ("Сравни треугольники.\nКакие стороны равны?", "Вспомни формулу $D=b^2-4ac$."):
+        assert clean_tail(text) == text

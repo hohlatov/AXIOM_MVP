@@ -37,6 +37,13 @@ REVIEW = """Проверь, можно ли показать черновик о
 Верни JSON {"allow":true} или {"allow":false}."""
 
 
+def clean_tail(text):
+    """GigaChat порой дописывает после ответа служебный мусор: строки из кавычек и скобок, «\\endobj», «\\endlinesplit…».
+    Ответ здесь — одно-три предложения, поэтому всё с первой такой строки отрезаем."""
+    text=re.split(r'\n\s*\\?(?:end|next)[a-z]+',text.strip(),maxsplit=1)[0]
+    return re.sub(r'(?:\s*\n[^\w\n]*)+$','',text).strip()
+
+
 def decimal_continuation(card, question, dialogue):
     """Check a conversion step, never return the final fraction."""
     if card.get('skill_id')!='1.3.5.s1' or not dialogue:
@@ -129,8 +136,7 @@ def respond(skills, card, question, answer, solution, prior_questions, lesson=No
         draft = skills._chat_json(POLICY, data, 0.2, fields={'reply': 'text'}).get('reply')
         if not isinstance(draft,str):
             return dialogue_fallback(question,dialogue), False
-        # GigaChat порой дописывает после ответа строки из кавычек и скобок или «\\endobj»: отрезаем этот хвост
-        draft=re.sub(r'(?:\s*\n(?:[^\w\n]*|\\?endobj))+\s*$','',draft.strip()).strip()
+        draft=clean_tail(draft)
         if not 1<=len(draft)<=800 or re.search(r'\d|[<>]|https?://',draft):
             return dialogue_fallback(question,dialogue), False
         if dialogue and draft.casefold()==dialogue[-1]['reply'].strip().casefold():
