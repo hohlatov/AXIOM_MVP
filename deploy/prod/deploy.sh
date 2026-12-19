@@ -25,9 +25,15 @@ esac
 echo "== сборка образов, тег $TAG"
 # Сервер — linux/amd64; без --platform на Mac с Apple Silicon соберутся arm64-образы, и контейнеры не стартуют (30.10)
 PLATFORM=(--platform linux/amd64)
-docker build -q "${PLATFORM[@]}" -t "axiom-backend:$TAG" axiom-backend
-docker build -q "${PLATFORM[@]}" -t "axiom-ai:$TAG" axiom-ai
-docker build -q "${PLATFORM[@]}" --build-arg NEXT_PUBLIC_API_URL= -t "axiom-frontend:$TAG" axiom-frontend   # API на том же адресе
+# Образ с тегом этого коммита уже собран (например, через прокси) — берём его; «-dirty» всегда собираем заново.
+build() {
+  local name="$1"; shift
+  if [[ "$TAG" != *-dirty ]] && docker image inspect "$name:$TAG" >/dev/null 2>&1; then echo "  $name:$TAG уже собран"; return; fi
+  docker build -q "${PLATFORM[@]}" "$@" -t "$name:$TAG" "$name"
+}
+build axiom-backend
+build axiom-ai
+build axiom-frontend --build-arg NEXT_PUBLIC_API_URL=      # API на том же адресе
 
 # Передача кусками по 100 МБ с повтором: один поток в 2 ГБ рвётся на медленном канале (10.10 — оборвался на
 # середине образа ИИ). Уже переданные куски при повторном запуске не отправляются; на сервере сверяется sha256.
