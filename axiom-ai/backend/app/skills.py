@@ -318,7 +318,8 @@ class SkillsService:
                         return topic, sub, skill
         raise KeyError("Неизвестная подтема или навык.")
 
-    def _chat_json(self, system: str, payload: dict[str, Any], temperature: float) -> dict[str, Any]:
+    def _chat_json(self, system: str, payload: dict[str, Any], temperature: float,
+                   fields: dict[str, str] | None = None) -> dict[str, Any]:
         last_error: Exception | None = None
         for attempt in range(3):
             try:
@@ -329,6 +330,7 @@ class SkillsService:
                     temperature=temperature if attempt == 0 else min(temperature, 0.3),
                     json_mode=True,
                     api="chat",
+                    json_fields=fields,   # GigaChat короткий ответ без явных полей возвращает пустым (19.12)
                 ) or "{}"
                 cleaned = re.sub(r"^```(?:json)?|```$", "", raw.strip(), flags=re.MULTILINE).strip()
                 if not cleaned.startswith("{"):
@@ -913,6 +915,20 @@ class SkillsService:
             raise KeyError("Задание не найдено. Возможно, сервер был перезапущен — сгенерируйте новое.")
         return self.check_task(task, student_answer, student_solution)
 
+    _REVIEW_FIELDS = {"assessment": "text", "verdict": "text", "errors": "text", "explanation": "text", "next_step": "text"}
+
+    @staticmethod
+    def _normalize_review(reviewed: dict[str, Any]) -> None:
+        """Через поля GigaChat отдаёт errors строкой, а дальше ждут список; в конце текста бывает лишняя кавычка."""
+        for key in ("verdict", "explanation", "next_step"):
+            value = reviewed.get(key)
+            if isinstance(value, str) and value.rstrip().endswith('"') and value.count('"') % 2:
+                reviewed[key] = value.rstrip()[:-1].rstrip()
+        errors = reviewed.get("errors")
+        if isinstance(errors, str):
+            text = errors.strip().strip("[]\"'").strip()
+            reviewed["errors"] = [text] if re.search(r"\w\w", text) and text.lower() not in {"нет", "none", "null"} else []
+
     def check_task(self, task: dict[str, Any], student_answer: str, student_solution: str) -> dict[str, Any]:
         """Та же проверка, но задание приходит целиком (AXIOM хранит банк у себя и id этого процесса не знает)."""
         if self.mock:
@@ -948,7 +964,9 @@ class SkillsService:
             "Ты доброжелательный, но строгий преподаватель ОГЭ и одновременно редактор собственной проверки. Сначала молча реши задачу по statement и эталону, затем оцени только реального пользователя из student_answer/student_solution и перед отправкой ещё раз проверь согласованность результата. Если в statement есть вымышленный «ученик» или автор ошибочного утверждения, никогда не смешивай его с реальным пользователем: пользователь прав, если корректно опроверг персонажа. Не допускай, чтобы один вариант одновременно назывался верным и неверным. Поля correct, assessment, verdict, errors, explanation и next_step должны согласовываться. Если работа полностью верна, errors должен быть пустым. Все формулы заключай в $...$ и не оставляй пустых мест после слов «уравнение», «функция» или «выражение». Верни только JSON.",
             grading_context,
             0.0,
+            fields=self._REVIEW_FIELDS,
         )
+        self._normalize_review(reviewed)
         assessment = str(reviewed.get("assessment", "")).lower()
         if assessment not in {"correct", "partial", "incorrect"}:
             assessment = "correct" if reviewed.get("correct") is True else "incorrect"
@@ -1000,7 +1018,9 @@ class SkillsService:
                 "Исправь математически противоречивую проверку. Любое положительное целое число является натуральным. Не смешивай натуральность с дополнительными условиями отбора. Сохрани оценку реального ответа, но перепиши verdict, errors, explanation и next_step согласованно. Верни только JSON.",
                 {"task": grading_context, "incorrect_review": reviewed},
                 0.0,
+                fields=self._REVIEW_FIELDS,
             )
+            self._normalize_review(repaired)
             if isinstance(repaired, dict) and not self._has_false_natural_number_claim(repaired):
                 reviewed = repaired
                 assessment = str(reviewed.get("assessment", assessment)).lower()

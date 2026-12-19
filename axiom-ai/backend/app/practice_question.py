@@ -126,17 +126,19 @@ def respond(skills, card, question, answer, solution, prior_questions, lesson=No
         'question':question,
     }
     try:
-        draft = skills._chat_json(POLICY, data, 0.2).get('reply')
+        draft = skills._chat_json(POLICY, data, 0.2, fields={'reply': 'text'}).get('reply')
         if not isinstance(draft,str):
             return dialogue_fallback(question,dialogue), False
-        draft=draft.strip()
+        # GigaChat порой дописывает после ответа строки из кавычек и скобок или «\\endobj»: отрезаем этот хвост
+        draft=re.sub(r'(?:\s*\n(?:[^\w\n]*|\\?endobj))+\s*$','',draft.strip()).strip()
         if not 1<=len(draft)<=800 or re.search(r'\d|[<>]|https?://',draft):
             return dialogue_fallback(question,dialogue), False
         if dialogue and draft.casefold()==dialogue[-1]['reply'].strip().casefold():
             return 'На каком месте ты остановился после моей последней подсказки? Напиши свой промежуточный шаг, и разберём его.', False
         # The second call sees the draft as data and cannot replace the response.
-        verdict=skills._chat_json(REVIEW,{**data,'draft':draft},0)
-        if verdict.get('allow') is True:
+        verdict=skills._chat_json(REVIEW,{**data,'draft':draft},0,fields={'allow':'text'})
+        # через поля GigaChat отдаёт признак строкой; всё, кроме явного «true», — отказ
+        if str(verdict.get('allow')).strip().lower()=='true':
             return draft, True
     except Exception:
         return UNAVAILABLE, False
