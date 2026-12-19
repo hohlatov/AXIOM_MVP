@@ -155,6 +155,32 @@ def kind_of(correct: str) -> str | None:
     return NUMBER if len(ref.values) == 1 else NUMBER_SET
 
 
+def _finite(value: Fraction) -> bool:
+    """Записывается ли число конечной десятичной дробью (в знаменателе только двойки и пятёрки)."""
+    den = value.denominator
+    for p in (2, 5):
+        while den % p == 0:
+            den //= p
+    return den == 1
+
+
+def exact_of_rounded(value: Fraction, correct: str) -> bool:
+    """Эталон в банке — округление («1.071»), а ученик дал точную дробь (15/14): это тот же ответ. Только для
+    бесконечных дробей и эталонов от трёх знаков: 1/8 ≠ 0,126, а в «округлите до десятых» эталон 0,7 — не 70/99."""
+    m = re.fullmatch(r"[+-]?\d+[.,](\d{3,})", clean(correct))
+    return bool(m) and not _finite(value) and abs(value - _dec(clean(correct))) < Fraction(1, 10 ** min(len(m.group(1)), 9))
+
+
+def rounds_to(value: Fraction, correct: str) -> bool:
+    """Эталон с шестью и более знаками — приближение (5.196152 вместо 3√3, 0.333333 вместо 1/3): принимаем верное
+    округление до сотых и точнее — 5,2 и 5,20, 5,196, 0,33. До десятых (0,3) и обрезанное неверно (5,19) — нет."""
+    text = clean(correct).replace(",", ".")
+    if not re.fullmatch(r"[+-]?\d+\.\d{6,}", text):
+        return False
+    stored = Fraction(text)
+    return any(abs(value - stored) <= Fraction(1, 2 * 10 ** d) and (value * 10 ** d).denominator == 1 for d in range(2, 7))
+
+
 def same_value(submitted: str, correct: str) -> bool | None:
     """Совпадает ли ответ с эталоном по значению. None — правило не применимо (эталон не числовой или запись ученика
     не распознана): решает прежняя проверка. Неоднозначная запись — не совпадение: её уточняют до проверки."""
@@ -167,7 +193,8 @@ def same_value(submitted: str, correct: str) -> bool | None:
         return False
     if got.status == UNRECOGNIZED:
         return None
-    return sorted(got.values) == sorted(ref.values)
+    return sorted(got.values) == sorted(ref.values) or (
+        len(got.values) == 1 and (exact_of_rounded(got.values[0], correct) or rounds_to(got.values[0], correct)))
 
 
 def engine_kind(task: dict | None) -> str | None:

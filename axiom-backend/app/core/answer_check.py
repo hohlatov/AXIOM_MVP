@@ -19,6 +19,7 @@ import re
 from fractions import Fraction
 
 from app.core import answer_notation as notation
+from app.core.answer_roots import same_root
 
 # Единицы, которые можно приписать к числу, не меняя ответа. Список закрытый: `2x` не должно
 # превращаться в `2`.
@@ -146,6 +147,8 @@ def answers_match(submitted: str, correct: str) -> bool:
     """Числовой эталон (одно число или набор) — по единому правилу записи (app/core/answer_notation.py), как у
     проверщика её движка; остальное (интервалы, неравенства, выражения, текст) и нераспознанная запись — по
     канонической форме."""
+    if same_root(submitted, correct):              # «3√3», «√27» (app/core/answer_roots.py)
+        return True
     by_value = notation.same_value(submitted, correct)
     if by_value is not None:
         return by_value

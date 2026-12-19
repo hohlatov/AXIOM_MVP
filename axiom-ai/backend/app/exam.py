@@ -218,14 +218,49 @@ def _fraction(text: str):
         return None
 
 
+def _exact_of_rounded(value, stored: str) -> bool:
+    """The bank stores some answers rounded ("1.071"); the exact fraction (15/14) is the same answer.
+
+    Only non-terminating fractions and stored answers with three or more decimals, so "round to tenths" stays strict.
+    Same rule as axiom-backend/app/core/answer_notation.py.
+    """
+    import re
+    from fractions import Fraction
+    m = re.fullmatch(r"[+-]?\d+\.(\d{3,})", stored)
+    den = value.denominator
+    for p in (2, 5):
+        while den % p == 0:
+            den //= p
+    return bool(m) and den != 1 and abs(value - Fraction(stored)) < Fraction(1, 10 ** min(len(m.group(1)), 9))
+
+
+def _approximate(student: str, stored: str) -> bool:
+    """Answers the bank keeps as six or more decimals (5.196152 for 3√3) or with a root (6√3): any notation of the same
+    number, or a correct rounding to hundredths or finer. Same rule as axiom-backend/app/core/answer_roots.py."""
+    import re
+    from .power_root_math import parse
+    root = "√" in stored or "sqrt" in stored
+    decimals = re.fullmatch(r"[+-]?\d+\.(\d{6,})", stored)
+    if not (root or decimals):
+        return False
+    try:
+        value, expected = float(parse(student)[0]), float(parse(stored)[0])
+    except (ValueError, TypeError, ZeroDivisionError, OverflowError, RecursionError):
+        return False
+    if "√" in student or "sqrt" in student:
+        return abs(value - expected) < (1e-9 if root else 1e-6)
+    shown = re.fullmatch(r"[+-]?\d+(?:\.(\d+))?", student)
+    return bool(decimals and shown) and round(expected, max(2, len(shown.group(1) or ""))) == value
+
+
 def check_short_answer(student: str, correct: Any) -> bool:
     left = normalize_answer(student)
     right = normalize_answer(correct)
     lf = _fraction(left)
     rf = _fraction(right)
     if lf is not None and rf is not None:
-        return lf == rf
-    return left.casefold() == right.casefold()
+        return lf == rf or _exact_of_rounded(lf, right) or _approximate(left, right)
+    return left.casefold() == right.casefold() or _approximate(left, right)
 
 
 def check_task_answer(task: dict[str, Any], student: str) -> bool:

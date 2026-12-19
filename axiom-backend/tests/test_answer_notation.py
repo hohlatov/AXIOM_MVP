@@ -101,3 +101,29 @@ async def test_trainer_asks_to_clarify_and_records_nothing(client, auth_headers)
     right = "4" if "2 + 2" in task["question"] else "6"
     ok = await client.post("/api/v1/trainer/submit", headers=headers, json={"task_id": task["id"], "answer": f"x = {right} шт."})
     assert ok.status_code == 200 and ok.json()["is_correct"] is True
+
+
+@pytest.mark.parametrize("answer, correct, ok", [
+    ("15/14", "1.071", True), (r"\frac{15}{14}", "1.071", True), ("1 1/14", "1.071", True), ("1,071", "1.071", True),
+    ("72/7", "10.285", True), ("7/3", "2.3333333333333335", True), ("2/6", "0.333333", True), ("-4/3", "-1.333333", True),
+    ("16/14", "1.071", False), ("-15/14", "1.071", False), ("1,072", "1.071", False),
+    ("126/1000", "0.125", False), ("70/99", "0.7", False), ("1/3", "0.33", False),
+])
+def test_exact_fraction_matches_rounded_reference(answer, correct, ok):
+    """Банк хранит часть ответов округлёнными: точная дробь — тот же ответ, соседние числа — нет."""
+    assert answers_match(answer, correct) is ok
+
+
+def test_every_rounded_answer_of_the_bank_accepts_the_exact_fraction():
+    import re
+    from fractions import Fraction
+    from app.content.oge_import import load_bank
+    checked = 0
+    for t in load_bank()["tasks"]:
+        if t["oge_number"] not in (6, 10) or not re.fullmatch(r"\d+\.\d{3,}", t["answer"]):
+            continue
+        for p, q in re.findall(r"\\frac\{(\d+)\}\{(\d+)\}", t["solution"]):
+            if Fraction(int(p), int(q)) != Fraction(t["answer"]) and abs(int(p) / int(q) - float(t["answer"])) < 1e-3:
+                assert answers_match(f"{p}/{q}", t["answer"]), t["external_id"]
+                checked += 1
+    assert checked >= 17

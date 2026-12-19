@@ -27,8 +27,7 @@ describe("кнопка «Знаки» у поля ответа", () => {
   });
   it("только знаки, которые понимает проверка ответа", () => {
     const shown = SYMBOLS.map((s) => s.show);
-    expect(shown).toEqual(expect.arrayContaining(["−∞", "+∞", "∪", ";", "(", ")", "[", "]", "≤", "≥"]));
-    expect(shown).not.toContain("√");
+    expect(shown).toEqual(expect.arrayContaining(["√", "−∞", "+∞", "∪", ";", "(", ")", "[", "]", "≤", "≥"]));
     expect(SYMBOLS.find((s) => s.show === "−∞")?.insert).toBe("-∞");    // обычный минус: его ждёт проверка
   });
 });
