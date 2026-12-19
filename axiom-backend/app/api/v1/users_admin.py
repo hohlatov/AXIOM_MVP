@@ -32,6 +32,7 @@ from app.models.assistant import ChatMessage, ChatSession
 from app.models.classroom import ClassMember, Classroom
 from app.models.diagnostics import DiagnosticAnswer, DiagnosticResult, DiagnosticSession
 from app.models.feedback import Feedback
+from app.models.game import CoinEvent, GameProfile, Gift
 from app.models.knowledge import KnowledgeState
 from app.models.practice import PracticeAttempt
 from app.models.progress import Achievement, Mistake, XpEvent
@@ -50,6 +51,8 @@ USER_TABLES = {
     "analytics_events": AnalyticsEvent, "achievements": Achievement,
     # практика по шагам и журнал действий — тоже данные ученика: в выгрузку по запросу (их здесь не было до 03.11)
     "practice_attempts": PracticeAttempt, "user_actions": UserAction,
+    # «Моя страница»: ник и оформление, коины, отправленные подарки
+    "game_profile": GameProfile, "coin_events": CoinEvent, "gifts": Gift,
 }
 USER_FIELDS_HIDDEN = {"password_hash", "token_version"}
 

@@ -1,4 +1,5 @@
 /** Практика по шагам: движок Валентины через наш сервер (/api/v1/practice). */
+import type { OgeTable } from "./oge";
 
 export type PracticeBranch = { id: string; title: string; stages: number | null };
 export type PracticeNumber = { number: number; levels: number[]; branches: PracticeBranch[] };
@@ -8,6 +9,8 @@ export type PracticeTask = {
   id: string; statement: string; skill: string; topic: string; difficulty: number; answer_type: string;
   workspace_type: string; requires_solution: boolean; graph_spec: Record<string, any> | null;
   diagram: Record<string, any> | null; reason: string; options?: string[]; unit_help?: string;
+  option_graphs?: Record<string, any>[];                                        // №13: варианты-рисунки
+  practice_context?: { text: string; images: { url: string; caption?: string }[]; table: OgeTable | null } | null;   // №1–5
 };
 
 export type PracticeStage = { id: string; title: string; fraction: number; completed: boolean; current: boolean };
@@ -18,7 +21,9 @@ export type PracticeProgress = {
 };
 
 export type PracticeLesson = {
-  title: string; steps: { action: string; detail: string }[]; rule: string; example: string[]; example_label: string;
+  title: string; steps: { action: string; detail: string; items?: string[] }[]; rule: string; example_label: string;
+  example: (string | { top: string; operator: string; bottom: string; result: string })[];
+  intro?: string; formula?: string; important?: string; example_graph_spec?: Record<string, any> | null;
 };
 
 export type PracticeCheck = {
@@ -27,14 +32,6 @@ export type PracticeCheck = {
 };
 
 export type PracticeHint = { hint: string; lesson: PracticeLesson | null };
-
-/** Название номера на экране выбора: у её движка оно есть только у веток. */
-export const NUMBER_TITLE: Record<number, string> = {
-  6: "Дроби", 7: "Координатная прямая", 8: "Степени и корни", 9: "Уравнения", 10: "Вероятность",
-  11: "Функции и графики", 12: "Расчёты по формулам", 13: "Неравенства", 14: "Прогрессии", 15: "Треугольники",
-};
-
-export const LEVELS = [[1, "Лёгкая"], [2, "Средняя"], [3, "Как на ОГЭ"]] as const;
 
 /** Шаги подсказки: из урока, а если урока нет — из текста «1. … 2. …». */
 export function hintSteps(hint: string, lesson: PracticeLesson | null): string[] {

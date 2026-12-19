@@ -511,7 +511,8 @@ async def finalize(db: AsyncSession, user: User, session: LearningSession, now: 
 async def finalize_stale(db: AsyncSession, user: User, now: datetime) -> None:
     """Обрыв: занятие без активности 24 часа закрывается само, прогресс остаётся."""
     active = (await db.scalars(
-        select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.status == "active")
+        select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.status == "active",
+                                      LearningSession.mode != "topic_lesson")   # урок по теме ждёт ученика сколько угодно
     )).all()
     for session in active:
         last = max((t for t, _ in await _answer_times(db, session)), default=None)

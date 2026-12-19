@@ -2,63 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Концепция B «Пульт» (docs/design/06-design-concepts.md). Значения — RGB-каналы,
-   чтобы работали модификаторы прозрачности (bg-indigo/10). Тёмная тема — по умолчанию. */
+/* Палитра Валентины (её интерфейс: game/game.css, темы dark и light), фиолетовый акцент. Значения — RGB-каналы,
+   чтобы работали модификаторы прозрачности (bg-indigo/10). Тёмная тема — по умолчанию, светлая — по выбору ученика.
+   Другой акцент и затемнение обоев подставляет lib/look.ts. */
 :root {
-  --paper: 12 14 18;
-  --card: 20 23 29;
-  --raised: 27 31 39;
-  --ink: 232 234 238;
-  --muted: 152 160 175;
-  --hairline: 38 43 53;
-  --signal: 163 230 53;
-  --signal-hover: 190 242 100;
-  --signal-soft: 30 40 22;
-  --on-signal: 12 14 18;
-  --sigtext: 163 230 53;
+  --paper: 11 10 18;
+  --card: 22 20 31;
+  --raised: 36 33 48;
+  --ink: 239 237 247;
+  --muted: 163 157 181;
+  --hairline: 44 41 57;
+  --signal: 110 82 232;
+  --signal-hover: 97 72 204;
+  --signal-soft: 38 31 67;
+  --on-signal: 255 255 255;
+  --sigtext: 179 161 255;
+  --good: 52 211 153;
+  --good-soft: 24 47 46;
   --ai: 122 162 255;
-  --warn: 255 179 71;
-  --warn-soft: 46 37 25;
-  --brick: 255 138 128;
-  --brick-soft: 46 31 33;
+  --warn: 251 191 36;
+  --warn-soft: 51 41 31;
+  --brick: 248 113 113;
+  --brick-soft: 54 34 43;
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --paper: 246 247 249;
-    --card: 255 255 255;
-    --raised: 238 240 244;
-    --ink: 15 18 24;
-    --muted: 88 96 113;
-    --hairline: 221 225 232;
-    --signal-hover: 150 214 40;
-    --signal-soft: 236 248 214;
-    --sigtext: 63 98 18;
-    --ai: 47 84 214;
-    --warn: 154 91 0;
-    --warn-soft: 253 240 219;
-    --brick: 180 35 24;
-    --brick-soft: 253 232 230;
-    color-scheme: light;
-  }
-}
-
 :root[data-theme="light"] {
-  --paper: 246 247 249;
+  --paper: 243 242 248;
   --card: 255 255 255;
-  --raised: 238 240 244;
-  --ink: 15 18 24;
-  --muted: 88 96 113;
-  --hairline: 221 225 232;
-  --signal-hover: 150 214 40;
-  --signal-soft: 236 248 214;
-  --sigtext: 63 98 18;
+  --raised: 236 234 243;
+  --ink: 27 24 40;
+  --muted: 92 86 110;
+  --hairline: 219 215 230;
+  --signal-soft: 241 238 253;
+  --sigtext: 91 63 214;
+  --good: 21 110 54;
+  --good-soft: 229 246 236;
   --ai: 47 84 214;
-  --warn: 154 91 0;
-  --warn-soft: 253 240 219;
-  --brick: 180 35 24;
-  --brick-soft: 253 232 230;
+  --warn: 138 82 7;
+  --warn-soft: 255 244 214;
+  --brick: 185 28 28;
+  --brick-soft: 253 236 235;
   color-scheme: light;
 }
 

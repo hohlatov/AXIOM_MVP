@@ -73,6 +73,14 @@ ROUTE_TITLES = {
     "/api/v1/practice/6/blitz": "Быстрая проверка №6",
     "/api/v1/practice/{number}/check": "Ответ: практика",
     "/api/v1/practice/{number}/hint": "Подсказка: практика",
+    "/api/v1/practice/{number}/ask": "Спросил ИИ: практика",
+    "/api/v1/topic-lessons": "Открыл урок",
+    "/api/v1/topic-lessons/{id}/check": "Ответ: урок",
+    "/api/v1/topic-lessons/{id}/hint": "Подсказка: урок",
+    "/api/v1/topic-lessons/{id}/ask": "Спросил ИИ: урок",
+    "/api/v1/topic-lessons/{id}/position": "Следующий шаг урока",
+    "/api/v1/topic-lessons/{id}/abandon": "Оставил урок",
+    "/api/v1/topic-lessons/{id}/finish": "Закончил урок",
     "/api/v1/practice/{number}/next": "Новое задание: практика",
     "/api/v1/progress/achievements/seen": "Просмотрел награды",
     "/api/v1/progress/goal": "Изменил цель",
@@ -90,7 +98,7 @@ ROUTE_TITLES = {
 }
 # Принятые ответы видны подробнее своими строками (попытка с заданием, ответом и вердиктом) — действие не дублируем.
 # Непринятый ответ (код ≥ 400) попытки не оставил: его показываем действием — с тем, что ввёл ученик, и причиной.
-ANSWER_ROUTES = {"/api/v1/practice/{number}/check", "/api/v1/trainer/submit", "/api/v1/daily/answer",
+ANSWER_ROUTES = {"/api/v1/practice/{number}/check", "/api/v1/topic-lessons/{id}/check", "/api/v1/trainer/submit", "/api/v1/daily/answer",
                  "/api/v1/oge/answer", "/api/v1/skills/answer", "/api/v1/lessons/{lesson_id}/answer",
                  "/api/v1/placement/{placement_id}/answer"}
 CHAT_ROUTE = "/api/v1/assistant/chat"     # вопрос ассистенту — своей строкой (без текста)
@@ -219,7 +227,7 @@ async def collect(db: AsyncSession, user_id: uuid.UUID | None, kind: str, since:
         for p in (await db.scalars(_bounded(select(PracticeAttempt), PracticeAttempt.created_at,
                                             PracticeAttempt.user_id, user_id, start, end, limit))).all():
             branch = f", ветка {p.branch}" if p.branch else ""
-            title = (f"Занятие «Пути» №{p.number} · {T.LESSON_STAGES.get(p.session_block, p.session_block)}"
+            title = (f"Урок №{p.number}" if p.session_block == "topic" else f"Занятие «Пути» №{p.number} · {T.LESSON_STAGES.get(p.session_block, p.session_block)}"
                      if p.session_id else f"Практика №{p.number}{branch}")
             task = f"«{T.task_snippet(p.task_text)}» · " if p.task_text else ""
             rows.append((p.created_at, p.user_id, "practice", title,

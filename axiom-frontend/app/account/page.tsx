@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { Button, TextField } from "@/components/ui";
-import { AchievementsCard } from "@/components/AchievementsCard";
 import { ClassCard } from "@/components/ClassCard";
 import { FeedbackButton } from "@/components/FeedbackButton";
 import { InviteCard } from "@/components/InviteCard";
@@ -12,15 +11,16 @@ import { ParentCard } from "@/components/ParentCard";
 import { RemindersCard } from "@/components/RemindersCard";
 import { RhythmCard } from "@/components/RhythmCard";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { XpBar } from "@/components/progress";
+import { ProfileTabs } from "@/components/game/ProfileTabs";
 import { ApiError, apiFetch } from "@/lib/api";
 import { useAuth, useRequireAuth } from "@/lib/auth";
-import type { Progress, Rhythm } from "@/lib/progress";
+import { clearPhotos } from "@/lib/photos";
+import type { Rhythm } from "@/lib/progress";
 
 const CONFIRM_WORD = "УДАЛИТЬ";
 
 /**
- * Профиль (макет «новая главная», 16.10.2026): всё, что нужно один раз или изредка, — уровень и достижения, класс,
+ * Настройки профиля (соседняя вкладка с «Моей страницей», /me): всё, что нужно один раз или изредка, — класс,
  * отчёт родителю, напоминания, ритм недели, «пригласить друга», а ещё выход, помощь и тема (на телефоне меню слева нет).
  * Внизу — аккаунт и удаление по запросу (152-ФЗ, отзыв согласия): защитное слово от случайного нажатия и пароль от
  * чужих рук; без пароля — только у вошедших через VK ID.
@@ -28,13 +28,11 @@ const CONFIRM_WORD = "УДАЛИТЬ";
 export default function AccountPage() {
   const { user, loading } = useRequireAuth();
   const { deleteAccount, logout } = useAuth();
-  const [progress, setProgress] = useState<Progress | null>(null);
   const [rhythm, setRhythm] = useState<Rhythm | null>(null);
-  const loadProgress = useCallback(() => {
-    apiFetch<Progress>("/api/v1/progress/me").then(setProgress).catch(() => setProgress(null));
+  const loadRhythm = useCallback(() => {
     apiFetch<Rhythm>("/api/v1/progress/rhythm").then(setRhythm).catch(() => setRhythm(null));
   }, []);
-  useEffect(() => { if (user) loadProgress(); }, [user, loadProgress]);
+  useEffect(() => { if (user) loadRhythm(); }, [user, loadRhythm]);
   const [confirm, setConfirm] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -51,6 +49,7 @@ export default function AccountPage() {
     setError(null);
     try {
       await deleteAccount(confirm, user!.has_password ? password : null);
+      await clearPhotos(user!.id);
       window.location.replace("/?deleted=1"); // полная перезагрузка: состояние приложения сбрасывается вместе с сессией
     } catch (err) {
       setError(
@@ -66,29 +65,17 @@ export default function AccountPage() {
 
   return (
     <Shell>
-      <div className="mx-auto max-w-2xl">
-        <h1 className="font-display text-[28px] font-bold leading-tight text-ink">Профиль</h1>
+      <div className="profilePage"><ProfileTabs active="settings" /></div>
+      <div className="mt-5 max-w-4xl">
+        <h1 className="font-display text-[28px] font-bold leading-tight text-ink">Настройки</h1>
 
-        {progress && (
-          <section aria-label="Уровень" className="mt-5 flex items-center gap-4 rounded-card border border-hairline bg-card p-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-indigo-soft font-mono text-xl font-semibold text-sigtext">
-              {progress.level}
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-base font-semibold text-ink">Уровень {progress.level}{user.grade ? ` · ${user.grade} класс` : ""}</p>
-              <div className="mt-1.5"><XpBar into={progress.xp_into_level} next={progress.xp_for_next_level} /></div>
-            </div>
-          </section>
-        )}
-        <AchievementsCard />
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 [&>*]:min-w-0 [&_input]:max-w-full">
           <div id="class" className="scroll-mt-20"><ClassCard /></div>
           <ParentCard />
           <RemindersCard />
           <InviteCard />
         </div>
-        {rhythm && <div className="mt-3"><RhythmCard rhythm={rhythm} onChanged={loadProgress} /></div>}
+        {rhythm && <div className="mt-3"><RhythmCard rhythm={rhythm} onChanged={loadRhythm} /></div>}
         <p className="mt-3">
           <Link href="/goal" className="focus-ring inline-block rounded-md py-2 text-base text-sigtext underline-offset-4 hover:underline">
             Изменить цель: оценку и дни занятий
@@ -123,7 +110,8 @@ export default function AccountPage() {
             )}
           </dl>
           <p className="mt-4 text-muted leading-relaxed">
-            Мы храним только то, что нужно для занятий: адрес для входа, класс, цель и историю ответов.
+            Мы храним только то, что нужно для занятий и твоей страницы: адрес для входа, класс, цель, историю ответов, ник и
+            оформление. Твои фото мы не получаем: они остаются на устройстве.
             Данные хранятся в России. Вопросы помощнику и решения проверяет модель GigaChat (Сбер), без почты и других данных аккаунта.
             Подробнее в{" "}
             <Link href="/privacy" className="underline">политике обработки персональных данных</Link>.
@@ -133,7 +121,7 @@ export default function AccountPage() {
         <section aria-labelledby="delete-h" className="mt-8 rounded-card border border-brick/40 bg-card p-5">
           <h2 id="delete-h" className="font-semibold text-ink">Удалить аккаунт</h2>
           <p className="mt-2 text-sm text-ink leading-relaxed">
-            Удалятся навсегда: путь и прогресс, карта навыков, все ответы и ошибки, опыт и уровень, переписка
+            Удалятся навсегда: путь и прогресс, карта навыков, все ответы и ошибки, опыт и уровень, твоя страница, коины и подарки, переписка
             с ассистентом и обратная связь. Восстановить их будет нельзя.
           </p>
           <form onSubmit={onDelete} className="mt-4 space-y-4">

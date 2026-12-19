@@ -19,7 +19,7 @@ STATUS_TEXT = {
 }
 
 PAGE_TITLES = {
-    "": "Главная", "path": "Путь", "lesson": "Занятие", "practice": "Практика", "oge": "Варианты ОГЭ",
+    "": "Главная", "path": "Путь", "lesson": "Занятие", "lessons": "Уроки", "practice": "Практика", "oge": "Варианты ОГЭ",
     "skills": "Навыки", "daily": "Пятиминутка", "placement": "Входная проверка", "trainer": "Тренажёр",
     "training": "Тренировка", "assistant": "Помощник", "mistakes": "Мои ошибки", "account": "Аккаунт", "goal": "Цель",
     "quiz": "Быстрая проверка", "login": "Вход", "register": "Регистрация", "help": "Помощь", "parent": "Для родителя",
@@ -29,7 +29,7 @@ PAGE_TITLES = {
 }
 
 SOURCES = {
-    "practice": "практика", "lesson_card": "занятие «Пути»", "lesson": "занятие", "oge_variant": "вариант ОГЭ",
+    "practice": "практика", "topic_lesson": "урок", "lesson_card": "занятие «Пути»", "lesson": "занятие", "oge_variant": "вариант ОГЭ",
     "oge_training": "задания ОГЭ", "daily": "Пятиминутка", "skills": "навыки", "quiz": "быстрая проверка",
     "placement": "входная проверка", "oge": "задания ОГЭ", "trainer": "тренажёр",
 }
@@ -67,6 +67,8 @@ EVENT_TITLES = {
     "invite_copied": "Скопировал приглашение", "invite_vk_shared": "Поделился приглашением в VK",
     "referral_linked": "Пришёл по приглашению", "plan_number_opened": "Открыл номер в плане",
     "share_clicked": "Нажал «поделиться»", "achievement_seen": "Посмотрел награду",
+    "look_changed": "Изменил свою страницу", "shop_bought": "Купил в магазине", "gift_sent": "Купил подарок другу",
+    "gift_received": "Принял подарок",
     "problem_reported": "Сообщил об ошибке", "onboarding_completed": "Прошёл знакомство", "hint_used": "Взял подсказку",
 }
 # В общей ленте эти события дублируют строку ответа (там есть и сам ответ) — показываем их только в фильтре «события»

@@ -57,6 +57,8 @@ ALLOWED_EVENTS: set[str] = {
     "quiz_started", "quiz_finished", "quiz_register_clicked", "quiz_claimed",
     "parent_link_requested", "invite_copied", "invite_vk_shared", "referral_linked",
     "plan_number_opened", "share_clicked", "achievement_seen", "problem_reported",
+    # «Моя страница» (docs/product/my-page.md): пользуются ли оформлением, магазином и подарками
+    "look_changed", "shop_bought", "gift_sent", "gift_received",
     # Заготовки на будущее — фичи ещё нет, но схема закреплена заранее
     # (см. analytics-spec.md §3), чтобы её не забыли при реализации.
     "onboarding_completed", "hint_used",

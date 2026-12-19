@@ -1,5 +1,5 @@
 """
-Практика по шагам — движок Валентины для номеров ОГЭ 6–15 (axiom-ai: /api/practice/bank/*).
+Практика по шагам — движок Валентины для номеров ОГЭ 1–25 (axiom-ai: /api/practice/bank/*).
 
 Ученик выбирает номер и ветку (№8: «Степени», «Корни»), решает карточку за карточкой; после ошибки получает
 подсказку по шагам. Путь, выбор следующей карточки и проверку ответа ведёт её движок. Он ничего не хранит: прогресс
@@ -7,7 +7,7 @@
 их не видит, поэтому прогресс нельзя подделать или потерять со сменой устройства. Каждая проверка пишется ещё и в
 practice_attempts: попытки, ошибки и подсказки остаются у нас для прогресса и аналитики.
 
-Открыты номера из PRACTICE_NUMBERS (6–15). Её отладочные поля (dev_stage_id, dev_accept_correct) наш сервер
+Открыты номера из PRACTICE_NUMBERS (по умолчанию все 25). Её отладочные поля (dev_stage_id, dev_accept_correct) наш сервер
 не передаёт никогда. Проверка у неё почти всегда без модели; подсказку моделью она пишет только для редких карточек
 без готового урока, такие вызовы (ai_used) учитываются в дневном бюджете подсказок (app/core/ai_budget.py).
 """
@@ -31,8 +31,8 @@ from app.db.session import get_db
 from app.models.practice import PracticeAttempt, PracticeState
 from app.models.user import User
 from app.schemas.practice import (
-    BlitzIn, BlitzOut, BlitzTasksOut, PracticeAnswerIn, PracticeCatalogueOut, PracticeCheckOut, PracticeHintIn, PracticeHintOut, PracticeLessonOut,
-    PracticeNextIn, PracticeProgressOut, PracticeTaskOut,
+    BlitzIn, BlitzOut, BlitzTasksOut, PracticeAnswerIn, PracticeAskIn, PracticeAskOut, PracticeCatalogueOut, PracticeCheckOut,
+    PracticeHintIn, PracticeHintOut, PracticeLessonOut, PracticeNextIn, PracticeProgressOut, PracticeTaskOut,
 )
 
 logger = logging.getLogger("axiom.practice")
@@ -108,7 +108,10 @@ async def _state(db: AsyncSession, user: User, number: int, branch: str) -> Prac
 
 
 # рисунки её движка сверх общих (cartesian, figure): №7 и №13 — прямая, №10 — Эйлер и дерево, №15 — треугольник
-PRACTICE_VISUALS = ("number_line", "euler", "probability_tree", "triangle_practice")
+# №16–18 и часть 2 — окружность и фигуры
+PRACTICE_VISUALS = ("number_line", "euler", "probability_tree", "triangle_practice", "circle_practice", "plane_figure")
+# картинки к условию 1–5 лежат у нас (axiom-frontend/public/oge) под теми же именами
+CONTEXT_IMAGES = {"paper.png", "pech.png", "polina.png", "tanya.png", "tasks_1_5_mobile.png", "volodya.png"}
 
 
 def _visual(spec) -> dict | None:
@@ -116,6 +119,23 @@ def _visual(spec) -> dict | None:
     if isinstance(spec, dict) and spec.get("type") in PRACTICE_VISUALS and len(str(spec)) <= ai_client.VISUAL_MAX_BYTES:
         return spec
     return ai_client.sanitize_visual_spec(spec)
+
+
+def _context(raw) -> dict | None:
+    """Общее условие заданий 1–5: текст с метками [IMAGE]/[PRICE_TABLE], картинка из нашей папки и таблица."""
+    if not isinstance(raw, dict) or not isinstance(raw.get("text"), str):
+        return None
+    images = []
+    for image in raw.get("images") or []:
+        name = str(image.get("url") or "").rsplit("/", 1)[-1] if isinstance(image, dict) else ""
+        if name in CONTEXT_IMAGES:
+            images.append({"url": f"/oge/{name}", "caption": str(image.get("caption") or "")[:200]})
+    table = raw.get("table") if isinstance(raw.get("table"), dict) else None
+    if table:
+        table = {"headers": [str(h)[:80] for h in (table.get("headers") or [])[:8]],
+                 "rows": [[str(c)[:80] for c in row[:8]] for row in (table.get("rows") or [])[:30] if isinstance(row, list)],
+                 "caption": str(table.get("caption") or "")[:200]}
+    return {"text": raw["text"][:4000], "images": images, "table": table}
 
 
 def _task_out(task: dict) -> dict:
@@ -128,6 +148,8 @@ def _task_out(task: dict) -> dict:
         graph_spec=_visual(task.get("graph_spec")), diagram=_visual(task.get("diagram")), reason=task.get("reason") or "",
         options=[str(o)[:200] for o in task.get("options") or [] if isinstance(o, (str, int, float))][:8],
         unit_help=str(task.get("unit_help") or "")[:300],
+        option_graphs=[v for g in (task.get("option_graphs") or [])[:8] if (v := _visual(g))],
+        practice_context=_context(task.get("practice_context")),
     ).model_dump()
     return {**public, "skill_id": str(task.get("skill_id") or "")[:64] or None}
 
@@ -137,11 +159,80 @@ def _lesson(raw) -> PracticeLessonOut | None:
         return None
     return PracticeLessonOut(
         title=str(raw.get("title") or "")[:200], rule=str(raw.get("rule") or "")[:600],
-        steps=[{"action": str(s.get("action") or "")[:400], "detail": str(s.get("detail") or "")[:600]}
+        steps=[{"action": str(s.get("action") or "")[:400], "detail": str(s.get("detail") or "")[:600],
+                "items": [str(x)[:400] for x in (s.get("items") or [])[:8]]}
                for s in raw["steps"][:10] if isinstance(s, dict) and s.get("action")],
-        example=[str(x)[:600] for x in raw.get("example") or [] if isinstance(x, str)][:6],
-        example_label=str(raw.get("example_label") or "")[:120],
+        example=[y for x in raw.get("example") or [] if (y := _example(x)) is not None][:6],
+        example_label=str(raw.get("example_label") or "")[:120], intro=str(raw.get("intro") or "")[:1200],
+        formula=str(raw.get("formula") or "")[:600], important=str(raw.get("important") or "")[:600],
+        example_graph_spec=_visual(raw.get("example_graph_spec")),
     )
+
+
+def _example(x) -> str | dict | None:
+    """Строка примера или вычисление столбиком."""
+    if isinstance(x, str):
+        return x[:600]
+    if isinstance(x, dict) and all(k in x for k in ("top", "operator", "bottom", "result")):
+        return {k: str(x[k])[:40] for k in ("top", "operator", "bottom", "result")}
+    return None
+
+
+async def engine_check(user: User, task: dict, context_token: str | None, help_token: str | None,
+                       answer: str, solution: str = "") -> tuple[dict, str]:
+    """Проверка карточки её движком: (ответ движка, оценка). Общая для тренажёра и уроков.
+
+    Модель проверяет только записанное решение части 2 — такие проверки берут билет дневного бюджета."""
+    answer, solution = answer.strip(), solution.strip()
+    if not answer and not (solution and (task.get("requires_solution") or task.get("workspace_type") != "short")):
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Запиши ответ.")
+    # Единое правило записи (гипотеза E1): неоднозначную запись уточняем, распознанную отдаём без «x =» и единиц
+    kind = notation.engine_kind(task)
+    notation.raise_if_ambiguous(notation.ambiguity(answer, kind))
+    paid = bool(task.get("requires_solution") and solution)
+    if paid:
+        denied, _ = await ai_budget.take("skill_check", user.id)
+        if denied:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS if denied == "user" else status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Проверки решений на сегодня закончились. Завтра можно продолжить, остальные задания доступны.")
+    try:
+        data = await _call("check", {"task_id": task["id"], "answer": notation.for_engine(answer, kind), "solution": solution,
+                                     "context_token": context_token, "help_token": help_token})
+    except HTTPException:
+        if paid:
+            await ai_budget.refund("skill_check", user.id)
+        raise
+    if data.get("ai_used"):
+        await ai_budget.record("hint", user.id)
+    assessment = data.get("assessment") if data.get("assessment") in ("correct", "partial", "incorrect") else "incorrect"
+    return data, assessment
+
+
+def attempt_row(user: User, task: dict, number: int, branch: str, answer: str, assessment: str, data: dict, **extra) -> PracticeAttempt:
+    return PracticeAttempt(user_id=user.id, number=number, branch=branch, task_id=task["id"],
+                           task_text=str(task.get("statement") or "")[:300] or None, skill_id=task.get("skill_id"),
+                           difficulty=task["difficulty"], answer=answer.strip() or "[решение]", assessment=assessment,
+                           assisted=bool(data.get("assisted")), ai_used=bool(data.get("ai_used")), **extra)
+
+
+async def engine_ask(user: User, task_id: str, context_token: str | None, body: PracticeAskIn) -> tuple[str, str | None]:
+    """«Спросить ИИ» о задании: (ответ, токен помощи). Билет — из лимита вопросов помощнику."""
+    denied, _ = await ai_budget.take("chat", user.id)
+    if denied:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS if denied == "user" else status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Вопросы помощнику на сегодня закончились. Подсказка по шагам работает.")
+    try:
+        data = await _call("ask", {"task_id": task_id, "context_token": context_token or "-", "question": body.question,
+                                   "answer": body.answer, "solution": body.solution,
+                                   "dialogue": [t.model_dump() for t in body.dialogue]})
+    except HTTPException:
+        await ai_budget.refund("chat", user.id)
+        raise
+    if not data.get("ai_used"):
+        await ai_budget.refund("chat", user.id)
+    return str(data.get("reply") or "")[:3000], data.get("help_token")
 
 
 async def _progress(state: PracticeState) -> PracticeProgressOut:
@@ -201,22 +292,8 @@ async def check(number: int, body: PracticeAnswerIn, user: User = Depends(get_cu
         return PracticeCheckOut(**saved)
     state = await _state(db, user, number, await _branch(number, body.branch))
     task = _current(state, body.task_id)
-    answer = body.answer.strip()
-    if not answer:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Запиши ответ.")
-    # Единое правило записи (гипотеза E1): неоднозначную запись уточняем, распознанную отдаём без «x =» и единиц
-    kind = notation.engine_kind(task)
-    notation.raise_if_ambiguous(notation.ambiguity(answer, kind))
-    data = await _call("check", {"task_id": task["id"], "answer": notation.for_engine(answer, kind),
-                                 "context_token": state.context_token,
-                                 "help_token": state.help_token})
-    if data.get("ai_used"):
-        await ai_budget.record("hint", user.id)
-    assessment = data.get("assessment") if data.get("assessment") in ("correct", "partial", "incorrect") else "incorrect"
-    db.add(PracticeAttempt(user_id=user.id, number=number, branch=state.branch, task_id=task["id"],
-                           task_text=str(task.get("statement") or "")[:300] or None,
-                           skill_id=task.get("skill_id"), difficulty=task["difficulty"], answer=answer,
-                           assessment=assessment, assisted=bool(data.get("assisted")), ai_used=bool(data.get("ai_used"))))
+    data, assessment = await engine_check(user, task, state.context_token, state.help_token, body.answer, body.solution)
+    db.add(attempt_row(user, task, number, state.branch, body.answer, assessment, data))
     if data.get("receipt"):
         state.receipts = [*state.receipts, data["receipt"]][-MAX_RECEIPTS:]
     if data.get("correct"):
@@ -245,6 +322,18 @@ async def hint(number: int, body: PracticeHintIn, user: User = Depends(get_curre
     state.help_token = data.get("help_token") or state.help_token
     await db.commit()
     return PracticeHintOut(hint=str(data.get("hint") or "")[:3000], lesson=_lesson(data.get("lesson")))
+
+
+@router.post("/{number}/ask", response_model=PracticeAskOut,
+             dependencies=[Depends(require_practice), help_guard(), Depends(user_write_limit)])
+async def ask(number: int, body: PracticeAskIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """«Спросить ИИ»: объясняет непонятный шаг текущего задания, ответа не называет. Дальше решение — «с помощью»."""
+    state = await _state(db, user, number, await _branch(number, body.branch))
+    task = _current(state, body.task_id)
+    reply, token = await engine_ask(user, task["id"], state.context_token, body)
+    state.help_token = token or state.help_token
+    await db.commit()
+    return PracticeAskOut(reply=reply)
 
 
 async def _blitz_tasks() -> list[dict]:

@@ -118,7 +118,7 @@ async def test_wrong_then_right_keeps_receipts_and_marks_help(client, auth_heade
 
     wrong = (await client.post("/api/v1/practice/7/check", json={"task_id": task["id"], "answer": " 5 "}, headers=headers)).json()
     assert wrong["correct"] is False and wrong["hint"] == "1. Сложи."
-    assert wrong["lesson"]["steps"] == [{"action": "Сложи.", "detail": "Числа."}]
+    assert wrong["lesson"]["steps"] == [{"action": "Сложи.", "detail": "Числа.", "items": []}]
     assert wrong["progress"]["task"]["id"] == task["id"]   # задание остаётся, можно исправить
 
     right = (await client.post("/api/v1/practice/7/check", json={"task_id": task["id"], "answer": "7"}, headers=headers)).json()
@@ -273,3 +273,43 @@ async def test_resent_answer_with_the_same_key_is_checked_once(client, auth_head
                               headers={**headers, "Idempotency-Key": str(uuid.uuid4())})).status_code == 200
     async with db_session.AsyncSessionLocal() as db:
         assert await db.scalar(select(func.count()).select_from(PracticeAttempt)) == 2
+
+
+async def test_ask_about_task_uses_chat_budget_and_marks_help(client, auth_headers, engine, monkeypatch):
+    """«Спросить ИИ»: билет из лимита вопросов; без ответа модели он возвращается; решение дальше — с помощью."""
+    headers, _ = auth_headers
+    log = []
+
+    async def take(kind, user_id):
+        log.append(f"take {kind}")
+        return None, 1
+
+    async def refund(kind, user_id):
+        log.append(f"refund {kind}")
+    monkeypatch.setattr(ai_budget, "take", take)
+    monkeypatch.setattr(ai_budget, "refund", refund)
+    real = engine.__call__
+
+    async def with_ask(path, payload=None):
+        if path == "ask":
+            engine.calls.append((path, payload))
+            return {"reply": "Посмотри на знаменатели.", "ai_used": len(log) < 2, "help_token": "help-9"}
+        return await real(path, payload)
+    monkeypatch.setattr(ai_client, "practice", with_ask)
+    task = (await client.post("/api/v1/practice/7/next", json={}, headers=headers)).json()
+    body = {"task_id": task["id"], "question": "Почему так?", "dialogue": [{"question": "a", "reply": "b"}]}
+    assert (await client.post("/api/v1/practice/7/ask", json=body, headers=headers)).json() == {"reply": "Посмотри на знаменатели."}
+    assert engine.calls[-1][1]["dialogue"] == [{"question": "a", "reply": "b"}]
+    await client.post("/api/v1/practice/7/ask", json=body, headers=headers)
+    assert log == ["take chat", "take chat", "refund chat"]
+    await client.post("/api/v1/practice/7/check", json={"task_id": task["id"], "answer": "7"}, headers=headers)
+    assert [p for path, p in engine.calls if path == "check"][-1]["help_token"] == "help-9"
+
+
+def test_context_takes_only_our_images():
+    """Условие заданий 1–5: картинка — только из нашей папки, чужой адрес не проходит."""
+    raw = {"text": "План [IMAGE]", "images": [{"url": "/task-assets/paper.png", "caption": "Листы"}, {"url": "https://evil.example/x.png"}],
+           "table": {"headers": ["a"], "rows": [[1], "мусор"]}}
+    assert practice_api._context(raw) == {"text": "План [IMAGE]", "images": [{"url": "/oge/paper.png", "caption": "Листы"}],
+                                          "table": {"headers": ["a"], "rows": [["1"]], "caption": ""}}
+    assert practice_api._context(None) is None

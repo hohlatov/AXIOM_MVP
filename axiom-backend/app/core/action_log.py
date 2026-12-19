@@ -36,7 +36,7 @@ SKIP_ROUTES = {"/api/v1/events", "/api/v1/auth/refresh", "/api/v1/auth/delete-ac
 
 # Запросы с ответом ученика на задание: у непринятых сохраняем введённый ответ
 ANSWER_PATH = re.compile(r"^/api/v1/(trainer/submit|daily/answer|oge/answer|skills/answer|diagnostics/answer"
-                         r"|quiz/[^/]+/answer|lessons/[^/]+/answer|placement/[^/]+/answer|practice/\d+/check)$")
+                         r"|quiz/[^/]+/answer|lessons/[^/]+/answer|placement/[^/]+/answer|practice/\d+/check|topic-lessons/[^/]+/check)$")
 MAX_ANSWER, MAX_ERROR = 120, 200
 
 

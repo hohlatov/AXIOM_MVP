@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, ReactNode } from "react
 import { useRouter } from "next/navigation";
 import { apiFetch, ApiError } from "./api";
 import { getUtm, track } from "./analytics";
+import { resetGame } from "./game";
 
 type User = {
   id: string;
@@ -29,6 +30,9 @@ type AuthContextValue = {
   /** Перечитать пользователя с сервера (после входа вне формы, например через VK). */
   refreshUser: () => Promise<void>;
 };
+
+/** Ученик вышел сам: после нового входа он попадает на главную, а не обратно в настройки, где нажал «Выйти». */
+let loggedOut = false;
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -90,6 +94,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       // сеть недоступна: локально ученика всё равно выводим из интерфейса
     }
+    resetGame();
+    loggedOut = true;
     setUser(null);
   }
 
@@ -133,9 +139,10 @@ export function useRequireAuth() {
   const router = useRouter();
 
   useEffect(() => {
+    if (user) loggedOut = false;
     if (!loading && !user) {
       const here = window.location.pathname + window.location.search;
-      router.replace(here === "/" || here.startsWith("/path") ? "/login" : `/login?next=${encodeURIComponent(here)}`);
+      router.replace(loggedOut || here === "/" || here.startsWith("/path") ? "/login" : `/login?next=${encodeURIComponent(here)}`);
     }
   }, [loading, user, router]);
 

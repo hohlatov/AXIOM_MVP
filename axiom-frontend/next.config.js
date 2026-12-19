@@ -38,6 +38,7 @@ const nextConfig = {
     return [
       { source: "/dashboard", destination: "/path", permanent: false },
       { source: "/session", destination: "/path", permanent: false },
+      { source: "/training", destination: "/practice", permanent: false },      // «Тренировка» стала «Практикой»
       { source: "/diagnostics", destination: "/placement", permanent: false },
     ];
   },

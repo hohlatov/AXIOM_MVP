@@ -39,6 +39,8 @@ class PracticeTaskOut(BaseModel):
     reason: str = ""
     options: list[str] = []                    # №11: варианты, в ответ — номер варианта
     unit_help: str = ""                        # как записать ответ: «без единиц», «знак < или >»
+    option_graphs: list[dict] = []             # №13: варианты-рисунки, в ответ — номер рисунка
+    practice_context: dict | None = None       # №1–5: общее условие — текст, картинка, таблица
 
 
 class PracticeProgressOut(BaseModel):
@@ -56,14 +58,19 @@ class PracticeProgressOut(BaseModel):
 class PracticeLessonStep(BaseModel):
     action: str
     detail: str = ""
+    items: list[str] = []
 
 
 class PracticeLessonOut(BaseModel):
     title: str = ""
     steps: list[PracticeLessonStep] = []
     rule: str = ""
-    example: list[str] = []
+    example: list[str | dict] = []             # строка или пример столбиком: {top, operator, bottom, result}
     example_label: str = ""
+    intro: str = ""
+    formula: str = ""
+    important: str = ""
+    example_graph_spec: dict | None = None
 
 
 class PracticeNextIn(BaseModel):
@@ -76,6 +83,7 @@ class PracticeAnswerIn(BaseModel):
     branch: str = Field(default="", max_length=30)
     task_id: str = Field(min_length=1, max_length=150)   # что видел ученик: ответ на старое задание не засчитываем
     answer: str = Field(default="", max_length=500)
+    solution: str = Field(default="", max_length=20_000)   # часть 2: ход решения текстом или работа из редактора (JSON)
 
 
 class PracticeCheckOut(BaseModel):
@@ -91,6 +99,25 @@ class PracticeHintIn(BaseModel):
     branch: str = Field(default="", max_length=30)
     task_id: str = Field(min_length=1, max_length=150)
     answer: str = Field(default="", max_length=500)
+
+
+class PracticeTurn(BaseModel):
+    question: str = Field(max_length=700)
+    reply: str = Field(max_length=3000)
+
+
+class PracticeAskIn(BaseModel):
+    """«Спросить ИИ» о задании: вопрос, что уже написано, и прошлые реплики по этому заданию."""
+    branch: str = Field(default="", max_length=30)
+    task_id: str = Field(min_length=1, max_length=150)
+    question: str = Field(min_length=1, max_length=700)
+    answer: str = Field(default="", max_length=500)
+    solution: str = Field(default="", max_length=20_000)
+    dialogue: list[PracticeTurn] = Field(default_factory=list, max_length=6)
+
+
+class PracticeAskOut(BaseModel):
+    reply: str
 
 
 class PracticeHintOut(BaseModel):

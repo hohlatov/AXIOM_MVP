@@ -32,6 +32,7 @@ export const FUNNEL_LABEL: Record<string, string> = {
 
 export const BLOCK_LABEL: Record<string, string> = {
   lesson: "Занятия на пути",
+  topic: "Уроки",
   trainer: "Тренажёр",
   oge: "Варианты ОГЭ",
   skills: "Навыки",

@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Токены — CSS-переменные в app/globals.css (тёмная тема по умолчанию, светлая — через
-// prefers-color-scheme и data-theme). Имена классов (paper/card/ink/indigo/…) сохранены:
+// Токены — CSS-переменные в app/globals.css (тёмная тема по умолчанию, светлая — через data-theme). Имена классов (paper/card/ink/indigo/…) сохранены:
 // «indigo» теперь означает основной акцент («сигнал»), «sigtext» — акцент для текста.
 const c = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
@@ -24,8 +23,8 @@ module.exports = {
           soft: c("signal-soft"),
         },
         teal: {
-          DEFAULT: c("sigtext"),
-          soft: c("signal-soft"),
+          DEFAULT: c("good"),
+          soft: c("good-soft"),
         },
         amber: {
           DEFAULT: c("warn"),
@@ -50,7 +49,7 @@ module.exports = {
         ],
       },
       borderRadius: {
-        card: "10px",
+        card: "16px",
       },
       backgroundImage: {
         "dot-grid": "radial-gradient(circle, rgb(var(--hairline)) 1px, transparent 1px)",

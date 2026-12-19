@@ -19,7 +19,7 @@ function loadFonts() {
   return fonts;
 }
 
-const C = { paper: "#0C0E12", card: "#14171D", ink: "#E8EAEE", muted: "#98A0AF", hairline: "#262B35", signal: "#A3E635" };
+const C = { paper: "#0B0A12", card: "#16141F", ink: "#EFEDF7", muted: "#A39DB5", hairline: "#2C2939", signal: "#B3A1FF" };
 
 function Arrow() {
   return (

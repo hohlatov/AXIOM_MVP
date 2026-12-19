@@ -101,6 +101,14 @@ function extractErrorCode(body: unknown): string | undefined {
   return undefined;
 }
 
+/** Ученик что-то решил: страница «Моя страница» забирает награды (components/game/GameLayer.tsx). */
+export const ANSWER_EVENT = "axiom-answer";
+const ANSWER_PATH = /^\/api\/v1\/(oge|practice|lessons|daily|mistakes|placement|trainer)\//;
+
+function announceAnswer(path: string, method = "GET"): void {
+  if (method !== "GET" && typeof window !== "undefined" && ANSWER_PATH.test(path)) window.dispatchEvent(new Event(ANSWER_EVENT));
+}
+
 export async function apiFetch<T>(
   path: string,
   options: RequestInit = {},
@@ -131,6 +139,7 @@ export async function apiFetch<T>(
     throw new ApiError(res.status, detail, code);
   }
 
+  announceAnswer(path, options.method);
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }

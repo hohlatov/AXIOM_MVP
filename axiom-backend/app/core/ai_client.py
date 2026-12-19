@@ -299,7 +299,7 @@ class PracticeRejected(Exception):
     """Движок отклонил запрос по содержанию (422: нет карточек, чужой контекст, пустой ответ) — не сбой сервиса."""
 
 
-PRACTICE_PATHS = ("catalogue", "progress", "next", "check", "hint")
+PRACTICE_PATHS = ("catalogue", "progress", "next", "check", "hint", "ask")
 # шаги занятия «Пути» по её карточкам (наш модуль lesson_api.py в axiom-ai): цель, карточка навыка, разбор
 LESSON_PATHS = {"lesson_target": "target", "lesson_card": "card", "lesson_explain": "explain"}
 # быстрая проверка №6: 5 заданий ОГЭ, у каждого маршрут по навыкам (её task6_profiles)
@@ -307,6 +307,9 @@ BLITZ_PATHS = {"blitz_catalogue": "/api/diagnostics/task6", "blitz_tasks": "/api
                "blitz": "/api/diagnostics/task6/blitz"}
 # входная диагностика по номерам 6–19 (её placement.py через наш placement_api.py: + ключ задания в нашем банке)
 PLACEMENT_PATHS = {"placement_step": "/api/placement/step"}
+# раздел «Уроки»: её каталог тем, подбор следующего урока и сборка урока из банка (lessons.py)
+TOPIC_LESSON_PATHS = {"topic_lessons": "/api/lessons", "topic_recommend": "/api/lessons/recommend",
+                      "topic_build": "/api/lessons/build"}
 
 
 async def practice(path: str, payload: dict | None = None) -> dict:
@@ -314,6 +317,8 @@ async def practice(path: str, payload: dict | None = None) -> dict:
     dev_accept_correct) сюда не попадают никогда. Токены в ответе подписаны её ключом; храним их у себя."""
     if path in BLITZ_PATHS:
         url = f"{settings.ai_service_url}{BLITZ_PATHS[path]}"
+    elif path in TOPIC_LESSON_PATHS:
+        url = f"{settings.ai_service_url}{TOPIC_LESSON_PATHS[path]}"
     elif path in PLACEMENT_PATHS:
         url = f"{settings.ai_service_url}{PLACEMENT_PATHS[path]}"
     elif path in PRACTICE_PATHS:

@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { apiFetch } from "@/lib/api";
@@ -48,7 +49,7 @@ export function FeedbackButton() {
         Сообщить о проблеме
       </button>
 
-      {open && (
+      {open && createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -95,7 +96,8 @@ export function FeedbackButton() {
               </>
             )}
           </div>
-        </div>
+        </div>,
+        document.body,   // вне стеклянной карточки: внутри неё position: fixed считался бы от карточки
       )}
     </>
   );

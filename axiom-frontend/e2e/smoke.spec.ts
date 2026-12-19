@@ -131,14 +131,14 @@ test("регистрация → цель → путь математики", as
 
   await expect(page).toHaveURL(/\/path$/);
   // новичок: одна кнопка «Узнать свой уровень», без плана, прогноза и карточек
-  await expect(page.getByRole("heading", { name: "Привет! Давай знакомиться" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Давай знакомиться" })).toBeVisible();
   const first = page.getByRole("region", { name: "Первый шаг" });
   await expect(first.getByRole("link", { name: "Начать" })).toHaveAttribute("href", "/placement");
-  await expect(page.getByRole("link", { name: "Пропустить проверку" })).toHaveAttribute("href", /\/lesson\?topic=/);
+  await expect(page.getByRole("link", { name: "Пропустить проверку" })).toHaveAttribute("href", "/lessons");
   await expect(page.getByRole("region", { name: "Мой прогресс" })).toHaveCount(0);
-  // меню из четырёх разделов
+  // меню из пяти разделов
   const nav = page.getByRole("navigation", { name: "Основная" });
-  for (const item of ["Главная", "Тренировка", "Мои ошибки", "Помощник"]) {
+  for (const item of ["Главная", "Уроки", "Практика", "AI-помощник", "Профиль"]) {
     await expect(nav.getByRole("link", { name: item })).toBeVisible();
   }
 
@@ -148,20 +148,23 @@ test("регистрация → цель → путь математики", as
 
 test("выход и повторный вход возвращают на путь", async ({ page }) => {
   await signIn(page);
+  await page.goto("/account");   // «Выйти» — в настройках профиля
   await page.getByRole("button", { name: "Выйти" }).click();
   await expect(page).toHaveURL(/\/login$/);
   await page.goto("/path");
   await expect(page).toHaveURL(/\/login$/); // после выхода сессии нет
   await signIn(page);
-  await expect(page.getByRole("heading", { name: /^Привет!/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Давай знакомиться|С чего начнём|Сегодня ты уже в деле/ })).toBeVisible();
 });
 
 test("занятие: неверный ответ в тренировке попадает в журнал ошибок", async ({ session: page }) => {
   await page.goto("/path");
-  // новичок может сразу к первой теме — без проверки уровня
-  await page.getByRole("link", { name: "Пропустить проверку" }).click();
-  await expect(page).toHaveURL(/\/lesson\?/);
-  const topic = new URL(page.url()).searchParams.get("topic")!;
+  // занятие по теме «Пути» открывается по ссылке (из «Журнала ошибок», писем и списка тем)
+  const topic = await page.evaluate(async () => {
+    const r = await fetch("http://localhost:8000/api/v1/path", { credentials: "include", headers: { "X-Requested-With": "axiom" } });
+    return (await r.json()).steps[0].topic as string;
+  });
+  await page.goto(`/lesson?topic=${encodeURIComponent(topic)}`);
   await page.getByRole("button", { name: "Начать", exact: true }).click();
 
   // Чек — разведка (ответы там не засчитываются как ошибки): выбираем «тему совсем не знаю», чтобы дойти до тренировки.
@@ -193,7 +196,8 @@ test("занятие: неверный ответ в тренировке поп
   await page.getByRole("button", { name: "Разобрать" }).click();
   await expect(page.getByText(/^Ответ:/).first()).toBeVisible();
 
-  await page.getByRole("navigation", { name: "Основная" }).getByRole("link", { name: "Мои ошибки" }).click();
+  await page.getByRole("navigation", { name: "Основная" }).getByRole("link", { name: "Практика" }).click();
+  await page.getByRole("link", { name: "Мои ошибки" }).click();
   await expect(page).toHaveURL(/\/mistakes$/);
   await expect(page.getByRole("heading", { name: "Журнал ошибок" })).toBeVisible();
   await expect(page.getByText(new RegExp(`Математика · ${topic}`)).first()).toBeVisible();
@@ -203,9 +207,9 @@ test("навыки: номер → тема → подтема, ответ пр�
   await page.goto("/trainer");
   await expect(page).toHaveURL(/\/skills$/);
   await page.goto("/path");
-  await page.getByRole("navigation", { name: "Основная" }).getByRole("link", { name: "Тренировка" }).click();
-  await expect(page).toHaveURL(/\/training$/);
-  await page.getByRole("link", { name: /Темы и теория/ }).click();
+  await page.getByRole("navigation", { name: "Основная" }).getByRole("link", { name: "Практика" }).click();
+  await expect(page).toHaveURL(/\/practice$/);
+  await page.getByRole("link", { name: "Темы и теория" }).click();
   await expect(page.getByRole("heading", { name: "Навыки" })).toBeVisible();
   await page.getByRole("button", { name: "Задание 9", exact: true }).click();
   await page.getByRole("region", { name: "Темы" }).getByRole("button").first().click();
@@ -228,7 +232,7 @@ test("навыки: номер → тема → подтема, ответ пр�
 test("на телефоне (375 px) страницы не уезжают вбок", async ({ browser }) => {
   const context = await browser.newContext({ storageState: STATE_FILE, viewport: { width: 375, height: 800 } });
   const page = await context.newPage();
-  for (const path of ["/path", "/oge", "/skills", "/mistakes", "/assistant"]) {
+  for (const path of ["/path", "/lessons", "/practice", "/practice?number=13", "/practice?number=22", "/oge", "/oge?number=1", "/skills", "/mistakes", "/assistant", "/me", "/me?tab=look", "/me?tab=gifts", "/account"]) {
     await page.goto(path);
     await expect(page.getByRole("navigation").first()).toBeVisible();
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -277,7 +281,7 @@ test("CSP режет внешний скрипт, подсунутый в стр
 
 test("CSP: экраны ученика (путь, практика, ошибки, занятие) работают без нарушений", async ({ session: page }) => {
   const violations = trackCspViolations(page);
-  for (const path of ["/path", "/training", "/oge", "/skills", "/mistakes", "/assistant", "/account"]) {
+  for (const path of ["/path", "/lessons", "/practice", "/practice?number=1", "/oge", "/skills", "/mistakes", "/assistant", "/me", "/me?tab=look", "/me?tab=gifts", "/account"]) {
     await page.goto(path);
     await expect(page.getByRole("navigation").first()).toBeVisible();
   }
@@ -315,7 +319,7 @@ test("сессия переживает перезагрузку страниц�
   await page.goto("/path");
   await page.reload();
   await expect(page).toHaveURL(/\/path$/);
-  await expect(page.getByRole("heading", { name: /^Привет!/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Давай знакомиться|С чего начнём|Сегодня ты уже в деле/ })).toBeVisible();
 });
 
 test("ссылка из письма без входа: после входа — на ту же страницу", async ({ session: page, browser }) => {
@@ -339,7 +343,7 @@ test("истёкший access-токен тихо восстанавливает
 
   await page.reload(); // /auth/me → 401 → маркер сессии есть → /auth/refresh по refresh-cookie → повтор
   await expect(page).toHaveURL(/\/path$/);
-  await expect(page.getByRole("heading", { name: /^Привет!/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Давай знакомиться|С чего начнём|Сегодня ты уже в деле/ })).toBeVisible();
   expect((await context.cookies()).some((c) => c.name === "axiom_access")).toBe(true);
 });
 
@@ -364,7 +368,7 @@ test("без refresh-cookie истёкшая сессия ведёт на вхо
 });
 
 test("выход стирает cookie сессии", async ({ session: page }) => {
-  await page.goto("/path");
+  await page.goto("/account");
   await page.getByRole("button", { name: "Выйти" }).click();
   await expect(page).toHaveURL(/\/login$/);
   const left = (await page.context().cookies()).filter((c) => SESSION_COOKIES.includes(c.name));
@@ -398,7 +402,7 @@ test("варианты ОГЭ: вариант с общим условием 1�
   await page.getByRole("button", { name: "Задание 9", exact: true }).click();
   const task9 = page.getByRole("article", { name: "Задание 9" });
   await task9.getByLabel("Ответ на задание 9").fill("-99999");
-  await task9.getByRole("button", { name: "Ответить" }).click();
+  await task9.getByRole("button", { name: "Проверить" }).click();
   await expect(task9.getByText(/Не сошлось/)).toBeVisible();
   await task9.getByRole("button", { name: "Показать решение" }).click();
   await expect(task9.getByText(/^Ответ:/)).toBeVisible();
@@ -418,7 +422,7 @@ test("варианты ОГЭ: вариант с общим условием 1�
 
 test("варианты ОГЭ: тренировка по номерам рисует рисунок №13", async ({ session: page }) => {
   await page.goto("/oge");
-  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Тренировка по номерам" }).click();
   await page.getByRole("button", { name: "Задание 13", exact: true }).click();
   const task = page.getByRole("article", { name: "Задание 13" });
   await expect(task).toBeVisible();
@@ -426,7 +430,7 @@ test("варианты ОГЭ: тренировка по номерам рису
   // Варианты с выбором из четырёх рисунков сейчас сняты с выдачи: в банке у них нет самого неравенства.
   const figure = task.getByRole("img", { name: "Рисунок к заданию" }).first();
   for (let i = 0; i < 30 && !(await figure.isVisible()); i++) {
-    await page.getByRole("button", { name: "Дальше →" }).click();
+    await page.getByRole("button", { name: "Следующий →" }).click();
     await expect(page.getByText(new RegExp(`вариант\\s*${i + 2}\\s*из`))).toBeVisible();
   }
   await expect(figure).toBeVisible();
@@ -436,7 +440,7 @@ test("варианты ОГЭ, часть 2: решение №20 в редак�
   test.slow(); // проверка решения настоящей моделью — до AI_GRADE_TIMEOUT
   const violations = trackCspViolations(page);
   await page.goto("/oge");
-  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Тренировка по номерам" }).click();
   await page.getByRole("button", { name: "Задание 20", exact: true }).click();
   const task = page.getByRole("article", { name: "Задание 20" });
   await expect(task.getByText("Критерии оценивания")).toBeVisible();
@@ -457,7 +461,7 @@ test("варианты ОГЭ, часть 2: решение №20 в редак�
   await expect(result.getByText(/Образец решения/)).toBeVisible();
 
   await page.reload(); // решение и результат подтягиваются с сервера
-  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Тренировка по номерам" }).click();
   await page.getByRole("button", { name: "Задание 20", exact: true }).click();
   await expect(page.getByRole("button", { name: "Проверить ещё раз" })).toBeVisible();
   expect(violations, "mathlive и редакторы не должны нарушать политику").toEqual([]);
@@ -467,7 +471,7 @@ test("варианты ОГЭ, часть 2: в №22 есть редактор 
   test.slow(); // проверка решения настоящей моделью — до AI_GRADE_TIMEOUT
   const violations = trackCspViolations(page);
   await page.goto("/oge");
-  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Тренировка по номерам" }).click();
   await page.getByRole("button", { name: "Задание 22", exact: true }).click();
   const t22 = page.getByRole("article", { name: "Задание 22" });
   await expect(t22.getByRole("heading", { name: "График функции" })).toBeVisible();
@@ -496,7 +500,7 @@ test("варианты ОГЭ, часть 2: в №22 есть редактор 
 
 test("фаза 4: подсказка после ошибки, прогноз на пути, тема и готовый вопрос в ассистенте", async ({ session: page }) => {
   await page.goto("/oge");
-  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Тренировка по номерам" }).click();
   await page.getByRole("button", { name: "Задание 10", exact: true }).click();
   const task = page.getByRole("article", { name: "Задание 10" });
   const input = task.getByLabel("Ответ на задание 10");
@@ -504,7 +508,7 @@ test("фаза 4: подсказка после ошибки, прогноз н�
   await expect(input.or(options)).toBeVisible();   // задание загрузилось: поле ответа или варианты
   if (await input.count()) {
     await input.fill("-99999");
-    await task.getByRole("button", { name: "Ответить" }).click();
+    await task.getByRole("button", { name: "Проверить" }).click();
   } else {
     await options.getByRole("button").first().click();
   }
@@ -512,12 +516,9 @@ test("фаза 4: подсказка после ошибки, прогноз н�
   await hint.getByRole("button", { name: "Подсказка" }).click();
   await expect(hint.getByText(/подсказка [1-4]\/4/)).toBeVisible({ timeout: 30_000 });   // настоящая модель — бывает дольше 10 с
 
-  // прогноз: число на главной, состояние 25 номеров — в «Тренировке»
+  // прогноз: число на главной
   await page.goto("/path");
   await expect(page.getByRole("region", { name: "Мой прогресс" }).getByText(/баллов ОГЭ из 31|прогноз после 10 заданий/)).toBeVisible();
-  await page.goto("/training");
-  await expect(page.getByRole("link", { name: /^Задание 25:/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /^Задание 10: (в процессе|освоено)/ })).toBeVisible();   // только что решали
 
   // правую панель можно убрать вбок — рабочая зона во всю ширину; выбор переживает перезагрузку; вкладка возвращает
   await page.goto("/mistakes");
@@ -532,16 +533,17 @@ test("фаза 4: подсказка после ошибки, прогноз н�
   await expect(rail).toBeVisible();
 
   await page.goto("/assistant");
+  await page.getByText("Выбрать тему разговора").click();
   await page.getByLabel("Тема", { exact: true }).selectOption({ index: 1 });
   await page.getByLabel("Подтема").selectOption({ index: 1 });
   await page.getByRole("button", { name: "Покажи алгоритм решения по шагам" }).click();
-  await expect(page.getByRole("log", { name: "Диалог с ассистентом" }).getByText("ассистент", { exact: true }))
-    .toBeVisible({ timeout: 30_000 });   // ответ настоящей модели — до 30 с
+  await expect(page.getByRole("log", { name: "Диалог с помощником" }).getByText("AXIOM", { exact: true }))
+    .toHaveCount(2, { timeout: 30_000 });   // ответ настоящей модели — до 30 с
 });
 
 test("решаем вместе: пошаговый разбор задания открывается и отвечает на шаг", async ({ session: page }) => {
   await page.goto("/oge");
-  await page.getByRole("tab", { name: "По номерам" }).click();
+  await page.getByRole("button", { name: "Тренировка по номерам" }).click();
   await page.getByRole("button", { name: "Задание 9", exact: true }).click();
   const task = page.getByRole("article", { name: "Задание 9" });
   await task.getByRole("button", { name: "Решаем вместе" }).click();
@@ -554,9 +556,9 @@ test("решаем вместе: пошаговый разбор задания 
 
 test("пятиминутка: с главной одной кнопкой — пять заданий по одному, итог и серия", async ({ session: page }) => {
   await page.goto("/path");
-  const today = page.getByRole("region", { name: "На сегодня" });
-  await expect(today.getByText("Пятиминутка", { exact: true })).toBeVisible();
-  await today.getByRole("link", { name: /Начать занятие|Продолжить/ }).click();
+  const today = page.getByRole("article").filter({ hasText: "Пятиминутка" })      // рядом с уроком
+    .or(page.getByRole("region", { name: "На сегодня" }).filter({ hasText: "Пятиминутка" }));   // уроки закрыты
+  await today.getByRole("link", { name: /^(Начать|Продолжить)/ }).click();
   await expect(page).toHaveURL(/\/daily$/);
   for (let i = 1; i <= 5; i++) {
     const card = page.getByRole("article", { name: `Задание ${i} из 5` });
@@ -577,6 +579,7 @@ test("пятиминутка: с главной одной кнопкой — п
 test("напоминания: включаются в профиле и запоминают час", async ({ session: page }) => {
   await page.goto("/path");
   await page.getByRole("link", { name: "Профиль" }).click();
+  await page.getByRole("link", { name: "Настройки" }).click();
   await expect(page).toHaveURL(/\/account$/);
   const card = page.getByRole("region", { name: "Напоминания" });
   await card.getByRole("switch").check();
@@ -645,42 +648,59 @@ test("план недели: три номера ОГЭ, клик открыва
   const number = (await first.locator("span.font-mono").first().textContent())!.replace("№", "").trim();
   await first.click();
   await expect(page).toHaveURL(new RegExp(`/oge\\?number=${number}$`));
-  await expect(page.getByRole("tab", { name: "По номерам" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("button", { name: "Тренировка по номерам" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("article", { name: `Задание ${number}` })).toBeVisible();
 });
 
-test("практика по шагам: №8 из тренировки, ветка, ошибка с подсказкой по шагу, задание сохраняется", async ({ session: page }) => {
+test("уроки: рекомендация на главной, урок по шагам, место сохраняется, другой урок из каталога", async ({ session: page }) => {
+  await page.goto("/path");
+  await page.getByRole("region", { name: "На сегодня" }).getByRole("link", { name: "Начать урок" }).click();
+  await expect(page).toHaveURL(/\/lessons$/);
+  await expect(page.getByRole("heading", { name: "Зачем это нужно" })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Подумать и посмотреть решение" }).click();
+  await page.getByRole("button", { name: "Дальше", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "О чём урок" })).toBeVisible();
+  await page.getByRole("button", { name: "Начать", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "О чём урок" })).toHaveCount(0);
+  const heading = await page.locator(".lessonTheory h2").first().textContent();
+  await page.waitForTimeout(500);       // место в уроке уходит на сервер
+
+  await page.getByRole("button", { name: "Прервать, продолжу позже" }).click();
+  await page.getByRole("link", { name: "Продолжить урок" }).click();
+  await expect(page.locator(".lessonTheory h2").first()).toHaveText(heading!, { timeout: 30_000 });
+
+  await page.getByRole("button", { name: "Выбрать другой урок" }).click();
+  await expect(page.getByRole("heading", { name: "Следующий урок" })).toBeVisible();
+  await page.getByRole("button", { name: "Все уроки" }).click();
+  await page.getByRole("button", { name: "№9", exact: true }).click();
+  await page.getByRole("button", { name: /^Открыть урок:/ }).first().click();
+  await expect(page.getByText(/^№9 · урок/)).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Выбрать другой урок" }).click();
+});
+
+test("практика: №8, ветка, ошибка с подсказкой, задание сохраняется, старая «Тренировка» ведёт сюда", async ({ session: page }) => {
   await page.goto("/training");
-  await page.getByRole("link", { name: /^Задание 8:.*по шагам/ }).click();
-  await expect(page).toHaveURL(/\/practice\?number=8$/);
-  await expect(page.getByRole("heading", { name: "Степени и корни" })).toBeVisible();
-  await page.getByText("Корни", { exact: true }).click();
-  await page.getByRole("button", { name: /^(Начать|Продолжить): корни$/ }).click();
+  await expect(page).toHaveURL(/\/practice$/);
+  await page.getByRole("button", { name: "Номер 8", exact: true }).click();
+  await page.getByRole("group", { name: "Тема подготовки №8" }).getByRole("button", { name: "Корни" }).click();
+  await expect(page.getByRole("region", { name: /^Твой путь/ }).getByText("Ты здесь")).toBeVisible({ timeout: 30_000 });
 
   const task = page.getByRole("article", { name: "Задание" });
   await expect(task.getByRole("textbox", { name: "Ответ" })).toBeVisible({ timeout: 30_000 });
-  const statement = await task.locator("p").first().textContent();
+  const statement = await task.locator(".condition").textContent();
   await task.getByRole("textbox", { name: "Ответ" }).fill("123456789");
   await task.getByRole("button", { name: "Проверить" }).click();
   await expect(task.getByRole("status")).toBeVisible({ timeout: 30_000 });
-  const hint = task.getByRole("region", { name: "Подсказка" });
-  await expect(hint.getByText(/^Подсказка 1 из \d+$/)).toBeVisible();
-  await expect(hint.getByRole("listitem")).toHaveCount(1);
-  if (await hint.getByRole("button", { name: "Ещё подсказка" }).isVisible()) {
-    await hint.getByRole("button", { name: "Ещё подсказка" }).click();
-    await expect(hint.getByRole("listitem")).toHaveCount(2);
-  }
+  await expect(task.getByRole("note", { name: "Подсказка" })).toBeVisible();
 
-  // нерешённое задание хранит сервер: после перезагрузки «Продолжить» открывает его же
-  await page.reload();
-  await page.getByText("Корни", { exact: true }).click();
-  await page.getByRole("button", { name: "Продолжить: корни" }).click();
-  await expect(page.getByRole("article", { name: "Задание" }).locator("p").first()).toHaveText(statement!);
+  await page.reload();          // номер, ветка и нерешённое задание на месте
+  await expect(page.getByRole("button", { name: "Номер 8", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("article", { name: "Задание" }).locator(".condition")).toHaveText(statement!, { timeout: 30_000 });
 });
 
 test("быстрая проверка №6: 5 заданий, итог по темам, «Тренировать» открывает слабую тему", async ({ session: page }) => {
   await page.goto("/practice?number=6");
-  await page.getByRole("button", { name: /Не знаешь, с чего начать/ }).click();
+  await page.getByRole("button", { name: /С чего начать/ }).click();
   const task = page.getByRole("article", { name: "Задание" });
   const answer = task.getByRole("textbox", { name: "Ответ" });
   // её банк: три задания на обыкновенные дроби, два на десятичные; в десятичных одна ошибка и один пропуск
@@ -698,7 +718,22 @@ test("быстрая проверка №6: 5 заданий, итог по те
   await page.getByText("Посмотреть ответы").click();
   await expect(page.getByText("Пропущено")).toBeVisible();
   await page.getByRole("button", { name: "Тренировать" }).click();
-  await expect(page.getByText(/^Десятичные дроби · шаг \d+ из \d+$/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Десятичные дроби", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("article", { name: "Задание" })).toBeVisible({ timeout: 30_000 });
+});
+
+test("моя страница: ник виден на обложке, закрытое оформление можно примерить, но не надеть", async ({ session: page }) => {
+  await page.goto("/me?tab=look");
+  await page.getByLabel("Ник", { exact: true }).fill("Кот Шрёдингера");
+  await page.getByRole("button", { name: "Сохранить" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Кот Шрёдингера" })).toBeVisible();
+  await page.getByRole("button", { name: /Золото/ }).first().click();
+  await expect(page.getByText(/^Примерка:/)).toBeVisible();
+  await page.getByRole("button", { name: "Отмена" }).click();
+  await page.goto("/me?tab=gifts");
+  await page.getByLabel("Код подарка").fill("AAAA-AAAA");
+  await page.getByRole("button", { name: "Открыть", exact: true }).click();
+  await expect(page.getByRole("alert").filter({ hasText: /код/i })).toBeVisible();
 });
 
 test("позови друга: своя ссылка в профиле, счётчики, ссылка /r/… ведёт вошедшего на главную", async ({ session: page }) => {
@@ -812,7 +847,8 @@ test("админка владельца: найти задание, исправ
 
 test("удаление аккаунта: защитное слово и пароль, после — данных и входа нет", async ({ session: page }) => {
   await page.goto("/path");
-  await page.getByRole("link", { name: "Профиль" }).click(); // «Профиль» в меню; внизу — аккаунт и удаление
+  await page.getByRole("link", { name: "Профиль" }).click();
+  await page.getByRole("link", { name: "Настройки" }).click(); // внизу — аккаунт и удаление
   await expect(page).toHaveURL(/\/account$/);
 
   const submit = page.getByRole("button", { name: "Удалить аккаунт навсегда" });

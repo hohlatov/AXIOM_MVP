@@ -1,0 +1,190 @@
+/* «Уроки», «Практика» и «AI-помощник» — по стилям Валентины (styles.css, NumberPractice.css, EquationJourney.css,
+   theme/legacy-dark.css, коммит 998a402). Классы и размеры её; цвета — её переменные --c-*, они есть и в тёмной, и в светлой
+   теме. Кнопки стилизуем только классом .sb: внутри её экранов стоят и наши готовые карточки. */
+.appShell { --sb-line: color-mix(in srgb, var(--c-accent) 40%, transparent); }
+
+/* ---------- кнопки и поля (у редакторов решений .ve и наших карточек поля свои) ---------- */
+.appShell .sb { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; color: var(--c-text); background: var(--c-surface-2); border: 1px solid var(--c-border); border-radius: 10px; padding: 9px 14px; cursor: pointer; text-decoration: none; transition: background .15s, border-color .15s; }
+.appShell .sb:hover:not(:disabled) { background: var(--c-surface-3); border-color: var(--c-border-strong); }
+.appShell .sb.primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-accent-ink); font-weight: 700; }
+.appShell .sb.primary:hover:not(:disabled) { filter: brightness(1.08); }
+.appShell .sb:disabled { opacity: .45; cursor: not-allowed; }
+.appShell :is(.sb, .practiceDifficulty button, .skillsNumberGrid button, .numberGrid button, .studyModeTabs button, .tutorStarters button, .studyPage summary, .equationJourneyScroller):focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.appShell :is(.studyPage, .aiTutorShell) :is(input:not([type=radio], [type=checkbox]), textarea, select):not(:where(.ve *, .rounded-card *)) { width: 100%; min-width: 0; border: 1px solid var(--c-border); border-radius: 10px; padding: 11px 12px; background: var(--c-surface-2); color: var(--c-text); font: inherit; font-size: 16px; outline: none; }
+.appShell :is(.studyPage, .aiTutorShell) :is(input:not([type=radio], [type=checkbox]), textarea, select):not(:where(.ve *, .rounded-card *)):focus { border-color: var(--c-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-accent) 22%, transparent); }
+.appShell :is(.studyPage, .aiTutorShell) ::placeholder { color: var(--c-faint); opacity: 1; }
+.appShell .studyPage select option, .appShell .aiTutorShell select option { color: #20242b; background: #fff; }
+.appShell .errorBox { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--c-bad-soft); color: var(--c-bad); }
+.appShell :is(.okFeedback, .badFeedback) { margin-top: 12px; padding: 10px 12px; border-radius: 9px; }
+.appShell .okFeedback { background: var(--c-good-soft); color: var(--c-good); }
+.appShell .badFeedback { background: var(--c-bad-soft); color: var(--c-bad); }
+.appShell .studyPage { color: var(--c-text); }
+.appShell .studyPage h1 { font-weight: 800; line-height: 1.2; } .appShell .studyPage :is(h2, h3, h4) { font-weight: 700; line-height: 1.3; }
+
+/* ---------- вкладки «Практики» ---------- */
+.appShell .practiceTabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.appShell .practiceTabs a.gb { display: flex; align-items: center; gap: 11px; padding: 12px 14px; text-align: left; text-decoration: none; color: var(--c-muted); background: var(--c-surface); border-radius: var(--c-radius); }
+.appShell .practiceTabs a.gb > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.appShell .practiceTabs b { font-size: 15px; line-height: 1.3; color: var(--c-text); } .appShell .practiceTabs small { font-size: 12px; color: var(--c-muted); }
+.appShell .practiceTabs a.gb.active { border-color: var(--c-accent); background: var(--c-accent-soft); color: var(--c-accent-text); box-shadow: 0 0 0 1px var(--c-accent) inset; }
+
+/* ---------- тренажёр навыков ---------- */
+.appShell .adaptiveSkillsHero { margin-bottom: 18px; padding: 0 2px; }
+.appShell .adaptiveSkillsHero h1 { margin: 5px 0; font-size: 30px; } .appShell .adaptiveSkillsHero p { color: var(--c-muted); }
+.appShell .adaptiveSkillsShell { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 18px; align-items: start; }
+.appShell :is(.ogeSkillsSidebar, .numberPanel) { position: sticky; top: 16px; padding: 17px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 16px; }
+.appShell .numberPanel { padding: 14px; }
+.appShell .skillsPartLabel { display: block; margin: 14px 0 7px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--c-muted); }
+.appShell .ogeSkillsSidebar .skillsPartLabel:first-child { margin-top: 0; }
+.appShell :is(.skillsNumberGrid, .numberGrid) { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.appShell :is(.skillsNumberGrid.second, .numberGrid.six) { grid-template-columns: repeat(3, 1fr); }
+.appShell :is(.skillsNumberGrid, .numberGrid) button { height: 40px; padding: 0; border: 1px solid var(--sb-line); border-radius: 9px; background: var(--c-surface-2); color: var(--c-muted); font-weight: 700; cursor: pointer; }
+.appShell .numberGrid button { border-color: var(--c-border); color: var(--c-text); font-weight: 500; }
+.appShell :is(.skillsNumberGrid, .numberGrid) button:hover:not(:disabled) { border-color: var(--c-accent); }
+.appShell .numberGrid button.solved { background: var(--c-good-soft); border-color: var(--c-good); color: var(--c-good); }
+.appShell :is(.skillsNumberGrid, .numberGrid) button.active { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-accent-ink); }
+.appShell .numberGrid button.solved.active { box-shadow: 0 0 0 2px var(--c-good); }
+.appShell .skillsNumberGrid button:disabled { opacity: .4; cursor: not-allowed; border-color: var(--c-border); }
+.appShell .studyLinks { display: flex; flex-direction: column; gap: 7px; margin-top: 16px; } .appShell .studyLinks .sb { font-size: 14px; }
+.appShell .adaptiveSkillsContent { min-width: 0; }
+.appShell .practiceDifficulty { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 auto 20px; max-width: 850px; }
+.appShell .practiceDifficulty button { border: 1px solid var(--sb-line); background: var(--c-surface-2); border-radius: 10px; padding: 10px 18px; font: inherit; color: var(--c-accent-text); cursor: pointer; text-align: left; }
+.appShell .practiceDifficulty button[aria-pressed=true] { background: var(--c-accent); color: var(--c-accent-ink); border-color: var(--c-accent); }
+
+/* ---------- твой путь ---------- */
+.appShell .equationJourney { max-width: 850px; margin: 0 auto 18px; padding: 20px 24px 16px; border: 1px solid var(--c-border); border-radius: 18px; background: linear-gradient(135deg, var(--c-surface-2), var(--c-surface) 65%); }
+.appShell .equationJourneyHeading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; }
+.appShell .equationJourneyHeading strong { font-size: 16px; color: var(--c-good); } .appShell .equationJourneyHeading > span { color: var(--c-muted); margin-left: auto; }
+.appShell .equationJourneyHeading > b { color: var(--c-good); background: var(--c-good-soft); font-size: 15px; border-radius: 8px; padding: 5px 8px; }
+.appShell .equationJourneyScroller { overflow-x: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--c-good) 40%, transparent) transparent; padding: 15px 10px 5px 0; position: relative; }
+.appShell .equationJourneyStages { list-style: none; display: grid; grid-template-columns: repeat(var(--stage-count), minmax(96px, 1fr)); min-width: calc(var(--stage-count) * 96px); margin: 0; padding: 0; }
+.appShell .equationJourneyStages > li { position: relative; text-align: center; min-width: 0; padding: 39px 4px 0; }
+.appShell .equationJourneyTrack { position: absolute; top: 14px; left: -50%; right: 50%; height: 6px; background: var(--c-surface-3); border-radius: 5px; overflow: hidden; }
+.appShell .equationJourneyStages > li:first-child .equationJourneyTrack { left: 0; }
+.appShell .equationJourneyTrack > span { display: block; height: 100%; background: #40ae69; transition: width .4s ease; border-radius: 5px; }
+.appShell .equationJourneyNode { position: absolute; right: calc(50% - 16px); top: 1px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 3px solid rgb(var(--paper)); background: rgb(var(--raised)); color: var(--c-muted); font-size: 12px; font-weight: 700; box-shadow: 0 0 0 1px var(--c-border); z-index: 1; }
+.appShell .isCurrent .equationJourneyNode { color: var(--c-good); box-shadow: 0 0 0 2px var(--c-good), 0 0 0 6px color-mix(in srgb, var(--c-good) 40%, transparent); }
+.appShell .isComplete .equationJourneyNode { background: #2c834d; color: #fff; box-shadow: 0 0 0 1px var(--c-good); }
+.appShell .equationJourneyName { display: block; min-height: 30px; font-size: 12px; line-height: 1.35; color: var(--c-muted); overflow-wrap: break-word; }
+.appShell :is(.isComplete, .isCurrent) .equationJourneyName { color: var(--c-good); } .appShell .isCurrent :is(.equationJourneyName, .equationJourneyStatus) { font-weight: 700; }
+.appShell .equationJourneyStatus { display: block; min-height: 17px; font-size: 11px; color: var(--c-muted); margin-top: 3px; } .appShell .isCurrent .equationJourneyStatus { color: var(--c-good); }
+.appShell .equationJourneyCaption { font-size: 13px; color: var(--c-muted); margin: 12px 0 0; line-height: 1.5; }
+.appShell .equationJourneyLoading { font-size: 13px; color: var(--c-muted); min-height: 110px; display: flex; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .appShell .equationJourneyTrack > span { transition: none; } }
+
+/* ---------- карточка задания ---------- */
+.appShell .numberPracticeCard { background: var(--c-surface); border: 1px solid var(--sb-line); border-radius: 20px; padding: 30px; max-width: 850px; margin: 0 auto; }
+.appShell p.numberPracticeCard a { text-decoration: underline; }
+.appShell .lessonTask { padding: 22px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 16px; }
+.appShell .numberPracticeLabel { color: var(--c-accent-text); font-size: 13px; }
+.appShell .practiceSkill { font-size: 15px; color: var(--c-accent-text); margin: 8px 0 0; } .appShell .lessonTask .practiceSkill { margin: 0; }
+.appShell .practiceReason { color: var(--c-muted); font-size: 14px; margin: 10px 0; }
+.appShell .studyPage .condition { margin: 22px 0; font-size: 20px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.appShell .practiceAnswerInstruction { font-size: 14px; line-height: 1.5; color: var(--c-muted); margin: -10px 0 20px; }
+.appShell .practiceContext { margin: 18px 0; padding: 12px 16px; border: 1px solid var(--c-border); border-radius: 12px; background: var(--c-surface-2); } .appShell .practiceContext summary { font-weight: 700; cursor: pointer; }
+.appShell .mathTextToolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; margin-top: 18px; border: 1px solid var(--sb-line); border-radius: 11px; background: var(--c-surface-2); }
+.appShell .mathTextToolbar .sb { min-width: 34px; padding: 6px 9px; font-weight: 700; color: var(--c-accent-text); border-color: var(--sb-line); border-radius: 8px; }
+.appShell .answerRow { display: flex; gap: 8px; margin-top: 18px; } .appShell .studyPage .answerRow input { flex: 1; min-height: 44px; }
+.appShell .studentField { display: flex; flex-direction: column; gap: 7px; margin: 14px 0; font-size: 13px; font-weight: 700; color: var(--c-muted); } .appShell .studyPage .studentField textarea { font-weight: 400; resize: vertical; }
+.appShell .studyChoices { display: grid; gap: 8px; margin-top: 18px; } .appShell .studyChoices legend { margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--c-muted); }
+.appShell .studyChoices label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--c-border); border-radius: 10px; background: var(--c-surface-2); cursor: pointer; }
+.appShell .studyChoices label:hover { border-color: var(--c-border-strong); } .appShell .studyChoices label.picked { border-color: var(--c-accent); background: var(--c-accent-soft); }
+.appShell .studyChoices label > :last-child { flex: 1; min-width: 0; } .appShell .studyChoices input { accent-color: var(--c-accent); width: 18px; height: 18px; }
+.appShell .studyChoices.pictures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); } .appShell .studyChoices.pictures label { align-items: flex-start; }
+.appShell .practiceTaskActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.appShell .practiceTaskActions .sb:not(.primary) { color: var(--c-accent-text); border-color: var(--sb-line); }
+
+/* ---------- подсказка, правило, вопрос ИИ ---------- */
+.appShell .practiceHint { background: var(--c-warn-soft); border: 1px solid color-mix(in srgb, var(--c-warn) 40%, transparent); padding: 14px; border-radius: 10px; margin: 14px 0; line-height: 1.6; } .appShell .practiceHint:has(.fractionLesson) { padding: 24px; }
+.appShell .fractionLesson { line-height: 1.65; color: var(--c-text); min-width: 0; overflow-wrap: anywhere; }
+.appShell .fractionLesson h3 { font-size: 19px; margin: 0 0 18px; } .appShell .fractionLessonIntro { margin: 0 0 14px; } .appShell .fractionLessonLead { margin: 0 0 10px; font-weight: 600; }
+.appShell .fractionLesson ol { list-style: decimal; padding-left: 26px; margin: 0 0 24px; } .appShell .fractionLesson li { padding-left: 5px; margin: 10px 0; }
+.appShell .fractionLesson ul { margin: 8px 0 14px; padding-left: 23px; list-style: disc; } .appShell .fractionLesson ul > li { margin: 5px 0; padding-left: 2px; }
+.appShell .fractionLessonFormula { margin: 18px 0; overflow-x: auto; }
+.appShell .fractionLessonExample { background: var(--c-surface); border: 1px solid color-mix(in srgb, var(--c-warn) 40%, transparent); border-radius: 12px; padding: 18px 20px; margin: 22px 0; overflow-x: auto; }
+.appShell .fractionLessonExample h4 { font-size: 15px; margin: 0 0 16px; color: var(--c-muted); } .appShell .fractionLessonExample p { margin: 12px 0; }
+.appShell .fractionLessonRule { border-left: 3px solid var(--c-accent); padding: 10px 14px; background: var(--c-accent-soft); border-radius: 0 8px 8px 0; margin: 18px 0 0; } .appShell .fractionLessonImportant { margin: 16px 0 0; }
+.appShell .fractionColumn { width: max-content; margin: 14px auto; font-size: 20px; font-variant-numeric: tabular-nums; } .appShell .fractionColumn > div { display: flex; justify-content: space-between; gap: 14px; }
+.appShell .fractionColumnResult { border-top: 2px solid currentColor; margin-top: 4px; padding-top: 4px; font-weight: 700; }
+.appShell .practiceAsk { display: grid; gap: 8px; margin-top: 18px; padding: 16px; border: 1px solid var(--sb-line); border-radius: 14px; background: var(--c-surface-2); } .appShell .practiceAsk label { font-weight: 700; }
+.appShell .practiceAsk > p:not(.badFeedback) { font-size: 14px; color: var(--c-muted); } .appShell .practiceAsk .sb { justify-self: start; } .appShell .practiceAsk p { overflow-wrap: anywhere; }
+.appShell .practiceAskHistory { display: grid; gap: 10px; } .appShell .practiceAskHistory > div { display: grid; gap: 5px; padding: 10px; border-radius: 8px; background: var(--c-surface); }
+
+/* ---------- уроки ---------- */
+.appShell .lessonPage { max-width: 980px; margin: 0 auto; }
+.appShell .lessonHeader { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; padding: 21px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 16px; } .appShell .lessonHeader > div:first-child { min-width: 0; }
+.appShell .lessonHeader span { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--c-accent-text); font-weight: 800; } .appShell .lessonHeader h1 { margin: 5px 0; font-size: 26px; }
+.appShell .placementActions { display: flex; flex-wrap: wrap; gap: 10px; } .appShell .lessonPlayer .placementActions { flex: none; max-width: 260px; justify-content: flex-end; }
+.appShell .lessonProgress { height: 8px; border-radius: 6px; background: var(--c-accent-soft); margin: 10px 0 0; min-width: 220px; } .appShell .lessonProgress i { display: block; height: 100%; border-radius: 6px; background: var(--c-accent); transition: width .3s; }
+.appShell .lessonPlannerLead { color: var(--c-muted); line-height: 1.6; margin: 16px 0; }
+.appShell .lessonPick { display: flex; flex-direction: column; gap: 8px; padding: 20px; margin: 14px 0; background: var(--c-surface); border: 1px solid var(--sb-line); border-radius: 16px; } .appShell .lessonPick.primary { border-color: var(--c-accent); box-shadow: 0 2px 12px color-mix(in srgb, var(--c-accent) 17%, transparent); }
+.appShell .lessonPick > span { font-size: 13px; color: var(--c-accent-text); font-weight: 700; } .appShell .lessonPick h3 { font-size: 21px; } .appShell .lessonPick p { color: var(--c-muted); } .appShell .lessonPick small { font-size: 13px; color: var(--c-muted); line-height: 1.5; } .appShell .lessonPick .sb { align-self: flex-start; margin-top: auto; }
+.appShell .lessonReasons { list-style: disc; padding-left: 18px; color: var(--c-muted); } .appShell .lessonAltTitle { font-size: 18px; margin: 22px 0 10px; }
+.appShell .lessonAlternatives { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; } .appShell .lessonAlternatives .lessonPick { margin: 0; }
+.appShell .lessonNumberTabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; } .appShell .lessonNumberTabs .sb { padding: 7px 12px; } .appShell .lessonNumberTabs .sb.active { background: var(--c-accent-soft); border-color: var(--c-accent); color: var(--c-accent-text); font-weight: 700; }
+.appShell .lessonList { display: grid; gap: 10px; } .appShell .lessonList li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: var(--c-surface); border: 1px solid var(--sb-line); border-radius: 12px; } .appShell .lessonList li > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.appShell .lessonList small { font-size: 13px; color: var(--c-muted); } .appShell .lessonState { font-size: 12px; font-weight: 700; color: var(--c-muted); } .appShell .lessonList li:is(.done, .mastered) .lessonState { color: var(--c-good); } .appShell .lessonList li.review .lessonState { color: var(--c-warn); }
+.appShell .lessonStageLabel { margin: 12px 0 0; color: var(--c-accent-text); font-weight: 700; font-size: 14px; }
+.appShell .lessonTheory { margin-top: 16px; padding: 25px; background: linear-gradient(145deg, var(--c-surface) 0%, var(--c-accent-soft) 100%); border: 1px solid var(--sb-line); border-radius: 18px; line-height: 1.6; overflow-wrap: anywhere; } .appShell .lessonTheory h2 { margin: 0 0 16px; font-size: 27px; } .appShell .lessonTheory > h3 { margin: 18px 0 10px; font-size: 16px; } .appShell .lessonTheory > .fractionLesson { margin: 14px 0; }
+.appShell .lessonTheory > ol { list-style: decimal; padding-left: 24px; } .appShell .lessonTheory > ol li { margin: 6px 0; } .appShell .lessonTheory > .sb { margin-top: 18px; }
+.appShell .lessonGoal { font-size: 17px; font-weight: 600; } .appShell .lessonBlockHint { color: var(--c-muted); font-size: 14px; margin: -8px 0 14px; }
+.appShell .lessonTheoryTask { padding: 14px 16px; border-radius: 12px; background: var(--c-accent-soft); border: 1px solid var(--sb-line); margin: 0 0 16px; font-size: 17px; } .appShell .lessonTheoryTask ol { list-style: decimal; padding-left: 24px; margin-top: 8px; } .appShell .lessonModel p { margin: 6px 0; }
+.appShell .lessonOpening p { margin: 10px 0; } .appShell .lessonOpeningQuestion { font-weight: 700; } .appShell .lessonOpening .sb { margin-top: 8px; }
+.appShell .lessonOpeningAnswer { padding: 14px 16px; border-radius: 12px; background: var(--c-surface-2); border: 1px solid color-mix(in srgb, var(--c-good) 40%, transparent); margin: 10px 0; } .appShell .lessonOpening .lessonOpeningBridge { padding: 12px 16px; border-left: 4px solid var(--c-accent); background: var(--c-accent-soft); border-radius: 0 10px 10px 0; }
+.appShell .lessonSummary { list-style: disc; padding-left: 20px; } .appShell .lessonSummary li { margin: 8px 0; } .appShell .lessonMistake { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: var(--c-warn-soft); border: 1px solid color-mix(in srgb, var(--c-warn) 40%, transparent); }
+.appShell .lessonComplete { text-align: center; max-width: 640px; margin: 70px auto; padding: 28px 22px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 16px; } .appShell .lessonComplete > span { color: var(--c-good); text-transform: uppercase; font-size: 12px; font-weight: 800; } .appShell .lessonComplete h1 { margin: 8px; font-size: 26px; } .appShell .lessonComplete p { color: var(--c-muted); } .appShell .lessonComplete .sb { margin-top: 18px; }
+
+/* ---------- варианты ОГЭ ---------- */
+.appShell .examToolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; margin-bottom: 14px; padding: 10px 14px; font-weight: 600; color: var(--c-muted); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--c-radius); } .appShell .examToolbar > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.appShell .examShell { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: start; } .appShell .examContent { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.appShell .panelTitle { margin: 2px 2px 9px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent-text); }
+.appShell .studyModeTabs { display: grid; gap: 7px; margin-bottom: 18px; } .appShell .studyModeTabs button { display: flex; align-items: center; gap: 9px; text-align: left; min-height: 44px; padding: 9px 10px; border: 1px solid var(--c-border); border-radius: 10px; background: var(--c-surface-2); color: var(--c-text); font-weight: 650; line-height: 1.25; cursor: pointer; }
+.appShell .studyModeTabs button:hover { background: var(--c-accent-soft); } .appShell .studyModeTabs button.active { background: var(--c-accent-soft); border-color: var(--c-accent); color: var(--c-accent-text); }
+.appShell .numberPanel .skillsPartLabel { font-weight: 500; font-size: 12px; }
+.appShell :is(.variantProgressCard, .trainingSummary) { margin-top: 16px; padding: 12px; background: var(--c-accent-soft); border: 1px solid var(--sb-line); border-radius: 12px; font-size: 12px; color: var(--c-muted); } .appShell .variantProgressTop { display: flex; justify-content: space-between; gap: 8px; } .appShell .variantProgressCard b { color: var(--c-accent-text); }
+.appShell .variantProgressBar { height: 7px; margin: 9px 0; border-radius: 6px; background: var(--c-surface-3); overflow: hidden; } .appShell .variantProgressBar i { display: block; height: 100%; background: var(--c-accent); border-radius: 6px; }
+.appShell .variantLegend { display: flex; gap: 12px; } .appShell .variantLegend span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--c-accent); } .appShell .variantLegend span:first-child::before { background: var(--c-good); }
+.appShell .trainingSummary { display: flex; flex-direction: column; gap: 3px; } .appShell .trainingSummary b { font-size: 18px; color: var(--c-accent-text); } .appShell .numberPanel > .sb { width: 100%; margin-top: 12px; }
+.appShell .reviewControls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 16px; } .appShell .reviewControls > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; color: var(--c-muted); } .appShell .reviewControls > div:first-child { display: block; } .appShell .reviewControls .sb { font-size: 16px; }
+.appShell .reviewControls > div:first-child span { display: block; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; } .appShell .reviewControls > div:first-child b { font-size: 15px; color: var(--c-text); }
+.appShell .practicalBlockHeader { padding: 20px; border: 1px solid var(--sb-line); border-radius: 16px; background: linear-gradient(135deg, var(--c-surface-2), var(--c-surface)); } .appShell .practicalBlockHeader span { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--c-accent-text); font-weight: 800; } .appShell .practicalBlockHeader h1 { margin: 5px 0; font-size: 25px; } .appShell .practicalBlockHeader p { color: var(--c-muted); }
+.appShell .examStart { max-width: 640px; padding: 24px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 16px; } .appShell .examStart h1 { font-size: 26px; } .appShell .examStart p { margin-top: 8px; color: var(--c-muted); } .appShell .examStart > .sb { margin-top: 18px; }
+
+/* ---------- AI-помощник ---------- */
+.appShell .aiTutorShell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; color: var(--c-text); }
+.appShell .aiTutorChat { min-width: 0; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 18px; overflow: hidden; }
+.appShell .aiTutorHeader { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; align-items: flex-start; padding: 20px 22px; border-bottom: 1px solid var(--c-border); background: linear-gradient(135deg, var(--c-surface-2), var(--c-surface)); }
+.appShell .aiTutorHeader > div > span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--c-accent-text); font-weight: 800; } .appShell .aiTutorHeader h1 { font-size: 25px; font-weight: 800; line-height: 1.2; margin: 4px 0; } .appShell .aiTutorHeader p { color: var(--c-muted); font-size: 14px; } .appShell .aiTutorHeader > .sb { margin-left: auto; }
+.appShell .aiBadge { padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--c-surface-3); color: var(--c-muted); } .appShell .aiBadge.on { background: var(--c-good-soft); color: var(--c-good); }
+.appShell .chatMessages { height: min(58vh, 620px); min-height: 390px; overflow-y: auto; padding: 22px; display: flex; flex-direction: column; gap: 14px; background: var(--c-surface-2); }
+.appShell .chatBubble { max-width: min(78%, 760px); padding: 13px 15px; border-radius: 15px; line-height: 1.55; overflow-wrap: anywhere; } .appShell .chatRole { margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--c-muted); }
+.appShell .chatBubble.assistant { align-self: flex-start; background: var(--c-surface); border: 1px solid var(--sb-line); border-bottom-left-radius: 5px; }
+.appShell .chatBubble.user { align-self: flex-end; background: var(--c-accent); color: var(--c-accent-ink); border-bottom-right-radius: 5px; white-space: pre-wrap; } .appShell .chatBubble.user .chatRole { color: inherit; }
+.appShell .chatSources { margin-top: 10px; font-size: 12px; color: var(--c-muted); }
+.appShell .tutorStarters { display: flex; gap: 7px; flex-wrap: wrap; padding: 12px 22px 0; } .appShell .tutorStarters button { padding: 8px 11px; font-size: 13px; color: var(--c-accent-text); border: 1px solid var(--sb-line); border-radius: 10px; background: var(--c-surface-2); cursor: pointer; text-align: left; } .appShell .tutorStarters button:hover { background: var(--c-accent-soft); }
+.appShell .aiTutorChat > .errorBox { margin: 12px 22px 0; } .appShell .chatComposer { padding: 16px 22px 20px; } .appShell .chatComposer textarea { display: block; resize: none; border-radius: 13px; padding: 12px 14px; line-height: 1.45; }
+.appShell .chatComposer > div { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 8px; } .appShell .chatComposer small { color: var(--c-muted); font-size: 12px; }
+.appShell .tutorTopic { padding: 12px 18px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 14px; font-size: 14px; } .appShell .tutorTopic summary { font-weight: 700; cursor: pointer; } .appShell .tutorTopic > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 12px 0; } .appShell .tutorTopic label { display: grid; gap: 6px; color: var(--c-muted); } .appShell .tutorTopic p { margin-top: 6px; color: var(--c-muted); }
+
+/* ---------- планшет и телефон: у неё эти экраны рассчитаны на компьютер ---------- */
+@media (pointer: coarse) { .appShell .sb, .appShell .tutorStarters button { min-height: 44px; } .appShell :is(.skillsNumberGrid, .numberGrid) button { height: 44px; } .appShell .mathTextToolbar .sb { min-width: 44px; } }
+@media (max-width: 1100px) {
+  .appShell :is(.adaptiveSkillsShell, .examShell) { grid-template-columns: minmax(0, 1fr); } .appShell :is(.ogeSkillsSidebar, .numberPanel) { position: static; }
+  .appShell :is(.skillsNumberGrid, .numberGrid) { grid-template-columns: repeat(10, 1fr); } .appShell :is(.skillsNumberGrid.second, .numberGrid.six) { grid-template-columns: repeat(6, 1fr); }
+  .appShell .studyLinks { flex-direction: row; flex-wrap: wrap; } .appShell .studyModeTabs { grid-template-columns: 1fr 1fr; margin-bottom: 12px; } .appShell .practiceTabs { grid-template-columns: 1fr 1fr; } .appShell .chatBubble { max-width: 90%; }
+}
+@media (max-width: 640px) {
+  .appShell .practiceTabs { gap: 6px; } .appShell .practiceTabs a.gb { flex-direction: column; gap: 4px; padding: 10px 6px; text-align: center; } .appShell .practiceTabs small { display: none; } .appShell .practiceTabs b { font-size: 14px; }
+  .appShell .adaptiveSkillsHero h1 { font-size: 26px; } .appShell :is(.ogeSkillsSidebar, .numberPanel) { padding: 12px; }
+  .appShell :is(.skillsNumberGrid, .numberGrid) { grid-template-columns: repeat(7, 1fr); gap: 5px; } .appShell .skillsPartLabel { margin: 10px 0 6px; } .appShell .studyLinks .sb { flex: 1 1 auto; }
+  .appShell .practiceDifficulty { margin-bottom: 14px; } .appShell .practiceDifficulty button { padding: 10px 12px; font-size: 15px; }
+  .appShell .equationJourney { padding: 16px; } .appShell .numberPracticeCard { padding: 18px 16px; } .appShell .studyPage .condition { margin: 16px 0; font-size: 18px; } .appShell .practiceAnswerInstruction { margin-top: -4px; }
+  .appShell .practiceHint:has(.fractionLesson) { padding: 16px; } .appShell .fractionLessonExample { padding: 14px 10px; }
+  .appShell .lessonHeader { flex-direction: column; padding: 16px; } .appShell .lessonHeader > div:first-child { width: 100%; } .appShell .lessonHeader h1 { font-size: 22px; } .appShell .lessonPlayer .placementActions { max-width: none; justify-content: flex-start; } .appShell .lessonProgress { min-width: 0; }
+  .appShell .lessonPick { padding: 16px; } .appShell .lessonPick .sb { align-self: stretch; } .appShell .lessonList li { flex-direction: column; align-items: stretch; }
+  .appShell .lessonTheory { padding: 16px; } .appShell .lessonTheory h2 { font-size: 22px; } .appShell .lessonTask { margin: 0 -4px; padding: 14px; } .appShell .lessonComplete { margin: 24px auto; }
+  .appShell .studyPage .answerRow:has(input) { flex-direction: column; } .appShell .answerRow .sb { width: 100%; } .appShell .studyPage .answerRow input { flex: none; } .appShell .practiceTaskActions .sb { flex: 1 1 auto; }
+  .appShell .reviewControls { align-items: stretch; flex-direction: column; } .appShell .reviewControls > div:last-child { justify-content: space-between; flex-wrap: nowrap; gap: 6px; font-size: 12px; text-align: center; } .appShell .reviewControls .sb { padding: 9px 8px; font-size: 13px; white-space: nowrap; gap: 4px; } .appShell .trainingSummary { display: none; } .appShell .practicalBlockHeader { padding: 16px; }
+  .appShell .aiTutorHeader { padding: 16px; } .appShell .aiTutorHeader > .sb { margin-left: 0; } .appShell .chatMessages { height: 50vh; min-height: 280px; padding: 14px; } .appShell .chatBubble { max-width: 96%; } .appShell .tutorStarters { padding: 12px 14px 0; } .appShell .chatComposer { padding: 12px 14px 16px; } .appShell .chatComposer small { display: none; } .appShell .chatComposer .sb { flex: 1; }
+}
+@media (max-width: 360px) { .appShell .studyModeTabs button { min-width: 0; padding: 8px; gap: 6px; font-size: 14px; } .appShell .reviewControls > div:last-child { flex-wrap: wrap; } }

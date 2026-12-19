@@ -54,7 +54,7 @@ export function OgeHintPanel({ taskId, number }: { taskId: string; number: numbe
         <Button variant="secondary" onClick={() => ask(false)} disabled={busy}>
           {busy ? "Думаю…" : hint ? "Ещё подсказка" : "Подсказка"}
         </Button>
-        <form className="flex min-w-0 flex-1 gap-2" onSubmit={(e) => { e.preventDefault(); if (question.trim()) void ask(true); }}>
+        <form className="flex min-w-[15rem] flex-1 gap-2" onSubmit={(e) => { e.preventDefault(); if (question.trim()) void ask(true); }}>
           <input value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={1000}
             placeholder="Или спроси, что непонятно" aria-label={`Вопрос к заданию ${number}`}
             className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3 py-2 text-sm text-ink" />

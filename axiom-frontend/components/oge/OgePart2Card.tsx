@@ -83,9 +83,9 @@ export function OgePart2Card({
   return (
     <article aria-label={`Задание ${task.number}`} className="rounded-card border border-hairline bg-card p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-sigtext">
-          Задание {task.number}{task.subtopic ? ` · ${task.subtopic}` : ""}
-        </p>
+        <h2 className="font-display text-[22px] font-bold leading-tight text-ink">
+          Задание {task.number}{task.subtopic && <span className="ml-2.5 text-sm font-normal text-muted">{task.subtopic}</span>}
+        </h2>
         {best != null && <span className="font-mono text-xs text-sigtext">лучший балл: {best} из {c?.max_score ?? 2}</span>}
       </div>
       <p className="mt-3 text-base leading-relaxed text-ink"><MathText text={task.question} /></p>

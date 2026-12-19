@@ -23,14 +23,24 @@ export function OgeTableView({ table }: { table: OgeTable }) {
 
 /** Общее условие заданий 1–5: текст с метками [IMAGE]/[MAP] (картинка) и [PRICE_TABLE] (таблица) — как у Валентины. */
 export function OgeContextBlock({ context }: { context: OgeContext }) {
+  return (
+    <section aria-label="Общее условие заданий 1–5" className="rounded-card border border-hairline bg-card p-5">
+      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Общее условие · задания 1–5</p>
+      {context.subtopic && <h2 className="mt-1 font-display text-lg font-semibold text-ink">{context.subtopic}</h2>}
+      <OgeConditionText context={context} />
+    </section>
+  );
+}
+
+/** Текст условия с картинкой и таблицей на своих местах; без рамки — для тренажёра. */
+export function OgeConditionText({ context }: {
+  context: { text: string; images: { url: string; caption?: string }[] | null; table: OgeTable | null };
+}) {
   const image = context.images?.[0];
   const chunks = context.text.split(/(\[MAP\]|\[PRICE_TABLE\]|\[IMAGE\])/g);
   const usesTableMark = chunks.includes("[PRICE_TABLE]");
   const usesImageMark = chunks.some((c) => c === "[MAP]" || c === "[IMAGE]");
   return (
-    <section aria-label="Общее условие заданий 1–5" className="rounded-card border border-hairline bg-card p-5">
-      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Общее условие · задания 1–5</p>
-      {context.subtopic && <h2 className="mt-1 font-display text-lg font-semibold text-ink">{context.subtopic}</h2>}
       <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink">
         {chunks.map((chunk, i) => {
           if (chunk === "[MAP]" || chunk === "[IMAGE]") {
@@ -42,7 +52,6 @@ export function OgeContextBlock({ context }: { context: OgeContext }) {
         {!usesImageMark && image && <Figure url={image.url} caption={image.caption} />}
         {!usesTableMark && context.table && <OgeTableView table={context.table} />}
       </div>
-    </section>
   );
 }
 

@@ -5,15 +5,12 @@ import { Shell } from "@/components/Shell";
 import { useHelpEnabled, useRequireAuth } from "@/lib/auth";
 import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
-import { Notice } from "@/components/ui";
 import { MathText } from "@/components/MathText";
 import { VisualSpec } from "@/components/VisualSpec";
 import { ReportProblem } from "@/components/ReportProblem";
 import { SUBJECT_LABELS } from "@/lib/progress";
 import { ENABLED_SUBJECTS, HAS_SUBJECT_CHOICE, Subject } from "@/lib/subjects";
 import type { Catalogue } from "@/lib/skills";
-import Link from "next/link";
-import { RailCard, WithRail } from "@/components/WithRail";
 
 type Source = { kind: string; title: string };
 type Message = {
@@ -30,6 +27,8 @@ type ChatResponse = {
   ai_used: boolean;
 };
 
+type Known = { weak_topics: string[]; recent_mistakes: string[]; ai_enabled: boolean };
+
 const SOURCE_KIND: Record<string, string> = { knowledge: "Тема", textbook: "Учебник" };
 // Методические карточки — подсказка модели, как объяснять; ученику их названия ни о чём не говорят.
 const studentSources = (sources?: Source[]) => (sources ?? []).filter((s) => s.kind !== "pedagogy");
@@ -42,14 +41,16 @@ const STARTERS = [
   "Задай мне вопрос для проверки понимания",
 ];
 
-/** Помощник. Контрольной группе эксперимента его нет (docs/product/experiment-groups.md): в меню пункта нет,
+const WELCOME = "Привет! Я AI-репетитор AXIOM. Могу объяснить тему, разобрать непонятный шаг или задать вопрос для проверки понимания. Напиши свой вопрос, разберёмся вместе.";
+
+/** «AI-помощник» — экран Валентины (AITutorPage.jsx). Контрольной группе эксперимента его нет (docs/product/experiment-groups.md): в меню пункта нет,
  * сервер отвечает 404 — по прямой ссылке ученик видит, что раздела нет, а не ошибку. */
 export default function AssistantPage() {
   const help = useHelpEnabled();
   if (!help) {
     return (
       <Shell>
-        <div className="max-w-xl"><Notice>Этот раздел недоступен.</Notice></div>
+        <div className="aiTutorShell"><p className="errorBox">Этот раздел недоступен.</p></div>
       </Shell>
     );
   }
@@ -66,7 +67,7 @@ function AssistantChat() {
   const [error, setError] = useState<string | null>(null);
   // null — ответов ещё не было; false — ответил демо-режим сервиса, а не модель
   const [aiUsed, setAiUsed] = useState<boolean | null>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
   // Тема разговора из каталога навыков (необязательно): репетитор отвечает в контексте подтемы
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
   const [topicId, setTopicId] = useState("");
@@ -79,17 +80,18 @@ function AssistantChat() {
   const topics = catalogue?.sections.flatMap((s) => s.topics.map((t) => ({ ...t, section: s.title }))) ?? [];
   const topic = topics.find((t) => t.id === topicId);
   // Что ассистент знает об ученике — тот же контекст, что уходит модели (GET /assistant/context)
-  const [known, setKnown] = useState<{ weak_topics: string[]; recent_mistakes: string[] } | null>(null);
+  const [known, setKnown] = useState<Known | null>(null);
   useEffect(() => {
     if (!user) return;
-    apiFetch<{ weak_topics: string[]; recent_mistakes: string[] }>(`/api/v1/assistant/context?subject=${subject}`)
+    apiFetch<Known>(`/api/v1/assistant/context?subject=${subject}`)
       .then(setKnown).catch(() => setKnown(null));
   }, [user, subject, messages.length]);
   const subtopic = topic?.subtopics.find((s) => s.id === subtopicId);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+    const box = logRef.current;      // листаем только переписку, страница остаётся на месте
+    box?.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+  }, [messages, sending]);
 
   useEffect(() => {
     if (!user) return;
@@ -141,7 +143,7 @@ function AssistantChat() {
     } catch (e) {
       // 429 и 503 — дневной лимит вопросов или бюджет ассистента: сервер объясняет сам
       const limited = e instanceof ApiError && (e.status === 429 || e.status === 503);
-      setError(limited ? e.message : "Не удалось получить ответ. Попробуйте ещё раз.");
+      setError(limited ? e.message : "Не удалось получить ответ. Попробуй ещё раз.");
       track("AI_message_failed", { subject, error_code: limited ? `http_${(e as ApiError).status}` : "request_failed" });
     } finally {
       setSending(false);
@@ -150,163 +152,77 @@ function AssistantChat() {
 
   if (authLoading || !user) return null;
 
+  const aiOn = aiUsed ?? known?.ai_enabled;
   return (
     <Shell>
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">ИИ-ассистент</h1>
-        {HAS_SUBJECT_CHOICE && (
-        <div className="flex gap-1 rounded-lg border border-hairline bg-card p-1">
-          {ENABLED_SUBJECTS.map((s) => (
-            <button
-              key={s}
-              onClick={() => startNewChat(s)}
-              className={`focus-ring rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                subject === s ? "bg-indigo text-onprimary" : "text-muted hover:text-ink"
-              }`}
-            >
-              {SUBJECT_LABELS[s]}
-            </button>
-          ))}
-        </div>
-        )}
-      </div>
-
-      {aiUsed === false && (
-        <Notice className="mt-4 max-w-2xl">
-          Помощник сейчас отвечает готовыми объяснениями. Тренажёр и проверка ответов работают как обычно.
-        </Notice>
-      )}
-
-      <WithRail label="Контекст ассистента" mainClassName="mt-6 max-w-2xl xl:max-w-none" rail={
-        <div className="xl:mt-6 space-y-4">
-          <RailCard title="Что ассистент знает о тебе">
-            {known && (known.weak_topics.length || known.recent_mistakes.length) ? (
-              <div className="space-y-2 text-sm text-ink">
-                {known.weak_topics.length > 0 && <p>Слабые темы: {known.weak_topics.join(", ")}</p>}
-                {known.recent_mistakes.length > 0 && <p>Неисправленных ошибок: <span className="font-mono">{known.recent_mistakes.length}</span>, он учтёт их в объяснении</p>}
-              </div>
-            ) : (
-              <p className="text-sm text-muted">Пока ничего: появится после первых ответов в заданиях.</p>
-            )}
-            <p className="mt-2 text-xs text-muted">Только это и выбранная тема. Имя, почта и аккаунт модели не передаются.</p>
-          </RailCard>
-          {subtopic && (
-            <RailCard title="Тема разговора">
-              <p className="text-sm text-ink">{subtopic.title}</p>
-              <Link href="/skills" className="focus-ring mt-2 inline-block text-sm text-sigtext underline-offset-2 hover:underline">
-                Потренировать в «Навыках» →
-              </Link>
-            </RailCard>
-          )}
-          <RailCard title="Как спрашивать">
-            <ul className="list-disc space-y-1 pl-4 text-sm text-ink">
-              <li>Вставь условие задачи целиком.</li>
-              <li>Напиши, что уже получилось и где застрял.</li>
-              <li>Попроси «не решай за меня, дай подсказку».</li>
-            </ul>
-          </RailCard>
-        </div>
-      }>
-        {topics.length > 0 && (
-          <div className="mb-3 flex flex-wrap items-end gap-2" aria-label="Тема разговора">
-            <label className="min-w-0 flex-1 text-xs text-muted">
-              Тема
-              <select aria-label="Тема" value={topicId} onChange={(e) => { setTopicId(e.target.value); setSubtopicId(""); }}
-                className="focus-ring mt-1 block w-full rounded-lg border border-hairline bg-card px-3 py-2 text-sm text-ink">
-                <option value="">Свободный вопрос</option>
-                {topics.map((t) => <option key={t.id} value={t.id}>{t.section} · {t.title}</option>)}
-              </select>
-            </label>
-            {topic && (
-              <label className="min-w-0 flex-1 text-xs text-muted">
-                Подтема
-                <select aria-label="Подтема" value={subtopicId} onChange={(e) => setSubtopicId(e.target.value)}
-                  className="focus-ring mt-1 block w-full rounded-lg border border-hairline bg-card px-3 py-2 text-sm text-ink">
-                  <option value="">Выбери подтему</option>
-                  {topic.subtopics.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
-                </select>
-              </label>
-            )}
-          </div>
-        )}
-        <div className="rounded-card border border-hairline bg-card flex flex-col h-[60vh] xl:h-[calc(100vh-13rem)]">
-          <div className="flex-1 overflow-y-auto p-5 space-y-5" role="log" aria-live="polite" aria-label="Диалог с ассистентом">
-            {messages.length === 0 && (
-              <div className="mt-6 text-center">
-                <p className="text-sm text-muted">
-                  {subtopic ? <>Тема: «{subtopic.title}». Спроси что угодно или начни с готового вопроса.</>
-                    : <>Задайте вопрос по теме «{SUBJECT_LABELS[subject]}», объясним простыми словами. Тему можно выбрать выше.</>}
-                </p>
-                {subtopic && (
-                  <div className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Готовые вопросы">
-                    {STARTERS.map((q) => (
-                      <button key={q} onClick={() => send(q)} disabled={sending}
-                        className="focus-ring rounded-lg border border-hairline px-3 py-1.5 text-sm text-ink hover:bg-raised disabled:opacity-50">
-                        {q}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+      <div className="aiTutorShell">
+        <section className="aiTutorChat">
+          <header className="aiTutorHeader">
+            <div><span>Персональный помощник</span><h1>AI-репетитор</h1><p>Задавай вопросы по математике и проси объяснить непонятный шаг.</p></div>
+            {aiOn !== undefined && <div className={aiOn ? "aiBadge on" : "aiBadge"}>{aiOn ? "AI подключён" : "Готовые объяснения"}</div>}
+            {HAS_SUBJECT_CHOICE && ENABLED_SUBJECTS.map((s) => (
+              <button key={s} type="button" aria-pressed={subject === s} className="sb" onClick={() => startNewChat(s)}>{SUBJECT_LABELS[s]}</button>
+            ))}
+            <button type="button" className="sb" onClick={() => startNewChat(subject)}>Начать новый диалог</button>
+          </header>
+          <div ref={logRef} className="chatMessages" role="log" aria-live="polite" aria-label="Диалог с помощником" tabIndex={0}>
+            <article className="chatBubble assistant"><div className="chatRole">AXIOM</div>{WELCOME}</article>
             {messages.map((m, i) => (
-              m.role === "user" ? (
-                <div key={i} className="flex justify-end">
-                  <p className="max-w-[85%] rounded-lg border border-hairline bg-raised px-3.5 py-2 font-mono text-[15px] leading-relaxed text-ink">
-                    {m.content}
-                  </p>
-                </div>
-              ) : (
-                <div key={i} className="border-l-2 border-ai pl-3.5 text-sm leading-relaxed text-ink">
-                  <p className="font-mono text-xs text-muted flex items-center gap-2">
-                    <span className="inline-block h-2 w-2 rounded-[2px] bg-ai" aria-hidden="true" />
-                    ассистент
-                  </p>
-                  <div className="mt-1">
+              <article key={i} className={`chatBubble ${m.role}`}>
+                <div className="chatRole">{m.role === "assistant" ? "AXIOM" : "Ты"}</div>
+                {m.role === "user" ? m.content : (
+                  <>
                     <MathText text={m.content} />
                     <VisualSpec spec={m.visual_spec} />
-                  </div>
-                  {studentSources(m.sources).length > 0 && (
-                    <p className="mt-2 font-mono text-xs text-muted">
-                      {studentSources(m.sources).map((s) => `${SOURCE_KIND[s.kind] ?? "Источник"}: ${s.title}`).join(" · ")}
-                    </p>
-                  )}
-                  {i > 0 && (
-                    <ReportProblem kind="assistant"
-                                   context={{ question: messages[i - 1]?.content ?? "", answer: m.content }} />
-                  )}
-                </div>
-              )
+                    {studentSources(m.sources).length > 0 && (
+                      <p className="chatSources">Использовано: {studentSources(m.sources).map((s) => `${SOURCE_KIND[s.kind] ?? "Источник"}: ${s.title}`).join(" · ")}</p>
+                    )}
+                    <ReportProblem kind="assistant" context={{ question: messages[i - 1]?.content ?? "", answer: m.content }} />
+                  </>
+                )}
+              </article>
             ))}
-            {sending && (
-              <div className="border-l-2 border-ai pl-3.5 font-mono text-xs text-muted" role="status">
-                ассистент печатает…
-              </div>
-            )}
-            <div ref={bottomRef} />
+            {sending && <article className="chatBubble assistant" role="status"><div className="chatRole">AXIOM</div>Думаю…</article>}
           </div>
-
-          <div className="border-t border-hairline p-3">
-            {error && <p className="mb-2 text-xs text-brick px-1">{error}</p>}
-            <div className="flex gap-2">
-              <input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) void send(); }}
-                placeholder="Введите вопрос…"
-                className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
-              />
-              <button
-                onClick={() => send()}
-                disabled={sending || !input.trim()}
-                className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover disabled:opacity-50"
-              >
-                Отправить
-              </button>
+          {messages.length === 0 && (
+            <div className="tutorStarters" aria-label="Готовые вопросы">
+              {STARTERS.map((q) => <button key={q} type="button" disabled={sending} onClick={() => send(q)}>{q}</button>)}
             </div>
-          </div>
-        </div>
-      </WithRail>
+          )}
+          {error && <p role="alert" className="errorBox">{error}</p>}
+          <form className="chatComposer" onSubmit={(e) => { e.preventDefault(); void send(); }}>
+            <textarea aria-label="Вопрос AI-репетитору" rows={3} value={input} disabled={sending} onChange={(e) => setInput(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }}
+                      placeholder="Например: почему при переносе через знак равенства меняется знак?" />
+            <div><small>Enter — отправить · Shift+Enter — новая строка</small><button type="submit" className="sb primary" disabled={sending || !input.trim()}>Отправить ↑</button></div>
+          </form>
+        </section>
+
+        <details className="tutorTopic">
+          <summary>{subtopic ? `Тема разговора: ${subtopic.title}` : "Выбрать тему разговора"}</summary>
+          {topics.length > 0 && (
+            <div>
+              <label>Тема
+                <select aria-label="Тема" value={topicId} onChange={(e) => { setTopicId(e.target.value); setSubtopicId(""); }}>
+                  <option value="">Свободный вопрос</option>
+                  {topics.map((t) => <option key={t.id} value={t.id}>{t.section} · {t.title}</option>)}
+                </select>
+              </label>
+              {topic && (
+                <label>Подтема
+                  <select aria-label="Подтема" value={subtopicId} onChange={(e) => setSubtopicId(e.target.value)}>
+                    <option value="">Выбери подтему</option>
+                    {topic.subtopics.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+                  </select>
+                </label>
+              )}
+            </div>
+          )}
+          {known && known.weak_topics.length > 0 && <p>Помощник учитывает слабые темы: {known.weak_topics.join(", ")}.</p>}
+          {known && known.recent_mistakes.length > 0 && <p>И неисправленные ошибки: {known.recent_mistakes.length}.</p>}
+          <p>Имя, почта и аккаунт модели не передаются.</p>
+        </details>
+      </div>
     </Shell>
   );
 }

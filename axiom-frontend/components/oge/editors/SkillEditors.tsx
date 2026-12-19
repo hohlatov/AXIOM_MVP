@@ -27,7 +27,7 @@ function isEmpty(w: Work): boolean {
  * плюс график или чертёж. Наружу отдаёт работу целиком строкой JSON — в таком виде её проверяет модель.
  * Импортируется только через next/dynamic без SSR.
  */
-export default function SkillEditors({ task, onChange }: { task: SkillTask; onChange: (json: string) => void }) {
+export default function SkillEditors({ task, onChange }: { task: Pick<SkillTask, "id" | "skill" | "topic" | "workspace_type" | "oge_number" | "graph_spec">; onChange: (json: string) => void }) {
   const [work, setWork] = useState<Work>({ solution: { steps: [{ id: "step_1", latex: "" }] }, graph: null, geometry: null });
   const mode = task.workspace_type;
   const n = task.oge_number ?? (mode === "graph" ? 22 : mode === "geometry" ? 25 : 21);

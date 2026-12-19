@@ -29,7 +29,7 @@ export function Theory({ theory }: { theory: PracticeLesson }) {
           ))}
         </ol>
       )}
-      {theory.example.map((x, i) => <p key={i} className="mt-2 leading-relaxed"><MathText text={x} /></p>)}
+      {theory.example.map((x, i) => <p key={i} className="mt-2 leading-relaxed"><MathText text={typeof x === "string" ? x : `${x.top} ${x.operator} ${x.bottom} = ${x.result}`} /></p>)}
     </div>
   );
 }

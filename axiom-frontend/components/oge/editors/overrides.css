@@ -42,3 +42,10 @@
 .ve .properties {
   min-height: auto;
 }
+/* Нажатие ровно на линию сетки или ось редактор не засчитывал — а в узел сетки целятся чаще всего */
+.ve .plane :is(.grid, .axis, .axisLabel) {
+  pointer-events: none;
+}
+.ve .sideHeader {
+  flex-wrap: wrap;
+}
