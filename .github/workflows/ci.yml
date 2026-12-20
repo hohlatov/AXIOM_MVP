@@ -117,13 +117,19 @@ jobs:
       REDIS_URL: redis://localhost:6379/3
       JWT_SECRET: ci-e2e-secret
       ADMIN_EMAILS: e2e_owner@example.com   # владелец для e2e админки (e2e/smoke.spec.ts)
+      # Практика и уроки живут в ИИ-сервисе: без него эти разделы закрыты. Модель заменена заглушкой.
+      AI_SERVICE_MOCK: "false"
+      AI_SERVICE_URL: http://127.0.0.1:8100
+      AI_SERVICE_TOKEN: ci-e2e-service-token
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: axiom-backend/requirements*.txt
+          cache-dependency-path: |
+            axiom-backend/requirements*.txt
+            axiom-ai/backend/requirements.txt
       - name: Зависимости backend
         run: pip install -r axiom-backend/requirements.txt
       - name: Миграции и стартовые задания
@@ -131,6 +137,21 @@ jobs:
         run: |
           alembic upgrade head
           python -m app.seed_tasks
+      - name: Запуск ИИ-сервиса на :8100 (без модели)
+        working-directory: axiom-ai/backend
+        env:
+          AXIOM_SERVICE_TOKEN: ci-e2e-service-token
+          AXIOM_MOCK_LLM: "1"
+          AXIOM_PRACTICE_SIGNING_KEY: ci-e2e-practice-key
+        run: |
+          # Отдельное окружение, чтобы версии не спорили с backend. sentence-transformers (с torch, ~2 ГБ) не ставим:
+          # он нужен только поиску по методичкам и подгружается при первом таком запросе.
+          python -m venv "$RUNNER_TEMP/ai"
+          grep -v sentence-transformers requirements.txt > "$RUNNER_TEMP/ai-requirements.txt"
+          "$RUNNER_TEMP/ai/bin/pip" install -q -r "$RUNNER_TEMP/ai-requirements.txt"
+          nohup "$RUNNER_TEMP/ai/bin/uvicorn" app.main:app --host 127.0.0.1 --port 8100 > "$GITHUB_WORKSPACE/ai.log" 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8100/ && exit 0; sleep 1; done
+          cat "$GITHUB_WORKSPACE/ai.log"; exit 1
       - name: Запуск backend на :8000
         working-directory: axiom-backend
         run: |
@@ -162,6 +183,7 @@ jobs:
             axiom-frontend/playwright-report
             axiom-frontend/test-results
             backend.log
+            ai.log
           retention-days: 7
 
   audit:

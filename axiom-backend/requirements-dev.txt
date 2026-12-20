@@ -1,3 +1,4 @@
 -r requirements.txt
 pytest==8.3.2
 pytest-asyncio==0.23.8
+sympy>=1.13,<2   # тест сверяет банк навыков с базой знаний axiom-ai, её разбору нужен sympy
