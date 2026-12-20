@@ -1,5 +1,5 @@
 {
- "bank_version": "e58b107700da",
+ "bank_version": "5a85a3938196",
  "catalogue": {
   "sections": [
    {
@@ -37771,7 +37771,7 @@
      "hint": "Высота при угле $60^\\circ$ равна $5\\sqrt3$, а не $5$."
     }
    ],
-   "auto_check": false
+   "auto_check": true
   },
   {
    "external_id": "skill:A-10.3.3.statements-01",
@@ -75906,7 +75906,7 @@
    "workspace_type": "short",
    "oge_number": 18,
    "error_hints": [],
-   "auto_check": false
+   "auto_check": true
   },
   {
    "external_id": "skill:E-11.1.1-01",
