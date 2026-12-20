@@ -8,7 +8,7 @@ import { buyItem, coinsText, patchProfile, refreshGame, type Catalogue, type Gam
 import type { Goal } from "@/lib/learning";
 import { accentOf } from "@/lib/look";
 import { openPhoto, savePhoto, toPhoto, usePhoto } from "@/lib/photos";
-import { setTheme, useTheme } from "@/lib/theme";
+import { setTheme, useThemePref } from "@/lib/theme";
 import { AvatarCard, FileButton } from "./AvatarCard";
 import { Cover } from "./Cover";
 import { Icon, NickName, Points, UserAvatar, kindOf, useWallImage, type Act } from "./parts";
@@ -23,7 +23,7 @@ export function LookTab({ game, catalogue, act, busy }: { game: Game; catalogue:
   const [trial, setTrial] = useState<Trial | null>(null);
   const [nickname, setNickname] = useState(game.profile.nickname);
   const [motto, setMotto] = useState(game.profile.motto);
-  const theme = useTheme();
+  const themePref = useThemePref();
   // обои страницы примеряем на обложке-образце: весь экран ради примерки не перекрашиваем
   const look: Partial<Look> = trial ? { [trial.slot === "page_wallpaper" ? "wallpaper" : trial.slot]: trial.item.id } : {};
   const blocked = trial ? reasonNot(game, trial.item) : null;
@@ -85,9 +85,12 @@ export function LookTab({ game, catalogue, act, busy }: { game: Game; catalogue:
 
         <section className="lookSection" aria-label="Тема">
           <h3>Тема</h3>
-          <div className="segmented">
-            <button type="button" aria-pressed={theme === "dark"} className={theme === "dark" ? "active" : ""} onClick={() => setTheme("dark")}><Icon name="star" size={15} />Тёмная</button>
-            <button type="button" aria-pressed={theme === "light"} className={theme === "light" ? "active" : ""} onClick={() => setTheme("light")}><Icon name="spark" size={15} />Светлая</button>
+          <div className="segmented flex-wrap">
+            {([["system", "Системная"], ["light", "Светлая"], ["dark", "Тёмная"]] as const).map(([id, title]) => (
+              <button key={id} type="button" aria-pressed={themePref === id} className={themePref === id ? "active" : ""} onClick={() => setTheme(id)}>
+                {title}
+              </button>
+            ))}
           </div>
         </section>
 

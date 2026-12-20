@@ -1,6 +1,6 @@
 "use client";
 
-import { setTheme, useTheme } from "@/lib/theme";
+import { setTheme, useTheme, useThemePref, type ThemePref } from "@/lib/theme";
 
 /** Переключатель тёмной/светлой темы. */
 export function ThemeToggle({ className = "" }: { className?: string }) {
@@ -23,5 +23,22 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         )}
       </svg>
     </button>
+  );
+}
+
+const OPTIONS: [ThemePref, string][] = [["system", "Системная"], ["light", "Светлая"], ["dark", "Тёмная"]];
+
+/** Выбор темы в настройках: как в системе, светлая или тёмная. */
+export function ThemePicker() {
+  const pref = useThemePref();
+  return (
+    <div role="group" aria-label="Тема оформления" className="flex flex-wrap gap-1 rounded-lg border border-hairline p-1">
+      {OPTIONS.map(([id, title]) => (
+        <button key={id} type="button" aria-pressed={pref === id} onClick={() => setTheme(id)}
+                className={`focus-ring min-h-11 rounded-md px-3 text-sm ${pref === id ? "bg-raised font-semibold text-ink" : "text-muted hover:text-ink"}`}>
+          {title}
+        </button>
+      ))}
+    </div>
   );
 }

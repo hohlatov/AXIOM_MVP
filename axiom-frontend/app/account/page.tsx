@@ -10,7 +10,7 @@ import { InviteCard } from "@/components/InviteCard";
 import { ParentCard } from "@/components/ParentCard";
 import { RemindersCard } from "@/components/RemindersCard";
 import { RhythmCard } from "@/components/RhythmCard";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ThemePicker } from "@/components/ThemeToggle";
 import { ProfileTabs } from "@/components/game/ProfileTabs";
 import { ApiError, apiFetch } from "@/lib/api";
 import { useAuth, useRequireAuth } from "@/lib/auth";
@@ -87,9 +87,9 @@ export default function AccountPage() {
             <Link href="/admin" className="focus-ring flex min-h-14 items-center border-b border-hairline px-4 text-base text-ink hover:bg-paper">Админка</Link>
           )}
           <Link href="/help" className="focus-ring flex min-h-14 items-center border-b border-hairline px-4 text-base text-ink hover:bg-paper">Помощь и вопросы</Link>
-          <div className="flex min-h-14 items-center justify-between gap-3 border-b border-hairline px-4">
+          <div className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-hairline px-4 py-2">
             <span className="text-base text-ink">Тема оформления</span>
-            <ThemeToggle />
+            <ThemePicker />
           </div>
           <div className="flex min-h-14 items-center border-b border-hairline px-4"><FeedbackButton /></div>
           <button onClick={logout} className="focus-ring flex min-h-14 w-full items-center px-4 text-left text-base text-brick hover:bg-paper">Выйти</button>
