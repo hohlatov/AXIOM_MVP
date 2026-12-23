@@ -9,13 +9,12 @@ from app.db.session import Base
 
 
 class KnowledgeState(Base):
-    """Живая карта навыков ученика (killer feature, см. docs/product/04-killer-feature.md
-    и docs/architecture/adaptive-learning-engine.md) — детерминированная EWMA-оценка
+    """Живая карта навыков ученика — детерминированная EWMA-оценка
     владения темой, обновляемая после каждой попытки в тренажёре. Не ML, не CAT/IRT —
-    осознанно простая формула на MVP (docs/PRINCIPLES.md, принцип 5).
+    осознанно простая формула на MVP.
 
     Ключ — (user_id, subject, topic) строкой, а не нормализованный topic_id: полноценный
-    справочник тем — задача Launch-стадии (см. docs/architecture/03-database-design-v2.md),
+    справочник тем — задача Launch-стадии,
     сейчас это излишняя сложность для одной таблицы."""
     __tablename__ = "knowledge_state"
     __table_args__ = (UniqueConstraint("user_id", "subject", "topic", name="uq_knowledge_state_user_subject_topic"),)

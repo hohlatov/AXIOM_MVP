@@ -33,7 +33,7 @@
 ### Главная метрика (North Star)
 
 **WAPS10** — число учеников, которые за неделю решили не меньше 10 заданий или провели содержательную практику.
-Это прямой показатель того, что ученик возвращается, а не просто зарегистрировался ([analytics-spec.md](product/analytics-spec.md)).
+Это прямой показатель того, что ученик возвращается, а не просто зарегистрировался.
 
 ### Задачи этапа
 
@@ -85,8 +85,7 @@
 | Запуск | Docker Compose (db, redis, backend, ai, frontend) |
 | Качество | pytest, Vitest, Playwright, ESLint, GitHub Actions |
 
-Архитектура — один монолит плюс отдельный ИИ-сервис. Этого хватает и на 100, и на десятки тысяч учеников
-([02-target-architecture.md](architecture/02-target-architecture.md)).
+Архитектура — один монолит плюс отдельный ИИ-сервис. Этого хватает и на 100, и на десятки тысяч учеников.
 
 ---
 
@@ -198,7 +197,7 @@ HB4 — опознание причины ошибки без LLM. Измере�
 - «Выйти на всех устройствах» — один эндпоинт поверх уже готовой `token_version`.
 - Строгая CSP через nonce (сейчас в `script-src` есть `'unsafe-inline'`) — при росте аудитории.
 - Предохранитель вокруг ИИ-сервиса (гипотеза HB2) и потоковая выдача ответа ассистента.
-- Открытые пункты техдолга ([technical-debt.md](architecture/technical-debt.md)): C3 (таймаут ИИ), линтер для backend (M2),
+- Открытые пункты техдолга: C3 (таймаут ИИ), линтер для backend (M2),
   справочник тем вместо строк (M3), индексы под реальные запросы (M5), пагинация (M6), `CHECK`-ограничения (L3),
   `/health` с проверкой БД и Redis (L5), структурированные логи (L6).
 
@@ -254,10 +253,5 @@ cd axiom-frontend && npx playwright test               # нужен запуще
 | Основной цикл и геймификация | [core-loop.md](product/core-loop.md), [w0-gamification-implementation.md](architecture/w0-gamification-implementation.md) |
 | Интеграция ИИ Валентины: решения, фазы, риски | [ai-integration.md](architecture/ai-integration.md) |
 | Инженерные гипотезы и замеры | [hypotheses-engineering.md](product/hypotheses-engineering.md) |
-| Аналитика и North Star | [analytics-spec.md](product/analytics-spec.md) |
 | Дизайн-концепции и выбор B | [06-design-concepts.md](design/06-design-concepts.md) |
-| Безопасность | [security-audit.md](security/security-audit.md), [session-cookies.md](security/session-cookies.md), [csp.md](security/csp.md) |
-| Техдолг | [technical-debt.md](architecture/technical-debt.md) |
-| Целевая архитектура | [02-target-architecture.md](architecture/02-target-architecture.md) |
-| Стратегия, бизнес, рынок | [AXIOM-DECISION-MEMO.md](AXIOM-DECISION-MEMO.md), [business-model-v2.md](business/business-model-v2.md), [market-sizing.md](business/market-sizing.md) |
-| Роадмап | [90-day-plan.md](roadmap/90-day-plan.md), [product-roadmap-v2.md](roadmap/product-roadmap-v2.md) |
+| Безопасность | [session-cookies.md](security/session-cookies.md), [csp.md](security/csp.md) |

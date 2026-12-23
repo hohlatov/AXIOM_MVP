@@ -136,7 +136,7 @@ async def refresh(
     request: Request, response: Response, payload: RefreshRequest | None = None, db: AsyncSession = Depends(get_db),
 ):
     """Обмен refresh-токена на новый access-токен — без него сессия обрывалась бы через ACCESS_TOKEN_EXPIRE_MINUTES
-    (60 мин) без возможности переавторизации (docs/architecture/technical-debt.md, C4).
+    (60 мин) без возможности переавторизации.
 
     Токен берётся из тела (скрипты) или из cookie axiom_refresh (браузер). Для cookie действуют проверки CSRF.
     Если cookie-сессия недействительна, ответ 401 ещё и стирает cookie: фронтенд перестаёт пробовать обновление.
@@ -303,7 +303,7 @@ async def vk_login():
     state — одноразовый nonce против login CSRF: сохраняем его в Redis,
     чтобы на /vk/callback убедиться, что запрос — продолжение именно этого
     инициированного нами флоу, а не подделанный сторонним сайтом редирект
-    с чужим code (см. docs/security/security-audit.md, находка 7).
+    с чужим code.
     Под тем же ключом — code_verifier (PKCE, VK ID): он не покидает сервер, VK получает только его хеш."""
     state = secrets.token_urlsafe(32)   # VK ID: не короче 32 символов из a-z, A-Z, 0-9, «_», «-»
     verifier = new_code_verifier()

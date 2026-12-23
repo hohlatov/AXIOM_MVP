@@ -32,7 +32,7 @@ from app.schemas.trainer import SkillMapTopic, SubmitAnswer, SubmitResult, Train
 
 router = APIRouter(prefix="/trainer", tags=["trainer"])
 
-KNOWLEDGE_STATE_DECAY = 0.8  # см. docs/architecture/adaptive-learning-engine.md — EWMA, не ML
+KNOWLEDGE_STATE_DECAY = 0.8  # EWMA, не ML
 
 
 async def _knowledge_state(db: AsyncSession, user: User, task: TrainerTask) -> KnowledgeState | None:

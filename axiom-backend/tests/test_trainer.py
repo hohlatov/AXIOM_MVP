@@ -204,8 +204,7 @@ async def test_next_task_prioritizes_weaker_topic_by_knowledge_state(client, aut
         ).json()
         assert next_pick["topic"] == "Слабая тема"
     finally:
-        # Сначала попытки (FK на trainer_tasks без ON DELETE CASCADE — см.
-        # docs/security/security-audit.md, находка H5), потом само задание.
+        # Сначала попытки, потом само задание.
         from sqlalchemy import delete as sa_delete
 
         from app.models.trainer import TaskAttempt

@@ -1,6 +1,6 @@
 # Сессия ученика в httpOnly-cookie
 
-Закрывает находку H4 из [technical-debt.md](../architecture/technical-debt.md): токен доступа лежал в `localStorage`, то есть
+Токен доступа лежал в `localStorage`, то есть
 любой JS на странице (любая XSS) уносил сессию насовсем. Теперь токены хранятся в httpOnly-cookie, которые скрипту недоступны.
 
 ## Что изменилось

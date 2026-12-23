@@ -5,7 +5,6 @@ from pydantic import BaseModel, Field
 
 # Список обязателен и закрыт (не произвольная строка) — иначе опечатки на фронте
 # тихо плодят мусорные имена событий, которые потом не сойдутся в отчётах.
-# Источник — docs/product/analytics-spec.md, §3-4.
 ALLOWED_EVENTS: set[str] = {
     # Auth
     "signup", "signup_failed",
@@ -59,8 +58,7 @@ ALLOWED_EVENTS: set[str] = {
     "plan_number_opened", "share_clicked", "achievement_seen", "problem_reported",
     # «Моя страница» (docs/product/my-page.md): пользуются ли оформлением, магазином и подарками
     "look_changed", "shop_bought", "gift_sent", "gift_received",
-    # Заготовки на будущее — фичи ещё нет, но схема закреплена заранее
-    # (см. analytics-spec.md §3), чтобы её не забыли при реализации.
+    # Заготовки на будущее — фичи ещё нет, но схема закреплена заранее, чтобы её не забыли при реализации.
     "onboarding_completed", "hint_used",
     "subscription_started", "subscription_cancelled",
 }

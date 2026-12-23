@@ -95,7 +95,7 @@ function AssistantChat() {
 
   useEffect(() => {
     if (!user) return;
-    // "при реальной отрисовке страницы" (см. analytics-spec.md), не при клике
+    // "при реальной отрисовке страницы", не при клике
     // по ссылке в меню — поэтому событие здесь, а не в Shell/навигации.
     track("AI_opened", { subject, entry_point: document.referrer ? "nav" : "direct_url" });
     // eslint-disable-next-line react-hooks/exhaustive-deps

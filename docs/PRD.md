@@ -1,7 +1,7 @@
 # PRD — требования к продукту AXIOM
 
 Актуально на **09.10.2026**. Владелец документа: Валерия (PM). Это источник правды о том, **что** мы строим и **зачем**.
-Как устроено — [ARCHITECTURE.md](ARCHITECTURE.md), что делаем сейчас — [TASKS.md](TASKS.md), почему так решили — [MEMORY.md](MEMORY.md).
+Как устроено — [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Пометки: **[есть]** работает в продукте · **[частично]** · **[нет]** · **[гипотеза]** требует проверки.
 
@@ -30,7 +30,7 @@
 > ответов, а не из обещаний нейросети.**
 
 Отличие от конкурентов: не банк заданий (Решу ОГЭ) и не чат (Яндекс Репетитор AI, ChatGPT), а **навигатор**: путь, карта навыков,
-занятие, подстраивающееся под ответы, и мгновенный разбор типовой ошибки без LLM. Подробно — [yandex-comparison-2026-10.md](business/yandex-comparison-2026-10.md).
+занятие, подстраивающееся под ответы, и мгновенный разбор типовой ошибки без LLM.
 
 ## 4. Объём MVP
 
@@ -98,7 +98,7 @@
 | Учебный прогресс | Нормализованный прирост пре-/пост-теста за 14 дней | [нет данных] |
 | Доля опознанных ошибок | Ошибки с кодом / неверные ответы на заданиях базы знаний | [нет данных] |
 
-Определения и события — [analytics-spec.md](product/analytics-spec.md). Посчитать на текущих данных:
+Посчитать на текущих данных:
 `python -m app.metrics_report` в контейнере backend (Markdown для слайдов, `--json` для дашборда, `--since ГГГГ-ММ-ДД` для когорты пилота,
 `--exclude REGEX` для аккаунтов команды). Тестовые аккаунты (`e2e_`, `demo_`, `@example.*`, `@test.*`) исключаются сами.
 
@@ -120,5 +120,5 @@ DKT и обучаемые модели знаний, CAT/IRT, RL-планиро�
 
 ## 10. Подробности
 
-[student-path.md](product/student-path.md) · [core-loop.md](product/core-loop.md) · [analytics-spec.md](product/analytics-spec.md) ·
-[hypotheses-engineering.md](product/hypotheses-engineering.md) · [аудит к защите](audit/defense-audit-2026-10.md)
+[student-path.md](product/student-path.md) · [core-loop.md](product/core-loop.md) ·
+[hypotheses-engineering.md](product/hypotheses-engineering.md)

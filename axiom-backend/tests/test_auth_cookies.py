@@ -1,5 +1,5 @@
 """
-Сессия в httpOnly-cookie (docs/security/session-cookies.md, technical-debt.md H4): атрибуты cookie, защита от CSRF,
+Сессия в httpOnly-cookie (docs/security/session-cookies.md): атрибуты cookie, защита от CSRF,
 обновление и выход. Заголовок Authorization: Bearer остаётся рабочим для скриптов и прежних тестов.
 """
 import pytest

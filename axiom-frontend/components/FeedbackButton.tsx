@@ -7,7 +7,7 @@ import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Button } from "./ui";
 
-/** Канал обратной связи (P1, docs/roadmap/90-day-plan.md) — доступен из любого
+/** Канал обратной связи — доступен из любого
  * защищённого экрана через Shell. Качественный сигнал (текст сообщения) —
  * в дополнение к количественной событийной аналитике, не вместо неё. */
 export function FeedbackButton() {

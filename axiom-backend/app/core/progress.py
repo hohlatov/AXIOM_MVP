@@ -8,7 +8,7 @@
 в документации одновременно.
 
 Гранулярность на W0 — тема тренажёра (TrainerTask.topic), а не навык из графа
-знаний: графа в БД пока нет (docs/architecture/adaptive-learning-engine.md).
+знаний: графа в БД пока нет.
 """
 from dataclasses import dataclass
 from datetime import datetime, timedelta

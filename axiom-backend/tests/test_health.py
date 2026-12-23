@@ -1,4 +1,4 @@
-"""/health — готовность backend (technical-debt.md, L5): по нему ждут CI, стенд для коллег и мониторинг."""
+"""/health — готовность backend: по нему ждут CI, стенд для коллег и мониторинг."""
 import asyncio
 
 import pytest

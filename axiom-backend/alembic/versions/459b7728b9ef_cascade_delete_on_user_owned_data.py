@@ -4,7 +4,7 @@ Revision ID: 459b7728b9ef
 Revises: 51d1a655fd7c
 Create Date: 2026-09-12 03:12:47.071717
 
-Closes docs/architecture/technical-debt.md, H5: none of the FKs from
+None of the FKs from
 user-owned tables back to `users` had ON DELETE behaviour, so deleting a
 user account (152-FZ "right to erasure") was impossible without manually
 truncating 6+ child tables in the right order first.

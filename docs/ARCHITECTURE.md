@@ -1,7 +1,6 @@
 # ARCHITECTURE — архитектура AXIOM
 
 Актуально на **09.10.2026**. Владелец: Александр. Описывает систему **как она есть сейчас**.
-Документ [01-current-architecture.md](architecture/01-current-architecture.md) — история на 11.09.2026 (до cookie-сессии, ИИ-сервиса и CI).
 
 ---
 
@@ -13,8 +12,7 @@
                                                                  └─ X-Service-Token ──► axiom-ai (ИИ-сервис Валентины) ──► LLM
 ```
 
-Один монолит (frontend + backend) и отдельный ИИ-сервис. Микросервисов нет и не планируется до реальной нагрузки
-([02-target-architecture.md](architecture/02-target-architecture.md)).
+Один монолит (frontend + backend) и отдельный ИИ-сервис. Микросервисов нет и не планируется до реальной нагрузки.
 
 ## 2. Компоненты
 
@@ -85,7 +83,7 @@
 | Расход ИИ | Дневной бюджет платных вызовов в Redis (`app/core/ai_budget.py`): на ученика по видам (проверка части 2, ассистент) и общий; без Redis — отказ |
 | API-документация | Закрыта по умолчанию (`DOCS_ENABLED`) |
 
-Подробно: [session-cookies.md](security/session-cookies.md), [csp.md](security/csp.md), [security-audit.md](security/security-audit.md).
+Подробно: [session-cookies.md](security/session-cookies.md), [csp.md](security/csp.md).
 
 ## 6. Конфигурация
 
@@ -101,7 +99,7 @@
 | Метрики | `python -m app.metrics_report` (в контейнере backend): воронка, активация, D1/D7, WAPS10 | по запросу |
 | Демо-данные | `DEMO_PASSWORD=... python -m app.demo_seed` (в контейнере backend): пересоздаёт `demo_masha@example.com` и `demo_dima@example.com` | для показа |
 | Прод | `deploy/prod/` — compose за Caddy с HTTPS, https://goaxiom.ru | см. [deploy/prod.md](deploy/prod.md); стенд для коллег `deploy/share` удалён 16.10.2026 |
-| Production | VPS в РФ (2 vCPU / 4 ГБ), Caddy с HTTPS, бэкапы, мониторинг | **нет**, P0 — [TASKS.md](TASKS.md) |
+| Production | VPS в РФ (2 vCPU / 4 ГБ), Caddy с HTTPS, бэкапы, мониторинг | **нет**, P0 |
 
 ## 8. Качество
 
@@ -120,6 +118,6 @@
 
 ## 10. Известные ограничения
 
-Открытые пункты техдолга — [technical-debt.md](architecture/technical-debt.md): таймаут ИИ 20 с без предохранителя (C3), нет линтера
+Открытые пункты техдолга: таймаут ИИ 20 с без предохранителя (C3), нет линтера
 backend (M2), темы — строки без справочника (M3), нет части индексов (M5) и пагинации (M6), нет CHECK-ограничений (L3),
 логи не структурированы (L6), в CSP есть `'unsafe-inline'` для скриптов.

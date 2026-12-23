@@ -3,8 +3,7 @@
 import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, forwardRef } from "react";
 
 /** Ненавязчивая пометка честного статуса функции — используется там, где
- * функциональность пока упрощённая версия того, что заявлено (см.
- * docs/audit/04-documentation-gap-analysis.md, docs/product/05-feature-prioritization.md, P0). */
+ * функциональность пока упрощённая версия того, что заявлено. */
 export function Notice({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div

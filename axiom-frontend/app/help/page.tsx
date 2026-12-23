@@ -49,7 +49,7 @@ const FAQ: { q: string; a: ReactNode }[] = [
   },
 ];
 
-/** Помощь: частые вопросы и контакты (docs/business/competitor-myaxiom.md, I13). Открыта без входа. */
+/** Помощь: частые вопросы и контакты. Открыта без входа. */
 export default function HelpPage() {
   return (
     <div className="min-h-screen bg-dot-grid px-4 py-10">

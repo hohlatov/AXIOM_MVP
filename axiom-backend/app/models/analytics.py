@@ -10,11 +10,10 @@ from app.db.session import Base
 
 
 class AnalyticsEvent(Base):
-    """Событийная аналитика — P0, см. docs/product/analytics-spec.md. Обычная
+    """Событийная аналитика. Обычная
     таблица Postgres с индексом (event_name, occurred_at) — для ~100
     пользователей этого достаточно на годы вперёд, отдельная очередь/ClickHouse
-    не нужны (docs/PRINCIPLES.md: не оптимизировать преждевременно под масштаб,
-    которого нет)."""
+    не нужны: не оптимизируем преждевременно под масштаб, которого нет."""
     __tablename__ = "analytics_events"
     __table_args__ = (Index("ix_analytics_events_name_time", "event_name", "occurred_at"),)
 
