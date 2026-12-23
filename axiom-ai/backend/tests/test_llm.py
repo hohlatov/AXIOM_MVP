@@ -250,7 +250,8 @@ def test_gigachat_token_then_chat_and_token_is_cached(giga):
     assert "oauth" in oauth_url and oauth["headers"]["Authorization"] == "Basic base64-auth-key"
     assert oauth["data"] == {"scope": "GIGACHAT_API_PERS"} and oauth["headers"]["RqUID"]
     chat_url, chat = giga.calls[1]
-    assert chat_url.endswith("/chat/completions") and chat["headers"]["Authorization"] == "Bearer tok1"
+    assert chat_url == "https://api.giga.chat/v1/chat/completions"   # старый gigachat.devices отключён с 25.12.2026
+    assert chat["headers"]["Authorization"] == "Bearer tok1"
     body = chat["json"]
     assert body["model"] == "GigaChat-2"   # модель OpenAI вызывающего не уходит в GigaChat
     assert body["messages"][0] == {"role": "system", "content": "sys"} and body["max_tokens"] == 300

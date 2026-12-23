@@ -40,7 +40,7 @@ from typing import Any
 
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
 GIGACHAT_OAUTH_URL = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
-GIGACHAT_API_URL = "https://gigachat.devices.sberbank.ru/api/v1"
+GIGACHAT_API_URL = "https://api.giga.chat/v1"
 GIGACHAT_CA_DEFAULT = Path(__file__).resolve().parents[1] / "certs" / "russian_trusted_root_ca.pem"
 
 
