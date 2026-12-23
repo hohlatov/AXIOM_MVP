@@ -2,6 +2,7 @@ from urllib.parse import parse_qsl
 
 import httpx
 import pytest
+from sqlalchemy import select, update
 
 import app.db.session as db_session
 from app.core import vk_oauth
@@ -313,16 +314,57 @@ async def test_login_limit_is_not_bypassed_by_case(client):
                        "hEnry@example.com", "heNry@example.com", "henRy@example.com")]
     assert codes == [401] * 5 + [429]
 
-
-async def test_vk_email_in_other_case_joins_the_existing_account(client, monkeypatch):
-    registered = (await _register(client, "ivan@example.com")).json()
-
+def _vk_returns(monkeypatch, user_id, email):
     async def _fake_exchange_code(code, verifier, device_id, state):
-        return {"user_id": "777002", "email": "Ivan@Example.com"}
+        return {"user_id": user_id, "email": email}
 
     monkeypatch.setattr("app.api.v1.auth.exchange_code", _fake_exchange_code)
+
+
+async def _vk_login(client):
+    client.cookies.clear()
     state = (await client.get("/api/v1/auth/vk/login")).json()["state"]
-    resp = await client.get("/api/v1/auth/vk/callback",
+    return await client.get("/api/v1/auth/vk/callback",
                             params={"code": "c", "state": state, "device_id": "d", "parental_consent": "true"})
+
+
+async def _reset_password(client, email, new_password):
+    assert (await client.post("/api/v1/auth/password-reset/request", json={"email": email})).status_code == 202
+    token = (await get_redis().keys("pwdreset:*"))[0].split(":", 1)[1]
+    resp = await client.post("/api/v1/auth/password-reset/confirm", json={"token": token, "new_password": new_password})
     assert resp.status_code == 200
-    assert (await client.get("/api/v1/auth/me")).json()["id"] == registered["id"]
+
+
+async def test_vk_does_not_join_an_account_someone_registered_with_that_email(client, monkeypatch):
+    """Чужой заранее регистрирует адрес: вход настоящего владельца через VK не должен попасть в этот аккаунт."""
+    await _register(client, "ivan@example.com", password="intruder-password")
+    _vk_returns(monkeypatch, "777002", "Ivan@Example.com")
+    resp = await _vk_login(client)
+    assert resp.status_code == 409 and "восстановите" in resp.json()["detail"]
+    assert (await client.get("/api/v1/auth/me")).status_code == 401
+    async with db_session.AsyncSessionLocal() as db:
+        assert await db.scalar(select(User.vk_id).where(User.email == "ivan@example.com")) is None
+
+    await _reset_password(client, "ivan@example.com", "owners-password")   # владелец забирает аккаунт по письму
+    old = await client.post("/api/v1/auth/login", json={"email": "ivan@example.com", "password": "intruder-password"})
+    assert old.status_code == 401
+
+
+async def test_first_password_from_email_link_detaches_vk(client, monkeypatch):
+    """Чужой занял адрес через VK: владелец почты задаёт пароль — вход того VK пропадает."""
+    _vk_returns(monkeypatch, "777003", "julia@example.com")
+    assert (await _vk_login(client)).status_code == 200
+    assert (await _vk_login(client)).status_code == 200   # повторный вход по привязке
+    client.cookies.clear()
+    await _reset_password(client, "julia@example.com", "owners-password")
+    assert (await _vk_login(client)).status_code == 409
+
+
+async def test_password_change_keeps_vk_linked_when_there_was_a_password(client):
+    await _register(client, "kate@example.com")
+    async with db_session.AsyncSessionLocal() as db:
+        await db.execute(update(User).where(User.email == "kate@example.com").values(vk_id="777004"))
+        await db.commit()
+    await _reset_password(client, "kate@example.com", "another-password")
+    async with db_session.AsyncSessionLocal() as db:
+        assert await db.scalar(select(User.vk_id).where(User.email == "kate@example.com")) == "777004"

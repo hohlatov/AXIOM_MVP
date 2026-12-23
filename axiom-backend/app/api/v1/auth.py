@@ -342,26 +342,27 @@ async def vk_callback(
 
     user = await db.scalar(select(User).where(User.vk_id == vk_id))
     if not user:
-        # Если VK отдал email и он уже занят обычной регистрацией — привязываем VK к тому же аккаунту
-        if email:
-            user = await db.scalar(select(User).where(email_is(email)))
-        is_new_account = user is None
-        if is_new_account:
-            if not parental_consent:
-                raise HTTPException(
-                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail="Для регистрации требуется согласие родителя/законного представителя "
-                           "на обработку персональных данных",
-                )
-            user = User(
-                vk_id=vk_id, email=email.lower() if email else None,
-                parental_consent_given=True, parental_consent_at=datetime.now(timezone.utc),
-                consent_version=CONSENT_VERSION,
+        # По почте к чужому аккаунту не привязываем: при регистрации она не подтверждается, и заранее заведённый
+        # посторонним аккаунт с этим адресом достался бы владельцу вместе с чужим паролем.
+        if email and await db.scalar(select(User.id).where(email_is(email))):
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Аккаунт с этой почтой уже есть. Войдите по почте и паролю, а если пароль забыт "
+                       "или вы его не задавали — восстановите его",
             )
-            await assign_group(db, user)
-            db.add(user)
-        else:
-            user.vk_id = vk_id
+        if not parental_consent:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Для регистрации требуется согласие родителя/законного представителя "
+                       "на обработку персональных данных",
+            )
+        user = User(
+            vk_id=vk_id, email=email.lower() if email else None,
+            parental_consent_given=True, parental_consent_at=datetime.now(timezone.utc),
+            consent_version=CONSENT_VERSION,
+        )
+        await assign_group(db, user)
+        db.add(user)
         await db.commit()
         await db.refresh(user)
 
@@ -408,6 +409,10 @@ async def confirm_password_reset(payload: PasswordResetConfirm, db: AsyncSession
     if not user:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Пользователь не найден")
 
+    if not user.password_hash:
+        # Пароля не было — аккаунт создан через VK. Ссылка из письма — первое доказательство, чья это почта:
+        # привязку VK снимаем, иначе занявший чужой адрес через VK сохранил бы вход.
+        user.vk_id = None
     user.password_hash = hash_password(payload.new_password)
     user.token_version = (user.token_version or 0) + 1  # отзывает все выданные сессии, в том числе украденные
     await db.commit()
