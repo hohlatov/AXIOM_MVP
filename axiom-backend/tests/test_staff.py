@@ -94,3 +94,12 @@ async def test_rights_are_not_granted_over_plain_http(client, monkeypatch):
     assert (await client.get("/api/v1/admin/staff", headers=owner)).json()["https_ready"] is False
     monkeypatch.setattr(settings, "frontend_url", "https://axiom-mvp.ru")
     assert (await client.get("/api/v1/admin/staff", headers=owner)).json()["https_ready"] is True
+
+
+async def test_admin_address_in_other_case_gets_neither_account_nor_role(client, monkeypatch):
+    monkeypatch.setattr(settings, "admin_emails", "owner@axiom-mvp.ru")
+    assert await login(client, "owner@axiom-mvp.ru")
+    resp = await client.post("/api/v1/auth/register", json={
+        "email": "Owner@axiom-mvp.ru", "password": "intruder-password", "grade": 9, "parental_consent": True})
+    assert resp.status_code == 409
+    assert await login(client, "Owner@axiom-mvp.ru", "intruder-password", register=False) is None

@@ -23,7 +23,7 @@ from app.core.config import settings
 from app.core.email import send_password_reset_email
 from app.core.legal import CONSENT_VERSION
 from app.core.experiment import assign_group
-from app.core.staff import admin_emails, staff_role
+from app.core.staff import admin_emails, email_is, staff_role
 from app.core.rate_limit import rate_limit_by_ip, rate_limit_by_key
 from app.core.redis import get_redis
 from app.core.security import (
@@ -74,7 +74,7 @@ PASSWORD_RESET_KEY_PREFIX = "pwdreset:"
     dependencies=[Depends(rate_limit_by_ip("register", max_requests=REGISTER_PER_IP_HOUR, window_seconds=3600))],
 )
 async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
-    existing = await db.scalar(select(User).where(User.email == payload.email))
+    existing = await db.scalar(select(User).where(email_is(payload.email)))
     if existing:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email уже зарегистрирован")
     parent_email = payload.parent_email.lower() if payload.parent_email else None
@@ -83,7 +83,7 @@ async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
                             detail="Почта родителя должна отличаться от почты ребёнка (логина)")
 
     user = User(
-        email=payload.email,
+        email=payload.email.lower(),
         password_hash=hash_password(payload.password),
         grade=payload.grade,
         parental_consent_given=True,
@@ -118,7 +118,7 @@ async def login(payload: UserLogin, response: Response, db: AsyncSession = Depen
     # даже если атакующий распределяет попытки по разным IP.
     await rate_limit_by_key("login-email", payload.email, max_requests=LOGIN_PER_EMAIL_15MIN, window_seconds=900)
 
-    user = await db.scalar(select(User).where(User.email == payload.email))
+    user = await db.scalar(select(User).where(email_is(payload.email)))
     if not user or not user.password_hash or not verify_password(payload.password, user.password_hash):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Неверный email или пароль")
     if user.blocked_at:
@@ -344,7 +344,7 @@ async def vk_callback(
     if not user:
         # Если VK отдал email и он уже занят обычной регистрацией — привязываем VK к тому же аккаунту
         if email:
-            user = await db.scalar(select(User).where(User.email == email))
+            user = await db.scalar(select(User).where(email_is(email)))
         is_new_account = user is None
         if is_new_account:
             if not parental_consent:
@@ -354,7 +354,7 @@ async def vk_callback(
                            "на обработку персональных данных",
                 )
             user = User(
-                vk_id=vk_id, email=email,
+                vk_id=vk_id, email=email.lower() if email else None,
                 parental_consent_given=True, parental_consent_at=datetime.now(timezone.utc),
                 consent_version=CONSENT_VERSION,
             )
@@ -380,7 +380,7 @@ async def vk_callback(
 async def request_password_reset(payload: PasswordResetRequest, db: AsyncSession = Depends(get_db)):
     await rate_limit_by_key("pwreset-request-email", payload.email, max_requests=3, window_seconds=3600)
 
-    user = await db.scalar(select(User).where(User.email == payload.email))
+    user = await db.scalar(select(User).where(email_is(payload.email)))
     # Намеренно не сообщаем, найден email или нет — иначе можно перебором узнать,
     # кто зарегистрирован. Ответ 202 одинаковый в обоих случаях.
     if user:

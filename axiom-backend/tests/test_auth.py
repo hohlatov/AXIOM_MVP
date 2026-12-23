@@ -3,11 +3,14 @@ from urllib.parse import parse_qsl
 import httpx
 import pytest
 
+import app.db.session as db_session
 from app.core import vk_oauth
 from app.core.config import settings
 from app.core.legal import CONSENT_VERSION
 from app.core.redis import get_redis
+from app.core.security import hash_password
 from app.core.vk_oauth import code_challenge
+from app.models.user import User
 
 
 async def _register(client, email, password="testpassword123", grade=9, parental_consent=True):
@@ -282,3 +285,44 @@ async def test_vk_callback_requires_state_param(client):
         params={"code": "whatever", "parental_consent": "true"},
     )
     assert resp.status_code == 422
+
+
+async def test_email_is_one_account_regardless_of_case(client):
+    assert (await _register(client, "Frank@example.com")).json()["email"] == "frank@example.com"
+    assert (await _register(client, "FRANK@example.com")).status_code == 409
+    resp = await client.post("/api/v1/auth/login", json={"email": "frank@EXAMPLE.com", "password": "testpassword123"})
+    assert resp.status_code == 200
+
+
+async def test_account_saved_with_capitals_before_still_works(client):
+    """Адреса, записанные до приведения к нижнему регистру, в базе не переписываются."""
+    async with db_session.AsyncSessionLocal() as db:
+        db.add(User(email="Grace@example.com", password_hash=hash_password("testpassword123")))
+        await db.commit()
+    assert (await _register(client, "grace@example.com")).status_code == 409
+    resp = await client.post("/api/v1/auth/login", json={"email": "grace@example.com", "password": "testpassword123"})
+    assert resp.status_code == 200
+    assert (await client.post("/api/v1/auth/password-reset/request", json={"email": "GRACE@example.com"})).status_code == 202
+    assert len(await get_redis().keys("pwdreset:*")) == 1
+
+
+async def test_login_limit_is_not_bypassed_by_case(client):
+    await _register(client, "henry@example.com")
+    codes = [(await client.post("/api/v1/auth/login", json={"email": e, "password": "wrong"})).status_code
+             for e in ("henry@example.com", "Henry@example.com", "HENRY@example.com",
+                       "hEnry@example.com", "heNry@example.com", "henRy@example.com")]
+    assert codes == [401] * 5 + [429]
+
+
+async def test_vk_email_in_other_case_joins_the_existing_account(client, monkeypatch):
+    registered = (await _register(client, "ivan@example.com")).json()
+
+    async def _fake_exchange_code(code, verifier, device_id, state):
+        return {"user_id": "777002", "email": "Ivan@Example.com"}
+
+    monkeypatch.setattr("app.api.v1.auth.exchange_code", _fake_exchange_code)
+    state = (await client.get("/api/v1/auth/vk/login")).json()["state"]
+    resp = await client.get("/api/v1/auth/vk/callback",
+                            params={"code": "c", "state": state, "device_id": "d", "parental_consent": "true"})
+    assert resp.status_code == 200
+    assert (await client.get("/api/v1/auth/me")).json()["id"] == registered["id"]

@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, EmailStr, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.admin import Staff, audit, require_permission
@@ -26,7 +26,7 @@ from app.core.email import send_email
 from app.core.rate_limit import rate_limit_by_ip
 from app.core.redis import get_redis
 from app.core.security import hash_password, verify_password
-from app.core.staff import admin_emails
+from app.core.staff import admin_emails, email_is
 from app.db.session import get_db
 from app.models.staff import AdminAuditLog, StaffRole
 from app.models.user import User
@@ -106,7 +106,7 @@ async def list_staff(_: Staff = Depends(require_permission("staff.manage")), db:
                          granted_at=r.StaffRole.granted_at, from_env=False) for r in rows]
     known = {s.user_id for s in staff}
     if env:
-        for u in (await db.scalars(select(User).where(User.email.in_(env)))).all():
+        for u in (await db.scalars(select(User).where(func.lower(User.email).in_(env)))).all():
             if u.id not in known:
                 staff.append(StaffMember(user_id=u.id, email=u.email, role="owner", granted_at=None, from_env=True))
             else:
@@ -128,7 +128,7 @@ async def grant_or_invite(payload: GrantIn, staff: Staff = Depends(require_permi
     _require_https()
     _confirm_owner_password(staff, payload.role, payload.password)
     email = payload.email.lower()
-    user = await db.scalar(select(User).where(User.email == email))
+    user = await db.scalar(select(User).where(email_is(email)))
     if user:
         if user.id == staff.user.id:
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Свою роль менять нельзя")
@@ -204,7 +204,7 @@ async def invite_info(token: str):
 @invite_router.post("/accept", dependencies=[Depends(rate_limit_by_ip("staff-invite", max_requests=30, window_seconds=3600))])
 async def accept_invite(payload: AcceptIn, db: AsyncSession = Depends(get_db)):
     item = await _invite(payload.token)
-    if await db.scalar(select(User).where(User.email == item["email"])):
+    if await db.scalar(select(User).where(email_is(item["email"]))):
         # аккаунт появился, пока приглашение ждало: чужой пароль не перезаписываем — роль выдаст владелец
         raise HTTPException(status_code=status.HTTP_409_CONFLICT,
                             detail="Аккаунт с этой почтой уже есть: войдите в него, а владелец выдаст роль")

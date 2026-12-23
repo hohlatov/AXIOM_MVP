@@ -1,7 +1,7 @@
 import uuid
 from datetime import date, datetime
 
-from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, func
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Index, Integer, String, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -55,3 +55,7 @@ class User(Base):
     experiment_group: Mapped[str] = mapped_column(String(16), default="full", server_default="full")
     experiment_assigned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+# один ящик — один аккаунт, как бы его ни набрали (см. core/staff.py::email_is)
+Index("uq_users_email_lower", func.lower(User.email), unique=True)
