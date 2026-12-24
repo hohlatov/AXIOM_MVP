@@ -41,6 +41,7 @@ ALLOWED_EVENTS: set[str] = {
     "lesson_started", "lesson_branch", "lesson_action", "lesson_finished", "lesson_opening_revealed",
     # Варианты ОГЭ (docs/architecture/valentina-ui-migration.md)
     "oge_variant_started", "oge_variant_finished", "oge_part2_checked",
+    "oge_review_opened", "oge_review_retry_started",
     # Навыки (фаза 3)
     "skill_theory_opened",
     # Запись ответа (гипотеза E1): сервер вернул «уточни запись» — из него доля уточнений, порог ≤ 5 %

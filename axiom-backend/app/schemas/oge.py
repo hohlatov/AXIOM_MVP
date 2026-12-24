@@ -65,6 +65,26 @@ class OgeVariantOut(BaseModel):
     finished: bool
 
 
+class OgeReviewItem(BaseModel):
+    """Задание завершённого варианта с тем, что ответил ученик, и разбором."""
+    task: OgeTaskOut
+    status: Literal["correct", "wrong", "skipped", "partial", "ungraded"]   # partial/ungraded — только часть 2
+    your_answer: str | None = None       # часть 1; развёрнутое решение открывается в редакторе задания
+    correct_answer: str
+    explanation: str                     # часть 2: образец решения
+    error_title: str | None = None       # типовая ошибка, если неверный ответ распознан
+    error_hint: str | None = None
+    score: int | None = None
+    max_score: int
+    retryable: bool = True               # False — задание сняли с выдачи после варианта: показываем, но не даём решать
+
+
+class OgeReviewOut(BaseModel):
+    id: uuid.UUID
+    context: OgeContextOut
+    items: list[OgeReviewItem]
+
+
 class OgeAnswerIn(BaseModel):
     task_id: uuid.UUID
     answer: str = Field(min_length=1, max_length=255)

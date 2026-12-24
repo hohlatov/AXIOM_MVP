@@ -4,6 +4,7 @@
 import asyncio
 import json
 import uuid
+from datetime import datetime, timezone
 
 import pytest
 import pytest_asyncio
@@ -14,6 +15,7 @@ from app.content import oge_import
 from app.core import ai_client
 from app.core.answer_check import task_answer_matches
 from app.core.config import settings
+from app.models.session import LearningSession
 from app.models.trainer import OgeContext, OgeSubmission, TaskAttempt, TrainerTask
 from app.models.user import User
 
@@ -642,6 +644,145 @@ async def test_variant_history_shows_growth_between_mocks(client):
     assert [v["points"] for v in history["variants"]] == [4, 3]
     assert history["delta"] == 1 and history["gained"] == [9, 10] and history["lost"] == [8]
     assert history["mock_due"] is False
+
+
+# --- Разбор завершённого варианта ----------------------------------------------------------------------------------
+
+async def test_review_is_closed_while_the_variant_is_running_and_for_strangers(client):
+    mine, theirs = await login(client, "review-mine@example.com"), await login(client, "review-theirs@example.com")
+    v = (await client.post("/api/v1/oge/variants", headers=mine)).json()
+    url = f"/api/v1/oge/variants/{v['id']}/review"
+    running = await client.get(url, headers=mine)
+    assert running.status_code == 409 and "correct_answer" not in running.text
+    await client.post(f"/api/v1/oge/variants/{v['id']}/finish", headers=mine)
+    assert (await client.get(url, headers=theirs)).status_code == 404
+
+    abandoned = (await client.post("/api/v1/oge/variants", headers=mine)).json()
+    await client.post("/api/v1/oge/variants", headers=mine)   # прошлый незаконченный закрыт, но не завершён
+    assert (await client.get(f"/api/v1/oge/variants/{abandoned['id']}/review", headers=mine)).status_code == 409
+
+
+async def test_review_shows_own_answers_statuses_and_solutions(client, monkeypatch):
+    headers = await login(client, "review@example.com")
+    v = (await client.post("/api/v1/oge/variants", headers=headers)).json()
+    by_number = {t["number"]: t for t in v["tasks"]}
+    async with db_session.AsyncSessionLocal() as db:
+        right = (await db.get(TrainerTask, uuid.UUID(by_number[10]["id"]))).correct_answer
+
+    async def answer(number, value):
+        await client.post("/api/v1/oge/answer", headers=headers,
+                          json={"task_id": by_number[number]["id"], "answer": value, "variant_id": v["id"]})
+
+    await answer(9, "-99999")
+    await answer(10, "-99999")
+    await answer(10, right)
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(1))
+    await client.post("/api/v1/oge/grade", headers=headers,
+                      json={"task_id": by_number[23]["id"], "work": WORK, "variant_id": v["id"]})
+    await client.post(f"/api/v1/oge/variants/{v['id']}/finish", headers=headers)
+
+    review = (await client.get(f"/api/v1/oge/variants/{v['id']}/review", headers=headers)).json()
+    items = {i["task"]["number"]: i for i in review["items"]}
+    assert list(items) == list(range(1, 26)) and review["context"]["key"] == v["context"]["key"]
+    assert (items[9]["status"], items[9]["your_answer"], items[9]["score"]) == ("wrong", "-99999", 0)
+    assert (items[10]["status"], items[10]["your_answer"], items[10]["score"]) == ("correct", right, 1)
+    assert (items[11]["status"], items[11]["your_answer"]) == ("skipped", None)
+    assert items[11]["correct_answer"] and items[11]["explanation"]      # вариант завершён — решения открыты
+    assert (items[23]["status"], items[23]["score"], items[23]["max_score"]) == ("partial", 1, 2)
+
+    # задание сняли с выдачи после варианта: в разборе оно есть, перерешать его не предлагаем
+    async def set_disabled(value):
+        async with db_session.AsyncSessionLocal() as db:
+            (await db.get(TrainerTask, uuid.UUID(by_number[12]["id"]))).disabled_at = value
+            await db.commit()
+
+    assert items[12]["retryable"] is True
+    await set_disabled(datetime.now(timezone.utc))
+    try:
+        after = (await client.get(f"/api/v1/oge/variants/{v['id']}/review", headers=headers)).json()
+        assert {i["task"]["number"]: i["retryable"] for i in after["items"]}[12] is False
+    finally:
+        await set_disabled(None)
+
+    # перерешивание после варианта — тренировка: баллы варианта не меняются
+    await client.post("/api/v1/oge/answer", headers=headers,
+                      json={"task_id": by_number[11]["id"], "answer": items[11]["correct_answer"]})
+    again = (await client.get(f"/api/v1/oge/variants/{v['id']}/review", headers=headers)).json()
+    assert {i["task"]["number"]: i["status"] for i in again["items"]}[11] == "skipped"
+
+
+async def test_review_needs_login_and_opens_only_a_variant(client):
+    headers = await login(client, "review-auth@example.com")
+    v = (await client.post("/api/v1/oge/variants", headers=headers)).json()
+    await client.post(f"/api/v1/oge/variants/{v['id']}/finish", headers=headers)
+    client.cookies.clear()   # вход оставляет куки — без очистки запрос не был бы анонимным
+    anonymous = await client.get(f"/api/v1/oge/variants/{v['id']}/review")
+    assert anonymous.status_code == 401 and "correct_answer" not in anonymous.text
+
+    async with db_session.AsyncSessionLocal() as db:   # своя завершённая сессия другого вида — не вариант
+        user_id = await db.scalar(select(User.id).where(User.email == "review-auth@example.com"))
+        other = LearningSession(user_id=user_id, subject="math", mode="plan", status="completed", plan={})
+        db.add(other)
+        await db.commit()
+    for session_id in (other.id, uuid.uuid4()):
+        assert (await client.get(f"/api/v1/oge/variants/{session_id}/review", headers=headers)).status_code == 404
+
+
+async def test_review_names_a_typical_mistake_and_keeps_the_counted_answer(client):
+    headers = await login(client, "review-hints@example.com")
+    v = (await client.post("/api/v1/oge/variants", headers=headers)).json()
+    ids = {t["number"]: uuid.UUID(t["id"]) for t in v["tasks"]}
+    hint = {"error_code": "test.sign", "title": "Ошибка знака", "hint": "Проверь знак", "answer": "-99999"}
+
+    async def set_hints(values):
+        async with db_session.AsyncSessionLocal() as db:
+            for task_id, value in values.items():
+                (await db.get(TrainerTask, task_id)).error_hints = value
+            await db.commit()
+
+    async with db_session.AsyncSessionLocal() as db:
+        before = {ids[n]: (await db.get(TrainerTask, ids[n])).error_hints for n in (9, 10, 11)}
+        right = (await db.get(TrainerTask, ids[10])).correct_answer
+    await set_hints({task_id: [hint] for task_id in before})
+    try:
+        # №9 — распознанная ошибка; №10 — верный, потом неверный; №11 — две неверные подряд
+        for number, value in ((9, "-99999"), (10, right), (10, "-99999"), (11, "-99999"), (11, "-88888")):
+            resp = await client.post("/api/v1/oge/answer", headers=headers,
+                                     json={"task_id": str(ids[number]), "answer": value, "variant_id": v["id"]})
+            assert resp.status_code == 200
+        await client.post(f"/api/v1/oge/variants/{v['id']}/finish", headers=headers)
+        review = (await client.get(f"/api/v1/oge/variants/{v['id']}/review", headers=headers)).json()
+    finally:
+        await set_hints(before)
+    items = {i["task"]["number"]: i for i in review["items"]}
+    assert (items[9]["error_title"], items[9]["error_hint"]) == ("Ошибка знака", "Проверь знак")
+    assert (items[10]["status"], items[10]["your_answer"], items[10]["error_title"]) == ("correct", right, None)
+    assert (items[11]["your_answer"], items[11]["error_title"], items[11]["error_hint"]) == ("-88888", None, None)
+
+
+async def test_review_part2_statuses_and_reference_solution(client, monkeypatch):
+    headers = await login(client, "review-part2@example.com")
+    v = (await client.post("/api/v1/oge/variants", headers=headers)).json()
+    ids = {t["number"]: t["id"] for t in v["tasks"]}
+
+    async def grade(number):
+        resp = await client.post("/api/v1/oge/grade", headers=headers,
+                                 json={"task_id": ids[number], "work": WORK, "variant_id": v["id"]})
+        assert resp.status_code == 200
+
+    await grade(20)                          # без модели: решение принято, балла нет
+    for number, score in ((21, 0), (22, 2)):
+        monkeypatch.setattr(ai_client, "grade_extended", fake_grader(score))
+        await grade(number)
+    await client.post(f"/api/v1/oge/variants/{v['id']}/finish", headers=headers)
+
+    review = (await client.get(f"/api/v1/oge/variants/{v['id']}/review", headers=headers)).json()
+    items = {i["task"]["number"]: i for i in review["items"]}
+    assert {n: (items[n]["status"], items[n]["score"]) for n in (20, 21, 22, 23)} == {
+        20: ("ungraded", None), 21: ("wrong", 0), 22: ("correct", 2), 23: ("skipped", None)}
+    async with db_session.AsyncSessionLocal() as db:
+        task = await db.get(TrainerTask, uuid.UUID(ids[23]))
+    assert task.grading["reference_solution"] and items[23]["explanation"] == task.grading["reference_solution"]
 
 
 # --- Ключ повтора (гипотеза E3, docs/qa/e3-answers-bad-network.md) -------------------------------------------------

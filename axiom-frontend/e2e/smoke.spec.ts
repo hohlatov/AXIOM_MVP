@@ -420,6 +420,40 @@ test("варианты ОГЭ: вариант с общим условием 1�
   await expect(page.getByText(/0 из 31/)).toBeVisible(); // 19 заданий части 1 по баллу + 6 × 2 за часть 2
 });
 
+test("варианты ОГЭ: разбор после завершения, перерешивание без ответа, разбор открывается после перезагрузки", async ({ session: page }) => {
+  await page.goto("/oge");
+  // от прошлых тестов может остаться незаконченный вариант: завершаем, иначе ответ успеет уйти в старый, пока грузится новый
+  const start = page.getByRole("button", { name: /^(Начать вариант|Новый вариант)$/ }).first();
+  await expect(start).toBeVisible();
+  const finish = page.getByRole("button", { name: "Завершить" });
+  if (await finish.isVisible()) {
+    await finish.click();
+    await expect(page.getByText("Вариант завершён")).toBeVisible();
+  }
+  await start.click();
+  await page.getByRole("button", { name: "Задание 9", exact: true }).click();
+  const task9 = page.getByRole("article", { name: "Задание 9" });
+  await task9.getByLabel("Ответ на задание 9").fill("-99999");
+  await task9.getByRole("button", { name: "Проверить" }).click();
+  await expect(task9.getByText(/Не сошлось/)).toBeVisible();
+  await page.getByRole("button", { name: "Завершить" }).click();
+
+  const review = page.getByRole("region", { name: "Разбор варианта" });
+  await expect(review.getByText("Твой ответ:")).toBeVisible();
+  await expect(review.getByText("-99999")).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 800 });   // длинные формулы в разборе не растягивают страницу
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await review.getByRole("button", { name: /^Перерешать ошибки \(19\)$/ }).click();   // вся часть 1 не сдана
+  const retry = page.getByRole("region", { name: "Перерешивание ошибок" });
+  await expect(retry.getByRole("article", { name: "Задание 1" })).toBeVisible();
+  await expect(retry.getByText(/Правильный ответ/)).toHaveCount(0);
+
+  await page.reload();
+  await page.getByRole("button", { name: "Разбор последнего варианта" }).click();
+  await expect(page.getByRole("region", { name: "Разбор варианта" })).toBeVisible();
+});
+
 test("варианты ОГЭ: тренировка по номерам рисует рисунок №13", async ({ session: page }) => {
   await page.goto("/oge");
   await page.getByRole("button", { name: "Тренировка по номерам" }).click();

@@ -25,6 +25,7 @@ from app.core import ai_budget, ai_client
 from app.content.task_edits import active_task
 from app.core import progress as rules
 from app.core.config import settings
+from app.core.error_match import match_error
 from app.core.experiment import help_guard
 from app.core import idempotency
 from app.core.write_limit import user_write_limit
@@ -36,7 +37,7 @@ from app.schemas.oge import (
     OgeAnswerIn, OgeAnswerOut, OgeBlockOut, OgeCatalogOut, OgeContextOut, OgeGradeIn, OgeGradeOut, OgeHintIn, OgeHintOut,
     OgeTogetherIn, OgeTogetherOut,
     OgeNumberOut,
-    OgeNumberTasksOut, OgeStructural, OgeSubmissionOut, OgeTaskOut, OgeVariantOut, OgeWork,
+    OgeNumberTasksOut, OgeReviewItem, OgeReviewOut, OgeStructural, OgeSubmissionOut, OgeTaskOut, OgeVariantOut, OgeWork,
 )
 
 router = APIRouter(prefix="/oge", tags=["oge"])
@@ -256,6 +257,57 @@ async def finish_variant(variant_id: uuid.UUID, user: User = Depends(get_current
         session.status, session.finished_at = "completed", datetime.now(timezone.utc)
         await db.commit()
     return await _variant_out(db, session)
+
+
+def _review_item(task: TrainerTask, answers: dict, part2: dict, attempt: TaskAttempt | None) -> OgeReviewItem:
+    num, max_score = str(task.oge_number), _max_score(task)
+    score, your_answer, error = None, None, None
+    explanation = task.explanation
+    if task.oge_number in PART2:
+        explanation = (task.grading or {}).get("reference_solution") or task.explanation
+        score = part2.get(num)
+        if num not in part2:
+            state = "skipped"
+        elif score is None:
+            state = "ungraded"
+        else:
+            state = "correct" if score >= max_score else "partial" if score > 0 else "wrong"
+    else:
+        state = "skipped" if num not in answers else "correct" if answers[num] else "wrong"
+        score = 1 if state == "correct" else 0
+        if attempt:
+            your_answer = attempt.submitted_answer
+            error = None if attempt.is_correct else match_error(task.error_hints, your_answer)
+    return OgeReviewItem(
+        task=task_out(task), status=state, your_answer=your_answer, correct_answer=task.correct_answer,
+        explanation=explanation, error_title=error.title if error else None, error_hint=error.hint if error else None,
+        score=score, max_score=max_score, retryable=task.disabled_at is None,
+    )
+
+
+@router.get("/variants/{variant_id}/review", response_model=OgeReviewOut, dependencies=[Depends(require_oge)])
+async def review_variant(variant_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Разбор завершённого варианта: что ответил ученик, что верно и как решать. Пока вариант идёт, ответы не отдаём."""
+    session = await db.get(LearningSession, variant_id)
+    if not session or session.user_id != user.id or session.mode != MODE:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Вариант не найден")
+    if session.status != "completed":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Разбор откроется после завершения варианта")
+
+    plan = session.plan
+    ids = [uuid.UUID(plan["tasks"][n]) for n in sorted(plan["tasks"], key=int)]
+    tasks = {t.id: t for t in (await db.scalars(select(TrainerTask).where(TrainerTask.id.in_(ids)))).all()}
+    attempts: dict[uuid.UUID, TaskAttempt] = {}
+    for a in (await db.scalars(select(TaskAttempt).where(TaskAttempt.user_id == user.id, TaskAttempt.session_id == session.id)
+                               .order_by(TaskAttempt.created_at))).all():
+        # «свой ответ» — последний; если номер уже засчитан, то верный
+        if a.is_correct or a.task_id not in attempts or not attempts[a.task_id].is_correct:
+            attempts[a.task_id] = a
+    context = await db.get(OgeContext, plan["context"])
+    return OgeReviewOut(
+        id=session.id, context=context_out(context),
+        items=[_review_item(tasks[i], plan.get("answers", {}), plan.get("part2", {}), attempts.get(i)) for i in ids],
+    )
 
 
 @router.post("/answer", response_model=OgeAnswerOut, dependencies=[Depends(require_oge), Depends(user_write_limit)])

@@ -8,6 +8,7 @@ import { PracticeTabs } from "@/components/study/PracticeTabs";
 import { OgeContextBlock } from "@/components/oge/OgeContextBlock";
 import { OgePart2Card } from "@/components/oge/OgePart2Card";
 import { OgeTaskCard } from "@/components/oge/OgeTaskCard";
+import { OgeVariantReview } from "@/components/oge/OgeVariantReview";
 import { Skeleton } from "@/components/Skeleton";
 import { ShareButtons } from "@/components/ShareButtons";
 import { apiFetch } from "@/lib/api";
@@ -97,12 +98,20 @@ function VariantMode({ onMode }: { onMode: (m: Mode) => void }) {
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [current, setCurrent] = useState(1);
   const [busy, setBusy] = useState(false);
+  const [lastId, setLastId] = useState<string | null>(null);       // последний завершённый вариант — для разбора
+  const [showLast, setShowLast] = useState(false);
 
   useEffect(() => {
     apiFetch<OgeVariant | null>("/api/v1/oge/variants/current")
       .then((v) => { setVariant(v); setState("ready"); })
       .catch(() => setState("error"));
   }, []);
+
+  const noVariant = state === "ready" && !variant;
+  useEffect(() => {   // итог не должен пропадать после перезагрузки: текущего варианта уже нет, разбор берём по истории
+    if (!noVariant) return;
+    apiFetch<VariantHistory>("/api/v1/oge/variants/history").then((h) => setLastId(h.variants[0]?.id ?? null)).catch(() => {});
+  }, [noVariant]);
 
   // Задания 20–25 варианта: их редактор и сохранённые решения грузятся заранее (lib/part2Preload.ts, гипотеза E2)
   const part2Ids = variant && !variant.finished ? variant.tasks.filter((t) => isPart2(t.number)).map((t) => t.id).join(",") : "";
@@ -139,14 +148,18 @@ function VariantMode({ onMode }: { onMode: (m: Mode) => void }) {
 
   if (!variant) {
     return (
-      <section className="examStart">
-        <h1>Вариант ОГЭ</h1>
-        <p>25 заданий, как на экзамене, максимум 31 балл. Решай в любом порядке, прогресс сохраняется. На экзамен дают 3 часа 55 минут.</p>
-        <div className="mt-4 flex flex-wrap gap-2.5">
-          <button type="button" className="sb primary" onClick={start} disabled={busy}>Начать вариант</button>
-          <button type="button" className="sb" onClick={() => onMode("numbers")}>Тренировка по номерам</button>
-        </div>
-      </section>
+      <>
+        <section className="examStart">
+          <h1>Вариант ОГЭ</h1>
+          <p>25 заданий, как на экзамене, максимум 31 балл. Решай в любом порядке, прогресс сохраняется. На экзамен дают 3 часа 55 минут.</p>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            <button type="button" className="sb primary" onClick={start} disabled={busy}>Начать вариант</button>
+            <button type="button" className="sb" onClick={() => onMode("numbers")}>Тренировка по номерам</button>
+            {lastId && !showLast && <button type="button" className="sb" onClick={() => setShowLast(true)}>Разбор последнего варианта</button>}
+          </div>
+        </section>
+        {lastId && showLast && <OgeVariantReview key={lastId} variantId={lastId} source="start_button" />}
+      </>
     );
   }
 
@@ -174,6 +187,7 @@ function VariantMode({ onMode }: { onMode: (m: Mode) => void }) {
 
   if (variant.finished) {
     return (
+      <>
       <section className="examStart">
         <p className="panelTitle">Вариант завершён</p>
         <h1><span className="font-mono">{variant.points}</span> из {variant.max_points}</h1>
@@ -184,6 +198,8 @@ function VariantMode({ onMode }: { onMode: (m: Mode) => void }) {
           <button type="button" className="sb" onClick={() => onMode("numbers")}>Тренировка по номерам</button>
         </div>
       </section>
+      <OgeVariantReview key={variant.id} variantId={variant.id} source="finish" />
+      </>
     );
   }
 

@@ -55,7 +55,8 @@ EVENT_TITLES = {
     "placement_completed": "Закончил входную проверку", "lesson_started": "Начал занятие",
     "lesson_branch": "Развилка в занятии", "lesson_action": "Действие в занятии", "lesson_finished": "Закончил занятие",
     "lesson_opening_revealed": "Открыл ответ на вопрос урока", "oge_variant_started": "Начал вариант ОГЭ",
-    "oge_variant_finished": "Закончил вариант ОГЭ", "oge_part2_checked": "Проверил решение части 2",
+    "oge_variant_finished": "Закончил вариант ОГЭ", "oge_review_opened": "Увидел разбор варианта",
+    "oge_review_retry_started": "Начал перерешивать ошибки варианта", "oge_part2_checked": "Проверил решение части 2",
     "skill_theory_opened": "Открыл теорию навыка", "answer_clarification_shown": "Попросили уточнить запись ответа",
     "together_started": "«Решим вместе»: начал", "together_step": "«Решим вместе»: шаг",
     "together_done": "«Решим вместе»: закончил", "daily_opened": "Открыл Пятиминутку",
@@ -77,7 +78,8 @@ DUPLICATED_BY_ANSWERS = {"task_completed", "task_failed"}
 # Свойства событий: ключ → подпись (None — значение само по себе понятно)
 PROPERTY_TITLES = {"source": None, "number": "№", "oge_number": "№", "topic": None, "phase": "этап", "mode": "режим",
                    "action": "действие", "kind": None, "level": "уровень", "reason": "причина", "retry": None,
-                   "assisted": None, "strong": "сильных тем", "growth": "точек роста", "correct": "верных"}
+                   "assisted": None, "strong": "сильных тем", "growth": "точек роста", "correct": "верных",
+                   "to_retry": "к перерешиванию", "count": "заданий"}
 
 
 def page_title(path: str | None) -> str:

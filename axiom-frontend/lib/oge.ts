@@ -58,6 +58,29 @@ export type OgeAnswer = {
   variant_solved: number | null;
 };
 
+/** Разбор завершённого варианта (GET /oge/variants/{id}/review). */
+export type OgeReviewStatus = "correct" | "wrong" | "skipped" | "partial" | "ungraded";
+
+export type OgeReviewItem = {
+  task: OgeTask;
+  status: OgeReviewStatus;                // partial и ungraded — только часть 2
+  your_answer: string | null;             // часть 1
+  correct_answer: string;
+  explanation: string;                    // часть 2: образец решения
+  error_title: string | null;
+  error_hint: string | null;
+  score: number | null;
+  max_score: number;
+  retryable: boolean;                     // false — задание сняли с выдачи после варианта
+};
+
+export type OgeReview = { id: string; context: OgeContext; items: OgeReviewItem[] };
+
+/** Что предлагаем перерешать: несданные задания с кратким ответом. Часть 2 перерешивается в тренировке по номерам. */
+export function retryItems(items: OgeReviewItem[]): OgeReviewItem[] {
+  return items.filter((i) => i.retryable && !isPart2(i.task.number) && i.status !== "correct");
+}
+
 /** Развёрнутое решение — в формате редакторов Валентины (components/oge/editors). */
 export type OgeWork = {
   steps: { id: string; latex: string }[];
