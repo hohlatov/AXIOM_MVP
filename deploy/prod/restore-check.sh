@@ -21,7 +21,8 @@ fi
 [ -s "$dump" ] || { echo "дамп не найден или пуст: $dump"; exit 1; }
 
 name="axiom-restore-check-$$"
-trap 'docker rm -f "$name" >/dev/null 2>&1 || true; [ "$cleanup_dump" = 1 ] && rm -f "$dump"' EXIT
+# -v: вместе с контейнером удалить его безымянный том — в нём копия данных учеников
+trap 'docker rm -f -v "$name" >/dev/null 2>&1 || true; [ "$cleanup_dump" = 1 ] && rm -f "$dump"' EXIT
 
 echo "== дамп: $dump ($(du -h "$dump" | cut -f1))"
 gzip -t "$dump"
