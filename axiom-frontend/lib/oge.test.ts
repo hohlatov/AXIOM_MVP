@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasSimilar, retryActions, retryItems, type OgeReviewItem, type OgeReviewStatus } from "./oge";
+import { applyAnswer, closePoint, hasSimilar, noPointNote, retryActions, retryItems, type OgeReviewItem, type OgeReviewStatus, type OgeVariant } from "./oge";
 
 const item = (number: number, status: OgeReviewStatus) => ({ status, task: { number }, retryable: true }) as OgeReviewItem;
 
@@ -15,6 +15,39 @@ describe("retryItems: что предлагаем перерешать посл�
 
   it("часть 2 не берёт: развёрнутое решение перерешивается в тренировке по номерам", () => {
     expect(retryItems([item(20, "wrong"), item(23, "partial"), item(25, "ungraded")])).toEqual([]);
+  });
+});
+
+describe("балл в варианте — только за самостоятельный ответ", () => {
+  const variant = { solved: [12], points: 1, no_point: {} } as unknown as OgeVariant;
+
+  it("прибавляет балл один раз и только по решению сервера", () => {
+    const once = applyAnswer(variant, 9, { counted: true, no_point: null });
+    expect([once.solved, once.points]).toEqual([[9, 12], 2]);
+    expect(applyAnswer(once, 9, { counted: true, no_point: null })).toBe(once);
+    const late = applyAnswer(variant, 9, { counted: false, no_point: "solution" });   // верный, но после просмотра
+    expect([late.points, late.no_point]).toEqual([1, { "9": "solution" }]);
+  });
+
+  it("просмотр решения не отнимает полученный балл", () => {
+    expect(closePoint(variant, 12, "solution")).toBe(variant);
+    expect(closePoint(variant, 7, "choice").no_point).toEqual({ "7": "choice" });
+  });
+
+  it("ошибка, после которой балл ещё можно получить, счёт и пометки не меняет", () => {
+    expect(applyAnswer(variant, 9, { counted: false, no_point: null })).toBe(variant);
+  });
+
+  it("неверный первый выбор, а потом просмотр: причина та же, что у сервера", () => {
+    const chosen = closePoint(variant, 7, "choice");
+    expect(closePoint(chosen, 7, "solution").no_point).toEqual({ "7": "solution" });
+    expect(closePoint(chosen, 7, "choice")).toBe(chosen);
+  });
+
+  it("подпись называет причину", () => {
+    expect(noPointNote("solution", true)).toBe("Верно, но без балла: решение уже открыто.");
+    expect(noPointNote("choice", false)).toBe("Без балла: засчитывается первый выбор.");
+    expect(noPointNote(null, true)).toBeNull();
   });
 });
 

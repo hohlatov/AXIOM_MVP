@@ -8,7 +8,10 @@ import { Button } from "@/components/ui";
 import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { takeSubmission } from "@/lib/part2Preload";
-import { EMPTY_WORK, workIsEmpty, type OgeGrade, type OgeSubmission, type OgeTask, type OgeWork } from "@/lib/oge";
+import {
+  EMPTY_WORK, SOLUTION_WARNING, workIsEmpty,
+  type NoPoint, type OgeGrade, type OgeSolution, type OgeSubmission, type OgeTask, type OgeWork,
+} from "@/lib/oge";
 
 // Редакторы и mathlive (~1 МБ) грузятся только в браузере: при открытии 20–25 или заранее, пока ученик решает
 // вариант (lib/part2Preload.ts, гипотеза E2).
@@ -23,17 +26,22 @@ const Part2Editors = dynamic(() => import("@/components/oge/editors/Part2Editors
  * графика или чертежа и самопроверка по образцу. Последнее решение хранится на сервере и подгружается обратно.
  */
 export function OgePart2Card({
-  task, variantId, best, onGraded,
+  task, variantId, best, noPoint, onGraded, onSolution,
 }: {
   task: OgeTask;
   variantId?: string;
   best?: number | null;
+  noPoint?: NoPoint;        // вариант: образец открыт, балл больше не вырастет
   onGraded?: (result: OgeGrade) => void;
+  onSolution?: () => void;  // вариант: ученик открыл образец
 }) {
   const [work, setWork] = useState<OgeWork | null>(null);
   const [result, setResult] = useState<OgeGrade | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [opening, setOpening] = useState(false);
+  const [openFailed, setOpenFailed] = useState(false);
+  const [opened, setOpened] = useState(false);   // образец только что открыли кнопкой — показываем развёрнутым
 
   useEffect(() => {
     let alive = true;
@@ -79,6 +87,23 @@ export function OgePart2Card({
     }
   }
 
+  async function openReference() {
+    setOpening(true);
+    setOpenFailed(false);
+    try {
+      const s = await apiFetch<OgeSolution>(`/api/v1/oge/variants/${variantId}/solution`, {
+        method: "POST", body: JSON.stringify({ number: task.number }),
+      });
+      setResult((r) => r && { ...r, reference_solution: s.explanation, solution_hidden: false, no_point: s.no_point });
+      setOpened(true);
+      onSolution?.();
+    } catch {
+      setOpenFailed(true);
+    } finally {
+      setOpening(false);
+    }
+  }
+
   const c = task.criteria;
   return (
     <article aria-label={`Задание ${task.number}`} className="rounded-card border border-hairline bg-card p-5 sm:p-6">
@@ -110,18 +135,30 @@ export function OgePart2Card({
       )}
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <Button onClick={check} disabled={busy || !work}>{busy ? "Проверяем…" : result ? "Проверить ещё раз" : "Проверить решение"}</Button>
+        <Button onClick={check} disabled={busy || opening || !work}>{busy ? "Проверяем…" : result ? "Проверить ещё раз" : "Проверить решение"}</Button>
         {error && <p role="status" className="text-sm text-brick">{error}</p>}
       </div>
 
-      {result && <GradeResult result={result} />}
+      {result && <GradeResult result={result} openReference={opened} />}
+      {result?.solution_hidden && (variantId && best === undefined ? (   // решение осталось от тренировки или прошлого варианта
+        <p className="mt-3 text-sm text-muted">Образец можно будет открыть после проверки решения в этом варианте.</p>
+      ) : variantId ? (
+        <div className="mt-3">
+          <Button variant="secondary" onClick={() => void openReference()} disabled={opening || busy}>{opening ? "Открываем…" : "Показать образец"}</Button>
+          {!noPoint && <p className="mt-2 text-xs text-muted">{SOLUTION_WARNING.replace("балл", "новый балл")}</p>}
+          {openFailed && <p role="alert" className="mt-2 text-sm text-brick">Образец не загрузился. Попробуй ещё раз.</p>}
+        </div>
+      ) : (
+        <p className="mt-3 text-sm text-muted">Это задание есть в твоём варианте. Образец можно открыть там или после завершения варианта.</p>
+      ))}
+      {noPoint && <p className="mt-3 text-sm text-muted">Образец уже открыт: новый балл в варианте не засчитается.</p>}
       <ReportProblem kind="task" taskId={task.id}
                      context={result ? { score: result.score === null ? "без оценки" : `${result.score} из ${result.max_score}` } : undefined} />
     </article>
   );
 }
 
-function GradeResult({ result }: { result: OgeGrade }) {
+function GradeResult({ result, openReference }: { result: OgeGrade; openReference: boolean }) {
   const graded = result.score !== null;
   const full = graded && result.score === result.max_score;
   return (
@@ -140,7 +177,7 @@ function GradeResult({ result }: { result: OgeGrade }) {
         <p className="text-sm text-ink"><span className="font-medium">Следующий шаг: </span><MathText text={result.next_step} /></p>
       )}
       {result.reference_solution && (
-        <details className="rounded-lg border border-hairline px-4 py-3 text-sm" open={!graded}>
+        <details className="rounded-lg border border-hairline px-4 py-3 text-sm" open={!graded || openReference}>
           <summary className="cursor-pointer font-medium text-ink">Образец решения{graded ? "" : ": сверь своё решение по критериям"}</summary>
           <div className="mt-2 whitespace-pre-line leading-relaxed text-ink"><MathText text={result.reference_solution} /></div>
         </details>

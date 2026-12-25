@@ -27,7 +27,7 @@ from app.core import progress as rules
 from app.core.config import settings
 from app.core.error_match import match_error
 from app.core.experiment import help_guard
-from app.core import idempotency
+from app.core import idempotency, oge_variant
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.session import LearningSession
@@ -37,14 +37,14 @@ from app.schemas.oge import (
     OgeAnswerIn, OgeAnswerOut, OgeBlockOut, OgeCatalogOut, OgeContextOut, OgeGradeIn, OgeGradeOut, OgeHintIn, OgeHintOut,
     OgeTogetherIn, OgeTogetherOut,
     OgeNumberOut,
-    OgeNumberTasksOut, OgeReviewItem, OgeReviewOut, OgeStructural, OgeSubmissionOut, OgeTaskOut, OgeVariantOut, OgeWork,
+    OgeNumberTasksOut, OgeReviewItem, OgeReviewOut, OgeSolutionIn, OgeSolutionOut, OgeStructural, OgeSubmissionOut, OgeTaskOut, OgeVariantOut, OgeWork,
 )
 
 router = APIRouter(prefix="/oge", tags=["oge"])
 logger = logging.getLogger("axiom.oge")
 
 SOURCE = "oge"
-MODE = "oge_variant"
+MODE = oge_variant.MODE
 PART1 = range(1, 20)
 PART2 = range(20, 26)
 VARIANT = range(1, 26)
@@ -148,8 +148,12 @@ async def blocks(user: User = Depends(get_current_user), db: AsyncSession = Depe
     return out
 
 
-def _max_score(task: TrainerTask) -> int:
-    return int(((task.grading or {}).get("grading_focus") or {}).get("max_score", 2)) if task.oge_number in PART2 else 1
+_max_score = oge_variant.max_score
+
+
+def _solution(task: TrainerTask) -> str:
+    """Что показываем как решение: в части 2 — образец."""
+    return ((task.grading or {}).get("reference_solution") if task.oge_number in PART2 else None) or task.explanation
 
 
 async def _variant_out(db: AsyncSession, session: LearningSession) -> OgeVariantOut:
@@ -168,14 +172,8 @@ async def _variant_out(db: AsyncSession, session: LearningSession) -> OgeVariant
         solved=sorted([int(n) for n, ok in answers.items() if ok] + full_part2),
         answered=sorted({*(int(n) for n in answers), *(int(n) for n in part2)}),
         total=len(numbers), points=points, max_points=sum(_max_score(t) for t in tasks.values()),
-        part2={n: s for n, s in part2.items()}, finished=session.status != "active",
-    )
-
-
-async def _active_variant(db: AsyncSession, user: User) -> LearningSession | None:
-    return await db.scalar(
-        select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.mode == MODE,
-                                      LearningSession.status == "active").order_by(LearningSession.started_at.desc())
+        part2={n: s for n, s in part2.items()},
+        no_point={str(n): why for n in numbers if (why := oge_variant.no_point(plan, by_number[n]))}, finished=session.status != "active",
     )
 
 
@@ -200,13 +198,13 @@ async def new_variant(user: User = Depends(get_current_user), db: AsyncSession =
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=f"В банке нет заданий № {missing}")
 
     now = datetime.now(timezone.utc)
-    previous = await _active_variant(db, user)
+    previous = await oge_variant.active_variant(db, user.id)
     if previous:
         previous.status, previous.finished_at = "abandoned", now
     session = LearningSession(
         id=uuid.uuid4(), user_id=user.id, subject="math", mode=MODE, status="active", started_at=now,
         plan={"context": context.key, "tasks": {str(n): str(random.choice(pool[n]).id) for n in VARIANT},
-              "answers": {}, "part2": {}},
+              "answers": {}, "part2": {}, "seen": {}},
     )
     db.add(session)
     await db.commit()
@@ -215,7 +213,7 @@ async def new_variant(user: User = Depends(get_current_user), db: AsyncSession =
 
 @router.get("/variants/current", response_model=OgeVariantOut | None, dependencies=[Depends(require_oge)])
 async def current_variant(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
-    session = await _active_variant(db, user)
+    session = await oge_variant.active_variant(db, user.id)
     return await _variant_out(db, session) if session else None
 
 
@@ -271,12 +269,34 @@ async def finish_variant(variant_id: uuid.UUID, user: User = Depends(get_current
     return await _variant_out(db, session)
 
 
-def _review_item(task: TrainerTask, answers: dict, part2: dict, attempt: TaskAttempt | None) -> OgeReviewItem:
+@router.post("/variants/{variant_id}/solution", response_model=OgeSolutionOut,
+             dependencies=[Depends(require_oge), Depends(user_write_limit)])
+async def open_solution(variant_id: uuid.UUID, payload: OgeSolutionIn, user: User = Depends(get_current_user),
+                        db: AsyncSession = Depends(get_db)):
+    """Решение задания идущего варианта — после первого ответа. С этого момента новый ответ балла не даёт."""
+    session = await db.get(LearningSession, variant_id, with_for_update=True)
+    if not session or session.user_id != user.id or session.mode != MODE:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Вариант не найден")
+    if session.status != "active":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Вариант завершён, решения есть в разборе")
+    plan, num = session.plan, str(payload.number)
+    if num not in plan["tasks"]:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Задание не найдено")
+    task = await db.get(TrainerTask, uuid.UUID(plan["tasks"][num]))
+    if num not in plan.get("answers", {}) and num not in plan.get("part2", {}) and not oge_variant.solution_open(plan, task):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Решение откроется после первого ответа")
+    session.plan = oge_variant.with_seen(plan, task)
+    out = OgeSolutionOut(correct_answer=task.correct_answer, explanation=_solution(task),
+                         no_point=oge_variant.no_point(session.plan, task))
+    await db.commit()
+    return out
+
+
+def _review_item(task: TrainerTask, plan: dict, attempt: TaskAttempt | None) -> OgeReviewItem:
+    answers, part2 = plan.get("answers", {}), plan.get("part2", {})
     num, max_score = str(task.oge_number), _max_score(task)
     score, your_answer, error = None, None, None
-    explanation = task.explanation
     if task.oge_number in PART2:
-        explanation = (task.grading or {}).get("reference_solution") or task.explanation
         score = part2.get(num)
         if num not in part2:
             state = "skipped"
@@ -292,8 +312,8 @@ def _review_item(task: TrainerTask, answers: dict, part2: dict, attempt: TaskAtt
             error = None if attempt.is_correct else match_error(task.error_hints, your_answer)
     return OgeReviewItem(
         task=task_out(task), status=state, your_answer=your_answer, correct_answer=task.correct_answer,
-        explanation=explanation, error_title=error.title if error else None, error_hint=error.hint if error else None,
-        score=score, max_score=max_score, retryable=task.disabled_at is None,
+        explanation=_solution(task), error_title=error.title if error else None, error_hint=error.hint if error else None,
+        score=score, max_score=max_score, no_point=oge_variant.no_point(plan, task), retryable=task.disabled_at is None,
     )
 
 
@@ -312,21 +332,31 @@ async def review_variant(variant_id: uuid.UUID, user: User = Depends(get_current
     attempts: dict[uuid.UUID, TaskAttempt] = {}
     for a in (await db.scalars(select(TaskAttempt).where(TaskAttempt.user_id == user.id, TaskAttempt.session_id == session.id)
                                .order_by(TaskAttempt.created_at))).all():
-        # «свой ответ» — последний; если номер уже засчитан, то верный
-        if a.is_correct or a.task_id not in attempts or not attempts[a.task_id].is_correct:
+        task = tasks.get(a.task_id)
+        num = str(task.oge_number) if task else ""
+        if plan.get("answers", {}).get(num):
+            # номер засчитан — «свой ответ» верный
+            if a.is_correct or a.task_id not in attempts:
+                attempts[a.task_id] = a
+            continue
+        # не засчитан — последний ответ до просмотра решения, а в заданиях с выбором первый: по нему и нет балла
+        seen = plan.get("seen", {}).get(num)
+        if a.is_correct or (seen and a.created_at >= datetime.fromisoformat(seen)):
+            continue
+        if not (task and task.options and a.task_id in attempts):
             attempts[a.task_id] = a
     context = await db.get(OgeContext, plan["context"])
     return OgeReviewOut(
         id=session.id, context=context_out(context),
-        items=[_review_item(tasks[i], plan.get("answers", {}), plan.get("part2", {}), attempts.get(i)) for i in ids],
+        items=[_review_item(tasks[i], plan, attempts.get(i)) for i in ids],
     )
 
 
 @router.post("/answer", response_model=OgeAnswerOut, dependencies=[Depends(require_oge), Depends(user_write_limit)])
 async def answer(payload: OgeAnswerIn, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db),
                  key: uuid.UUID | None = Depends(idempotency.idempotency_key)):
-    """Ответ на задание ОГЭ — из варианта или из тренировки по номерам. В варианте номер засчитывается решённым
-    после первого верного ответа; повторные попытки разрешены, как на тренировке.
+    """Ответ на задание ОГЭ — из варианта или из тренировки по номерам. В варианте балл даёт только
+    самостоятельный ответ (app/core/oge_variant.py); решать дальше можно, но решение приходит отдельным запросом.
 
     Idempotency-Key: повтор того же ответа после обрыва (ответ сервера не дошёл) получает сохранённый ответ и не
     записывается второй раз (гипотеза E3, app/core/idempotency.py)."""
@@ -338,29 +368,36 @@ async def answer(payload: OgeAnswerIn, user: User = Depends(get_current_user), d
                             detail="Задания 20–25 проверяются развёрнутым решением")
     session = None
     if payload.variant_id:
-        session = await db.get(LearningSession, payload.variant_id)
+        # блокировка: одновременные ответ и просмотр решения не должны затереть отметки друг друга в plan
+        session = await db.get(LearningSession, payload.variant_id, with_for_update=True)
         if (not session or session.user_id != user.id or session.mode != MODE or session.status != "active"
                 or session.plan["tasks"].get(str(task.oge_number)) != str(task.id)):
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание не из текущего варианта")
+    else:
+        await oge_variant.mark_solution_seen(db, user.id, task)   # в тренировке решение приходит вместе с результатом
 
     level_before = rules.level_for_xp(await xp_total(db, user.id)).level
     attempt, progress = await record_answer(db, user, task, payload.answer, session_id=session.id if session else None,
                                             block="oge")
-    solved = None
+    solved = counted = why = None
+    hidden = False
     if session:
         answers = dict(session.plan.get("answers", {}))
         num = str(task.oge_number)
-        answers[num] = bool(answers.get(num)) or attempt.is_correct
+        answers[num] = bool(answers.get(num)) or (attempt.is_correct and not oge_variant.no_point(session.plan, task))
         session.plan = {**session.plan, "answers": answers}   # новый dict: JSONB отслеживается по присваиванию
         solved = sum(1 for ok in answers.values() if ok)
+        counted, why = answers[num], oge_variant.no_point(session.plan, task)
+        hidden = not oge_variant.solution_open(session.plan, task)
 
     level_after = rules.level_for_xp(await xp_total(db, user.id))   # до commit: ответ сохраняется при ключе
     out = OgeAnswerOut(
-        is_correct=attempt.is_correct, correct_answer=task.correct_answer, explanation=task.explanation,
+        is_correct=attempt.is_correct, correct_answer="" if hidden else task.correct_answer,
+        explanation="" if hidden else task.explanation,
         xp_awarded=progress.xp_awarded, xp_total=level_after.xp_total, level=level_after.level,
         level_up=level_after.level > level_before, mistake_id=progress.mistake_id, mistakes_fixed=progress.mistakes_fixed,
         error_code=progress.error_code, error_title=progress.error_title, error_hint=progress.error_hint,
-        variant_solved=solved,
+        variant_solved=solved, counted=counted, no_point=why, solution_hidden=hidden,
     )
     if key is not None:
         await idempotency.remember(db, user.id, key, out.model_dump(mode="json"))
@@ -417,6 +454,9 @@ async def hint(payload: OgeHintIn, user: User = Depends(get_current_user), db: A
         # билет не возвращаем: модель уже вызвана
         logger.warning("hint: statements answer revealed, replaced")
         return OgeHintOut(**ai_client.local_hint(task_payload, mistakes))
+    elif ai_client.hint_level(mistakes) >= 4:   # полный разбор модели; шаблоны ответа не раскрывают
+        await oge_variant.mark_solution_seen(db, user.id, task)
+        await db.commit()
     return OgeHintOut(**result)
 
 
@@ -525,6 +565,8 @@ async def grade(payload: OgeGradeIn, user: User = Depends(get_current_user), db:
                 or session.plan["tasks"].get(str(task.oge_number)) != str(task.id)):
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Это задание не из текущего варианта")
 
+    # до вызова модели: образец, открытый во время проверки, уже отправленному решению не помеха
+    closed = bool(session and oge_variant.no_point(session.plan, task))
     grading_task = _grading_task(task)
     paid = ai_client.grading_uses_model()
     denied, used = await ai_budget.take("oge_grade", user.id) if paid else (None, 0)
@@ -547,6 +589,11 @@ async def grade(payload: OgeGradeIn, user: User = Depends(get_current_user), db:
         if paid and not result.get("ai_used"):   # сервис ответил без модели — денег это не стоило
             await ai_budget.refund("oge_grade", user.id)
             used -= 1
+    # Модель отвечает секунды — вариант блокируем только теперь и берём свежие отметки
+    if session:
+        await db.refresh(session, with_for_update=True)
+    else:
+        await oge_variant.mark_solution_seen(db, user.id, task)
     out = _grade_out(result, task)
     if paid and denied != "unavailable":
         out.ai_checks_left = max(0, await ai_budget.limit_for("oge_grade", user.id) - used)
@@ -564,12 +611,23 @@ async def grade(payload: OgeGradeIn, user: User = Depends(get_current_user), db:
         part2 = dict(session.plan.get("part2", {}))
         key = str(task.oge_number)
         best = part2.get(key)
-        part2[key] = out.score if best is None else (max(best, out.score) if out.score is not None else best)
+        # образец уже открыт — новая оценка балл не поднимает
+        score = 0 if out.score is not None and closed else out.score
+        part2[key] = score if best is None else (max(best, score) if score is not None else best)
         session.plan = {**session.plan, "part2": part2}
     await db.commit()
     if session:
         out.variant_points = (await _variant_out(db, session)).points
+        out.variant_score = session.plan["part2"][str(task.oge_number)]
+        out.no_point = oge_variant.no_point(session.plan, task)
+        _hide_reference(out, session, task)
     return out
+
+
+def _hide_reference(out: OgeGradeOut, session: LearningSession, task: TrainerTask) -> None:
+    """Образец задания идущего варианта — только по кнопке: после него балл не растёт. Сохранено решение с образцом."""
+    if out.reference_solution and not oge_variant.solution_open(session.plan, task):
+        out.reference_solution, out.solution_hidden = None, True
 
 
 @router.get("/tasks/{task_id}/submission", response_model=OgeSubmissionOut | None, dependencies=[Depends(require_oge)])
@@ -577,4 +635,10 @@ async def last_submission(task_id: uuid.UUID, user: User = Depends(get_current_u
     """Последнее решение ученика по заданию — чтобы вернуться к нему с другого устройства."""
     row = await db.scalar(select(OgeSubmission).where(OgeSubmission.user_id == user.id, OgeSubmission.task_id == task_id)
                           .order_by(OgeSubmission.created_at.desc()).limit(1))
-    return OgeSubmissionOut(work=OgeWork(**row.work), result=OgeGradeOut(**row.result)) if row else None
+    if not row:
+        return None
+    result = OgeGradeOut(**row.result)
+    task = await db.get(TrainerTask, task_id)
+    if task and (session := await oge_variant.running_with_task(db, user.id, task)):
+        _hide_reference(result, session, task)
+    return OgeSubmissionOut(work=OgeWork(**row.work), result=result)

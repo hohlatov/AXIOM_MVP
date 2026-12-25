@@ -9,7 +9,7 @@ import { TaskVisual } from "@/components/oge/TaskVisual";
 import { Skeleton } from "@/components/Skeleton";
 import { apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
-import { retryItems, taskTable, type OgeReview, type OgeReviewItem, type OgeReviewStatus } from "@/lib/oge";
+import { isPart2, retryItems, taskTable, type OgeReview, type OgeReviewItem, type OgeReviewStatus } from "@/lib/oge";
 
 const STATUS: Record<OgeReviewStatus, { label: string; tone: string }> = {
   correct: { label: "верно", tone: "text-teal" },
@@ -108,6 +108,7 @@ function ReviewRow({ item }: { item: OgeReviewItem }) {
         </ol>
       )}
       <div className="mt-3 space-y-2 text-sm text-ink">
+        {item.your_answer === null && item.no_point === "solution" && !isPart2(task.number) && <p>Решение было открыто до твоего ответа.</p>}
         {item.your_answer !== null && <p>Твой ответ: <span className="font-mono">{item.your_answer}</span></p>}
         <ErrorHint title={item.error_title} hint={item.error_hint} />
         <p>Правильный ответ: <span className="font-semibold"><MathText text={item.correct_answer} /></span></p>

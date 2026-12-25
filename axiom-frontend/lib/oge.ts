@@ -39,8 +39,15 @@ export type OgeVariant = {
   points: number;                         // часть 1 — по 1 баллу, часть 2 — лучшая оценка
   max_points: number;                     // 31, как на ОГЭ (у вариантов до 10.10 — 19)
   part2: Record<string, number | null>;   // номер 20–25 → лучший балл (null — решение без оценки)
+  no_point: Record<string, NoPoint>;      // номер → почему новый ответ балла уже не даст
   finished: boolean;
 };
+
+/** Почему балл в варианте уже не получить: решение открыто или первый выбор неверен (backend: app/core/oge_variant.py). */
+export type NoPoint = "solution" | "choice";
+
+/** Решение задания идущего варианта (POST /oge/variants/{id}/solution). В части 2 explanation — образец. */
+export type OgeSolution = { correct_answer: string; explanation: string; no_point: NoPoint | null };
 
 export type OgeBlock = { context: OgeContext; tasks: OgeTask[] };
 
@@ -56,7 +63,31 @@ export type OgeAnswer = {
   error_title?: string | null;
   error_hint?: string | null;
   variant_solved: number | null;
+  counted?: boolean | null;               // балл за номер варианта засчитан
+  no_point?: NoPoint | null;
+  solution_hidden?: boolean;              // решение придёт отдельным запросом: после него балл не засчитывается
 };
+
+/** Ответ на задание части 1 в счёте варианта: балл — только если сервер его засчитал. */
+export function applyAnswer(v: OgeVariant, n: number, r: Pick<OgeAnswer, "counted" | "no_point">): OgeVariant {
+  if (r.counted) return v.solved.includes(n) ? v : { ...v, solved: [...v.solved, n].sort((a, b) => a - b), points: v.points + 1 };
+  return r.no_point ? closePoint(v, n, r.no_point) : v;
+}
+
+/** Номер, балл за который уже не получить. Полученный балл не отнимается; просмотр решения важнее неверного первого выбора, как на сервере. */
+export function closePoint(v: OgeVariant, n: number, why: NoPoint): OgeVariant {
+  if (v.solved.includes(n) || v.no_point[String(n)] === why) return v;
+  return { ...v, no_point: { ...v.no_point, [String(n)]: why } };
+}
+
+export const SOLUTION_WARNING = "После просмотра балл за это задание в варианте не засчитается.";
+export const FIRST_CHOICE = "В варианте засчитывается первый выбор.";
+
+/** Подпись к результату, когда балла за номер уже нет. */
+export function noPointNote(why: NoPoint | null | undefined, correct: boolean): string | null {
+  if (!why) return null;
+  return `${correct ? "Верно, но без балла" : "Без балла"}: ${why === "solution" ? "решение уже открыто" : "засчитывается первый выбор"}.`;
+}
 
 /** Разбор завершённого варианта (GET /oge/variants/{id}/review). */
 export type OgeReviewStatus = "correct" | "wrong" | "skipped" | "partial" | "ungraded";
@@ -69,6 +100,7 @@ export type OgeReviewItem = {
   explanation: string;                    // часть 2: образец решения
   error_title: string | null;
   error_hint: string | null;
+  no_point: NoPoint | null;
   score: number | null;
   max_score: number;
   retryable: boolean;                     // false — задание сняли с выдачи после варианта
@@ -119,6 +151,9 @@ export type OgeGrade = {
   reference_solution: string | null;
   xp_awarded: number;
   variant_points: number | null;
+  variant_score?: number | null;          // засчитано за номер в варианте; null — решение без оценки
+  no_point?: NoPoint | null;
+  solution_hidden?: boolean;              // образец задания идущего варианта придёт отдельным запросом
   ai_checks_left?: number | null;         // сколько автопроверок моделью осталось сегодня
 };
 

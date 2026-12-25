@@ -123,6 +123,17 @@ async def test_assignment_shows_best_variant_result_after_it_was_given(client):
     detail = (await client.get(f"/api/v1/classes/{c['id']}", headers=teacher)).json()
     assert detail["students"][0]["assignments"][a["id"]] == 1
 
+    # верный ответ после просмотра решения балл не поднимает — ни у ученика, ни у учителя
+    t10 = next(t for t in v["tasks"] if t["number"] == 10)
+    async with db_session.AsyncSessionLocal() as db:
+        right = (await db.get(TrainerTask, uuid.UUID(t10["id"]))).correct_answer
+    body = {"task_id": t10["id"], "variant_id": v["id"]}
+    await client.post("/api/v1/oge/answer", headers=student, json={**body, "answer": "-99999"})
+    assert (await client.post(f"/api/v1/oge/variants/{v['id']}/solution", headers=student, json={"number": 10})).status_code == 200
+    await client.post("/api/v1/oge/answer", headers=student, json={**body, "answer": right})
+    detail = (await client.get(f"/api/v1/classes/{c['id']}", headers=teacher)).json()
+    assert detail["students"][0]["assignments"][a["id"]] == 1
+
 
 async def test_memberships_disappear_with_the_student_and_the_class(client):
     teacher, c = await make_class(client)

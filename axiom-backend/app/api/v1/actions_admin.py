@@ -64,6 +64,7 @@ ROUTE_TITLES = {
     "/api/v1/oge/together": "«Решим вместе»",
     "/api/v1/oge/variants": "Начал вариант ОГЭ",
     "/api/v1/oge/variants/{variant_id}/finish": "Завершил вариант ОГЭ",
+    "/api/v1/oge/variants/{variant_id}/solution": "Открыл решение: вариант ОГЭ",
     "/api/v1/parent": "Родитель: подключение",
     "/api/v1/parent/confirm": "Родитель подтвердил",
     "/api/v1/parent/unsubscribe": "Родитель отписался",

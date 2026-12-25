@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
 from app.api.v1.progress import AttemptProgress, record_attempt_progress, state_of, topic_stats, xp_total
+from app.core import oge_variant
 from app.core import progress as rules
 from app.content.kb_import import visible_clause
 from app.core import answer_notation as notation
@@ -173,6 +174,8 @@ async def submit_answer(
     if not task:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Задание не найдено")
 
+    # аналог из журнала может оказаться заданием идущего варианта ОГЭ, а решение здесь приходит сразу
+    await oge_variant.mark_solution_seen(db, user.id, task)
     level_before = rules.level_for_xp(await xp_total(db, user.id)).level
     attempt, progress = await record_answer(db, user, task, payload.answer)
     is_correct = attempt.is_correct

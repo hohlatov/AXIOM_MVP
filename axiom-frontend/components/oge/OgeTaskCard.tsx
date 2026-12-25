@@ -14,7 +14,10 @@ import { answerKey } from "@/lib/answerKey";
 import { clarification } from "@/lib/answerNotation";
 import { useHelpEnabled } from "@/lib/auth";
 import { track } from "@/lib/analytics";
-import { FIX_ANSWER, retryActions, taskTable, type OgeAnswer, type OgeTask } from "@/lib/oge";
+import {
+  FIRST_CHOICE, FIX_ANSWER, SOLUTION_WARNING, noPointNote, retryActions, taskTable,
+  type NoPoint, type OgeAnswer, type OgeSolution, type OgeTask,
+} from "@/lib/oge";
 
 export type SimilarOffer = { open: () => void; busy: boolean; failed: boolean };
 
@@ -22,14 +25,17 @@ export type SimilarOffer = { open: () => void; busy: boolean; failed: boolean };
  * Задание ОГЭ с кратким ответом (1–19): условие, таблица и рисунок, варианты ответа (отправляется номер варианта,
  * как в бланке ОГЭ), поле ответа с быстрым вводом ∞ для №13, затем результат, разбор и повторная попытка.
  * Ответ записывается на сервере так же, как в практике: XP, журнал ошибок, карта навыков.
+ * В варианте решение приходит отдельным запросом: после просмотра балл за номер не засчитывается.
  */
 export function OgeTaskCard({
-  task, variantId, solved = false, onAnswered, similar, source = variantId ? "oge_variant" : "oge_training",
+  task, variantId, solved = false, noPoint, onAnswered, onSolution, similar, source = variantId ? "oge_variant" : "oge_training",
 }: {
   task: OgeTask;
   variantId?: string;
   solved?: boolean;
+  noPoint?: NoPoint;        // вариант: балл за номер уже не получить
   onAnswered?: (result: OgeAnswer) => void;
+  onSolution?: () => void;  // вариант: ученик увидел решение
   similar?: SimilarOffer;   // есть похожие задания: после ошибки предлагаем их вместо повтора того же
   source?: string;          // откуда ответ — для аналитики
 }) {
@@ -37,17 +43,46 @@ export function OgeTaskCard({
   const [answer, setAnswer] = useState("");
   const [result, setResult] = useState<OgeAnswer | null>(null);
   const [showSolution, setShowSolution] = useState(false);
+  const [opening, setOpening] = useState(false);
+  const [openFailed, setOpenFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState("");   // отправленный ответ — для «Сообщить об ошибке»
   const input = useRef<HTMLInputElement>(null);
   const table = taskTable(task);
+  const why = result?.no_point ?? noPoint;
+  const note = result && !result.counted ? noPointNote(why, result.is_correct) : null;
   const again = retryActions({ similar: !!similar, failed: similar?.failed, choice: !!task.options, solutionShown: showSolution });
 
   function retry() {
     setResult(null);
     if (again.same !== FIX_ANSWER) setAnswer("");
     setShowSolution(false);
+    setOpenFailed(false);
+  }
+
+  async function openSolution() {
+    if (!result) return;
+    let shown = result;
+    if (result.solution_hidden) {
+      setOpening(true);
+      setOpenFailed(false);
+      try {
+        const s = await apiFetch<OgeSolution>(`/api/v1/oge/variants/${variantId}/solution`, {
+          method: "POST", body: JSON.stringify({ number: task.number }),
+        });
+        shown = { ...result, ...s, solution_hidden: false };
+      } catch {
+        setOpenFailed(true);
+        return;
+      } finally {
+        setOpening(false);
+      }
+      setResult(shown);
+      onSolution?.();
+    }
+    setShowSolution(true);
+    if (shown.mistake_id) apiFetch(`/api/v1/mistakes/${shown.mistake_id}/review`, { method: "POST" }).catch(() => {});
   }
 
   async function submit(value: string) {
@@ -86,6 +121,7 @@ export function OgeTaskCard({
           Задание {task.number}{task.subtopic && <span className="ml-2.5 text-sm font-normal text-muted">{task.subtopic}</span>}
         </h2>
         {solved && !result && <span className="font-mono text-xs text-sigtext">✓ решено</span>}
+        {!solved && !result && noPoint && <span className="text-xs text-muted">{noPointNote(noPoint, false)}</span>}
       </div>
       <p className="mt-3 text-base leading-relaxed text-ink"><MathText text={task.question} /></p>
       {table && <OgeTableView table={table} />}
@@ -93,6 +129,7 @@ export function OgeTaskCard({
 
       {!result ? (
         <div className="mt-5">
+          {task.options && variantId && !solved && !noPoint && <p className="mb-2 text-sm text-muted">{FIRST_CHOICE}</p>}
           {task.options ? (
             <ol className="flex flex-col gap-2" aria-label="Варианты ответа">
               {task.options.map((o, i) => (
@@ -141,6 +178,7 @@ export function OgeTaskCard({
           ) : (
             <div className="rounded-lg bg-paper px-4 py-3 text-sm text-ink">Не сошлось. Ошибка записана в журнал.</div>
           )}
+          {note && <p className="mt-3 text-sm text-ink">{note}</p>}
           {!result.is_correct && <ErrorHint title={result.error_title} hint={result.error_hint} className="mt-3" />}
           {showSolution && (
             <div className="mt-3 space-y-2 text-sm">
@@ -156,23 +194,25 @@ export function OgeTaskCard({
               <Button onClick={similar?.open} disabled={similar?.busy}>{similar?.busy ? "Подбираем…" : "Решить похожее"}</Button>
             )}
             {!result.is_correct && again.same && (
-              <Button variant="secondary" onClick={retry} disabled={similar?.busy}>{again.same}</Button>
+              <Button variant="secondary" onClick={retry} disabled={similar?.busy || opening}>{again.same}</Button>
             )}
             {!showSolution && (
               <Button
                 variant="secondary"
-                onClick={() => {
-                  setShowSolution(true);
-                  if (result.mistake_id) apiFetch(`/api/v1/mistakes/${result.mistake_id}/review`, { method: "POST" }).catch(() => {});
-                }}
+                onClick={() => void openSolution()}
+                disabled={opening}
               >
-                Показать решение
+                {opening ? "Открываем…" : "Показать решение"}
               </Button>
             )}
           </div>
+          {!showSolution && result.solution_hidden && !why && <p className="mt-2 text-xs text-muted">{SOLUTION_WARNING}</p>}
+          {openFailed && <p role="alert" className="mt-2 text-sm text-brick">Решение не загрузилось. Попробуй ещё раз.</p>}
         </div>
       )}
-      {!result?.is_correct && help && <OgeHintPanel taskId={task.id} number={task.number} />}
+      {!result?.is_correct && help && (
+        <OgeHintPanel taskId={task.id} number={task.number} pointAtRisk={!!variantId && !solved && !why} onFullSolution={onSolution} />
+      )}
       <ReportProblem kind="task" taskId={task.id} context={result ? { student_answer: sent } : undefined} />
     </article>
   );

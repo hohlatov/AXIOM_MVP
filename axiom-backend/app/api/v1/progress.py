@@ -18,7 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.auth import get_current_user
 from app.content.kb_import import visible_clause
 from app.content.task_edits import active_task
-from app.core import oge_topics
+from app.core import oge_topics, oge_variant
 from app.core.error_match import find_by_code
 from app.core import progress as rules
 from app.core.write_limit import user_write_limit
@@ -294,6 +294,7 @@ async def review_mistake(
         # 404, а не 403: не подтверждаем существование чужой ошибки
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ошибка не найдена")
     task = await db.get(TrainerTask, mistake.task_id)
+    await oge_variant.mark_solution_seen(db, user.id, task)   # решение задания из идущего варианта: дальше без балла
     if mistake.status == "open":
         mistake.status = "reviewed"
         mistake.reviewed_at = datetime.now(timezone.utc)

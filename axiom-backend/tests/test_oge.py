@@ -908,7 +908,7 @@ async def test_review_names_a_typical_mistake_and_keeps_the_counted_answer(clien
         right = (await db.get(TrainerTask, ids[10])).correct_answer
     await set_hints({task_id: [hint] for task_id in before})
     try:
-        # №9 — распознанная ошибка; №10 — верный, потом неверный; №11 — две неверные подряд
+        # №9 — распознанная ошибка; №10 — верный, потом неверный; №11 — две неверные подряд: в выборе считается первая
         for number, value in ((9, "-99999"), (10, right), (10, "-99999"), (11, "-99999"), (11, "-88888")):
             resp = await client.post("/api/v1/oge/answer", headers=headers,
                                      json={"task_id": str(ids[number]), "answer": value, "variant_id": v["id"]})
@@ -920,7 +920,7 @@ async def test_review_names_a_typical_mistake_and_keeps_the_counted_answer(clien
     items = {i["task"]["number"]: i for i in review["items"]}
     assert (items[9]["error_title"], items[9]["error_hint"]) == ("Ошибка знака", "Проверь знак")
     assert (items[10]["status"], items[10]["your_answer"], items[10]["error_title"]) == ("correct", right, None)
-    assert (items[11]["your_answer"], items[11]["error_title"], items[11]["error_hint"]) == ("-88888", None, None)
+    assert (items[11]["your_answer"], items[11]["error_title"], items[11]["error_hint"]) == ("-99999", "Ошибка знака", "Проверь знак")
 
 
 async def test_review_part2_statuses_and_reference_solution(client, monkeypatch):
@@ -946,6 +946,384 @@ async def test_review_part2_statuses_and_reference_solution(client, monkeypatch)
     async with db_session.AsyncSessionLocal() as db:
         task = await db.get(TrainerTask, uuid.UUID(ids[23]))
     assert task.grading["reference_solution"] and items[23]["explanation"] == task.grading["reference_solution"]
+
+
+# --- Балл в варианте — только за самостоятельный ответ (app/core/oge_variant.py) ------------------------------------
+
+async def _task_in_variant(v, number) -> TrainerTask:
+    async with db_session.AsyncSessionLocal() as db:
+        return await db.get(TrainerTask, uuid.UUID(next(t["id"] for t in v["tasks"] if t["number"] == number)))
+
+
+async def _start(client, email):
+    headers = await login(client, email)
+    return headers, (await client.post("/api/v1/oge/variants", headers=headers)).json()
+
+
+async def _answer(client, headers, v, task, value, **extra):
+    resp = await client.post("/api/v1/oge/answer", headers={**headers, **extra},
+                             json={"task_id": str(task.id), "answer": value, "variant_id": v["id"]})
+    assert resp.status_code == 200, resp.text
+    return resp.json()
+
+
+async def _solution(client, headers, v, number):
+    return await client.post(f"/api/v1/oge/variants/{v['id']}/solution", headers=headers, json={"number": number})
+
+
+async def _current(client, headers):
+    return (await client.get("/api/v1/oge/variants/current", headers=headers)).json()
+
+
+async def _review(client, headers, v):
+    await client.post(f"/api/v1/oge/variants/{v['id']}/finish", headers=headers)
+    items = (await client.get(f"/api/v1/oge/variants/{v['id']}/review", headers=headers)).json()["items"]
+    return {i["task"]["number"]: i for i in items}
+
+
+async def test_answer_after_the_solution_gives_no_point(client):
+    headers, v = await _start(client, "point-seen@example.com")
+    t9, t10 = await _task_in_variant(v, 9), await _task_in_variant(v, 10)
+
+    wrong = await _answer(client, headers, v, t9, "-99999")
+    assert (wrong["counted"], wrong["no_point"], wrong["solution_hidden"]) == (False, None, True)
+    assert wrong["correct_answer"] == "" and wrong["explanation"] == ""      # решение — только отдельным запросом
+
+    opened = (await _solution(client, headers, v, 9)).json()
+    assert opened == {"correct_answer": t9.correct_answer, "explanation": t9.explanation, "no_point": "solution"}
+    late = await _answer(client, headers, v, t9, t9.correct_answer)
+    assert late["is_correct"] is True and late["counted"] is False and late["variant_solved"] == 0
+    assert late["no_point"] == "solution" and late["solution_hidden"] is False and late["correct_answer"] == t9.correct_answer
+
+    # описку без просмотра исправить можно; полученный балл просмотр не отнимает
+    await _answer(client, headers, v, t10, "-99999")
+    fixed = await _answer(client, headers, v, t10, t10.correct_answer)
+    assert fixed["counted"] is True and fixed["no_point"] is None and fixed["correct_answer"] == t10.correct_answer
+    assert (await _solution(client, headers, v, 10)).json()["no_point"] is None
+    assert (await _answer(client, headers, v, t10, "-99999"))["counted"] is True
+
+    current = await _current(client, headers)
+    assert current["points"] == 1 and current["solved"] == [10] and current["no_point"] == {"9": "solution"}
+    items = await _review(client, headers, v)
+    assert (items[9]["status"], items[9]["your_answer"], items[9]["score"]) == ("wrong", "-99999", 0)
+    assert (items[10]["status"], items[10]["your_answer"]) == ("correct", t10.correct_answer)
+    history = (await client.get("/api/v1/oge/variants/history", headers=headers)).json()
+    assert history["variants"][0]["points"] == 1 and history["variants"][0]["solved"] == [10]
+
+
+async def test_only_the_first_choice_counts(client):
+    headers, v = await _start(client, "point-choice@example.com")
+    t7, t11 = await _task_in_variant(v, 7), await _task_in_variant(v, 11)
+
+    def options(task):
+        numbers = [str(i) for i in range(1, len(task.options) + 1)]
+        right = next(n for n in numbers if task_answer_matches(n, task.correct_answer, task.options))
+        return right, next(n for n in numbers if n != right)
+
+    right, other = options(t7)
+    miss = await _answer(client, headers, v, t7, other)
+    assert (miss["counted"], miss["no_point"], miss["solution_hidden"]) == (False, "choice", True)
+    second = await _answer(client, headers, v, t7, right)
+    assert second["is_correct"] is True and second["counted"] is False and second["no_point"] == "choice"
+
+    right, _ = options(t11)
+    assert (await _answer(client, headers, v, t11, right))["counted"] is True
+    current = await _current(client, headers)
+    assert current["points"] == 1 and current["no_point"] == {"7": "choice"}
+    items = await _review(client, headers, v)
+    assert (items[7]["status"], items[7]["your_answer"]) == ("wrong", other)
+
+
+async def test_part2_score_does_not_grow_after_the_reference_is_opened(client, monkeypatch):
+    headers, v = await _start(client, "point-part2@example.com")
+    t21, t23 = await _task_in_variant(v, 21), await _task_in_variant(v, 23)
+
+    async def grade(task, score):
+        monkeypatch.setattr(ai_client, "grade_extended", fake_grader(score))
+        resp = await client.post("/api/v1/oge/grade", headers=headers,
+                                 json={"task_id": str(task.id), "work": WORK, "variant_id": v["id"]})
+        assert resp.status_code == 200
+        return resp.json()
+
+    async def saved(task):
+        return (await client.get(f"/api/v1/oge/tasks/{task.id}/submission", headers=headers)).json()["result"]
+
+    first = await grade(t23, 1)
+    assert first["variant_points"] == 1 and first["reference_solution"] is None and first["solution_hidden"] is True
+    kept = await saved(t23)
+    assert kept["reference_solution"] is None and kept["solution_hidden"] is True
+
+    opened = (await _solution(client, headers, v, 23)).json()
+    assert opened["explanation"] == t23.grading["reference_solution"] and opened["no_point"] == "solution"
+    assert (await saved(t23))["reference_solution"] == t23.grading["reference_solution"]
+    copied = await grade(t23, 2)
+    assert copied["score"] == 2 and copied["variant_points"] == 1 and copied["no_point"] == "solution"
+    assert copied["reference_solution"] == t23.grading["reference_solution"]
+
+    full = await grade(t21, 2)       # полный балл получен — образец открыт сразу
+    assert full["variant_points"] == 3 and full["reference_solution"] and full["no_point"] is None
+    items = await _review(client, headers, v)
+    assert (items[23]["status"], items[23]["score"]) == ("partial", 1)
+
+
+async def test_solution_opens_only_for_the_owner_of_a_running_variant_after_an_answer(client):
+    headers, v = await _start(client, "point-access@example.com")
+    t9 = await _task_in_variant(v, 9)
+    early = await _solution(client, headers, v, 9)
+    assert early.status_code == 409 and "explanation" not in early.text
+    assert (await _solution(client, headers, v, 0)).status_code == 422
+    await _answer(client, headers, v, t9, "-99999")
+
+    stranger = await login(client, "point-stranger@example.com")
+    assert (await _solution(client, stranger, v, 9)).status_code == 404
+    await client.post(f"/api/v1/oge/variants/{v['id']}/finish", headers=headers)
+    assert (await _solution(client, headers, v, 9)).status_code == 409
+    client.cookies.clear()
+    assert (await _solution(client, {}, v, 9)).status_code == 401
+
+
+async def test_solution_seen_in_the_journal_or_in_training_closes_the_point(client):
+    headers, v = await _start(client, "point-elsewhere@example.com")
+    t9, t10, t12 = [await _task_in_variant(v, n) for n in (9, 10, 12)]
+    mistake = (await _answer(client, headers, v, t9, "-99999"))["mistake_id"]
+    assert (await client.post(f"/api/v1/mistakes/{mistake}/review", headers=headers)).status_code == 200
+    await client.post("/api/v1/oge/answer", headers=headers, json={"task_id": str(t10.id), "answer": "-99999"})
+    # уже засчитанный номер тренировка не отнимает
+    await _answer(client, headers, v, t12, t12.correct_answer)
+    await client.post("/api/v1/oge/answer", headers=headers, json={"task_id": str(t12.id), "answer": "-99999"})
+
+    assert (await _current(client, headers))["no_point"] == {"9": "solution", "10": "solution"}
+    for task in (t9, t10):
+        assert (await _answer(client, headers, v, task, task.correct_answer))["counted"] is False
+    assert (await _current(client, headers))["points"] == 1
+    items = await _review(client, headers, v)
+    assert (items[10]["status"], items[10]["your_answer"]) == ("wrong", None)   # до просмотра ответа не было
+
+
+async def test_solution_from_free_practice_closes_the_point(client):
+    """Аналог из журнала отправляется через /trainer/submit и может оказаться заданием идущего варианта."""
+    headers, v = await _start(client, "point-submit@example.com")
+    t9 = await _task_in_variant(v, 9)
+    shown = await client.post("/api/v1/trainer/submit", headers=headers, json={"task_id": str(t9.id), "answer": "-99999"})
+    assert shown.status_code == 200 and shown.json()["correct_answer"] == t9.correct_answer
+    late = await _answer(client, headers, v, t9, t9.correct_answer)
+    assert late["counted"] is False and late["no_point"] == "solution"
+
+
+async def test_reference_opened_during_grading_does_not_cancel_the_sent_work(client, monkeypatch):
+    headers, v = await _start(client, "point-during@example.com")
+    t23 = await _task_in_variant(v, 23)
+    body = {"task_id": str(t23.id), "work": WORK, "variant_id": v["id"]}
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(1))
+    first = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
+    assert first["variant_score"] == 1
+
+    async def slow_grader(task, work):       # пока модель проверяет, ученик открывает образец
+        assert (await _solution(client, headers, v, 23)).status_code == 200
+        return await fake_grader(2)(task, work)
+
+    monkeypatch.setattr(ai_client, "grade_extended", slow_grader)
+    sent_before = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
+    assert (sent_before["variant_score"], sent_before["variant_points"], sent_before["no_point"]) == (2, 2, None)
+
+
+async def test_old_work_in_a_new_variant_hides_the_reference_until_checked_again(client):
+    headers, v = await _start(client, "point-oldwork@example.com")
+    t21 = await _task_in_variant(v, 21)
+    async with db_session.AsyncSessionLocal() as db:        # решение из прошлой тренировки, до этого варианта
+        user = await db.scalar(select(User).where(User.email == "point-oldwork@example.com"))
+        db.add(OgeSubmission(user_id=user.id, task_id=t21.id, work=WORK, max_score=2, ai_used=False, result={
+            "score": None, "max_score": 2, "ai_used": False, "verdict": "", "structural": {}, "reference_solution": "образец"}))
+        await db.commit()
+    saved = (await client.get(f"/api/v1/oge/tasks/{t21.id}/submission", headers=headers)).json()["result"]
+    assert saved["reference_solution"] is None and saved["solution_hidden"] is True
+    assert (await _solution(client, headers, v, 21)).status_code == 409      # в этом варианте решения ещё не было
+    checked = (await client.post("/api/v1/oge/grade", headers=headers,
+                                 json={"task_id": str(t21.id), "work": WORK, "variant_id": v["id"]})).json()
+    assert checked["solution_hidden"] is True and checked["variant_score"] is None
+    assert (await _solution(client, headers, v, 21)).status_code == 200
+
+
+async def test_full_model_hint_closes_the_point_and_lower_levels_do_not(client, monkeypatch):
+    headers, v = await _start(client, "point-hint@example.com")
+    t9 = await _task_in_variant(v, 9)
+    level = {"value": 3}
+
+    async def model_hint(task, attempts, questions, question):
+        return {"hint": "разбор", "level": level["value"], "mistakes": len(attempts), "ai_used": True}
+
+    async def ask():
+        assert (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t9.id)})).status_code == 200
+        return (await _current(client, headers))["no_point"]
+
+    for i in range(3):
+        await _answer(client, headers, v, t9, f"-9999{i}")
+    monkeypatch.setattr(ai_client, "skills_use_model", lambda: True)
+    monkeypatch.setattr(ai_client, "task_hint", model_hint)
+    assert await ask() == {}
+    await _answer(client, headers, v, t9, "-99994")
+    monkeypatch.setattr(ai_client, "skills_use_model", lambda: False)
+    assert await ask() == {}                       # шаблон четвёртого уровня решения не раскрывает
+    monkeypatch.setattr(ai_client, "skills_use_model", lambda: True)
+    level["value"] = 4
+    assert await ask() == {"9": "solution"}
+
+
+async def test_simultaneous_answers_and_solution_keep_every_mark(client):
+    headers, v = await _start(client, "point-race@example.com")
+    t9, t10, t12 = [await _task_in_variant(v, n) for n in (9, 10, 12)]
+    await _answer(client, headers, v, t9, "-99999")
+    opened, *_ = await asyncio.gather(
+        _solution(client, headers, v, 9),
+        _answer(client, headers, v, t10, t10.correct_answer),
+        _answer(client, headers, v, t12, t12.correct_answer),
+    )
+    assert opened.status_code == 200
+    current = await _current(client, headers)
+    assert current["solved"] == [10, 12] and current["no_point"] == {"9": "solution"}
+
+
+async def test_resent_variant_answer_is_the_same_and_old_variants_still_work(client):
+    headers, v = await _start(client, "point-old@example.com")
+    t9 = await _task_in_variant(v, 9)
+    async with db_session.AsyncSessionLocal() as db:       # вариант, начатый до правила: отметок нет
+        session = await db.get(LearningSession, uuid.UUID(v["id"]))
+        session.plan = {k: value for k, value in session.plan.items() if k != "seen"}
+        await db.commit()
+    key = {"Idempotency-Key": str(uuid.uuid4())}
+    first = await _answer(client, headers, v, t9, t9.correct_answer, **key)
+    assert first["counted"] is True and await _answer(client, headers, v, t9, t9.correct_answer, **key) == first
+    assert (await _current(client, headers))["points"] == 1
+
+
+async def test_flag_off_closes_the_solution_of_a_running_variant(client, monkeypatch):
+    headers, v = await _start(client, "point-flag@example.com")
+    await _answer(client, headers, v, await _task_in_variant(v, 9), "-99999")
+    monkeypatch.setattr(settings, "oge_tasks_enabled", False)
+    closed = await _solution(client, headers, v, 9)
+    assert closed.status_code == 404 and "explanation" not in closed.text
+    monkeypatch.setattr(settings, "oge_tasks_enabled", True)
+    assert (await _current(client, headers))["no_point"] == {}           # отказ отметку не ставит
+    assert (await _solution(client, headers, v, 9)).status_code == 200   # закрывал именно флаг
+
+
+async def test_part2_work_without_a_score_gets_no_point_after_the_reference(client, monkeypatch):
+    headers, v = await _start(client, "point-ungraded@example.com")
+    t22 = await _task_in_variant(v, 22)
+    body = {"task_id": str(t22.id), "work": WORK, "variant_id": v["id"]}
+    assert (await _solution(client, headers, v, 22)).status_code == 409      # до первой проверки образца нет
+
+    ungraded = await client.post("/api/v1/oge/grade", headers=headers, json=body)   # модели нет: решение без оценки
+    assert ungraded.json()["score"] is None and ungraded.json()["solution_hidden"] is True
+    assert json.dumps(t22.grading["reference_solution"], ensure_ascii=False) not in ungraded.text
+    assert (await _current(client, headers))["part2"] == {"22": None}
+
+    assert (await _solution(client, headers, v, 22)).json()["no_point"] == "solution"
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(2))
+    copied = (await client.post("/api/v1/oge/grade", headers=headers, json=body)).json()
+    assert (copied["score"], copied["variant_points"], copied["no_point"]) == (2, 0, "solution")
+    current = await _current(client, headers)
+    assert current["points"] == 0 and 22 not in current["solved"] and current["no_point"] == {"22": "solution"}
+    items = await _review(client, headers, v)
+    assert (items[22]["status"], items[22]["score"]) == ("wrong", 0)
+
+
+async def test_reference_seen_in_training_closes_the_part2_point_and_old_work_hides_it(client, monkeypatch):
+    headers, old = await _start(client, "point-part2-training@example.com")
+    t21, t23 = await _task_in_variant(old, 21), await _task_in_variant(old, 23)
+    await client.post(f"/api/v1/oge/variants/{old['id']}/finish", headers=headers)
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(1))
+
+    async def grade(task, **extra):
+        resp = await client.post("/api/v1/oge/grade", headers=headers, json={"task_id": str(task.id), "work": WORK, **extra})
+        assert resp.status_code == 200
+        return resp.json()
+
+    async def saved(task):
+        return (await client.get(f"/api/v1/oge/tasks/{task.id}/submission", headers=headers)).json()["result"]
+
+    assert (await grade(t23))["reference_solution"] and (await saved(t23))["reference_solution"]   # варианта нет — открыт
+    # то же задание попало в новый вариант: сохранённое решение приходит без образца
+    v = (await client.post("/api/v1/oge/variants", headers=headers)).json()
+    async with db_session.AsyncSessionLocal() as db:
+        session = await db.get(LearningSession, uuid.UUID(v["id"]))
+        session.plan = {**session.plan, "tasks": {**session.plan["tasks"], "21": str(t21.id), "23": str(t23.id)}}
+        await db.commit()
+    hidden = await saved(t23)
+    assert hidden["reference_solution"] is None and hidden["solution_hidden"] is True
+
+    assert (await grade(t21, variant_id=v["id"]))["variant_points"] == 1
+    for task in (t21, t23):                                                # образец показан в тренировке по номерам
+        assert (await grade(task))["reference_solution"]
+    assert (await _current(client, headers))["no_point"] == {"21": "solution", "23": "solution"}
+    monkeypatch.setattr(ai_client, "grade_extended", fake_grader(2))
+    for task in (t21, t23):
+        assert (await grade(task, variant_id=v["id"]))["variant_points"] == 1    # балл до просмотра остался, новых нет
+
+
+async def test_review_keeps_the_last_answer_before_the_solution_and_the_first_choice(client):
+    headers, v = await _start(client, "point-review@example.com")
+    t7, t9 = await _task_in_variant(v, 7), await _task_in_variant(v, 9)
+    for value in ("-99991", "-99992"):
+        await _answer(client, headers, v, t9, value)
+    wrong = [n for n in map(str, range(1, len(t7.options) + 1)) if not task_answer_matches(n, t7.correct_answer, t7.options)]
+    right = next(n for n in map(str, range(1, len(t7.options) + 1)) if n not in wrong)
+    await _answer(client, headers, v, t7, wrong[0])
+    for number in (7, 9):
+        assert (await _solution(client, headers, v, number)).json()["no_point"] == "solution"
+    await _answer(client, headers, v, t9, "-99993")
+    for value in (wrong[1], right):
+        assert (await _answer(client, headers, v, t7, value))["counted"] is False
+    items = await _review(client, headers, v)
+    assert (items[9]["status"], items[9]["your_answer"]) == ("wrong", "-99992")
+    assert (items[7]["status"], items[7]["your_answer"]) == ("wrong", wrong[0])
+
+
+async def test_solution_is_closed_in_an_abandoned_variant_and_opens_in_an_old_one(client):
+    headers, v = await _start(client, "point-abandoned@example.com")
+    await _answer(client, headers, v, await _task_in_variant(v, 9), "-99999")
+    fresh = (await client.post("/api/v1/oge/variants", headers=headers)).json()
+    assert (await _solution(client, headers, v, 9)).status_code == 409        # прошлый вариант закрыт новым
+
+    async with db_session.AsyncSessionLocal() as db:   # начат до правила и до части 2: отметок нет, номера 1–19
+        session = await db.get(LearningSession, uuid.UUID(fresh["id"]))
+        session.plan = {"context": session.plan["context"], "answers": {},
+                        "tasks": {n: i for n, i in session.plan["tasks"].items() if int(n) < 20}}
+        await db.commit()
+    assert (await _solution(client, headers, fresh, 20)).status_code == 404
+    await _answer(client, headers, fresh, await _task_in_variant(fresh, 9), "-99999")
+    assert (await _solution(client, headers, fresh, 9)).status_code == 200
+    assert (await _current(client, headers))["no_point"] == {"9": "solution"}
+
+
+async def test_answer_racing_with_its_own_solution_has_one_outcome(client):
+    headers, v = await _start(client, "point-same-race@example.com")
+    tasks = [await _task_in_variant(v, n) for n in (6, 8, 9, 10)]
+    for task in tasks:
+        await _answer(client, headers, v, task, "-99999")
+    counted = []
+    for task in tasks:
+        out, opened = await asyncio.gather(_answer(client, headers, v, task, task.correct_answer),
+                                           _solution(client, headers, v, task.oge_number))
+        assert opened.status_code == 200
+        assert out["counted"] is (out["no_point"] is None)
+        # решение открылось без потери балла, только если ответ уже был засчитан
+        assert (opened.json()["no_point"] is None) is out["counted"]
+        if out["counted"]:
+            counted.append(task.oge_number)
+    current = await _current(client, headers)
+    assert current["solved"] == counted and current["points"] == len(counted)
+    assert set(current["no_point"]) == {str(t.oge_number) for t in tasks} - {str(n) for n in counted}
+
+
+async def test_resent_answer_keeps_its_point_after_the_solution_is_opened(client):
+    headers, v = await _start(client, "point-resend@example.com")
+    t9 = await _task_in_variant(v, 9)
+    key = {"Idempotency-Key": str(uuid.uuid4())}
+    first = await _answer(client, headers, v, t9, t9.correct_answer, **key)
+    assert (await _solution(client, headers, v, 9)).json()["no_point"] is None
+    assert await _answer(client, headers, v, t9, t9.correct_answer, **key) == first and first["counted"] is True
+    assert (await _current(client, headers))["points"] == 1
 
 
 # --- Ключ повтора (гипотеза E3, docs/qa/e3-answers-bad-network.md) -------------------------------------------------

@@ -17,7 +17,7 @@ import { track } from "@/lib/analytics";
 import { useRequireAuth } from "@/lib/auth";
 import { sharePath } from "@/lib/share";
 import { onAnswerShown } from "@/lib/part2Preload";
-import { STANDALONE_NUMBERS, isPart2, type OgeBlock, type OgeGrade, type OgeTask, type OgeVariant, type VariantHistory } from "@/lib/oge";
+import { STANDALONE_NUMBERS, applyAnswer, closePoint, isPart2, type OgeAnswer, type OgeBlock, type OgeGrade, type OgeTask, type OgeVariant, type VariantHistory } from "@/lib/oge";
 
 type Mode = "variant" | "numbers";
 
@@ -168,20 +168,20 @@ function VariantMode({ onMode }: { onMode: (m: Mode) => void }) {
   const numbers = variant.tasks.map((t) => t.number);
   const last = numbers[numbers.length - 1];
   const markSolved = (v: OgeVariant, n: number) => (v.solved.includes(n) ? v.solved : [...v.solved, n].sort((a, b) => a - b));
-  const onAnswered = (n: number, ok: boolean) => {
+  const onAnswered = (n: number, r: OgeAnswer) => {
     if (part2Ids) onAnswerShown(part2Ids.split(","), () => setWarm(true));
-    setVariant((v) => (v && ok && !v.solved.includes(n) ? { ...v, solved: markSolved(v, n), points: v.points + 1 } : v));
+    setVariant((v) => v && applyAnswer(v, n, r));
   };
+  const onSolution = (n: number) => setVariant((v) => v && closePoint(v, n, "solution"));
   const onGraded = (n: number, r: OgeGrade) => {
     setVariant((v) => {
       if (!v) return v;
-      const prev = v.part2[String(n)];
-      const bestScore = r.score === null ? (prev ?? null) : Math.max(prev ?? 0, r.score);
+      const best = r.variant_score ?? null;   // считает сервер: после открытого образца балл не растёт
       return {
         ...v,
-        part2: { ...v.part2, [String(n)]: bestScore },
+        part2: { ...v.part2, [String(n)]: best },
         points: r.variant_points ?? v.points,
-        solved: r.score !== null && r.score >= r.max_score ? markSolved(v, n) : v.solved,
+        solved: best !== null && best >= r.max_score ? markSolved(v, n) : v.solved,
       };
     });
   };
@@ -233,13 +233,16 @@ function VariantMode({ onMode }: { onMode: (m: Mode) => void }) {
             <BlockHeader />
             <OgeContextBlock context={variant.context} />
             {variant.tasks.filter((t) => t.number <= 5).map((t) => (
-              <OgeTaskCard key={t.id} task={t} variantId={variant.id} solved={solved.has(t.number)} onAnswered={(r) => onAnswered(t.number, r.is_correct)} />
+              <OgeTaskCard key={t.id} task={t} variantId={variant.id} solved={solved.has(t.number)} noPoint={variant.no_point[String(t.number)]}
+                           onAnswered={(r) => onAnswered(t.number, r)} onSolution={() => onSolution(t.number)} />
             ))}
           </>
         ) : task && isPart2(task.number) ? (
-          <OgePart2Card key={task.id} task={task} variantId={variant.id} best={variant.part2[String(task.number)]} onGraded={(r) => onGraded(task.number, r)} />
+          <OgePart2Card key={task.id} task={task} variantId={variant.id} best={variant.part2[String(task.number)]}
+                        noPoint={variant.no_point[String(task.number)]} onSolution={() => onSolution(task.number)} onGraded={(r) => onGraded(task.number, r)} />
         ) : (
-          task && <OgeTaskCard key={task.id} task={task} variantId={variant.id} solved={solved.has(task.number)} onAnswered={(r) => onAnswered(task.number, r.is_correct)} />
+          task && <OgeTaskCard key={task.id} task={task} variantId={variant.id} solved={solved.has(task.number)} noPoint={variant.no_point[String(task.number)]}
+                               onAnswered={(r) => onAnswered(task.number, r)} onSolution={() => onSolution(task.number)} />
         )}
         {current < last && (
           <button type="button" className="sb justify-self-start" onClick={() => { setCurrent(current <= 5 ? 6 : current + 1); window.scrollTo(0, 0); }}>

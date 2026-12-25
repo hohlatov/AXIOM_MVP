@@ -4,6 +4,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
+from app.core.oge_variant import NoPoint
 from app.schemas.trainer import SubmitResult
 
 
@@ -62,6 +63,7 @@ class OgeVariantOut(BaseModel):
     points: int = 0                      # баллы: часть 1 — по 1, часть 2 — лучшая оценка проверки
     max_points: int = 0                  # максимум баллов (на ОГЭ — 31)
     part2: dict[str, int | None] = {}    # номер 20–25 → лучший балл (None — решение без оценки)
+    no_point: dict[str, NoPoint] = {}    # номер → почему новый ответ балла уже не даст (app/core/oge_variant.py)
     finished: bool
 
 
@@ -76,6 +78,7 @@ class OgeReviewItem(BaseModel):
     error_hint: str | None = None
     score: int | None = None
     max_score: int
+    no_point: NoPoint | None = None      # балл не засчитан: решение открыто раньше или неверен первый выбор
     retryable: bool = True               # False — задание сняли с выдачи после варианта: показываем, но не даём решать
 
 
@@ -93,6 +96,20 @@ class OgeAnswerIn(BaseModel):
 
 class OgeAnswerOut(SubmitResult):
     variant_solved: int | None = None    # сколько номеров варианта уже решено верно
+    # Только для ответа в варианте. Пока решение не открыто, correct_answer и explanation пустые
+    counted: bool | None = None          # балл за номер засчитан (этим ответом или раньше)
+    no_point: NoPoint | None = None
+    solution_hidden: bool = False        # решение отдаст POST /oge/variants/{id}/solution
+
+
+class OgeSolutionIn(BaseModel):
+    number: int = Field(ge=1, le=25)
+
+
+class OgeSolutionOut(BaseModel):
+    correct_answer: str
+    explanation: str                     # часть 2: образец решения
+    no_point: NoPoint | None = None
 
 
 class OgeHintIn(BaseModel):
@@ -158,8 +175,11 @@ class OgeGradeOut(BaseModel):
     next_step: str = ""
     structural: OgeStructural
     reference_solution: str | None = None   # образец — после первой проверки, для самопроверки по критериям
+    solution_hidden: bool = False        # задание идущего варианта: образец отдаст POST /oge/variants/{id}/solution
     xp_awarded: int = 0                  # только за полный балл; в журнал ошибок 20–25 не попадают
     variant_points: int | None = None
+    variant_score: int | None = None     # балл, засчитанный за номер в варианте (score после открытого образца не в счёт)
+    no_point: NoPoint | None = None
     ai_checks_left: int | None = None    # сколько автопроверок осталось сегодня (None — модель не используется)
 
 

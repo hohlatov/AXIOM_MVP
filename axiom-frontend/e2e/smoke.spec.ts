@@ -404,8 +404,16 @@ test("варианты ОГЭ: вариант с общим условием 1�
   await task9.getByLabel("Ответ на задание 9").fill("-99999");
   await task9.getByRole("button", { name: "Проверить" }).click();
   await expect(task9.getByText(/Не сошлось/)).toBeVisible();
+  const solution = page.waitForResponse((r) => /\/oge\/variants\/[^/]+\/solution$/.test(r.url()) && r.request().method() === "POST");
   await task9.getByRole("button", { name: "Показать решение" }).click();
+  const right = (await (await solution).json()).correct_answer as string;
   await expect(task9.getByText(/^Ответ:/)).toBeVisible();
+
+  // верный ответ после просмотра решения балла не даёт — и после перезагрузки тоже (проверка счёта ниже)
+  await task9.getByRole("button", { name: "Ещё раз" }).click();
+  await task9.getByLabel("Ответ на задание 9").fill(right);
+  await task9.getByRole("button", { name: "Проверить" }).click();
+  await expect(task9.getByText(/без балла: решение уже открыто/i)).toBeVisible();
 
   // «Сообщить об ошибке»: достаточно выбрать категорию, сообщение уходит с заданием и ответом ученика
   await task9.getByRole("button", { name: "Сообщить об ошибке в задании" }).click();
@@ -418,6 +426,8 @@ test("варианты ОГЭ: вариант с общим условием 1�
   await page.reload(); // вариант продолжается с того же места: он хранится на сервере
   await expect(page.getByRole("button", { name: "Завершить" })).toBeVisible();
   await expect(page.getByText(/0 из 31/)).toBeVisible(); // 19 заданий части 1 по баллу + 6 × 2 за часть 2
+  await page.getByRole("button", { name: "Задание 9", exact: true }).click();
+  await expect(task9.getByText("Без балла: решение уже открыто.")).toBeVisible();
 });
 
 test("варианты ОГЭ: разбор после завершения, перерешивание без ответа, разбор открывается после перезагрузки", async ({ session: page }) => {

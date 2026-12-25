@@ -13,7 +13,12 @@ type Hint = { hint: string; level: number; mistakes: number; ai_used: boolean };
  * Подсказки 1–4 к заданию ОГЭ 1–19 (фаза 4, как у Валентины): чем больше ошибок на задании, тем подробнее —
  * направление мысли → следующий шаг → первый существенный шаг → полный разбор. Можно спросить о своём.
  */
-export function OgeHintPanel({ taskId, number }: { taskId: string; number: number }) {
+export function OgeHintPanel({ taskId, number, pointAtRisk = false, onFullSolution }: {
+  taskId: string;
+  number: number;
+  pointAtRisk?: boolean;          // вариант: балл за номер ещё можно получить, полный разбор его закроет
+  onFullSolution?: () => void;    // показан полный разбор — для варианта это просмотр решения
+}) {
   const [hint, setHint] = useState<Hint | null>(null);
   const [question, setQuestion] = useState("");
   const [asked, setAsked] = useState<string[]>([]);
@@ -30,6 +35,7 @@ export function OgeHintPanel({ taskId, number }: { taskId: string; number: numbe
         body: JSON.stringify({ task_id: taskId, question: q || null, questions: asked.slice(-6) }),
       });
       setHint(h);
+      if (h.level >= 4 && h.ai_used) onFullSolution?.();
       if (q) {
         setAsked((prev) => [...prev, q]);
         setQuestion("");
@@ -61,6 +67,9 @@ export function OgeHintPanel({ taskId, number }: { taskId: string; number: numbe
           <Button type="submit" variant="secondary" disabled={busy || !question.trim()}>Спросить</Button>
         </form>
       </div>
+      {pointAtRisk && (
+        <p className="mt-2 text-xs text-muted">После четырёх ошибок подсказка – полный разбор, и балл в варианте не засчитается.</p>
+      )}
       {error && <p className="mt-2 text-brick">Не получилось получить подсказку. Попробуй ещё раз.</p>}
       <div className="mt-2"><OgeTogether taskId={taskId} number={number} /></div>
     </section>
