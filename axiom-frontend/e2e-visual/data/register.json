@@ -1,0 +1,12 @@
+{
+ "now": "2026-12-25T12:00:00+03:00",
+ "replies": {
+  "GET /api/v1/auth/me": [
+   {
+    "status": 401,
+    "type": "application/json",
+    "body": "{\"detail\":\"Not authenticated\"}"
+   }
+  ]
+ }
+}
