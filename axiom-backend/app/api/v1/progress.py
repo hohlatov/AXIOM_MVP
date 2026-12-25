@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.auth import get_current_user
 from app.content.kb_import import visible_clause
 from app.content.task_edits import active_task
+from app.core import oge_topics
 from app.core.error_match import find_by_code
 from app.core import progress as rules
 from app.core.write_limit import user_write_limit
@@ -214,7 +215,10 @@ async def update_progress_settings(
 
 def _mistake_out(m: Mistake, task: TrainerTask) -> MistakeOut:
     error = find_by_code(task.error_hints, m.error_code)
+    oge = task.source == "oge" and task.oge_number is not None
     return MistakeOut(
+        oge_number=task.oge_number if oge else None,
+        subtopic=oge_topics.subtopic_label(task.oge_number, task.subtopic_title) if oge and task.subtopic_title else None,
         id=m.id, task_id=m.task_id, subject=m.subject, topic=m.topic, status=m.status,
         question=task.question, submitted_answer=m.submitted_answer,
         created_at=m.created_at, reviewed_at=m.reviewed_at, fixed_at=m.fixed_at,
@@ -243,8 +247,8 @@ async def list_mistakes(
 async def pick_analog_task(db: AsyncSession, user: User, task: TrainerTask) -> TrainerTask | None:
     """Задание-аналог — другое задание той же темы. Предпочтение: ни разу не
     решавшиеся → решавшиеся, но не решённые верно → любые.
-    Для заданий вариантов ОГЭ аналог — другое задание того же номера; у заданий 1–5 аналога нет:
-    без общего условия блока их не решить. Для навыков — задание той же подтемы с кратким ответом."""
+    Для заданий вариантов ОГЭ аналог — задание того же номера, на каждой ступени сначала той же подтемы; у заданий 1–5
+    аналога нет: без общего условия блока их не решить. Для навыков — задание той же подтемы с кратким ответом."""
     if task.source == "oge":
         if task.context_key:
             return None
@@ -270,10 +274,12 @@ async def pick_analog_task(db: AsyncSession, user: User, task: TrainerTask) -> T
     ).all()
     attempted = {t for t, _ in attempts}
     solved = {t for t, ok in attempts if ok}
-    for pool in ([c for c in candidates if c.id not in attempted], [c for c in candidates if c.id not in solved]):
+    for pool in ([c for c in candidates if c.id not in attempted], [c for c in candidates if c.id not in solved], candidates):
+        if task.source == "oge":      # новое задание номера важнее решённого своей подтемы: повтор ошибку не закроет
+            pool = [c for c in pool if c.subtopic_title == task.subtopic_title] or pool
         if pool:
             return random.choice(pool)
-    return random.choice(candidates)
+    return None
 
 
 @router.post("/mistakes/{mistake_id}/review", response_model=MistakeReviewOut, dependencies=[Depends(user_write_limit)])

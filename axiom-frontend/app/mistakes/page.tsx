@@ -13,7 +13,7 @@ import { Button } from "@/components/ui";
 import { Skeleton } from "@/components/Skeleton";
 import Link from "next/link";
 import { RailCard, WithRail } from "@/components/WithRail";
-import { Mistake, MistakeReview, SubmitResult, SUBJECT_LABELS } from "@/lib/progress";
+import { Mistake, mistakeLabel, MistakeReview, SubmitResult, SUBJECT_LABELS } from "@/lib/progress";
 
 /**
  * Журнал ошибок (M07, S04 — docs/product/user-scenarios). Ошибка — ресурс, а не
@@ -137,7 +137,7 @@ function MistakesRail({ all }: { all: Mistake[] }) {
     }
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
   };
-  const topics = top((m) => m.topic);
+  const topics = top(mistakeLabel);
   const kinds = top((m) => m.error_title ?? null);
   return (
     <>
@@ -157,7 +157,7 @@ function MistakesRail({ all }: { all: Mistake[] }) {
           <ul className="space-y-1.5 text-sm">
             {topics.map(([t, n]) => (
               <li key={t} className="flex items-baseline justify-between gap-2">
-                <span className="min-w-0 truncate text-ink">{t}</span><span className="font-mono text-xs text-muted">{n}</span>
+                <span className="min-w-0 break-words text-ink">{t}</span><span className="font-mono text-xs text-muted">{n}</span>
               </li>
             ))}
           </ul>
@@ -216,7 +216,7 @@ function MistakeItem({ mistake, onChanged }: { mistake: Mistake; onChanged: () =
     <li className="rounded-card border border-hairline bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="font-medium uppercase tracking-wide text-sigtext">
-          {SUBJECT_LABELS[mistake.subject] ?? mistake.subject} · {mistake.topic}
+          {SUBJECT_LABELS[mistake.subject] ?? mistake.subject} · {mistakeLabel(mistake)}
         </span>
         <span className="text-muted">
           {created} · {STATUS_TEXT[mistake.status]}

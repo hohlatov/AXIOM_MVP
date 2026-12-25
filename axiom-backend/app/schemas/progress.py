@@ -36,6 +36,9 @@ class MistakeOut(BaseModel):
     error_code: str | None = None
     error_title: str | None = None
     error_hint: str | None = None
+    # Задания ОГЭ: номер и подтема — точнее, чем topic (в №6 это «Алгебраические выражения» и для дробей)
+    oge_number: int | None = None
+    subtopic: str | None = None
 
 
 class MistakeReviewOut(BaseModel):

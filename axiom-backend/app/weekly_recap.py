@@ -15,8 +15,9 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.forecast import build, load_results, oge_subtopics_total
+from app.core.oge_topics import mistake_label
 from app.models.progress import Mistake
-from app.models.trainer import TaskAttempt
+from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
 from app.reminders import _local
 
@@ -65,8 +66,11 @@ async def collect_recap(db: AsyncSession, user: User, now: datetime) -> Recap:
         Mistake.user_id == user.id, Mistake.fixed_at >= start, Mistake.fixed_at < end)) or 0
     # Темы открытых ошибок: сначала свежие, без повторов
     topics: list[str] = []
-    for (topic,) in (await db.execute(select(Mistake.topic).where(Mistake.user_id == user.id, Mistake.status != "fixed")
-                                      .order_by(Mistake.created_at.desc()).limit(50))).all():
+    for row in (await db.execute(select(Mistake.topic, TrainerTask.source, TrainerTask.oge_number, TrainerTask.subtopic_title)
+                                 .join(TrainerTask, TrainerTask.id == Mistake.task_id)
+                                 .where(Mistake.user_id == user.id, Mistake.status != "fixed")
+                                 .order_by(Mistake.created_at.desc()).limit(50))).all():
+        topic = mistake_label(*row)
         if topic not in topics:
             topics.append(topic)
         if len(topics) == MISTAKES:

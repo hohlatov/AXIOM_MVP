@@ -21,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
 from app.api.v1.forecast import build, load_results, oge_subtopics_total
+from app.core import oge_topics
 from app.core.config import settings
 from app.db.session import get_db
 from app.models.trainer import TrainerTask
@@ -109,9 +110,10 @@ def choose_focus(results, week_start: datetime, total_subtopics: int, target: in
 
 async def number_titles(db: AsyncSession) -> dict[int, str]:
     """Название номера ОГЭ — тема его заданий в банке (как в плане и достижениях)."""
-    return dict((await db.execute(select(TrainerTask.oge_number, func.min(TrainerTask.topic))
-                                  .where(TrainerTask.source == "oge", TrainerTask.oge_number.is_not(None))
-                                  .group_by(TrainerTask.oge_number))).all())
+    titles = dict((await db.execute(select(TrainerTask.oge_number, func.min(TrainerTask.topic))
+                                    .where(TrainerTask.source == "oge", TrainerTask.oge_number.is_not(None))
+                                    .group_by(TrainerTask.oge_number))).all())
+    return {n: oge_topics.NUMBER_TITLES.get(n, title) for n, title in titles.items()}
 
 
 @router.get("/progress/plan", response_model=PlanOut)

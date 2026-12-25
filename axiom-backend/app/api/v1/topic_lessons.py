@@ -11,7 +11,7 @@
 """
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
@@ -24,6 +24,7 @@ from app.api.v1.practice import (
 )
 from app.core import ai_budget, idempotency
 from app.core import answer_notation as notation
+from app.core import oge_topics
 from app.core.experiment import help_guard
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
@@ -43,6 +44,7 @@ MODE = "topic_lesson"
 BLOCK = "topic"               # practice_attempts.session_block
 MAX_EVIDENCE = 300            # больше её API не принимает
 FULL_SCORE = 2                # задание части 2 решено — полный балл
+RECENT_ERRORS = timedelta(days=30)     # столько же движок помнит ошибки в вариантах (lessons.py, RECENT_DAYS)
 
 _catalogue_cache: dict = {"at": 0.0, "data": None}
 
@@ -101,6 +103,23 @@ async def _evidence(db: AsyncSession, user: User) -> dict:
                      .limit(MAX_EVIDENCE))]
     return {"attempts": await _receipts(db, user), "oge": sorted(oge, key=lambda x: x["ts"])[-MAX_EVIDENCE:],
             "placement": placement, "completed": completed}
+
+
+async def _oge_errors(db: AsyncSession, user: User) -> list[tuple[int, str]]:
+    """Номер и подтема недавних ошибок в заданиях ОГЭ, от свежих к старым, без повторов."""
+    since = datetime.now(timezone.utc) - RECENT_ERRORS
+    rows = [*await db.execute(
+        select(TaskAttempt.created_at, TrainerTask.oge_number, TrainerTask.subtopic_title)
+        .join(TrainerTask, TrainerTask.id == TaskAttempt.task_id)
+        .where(TaskAttempt.user_id == user.id, TaskAttempt.is_correct.is_(False), TaskAttempt.created_at >= since,
+               TrainerTask.source == "oge", TrainerTask.oge_number.between(6, 19))
+        .order_by(TaskAttempt.created_at.desc()).limit(MAX_EVIDENCE)), *await db.execute(
+        select(OgeSubmission.created_at, TrainerTask.oge_number, TrainerTask.subtopic_title)
+        .join(TrainerTask, TrainerTask.id == OgeSubmission.task_id)
+        .where(OgeSubmission.user_id == user.id, OgeSubmission.score < FULL_SCORE, OgeSubmission.created_at >= since,
+               TrainerTask.oge_number.between(20, 25))
+        .order_by(OgeSubmission.created_at.desc()).limit(MAX_EVIDENCE))]
+    return list(dict.fromkeys((n, sub) for _, n, sub in sorted(rows, key=lambda r: r[0], reverse=True) if sub))
 
 
 # --- Урок: хранение и вид для ученика -------------------------------------------------------------------------------
@@ -192,9 +211,22 @@ def _abandon(s: LearningSession) -> None:
 # --- API ------------------------------------------------------------------------------------------------------------
 
 
+async def _catalogue() -> dict:
+    if _catalogue_cache["data"] is None or time.monotonic() - _catalogue_cache["at"] > CATALOGUE_TTL:
+        _catalogue_cache.update(at=time.monotonic(), data=await _call("topic_lessons"))
+    return _catalogue_cache["data"]
+
+
 @router.get("", response_model=RecommendationOut)
 async def recommendation(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     data = await _call("topic_recommend", await _evidence(db, user))
+    picks = [data["recommended"], *(data.get("alternatives") or [])]
+    if errors := await _oge_errors(db, user):
+        try:
+            by_number = {x["number"]: x["lessons"] for x in (await _catalogue())["numbers"]}
+            picks = oge_topics.refine_lessons(picks, data.get("states") or {}, errors, by_number)
+        except HTTPException:      # каталог недоступен — остаётся выбор движка
+            pass
 
     def pick(x: dict) -> dict:
         return {**x, "why": x.get("reasons") or []}
@@ -204,15 +236,13 @@ async def recommendation(user: User = Depends(get_current_user), db: AsyncSessio
         lesson = s.plan["lesson"]
         current = CurrentBrief(id=s.id, step=s.plan["position"]["step"],
                                **{k: lesson[k] for k in ("lesson_id", "number", "title", "goal", "minutes")})
-    return {"recommended": pick(data["recommended"]), "alternatives": [pick(x) for x in data.get("alternatives") or []],
+    return {"recommended": pick(picks[0]), "alternatives": [pick(x) for x in picks[1:]],
             "states": data.get("states") or {}, "current": current}
 
 
 @router.get("/catalogue", response_model=CatalogueOut)
 async def catalogue(user: User = Depends(get_current_user)):
-    if _catalogue_cache["data"] is None or time.monotonic() - _catalogue_cache["at"] > CATALOGUE_TTL:
-        _catalogue_cache.update(at=time.monotonic(), data=await _call("topic_lessons"))
-    return _catalogue_cache["data"]
+    return await _catalogue()
 
 
 @router.get("/current", response_model=LessonOut | None)

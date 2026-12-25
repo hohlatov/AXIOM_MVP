@@ -134,7 +134,15 @@ export type Mistake = {
   error_code?: string | null;
   error_title?: string | null;
   error_hint?: string | null;
+  /** Задания ОГЭ: номер и подтема, точнее чем topic. */
+  oge_number?: number | null;
+  subtopic?: string | null;
 };
+
+/** Название ошибки в журнале: «№6 · Действия с десятичными дробями», вне ОГЭ — тема. */
+export function mistakeLabel(m: Pick<Mistake, "topic" | "oge_number" | "subtopic">): string {
+  return m.oge_number && m.subtopic ? `№${m.oge_number} · ${m.subtopic}` : m.topic;
+}
 
 export type MistakeReview = {
   mistake: Mistake;

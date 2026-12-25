@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { browserTimezone, pluralSessions, pluralWeeks } from "./progress";
+import { browserTimezone, mistakeLabel, pluralSessions, pluralWeeks } from "./progress";
 
 describe("русские числительные", () => {
   it.each([
@@ -31,5 +31,17 @@ describe("browserTimezone", () => {
       throw new Error("no Intl");
     });
     expect(browserTimezone()).toBeNull();
+  });
+});
+
+describe("mistakeLabel: название ошибки в журнале", () => {
+  it("у заданий ОГЭ – номер и подтема", () => {
+    expect(mistakeLabel({ topic: "Алгебраические выражения", oge_number: 6, subtopic: "Действия с десятичными дробями" }))
+      .toBe("№6 · Действия с десятичными дробями");
+  });
+
+  it("у остальных – тема, как раньше", () => {
+    expect(mistakeLabel({ topic: "Уравнения", oge_number: null, subtopic: null })).toBe("Уравнения");
+    expect(mistakeLabel({ topic: "Уравнения" })).toBe("Уравнения");
   });
 });
