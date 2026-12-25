@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ErrorHint } from "@/components/ErrorHint";
 import { MathText } from "@/components/MathText";
 import { OgeContextBlock, OgeTableView } from "@/components/oge/OgeContextBlock";
-import { OgeTaskCard } from "@/components/oge/OgeTaskCard";
+import { OgeTaskWithSimilar } from "@/components/oge/OgeTaskWithSimilar";
 import { TaskVisual } from "@/components/oge/TaskVisual";
 import { Skeleton } from "@/components/Skeleton";
 import { apiFetch } from "@/lib/api";
@@ -21,7 +21,8 @@ const STATUS: Record<OgeReviewStatus, { label: string; tone: string }> = {
 
 /**
  * Разбор завершённого варианта: по каждому номеру — статус, свой ответ, правильный и решение; несданные раскрыты.
- * «Перерешать ошибки» показывает задания 1–19 по одному без ответов; повторное решение идёт как тренировка.
+ * «Перерешать ошибки»: по одному, для 6–19 — похожее задание (ответ исходного ученик только что видел), 1–5 — то же;
+ * решение идёт как тренировка.
  */
 export function OgeVariantReview({ variantId, source }: { variantId: string; source: "finish" | "start_button" }) {
   const [review, setReview] = useState<OgeReview | null>(null);
@@ -49,7 +50,7 @@ export function OgeVariantReview({ variantId, source }: { variantId: string; sou
   const todo = retryItems(review.items);
 
   if (retry !== null && todo[retry]) {
-    const { task } = todo[retry];
+    const { task, status } = todo[retry];
     return (
       <section ref={retryTop} aria-label="Перерешивание ошибок" className="scroll-mt-20 mt-6 grid grid-cols-1 gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -57,7 +58,7 @@ export function OgeVariantReview({ variantId, source }: { variantId: string; sou
           <button type="button" className="sb" onClick={() => setRetry(null)}>← К разбору</button>
         </div>
         {task.number <= 5 && <OgeContextBlock context={review.context} />}
-        <OgeTaskCard key={task.id} task={task} />
+        <OgeTaskWithSimilar key={task.id} task={task} review={status === "skipped" ? "skipped" : "wrong"} />
         {retry < todo.length - 1 && (
           <button type="button" className="sb primary justify-self-start" onClick={() => setRetry(retry + 1)}>
             Следующее задание →

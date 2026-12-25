@@ -14,7 +14,9 @@ import { answerKey } from "@/lib/answerKey";
 import { clarification } from "@/lib/answerNotation";
 import { useHelpEnabled } from "@/lib/auth";
 import { track } from "@/lib/analytics";
-import { taskTable, type OgeAnswer, type OgeTask } from "@/lib/oge";
+import { FIX_ANSWER, retryActions, taskTable, type OgeAnswer, type OgeTask } from "@/lib/oge";
+
+export type SimilarOffer = { open: () => void; busy: boolean; failed: boolean };
 
 /**
  * Задание ОГЭ с кратким ответом (1–19): условие, таблица и рисунок, варианты ответа (отправляется номер варианта,
@@ -22,12 +24,14 @@ import { taskTable, type OgeAnswer, type OgeTask } from "@/lib/oge";
  * Ответ записывается на сервере так же, как в практике: XP, журнал ошибок, карта навыков.
  */
 export function OgeTaskCard({
-  task, variantId, solved = false, onAnswered,
+  task, variantId, solved = false, onAnswered, similar, source = variantId ? "oge_variant" : "oge_training",
 }: {
   task: OgeTask;
   variantId?: string;
   solved?: boolean;
   onAnswered?: (result: OgeAnswer) => void;
+  similar?: SimilarOffer;   // есть похожие задания: после ошибки предлагаем их вместо повтора того же
+  source?: string;          // откуда ответ — для аналитики
 }) {
   const help = useHelpEnabled();   // контрольной группе эксперимента подсказок и «Решим вместе» нет
   const [answer, setAnswer] = useState("");
@@ -38,10 +42,11 @@ export function OgeTaskCard({
   const [sent, setSent] = useState("");   // отправленный ответ — для «Сообщить об ошибке»
   const input = useRef<HTMLInputElement>(null);
   const table = taskTable(task);
+  const again = retryActions({ similar: !!similar, failed: similar?.failed, choice: !!task.options, solutionShown: showSolution });
 
   function retry() {
     setResult(null);
-    setAnswer("");
+    if (again.same !== FIX_ANSWER) setAnswer("");
     setShowSolution(false);
   }
 
@@ -61,7 +66,7 @@ export function OgeTaskCard({
         body: JSON.stringify({ task_id: task.id, answer: value, variant_id: variantId ?? null }),
       });
       track(r.is_correct ? "task_completed" : "task_failed", {
-        task_id: task.id, topic: task.topic, oge_number: task.number, source: variantId ? "oge_variant" : "oge_training",
+        task_id: task.id, topic: task.topic, oge_number: task.number, source,
       });
       setResult(r);
       setShowSolution(false);
@@ -143,8 +148,16 @@ export function OgeTaskCard({
               {result.explanation && <p className="leading-relaxed text-ink"><MathText text={result.explanation} /></p>}
             </div>
           )}
+          {!result.is_correct && similar?.failed && (
+            <p role="alert" className="mt-3 text-sm text-brick">Похожее задание не загрузилось. Попробуй снова или реши пока это.</p>
+          )}
           <div className="mt-4 flex flex-wrap gap-2">
-            {!result.is_correct && <Button variant="secondary" onClick={retry}>Ещё раз</Button>}
+            {!result.is_correct && again.similar && (
+              <Button onClick={similar?.open} disabled={similar?.busy}>{similar?.busy ? "Подбираем…" : "Решить похожее"}</Button>
+            )}
+            {!result.is_correct && again.same && (
+              <Button variant="secondary" onClick={retry} disabled={similar?.busy}>{again.same}</Button>
+            )}
             {!showSolution && (
               <Button
                 variant="secondary"

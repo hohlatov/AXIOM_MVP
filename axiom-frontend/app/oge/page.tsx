@@ -8,6 +8,7 @@ import { PracticeTabs } from "@/components/study/PracticeTabs";
 import { OgeContextBlock } from "@/components/oge/OgeContextBlock";
 import { OgePart2Card } from "@/components/oge/OgePart2Card";
 import { OgeTaskCard } from "@/components/oge/OgeTaskCard";
+import { OgeTaskWithSimilar } from "@/components/oge/OgeTaskWithSimilar";
 import { OgeVariantReview } from "@/components/oge/OgeVariantReview";
 import { Skeleton } from "@/components/Skeleton";
 import { ShareButtons } from "@/components/ShareButtons";
@@ -338,7 +339,7 @@ function NumbersMode({ initial, onMode }: { initial: number; onMode: (m: Mode) =
         )}
         {number !== BLOCK && tasks?.[index] && (isPart2(number)
           ? <OgePart2Card key={tasks[index].id} task={tasks[index]} />
-          : <OgeTaskCard key={tasks[index].id} task={tasks[index]} />)}
+          : <OgeTaskWithSimilar key={tasks[index].id} task={tasks[index]} />)}
       </div>
     </div>
   );

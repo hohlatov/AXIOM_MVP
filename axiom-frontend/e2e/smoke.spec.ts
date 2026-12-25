@@ -448,10 +448,44 @@ test("варианты ОГЭ: разбор после завершения, п�
   const retry = page.getByRole("region", { name: "Перерешивание ошибок" });
   await expect(retry.getByRole("article", { name: "Задание 1" })).toBeVisible();
   await expect(retry.getByText(/Правильный ответ/)).toHaveCount(0);
+  await expect(retry.getByText(/^Похожее на/)).toHaveCount(0);   // у 1–5 общее условие, похожих нет
+  const next = retry.getByRole("button", { name: "Следующее задание →" });
+  for (let n = 2; n <= 6; n++) await next.click();
+  await expect(retry.getByText("Похожее на пропущенное задание №6")).toBeVisible();
+  await expect(retry.getByRole("article", { name: "Задание 6" })).toBeVisible();
+  for (let n = 7; n <= 9; n++) await next.click();
+  await expect(retry.getByText("Похожее на твою ошибку в №9")).toBeVisible();
 
   await page.reload();
   await page.getByRole("button", { name: "Разбор последнего варианта" }).click();
   await expect(page.getByRole("region", { name: "Разбор варианта" })).toBeVisible();
+});
+
+test("варианты ОГЭ: после ошибки в тренировке — похожее задание, после решения то же не предлагается", async ({ session: page }) => {
+  await page.goto("/oge?number=9");
+  const card = page.getByRole("article", { name: "Задание 9" });
+  const answer = card.getByLabel("Ответ на задание 9");
+  await answer.fill("-99999");
+  const original = await card.locator("p").first().textContent();
+  await card.getByRole("button", { name: "Проверить" }).click();
+  await card.getByRole("button", { name: "Исправить ответ" }).click();
+  await expect(answer).toHaveValue("-99999");   // правим описку, а не вводим заново
+  await answer.fill("-99998");
+  await card.getByRole("button", { name: "Проверить" }).click();
+  await card.getByRole("button", { name: "Показать решение" }).click();
+  await expect(card.getByRole("button", { name: "Исправить ответ" })).toHaveCount(0);
+  await card.getByRole("button", { name: "Решить похожее" }).click();
+
+  await expect(page.getByText("Похожее задание", { exact: true })).toBeVisible();
+  await expect(answer).toHaveValue("");
+  expect(await card.locator("p").first().textContent()).not.toBe(original);
+  await page.setViewportSize({ width: 375, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await page.getByRole("button", { name: "← К исходному" }).click();
+  await expect(page.getByText("Похожее задание", { exact: true })).toHaveCount(0);
+  expect(await card.locator("p").first().textContent()).toBe(original);
+  await expect(card.getByText(/^Ответ:/)).toBeVisible();   // решение уже открыто: решить исходное по памяти нельзя
+  await expect(answer).toHaveCount(0);
 });
 
 test("варианты ОГЭ: тренировка по номерам рисует рисунок №13", async ({ session: page }) => {

@@ -81,6 +81,25 @@ export function retryItems(items: OgeReviewItem[]): OgeReviewItem[] {
   return items.filter((i) => i.retryable && !isPart2(i.task.number) && i.status !== "correct");
 }
 
+/** Есть ли у задания похожие: у 1–5 общее условие блока, часть 2 проверяется развёрнутым решением. */
+export function hasSimilar(task: Pick<OgeTask, "number" | "context_key">): boolean {
+  return task.number > 5 && !task.context_key && !isPart2(task.number);
+}
+
+/**
+ * Что предложить после неверного ответа: похожее задание и (или) повтор того же — same это подпись кнопки повтора.
+ * Когда похожее есть, то же задание даём только исправить описку: после показанного решения верный ответ — это память,
+ * а в заданиях с выбором — перебор. failed — похожее не загрузилось: можно попробовать снова или решить то же.
+ */
+export function retryActions({ similar, failed = false, choice, solutionShown }:
+  { similar: boolean; failed?: boolean; choice: boolean; solutionShown: boolean }): { similar: boolean; same: string | null } {
+  if (!similar || failed) return { similar, same: "Ещё раз" };
+  return { similar, same: choice || solutionShown ? null : FIX_ANSWER };
+}
+
+/** Повтор того же задания, чтобы поправить описку: введённый ответ остаётся в поле. */
+export const FIX_ANSWER = "Исправить ответ";
+
 /** Развёрнутое решение — в формате редакторов Валентины (components/oge/editors). */
 export type OgeWork = {
   steps: { id: string; latex: string }[];

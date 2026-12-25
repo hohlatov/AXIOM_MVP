@@ -15,6 +15,7 @@ from app.content import oge_import
 from app.core import ai_client
 from app.core.answer_check import task_answer_matches
 from app.core.config import settings
+from app.models.progress import Mistake
 from app.models.session import LearningSession
 from app.models.trainer import OgeContext, OgeSubmission, TaskAttempt, TrainerTask
 from app.models.user import User
@@ -251,6 +252,48 @@ async def test_mistake_analog_is_the_same_oge_number(client):
     assert analog["oge_number"] == 14 and analog["id"] != str(t.id)
 
 
+async def test_similar_task_shares_the_subtopic_hides_the_answer_and_records_nothing(client):
+    headers = await login(client)
+    t = await oge_task(9)
+    resp = await client.get(f"/api/v1/oge/tasks/{t.id}/similar", headers=headers)
+    assert resp.status_code == 200
+    similar = resp.json()
+    assert (similar["number"], similar["subtopic"]) == (9, t.subtopic_title) and similar["id"] != str(t.id)
+    assert not {"correct_answer", "answer", "explanation", "solution"} & similar.keys()
+    async with db_session.AsyncSessionLocal() as db:
+        user_id = await db.scalar(select(User.id).where(User.email == "oge@example.com"))
+        for model in (TaskAttempt, Mistake):
+            assert await db.scalar(select(func.count()).select_from(model).where(model.user_id == user_id)) == 0
+
+
+async def test_similar_task_is_never_an_identical_copy(client):
+    """В банке есть одинаковые задания под разными id. Оставляем непрорешанной только копию: её дать нельзя."""
+    headers = await login(client)
+    async with db_session.AsyncSessionLocal() as db:
+        user_id = await db.scalar(select(User.id).where(User.email == "oge@example.com"))
+        tasks = (await db.scalars(select(TrainerTask).where(TrainerTask.source == "oge", TrainerTask.oge_number == 6))).all()
+        same = lambda a, b: (a.question, a.options, a.visual) == (b.question, b.options, b.visual)
+        task, copy = next((a, b) for a in tasks for b in tasks if a.id != b.id and same(a, b))
+        db.add_all([TaskAttempt(id=uuid.uuid4(), user_id=user_id, task_id=x.id, submitted_answer="0", is_correct=True)
+                    for x in tasks if x.id != copy.id])
+        await db.commit()
+        task_id, copy_id = str(task.id), str(copy.id)
+    similar = (await client.get(f"/api/v1/oge/tasks/{task_id}/similar", headers=headers)).json()
+    assert similar["number"] == 6 and similar["id"] not in (task_id, copy_id)
+
+
+async def test_similar_task_is_absent_for_1_5_and_rejected_for_part_two_and_other_banks(client):
+    headers = await login(client)
+    url = "/api/v1/oge/tasks/{}/similar"
+    shared = await client.get(url.format((await oge_task(2)).id), headers=headers)
+    assert shared.status_code == 200 and shared.json() is None
+    assert (await client.get(url.format((await oge_task(20)).id), headers=headers)).status_code == 422
+    other = (await client.get("/api/v1/trainer/next-task?subject=math", headers=headers)).json()
+    assert (await client.get(url.format(other["id"]), headers=headers)).status_code == 404
+    client.cookies.clear()
+    assert (await client.get(url.format((await oge_task(9)).id))).status_code == 401
+
+
 async def test_tasks_1_5_have_no_analog_without_their_context(client):
     headers = await login(client)
     t = await oge_task(2)
@@ -264,8 +307,10 @@ async def test_tasks_1_5_have_no_analog_without_their_context(client):
 
 async def test_flag_off_hides_oge(client, monkeypatch):
     headers = await login(client)
+    similar = f"/api/v1/oge/tasks/{(await oge_task(9)).id}/similar"   # задание настоящее: 404 даёт именно флаг
     monkeypatch.setattr(settings, "oge_tasks_enabled", False)
-    for method, url in (("GET", "/api/v1/oge/catalog"), ("POST", "/api/v1/oge/variants"), ("GET", "/api/v1/oge/numbers/9")):
+    for method, url in (("GET", "/api/v1/oge/catalog"), ("POST", "/api/v1/oge/variants"), ("GET", "/api/v1/oge/numbers/9"),
+                        ("GET", similar)):
         assert (await client.request(method, url, headers=headers)).status_code == 404, url
 
 

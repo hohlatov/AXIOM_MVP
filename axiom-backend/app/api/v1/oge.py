@@ -19,7 +19,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
-from app.api.v1.progress import xp_total
+from app.api.v1.progress import pick_analog_task, xp_total
 from app.api.v1.trainer import record_answer
 from app.core import ai_budget, ai_client
 from app.content.task_edits import active_task
@@ -107,6 +107,18 @@ async def tasks_by_number(number: int, user: User = Depends(get_current_user), d
         .order_by(TrainerTask.difficulty, TrainerTask.external_id)
     )).all()
     return OgeNumberTasksOut(number=number, tasks=[task_out(t) for t in tasks])
+
+
+@router.get("/tasks/{task_id}/similar", response_model=OgeTaskOut | None, dependencies=[Depends(require_oge)])
+async def similar_task(task_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Похожее задание вместо повтора того же: после показанного решения верный ответ проверял бы память. Подбор — как
+    в журнале ошибок. None — похожих нет: у заданий 1–5 общее условие."""
+    task = await _oge_task(db, task_id)
+    if task.oge_number in PART2:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                            detail="Похожие задания есть только для заданий с кратким ответом")
+    similar = await pick_analog_task(db, user, task)
+    return task_out(similar) if similar else None
 
 
 @router.get("/blocks", response_model=list[OgeBlockOut], dependencies=[Depends(require_oge)])

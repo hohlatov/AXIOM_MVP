@@ -263,6 +263,9 @@ async def pick_analog_task(db: AsyncSession, user: User, task: TrainerTask) -> T
     candidates = (await db.scalars(select(TrainerTask).where(*same, active_task()))).all()
     if task.source == "skills":   # координатная прямая в банке навыков рисует ответ — такое задание аналогом не даём
         candidates = [c for c in candidates if not (c.visual and c.visual.get("type") == "number_line")]
+    if task.source == "oge":   # в банке есть одинаковые задания под разными id: копия — это то же задание, а не похожее
+        candidates = [c for c in candidates
+                      if (c.question, c.options, c.visual) != (task.question, task.options, task.visual)]
     if not candidates:
         return None
     attempts = (

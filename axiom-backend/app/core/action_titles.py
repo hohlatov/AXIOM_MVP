@@ -30,7 +30,7 @@ PAGE_TITLES = {
 
 SOURCES = {
     "practice": "практика", "topic_lesson": "урок", "lesson_card": "занятие «Пути»", "lesson": "занятие", "oge_variant": "вариант ОГЭ",
-    "oge_training": "задания ОГЭ", "daily": "Пятиминутка", "skills": "навыки", "quiz": "быстрая проверка",
+    "oge_training": "задания ОГЭ", "oge_similar": "похожее задание ОГЭ", "daily": "Пятиминутка", "skills": "навыки", "quiz": "быстрая проверка",
     "placement": "входная проверка", "oge": "задания ОГЭ", "trainer": "тренажёр",
 }
 
@@ -56,7 +56,8 @@ EVENT_TITLES = {
     "lesson_branch": "Развилка в занятии", "lesson_action": "Действие в занятии", "lesson_finished": "Закончил занятие",
     "lesson_opening_revealed": "Открыл ответ на вопрос урока", "oge_variant_started": "Начал вариант ОГЭ",
     "oge_variant_finished": "Закончил вариант ОГЭ", "oge_review_opened": "Увидел разбор варианта",
-    "oge_review_retry_started": "Начал перерешивать ошибки варианта", "oge_part2_checked": "Проверил решение части 2",
+    "oge_review_retry_started": "Начал перерешивать ошибки варианта", "oge_similar_opened": "Открыл похожее задание",
+    "oge_part2_checked": "Проверил решение части 2",
     "skill_theory_opened": "Открыл теорию навыка", "answer_clarification_shown": "Попросили уточнить запись ответа",
     "together_started": "«Решим вместе»: начал", "together_step": "«Решим вместе»: шаг",
     "together_done": "«Решим вместе»: закончил", "daily_opened": "Открыл Пятиминутку",
