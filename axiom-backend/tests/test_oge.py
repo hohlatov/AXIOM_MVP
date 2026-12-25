@@ -525,6 +525,124 @@ async def test_hint_over_budget_or_on_failure_falls_back_to_templates(client, mo
     assert over["ai_used"] is False and len(calls) == 2
 
 
+# Настоящие подсказки GigaChat к №19 (25.12.2026): до 4-й ошибки модель оценила все утверждения, то есть назвала ответ.
+REVEALING_19 = [
+    "Давай разберём каждое утверждение по порядку.\n\nПервое утверждение верно — это одна из основных аксиом геометрии, "
+    "известная как аксиома параллельных прямых.\n\nТеперь второе утверждение. Вспомни, диагонали какой фигуры обязательно "
+    "делятся точкой пересечения пополам? Правильно, параллелограмма. Но трапеция — это не обязательно параллелограмм. "
+    "Значит, второе утверждение неверно.\n\nТретье утверждение тоже неверно. Подумай, две окружности могут не иметь общих "
+    "точек, если расстояние между центрами больше суммы радиусов.\n\nТаким образом, какое утверждение здесь однозначно верно?",
+    "Давай разберём каждое утверждение по порядку.\n\nПервое утверждение неверно. Биссектриса угла треугольника делит "
+    "противоположную сторону на части, пропорциональные прилежащим сторонам, а не всегда пополам.\n\nВторое утверждение "
+    "верно. Прямоугольник по определению — четырёхугольник, у которого все углы прямые, то есть равны 90°.\n\nТретье "
+    "утверждение тоже верно. Вспомни определение ромба и его свойства.\n\nТеперь ты можешь самостоятельно указать номера "
+    "верных утверждений.",
+]
+
+
+@pytest.mark.parametrize("hint", REVEALING_19 + [
+    "Первое неверно, а второе верно.", "1) Неверно.\n2) **Верно.**\n3) Верно.", "Верны утверждения 2 и 3.",
+    "Утверждения 1 и 3 верны.", "Первое утверждение — верное, второе — неверное, третье — верное.",
+    "Первое утверждение является верным, второе — неверным.", "Верны второе и третье утверждения.",
+    "Верно только второе утверждение.", "Только второе утверждение верно.",
+    "Единственное верное утверждение — третье.", "Верное утверждение: 2.", "Правильными являются 1 и 3.",
+    "Верные утверждения:\n2, 3", "Ответ: 2, 3.", "**Ответ:** 23", "Все утверждения верны.",
+    "Верны все три утверждения.", "Все три утверждения неверны.", "Утверждения 2 и 3 являются верными.",
+    "Второе и третье утверждения являются верными.", "Утверждения 2 и 3 оба верны.",
+    "Верны и второе, и третье утверждения.", "Верны утверждения №2 и №3.", "Верны 2-е и 3-е утверждения.",
+    "Верны утверждения 1), 3).", "Номера верных утверждений: 2 и 3.", "Верно: 2 и 3.",
+    "Верные утверждения – это 2 и 3.", "Ответ: второе и третье.", "Ответ: №2 и №3.", "Правильный ответ 23.",
+    "Неверно только первое утверждение.", "Неверны первое и третье.", "Утверждения 1 и 3 неверны.",
+    "Верным является только второе утверждение.", "Первое утверждение неверно: разве диагонали равны? Второе верно.",
+    "Первое утверждение верно, а второе верно только для квадрата.",
+])
+def test_statement_verdicts_are_detected(hint):
+    assert ai_client.reveals_statements(hint)
+
+
+@pytest.mark.parametrize("hint", [
+    "Подумай внимательно о каждом утверждении отдельно. Начни с первого: вспомни определение и подумай, возможно ли наличие двух прямых углов в одном треугольнике?",
+    "Подумай, верно или неверно каждое утверждение. Верно ли первое? Верно ли второе? Проверь, верно ли третье.",
+    "Первое утверждение неверно: прямой угол только один. Остальные разбери так же.",
+    "Утверждение верно, если оно выполняется всегда, и неверно, если есть контрпример.",
+    "Вспомни признаки равных треугольников и проверь утверждение 1.",
+    "Твой ответ включает утверждение 2, проверь его ещё раз.",
+    "Площадь треугольника равна 1/2 произведения основания на высоту.", "Проверь, верны ли утверждения 1, 2 и 3.",
+    "Ты указал утверждения 1 и 2, но не все они верны.", "Запиши номера верных утверждений по возрастанию.",
+    "Определи, какие утверждения верны, а какие неверны.", "Подумай, какие из утверждений 1, 2 и 3 верны.",
+    "Не все выбранные утверждения верны. Найди неверное.", "Твой ответ: 1, 2. Проверь второе.",
+    "В твоём ответе 13 проверь первое утверждение.", "Первое утверждение неверно, теперь проверь второе и третье.",
+    "Второе утверждение верно: средняя линия параллельна третьей стороне.",
+    "Первое утверждение верно только для квадрата. Нарисуй другой ромб.",
+    "Сумма углов треугольника равна 180°. Проверь по этому правилу второе утверждение.",
+    *ai_client.STATEMENT_HINTS.values(),
+])
+def test_statement_guidance_is_not_a_verdict(hint):
+    assert not ai_client.reveals_statements(hint)
+
+
+async def test_statements_hint_hides_answer_until_fourth_mistake(client, monkeypatch):
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+
+    async def fake(task, attempts, questions, question):
+        return {"hint": REVEALING_19[1], "level": min(4, max(1, len(attempts))), "mistakes": len(attempts), "ai_used": True}
+
+    monkeypatch.setattr(ai_client, "task_hint", fake)
+    headers = await login(client)
+    t19, t15 = await oge_task(19), await oge_task(15)
+
+    async def hint_after_mistakes(task, count):
+        for _ in range(count):
+            await client.post("/api/v1/oge/answer", headers=headers, json={"task_id": str(task.id), "answer": "-99999"})
+        return (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(task.id)})).json()
+
+    assert await hint_after_mistakes(t19, 2) == {"hint": ai_client.STATEMENT_HINTS[2], "level": 2, "mistakes": 2, "ai_used": False}
+    assert (await hint_after_mistakes(t19, 1))["hint"] == ai_client.STATEMENT_HINTS[3]
+    full = await hint_after_mistakes(t19, 1)                     # 4-я ошибка — полный разбор разрешён
+    assert full["hint"] == REVEALING_19[1] and full["level"] == 4 and full["ai_used"] is True
+    assert (await hint_after_mistakes(t15, 2))["hint"] == REVEALING_19[1]     # другие номера не трогаем
+
+
+async def test_replaced_statements_hint_still_spends_the_ticket(client, monkeypatch):
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    monkeypatch.setattr(settings, "ai_daily_limit_hint_per_user", 1)
+    calls = []
+
+    async def fake(*a):
+        calls.append(1)
+        return {"hint": REVEALING_19[0], "level": 1, "mistakes": 0, "ai_used": True}
+
+    monkeypatch.setattr(ai_client, "task_hint", fake)
+    headers = await login(client)
+    t19 = await oge_task(19)
+    for _ in range(2):
+        out = (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t19.id)})).json()
+        assert out["hint"] == ai_client.STATEMENT_HINTS[1] and out["ai_used"] is False
+    assert len(calls) == 1                       # билет не вернулся: второй раз модель не вызвана
+
+
+async def test_harmless_model_hint_for_statements_passes_unchanged(client, monkeypatch):
+    monkeypatch.setattr(settings, "ai_service_mock", False)
+    good = {"hint": "Начни с первого утверждения: вспомни аксиому параллельных прямых. Верно ли оно?",
+            "level": 1, "mistakes": 0, "ai_used": True}
+
+    async def fake(*a):
+        return dict(good)
+
+    monkeypatch.setattr(ai_client, "task_hint", fake)
+    headers = await login(client)
+    t19 = await oge_task(19)
+    assert (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t19.id)})).json() == good
+
+
+async def test_statements_have_their_own_local_hints(client):
+    headers = await login(client)
+    t19 = await oge_task(19)
+    out = (await client.post("/api/v1/oge/hint", headers=headers, json={"task_id": str(t19.id)})).json()
+    assert out["hint"] == ai_client.STATEMENT_HINTS[1] and out["ai_used"] is False
+    assert ai_client.local_hint({"task_number": 19}, 4)["hint"] == ai_client.LOCAL_HINTS[4]
+
+
 async def test_forecast_endpoint_uses_oge_answers_and_part_two(client, monkeypatch):
     headers = await login(client)
     empty = (await client.get("/api/v1/progress/oge-forecast", headers=headers)).json()

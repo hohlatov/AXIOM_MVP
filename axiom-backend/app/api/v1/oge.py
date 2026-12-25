@@ -400,6 +400,11 @@ async def hint(payload: OgeHintIn, user: User = Depends(get_current_user), db: A
         return OgeHintOut(**ai_client.local_hint(task_payload, mistakes))
     if not result["ai_used"]:
         await ai_budget.refund("hint", user.id)
+    elif (task.oge_number == ai_client.STATEMENTS_NUMBER and ai_client.hint_level(mistakes) < 4
+          and ai_client.reveals_statements(result["hint"])):
+        # билет не возвращаем: модель уже вызвана
+        logger.warning("hint: statements answer revealed, replaced")
+        return OgeHintOut(**ai_client.local_hint(task_payload, mistakes))
     return OgeHintOut(**result)
 
 

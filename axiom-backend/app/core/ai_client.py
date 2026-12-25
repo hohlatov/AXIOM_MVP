@@ -8,6 +8,7 @@ AI_SERVICE_MOCK=false — тогда все вызовы идут по HTTP на
 """
 import json
 import logging
+import re
 
 import httpx
 
@@ -248,6 +249,48 @@ LOCAL_HINTS = {
 }
 
 
+# №19 «Какие из утверждений верны?»: считать нечего, поэтому общие шаблоны про величины и вычисления не подходят.
+STATEMENTS_NUMBER = 19
+STATEMENT_HINTS = {
+    1: "Разбирай утверждения по одному. Для каждого вспомни определение или свойство фигуры, о которой в нём говорится.",
+    2: "К каждому утверждению попробуй подобрать контрпример – рисунок, где оно не выполняется. Обрати внимание на слова "
+       "«любой», «всегда», «ровно один».",
+    3: "Запиши рядом с каждым утверждением правило, на которое ты опираешься. Где правило не вспомнилось или подходит "
+       "только к частному случаю, проверь ещё раз.",
+}
+
+_NUM = r"(?:№\s*)?(?:(?<![\d/,])(?:[123]|12|13|23|123)(?![\d/°])(?:-\w+)?|\b(?:первое|второе|третье)\b)"   # номер утверждения
+_TRUTH = r"\b(?:не)?(?:верен|верн\w+|правильн\w+|истинн\w+|ложн\w+|ошибочн\w+)"
+# обороты, где оценки нет: вопрос, выбор, «не все верны», упоминание ответа самого ученика
+_NEUTRAL = re.compile(rf"{_TRUTH}\s+(?:или|либо)\s+(?:{_TRUTH}|нет\b)|{_TRUTH}\s+ли\b|\bкак(?:ие|ое|ая|ой)\b[^.;:—]*?{_TRUTH}"
+                      rf"|\bне\s+все\b[^.;:]*?{_TRUTH}|\b(?:тво|сво)\w+\s+ответ\w*", re.I)
+_VERDICT = re.compile(r"\b(?:не)?(?:верен|(?:верн|правильн|истинн|ложн|ошибочн)(?:о|а|ы|ое|ым|ыми))\b(?!\W*(?:если|когда)\b)", re.I)
+_CLAUSE = re.compile(r";|,\s+(?=(?:а|но|теперь|затем|потом)\b)", re.I)
+_ANSWER = re.compile(rf"\bответ\w*\s*[:—–-]?\s*(?:это\s+)?(?:утверждени\w+\s*)?{_NUM}", re.I)     # ответ: 23
+_LISTED = re.compile("|".join((
+    rf"{_TRUTH}(?:\s+утверждени\w+)?\s*(?:[:—–-]|\bэто\b)\s*(?:это\s+)?{_NUM}",             # верное утверждение: 2
+    rf"\b(?:только|лишь)\s+(?:утверждени\w+\s+)?{_NUM}",                                    # верно только второе
+    r"\bединственн", r"\bвсе\b",                                                            # все утверждения верны
+)), re.I)
+
+
+def reveals_statements(hint: str) -> bool:
+    """Подсказка к №19 выдаёт ответ: оценены два утверждения и больше или оценка стоит рядом с номерами верных. Одна
+    оценка допустима (разобран первый шаг). Фильтр намеренно строгий: лишнее срабатывание даст ученику шаблон."""
+    text = re.sub(r":\s*\n\s*", ": ", hint.replace("*", ""))
+    verdicts = 0
+    for sentence in re.findall(r"[^.!?\n]+[.!?]*", text):
+        if "?" in sentence:       # сам вопрос не оценка, но перед ним она бывает: «Первое неверно: разве …?»
+            sentence = "".join(re.findall(r"^.*[:;—]", sentence))
+        for clause in _CLAUSE.split(_NEUTRAL.sub(" ", sentence)):
+            verdicts += len(_VERDICT.findall(clause))
+            if _ANSWER.search(clause):
+                return True
+            if re.search(_TRUTH, clause, re.I) and (_LISTED.search(clause) or len(re.findall(_NUM, clause, re.I)) >= 2):
+                return True
+    return verdicts >= 2
+
+
 def hint_level(mistakes: int) -> int:
     return min(4, max(1, mistakes))
 
@@ -255,7 +298,10 @@ def hint_level(mistakes: int) -> int:
 def local_hint(task: dict, mistakes: int) -> dict:
     level = hint_level(mistakes)
     topic = task.get("subtopic") or task.get("topic") or "математика"
-    return {"hint": LOCAL_HINTS[level].format(topic=topic), "level": level, "mistakes": mistakes, "ai_used": False}
+    template = LOCAL_HINTS[level]
+    if task.get("task_number") == STATEMENTS_NUMBER:
+        template = STATEMENT_HINTS.get(level, template)
+    return {"hint": template.format(topic=topic), "level": level, "mistakes": mistakes, "ai_used": False}
 
 
 async def task_hint(task: dict, attempts: list[dict], questions: list[str], question: str | None) -> dict:
