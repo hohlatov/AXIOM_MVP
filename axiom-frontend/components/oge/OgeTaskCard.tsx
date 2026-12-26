@@ -115,7 +115,7 @@ export function OgeTaskCard({
 
 
   return (
-    <article aria-label={`Задание ${task.number}`} className="rounded-card border border-hairline bg-card p-5 sm:p-6">
+    <article aria-label={`Задание ${task.number}`} data-done={solved && !result ? "" : undefined} className="rounded-card border border-hairline bg-card p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-display text-[22px] font-bold leading-tight text-ink">
           Задание {task.number}{task.subtopic && <span className="ml-2.5 text-sm font-normal text-muted">{task.subtopic}</span>}
@@ -176,7 +176,7 @@ export function OgeTaskCard({
               {result.xp_awarded > 0 && <span className="delta-pop font-mono text-teal">+{result.xp_awarded} XP</span>}
             </div>
           ) : (
-            <div className="rounded-lg bg-paper px-4 py-3 text-sm text-ink">Не сошлось. Ошибка записана в журнал.</div>
+            <div className="answerMiss rounded-lg bg-paper px-4 py-3 text-sm text-ink">Не сошлось. Ошибка записана в журнал.</div>
           )}
           {note && <p className="mt-3 text-sm text-ink">{note}</p>}
           {!result.is_correct && <ErrorHint title={result.error_title} hint={result.error_hint} className="mt-3" />}

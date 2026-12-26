@@ -53,7 +53,7 @@ export default function DailyPage() {
           <>
             <ol className="mt-5 flex gap-2" aria-label={`Решено ${daily.done} из ${daily.tasks.length}`}>
               {daily.tasks.map((t) => (
-                <li key={t.id} className={`h-2 flex-1 rounded-full ${t.answered === true ? "bg-sigtext" : t.answered === false ? "bg-brick/70" : t === current ? "bg-indigo/40" : "bg-hairline"}`} />
+                <li key={t.id} className={`h-2 flex-1 rounded-full ${t.answered === true ? "bg-sigtext" : t.answered === false ? "dayMiss bg-brick/70" : t === current ? "bg-indigo/40" : "bg-hairline"}`} />
               ))}
             </ol>
             {current ? (
@@ -138,7 +138,7 @@ function DailyCard({ task, index, onAnswered }: { task: DailyTask; index: number
         </div>
       ) : (
         <div className="mt-5 space-y-3 text-sm">
-          <div className={`flex flex-wrap items-baseline justify-between gap-2 rounded-lg px-4 py-3 ${result.is_correct ? "success-pop bg-teal-soft text-teal" : "bg-paper text-ink"}`}>
+          <div className={`flex flex-wrap items-baseline justify-between gap-2 rounded-lg px-4 py-3 ${result.is_correct ? "success-pop bg-teal-soft text-teal" : "answerMiss bg-paper text-ink"}`}>
             <span className="font-medium">{result.is_correct ? "Верно" : "Пока неверно"}</span>
             {result.xp_awarded > 0 && <span className="delta-pop font-mono">+{result.xp_awarded} XP</span>}
           </div>

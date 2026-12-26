@@ -77,7 +77,7 @@ function Comparison({ variantId }: { variantId: string }) {
     <div aria-label="Сравнение с прошлым пробником" className="mt-4 rounded-lg bg-paper px-4 py-3 text-sm text-ink">
       <p>
         Прошлый пробник: <span className="font-mono">{before}</span>, сейчас: <span className="font-mono">{h.variants[0].points}</span>
-        {h.delta > 0 ? <span className="ml-1 font-mono text-teal">(+{h.delta})</span> : h.delta < 0 ? <span className="ml-1 font-mono text-brick">({h.delta})</span> : ", так же"}.
+        {h.delta > 0 ? <span className="ml-1 font-mono text-teal">(+{h.delta})</span> : h.delta < 0 ? <span className="missText ml-1 font-mono text-brick">({h.delta})</span> : ", так же"}.
       </p>
       {h.gained.length > 0 && <p className="mt-1">Стали твоими: <span className="font-mono">{h.gained.map((n) => `№${n}`).join(", ")}</span>.</p>}
       {h.lost.length > 0 && <p className="mt-1 text-muted">Не сошлись в этот раз: <span className="font-mono">{h.lost.map((n) => `№${n}`).join(", ")}</span>. Их стоит повторить.</p>}
@@ -189,9 +189,9 @@ function VariantMode({ onMode }: { onMode: (m: Mode) => void }) {
   if (variant.finished) {
     return (
       <>
-      <section className="examStart">
+      <section className="examStart examResult" style={{ "--share": variant.points / Math.max(1, variant.max_points) } as React.CSSProperties}>
         <p className="panelTitle">Вариант завершён</p>
-        <h1><span className="font-mono">{variant.points}</span> из {variant.max_points}</h1>
+        <h1 className="examScore"><span className="font-mono">{variant.points}</span> из {variant.max_points}</h1>
         <p>баллов · решено полностью {variant.solved.length} из {variant.total}. Баллы за часть 2 предварительные.</p>
         <Comparison variantId={variant.id} />
         <div className="mt-4 flex flex-wrap gap-2.5">

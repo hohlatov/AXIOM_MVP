@@ -27,7 +27,7 @@ export function MockCard() {
         </span>
       </span>
       {!h.mock_due && h.delta !== null && (
-        <span className={`font-mono text-sm ${h.delta > 0 ? "text-teal" : h.delta < 0 ? "text-brick" : "text-muted"}`}>
+        <span className={`font-mono text-sm ${h.delta > 0 ? "text-teal" : h.delta < 0 ? "missText text-brick" : "text-muted"}`}>
           {h.delta > 0 ? `+${h.delta}` : h.delta}
         </span>
       )}

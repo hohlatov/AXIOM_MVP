@@ -150,7 +150,7 @@ export function LessonCardTask({ step, onNext, onSkipCheck, onAnswered }: {
         </div>
       ) : (
         <div className="mt-5">
-          <div role="status" className="rounded-lg bg-amber-soft px-4 py-3 text-sm text-ink">
+          <div role="status" className="answerMiss rounded-lg bg-amber-soft px-4 py-3 text-sm text-ink">
             <MathText text={result.verdict || "Не сошлось."} />
           </div>
           {showSolution && (

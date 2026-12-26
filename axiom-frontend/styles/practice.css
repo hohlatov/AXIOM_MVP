@@ -18,7 +18,7 @@
 :root:root[data-concept][data-theme="light"] .appShell ol.overflow-y-auto > li:has(> .whitespace-pre-wrap .katex),
 :root:root[data-concept][data-theme="light"] .appShell :is(button, label) > .whitespace-pre-wrap:has(.katex) { min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
 /* запас сверху и снизу, чтобы не срезать дроби и корни; у плашек с фоном он уже есть */
-:root:root[data-concept][data-theme="light"] .appShell :is(p, div, h3):is(:has(> .whitespace-pre-wrap .katex), :has(> :is(span, dd, strong) > .whitespace-pre-wrap .katex)):not(.okFeedback, .badFeedback, .practiceHint, .lessonTheoryTask, .lessonOpeningAnswer, .lessonOpeningBridge, .fractionLessonRule, .lessonMistake):not(:has(button, input, textarea, a)),
+:root:root[data-concept][data-theme="light"] .appShell :is(p, div, h3):is(:has(> .whitespace-pre-wrap .katex), :has(> :is(span, dd, strong) > .whitespace-pre-wrap .katex)):not(.okFeedback, .badFeedback, .answerMiss, .practiceHint, .lessonTheoryTask, .lessonOpeningAnswer, .lessonOpeningBridge, .fractionLessonRule, .lessonMistake):not(:has(button, input, textarea, a)),
 :root:root[data-concept][data-theme="light"] .appShell :is(ol, ul):not(.overflow-y-auto):has(> li > .whitespace-pre-wrap .katex, > li > strong > .whitespace-pre-wrap .katex):not(:has(button, input, textarea, a)),
 :root:root[data-concept][data-theme="light"] .appShell ol.overflow-y-auto > li:has(> .whitespace-pre-wrap .katex),
 :root:root[data-concept][data-theme="light"] .appShell :is(button, label) > .whitespace-pre-wrap:has(.katex) { padding-block: 3px; }
@@ -28,9 +28,9 @@
 
 /* ---------- одно главное действие: пока на задание не ответили, «Следующее» – обычная кнопка ---------- */
 :root:root[data-concept][data-theme="light"] .appShell .numberPracticeCard:has(> form .sb.primary) .practiceTaskActions .sb.primary,
-:root:root[data-concept][data-theme="light"] .appShell .examContent:has(article:not([hidden] > *) :is(.ui-button-primary, ol[aria-label="Варианты ответа"])) .reviewControls .sb.primary { color: rgb(var(--button-text)); background: rgb(var(--button)); border-color: rgb(var(--button-line)); box-shadow: none; }
+:root:root[data-concept][data-theme="light"] .appShell .examContent:has(article:not([hidden] *, [data-done]) :is(.ui-button-primary, ol[aria-label="Варианты ответа"])) .reviewControls .sb.primary { color: rgb(var(--button-text)); background: rgb(var(--button)); border-color: rgb(var(--button-line)); box-shadow: none; }
 :root:root[data-concept][data-theme="light"] .appShell .numberPracticeCard:has(> form .sb.primary) .practiceTaskActions .sb.primary:hover:not(:disabled),
-:root:root[data-concept][data-theme="light"] .appShell .examContent:has(article:not([hidden] > *) :is(.ui-button-primary, ol[aria-label="Варианты ответа"])) .reviewControls .sb.primary:hover:not(:disabled) { background: rgb(var(--signal-soft)); }
+:root:root[data-concept][data-theme="light"] .appShell .examContent:has(article:not([hidden] *, [data-done]) :is(.ui-button-primary, ol[aria-label="Варианты ответа"])) .reviewControls .sb.primary:hover:not(:disabled) { background: rgb(var(--signal-soft)); }
 
 /* ---------- «Твой путь»: цвета концепции ---------- */
 :root:root[data-concept][data-theme="light"] .appShell .equationJourney { background: rgb(var(--card)); }

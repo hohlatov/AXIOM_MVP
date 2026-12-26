@@ -9,6 +9,7 @@ import "@/styles/components.css";
 import "@/styles/home.css";
 import "@/styles/trajectory.css";
 import "@/styles/practice.css";
+import "@/styles/result.css";
 import "@/styles/concepts/intelligence.css";
 import "@/styles/concepts/universe.css";
 import "@/styles/concepts/flow.css";

@@ -62,3 +62,6 @@
 :root:root[data-concept="flow"][data-theme="light"] .appShell .equationJourneyCaption { font-size: 14px; color: rgb(var(--ink)); }
 /* на телефоне отрезок уже 10 px, и рамка вокруг него читалась бы как цифра 0 */
 @media (max-width: 767px) { :root:root[data-concept="flow"][data-theme="light"] .appShell .equationJourneyStages > li.isCurrent .equationJourneyTrack { background: rgb(var(--ink)); box-shadow: none; } }
+
+/* Балл за вариант: спокойная полоса, как в «Твоём пути» */
+:root:root[data-concept="flow"][data-theme="light"] .appShell .examResult .examScore::after { content: ""; display: block; height: 12px; margin-top: 12px; border-radius: 999px; background: linear-gradient(rgb(var(--signal)) 0 0) 0 0 / calc(100% * var(--share)) 100% no-repeat rgb(var(--signal-soft)); }

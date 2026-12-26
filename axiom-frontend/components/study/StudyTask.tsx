@@ -144,7 +144,7 @@ export function StudyTask({ task, number, kind, api, nextLabel, nextBusy = false
         </form>
       )}
 
-      {result && <p role="status" className={result.correct ? "okFeedback" : "badFeedback"}><MathText text={result.verdict || (result.correct ? "Верно!" : "Пока неверно")} /></p>}
+      {result && <p role="status" className={result.correct ? "okFeedback" : "badFeedback answerMiss"}><MathText text={result.verdict || (result.correct ? "Верно!" : "Пока неверно")} /></p>}
       {hint && !result?.correct && (
         <div className="practiceHint" role="note" aria-label="Подсказка">
           {hint.hint && !hint.lesson && <MathText text={hint.hint} />}

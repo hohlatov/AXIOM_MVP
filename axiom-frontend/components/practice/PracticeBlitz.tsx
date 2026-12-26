@@ -135,7 +135,7 @@ export function PracticeBlitz({ branches, onExit, onTrain }: {
               <li key={r.task_id} className="border-t border-hairline pt-3 first:border-0 first:pt-0">
                 <p className="text-sm text-muted">Задание {i + 1}</p>
                 <p className="mt-1 text-base text-ink"><MathText text={r.statement} /></p>
-                <p className={`mt-1 text-base ${r.correct ? "text-teal" : r.skipped ? "text-muted" : "text-brick"}`}>
+                <p className={`mt-1 text-base ${r.correct ? "text-teal" : r.skipped ? "text-muted" : "missText text-brick"}`}>
                   {r.skipped ? "Пропущено" : `Твой ответ: ${r.answer}. ${r.correct ? "Верно" : "Неверно"}`}
                 </p>
               </li>

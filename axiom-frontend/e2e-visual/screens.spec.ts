@@ -326,6 +326,147 @@ test("study-together", async ({ browser }) => {
   await context.close();
 });
 
+// Неверный ответ: один спокойный вид в тренажёре и в задании ОГЭ, без красного
+test("result-miss", async ({ browser }) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  const look = (page: Page) => page.locator(".answerMiss").evaluate((p) => { const s = getComputedStyle(p); return [s.color, s.backgroundColor, s.borderColor, s.borderRadius, s.paddingTop, s.fontSize]; });
+  const seen: string[][] = [];
+  for (const name of ["practice", "task-wrong"]) {
+    const screen = SCREENS.find((s) => s.name === name)!;
+    const { context, page } = await openContext(browser, screen, "light", 375);
+    await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+    await replay(page, name);
+    if (name === "practice") {
+      const tape = JSON.parse(readFileSync(join(__dirname, "data", "practice.json"), "utf8"));
+      const progress = JSON.parse(tape.replies["GET /api/v1/practice/6/progress?branch=guided"][0].body);
+      await answerWith(page, "**/api/v1/practice/6/check", () => ({ correct: false, verdict: "Пока неверно", hint: "Сложи числители.", first_try: false, progress }));
+    }
+    await screen.open(page);
+    if (name === "practice") {
+      await page.getByLabel("Ответ", { exact: true }).fill("1");
+      await page.getByRole("button", { name: "Проверить" }).click();
+      await expect(page.getByRole("note", { name: "Подсказка" })).toBeVisible(); // следующий шаг на месте
+    }
+    await expect(page.locator(".answerMiss")).toBeVisible();
+    seen.push(await look(page));
+    await page.screenshot({ path: `test-results/concepts/${CONCEPT}/miss-${name}-375.png`, fullPage: true, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+    await context.close();
+  }
+  expect(seen[1]).toEqual(seen[0]);
+  expect(seen[0].slice(0, 3).filter((c) => /^rgb/.test(c)).filter((c) => { const [r, g, b] = c.match(/[\d.]+/g)!.map(Number); return r > g + 60 && r > b + 60; }), "красное").toEqual([]);
+});
+
+// Тренировка по номерам: пока ответа нет, главное – «Проверить», после верного ответа – «Следующий»
+test("result-oge-next", async ({ browser }) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  const screen = SCREENS.find((s) => s.name === "task")!;
+  const { context, page } = await openContext(browser, screen, "light", 1440);
+  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+  await replay(page, screen.name);
+  const reply = JSON.parse(JSON.parse(readFileSync(join(__dirname, "data", "task-wrong.json"), "utf8")).replies["POST /api/v1/oge/answer"][0].body);
+  await answerWith(page, "**/api/v1/oge/answer", () => ({ ...reply, is_correct: true, error_title: null, error_hint: null }));
+  await screen.open(page);
+  const color = (name: RegExp) => page.getByRole("button", { name }).evaluate((b) => getComputedStyle(b).backgroundColor);
+  const main = await color(/^Проверить$/);
+  expect(await color(/^Следующий/)).not.toBe(main);
+  await card(page).getByLabel("Ответ на задание 9").fill("1");
+  await card(page).getByRole("button", { name: "Проверить" }).click();
+  await expect(card(page).getByText("Верно", { exact: true })).toBeVisible();
+  await page.mouse.move(0, 0);
+  await expect.poll(() => color(/^Следующий/)).toBe(main);
+  await context.close();
+});
+
+/** Подписи кнопок цвета главной: сколько их и какие. */
+const mainButtons = async (page: Page) => {
+  await page.mouse.move(0, 0);
+  return page.locator(".appMain button").evaluateAll((all) => {
+    const probe = document.createElement("i");
+    probe.style.color = "rgb(var(--signal))";
+    document.body.append(probe);
+    const signal = getComputedStyle(probe).color;
+    probe.remove();
+    return all.filter((b) => b.checkVisibility() && !b.closest(".numberGrid") && getComputedStyle(b).backgroundColor === signal).map((b) => b.textContent!.trim());
+  });
+};
+
+// После варианта с ошибками главный шаг один – перерешать их; на невысоком телефоне он виден без прокрутки
+test("result-next-step", async ({ browser }) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  const screen = SCREENS.find((s) => s.name === "result")!;
+  const { context, page } = await openContext(browser, screen, "light", 375);
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+  await replay(page, screen.name);
+  await screen.open(page);
+  await page.evaluate(() => { window.scrollTo(0, 0); return document.fonts.ready; });
+  expect(await mainButtons(page)).toEqual(["Перерешать ошибки (10)"]);
+  const button = (await page.getByRole("button", { name: /^Перерешать ошибки/ }).boundingBox())!, tabs = (await page.locator(".mobileTabs").boundingBox())!;
+  expect(button.y + button.height).toBeLessThanOrEqual(tabs.y);
+  // перерешивание: сначала ответ (похожее задание в записи не загружается, остаётся исходное)
+  await page.getByRole("button", { name: /^Перерешать ошибки/ }).click();
+  await expect(page.getByRole("button", { name: "Проверить" })).toBeVisible();
+  await expect.poll(() => mainButtons(page)).toEqual(["Проверить"]);
+  await context.close();
+});
+
+// То же для задания с выбором ответа: пока вариант не выбран, «Следующее задание» не зовёт его пропустить
+test("result-retry-options", async ({ browser }) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  const screen = SCREENS.find((s) => s.name === "result")!;
+  const { context, page } = await openContext(browser, screen, "light", 1440);
+  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+  await replay(page, screen.name);
+  const tape = JSON.parse(readFileSync(join(__dirname, "data", "result.json"), "utf8"));
+  const review = JSON.parse(tape.replies[Object.keys(tape.replies).find((k) => k.endsWith("/review"))!][0].body);
+  review.items[0].task.options = ["1", "2"];
+  review.items = review.items.slice(0, 1); // ошибка одна, она же последняя
+  const reply = JSON.parse(JSON.parse(readFileSync(join(__dirname, "data", "task-wrong.json"), "utf8")).replies["POST /api/v1/oge/answer"][0].body);
+  await answerWith(page, "**/api/v1/oge/answer", () => ({ ...reply, is_correct: true, error_title: null, error_hint: null }));
+  await answerWith(page, "**/oge/variants/*/review", () => review);
+  await screen.open(page);
+  await page.getByRole("button", { name: /^Перерешать ошибки/ }).click();
+  await expect(page.getByRole("list", { name: "Варианты ответа" })).toBeVisible();
+  await expect.poll(() => mainButtons(page)).toEqual([]);
+  await page.getByRole("list", { name: "Варианты ответа" }).getByRole("button").first().click();
+  await expect.poll(() => mainButtons(page)).toEqual(["← К разбору"]);
+  await context.close();
+});
+
+// Идущий вариант: «Проверить», после верного ответа и у решённого номера – «Следующее задание», у решённого последнего – «Завершить»
+test("result-variant-next", async ({ browser }) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  const screen = SCREENS.find((s) => s.name === "result")!;
+  const { context, page } = await openContext(browser, screen, "light", 1440);
+  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+  await replay(page, screen.name);
+  const read = (name: string) => JSON.parse(readFileSync(join(__dirname, "data", `${name}.json`), "utf8")).replies;
+  const variant = JSON.parse(read("result")["GET /api/v1/oge/variants/current"][0].body);
+  await answerWith(page, "**/oge/variants/current", () => ({ ...variant, solved: [...variant.solved, 25], part2: { "25": 2 } }));
+  // решение на полный балл осталось от тренировки: в варианте №20 ещё не проверен
+  await answerWith(page, "**/oge/tasks/*/submission", () => ({ work: null, result: {
+    score: 2, max_score: 2, ai_used: true, verdict: "", strengths: [], issues: [], next_step: "", structural: { status: "not_applicable", findings: [] }, reference_solution: null, xp_awarded: 0, variant_points: null,
+  } }));
+  const reply = JSON.parse(read("task-wrong")["POST /api/v1/oge/answer"][0].body);
+  await answerWith(page, "**/api/v1/oge/answer", () => ({ ...reply, is_correct: true, counted: true, error_title: null, error_hint: null }));
+  await page.goto("/oge");
+  const pick = (n: number) => page.getByRole("button", { name: new RegExp(`^Задание ${n}(,|$)`) }).click();
+  await pick(6);
+  await expect.poll(() => mainButtons(page)).toEqual(["Проверить"]);
+  await page.getByLabel("Ответ на задание 6").fill("1");
+  await page.getByRole("button", { name: "Проверить" }).click();
+  await expect.poll(() => mainButtons(page)).toEqual(["Следующее задание →"]);
+  await pick(8);
+  await expect.poll(() => mainButtons(page)).toEqual(["Следующее задание →"]);
+  await pick(20);
+  await expect(page.getByRole("button", { name: "Проверить ещё раз" })).toBeEnabled();
+  await expect.poll(() => mainButtons(page)).toEqual(["Проверить ещё раз"]);
+  await pick(25);
+  await expect(page.getByRole("button", { name: "Проверить ещё раз" })).toBeEnabled();
+  await expect.poll(() => mainButtons(page)).toEqual(["Завершить"]);
+  await context.close();
+});
+
 test("concept-switch", async ({ browser }) => {
   test.skip(RECORD || process.env.NEXT_PUBLIC_CONCEPT_PREVIEW !== "1", "в обычной сборке переключателя нет");
   const context = await browser.newContext({ colorScheme: "dark" });

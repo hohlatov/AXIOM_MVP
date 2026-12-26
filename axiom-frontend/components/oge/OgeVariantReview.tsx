@@ -95,7 +95,7 @@ function ReviewRow({ item }: { item: OgeReviewItem }) {
     <details open={item.status !== "correct"} className="min-w-0 overflow-x-auto rounded-card border border-hairline bg-card p-4">
       <summary className="focus-ring flex cursor-pointer flex-wrap items-baseline justify-between gap-2">
         <span className="font-display text-lg font-semibold text-ink">Задание {task.number}</span>
-        <span className={`text-sm font-medium ${status.tone}`}>
+        <span data-status={item.status} className={`reviewStatus text-sm font-medium ${status.tone}`}>
           {status.label}{item.score !== null && <span className="ml-2 font-mono">{item.score} из {item.max_score}</span>}
         </span>
       </summary>

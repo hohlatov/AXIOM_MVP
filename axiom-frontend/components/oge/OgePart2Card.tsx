@@ -105,8 +105,10 @@ export function OgePart2Card({
   }
 
   const c = task.criteria;
+  // в варианте result может остаться от тренировки: верим только баллу варианта
+  const full = ((variantId ? best : result?.score) ?? 0) >= (result?.max_score ?? c?.max_score ?? 2);
   return (
-    <article aria-label={`Задание ${task.number}`} className="rounded-card border border-hairline bg-card p-5 sm:p-6">
+    <article aria-label={`Задание ${task.number}`} data-done={full ? "" : undefined} className="rounded-card border border-hairline bg-card p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-display text-[22px] font-bold leading-tight text-ink">
           Задание {task.number}{task.subtopic && <span className="ml-2.5 text-sm font-normal text-muted">{task.subtopic}</span>}

@@ -178,7 +178,7 @@ function SkillTaskCard({ task, onNext }: { task: SkillTask; onNext: () => void }
 }
 
 function AnswerResult({ result }: { result: SkillAnswer }) {
-  const tone = result.assessment === "correct" ? "bg-teal-soft text-teal" : result.assessment === null ? "bg-paper text-ink" : "bg-paper text-ink";
+  const tone = result.assessment === "correct" ? "bg-teal-soft text-teal" : result.assessment === null ? "bg-paper text-ink" : "answerMiss bg-paper text-ink";
   const title = result.assessment === "correct" ? "Верно" : result.assessment === "partial" ? "Частично верно"
     : result.assessment === "incorrect" ? "Пока неверно" : "Самопроверка";
   return (

@@ -557,7 +557,7 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
         </div>
       ) : (
         <div className="mt-5">
-          <div className="rounded-lg bg-paper px-4 py-3 text-sm text-ink">Не сошлось. Разберём, где расхождение?</div>
+          <div className="answerMiss rounded-lg bg-paper px-4 py-3 text-sm text-ink">Не сошлось. Разберём, где расхождение?</div>
           <ErrorHint title={result.error_title} hint={result.error_hint} className="mt-3" />
           {showSolution && (
             <div className="mt-4 space-y-2 text-sm">

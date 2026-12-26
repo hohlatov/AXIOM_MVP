@@ -77,7 +77,7 @@ export function OgeTogether({ taskId, number }: { taskId: string; number: number
               <span className="max-w-[85%] rounded-lg bg-raised px-3 py-1.5 font-mono text-ink">
                 {m.text}
                 {m.ok === true && <span className="ml-2 text-teal" aria-label="шаг верный">✓</span>}
-                {m.ok === false && <span className="ml-2 text-brick" aria-label="в шаге ошибка">✗</span>}
+                {m.ok === false && <span className="missText ml-2 text-brick" aria-label="в шаге ошибка">✗</span>}
               </span>
             )}
           </li>
