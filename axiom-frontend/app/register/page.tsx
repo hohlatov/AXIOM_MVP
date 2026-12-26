@@ -1,11 +1,11 @@
 "use client";
 
-import { Logo } from "@/components/Logo";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth, ApiError } from "@/lib/auth";
-import { Button, TextField } from "@/components/ui";
+import { AuthPage } from "@/components/AuthPage";
+import { Button, PasswordField, TextField } from "@/components/ui";
 import { ConsentText } from "@/components/ConsentText";
 
 export default function RegisterPage() {
@@ -47,85 +47,77 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-dot-grid flex items-center justify-center px-4">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <Logo className="text-2xl" />
-          <p className="mt-2 text-sm text-muted">Регистрация ученика</p>
-        </div>
-
-        <form
-          onSubmit={handleSubmit}
-          className="bg-card border border-hairline rounded-card p-6 space-y-4"
-        >
-          <label className="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
-            <input type="checkbox" checked={asParent} onChange={(e) => setAsParent(e.target.checked)} className="focus-ring" />
-            Я родитель, регистрирую ребёнка
-          </label>
-          {asParent && (
-            <p className="text-xs text-muted leading-relaxed">
-              Почта ребёнка будет его логином, пароль придумайте сами. На вашу почту придёт письмо с подтверждением,
-              потом по воскресеньям отчёт о подготовке.
-            </p>
-          )}
-          <TextField
-            label={asParent ? "Почта ребёнка (логин)" : "Email"}
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <TextField
-            label={asParent ? "Пароль для ребёнка" : "Пароль"}
-            type="password"
-            autoComplete="new-password"
-            placeholder="Минимум 8 символов"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          {asParent && (
-            <TextField
-              label="Ваша почта для еженедельного отчёта"
-              type="email"
-              autoComplete="off"
-              value={parentEmail}
-              onChange={(e) => setParentEmail(e.target.value)}
-            />
-          )}
-          <label className="block">
-            <span className="block text-sm font-medium text-ink mb-1.5">Класс</span>
-            <select
-              value={grade}
-              onChange={(e) => setGrade(e.target.value)}
-              className="focus-ring w-full rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
-            >
-              <option value="9">9 класс</option>
-              <option value="8">8 класс</option>
-              <option value="10">10 класс</option>
-              <option value="11">11 класс</option>
-            </select>
-          </label>
-          <label className="flex items-start gap-2.5 text-sm text-ink cursor-pointer">
-            <input
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              className="mt-0.5 focus-ring"
-            />
-            <ConsentText />
-          </label>
-          {error && <p className="text-sm text-brick">{error}</p>}
-          <Button type="submit" disabled={submitting} className="w-full">
-            {submitting ? "Создаём аккаунт…" : "Создать аккаунт"}
-          </Button>
-          <p className="text-center text-sm text-muted pt-1">
-            <Link href="/login" className="text-sigtext hover:underline focus-ring rounded">
-              Уже есть аккаунт? Войти
-            </Link>
+    <AuthPage title="Регистрация ученика">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-card border border-hairline rounded-card p-6 space-y-4"
+      >
+        <label className="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
+          <input type="checkbox" checked={asParent} onChange={(e) => setAsParent(e.target.checked)} className="focus-ring" />
+          Я родитель, регистрирую ребёнка
+        </label>
+        {asParent && (
+          <p className="text-xs text-muted leading-relaxed">
+            Почта ребёнка будет его логином, пароль придумайте сами. На вашу почту придёт письмо с подтверждением,
+            потом по воскресеньям отчёт о подготовке.
           </p>
-        </form>
-      </div>
-    </div>
+        )}
+        <TextField
+          label={asParent ? "Почта ребёнка (логин)" : "Email"}
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <PasswordField
+          label={asParent ? "Пароль для ребёнка" : "Пароль"}
+          autoComplete="new-password"
+          placeholder="Минимум 8 символов"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        {asParent && (
+          <TextField
+            label="Ваша почта для еженедельного отчёта"
+            type="email"
+            autoComplete="off"
+            value={parentEmail}
+            onChange={(e) => setParentEmail(e.target.value)}
+          />
+        )}
+        <label className="block">
+          <span className="block text-sm font-medium text-ink mb-1.5">Класс</span>
+          <select
+            value={grade}
+            onChange={(e) => setGrade(e.target.value)}
+            className="focus-ring w-full rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
+          >
+            <option value="9">9 класс</option>
+            <option value="8">8 класс</option>
+            <option value="10">10 класс</option>
+            <option value="11">11 класс</option>
+          </select>
+        </label>
+        <label className="flex items-start gap-2.5 text-sm text-ink cursor-pointer">
+          <input
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            className="mt-0.5 focus-ring"
+          />
+          <ConsentText />
+        </label>
+        {error && <p role="alert" className="text-sm text-brick">{error}</p>}
+        <Button type="submit" disabled={submitting} className="w-full">
+          {submitting ? "Создаём аккаунт…" : "Создать аккаунт"}
+        </Button>
+        <p className="text-center text-sm text-muted pt-1">
+          <Link href="/login" className="inline-block py-2 -my-2 text-sigtext hover:underline focus-ring rounded">
+            Уже есть аккаунт? Войти
+          </Link>
+        </p>
+      </form>
+    </AuthPage>
   );
 }

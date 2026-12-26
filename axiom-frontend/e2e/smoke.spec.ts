@@ -54,7 +54,54 @@ test("неверный пароль: ошибка на форме, ученик 
   await page.getByLabel("Пароль").fill("wrong-password-1");
   await page.getByRole("button", { name: "Войти", exact: true }).click();
   await expect(page.locator("p.text-brick")).toBeVisible();
+  await expect(page.locator("p.text-brick")).toHaveAttribute("role", "alert"); // ошибку произносит экранный диктор
   await expect(page).toHaveURL(/\/login$/);
+});
+
+test("страницы входа: заголовок и основная область", async ({ page }) => {
+  for (const [url, title] of [["/login", "Вход"], ["/register", "Регистрация ученика"],
+    ["/forgot-password", "Восстановление пароля"], ["/reset-password?token=e2e", "Новый пароль"]]) {
+    await page.goto(url);
+    await expect(page.getByRole("main").getByRole("heading", { level: 1, name: title })).toBeVisible();
+  }
+});
+
+test("пароль можно показать и скрыть, на отправку формы это не влияет", async ({ page }) => {
+  await page.goto("/login");
+  const field = page.getByLabel("Пароль");
+  await field.fill("wrong-password-1");
+  await expect(field).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Показать" }).click();
+  await expect(field).toHaveAttribute("type", "text");
+  await expect(field).toHaveValue("wrong-password-1");
+  await expect(page.locator("p.text-brick")).toHaveCount(0); // форма не отправилась
+  await page.getByRole("button", { name: "Скрыть" }).click();
+  await expect(field).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Показать" }).click();
+  await page.getByRole("button", { name: "Войти", exact: true }).click(); // почта пуста: на сервер запрос не уходит
+  await expect(page.locator("p.text-brick")).toHaveText("Заполните email и пароль");
+  await expect(field).toHaveAttribute("type", "password"); // после отправки пароль снова скрыт
+});
+
+test("восстановление пароля: сбой связи – ошибка, а не «ссылка отправлена»", async ({ page }) => {
+  let online = false; // сервер не трогаем: у него лимит 5 запросов в час с одного адреса
+  await page.route("**/auth/password-reset/request", async (route) => {
+    if (!online) return route.abort();
+    const headers = {
+      "access-control-allow-origin": (await route.request().headerValue("origin")) ?? "*",
+      "access-control-allow-credentials": "true",
+      "access-control-allow-headers": "content-type,x-requested-with,idempotency-key",
+    };
+    return route.fulfill({ status: 202, headers, json: { detail: "ok" } });
+  });
+  await page.goto("/forgot-password");
+  await page.getByLabel("Email").fill(`e2e_nobody_${stamp}@example.com`);
+  await page.getByRole("button", { name: "Отправить ссылку" }).click();
+  await expect(page.locator("p.text-brick")).toHaveText(/Не удалось отправить/);
+  await expect(page.locator("p.text-brick")).toHaveAttribute("role", "alert");
+  online = true;
+  await page.getByRole("button", { name: "Отправить ссылку" }).click();
+  await expect(page.getByRole("status")).toContainText("отправлена ссылка");
 });
 
 test("регистрация требует согласия родителя", async ({ page }) => {

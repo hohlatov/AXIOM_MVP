@@ -1,6 +1,6 @@
 "use client";
 
-import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, forwardRef } from "react";
+import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, forwardRef, useEffect, useId, useRef, useState } from "react";
 
 /* Классы ui-button* сами ничего не меняют: по ним дизайн-концепции находят кнопки (styles/components.css). */
 
@@ -51,3 +51,41 @@ export const TextField = forwardRef<
     </label>
   );
 });
+
+/** Пароль с кнопкой «Показать». Кнопка вне <label>, чтобы не попасть в имя поля; к какому полю она относится, говорит описание. */
+export function PasswordField({ label, ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "id" | "className"> & { label: string }) {
+  const id = useId();
+  const [visible, setVisible] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const form = input.current?.form, hide = () => setVisible(false);     // после отправки пароль на экране не остаётся
+    form?.addEventListener("submit", hide);
+    return () => form?.removeEventListener("submit", hide);
+  }, []);
+  return (
+    <div>
+      <label id={`${id}-label`} htmlFor={id} className="block text-sm font-medium text-ink mb-1.5">{label}</label>
+      <div className="relative">
+        {/* spellCheck: браузер не должен отправлять открытый пароль на проверку правописания; ms-reveal – своя кнопка Edge */}
+        <input
+          {...props}
+          ref={input}
+          id={id}
+          type={visible ? "text" : "password"}
+          spellCheck={false}
+          autoCapitalize="none"
+          autoCorrect="off"
+          className="focus-ring w-full rounded-lg border border-hairline bg-card py-2.5 pl-3.5 pr-28 text-sm text-ink placeholder:text-muted [&::-ms-reveal]:hidden"
+        />
+        <button
+          type="button"
+          onClick={() => setVisible((v) => !v)}
+          aria-describedby={`${id}-label`}
+          className="focus-ring absolute inset-y-0 right-0 rounded-lg px-3.5 text-sm font-medium text-sigtext hover:underline"
+        >
+          {visible ? "Скрыть" : "Показать"}
+        </button>
+      </div>
+    </div>
+  );
+}

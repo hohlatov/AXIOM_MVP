@@ -1,11 +1,11 @@
 "use client";
 
-import { Logo } from "@/components/Logo";
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { apiFetch, ApiError } from "@/lib/api";
-import { Button, TextField } from "@/components/ui";
+import { AuthPage } from "@/components/AuthPage";
+import { Button, PasswordField } from "@/components/ui";
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -55,7 +55,7 @@ function ResetPasswordForm() {
   if (!token) {
     return (
       <div className="text-center">
-        <p className="text-sm text-brick">
+        <p role="alert" className="text-sm text-brick">
           Ссылка недействительна. Проверьте, что перешли по полной ссылке из письма.
         </p>
         <Link
@@ -70,7 +70,7 @@ function ResetPasswordForm() {
 
   if (done) {
     return (
-      <p className="text-sm text-teal text-center">
+      <p role="status" className="text-sm text-teal text-center">
         Пароль обновлён! Перенаправляем на вход…
       </p>
     );
@@ -78,23 +78,21 @@ function ResetPasswordForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <TextField
+      <PasswordField
         label="Новый пароль"
-        type="password"
         autoComplete="new-password"
         placeholder="Минимум 8 символов"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <TextField
+      <PasswordField
         label="Повторите пароль"
-        type="password"
         autoComplete="new-password"
         placeholder="Ещё раз"
         value={confirm}
         onChange={(e) => setConfirm(e.target.value)}
       />
-      {error && <p className="text-sm text-brick">{error}</p>}
+      {error && <p role="alert" className="text-sm text-brick">{error}</p>}
       <Button type="submit" disabled={submitting} className="w-full">
         {submitting ? "Сохраняем…" : "Сохранить новый пароль"}
       </Button>
@@ -104,18 +102,12 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen bg-dot-grid flex items-center justify-center px-4">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <Logo className="text-2xl" />
-          <p className="mt-2 text-sm text-muted">Новый пароль</p>
-        </div>
-        <div className="bg-card border border-hairline rounded-card p-6">
-          <Suspense fallback={<p className="text-sm text-muted">Загрузка…</p>}>
-            <ResetPasswordForm />
-          </Suspense>
-        </div>
+    <AuthPage title="Новый пароль">
+      <div className="bg-card border border-hairline rounded-card p-6">
+        <Suspense fallback={<p className="text-sm text-muted">Загрузка…</p>}>
+          <ResetPasswordForm />
+        </Suspense>
       </div>
-    </div>
+    </AuthPage>
   );
 }
