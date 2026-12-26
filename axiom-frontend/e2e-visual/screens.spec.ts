@@ -223,6 +223,8 @@ for (const width of [...WIDTHS, 1024, 1366]) test(`trajectory-statuses-${width}`
     return title.scrollWidth > title.clientWidth || (s.left < t.right && t.left < s.right && s.top < t.bottom - 1 && t.top < s.bottom - 1);
   }).map((li) => li.textContent));
   expect(broken, "подписи налезают").toEqual([]);
+  const narrow = await list.evaluate((el) => [...el.querySelectorAll("li a")].filter((x) => getComputedStyle(x).display.startsWith("inline")).map((x) => x.textContent!.trim().slice(0, 40)));
+  expect(narrow, "строка темы сжалась по тексту").toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "прокрутка вбок").toBeLessThanOrEqual(0);
   await list.screenshot({ path: `test-results/concepts/${CONCEPT}/trajectory-${width}.png`, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
   await context.close();
@@ -465,6 +467,159 @@ test("result-variant-next", async ({ browser }) => {
   await expect(page.getByRole("button", { name: "Проверить ещё раз" })).toBeEnabled();
   await expect.poll(() => mainButtons(page)).toEqual(["Завершить"]);
   await context.close();
+});
+
+// ---------- доступность: каждый экран на шести ширинах, крупный текст, клавиатура ----------
+type Found = { rule: string; what: string };
+type AccessScreen = Screen & { tape: string };
+
+/** Вторая часть ОГЭ после проверки: критерии и образец раскрыты, видны редакторы решения. Записи нет, ответы подставляем. */
+const part2 = (n: number): AccessScreen => ({ name: `part2-${n}`, tape: "result", student: "masha", open: async (page) => {
+  await answerWith(page, "**/oge/tasks/*/submission", () => ({ work: null, result: {
+    score: 1, max_score: 2, ai_used: true, verdict: "Ход решения верный, в ответе ошибка.", strengths: ["Верно выбран способ"], issues: ["Проверь знак"], next_step: "Пересчитай последний шаг.",
+    structural: { status: "not_applicable", findings: [] }, reference_solution: "Образец решения: $x=5$.", xp_awarded: 0, variant_points: null,
+  } }));
+  await page.goto("/oge");
+  await page.getByRole("button", { name: new RegExp(`^Задание ${n}(,|$)`) }).click();
+  await expect(page.getByRole("button", { name: "Проверить ещё раз" })).toBeEnabled();
+  for (const name of ["Критерии оценивания", "Образец решения"]) {
+    const block = page.locator("details", { has: page.locator("summary", { hasText: name }) });
+    if (await block.getAttribute("open") === null) await block.locator("summary").click();
+  }
+} });
+const ACCESS_SCREENS: AccessScreen[] = [...SCREENS.map((s) => ({ ...s, tape: s.name })), part2(20), part2(22), part2(23)];
+
+/** Экран в концепции без анимаций. Если концепция не включилась или ответа нет в записи, тест падает, а не проверяет другую страницу. */
+async function openConcept(browser: Browser, screen: AccessScreen, width: number) {
+  const { context, page } = await openContext(browser, screen, "light", width);
+  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+  const unknown = await replay(page, screen.tape);
+  await screen.open(page);
+  await page.waitForLoadState("networkidle");
+  await page.addStyleTag({ content: "*, *::before, *::after { animation: none !important; transition: none !important; }" });
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.locator("html").getAttribute("data-concept")).toBe(CONCEPT);
+  expect(unknown, "запросы, которых нет в записи").toEqual([]);
+  return { context, page };
+}
+
+/** Мелкий текст, мелкие цели нажатия и обрезанный текст. */
+const measure = (page: Page, phone: boolean) => page.evaluate((onPhone): Found[] => {
+  const out: Found[] = [];
+  const name = (e: Element) => `${e.tagName.toLowerCase()}.${String(e.getAttribute("class") ?? "").split(/\s+/).slice(0, 3).join(".")} «${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 40)}»`;
+  const shown = (e: Element) => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && !e.closest(".conceptSwitch, .sr-only, .katex, svg, [aria-hidden=true]");
+  const min = onPhone ? 44 : 24;
+  for (const e of document.querySelectorAll("body *")) {
+    if (!shown(e)) continue;
+    const s = getComputedStyle(e), r = e.getBoundingClientRect();
+    if (r.width <= 1 || r.height <= 1 || s.clipPath === "inset(50%)" || s.clip !== "auto") continue; // спрятано для диктора
+    const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim());
+    if (own && parseFloat(s.fontSize) < 12) out.push({ rule: "текст мельче 12 px", what: `${s.fontSize} ${name(e)}` });
+    if (own && s.textOverflow !== "ellipsis" && s.overflowX === "hidden" && e.scrollWidth > e.clientWidth + 1) out.push({ rule: "текст обрезан сбоку", what: name(e) });
+    if (own && s.overflowY === "hidden" && e.scrollHeight > e.clientHeight + 3) out.push({ rule: "текст обрезан снизу", what: name(e) });
+    if (e.matches("a[href], button, input, select, textarea, summary, [role=button], [role=tab]")) {
+      const label = e.matches("input") ? e.closest("label")?.getBoundingClientRect() : undefined;
+      const around = getComputedStyle(e, "::after"); // область нажатия больше самого значка
+      const extra = around.content !== "none" && around.position === "absolute" ? Math.max(0, -parseFloat(around.top)) * 2 : 0;
+      const w = Math.max(r.width + extra, label?.width ?? 0), h = Math.max(r.height + extra, label?.height ?? 0);
+      const inText = e.matches("a") && s.display === "inline" && e.parentElement!.textContent!.trim() !== e.textContent!.trim();
+      if (!inText && (h < min - 0.1 || w < min - 0.1)) out.push({ rule: `цель нажатия меньше ${min} px`, what: `${Math.round(w)}×${Math.round(h)} ${name(e)}` });
+    }
+  }
+  return out;
+}, phone);
+
+/** Что вылезает за правый край: иначе по одному числу причину не найти. */
+const outside = (page: Page) => page.evaluate(() => [...document.querySelectorAll(".appMain *, main *")]
+  .filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1 && !e.closest(".katex"))
+  .slice(0, 5).map((e) => `${e.tagName.toLowerCase()}.${String(e.getAttribute("class") ?? "").slice(0, 60)}`).join(" > "));
+
+const axe = () => readFileSync(join(__dirname, "..", "node_modules", "axe-core", "axe.min.js"), "utf8");
+const lines = (found: Found[]) => [...new Set(found.map((f) => `${f.rule}: ${f.what}`))];
+
+for (const screen of ACCESS_SCREENS) test(`a11y-${screen.name}`, async ({ browser }, info) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.setTimeout(120_000);
+  const problems: string[] = [];
+  for (const width of [320, 375, 720, 768, 1024, 1440]) { // 720 – это 1440 при масштабе страницы 200 %
+    const { context, page } = await openConcept(browser, screen, width);
+    const aside = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (await aside() > 0) problems.push(`${width}: прокрутка вбок ${await aside()} px: ${await outside(page)}`);
+    problems.push(...lines(await measure(page, width < 768)).map((x) => `${width}: ${x}`));
+    if (width === 375 || width === 1440) {
+      await page.evaluate(axe());
+      const found = await page.evaluate(async () => {
+        type Rule = { id: string; nodes: { target: string[]; failureSummary: string }[] };
+        const r = await (window as unknown as { axe: { run: (c: object, o: object) => Promise<{ violations: Rule[]; incomplete: Rule[] }> } }).axe
+          // прокручиваемые блоки Chrome и Firefox сами делают доступными с клавиатуры, axe этого не учитывает. В Safari не так: там не проверено
+          .run({ exclude: [[".conceptSwitch"]] }, { rules: { "scrollable-region-focusable": { enabled: false } }, runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] });
+        return {
+          bad: r.violations.flatMap((v) => v.nodes.slice(0, 4).map((n) => `${v.id} ${n.target.join(" ")} ${/contrast of [\d.]+/.exec(n.failureSummary)?.[0] ?? ""}`)),
+          unsure: r.incomplete.filter((v) => v.id === "color-contrast").flatMap((v) => v.nodes.map((n) => n.target.join(" "))),
+        };
+      });
+      problems.push(...found.bad.map((x) => `${width}: axe ${x}`));
+      // контраст на градиенте axe не считает: не ошибка, но список виден в отчёте (--reporter=json)
+      for (const x of found.unsure) info.annotations.push({ type: "контраст проверить глазами", description: `${width}: ${x}` });
+      // крупный шрифт в настройках браузера: растут размеры в rem, размеры в px остаются – для них проверяется ширина 720
+      await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+      if (await aside() > 0) problems.push(`${width}, текст 200 %: прокрутка вбок ${await aside()} px: ${await outside(page)}`);
+      problems.push(...lines((await measure(page, width < 768)).filter((f) => f.rule.startsWith("текст обрезан"))).map((x) => `${width}, текст 200 %: ${x}`));
+    }
+    await context.close();
+  }
+  expect(problems).toEqual([]);
+});
+
+// С клавиатуры, от первого элемента до последнего: при фокусе появляется видимая рамка, шапка и нижнее меню элемент не закрывают, фокус не ходит по кругу
+for (const screen of ACCESS_SCREENS) test(`keyboard-${screen.name}`, async ({ browser }) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.setTimeout(120_000);
+  const problems: string[] = [];
+  for (const width of [375, 1440]) {
+    const { context, page } = await openConcept(browser, screen, width);
+    await page.evaluate(() => {
+      // обход – с начала страницы, а не с места последнего нажатия
+      const start = document.createElement("button");
+      document.body.prepend(start);
+      start.focus();
+      start.remove();
+      window.scrollTo(0, 0);
+      // вид без фокуса: обычная тень кнопки – не рамка
+      const look = (e: Element) => { const s = getComputedStyle(e); return { outline: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`, shadow: s.boxShadow }; };
+      const before = new Map([...document.querySelectorAll("body *")].map((e) => [e, look(e)]));
+      Object.assign(window, { focusLook: look, focusBefore: before, focusSeen: new Set() });
+    });
+    let last = "", done = false, count = 0;
+    for (let i = 0; i < 300 && !done; i++) {
+      await page.keyboard.press("Tab");
+      const f = await page.evaluate(() => {
+        const w = window as unknown as { focusLook: (e: Element) => { outline: string; shadow: string }; focusBefore: Map<Element, { outline: string; shadow: string }>; focusSeen: Set<Element> };
+        const e = document.activeElement as HTMLElement;
+        if (!e || e === document.body) return null;
+        const again = w.focusSeen.has(e);
+        w.focusSeen.add(e);
+        const s = getComputedStyle(e), r = e.getBoundingClientRect(), now = w.focusLook(e), was = w.focusBefore.get(e) ?? { outline: "", shadow: "none" };
+        const seen = (color: string) => (color.match(/(rgba?|color)\([^)]*\)/g) ?? []).some((c) => { const n = c.match(/[\d.]+/g)!; return n.length < 4 || Number(n[3]) > 0.5; });
+        const at = document.elementFromPoint(Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), Math.min(Math.max(r.top + r.height / 2, 0), innerHeight - 1));
+        const over = at?.closest(".mobileTop, .mobileTabs");
+        return { id: `${e.tagName} «${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 40)}»`, own: !!e.closest(".conceptSwitch, nextjs-portal"), again,
+          ring: (now.outline !== was.outline && s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 && seen(s.outlineColor)) || (now.shadow !== was.shadow && seen(now.shadow)),
+          hidden: !!over && !over.contains(e) };
+      });
+      if (!f) { done = true; break; }
+      if (f.again) { problems.push(`${width}: фокус вернулся на ${f.id} после ${last}`); break; }
+      last = f.id;
+      if (f.own) continue;
+      count++;
+      if (!f.ring) problems.push(`${width}: нет рамки ${f.id}`);
+      if (f.hidden) problems.push(`${width}: закрыт меню ${f.id}`);
+    }
+    if (!done) problems.push(`${width}: обход не дошёл до конца, последний ${last}`);
+    if (count < 3) problems.push(`${width}: с клавиатуры доступно только ${count}`);
+    await context.close();
+  }
+  expect([...new Set(problems)]).toEqual([]);
 });
 
 test("concept-switch", async ({ browser }) => {

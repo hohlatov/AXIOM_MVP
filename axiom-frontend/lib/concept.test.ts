@@ -49,7 +49,7 @@ it("у концепций один и тот же набор основных т
 });
 
 it("общие стили не задевают нынешний вид и тёмную тему", () => {
-  for (const file of ["components.css", "home.css", "trajectory.css", "practice.css", "result.css", "bridge.css"]) {
+  for (const file of ["components.css", "home.css", "trajectory.css", "practice.css", "result.css", "access.css", "bridge.css"]) {
     const text = css(file).replace(/\/\*[\s\S]*?\*\//g, "");
     const rules = text.replace(/\{[^{}]*\}/g, "|").split(/[|{}]/).map((s) => s.trim())
       .filter((s) => s && !s.startsWith("@") && !s.includes(".conceptSwitch"));
