@@ -67,3 +67,14 @@
   :root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory .trajectoryCheck { grid-column: 4; color: rgb(var(--muted)); }
   :root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory .trajectoryTime { grid-column: 5; color: rgb(var(--muted)); text-align: right; font-variant-numeric: tabular-nums; }
 }
+
+/* «Твой путь» – линейка номеров; название этапа – в подписи снизу, для диктора названия остаются */
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .equationJourneyScroller { padding: 10px 0 6px; }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .equationJourneyStages { grid-template-columns: repeat(var(--stage-count), minmax(34px, 1fr)); min-width: calc(var(--stage-count) * 34px); }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .equationJourneyStages > li { height: 36px; padding: 0; }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .equationJourneyTrack { top: 16px; height: 4px; border-radius: 0; }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .equationJourneyNode { top: 5px; right: calc(50% - 13px); width: 26px; height: 26px; border: 1px solid rgb(var(--field-line)); border-radius: 6px; background: rgb(var(--card)); box-shadow: none; font-variant-numeric: tabular-nums; }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .isCurrent .equationJourneyNode { border-color: rgb(var(--signal)); box-shadow: 0 0 0 2px rgb(var(--signal)); }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .isComplete .equationJourneyNode { border-color: transparent; background: rgb(var(--signal)); }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell :is(.equationJourneyName, .equationJourneyStatus) { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .equationJourneyCaption { margin-top: 4px; }

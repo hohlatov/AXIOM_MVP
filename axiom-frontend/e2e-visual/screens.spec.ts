@@ -228,6 +228,104 @@ for (const width of [...WIDTHS, 1024, 1366]) test(`trajectory-statuses-${width}`
   await context.close();
 });
 
+/** Свой ответ сервера вместо записанного. */
+const answerWith = (page: Page, url: string, body: () => unknown) => page.route(url, async (route) => {
+  if (route.request().method() === "OPTIONS") return route.fallback();
+  const origin = (await route.request().headerValue("origin")) ?? "*";
+  await route.fulfill({ json: body(), headers: { "access-control-allow-origin": origin, "access-control-allow-credentials": "true" } });
+});
+
+// Урок и тренажёр на телефоне: по номерам и знакам легко попасть, широкие формулы не обрезаны и не двигают страницу.
+// В записанных данных формулы короткие, поэтому подставляем самые широкие из банков заданий
+const WIDE = [
+  String.raw`Постройте график функции \[y=\begin{cases}-x^2-10x-20,&x\ge -7,\\x+8,&x<-7.\end{cases}\] и ответьте на вопрос.`,
+  String.raw`Пары: $(4;6),(5;5),(6;4),(1;6),(2;5),(3;4),(4;3),(5;2),(6;1)$.`,
+  String.raw`Найдите $\sqrt{\dfrac{\dfrac{a^2+2ab+b^2}{a-b}+\dfrac{a^2-2ab+b^2}{a+b}}{\dfrac{1}{a^2-b^2}+\dfrac{1}{a^2+b^2}}+\dfrac{1234567}{89}}$ и запишите ответ.`,
+].join(" ");
+for (const [name, field, grid] of [["practice", "statement", ".skillsNumberGrid"], ["task", "question", ".numberGrid"]] as const) for (const options of [false, true]) {
+  test(`study-${name}${options ? "-options" : ""}-375`, async ({ browser }) => {
+    test.skip(RECORD || !CONCEPT, "только для концепций");
+    const screen = SCREENS.find((s) => s.name === name)!;
+    const { context, page } = await openContext(browser, screen, "light", 375);
+    await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+    await replay(page, name);
+    const key = name === "practice" ? "POST /api/v1/practice/6/next" : "GET /api/v1/oge/numbers/9";
+    await answerWith(page, `**${key.split(" ")[1]}`, () => {
+      const tape = JSON.parse(readFileSync(join(__dirname, "data", `${name}.json`), "utf8"));
+      const body = JSON.parse(tape.replies[key][0].body);
+      const task = body.tasks?.[0] ?? body;
+      task[field] = WIDE;
+      if (options) task.options = [WIDE, "$1$"];
+      return body;
+    });
+    if (options) {
+      await page.goto(name === "practice" ? "/practice" : "/oge?number=9");
+      await expect(page.locator("article").getByText("Пары:").nth(1)).toBeVisible();
+    } else await screen.open(page);
+    await expect(page.locator("html")).toHaveAttribute("data-concept", CONCEPT!);
+    await page.evaluate(() => document.fonts.ready);
+
+    await expect(page.locator(`${grid} button`)).toHaveCount(name === "practice" ? 25 : 21);
+    const small = await page.locator(`${grid} button, .mathTextToolbar button, .practiceDifficulty button, article ol button`).evaluateAll((all) =>
+      all.map((b) => ({ text: b.textContent, r: b.getBoundingClientRect() })).filter(({ r }) => r.width < 43.9 || r.height < 43.9).map(({ text }) => text));
+    expect(small, "кнопки меньше 44 px").toEqual([]);
+
+    const formulas = await page.locator("article .katex-base").evaluateAll((all) => all.map((base) => {
+      let box = base.parentElement!;
+      while (!/auto|scroll/.test(getComputedStyle(box).overflowX)) { if (box === document.body) return "нет прокрутки"; box = box.parentElement!; }
+      const f = base.getBoundingClientRect(), b = box.getBoundingClientRect();
+      const reachable = f.right - b.left + box.scrollLeft <= box.scrollWidth + 1;
+      const whole = f.top >= b.top - 0.5 && f.bottom <= b.bottom + 0.5 && box.scrollHeight <= box.clientHeight + 1;
+      return !reachable ? "справа не долистать" : !whole ? `срезана по высоте: ${box.scrollHeight} из ${box.clientHeight}` : box.scrollWidth > box.clientWidth ? "прокрутка" : "целиком";
+    }));
+    expect(formulas).toContain("прокрутка"); // широкая формула на месте, иначе проверять нечего
+    expect(formulas.filter((x) => !["прокрутка", "целиком"].includes(x))).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "прокрутка вбок").toBeLessThanOrEqual(0);
+    await page.screenshot({ path: `test-results/concepts/${CONCEPT}/study-${name}${options ? "-options" : ""}-375.png`, fullPage: true, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+    await context.close();
+  });
+}
+
+// Одно главное действие: до ответа «Проверить», после верного ответа «Следующее задание». Вердикт с формулой – с теми же полями, что и без неё
+test("study-next-action", async ({ browser }) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  const screen = SCREENS.find((s) => s.name === "practice")!;
+  const { context, page } = await openContext(browser, screen, "light", 1440);
+  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+  await replay(page, screen.name);
+  const tape = JSON.parse(readFileSync(join(__dirname, "data", `${screen.name}.json`), "utf8"));
+  const progress = JSON.parse(tape.replies["GET /api/v1/practice/6/progress?branch=guided"][0].body);
+  await answerWith(page, "**/api/v1/practice/6/check", () => ({ correct: true, verdict: "Верно: $\\frac{4}{5}$", first_try: true, progress }));
+  await screen.open(page);
+  const color = (name: string) => page.getByRole("button", { name }).evaluate((b) => getComputedStyle(b).backgroundColor);
+  const main = await color("Проверить");
+  expect(await color("Следующее задание")).not.toBe(main);
+  await page.getByLabel("Ответ", { exact: true }).fill("4/5");
+  await page.getByRole("button", { name: "Проверить" }).click();
+  const verdict = page.locator(".okFeedback");
+  await expect(verdict).toBeVisible();
+  expect(await verdict.evaluate((p) => getComputedStyle(p).paddingTop)).toBe("10px");
+  await page.mouse.move(0, 0);
+  await expect.poll(() => color("Следующее задание")).toBe(main);
+  await context.close();
+});
+
+// Диалог «Решаем вместе» с формулами прокручивается вверх, к прежним репликам
+test("study-together", async ({ browser }) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  const screen = SCREENS.find((s) => s.name === "task")!;
+  const { context, page } = await openContext(browser, screen, "light", 375);
+  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+  await replay(page, screen.name);
+  await answerWith(page, "**/api/v1/oge/together", () => ({ reply: `${WIDE} ${WIDE}`, step_ok: null, done: false, ai_used: true }));
+  await screen.open(page);
+  await page.getByRole("button", { name: "Решаем вместе" }).click();
+  const list = page.getByRole("region", { name: "Решаем вместе" }).locator("ol");
+  await expect(list.locator(".katex").first()).toBeAttached();
+  expect(await list.evaluate((ol) => ({ y: getComputedStyle(ol).overflowY, long: ol.scrollHeight > ol.clientHeight, wide: ol.scrollWidth > ol.clientWidth }))).toEqual({ y: "auto", long: true, wide: false });
+  await context.close();
+});
+
 test("concept-switch", async ({ browser }) => {
   test.skip(RECORD || process.env.NEXT_PUBLIC_CONCEPT_PREVIEW !== "1", "в обычной сборке переключателя нет");
   const context = await browser.newContext({ colorScheme: "dark" });

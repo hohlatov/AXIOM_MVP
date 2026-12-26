@@ -66,3 +66,12 @@
   background: linear-gradient(to bottom right, transparent calc(50% - 2px), var(--line) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 2px));
 }
 :root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory > li[data-status="mastered"]:not(:last-child)::before { --line: rgb(var(--signal)); }
+
+/* «Твой путь» – та же карта, что в траектории: крупные узлы на линии */
+:root:root[data-concept="universe"][data-theme="light"] .appShell .equationJourneyScroller { padding-top: 10px; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .equationJourneyStages { grid-template-columns: repeat(var(--stage-count), minmax(112px, 1fr)); min-width: calc(var(--stage-count) * 112px); }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .equationJourneyStages > li { padding-top: 62px; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .equationJourneyTrack { top: 26px; height: 4px; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .equationJourneyNode { top: 6px; right: calc(50% - 22px); width: 44px; height: 44px; border: 2px solid rgb(var(--field-line)); background: rgb(var(--card)); box-shadow: none; font-size: 15px; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .isCurrent .equationJourneyNode { border-color: rgb(var(--signal)); box-shadow: 0 0 0 6px rgb(var(--signal) / 0.2); }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .isComplete .equationJourneyNode { border-color: transparent; background: rgb(var(--signal)); box-shadow: 0 0 0 4px rgb(var(--signal) / 0.15); }
