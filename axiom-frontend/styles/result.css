@@ -1,4 +1,4 @@
-/* Ошибка и результаты: общее для трёх концепций. Вид балла за вариант – в styles/concepts/*.css. */
+/* Ошибка и результаты: новый дизайн. Вид балла за вариант – в styles/concepts/flow.css. */
 
 /* ---------- неверный ответ везде выглядит одинаково и спокойно; красный остаётся для сбоев (нет связи, не загрузилось) ---------- */
 :root:root[data-concept][data-theme="light"] .appShell .answerMiss { color: rgb(var(--ink)); background: rgb(var(--raised)); border: 1px solid rgb(var(--hairline)); border-radius: var(--radius-control); padding: 12px 16px; font-size: 15px; }

@@ -1,5 +1,5 @@
-/* Траектория (components/path/Trajectory.tsx) в концепциях: одни данные и разметка, три вида – таблица, карта, лента.
-   Статус виден трижды: подписью, значком и цветом. Виды – в конце файлов концепций. */
+/* Траектория (components/path/Trajectory.tsx) в новом дизайне: данные и разметка те же, что сейчас.
+   Статус виден трижды: подписью, значком и цветом. Сама линия пути – в styles/concepts/flow.css. */
 :root:root[data-concept][data-theme="light"] .appShell .trajectory { --mark: 36px; padding: 4px 0; }
 :root:root[data-concept][data-theme="light"] .appShell .trajectory > li { position: relative; margin: 0; }
 :root:root[data-concept][data-theme="light"] .appShell .trajectory a { position: relative; border-color: transparent; background: none; }

@@ -1,5 +1,5 @@
-/* Урок и тренажёр: общее для трёх концепций. Разметка и проверка ответа те же, что в нынешнем виде.
-   «Твой путь» у концепций разный – он в styles/concepts/*.css. */
+/* Урок и тренажёр: новый дизайн. Разметка и проверка ответа те же, что в нынешнем виде.
+   «Твой путь» – в styles/concepts/flow.css. */
 
 /* ---------- номера заданий и знаки: не меньше пальца ---------- */
 :root:root[data-concept][data-theme="light"] .appShell :is(.skillsNumberGrid, .numberGrid) { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }

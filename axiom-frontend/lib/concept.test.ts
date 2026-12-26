@@ -43,12 +43,6 @@ describe.each(CONCEPTS.map((c) => c.id))("концепция %s", (id) => {
   });
 });
 
-it("у концепций один и тот же набор основных токенов", () => {
-  const names = CONCEPTS.map((c) => Object.keys(tokens(css(`concepts/${c.id}.css`))).filter((n) => !n.startsWith("--nav")).sort());
-  expect(names[1]).toEqual(names[0]);
-  expect(names[2]).toEqual(names[0]);
-});
-
 it("Flow: текст и кнопки синей карточки урока читаются", () => {
   const block = /\.homeLesson\.homeLesson \{([^}]*)\}/.exec(css("concepts/flow.css"))![1];
   const own = tokens(block);
@@ -72,6 +66,7 @@ it("общие стили не задевают нынешний вид и тё�
 
 it("чужое значение концепцией не считается", () => {
   expect(isConcept("flow")).toBe(true);
+  expect(isConcept("universe")).toBe(false); // снята с выбора, но могла остаться в sessionStorage вкладки
   expect(isConcept("pult")).toBe(false);
   expect(isConcept(undefined)).toBe(false);
 });

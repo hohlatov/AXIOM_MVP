@@ -11,7 +11,7 @@ const STATUS_STYLES: Record<StepStatus, string> = {
 };
 
 /** Семь тем ОГЭ по порядку; открыть можно любую, даже закрытую. Классы trajectory* сами вид не меняют:
- * по ним дизайн-концепции рисуют таблицу, карту или ленту (styles/trajectory.css). */
+ * по ним новый дизайн Flow рисует линию пути (styles/trajectory.css). */
 export function Trajectory({ path }: { path: PathData }) {
   return (
     <ol aria-label="Темы по порядку" className="trajectory space-y-2">

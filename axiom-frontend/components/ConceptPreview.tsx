@@ -11,19 +11,17 @@ import "@/styles/trajectory.css";
 import "@/styles/practice.css";
 import "@/styles/result.css";
 import "@/styles/access.css";
-import "@/styles/concepts/intelligence.css";
-import "@/styles/concepts/universe.css";
 import "@/styles/concepts/flow.css";
 
 const manrope = Manrope({ subsets: ["latin", "cyrillic"], display: "swap" });
 
-/** Переключатель концепций. Есть только в сборке с NEXT_PUBLIC_CONCEPT_PREVIEW=1, см. styles/README.md. */
+/** Переключатель «Сейчас / Flow». Есть только в сборке с NEXT_PUBLIC_CONCEPT_PREVIEW=1, см. styles/README.md. */
 export default function ConceptPreview() {
   const [current, setCurrent] = useState<Concept | null>(null);
   useEffect(() => setCurrent(readConcept()), []);
   const choose = (concept: Concept | null) => {
     setConcept(concept);
-    setTheme("light"); // концепции сделаны для светлой темы, нынешний вид сравниваем в ней же
+    setTheme("light"); // Flow пока сделан только для светлой темы, нынешний вид сравниваем в ней же
     setCurrent(concept);
   };
   return (

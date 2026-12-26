@@ -1,14 +1,12 @@
 // Без "use client": app/layout.tsx (серверный) вставляет CONCEPT_INIT в <head>, как и lib/themeInit.ts.
 
-/** Дизайн-концепции для сравнения на локальном стенде. Без NEXT_PUBLIC_CONCEPT_PREVIEW=1 в сборке нет ни стилей, ни переключателя. */
+/** Новый дизайн Flow (выбран 26.12.2026, docs/DESIGN.md) рядом с нынешним видом на локальном стенде. Без NEXT_PUBLIC_CONCEPT_PREVIEW=1 в сборке нет ни стилей, ни переключателя. */
 export const CONCEPTS = [
-  { id: "intelligence", title: "Intelligence" },
-  { id: "universe", title: "Universe" },
   { id: "flow", title: "Flow" },
 ] as const;
 export type Concept = (typeof CONCEPTS)[number]["id"];
 
-const KEY = "axiom-concept"; // sessionStorage: у каждой вкладки своя концепция, их можно открыть рядом
+const KEY = "axiom-concept"; // sessionStorage: у каждой вкладки свой вид, их можно открыть рядом
 
 export const isConcept = (value: unknown): value is Concept => CONCEPTS.some((c) => c.id === value);
 
