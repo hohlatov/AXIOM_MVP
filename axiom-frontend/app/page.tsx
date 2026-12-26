@@ -65,7 +65,7 @@ export default function Home() {
             <ThemeToggle />
             <Link
               href="/login"
-              className="focus-ring grid min-h-11 place-items-center rounded-lg border border-hairline bg-card px-4 text-sm font-medium text-ink hover:bg-raised"
+              className="ui-button ui-button-secondary focus-ring grid min-h-11 place-items-center rounded-lg border border-hairline bg-card px-4 text-sm font-medium text-ink hover:bg-raised"
             >
               Войти
             </Link>
@@ -95,19 +95,19 @@ export default function Home() {
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/quiz"
-                  className="focus-ring grid min-h-12 place-items-center rounded-lg bg-indigo px-6 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
+                  className="ui-button ui-button-primary focus-ring grid min-h-12 place-items-center rounded-lg bg-indigo px-6 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
                 >
                   Узнать прогноз ОГЭ за 10 минут
                 </Link>
                 <Link
                   href="/register"
-                  className="focus-ring grid min-h-12 place-items-center rounded-lg border border-hairline bg-card px-6 text-sm font-semibold text-ink hover:bg-raised"
+                  className="ui-button ui-button-secondary focus-ring grid min-h-12 place-items-center rounded-lg border border-hairline bg-card px-6 text-sm font-semibold text-ink hover:bg-raised"
                 >
                   Начать бесплатно
                 </Link>
                 <Link
                   href="/login"
-                  className="focus-ring grid min-h-12 place-items-center rounded-lg border border-hairline bg-card px-6 text-sm font-semibold text-ink hover:bg-raised"
+                  className="ui-button ui-button-secondary focus-ring grid min-h-12 place-items-center rounded-lg border border-hairline bg-card px-6 text-sm font-semibold text-ink hover:bg-raised"
                 >
                   У меня уже есть аккаунт
                 </Link>

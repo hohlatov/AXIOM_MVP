@@ -112,7 +112,7 @@ function EmptyState({ title, text, href, action }: { title: string; text: string
       <p className="mt-2 font-display text-lg font-semibold text-ink">{title}</p>
       <p className="mx-auto mt-1 max-w-md text-sm text-muted">{text}</p>
       {action && (
-        <Link href={href} className="focus-ring mt-4 inline-flex rounded-lg bg-indigo px-4 py-2 text-sm font-semibold text-onprimary hover:bg-indigo-hover">
+        <Link href={href} className="ui-button ui-button-primary focus-ring mt-4 inline-flex rounded-lg bg-indigo px-4 py-2 text-sm font-semibold text-onprimary hover:bg-indigo-hover">
           {action}
         </Link>
       )}

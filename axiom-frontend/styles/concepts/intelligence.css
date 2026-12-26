@@ -1,4 +1,4 @@
-/* Intelligence – ясность: тёмно-индиго меню, чёткие границы, без теней. */
+/* Intelligence – ясность: тёмно-индиго меню, чёткие границы, без теней, плотная сетка. */
 :root:root[data-concept="intelligence"][data-theme="light"] {
   --paper: 248 250 255;
   --raised: 239 242 250;
@@ -13,6 +13,18 @@
   --radius-card: 10px;
   --radius-control: 6px;
   --shadow-card: none;
+  --card-line: 205 210 228;
+  --field-line: 122 127 160;
+  --button: 255 255 255;
+  --button-line: 122 127 160;
+  --button-text: 43 45 127;
+  --control-h: 40px;
+  --control-x: 14px;
+  --space-card: 16px;
+  --space-gap: 12px;
+  --title: 24px;
+  --title-weight: 700;
+  --bar: 4px;
   --nav: 43 45 127;
   --nav-line: 72 75 158;
   --nav-text: 255 255 255;
@@ -23,5 +35,12 @@
 }
 
 /* На тёмном меню оранжевая серия и индиго-аватар не видны */
-:root:root[data-concept="intelligence"][data-theme="light"] .appShell .appSidebar { --c-accent-grad: rgb(61 103 235); }
-:root:root[data-concept="intelligence"][data-theme="light"] .appShell .appSidebar .navStreak.lit { color: #fdba74; background: rgb(var(--nav-raised)); }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell :is(.appSidebar, .mobileTop) { --c-accent-grad: rgb(61 103 235); }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell :is(.appSidebar, .mobileTop) .navStreak.lit { color: #fdba74; background: rgb(var(--nav-raised)); }
+
+/* Меню узкое и плотное; до 1280 px оно свёрнуто до иконок (valentina.css), это не трогаем. На телефоне внизу текущий раздел отмечен чертой */
+@media (min-width: 1281px) {
+  :root:root[data-concept="intelligence"][data-theme="light"] .appShell { grid-template-columns: 240px minmax(0, 1fr); }
+  :root:root[data-concept="intelligence"][data-theme="light"] .appShell .appSidebar .navList .gb { padding: 9px 12px; font-size: 14.5px; }
+}
+@media (max-width: 767px) { :root:root[data-concept="intelligence"][data-theme="light"] .appShell .mobileTabs a.active { box-shadow: inset 0 3px 0 rgb(var(--signal)); border-radius: 0; } }

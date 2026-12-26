@@ -57,8 +57,8 @@
   --c-accent-text: rgb(var(--sigtext));
 }
 
-/* Меню слева: те же имена, свои значения */
-:root:root[data-concept][data-theme="light"] .appShell .appSidebar {
+/* Меню слева и шапка на телефоне: те же имена, свои значения */
+:root:root[data-concept][data-theme="light"] .appShell :is(.appSidebar, .mobileTop) {
   --c-surface: rgb(var(--nav));
   --c-surface-2: rgb(var(--nav-raised));
   --c-border: rgb(var(--nav-line));
@@ -66,6 +66,7 @@
   --c-muted: rgb(var(--nav-muted));
   --c-accent-soft: rgb(var(--nav-active));
   --c-accent-text: rgb(var(--nav-accent));
+  --c-accent-deep: rgb(var(--nav-accent));
   --c-accent: rgb(var(--nav-accent)); /* полоска у текущего раздела */
   --ai: var(--nav-accent); /* рамка фокуса с клавиатуры */
 }
@@ -82,10 +83,14 @@
 }
 
 :root[data-concept][data-theme="light"] .appShell :is(h1, h2, h3) { font-family: var(--font-display), system-ui, sans-serif; }
-:root[data-concept][data-theme="light"] :is(.rounded-card.bg-card, .appShell .glass, .appShell .homeHero, .appShell .homeLesson, .appShell .homeQuests, .appShell .homeToday, .appShell .homeNext, .appShell .profileCard) { box-shadow: var(--shadow-card); }
 
 /* Сам переключатель: одинаков при любой концепции */
 .conceptSwitch { position: fixed; z-index: 1000; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: #14151f; box-shadow: 0 4px 16px rgb(0 0 0 / 0.3); font: 600 12px/1 system-ui, sans-serif; }
 .conceptSwitch button { min-height: 28px; padding: 0 10px; border-radius: 99px; color: #d5d7e5; }
 .conceptSwitch button[aria-pressed="true"] { background: #fff; color: #14151f; }
+/* на телефоне – над нижним меню, чтобы не закрывать шапку; при примерке – ещё выше, над кнопкой «Купить» */
+@media (max-width: 767px) {
+  .conceptSwitch { top: auto; bottom: calc(72px + env(safe-area-inset-bottom)); }
+  html:has(.lookPreview .trialBar) .conceptSwitch { bottom: calc(190px + env(safe-area-inset-bottom)); }
+}
 @media print { .conceptSwitch { display: none; } }

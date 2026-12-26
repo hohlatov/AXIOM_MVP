@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { CONCEPTS, type Concept, readConcept, setConcept } from "@/lib/concept";
 import { setTheme } from "@/lib/theme";
 import "@/styles/bridge.css";
+import "@/styles/components.css";
 import "@/styles/concepts/intelligence.css";
 import "@/styles/concepts/universe.css";
 import "@/styles/concepts/flow.css";

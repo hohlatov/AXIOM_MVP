@@ -120,7 +120,7 @@ export default function PlacementPage() {
               </Button>
               <Link
                 href="/path"
-                className="focus-ring rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper"
+                className="ui-button ui-button-secondary focus-ring rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper"
               >
                 Назад
               </Link>
@@ -353,7 +353,7 @@ function OgeResult({ result }: { result: PlacementResult }) {
                     <span className="font-semibold">№{n.number}.</span> {n.title}{" "}
                     <span className={`ml-1 rounded px-1.5 py-0.5 text-xs ${STATUS_STYLE[n.status] ?? STATUS_STYLE.not_checked}`}>{n.status_title}</span>
                   </span>
-                  <Link href={action.href} className="focus-ring rounded-lg border border-hairline px-3 py-1.5 text-sm font-medium text-ink hover:bg-paper">
+                  <Link href={action.href} className="ui-button ui-button-secondary focus-ring rounded-lg border border-hairline px-3 py-1.5 text-sm font-medium text-ink hover:bg-paper">
                     {action.label}
                   </Link>
                 </li>
@@ -388,7 +388,7 @@ function OgeResult({ result }: { result: PlacementResult }) {
       {result.xp_awarded > 0 && <p className="mt-3 font-mono text-sm text-muted">+{result.xp_awarded} XP</p>}
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/path" className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover">
+        <Link href="/path" className="ui-button ui-button-primary focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover">
           На главную
         </Link>
       </div>
@@ -429,14 +429,14 @@ function Result({ result }: { result: PlacementResult }) {
         {start && (
           <Link
             href={lessonHref(start)}
-            className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
+            className="ui-button ui-button-primary focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
           >
             Начать с темы «{start}»
           </Link>
         )}
         <Link
           href="/path"
-          className="focus-ring rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper"
+          className="ui-button ui-button-secondary focus-ring rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper"
         >
           На главную
         </Link>

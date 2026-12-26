@@ -13,4 +13,23 @@
   --radius-card: 20px;
   --radius-control: 14px;
   --shadow-card: 0 6px 20px rgb(124 77 235 / 0.1);
+  --card-line: 224 215 255;
+  --field-line: 139 125 184;
+  --button: 237 230 255;
+  --button-line: 237 230 255;
+  --button-text: 91 47 196;
+  --control-h: 46px;
+  --control-x: 20px;
+  --space-card: 22px;
+  --space-gap: 16px;
+  --title: 28px;
+  --title-weight: 800;
+  --bar: 10px;
 }
+
+/* Меню: крупные значки в плашках, текущий раздел залит цветом */
+:root:root[data-concept="universe"][data-theme="light"] .appShell .appSidebar .navList .gb { padding: 6px; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .appSidebar .navList .gb .gIcon { box-sizing: content-box; padding: 8px; border-radius: 12px; background: rgb(var(--signal-soft)); color: rgb(var(--sigtext)); }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .appSidebar .navList .gb.active { background: rgb(var(--signal)); color: rgb(var(--on-signal)); box-shadow: 0 4px 14px rgb(var(--signal) / var(--glow)); }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .appSidebar .navList .gb.active .gIcon { background: rgb(var(--card)); }
+@media (max-width: 767px) { :root:root[data-concept="universe"][data-theme="light"] .appShell .mobileTabs a.active .gIcon { box-sizing: content-box; padding: 2px 12px; border-radius: 99px; background: rgb(var(--signal-soft)); } }

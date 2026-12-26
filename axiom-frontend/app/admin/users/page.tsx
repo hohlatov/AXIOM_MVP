@@ -138,7 +138,7 @@ function Users() {
           </p>
           <div className="flex flex-wrap gap-2">
             <Link href={`/admin/actions?user=${card.id}`}
-                  className="focus-ring inline-flex items-center justify-center rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
+                  className="ui-button ui-button-secondary focus-ring inline-flex items-center justify-center rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
               Лента действий
             </Link>
             <Button variant="secondary" disabled={busy}

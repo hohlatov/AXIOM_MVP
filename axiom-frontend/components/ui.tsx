@@ -2,6 +2,8 @@
 
 import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, forwardRef } from "react";
 
+/* Классы ui-button* сами ничего не меняют: по ним дизайн-концепции находят кнопки (styles/components.css). */
+
 /** Ненавязчивая пометка честного статуса функции — используется там, где
  * функциональность пока упрощённая версия того, что заявлено. */
 export function Notice({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -21,10 +23,10 @@ export function Button({
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "danger" }) {
   const base =
-    "focus-ring inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
+    "ui-button focus-ring inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
   const styles = {
-    primary: "bg-indigo text-onprimary hover:bg-indigo-hover",
-    secondary: "bg-transparent border border-hairline text-ink hover:bg-paper",
+    primary: "ui-button-primary bg-indigo text-onprimary hover:bg-indigo-hover",
+    secondary: "ui-button-secondary bg-transparent border border-hairline text-ink hover:bg-paper",
     // необратимые действия (удаление аккаунта): контур, а не заливка — читается в обеих темах
     danger: "bg-transparent border border-brick text-brick hover:bg-brick-soft",
   }[variant];

@@ -165,8 +165,8 @@ function Finished({ daily }: { daily: Daily }) {
       <p className="mt-2 font-display text-lg font-semibold text-ink">Пятиминутка на сегодня готова!</p>
       <p className="mt-1 text-sm text-muted">Серия: <span className="font-mono text-ink">{daily.streak}</span> {days(daily.streak)} подряд. Завтра будет новый набор.</p>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
-        <Link href="/path" className="focus-ring rounded-lg bg-indigo px-4 py-2 text-sm font-semibold text-onprimary hover:bg-indigo-hover">На главную</Link>
-        <Link href="/mistakes" className="focus-ring rounded-lg border border-hairline px-4 py-2 text-sm text-ink hover:bg-raised">Журнал ошибок</Link>
+        <Link href="/path" className="ui-button ui-button-primary focus-ring rounded-lg bg-indigo px-4 py-2 text-sm font-semibold text-onprimary hover:bg-indigo-hover">На главную</Link>
+        <Link href="/mistakes" className="ui-button ui-button-secondary focus-ring rounded-lg border border-hairline px-4 py-2 text-sm text-ink hover:bg-raised">Журнал ошибок</Link>
       </div>
     </section>
   );

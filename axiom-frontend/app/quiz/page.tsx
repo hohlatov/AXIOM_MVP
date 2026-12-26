@@ -140,10 +140,10 @@ export default function QuizPage() {
             <p className="mt-3 text-xs text-muted">{result.note}</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Link href="/register" onClick={() => track("quiz_register_clicked", {})}
-                    className="focus-ring grid min-h-12 place-items-center rounded-lg bg-indigo px-6 text-sm font-semibold text-onprimary hover:bg-indigo-hover">
+                    className="ui-button ui-button-primary focus-ring grid min-h-12 place-items-center rounded-lg bg-indigo px-6 text-sm font-semibold text-onprimary hover:bg-indigo-hover">
                 Сохранить результат и получить план
               </Link>
-              <Link href="/login" className="focus-ring grid min-h-12 place-items-center rounded-lg border border-hairline px-6 text-sm font-semibold text-ink">
+              <Link href="/login" className="ui-button ui-button-secondary focus-ring grid min-h-12 place-items-center rounded-lg border border-hairline px-6 text-sm font-semibold text-ink">
                 У меня уже есть аккаунт
               </Link>
             </div>

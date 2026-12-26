@@ -34,8 +34,8 @@ function Join() {
       <p>Учитель приглашает тебя в класс в AXIOM, это подготовка к ОГЭ по математике. Код класса: <b className="font-mono">{code}</b>.</p>
       <p>Зарегистрируйся или войди. Потом останется написать, как тебя показать учителю.</p>
       <div className="flex flex-wrap gap-3">
-        <Link href="/register" className="focus-ring rounded-lg bg-indigo px-4 py-2 font-medium text-onprimary">Зарегистрироваться</Link>
-        <Link href="/login" className="focus-ring rounded-lg border border-hairline px-4 py-2 font-medium text-ink">Войти</Link>
+        <Link href="/register" className="ui-button ui-button-primary focus-ring rounded-lg bg-indigo px-4 py-2 font-medium text-onprimary">Зарегистрироваться</Link>
+        <Link href="/login" className="ui-button ui-button-secondary focus-ring rounded-lg border border-hairline px-4 py-2 font-medium text-ink">Войти</Link>
       </div>
     </div>
   );

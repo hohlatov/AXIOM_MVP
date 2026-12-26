@@ -185,6 +185,9 @@ test("concept-switch", async ({ browser }) => {
   await expect(html).toHaveAttribute("data-theme", "light"); // концепции есть только в светлой теме
   await page.reload();
   await expect(button("Flow")).toHaveAttribute("aria-pressed", "true");
+  await page.evaluate(() => localStorage.setItem("axiom-theme", "dark")); // тёмную тему включили в другой вкладке
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "light");
   const other = await context.newPage(); // у другой вкладки свой выбор
   await replay(other, "login");
   await other.goto("/login");

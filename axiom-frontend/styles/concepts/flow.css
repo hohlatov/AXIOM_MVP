@@ -13,4 +13,21 @@
   --radius-card: 16px;
   --radius-control: 12px;
   --shadow-card: 0 8px 28px rgb(30 41 90 / 0.07);
+  --card-line: 255 255 255;
+  --field-line: 126 135 169;
+  --button: 234 239 250;
+  --button-line: 234 239 250;
+  --button-text: 27 29 66;
+  --control-h: 44px;
+  --control-x: 18px;
+  --space-card: 26px;
+  --space-gap: 22px;
+  --title: 32px;
+  --title-weight: 700;
+  --bar: 8px;
 }
+
+/* Меню сливается со страницей, отмечен только текущий раздел */
+:root:root[data-concept="flow"][data-theme="light"] .appShell .appSidebar { background: transparent; border-right-color: transparent; }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .appSidebar .navList .gb { padding: 12px 14px; }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .appSidebar .navList .gb.active { box-shadow: none; color: rgb(var(--sigtext)); }

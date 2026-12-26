@@ -268,7 +268,7 @@ function Cover({ topic, mode, cover, busy, error, onStart }: {
         <Button onClick={onStart} disabled={busy}>
           {inProgress ? "Продолжить" : "Начать"}
         </Button>
-        <Link href="/path" className="focus-ring rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
+        <Link href="/path" className="ui-button ui-button-secondary focus-ring rounded-lg border border-hairline px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
           На главную
         </Link>
       </div>
@@ -669,16 +669,16 @@ function Summary({ summary }: { summary: LessonSummary }) {
         {summary.next_topic && summary.next_topic !== summary.topic && (
           <Link
             href={lessonHref(summary.postpone_to ?? summary.next_topic)}
-            className="focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
+            className="ui-button ui-button-primary focus-ring rounded-lg bg-indigo px-4 py-2.5 text-sm font-semibold text-onprimary hover:bg-indigo-hover"
           >
             Дальше: «{summary.postpone_to ?? summary.next_topic}»
           </Link>
         )}
-        <Link href="/path" className="focus-ring rounded-lg border border-hairline bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
+        <Link href="/path" className="ui-button ui-button-secondary focus-ring rounded-lg border border-hairline bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
           На главную
         </Link>
         {summary.mistakes_opened > 0 && (
-          <Link href="/mistakes" className="focus-ring rounded-lg border border-hairline bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
+          <Link href="/mistakes" className="ui-button ui-button-secondary focus-ring rounded-lg border border-hairline bg-card px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper">
             Разобрать ошибки
           </Link>
         )}

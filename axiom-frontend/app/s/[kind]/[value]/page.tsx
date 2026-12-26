@@ -54,11 +54,11 @@ export default async function SharePage({ params, searchParams }: Props) {
                className="mt-5 h-auto w-full rounded-lg border border-hairline" />
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link href={r ? `/r/${r}?to=quiz` : "/quiz"}
-                  className="focus-ring grid min-h-12 place-items-center rounded-lg bg-indigo px-6 text-sm font-semibold text-onprimary hover:bg-indigo-hover">
+                  className="ui-button ui-button-primary focus-ring grid min-h-12 place-items-center rounded-lg bg-indigo px-6 text-sm font-semibold text-onprimary hover:bg-indigo-hover">
               Узнать свой прогноз ОГЭ за 10 минут
             </Link>
             <Link href={r ? `/r/${r}` : "/register"}
-                  className="focus-ring grid min-h-12 place-items-center rounded-lg border border-hairline bg-card px-6 text-sm font-semibold text-ink hover:bg-raised">
+                  className="ui-button ui-button-secondary focus-ring grid min-h-12 place-items-center rounded-lg border border-hairline bg-card px-6 text-sm font-semibold text-ink hover:bg-raised">
               Начать бесплатно
             </Link>
           </div>

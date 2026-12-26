@@ -1,0 +1,81 @@
+/* Общие компоненты концепций: одна кнопка, одно поле, одна карточка, одно меню на всех экранах. Наши классы (.ui-button, .rounded-card)
+   и классы экранов Валентины (.sb, .gb, .glass) получают один вид; чем концепции отличаются – в токенах styles/concepts/*.css.
+   Действует только при выбранной концепции и в светлой теме, поэтому нынешний вид не меняется (styles/README.md). */
+
+/* ---------- кнопки ---------- */
+:root:root[data-concept][data-theme="light"] :is(.ui-button, .sb:not(:where(.mathTextToolbar *)), .gb.primary, :is(.homeActions, .homeHeroStats, .homeCallout, .profileSectionTitle, .examToolbar, .pointsColumns) .gb) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control-h);
+  padding: 8px var(--control-x);
+  border-radius: var(--radius-control);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+:root:root[data-concept][data-theme="light"] :is(.ui-button-secondary, .sb:not(.primary, .active, [aria-pressed="true"]):not(:where(.mathTextToolbar *)), :is(.homeActions, .homeHeroStats, .homeCallout, .profileSectionTitle, .examToolbar, .pointsColumns) .gb:not(.primary)) {
+  color: rgb(var(--button-text));
+  background: rgb(var(--button));
+  border: 1px solid rgb(var(--button-line));
+}
+:root:root[data-concept][data-theme="light"] :is(.ui-button-secondary, .sb:not(.primary, .active, [aria-pressed="true"]):not(:where(.mathTextToolbar *)), :is(.homeActions, .homeHeroStats, .homeCallout, .profileSectionTitle, .examToolbar, .pointsColumns) .gb:not(.primary)):hover:not(:disabled) {
+  background: rgb(var(--signal-soft));
+}
+:root:root[data-concept][data-theme="light"] :is(.ui-button-primary, .sb.primary, .gb.primary) {
+  color: rgb(var(--on-signal));
+  background: rgb(var(--signal));
+  border: 1px solid transparent;
+  box-shadow: 0 4px 14px rgb(var(--signal) / var(--glow));
+}
+:root:root[data-concept][data-theme="light"] :is(.ui-button-primary, .sb.primary, .gb.primary):hover:not(:disabled) {
+  background: rgb(var(--signal-hover));
+  filter: none;
+}
+
+/* ---------- поля: граница видна (не ниже 3 : 1), ошибка остаётся красной ---------- */
+:root:root[data-concept][data-theme="light"] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select):not(.border-brick, :where(.ve *)) {
+  background-color: rgb(var(--card));
+  color: rgb(var(--ink));
+  border: 1px solid rgb(var(--field-line));
+  border-radius: var(--radius-control);
+}
+:root:root[data-concept][data-theme="light"] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select):not(:where(.ve *)) { min-height: 44px; }
+:root:root[data-concept][data-theme="light"] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select):not(.border-brick, :where(.ve *)):focus { border-color: rgb(var(--signal)); }
+
+/* ---------- карточки ---------- */
+:root:root[data-concept][data-theme="light"] :is(.rounded-card.bg-card, .rounded-\[20px\].bg-card, .appShell :is(.glass, .homeHero, .homeLesson, .homeQuests, .homeToday, .homeNext, .homeCallout, .homeQuick .gb, .profileCard, .profileWidgets article, .pointsSummary article, .lookSection, .lookBalance, .ogeSkillsSidebar, .numberPanel, .equationJourney, .numberPracticeCard, .lessonTask, .lessonHeader, .lessonPick, .lessonTheory, .lessonComplete, .lessonList li, .examToolbar, .reviewControls, .practicalBlockHeader, .aiTutorShell > *)) {
+  border-color: rgb(var(--card-line));
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+:root:root[data-concept][data-theme="light"] .appShell :is(.homeHero, .homeLesson, .homeQuests, .homeToday, .profileCard, .lookSection, .lessonHeader, .lessonPick, .lessonTask, .lessonTheory, .numberPracticeCard, .equationJourney),
+:root:root[data-concept][data-theme="light"] .rounded-card.bg-card:is(.p-5, .p-6) { padding: var(--space-card); }
+:root:root[data-concept][data-theme="light"] .appShell .lessonPick.primary { border-color: rgb(var(--signal)); }
+/* цвет рамки, который что-то значит, остаётся: удаление аккаунта, итог пятиминутки, совет на главной */
+:root:root[data-concept][data-theme="light"] .rounded-card.bg-card[class~="border-brick/40"] { border-color: rgb(var(--brick) / 0.4); }
+:root:root[data-concept][data-theme="light"] .rounded-card.bg-card[class~="border-indigo/40"] { border-color: rgb(var(--signal) / 0.4); }
+:root:root[data-concept][data-theme="light"] .appShell .homeCallout.homeCallout { border-color: rgb(var(--warn) / 0.35); }
+:root:root[data-concept][data-theme="light"] .appShell .homeQuick .gb:hover { border-color: rgb(var(--signal)); }
+/* боковая колонка узкая: просторные отступы рвут подписи */
+:root:root[data-concept][data-theme="light"] .appShell .homeSide :is(.homeQuests, .homeToday) { padding: min(var(--space-card), 20px); }
+/* вложенные плитки – как кнопки, а не как карточки */
+:root:root[data-concept][data-theme="light"] .appShell :is(.homeHeroStats > div, .homeReason, .questBonus, .homeQuick .gIcon, .achIcon, .widgetIcon, .showcaseItem, .achievement, .practiceAsk, .practiceContext, .practiceHint, .lessonTheoryTask, .variantProgressCard, .trainingSummary, .studyModeTabs button, .numbersGrid :is(a, span), :is(.numberGrid, .skillsNumberGrid) button, .practiceDifficulty button, .studyChoices label) { border-radius: var(--radius-control); }
+
+/* ---------- ритм, заголовки, полосы прогресса ---------- */
+:root:root[data-concept][data-theme="light"] .appShell :is(.homePage, .homeGrid, .homeMain, .homeSide, .examShell, .examContent, .adaptiveSkillsShell) { gap: var(--space-gap); }
+:root:root[data-concept][data-theme="light"] .appShell :is(.homeHeroText, .lessonHeader, .adaptiveSkillsHero) h1 { font-size: clamp(20px, 5.2vw, var(--title)); font-weight: var(--title-weight); }
+:root:root[data-concept][data-theme="light"] .appShell :is(.gBar:not(.small), .lessonProgress, .lessonProgress i, .variantProgressBar) { height: var(--bar); }
+
+/* ---------- меню ---------- */
+:root:root[data-concept][data-theme="light"] .appShell .appSidebar .navList .gb { border-radius: var(--radius-control); }
+/* купленные стили имени рассчитаны на нынешний фон меню: в сравнении имя обычное */
+:root:root[data-concept][data-theme="light"] .appShell .navProfile .nick { color: rgb(var(--nav-text)); background: none; filter: none; text-shadow: none; animation: none; }
+
+/* ---------- телефон: главное действие видно без прокрутки, кнопки не уже пальца. Третий :root – чтобы перекрыть файлы концепций ---------- */
+@media (pointer: coarse) { :root:root:root[data-concept][data-theme="light"] { --control-h: 44px; } }
+@media (max-width: 767px) {
+  :root:root:root[data-concept][data-theme="light"] { --control-h: 44px; --space-card: 16px; --space-gap: 12px; }
+  :root:root[data-concept][data-theme="light"] .appShell .reviewControls .sb { padding-inline: 9px; font-size: 13.5px; }
+}

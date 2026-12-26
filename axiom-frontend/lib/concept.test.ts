@@ -30,10 +30,15 @@ describe.each(CONCEPTS.map((c) => c.id))("концепция %s", (id) => {
     ["--sigtext", "--paper"], ["--sigtext", "--card"], ["--sigtext", "--raised"], ["--sigtext", "--signal-soft"],
     ["--good", "--card"], ["--good", "--good-soft"], ["--warn", "--card"], ["--warn", "--warn-soft"],
     ["--brick", "--card"], ["--brick", "--brick-soft"], ["--ai", "--card"], ["--ai", "--paper"],
+    ["--button-text", "--button"], ["--button-text", "--signal-soft"],
     ["--nav-text", "--nav"], ["--nav-text", "--nav-active"], ["--nav-text", "--nav-raised"],
     ["--nav-muted", "--nav"], ["--nav-muted", "--nav-raised"], ["--nav-accent", "--nav-active"],
   ])("%s на %s читается", (text, background) => {
     expect(contrast(color(text), color(background))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("граница поля видна на карточке и подложке", () => {
+    for (const background of ["--card", "--paper", "--raised"]) expect(contrast(color("--field-line"), color(background))).toBeGreaterThanOrEqual(3);
   });
 });
 
@@ -41,6 +46,18 @@ it("у концепций один и тот же набор основных т
   const names = CONCEPTS.map((c) => Object.keys(tokens(css(`concepts/${c.id}.css`))).filter((n) => !n.startsWith("--nav")).sort());
   expect(names[1]).toEqual(names[0]);
   expect(names[2]).toEqual(names[0]);
+});
+
+it("общие стили не задевают нынешний вид и тёмную тему", () => {
+  for (const file of ["components.css", "bridge.css"]) {
+    const text = css(file).replace(/\/\*[\s\S]*?\*\//g, "");
+    const rules = text.replace(/\{[^{}]*\}/g, "|").split(/[|{}]/).map((s) => s.trim())
+      .filter((s) => s && !s.startsWith("@") && !s.includes(".conceptSwitch"));
+    expect(rules).not.toHaveLength(0);
+    // части списка, кроме запятых внутри скобок
+    const parts = rules.flatMap((rule) => rule.split(/,\s*(?=:root)/));
+    for (const part of parts) expect(part).toMatch(/^(:root)+\[data-concept\]\[data-theme="light"\]/);
+  }
 });
 
 it("чужое значение концепцией не считается", () => {

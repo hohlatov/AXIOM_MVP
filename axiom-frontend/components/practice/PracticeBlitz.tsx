@@ -124,7 +124,7 @@ export function PracticeBlitz({ branches, onExit, onTrain }: {
           </div>
         )}
         <button type="button" onClick={() => onTrain(result.recommended)}
-                className="focus-ring mt-4 h-14 w-full rounded-2xl bg-indigo text-[17px] font-bold text-onprimary">
+                className="ui-button ui-button-primary focus-ring mt-4 h-14 w-full rounded-2xl bg-indigo text-[17px] font-bold text-onprimary">
           Тренировать
         </button>
 
@@ -161,7 +161,7 @@ export function PracticeBlitz({ branches, onExit, onTrain }: {
       {!tasks && !busy && error && (
         <div className="mt-8 space-y-3">
           <p className="text-base text-brick">{error}</p>
-          <button type="button" onClick={() => void load()} className="focus-ring rounded-xl border border-hairline px-4 py-2.5 text-base text-ink">Ещё раз</button>
+          <button type="button" onClick={() => void load()} className="ui-button ui-button-secondary focus-ring rounded-xl border border-hairline px-4 py-2.5 text-base text-ink">Ещё раз</button>
         </div>
       )}
 
@@ -180,7 +180,7 @@ export function PracticeBlitz({ branches, onExit, onTrain }: {
           <div className="flex-1" />
           <div className="mt-6 space-y-2 pb-2">
             <button type="button" onClick={onNext} disabled={busy}
-                    className="focus-ring h-14 w-full rounded-2xl bg-indigo text-[17px] font-bold text-onprimary disabled:opacity-50">
+                    className="ui-button ui-button-primary focus-ring h-14 w-full rounded-2xl bg-indigo text-[17px] font-bold text-onprimary disabled:opacity-50">
               {busy ? "Проверяем…" : index + 1 === tasks!.length ? "Готово" : "Дальше"}
             </button>
             <button type="button" onClick={() => { setError(null); go(""); }} disabled={busy}
