@@ -7,6 +7,7 @@ import { setTheme } from "@/lib/theme";
 import "@/styles/bridge.css";
 import "@/styles/components.css";
 import "@/styles/home.css";
+import "@/styles/trajectory.css";
 import "@/styles/concepts/intelligence.css";
 import "@/styles/concepts/universe.css";
 import "@/styles/concepts/flow.css";

@@ -28,7 +28,7 @@ describe.each(CONCEPTS.map((c) => c.id))("концепция %s", (id) => {
     ["--muted", "--paper"], ["--muted", "--card"], ["--muted", "--raised"], ["--muted", "--signal-soft"],
     ["--on-signal", "--signal"], ["--on-signal", "--signal-hover"],
     ["--sigtext", "--paper"], ["--sigtext", "--card"], ["--sigtext", "--raised"], ["--sigtext", "--signal-soft"],
-    ["--good", "--card"], ["--good", "--good-soft"], ["--warn", "--card"], ["--warn", "--warn-soft"],
+    ["--good", "--card"], ["--good", "--good-soft"], ["--warn", "--card"], ["--warn", "--warn-soft"], ["--warn", "--signal-soft"],
     ["--brick", "--card"], ["--brick", "--brick-soft"], ["--ai", "--card"], ["--ai", "--paper"],
     ["--button-text", "--button"], ["--button-text", "--signal-soft"],
     ["--nav-text", "--nav"], ["--nav-text", "--nav-active"], ["--nav-text", "--nav-raised"],
@@ -49,7 +49,7 @@ it("у концепций один и тот же набор основных т
 });
 
 it("общие стили не задевают нынешний вид и тёмную тему", () => {
-  for (const file of ["components.css", "home.css", "bridge.css"]) {
+  for (const file of ["components.css", "home.css", "trajectory.css", "bridge.css"]) {
     const text = css(file).replace(/\/\*[\s\S]*?\*\//g, "");
     const rules = text.replace(/\{[^{}]*\}/g, "|").split(/[|{}]/).map((s) => s.trim())
       .filter((s) => s && !s.startsWith("@") && !s.includes(".conceptSwitch"));

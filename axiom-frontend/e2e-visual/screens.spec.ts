@@ -64,7 +64,7 @@ const SCREENS: Screen[] = [
   { name: "me-new", student: "dima", open: goto("/me", sees("Витрина")) },
   { name: "home", student: "masha", open: goto("/path", sees("Задания дня")) },
   { name: "home-topics", student: "masha", open: goto("/path", async (page) => {
-    await page.locator("summary", { hasText: "Темы по порядку" }).click();
+    if (!CONCEPT) await page.locator("summary", { hasText: "Темы по порядку" }).click(); // в концепциях траектория открыта сразу
     await expect(page.getByRole("list", { name: "Темы по порядку" })).toBeVisible();
   }) },
   { name: "lessons", student: "masha", open: goto("/lessons", heading("Следующий урок")) },
@@ -191,6 +191,42 @@ for (const [name, action] of [["home", "Начать урок"], ["home-new", "�
     await context.close();
   });
 }
+
+// Пять статусов различаются подписью и значком, а не только цветом. В записанных данных нет закрытой темы, поэтому подменяем одну
+for (const width of [...WIDTHS, 1024, 1366]) test(`trajectory-statuses-${width}`, async ({ browser }) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  const screen = SCREENS.find((s) => s.name === "home-topics")!;
+  const { context, page } = await openContext(browser, screen, "light", width);
+  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+  await replay(page, screen.name);
+  await page.route("**/api/v1/path", async (route) => {
+    const tape = JSON.parse(readFileSync(join(__dirname, "data", `${screen.name}.json`), "utf8"));
+    const body = JSON.parse(tape.replies["GET /api/v1/path"][0].body);
+    body.steps[5].status = "locked";
+    const origin = (await route.request().headerValue("origin")) ?? "*";
+    await route.fulfill({ json: body, headers: { "access-control-allow-origin": origin, "access-control-allow-credentials": "true" } });
+  });
+  await screen.open(page);
+  const list = page.getByRole("list", { name: "Темы по порядку" });
+  const seen = await list.locator("li").evaluateAll((items) => items.map((li) => {
+    const mark = li.querySelector(".trajectoryMark")!, icon = getComputedStyle(mark, "::before");
+    const icons = icon.content === "none" ? (mark.textContent === "✓" ? "✓" : "номер") : icon.maskImage;
+    return { status: li.getAttribute("data-status"), label: li.querySelector(".trajectoryStatus")!.textContent, icons };
+  }));
+  const byStatus = new Map(seen.map((s) => [s.status, s]));
+  expect(byStatus.size).toBe(5);
+  for (const key of ["label", "icons"] as const) expect(new Set([...byStatus.values()].map((s) => s[key])).size, key).toBe(5);
+  await expect(list.locator('[aria-current="step"]')).toHaveCount(1);
+  // подписи не налезают друг на друга
+  const broken = await list.locator("li").evaluateAll((items) => items.filter((li) => {
+    const title = li.querySelector(".trajectoryTitle")!, t = title.getBoundingClientRect(), s = li.querySelector(".trajectoryStatus")!.getBoundingClientRect();
+    return title.scrollWidth > title.clientWidth || (s.left < t.right && t.left < s.right && s.top < t.bottom - 1 && t.top < s.bottom - 1);
+  }).map((li) => li.textContent));
+  expect(broken, "подписи налезают").toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "прокрутка вбок").toBeLessThanOrEqual(0);
+  await list.screenshot({ path: `test-results/concepts/${CONCEPT}/trajectory-${width}.png`, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+  await context.close();
+});
 
 test("concept-switch", async ({ browser }) => {
   test.skip(RECORD || process.env.NEXT_PUBLIC_CONCEPT_PREVIEW !== "1", "в обычной сборке переключателя нет");

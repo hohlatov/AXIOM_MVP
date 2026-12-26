@@ -42,3 +42,12 @@
   :root:root[data-concept="flow"][data-theme="light"] .appShell .homePage .homeQuick .gb { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 14px; }
   :root:root[data-concept="flow"][data-theme="light"] .appShell .homePage .homeQuick .gIcon { grid-row: span 2; margin: 0; }
 }
+
+/* Траектория – лента: одна вертикальная линия, текущая тема выделена плашкой */
+:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory { --mark: 32px; }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory a { gap: 16px; align-items: flex-start; padding: 14px; border-radius: var(--radius-control); }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory a[aria-current] { background: rgb(var(--signal-soft)); }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory a[aria-current] .trajectoryTitle { font-size: 18px; }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory > li:not(:last-child)::before { content: ""; position: absolute; top: calc(21px + var(--mark) / 2); left: calc(15px + var(--mark) / 2 - 1px); width: 2px; height: 100%; background: rgb(var(--signal) / 0.2); }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory > li[data-status="mastered"]:not(:last-child)::before { background: rgb(var(--signal)); }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory .trajectoryMark { margin-top: 6px; font-size: 13px; }

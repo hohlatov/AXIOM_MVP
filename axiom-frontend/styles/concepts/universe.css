@@ -43,3 +43,26 @@
 :root:root[data-concept="universe"][data-theme="light"] .appShell .homeLesson > * { position: relative; }
 :root:root[data-concept="universe"][data-theme="light"] .appShell .homeLesson .homeActions .gb:not(.primary, :hover) { background: rgb(var(--card)); border-color: rgb(var(--hairline)); }
 :root:root[data-concept="universe"][data-theme="light"] .appShell .questCheck { border-radius: 50%; }
+
+/* Траектория – карта пути: узлы на извилистой линии, пройденный участок закрашен */
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory { --mark: 52px; --step: 28px; }
+@media (max-width: 767px) { :root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory a[aria-current] .trajectoryTitle::after { display: table; margin: 2px 0; } }
+@media (min-width: 768px) { :root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory { --mark: 60px; --step: 110px; } }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory > li { --x: 0; min-height: 92px; padding-left: calc(var(--x) * var(--step)); }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory > li:nth-child(4n + 2), :root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory > li:nth-child(4n) { --x: 1; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory > li:nth-child(4n + 3) { --x: 2; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory a { gap: 12px; align-items: flex-start; padding: 6px 6px 14px; border-radius: 30px 16px 16px 30px; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory .trajectoryText { padding-top: 4px; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory .trajectoryMark { border-width: 3px; font-size: 18px; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory li[data-status="mastered"] .trajectoryMark { box-shadow: 0 0 0 5px rgb(var(--signal) / 0.16); }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory a[aria-current] .trajectoryMark { box-shadow: 0 0 0 5px rgb(var(--signal) / 0.28); }
+/* отрезок до следующего узла: диагональ растягивается вместе с высотой строки, поэтому крупный текст линию не рвёт */
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory > li:not(:last-child)::before {
+  content: ""; --line: rgb(var(--field-line) / 0.55); position: absolute; top: calc(6px + var(--mark) / 2); left: calc(6px + var(--mark) / 2 + var(--x) * var(--step)); width: var(--step); height: 100%;
+  background: linear-gradient(to top right, transparent calc(50% - 2px), var(--line) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 2px));
+}
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory > li:is(:nth-child(4n + 3), :nth-child(4n)):not(:last-child)::before {
+  left: calc(6px + var(--mark) / 2 + (var(--x) - 1) * var(--step));
+  background: linear-gradient(to bottom right, transparent calc(50% - 2px), var(--line) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 2px));
+}
+:root:root[data-concept="universe"][data-theme="light"] .appShell .trajectory > li[data-status="mastered"]:not(:last-child)::before { --line: rgb(var(--signal)); }

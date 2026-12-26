@@ -1,6 +1,6 @@
 // Без "use client": app/layout.tsx (серверный) вставляет CONCEPT_INIT в <head>, как и lib/themeInit.ts.
 
-/** Дизайн-концепции для сравнения на локальном стенде. Без NEXT_PUBLIC_CONCEPT_PREVIEW=1 их нет в сборке. */
+/** Дизайн-концепции для сравнения на локальном стенде. Без NEXT_PUBLIC_CONCEPT_PREVIEW=1 в сборке нет ни стилей, ни переключателя. */
 export const CONCEPTS = [
   { id: "intelligence", title: "Intelligence" },
   { id: "universe", title: "Universe" },

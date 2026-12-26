@@ -20,9 +20,11 @@ import { PENDING_JOIN_KEY } from "@/components/ClassCard";
 import { browserTimezone, Progress, Rhythm } from "@/lib/progress";
 import type { Daily } from "@/lib/daily";
 import { MathText } from "@/components/MathText";
+import { Trajectory } from "@/components/path/Trajectory";
 import { capital, type Recommendation } from "@/lib/topicLessons";
+import { useConcept } from "@/lib/useConcept";
 import {
-  Goal, lessonHref, PathData, PathStep, PLACEMENT_LABELS, STEP_STATUS_LABELS, StepStatus,
+  Goal, lessonHref, PathData, PathStep,
 } from "@/lib/learning";
 
 type Forecast = { forecast: number | null; max_points: number; sample: number; min_sample: number };
@@ -45,6 +47,7 @@ export default function HomePage() {
   const [forecast, setForecast] = useState<Forecast | null>(null);
   const [plan, setPlan] = useState<Plan | null>(null);
   const help = useHelpEnabled();
+  const concept = useConcept();
   const [lessons, setLessons] = useState<Recommendation | null | undefined>(undefined);     // null — раздел «Уроки» закрыт или недоступен
   const [error, setError] = useState<string | null>(null);
   const [classInvite, setClassInvite] = useState(false);   // пришёл по ссылке учителя — вступление в профиле
@@ -142,8 +145,8 @@ export default function HomePage() {
                          hint={plan ? `задания ${plan.focus.map((f) => `№${f.number}`).join(", ")}` : "три задания, где быстрее прибавить баллы"}>
                       <PlanCard plan={plan} />
                     </Row>
-                    <Row title="Темы по порядку" hint={`пройдено ${path.steps.filter((s) => s.status === "mastered").length} из ${path.steps.length}`}>
-                      <Topics path={path} />
+                    <Row title="Темы по порядку" open={concept !== null} hint={`пройдено ${path.steps.filter((s) => s.status === "mastered").length} из ${path.steps.length}`}>
+                      <Trajectory path={path} />
                     </Row>
                   </div>
                   <div className="own [&>*]:mt-0"><MockCard /></div>
@@ -324,9 +327,9 @@ function Tile({ value, label, tone = "text-ink" }: { value: string; label: strin
 }
 
 /** Свёрнутая строка: заголовок и подсказка, по нажатию раскрывается. */
-function Row({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
+function Row({ title, hint, open, children }: { title: string; hint: string; open?: boolean; children: ReactNode }) {
   return (
-    <details className="group border-t border-hairline first:border-t-0">
+    <details open={open} className="group border-t border-hairline first:border-t-0">
       <summary className="focus-ring flex min-h-[60px] cursor-pointer list-none items-center gap-3 px-4 hover:bg-paper [&::-webkit-details-marker]:hidden">
         <span className="flex-1">
           <span className="block text-base font-medium text-ink">{title}</span>
@@ -337,41 +340,5 @@ function Row({ title, hint, children }: { title: string; hint: string; children:
       </summary>
       <div className="px-4 pb-4">{children}</div>
     </details>
-  );
-}
-
-const STATUS_STYLES: Record<StepStatus, string> = {
-  locked: "border-dashed border-hairline text-muted",
-  available: "border-hairline text-ink",
-  in_progress: "border-indigo text-sigtext",
-  mastered: "border-indigo bg-indigo text-onprimary",
-  review_due: "border-amber text-amber",
-};
-
-/** Семь тем ОГЭ по порядку; открыть можно любую, даже закрытую. */
-function Topics({ path }: { path: PathData }) {
-  return (
-    <ol aria-label="Темы по порядку" className="space-y-2">
-      {path.steps.map((s) => (
-        <li key={s.topic}>
-          <Link href={lessonHref(s.topic, s.status === "review_due" ? "review" : "lesson")}
-                className={`focus-ring flex items-center gap-3.5 rounded-xl border bg-card px-3.5 py-3 hover:bg-paper ${
-                  s.topic === path.recommended_topic ? "border-indigo/50" : "border-hairline"}`}>
-            <span aria-hidden="true"
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 font-mono text-sm ${STATUS_STYLES[s.status]}`}>
-              {s.status === "mastered" ? "✓" : s.order}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className={`block text-base font-medium ${s.status === "locked" ? "text-muted" : "text-ink"}`}>{s.topic}</span>
-              <span className="block text-sm text-muted">
-                {STEP_STATUS_LABELS[s.status]}
-                {s.placement && s.status === "available" ? ` · по проверке: ${PLACEMENT_LABELS[s.placement]}` : ""}
-                {` · ~${s.minutes} мин`}
-              </span>
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ol>
   );
 }

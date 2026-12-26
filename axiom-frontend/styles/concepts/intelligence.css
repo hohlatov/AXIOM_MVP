@@ -51,3 +51,19 @@
 :root:root[data-concept="intelligence"][data-theme="light"] .appShell .homePage .homeQuick .gb { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 12px; padding: 12px; }
 :root:root[data-concept="intelligence"][data-theme="light"] .appShell .homePage .homeQuick .gIcon { grid-row: span 2; margin: 0; }
 @media (max-width: 767px) { :root:root[data-concept="intelligence"][data-theme="light"] .appShell .homePage .homeQuick { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+/* Траектория – таблица: тема, статус, проверка уровня, время */
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory { --mark: 28px; padding: 0; container-type: inline-size; }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory > li + li { border-top: 1px solid rgb(var(--hairline)); }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory a { gap: 12px; padding: 8px; border-radius: 0; }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory a[aria-current] { background: rgb(var(--signal-soft)); }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory .trajectoryMark { border-width: 1.5px; border-radius: 6px; font-size: 13px; }
+/* столбцы – по ширине списка, а не окна: рядом бывают меню и боковая колонка. Уже – подпись под названием */
+@container (min-width: 45em) {
+  :root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory a { display: grid; grid-template-columns: var(--mark) minmax(0, 1fr) 9.5em 14em 4.5em; }
+  :root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory :is(.trajectoryText, .trajectoryMeta) { display: contents; }
+  :root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory .trajectoryDot { display: none; }
+  :root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory :is(.trajectoryStatus, .trajectoryCheck, .trajectoryTime) { font-size: 14px; }
+  :root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory .trajectoryCheck { grid-column: 4; color: rgb(var(--muted)); }
+  :root:root[data-concept="intelligence"][data-theme="light"] .appShell .trajectory .trajectoryTime { grid-column: 5; color: rgb(var(--muted)); text-align: right; font-variant-numeric: tabular-nums; }
+}
