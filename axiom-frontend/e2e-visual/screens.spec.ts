@@ -231,8 +231,8 @@ for (const width of [...WIDTHS, 1024, 1366]) test(`trajectory-statuses-${width}`
 });
 
 /** Свой ответ сервера вместо записанного. */
-const answerWith = (page: Page, url: string, body: () => unknown) => page.route(url, async (route) => {
-  if (route.request().method() === "OPTIONS") return route.fallback();
+const answerWith = (page: Page, url: string, body: () => unknown, method?: string) => page.route(url, async (route) => {
+  if (route.request().method() === "OPTIONS" || (method && route.request().method() !== method)) return route.fallback();
   const origin = (await route.request().headerValue("origin")) ?? "*";
   await route.fulfill({ json: body(), headers: { "access-control-allow-origin": origin, "access-control-allow-credentials": "true" } });
 });
@@ -487,7 +487,31 @@ const part2 = (n: number): AccessScreen => ({ name: `part2-${n}`, tape: "result"
     if (await block.getAttribute("open") === null) await block.locator("summary").click();
   }
 } });
-const ACCESS_SCREENS: AccessScreen[] = [...SCREENS.map((s) => ({ ...s, tape: s.name })), part2(20), part2(22), part2(23)];
+/** Завершения: урок пройден, тема освоена. Записи нет, ответы подставляем. */
+const lessonDone: AccessScreen = { name: "lesson-done", tape: "lesson", student: "masha", open: async (page) => {
+  const { replies } = JSON.parse(readFileSync(join(__dirname, "data", "lesson.json"), "utf8"));
+  const lesson = JSON.parse(replies["POST /api/v1/topic-lessons"][0].body);
+  await answerWith(page, "**/api/v1/topic-lessons", () => ({ ...lesson, title: "Производительность", position: { step: 999, index: 0, results: [] } }), "POST");
+  await answerWith(page, "**/api/v1/topic-lessons/*/finish", () => ({ correct: 3, total: 3 }));
+  await page.goto("/lessons");
+  await page.getByRole("button", { name: "Начать урок" }).first().click();
+  await page.getByRole("button", { name: "Завершить урок" }).click();
+  await expect(page.getByText("Урок пройден")).toBeVisible();
+} };
+const topicScreen = (before: string): AccessScreen => ({ name: "topic-done", tape: "home", student: "masha", open: async (page) => {
+  const none = { done: 0, target: 3 };
+  await answerWith(page, "**/api/v1/trainer/skill-map?*", () => []);
+  await answerWith(page, "**/api/v1/lessons", () => ({ id: "done", topic: "Неравенства", mode: "lesson", phase: "done", task: null, branch: null,
+    progress: { check: none, training: none, block: 1, blocks: 1, control: none, review: none, active_seconds: 600 } }));
+  await answerWith(page, "**/api/v1/lessons/done/finish", () => ({ id: "done", topic: "Неравенства", mode: "lesson", outcome: "passed", status_before: before, status_after: "mastered",
+    tasks_answered: 12, correct_answers: 10, xp_earned: 80, active_minutes: 20, counted: true, not_counted_reason: null, mistakes_opened: 0, mistakes_fixed: 1,
+    level: 6, level_up: false, postpone_to: null, next_topic: "Системы", rhythm: { goal: 3, done_this_week: 2 } }));
+  await page.goto(`/lesson?topic=${encodeURIComponent("Неравенства")}`);
+  await page.getByRole("button", { name: /Начать|Продолжить/ }).first().click();
+  await expect(page.getByRole("link", { name: "Дальше: «Системы»" })).toBeVisible();
+} });
+const topicDone = topicScreen("in_progress");
+const ACCESS_SCREENS: AccessScreen[] = [...SCREENS.map((s) => ({ ...s, tape: s.name })), part2(20), part2(22), part2(23), lessonDone, topicDone];
 
 /** Экран в концепции без анимаций. Если концепция не включилась или ответа нет в записи, тест падает, а не проверяет другую страницу. */
 async function openConcept(browser: Browser, screen: AccessScreen, width: number) {
@@ -546,6 +570,9 @@ for (const screen of ACCESS_SCREENS) test(`a11y-${screen.name}`, async ({ browse
     const aside = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (await aside() > 0) problems.push(`${width}: прокрутка вбок ${await aside()} px: ${await outside(page)}`);
     problems.push(...lines(await measure(page, width < 768)).map((x) => `${width}: ${x}`));
+    if ((width === 375 || width === 1440) && screen.name.endsWith("-done")) { // остальные экраны снимают тесты выше
+      await page.screenshot({ path: `test-results/concepts/${CONCEPT}/${screen.name}-light-${width}.png`, style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+    }
     if (width === 375 || width === 1440) {
       await page.evaluate(axe());
       const found = await page.evaluate(async () => {
@@ -620,6 +647,30 @@ for (const screen of ACCESS_SCREENS) test(`keyboard-${screen.name}`, async ({ br
     await context.close();
   }
   expect([...new Set(problems)]).toEqual([]);
+});
+
+// Линия до галочки: впервые освоенная тема, пройденный урок и балл. После повторения её нет, при отключённых анимациях рисунок сразу готов
+test("flow-finish-line", async ({ browser }) => {
+  test.skip(RECORD || CONCEPT !== "flow", "только для Flow");
+  test.setTimeout(60_000);
+  const line = async (screen: AccessScreen, selector: string, pseudo: string, reducedMotion: "reduce" | "no-preference") => {
+    const { context, page } = await openContext(browser, screen, "light", 375);
+    await page.emulateMedia({ reducedMotion });
+    await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+    await replay(page, screen.tape);
+    await screen.open(page);
+    await page.waitForLoadState("networkidle"); // стили концепции грузятся отдельным файлом
+    await expect(page.locator("html")).toHaveAttribute("data-concept", CONCEPT!);
+    const s = await page.locator(selector).evaluate((e, p) => { const x = getComputedStyle(e, p); return { drawn: x.content !== "none", animation: x.animationName }; }, pseudo);
+    await context.close();
+    return s;
+  };
+  const result = { ...SCREENS.find((s) => s.name === "result")!, tape: "result" };
+  for (const [screen, selector, pseudo] of [[lessonDone, ".lessonComplete", "::before"], [topicDone, ".topicMove", "::before"], [result, ".examScore", "::after"]] as const) {
+    expect(await line(screen, selector, pseudo, "no-preference"), selector).toEqual({ drawn: true, animation: "flow-draw" });
+    expect(await line(screen, selector, pseudo, "reduce"), selector).toEqual({ drawn: true, animation: "none" });
+  }
+  expect(await line(topicScreen("review_due"), ".topicMove", "::before", "no-preference")).toEqual({ drawn: false, animation: "none" });
 });
 
 test("concept-switch", async ({ browser }) => {

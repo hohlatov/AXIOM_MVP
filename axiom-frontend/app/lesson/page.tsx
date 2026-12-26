@@ -629,7 +629,8 @@ function Summary({ summary }: { summary: LessonSummary }) {
         </p>
       )}
 
-      <section className="mt-5 rounded-card border border-hairline bg-card p-5">
+      <section data-mastered={summary.status_after === "mastered" && !["mastered", "review_due"].includes(summary.status_before) ? "" : undefined}
+               className="topicMove mt-5 rounded-card border border-hairline bg-card p-5">
         <p className="text-sm text-ink">
           «{summary.topic}»: {STEP_STATUS_LABELS[summary.status_before].toLowerCase()} →{" "}
           <span className="font-semibold">{STEP_STATUS_LABELS[summary.status_after].toLowerCase()}</span>

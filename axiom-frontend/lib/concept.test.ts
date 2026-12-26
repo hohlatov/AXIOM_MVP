@@ -6,8 +6,9 @@ import { contrast } from "./look";
 
 type RGB = [number, number, number];
 const css = (path: string) => readFileSync(join(__dirname, "..", "styles", path), "utf8");
-const tokens = (text: string) => Object.fromEntries([...text.matchAll(/^\s*(--[\w-]+):\s*(.+);$/gm)].map((m) => [m[1], m[2]]));
-const common = tokens(css("bridge.css").split("}")[0]);
+/** Токены – только первый блок файла: ниже отдельные карточки могут менять их для себя. */
+const tokens = (text: string) => Object.fromEntries([...text.split("}")[0].matchAll(/^\s*(--[\w-]+):\s*(.+);$/gm)].map((m) => [m[1], m[2]]));
+const common = tokens(css("bridge.css"));
 
 describe.each(CONCEPTS.map((c) => c.id))("концепция %s", (id) => {
   const own = tokens(css(`concepts/${id}.css`));
@@ -46,6 +47,15 @@ it("у концепций один и тот же набор основных т
   const names = CONCEPTS.map((c) => Object.keys(tokens(css(`concepts/${c.id}.css`))).filter((n) => !n.startsWith("--nav")).sort());
   expect(names[1]).toEqual(names[0]);
   expect(names[2]).toEqual(names[0]);
+});
+
+it("Flow: текст и кнопки синей карточки урока читаются", () => {
+  const block = /\.homeLesson\.homeLesson \{([^}]*)\}/.exec(css("concepts/flow.css"))![1];
+  const own = tokens(block);
+  const [card, ink, muted] = ["--card", "--ink", "--muted"].map((n) => own[n].split(" ").map(Number) as RGB);
+  expect(block).toContain(`background: rgb(${own["--card"]});`);
+  // белая кнопка: обычная и при наведении цвета --ink и --muted, подпись цвета карточки
+  for (const light of [ink, muted]) expect(contrast(light, card)).toBeGreaterThanOrEqual(4.5);
 });
 
 it("общие стили не задевают нынешний вид и тёмную тему", () => {
