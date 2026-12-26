@@ -736,16 +736,20 @@ test("уроки: рекомендация на главной, урок по ш
   await expect(page).toHaveURL(/\/lessons$/);
   await expect(page.getByRole("heading", { name: "Зачем это нужно" })).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Подумать и посмотреть решение" }).click();
+  // медленная связь: место сохраняется секунду, а ученик уходит и возвращается сразу
+  await page.route("**/topic-lessons/*/position", async (route) => {
+    await new Promise((r) => setTimeout(r, 1000));
+    await route.continue();
+  });
   await page.getByRole("button", { name: "Дальше", exact: true }).click();
   await expect(page.getByRole("heading", { name: "О чём урок" })).toBeVisible();
   await page.getByRole("button", { name: "Начать", exact: true }).click();
   await expect(page.getByRole("heading", { name: "О чём урок" })).toHaveCount(0);
   const heading = await page.locator(".lessonTheory h2").first().textContent();
-  await page.waitForTimeout(500);       // место в уроке уходит на сервер
-
   await page.getByRole("button", { name: "Прервать, продолжу позже" }).click();
   await page.getByRole("link", { name: "Продолжить урок" }).click();
   await expect(page.locator(".lessonTheory h2").first()).toHaveText(heading!, { timeout: 30_000 });
+  await page.unroute("**/topic-lessons/*/position");
 
   await page.getByRole("button", { name: "Выбрать другой урок" }).click();
   await expect(page.getByRole("heading", { name: "Следующий урок" })).toBeVisible();

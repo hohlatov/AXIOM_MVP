@@ -142,6 +142,29 @@ async def test_lesson_hides_tokens_and_resumes_on_the_same_step(client, auth_hea
     assert (await client.get(URL, headers=headers)).json()["current"]["step"] == 3
 
 
+async def test_late_save_does_not_move_the_lesson_back(client, auth_headers, engine):
+    """Сохранения места приходят не по порядку: более раннее место не затирает позднее."""
+    headers, _ = auth_headers
+    lesson = await begin(client, headers)
+    assert lesson["position"] == {"step": 0, "index": 0, "results": []}
+
+    async def save(step: int, index: int, results: list[bool]) -> dict:
+        place = {"step": step, "index": index, "results": results}
+        assert (await client.put(f"{URL}/{lesson['id']}/position", json=place, headers=headers)).status_code == 204
+        return (await client.get(f"{URL}/current", headers=headers)).json()["position"]
+
+    kept = {"step": 3, "index": 1, "results": [True]}
+    assert await save(3, 1, [True]) == kept
+    assert await save(2, 0, []) == kept                  # опоздал прошлый шаг
+    assert await save(2, 5, [False] * 5) == kept         # номер задания прошлого шага не важен
+    assert await save(3, 0, []) == kept                  # опоздало прошлое задание того же шага
+    assert await save(3, 2, [True, False]) == {"step": 3, "index": 2, "results": [True, False]}
+    assert await save(4, 0, []) == {"step": 4, "index": 0, "results": []}
+
+    assert (await client.post(f"{URL}/{lesson['id']}/abandon", headers=headers)).status_code == 204
+    assert (await begin(client, headers))["position"]["step"] == 0       # новый урок — с начала
+
+
 async def test_score_is_counted_by_server(client, auth_headers, engine):
     headers, _ = auth_headers
     lesson = await begin(client, headers)
