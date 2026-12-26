@@ -3,6 +3,7 @@
 чтобы задания ОГЭ не влияли на тесты других модулей."""
 import asyncio
 import json
+import re
 import uuid
 from datetime import datetime, timezone
 
@@ -19,6 +20,8 @@ from app.models.progress import Mistake
 from app.models.session import LearningSession
 from app.models.trainer import OgeContext, OgeSubmission, TaskAttempt, TrainerTask
 from app.models.user import User
+from scripts import export_oge
+from scripts.export_oge import DEFAULT_BANK, _fix_escapes, build, clean_signs
 
 PASSWORD = "testpassword123"
 BANK = oge_import.load_bank()
@@ -76,6 +79,73 @@ def test_option_tasks_accept_number_and_text_of_the_right_option_only():
         assert not task_answer_matches(str(wrong), t["answer"], t["options"])
         checked += 1
     assert checked == sum(1 for x in BANK["tasks"] if x["options"]) > 100
+
+
+@pytest.mark.parametrize("raw, clean", [
+    (r"\(x--1\)", r"\(x+1\)"), (r"\(x^2+-4x+3=8\)", r"\(x^2-4x+3=8\)"), (r"\(x^2+(-1)x+(-6)=0\)", r"\(x^2-x-6=0\)"),
+    (r"\((3)x^2=12\)", r"\(3x^2=12\)"), (r"\(\frac{--2\pm\sqrt{64}}2\)", r"\(\frac{2\pm\sqrt{64}}2\)"),
+    (r"\(D=-2^2-4\cdot1\cdot(-15)\)", r"\(D=(-2)^2-4\cdot1\cdot(-15)\)"), (r"\((x-0)^2+0\)", r"\(x^2\)"),
+    (r"\(\left((x+2)^2+0\right)\)", r"\((x+2)^2\)"), (r"\[\begin{cases}x--1+3,&x<-1\end{cases}\]", r"\[\begin{cases}x+4,&x<-1\end{cases}\]"),
+    ("50000·1,10 + + 5000", "50000·1,10 + 5000"),
+])
+def test_template_signs_become_school_notation(raw, clean):
+    assert clean_signs(raw) == clean
+
+
+@pytest.mark.parametrize("text", [
+    r"\(-x+2\)", r"\(10x+11x\)", r"\(x+0,5\)", r"\(x-0.5\)", r"\(x-10\)", r"\(2,1x\)", r"\(2\cdot(-3)\)", r"\(5-(-2)\)",
+    r"\(x+1+3\)", r"\(x+0{,}5\)", r"\(x-0{,}5=2\)", r"\(x^2+0x-4=0\)", r"\(\frac{1}{2}+0\cdot5\)", r"\(5+(-4)^2\)",
+    r"\(0{,}1x\)", r"\(\left((x+2)^2\right)^2\)", "AC = √((0-0)² + (8-0)²)", "маршрут 1--2",
+])
+def test_normal_notation_is_left_alone(text):
+    assert clean_signs(text) == text
+
+
+def test_bank_texts_have_no_template_signs():
+    bad = re.compile(r"--|\+\s*-|\+\s*\+|(?<![\w.,])1x|D=-\d+\^2|\+\(-?\d+\)|(?<=[x}])[+-]0(?![\d.,]\d|\d)|\^2[+-]0(?![\d.,]\d|\d)")
+    for t in BANK["tasks"]:
+        if t["oge_number"] < 6:
+            continue
+        for text in (t["question"], t["solution"], (t["grading"] or {}).get("reference_solution", "")):
+            assert not bad.search(text), (t["external_id"], bad.search(text), text[:200])
+
+
+def _value(tex: str, x: float) -> float:
+    expr = re.sub(r"\\d?frac\{(\d+)\}\{([^{}]+)\}", r"(\1)/(\2)", tex).replace("^", "**")
+    assert re.fullmatch(r"[-+*/()\dx]+", expr), tex
+    return eval(expr, {"__builtins__": {}}, {"x": x})   # noqa: S307 — только цифры, x и знаки, проверено строкой выше
+
+
+def test_piecewise_conditions_match_the_graph_used_for_grading():
+    """Ветви в условии №22 после чистки — те же функции, с которыми сравнивается график ученика."""
+    checked = 0
+    for t in (x for x in BANK["tasks"] if x["oge_number"] == 22 and r"\begin{cases}" in x["question"]):
+        rows = re.search(r"\\begin\{cases\}(.*?)\\end", t["question"], re.S)[1].split("\\\\")
+        functions = t["grading"]["solution_graph"]["functions"]
+        assert len(rows) == len(functions)
+        for row, f in zip(rows, functions):
+            for x in (-7.5, -0.25, 2.5, 9.0):
+                assert _value(row.split(",&")[0], x) == pytest.approx(_value(f["expression"], x)), (t["external_id"], row)
+        checked += 1
+    assert checked == 20
+
+
+@pytest.mark.skipif(not DEFAULT_BANK.exists(), reason="axiom-ai не рядом")
+def test_cleaning_keeps_ids_answers_and_grading(monkeypatch):
+    """id задания считается по исходному тексту Валентины: попытки и ошибки учеников остаются связаны с заданием."""
+    raw = _fix_escapes(json.loads(DEFAULT_BANK.read_text(encoding="utf-8")))
+    built = build(raw, BANK["bank_version"])
+    assert built["tasks"] == BANK["tasks"] and built["contexts"] == BANK["contexts"]   # файл собран из текущего кода
+    monkeypatch.setattr(export_oge, "clean_signs", lambda text: text)
+
+    def kept(t: dict) -> dict:      # всё, кроме текстов, которые чистим
+        grading = {k: v for k, v in (t["grading"] or {}).items() if k != "reference_solution"}
+        return {**t, "question": None, "solution": None, "grading": grading}
+
+    untouched = build(raw, BANK["bank_version"])["tasks"]
+    assert [kept(t) for t in untouched] == [kept(t) for t in BANK["tasks"]]
+    assert sum(a != b for a, b in zip(untouched, BANK["tasks"])) > 0
+    assert "oge-9-702d3ebeb3abc339" in {t["external_id"] for t in BANK["tasks"]}     # id, который уже есть у учеников
 
 
 def test_bank_has_every_number_and_complete_blocks():

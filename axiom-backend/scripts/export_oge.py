@@ -72,6 +72,43 @@ def plain_tex(text: str) -> str:
     return "".join(out)
 
 
+_BRANCH = re.compile(r"(?<![\w^)])(-?x)([+-]\d+)([+-]\d+)(?=,&)")
+_SIGNS = (
+    (re.compile(r"(?<=[\w)}])--(?=\d)"), "+"), (re.compile(r"--(?=\d)"), ""),                   # x--1 → x+1, {--2 → {2
+    (re.compile(r"\+\((-\d+)\)(?!\^)"), r"\1"), (re.compile(r"(?<![\w)}])\((\d+)\)(?=x)"), r"\1"),   # +(-4)x → -4x, (3)x → 3x
+    (re.compile(r"\+-(?=[\dx])"), "-"),                                                     # +-2 → -2
+    (re.compile(r"\bD=(-\d+)\^2"), r"D=(\1)^2"),                                            # D=-2^2 → D=(-2)^2
+    (re.compile(r"(?<![\w.,])(?<!\{,\})1(?=x)"), ""),                                                 # -1x → -x
+    (_BRANCH, lambda m: f"{m[1]}{int(m[2]) + int(m[3]):+d}"),                               # ветвь x+1+3 → x+4
+    (re.compile(r"(?:(?<=x)|(?<=\^2)|(?<=\}))[+-]0(?!\d|[.,]\d|\{,\}|[x(]|\\cdot)"), ""),                      # x-0 → x, (x+2)^2+0 → (x+2)^2
+    (re.compile(r"\(x\)\^(?=\d)"), "x^"),
+    (re.compile(r"\\left\((\(x[+-]\d+\)\^2)\\right\)(?!\^)"), r"\1"),                              # лишние скобки вокруг квадрата
+)
+
+
+def clean_signs(text: str) -> str:
+    r"""Условия и решения в банке собраны подстановкой чисел в шаблон: «x--1+3», «x^2+(-4)x+(-5)», «-1x». Приводим
+    запись внутри формул к школьной, значение выражений не меняется. Вне формул убираем только сдвоенный плюс."""
+    parts = _DELIM.split(text or "")
+    for i, part in enumerate(parts):
+        if i % 2 == 0:
+            parts[i] = re.sub(r"\+ \+ (?=\d)", "+ ", part)
+            continue
+        for rx, repl in _SIGNS:
+            part = rx.sub(repl, part)
+        parts[i] = part
+    # «1x=3, поэтому x=3» после чистки повторяет одно и то же дважды
+    return re.sub(r"(\\\(.+?\\\)), поэтому \1", r"\1", "".join(parts))
+
+
+def _grading(t: dict) -> dict:
+    """Закрытые данные части 2. Образец решения ученик видит после проверки, поэтому его запись тоже чистим."""
+    out = {k: t.get(k) for k in GRADING_KEYS if t.get(k) not in (None, [], {}, "")}
+    if isinstance(out.get("reference_solution"), str):
+        out["reference_solution"] = clean_signs(out["reference_solution"])
+    return out
+
+
 def broken_reason(number: int, condition: str) -> str | None:
     """Задание, которое нельзя решить по тексту: у части №13 в банке условие без самого неравенства
     («Решите неравенство и укажите номер рисунка…»). Такие задания помечаем — импорт снимает их с выдачи."""
@@ -165,14 +202,15 @@ def build(raw: list[dict], bank_version: str) -> dict:
         tasks.append({
             # Одно условие («На рисунке изображено множество решений…») бывает у разных заданий с разным рисунком и
             # ответом, поэтому в id входят подтема и ответ (у Валентины id из номера, условия и порядкового номера совпадают).
+            # id считается по исходному условию, без clean_signs: иначе у ученика пропадёт связь с решёнными заданиями.
             "external_id": _external_id(n, t.get("condition", ""),
                                         f"{t.get('task_number_in_subtopic', '')}|{t.get('subtopic', '')}|{t.get('answer', '')}"),
             "oge_number": n, "topic": t.get("topic"), "subtopic": t.get("subtopic"),
-            "difficulty": _difficulty(t.get("difficulty")), "question": t.get("condition", ""),
+            "difficulty": _difficulty(t.get("difficulty")), "question": clean_signs(t.get("condition", "")),
             "options": [str(o) for o in t["options"]] if t.get("options") else None,
-            "answer": answer_text(t.get("answer")), "solution": plain_tex(t.get("solution", "")),
+            "answer": answer_text(t.get("answer")), "solution": clean_signs(plain_tex(t.get("solution", ""))),
             "visual": visual or None, "context_key": None,
-            "grading": {k: t.get(k) for k in GRADING_KEYS if t.get(k) not in (None, [], {}, "")} if part2 else None,
+            "grading": _grading(t) if part2 else None,
             **({"hidden": reason} if (reason := broken_reason(n, t.get("condition", ""))) else {}),
         })
     ids = [t["external_id"] for t in tasks]
