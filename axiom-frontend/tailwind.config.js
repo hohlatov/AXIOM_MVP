@@ -36,7 +36,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        display: ["var(--font-inter)", "Inter", "system-ui", "Segoe UI", "sans-serif"],
+        display: ["var(--font-display)", "Inter", "system-ui", "Segoe UI", "sans-serif"],
         sans: ["var(--font-inter)", "Inter", "system-ui", "Segoe UI", "Roboto", "Arial", "sans-serif"],
         mono: [
           "var(--font-mono)",
@@ -49,7 +49,8 @@ module.exports = {
         ],
       },
       borderRadius: {
-        card: "16px",
+        card: "var(--radius-card)",
+        lg: "var(--radius-control)", // кнопки, поля, плашки
       },
       backgroundImage: {
         "dot-grid": "radial-gradient(circle, rgb(var(--hairline)) 1px, transparent 1px)",

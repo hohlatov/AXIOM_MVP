@@ -1,0 +1,27 @@
+/* Intelligence – ясность: тёмно-индиго меню, чёткие границы, без теней. */
+:root:root[data-concept="intelligence"][data-theme="light"] {
+  --paper: 248 250 255;
+  --raised: 239 242 250;
+  --muted: 84 88 122;
+  --hairline: 205 210 228;
+  --signal: 43 45 127;
+  --signal-hover: 32 34 99;
+  --signal-soft: 229 231 246;
+  --signal-tint: 79 124 255;
+  --sigtext: 43 45 127;
+  --glow: 0;
+  --radius-card: 10px;
+  --radius-control: 6px;
+  --shadow-card: none;
+  --nav: 43 45 127;
+  --nav-line: 72 75 158;
+  --nav-text: 255 255 255;
+  --nav-muted: 200 203 235;
+  --nav-raised: 58 60 145;
+  --nav-active: 72 75 158;
+  --nav-accent: 224 215 255;
+}
+
+/* На тёмном меню оранжевая серия и индиго-аватар не видны */
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .appSidebar { --c-accent-grad: rgb(61 103 235); }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .appSidebar .navStreak.lit { color: #fdba74; background: rgb(var(--nav-raised)); }

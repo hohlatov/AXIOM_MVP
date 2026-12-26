@@ -1,0 +1,16 @@
+/* Universe – исследование: лавандовая подложка, крупные скругления, цветная тень. */
+:root:root[data-concept="universe"][data-theme="light"] {
+  --paper: 243 239 255;
+  --raised: 246 242 255;
+  --muted: 92 84 126;
+  --hairline: 224 215 255;
+  --signal: 124 77 235;
+  --signal-hover: 105 58 214;
+  --signal-soft: 237 230 255;
+  --signal-tint: 139 92 246;
+  --sigtext: 91 47 196;
+  --glow: 0.35;
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --shadow-card: 0 6px 20px rgb(124 77 235 / 0.1);
+}

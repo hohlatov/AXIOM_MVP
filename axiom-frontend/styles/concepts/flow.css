@@ -1,0 +1,16 @@
+/* Flow – спокойствие: почти без границ, мягкая тень, один синий акцент. */
+:root:root[data-concept="flow"][data-theme="light"] {
+  --paper: 248 250 255;
+  --raised: 242 245 253;
+  --muted: 86 92 122;
+  --hairline: 229 234 246;
+  --signal: 61 103 235;
+  --signal-hover: 47 85 208;
+  --signal-soft: 232 239 255;
+  --signal-tint: 79 124 255;
+  --sigtext: 47 85 208;
+  --glow: 0;
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --shadow-card: 0 8px 28px rgb(30 41 90 / 0.07);
+}

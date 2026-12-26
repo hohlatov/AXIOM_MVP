@@ -1,0 +1,91 @@
+/* Общая часть трёх концепций и мост к экранам Валентины: её переменные --c-* берут значения из общих токенов.
+   valentina.css не меняем. Действует только при выбранной концепции и только в светлой теме (styles/README.md).
+   :root:root – чтобы концепция была сильнее личного акцента и обоев ученика (lib/look.ts): в сравнении они отключены. */
+:root:root[data-concept][data-theme="light"] {
+  --ink: 27 29 66;
+  --card: 255 255 255;
+  --on-signal: 255 255 255;
+  --good: 21 110 54;
+  --good-soft: 229 246 236;
+  --ai: 47 85 208;
+  --warn: 138 82 7;
+  --warn-soft: 255 244 214;
+  --brick: 185 28 28;
+  --brick-soft: 253 236 235;
+  --wall-scrim: 1;
+  --font-display: var(--font-manrope);
+  /* меню: по умолчанию светлое */
+  --nav: var(--card);
+  --nav-line: var(--hairline);
+  --nav-text: var(--ink);
+  --nav-muted: var(--muted);
+  --nav-raised: var(--raised);
+  --nav-active: var(--signal-soft);
+  --nav-accent: var(--sigtext);
+}
+
+:root:root[data-concept][data-theme="light"],
+:root:root[data-concept][data-theme="light"] .appShell {
+  --c-radius: var(--radius-card);
+  --c-radius-sm: var(--radius-control);
+  --c-blur: 0px;
+  --c-bg: rgb(var(--paper));
+  --c-surface: rgb(var(--card));
+  --c-surface-solid: rgb(var(--card));
+  --c-surface-2: rgb(var(--raised));
+  --c-surface-3: rgb(var(--hairline));
+  --c-border: rgb(var(--hairline));
+  --c-border-strong: rgb(var(--muted) / 0.5);
+  --c-text: rgb(var(--ink));
+  --c-muted: rgb(var(--muted));
+  --c-faint: rgb(var(--muted));
+  --c-good: rgb(var(--good));
+  --c-good-soft: rgb(var(--good-soft));
+  --c-bad: rgb(var(--brick));
+  --c-bad-soft: rgb(var(--brick-soft));
+  --c-warn: rgb(var(--warn));
+  --c-warn-soft: rgb(var(--warn-soft));
+  --c-gold: rgb(var(--warn));
+  --c-shadow: var(--shadow-card);
+  --c-accent: rgb(var(--signal));
+  --c-accent-2: rgb(var(--signal-tint));
+  --c-accent-deep: rgb(var(--sigtext));
+  --c-accent-ink: rgb(var(--on-signal));
+  --c-accent-soft: rgb(var(--signal-soft));
+  --c-accent-glow: rgb(var(--signal) / var(--glow));
+  --c-accent-grad: linear-gradient(135deg, rgb(var(--signal)), rgb(var(--signal-hover)));
+  --c-accent-text: rgb(var(--sigtext));
+}
+
+/* Меню слева: те же имена, свои значения */
+:root:root[data-concept][data-theme="light"] .appShell .appSidebar {
+  --c-surface: rgb(var(--nav));
+  --c-surface-2: rgb(var(--nav-raised));
+  --c-border: rgb(var(--nav-line));
+  --c-text: rgb(var(--nav-text));
+  --c-muted: rgb(var(--nav-muted));
+  --c-accent-soft: rgb(var(--nav-active));
+  --c-accent-text: rgb(var(--nav-accent));
+  --c-accent: rgb(var(--nav-accent)); /* полоска у текущего раздела */
+  --ai: var(--nav-accent); /* рамка фокуса с клавиатуры */
+}
+
+/* Обложка профиля: личный акцент стоит на ней инлайном (components/game/Cover.tsx), иначе его не перекрыть */
+:root:root[data-concept][data-theme="light"] .appShell .profileCover {
+  --c-accent: rgb(var(--signal)) !important;
+  --c-accent-2: rgb(var(--signal-tint)) !important;
+  --c-accent-deep: rgb(var(--sigtext)) !important;
+  --c-accent-ink: rgb(var(--on-signal)) !important;
+  --c-accent-soft: rgb(var(--signal) / 0.4) !important;
+  --c-accent-glow: rgb(var(--signal) / var(--glow)) !important;
+  --c-accent-grad: linear-gradient(135deg, rgb(var(--signal)), rgb(var(--signal-hover))) !important;
+}
+
+:root[data-concept][data-theme="light"] .appShell :is(h1, h2, h3) { font-family: var(--font-display), system-ui, sans-serif; }
+:root[data-concept][data-theme="light"] :is(.rounded-card.bg-card, .appShell .glass, .appShell .homeHero, .appShell .homeLesson, .appShell .homeQuests, .appShell .homeToday, .appShell .homeNext, .appShell .profileCard) { box-shadow: var(--shadow-card); }
+
+/* Сам переключатель: одинаков при любой концепции */
+.conceptSwitch { position: fixed; z-index: 1000; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: #14151f; box-shadow: 0 4px 16px rgb(0 0 0 / 0.3); font: 600 12px/1 system-ui, sans-serif; }
+.conceptSwitch button { min-height: 28px; padding: 0 10px; border-radius: 99px; color: #d5d7e5; }
+.conceptSwitch button[aria-pressed="true"] { background: #fff; color: #14151f; }
+@media print { .conceptSwitch { display: none; } }

@@ -24,6 +24,10 @@
   --warn-soft: 51 41 31;
   --brick: 248 113 113;
   --brick-soft: 54 34 43;
+  /* форма: одинакова в обеих темах, другие значения подставляют дизайн-концепции (styles/README.md) */
+  --radius-card: 16px;
+  --radius-control: 0.5rem;
+  --font-display: var(--font-inter);
   color-scheme: dark;
 }
 

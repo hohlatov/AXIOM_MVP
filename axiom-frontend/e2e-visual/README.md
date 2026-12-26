@@ -24,6 +24,17 @@ npm run build && PW_CHANNEL=chrome npx playwright test -c playwright.visual.conf
 
 Чего проверка не заметит: сдвига цвета на 2–7 ступеней из 255 (зависит от канала, слабее всего виден синий) и любого изменения площадью до 100 пикселей. Если цвета переносятся без изменений, сравнивайте и сами значения в CSS.
 
+## Снимки дизайн-концепций
+
+Те же экраны и данные в одной из концепций (`styles/README.md`), только светлая тема. С эталоном не сравниваются, лежат в `test-results/concepts/`.
+
+```bash
+NEXT_PUBLIC_CONCEPT_PREVIEW=1 npm run build
+NEXT_PUBLIC_CONCEPT_PREVIEW=1 VISUAL_CONCEPT=flow PW_CHANNEL=chrome npx playwright test -c playwright.visual.config.ts
+```
+
+После этого снова соберите сайт без флага.
+
 ## Перезапись данных
 
 Нужна, если изменился ответ API или сценарий экрана. Признак – ошибка «запросы, которых нет в записи».

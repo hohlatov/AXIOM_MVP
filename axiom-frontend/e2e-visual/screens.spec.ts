@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 import { expect, test, type APIRequestContext, type Browser, type BrowserContext, type Page } from "@playwright/test";
 
@@ -11,7 +12,9 @@ import { record, replay } from "./api";
 const RECORD = process.env.VISUAL_RECORD === "1";
 const API_URL = process.env.VISUAL_API_URL ?? "http://localhost:8001";
 const WIDTHS = [375, 768, 1440];
-const THEMES = ["light", "dark"] as const;
+/** Дизайн-концепция (styles/README.md): снимки складываются в test-results/concepts для просмотра, с эталоном не сравниваются. */
+const CONCEPT = process.env.VISUAL_CONCEPT;
+const THEMES = CONCEPT ? (["light"] as const) : (["light", "dark"] as const);
 
 type Student = "masha" | "dima";
 type Screen = { name: string; student?: Student; open: (page: Page) => Promise<void>; prepare?: (api: APIRequestContext) => Promise<void> };
@@ -137,6 +140,7 @@ for (const screen of SCREENS) {
       // каждая ширина с чистой страницы: после смены размера в той же вкладке остаются следы прежней отрисовки
       const { context, page } = await openContext(browser, screen, theme, width);
       const unknown = await replay(page, screen.name);
+      if (CONCEPT) await page.addInitScript((id) => sessionStorage.setItem("axiom-concept", id), CONCEPT);
       await screen.open(page);
       await page.waitForLoadState("networkidle");
       await page.mouse.move(0, 0);
@@ -147,9 +151,45 @@ for (const screen of SCREENS) {
       });
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect.soft(over, "прокрутка вбок").toBeLessThanOrEqual(0);
-      await expect.soft(page).toHaveScreenshot(`${name}.png`, { fullPage: true });
+      if (CONCEPT) {
+        // цвет страницы берётся из концепции: без флага в сборке или при сбое переключателя тест падает, а не снимает нынешний вид
+        expect(await page.locator("html").getAttribute("data-concept")).toBe(CONCEPT);
+        await expect(page.locator(".conceptSwitch")).toHaveCount(1);
+        await page.screenshot({ path: `test-results/concepts/${CONCEPT}/${name}.png`, fullPage: true, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+      } else await expect.soft(page).toHaveScreenshot(`${name}.png`, { fullPage: true });
       expect(unknown, "запросы, которых нет в записи").toEqual([]);
       await context.close();
     });
   }
 }
+
+test("no-concepts-in-build", () => {
+  test.skip(RECORD || !!CONCEPT || process.env.NEXT_PUBLIC_CONCEPT_PREVIEW === "1", "сборка для сравнения концепций");
+  const root = join(__dirname, "..", ".next", "static");
+  const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter((f) => /\.(js|css)$/.test(f));
+  expect(files.length).toBeGreaterThan(0);
+  expect(files.filter((f) => /data-concept|conceptSwitch|axiom-concept/.test(readFileSync(join(root, f), "utf8")))).toEqual([]);
+});
+
+test("concept-switch", async ({ browser }) => {
+  test.skip(RECORD || process.env.NEXT_PUBLIC_CONCEPT_PREVIEW !== "1", "в обычной сборке переключателя нет");
+  const context = await browser.newContext({ colorScheme: "dark" });
+  const page = await context.newPage();
+  await replay(page, "login");
+  await page.goto("/login");
+  const html = page.locator("html");
+  const button = (name: string) => page.getByRole("group", { name: "Дизайн-концепция" }).getByRole("button", { name });
+  await expect(button("Сейчас")).toHaveAttribute("aria-pressed", "true");
+  await button("Flow").click();
+  await expect(html).toHaveAttribute("data-concept", "flow");
+  await expect(html).toHaveAttribute("data-theme", "light"); // концепции есть только в светлой теме
+  await page.reload();
+  await expect(button("Flow")).toHaveAttribute("aria-pressed", "true");
+  const other = await context.newPage(); // у другой вкладки свой выбор
+  await replay(other, "login");
+  await other.goto("/login");
+  await expect(other.locator("html")).not.toHaveAttribute("data-concept", /./);
+  await button("Сейчас").click();
+  await expect(html).not.toHaveAttribute("data-concept", /./);
+  await context.close();
+});
