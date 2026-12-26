@@ -31,3 +31,14 @@
 :root:root[data-concept="flow"][data-theme="light"] .appShell .appSidebar { background: transparent; border-right-color: transparent; }
 :root:root[data-concept="flow"][data-theme="light"] .appShell .appSidebar .navList .gb { padding: 12px 14px; }
 :root:root[data-concept="flow"][data-theme="light"] .appShell .appSidebar .navList .gb.active { box-shadow: none; color: rgb(var(--sigtext)); }
+
+/* Кабинет: приветствие без карточки, у заданий дня только счёт без полос, быстрые переходы – спокойные строки */
+:root:root[data-concept="flow"][data-theme="light"] .appShell .homePage .homeHero.homeHero { padding: 4px; background: none; border-color: transparent; box-shadow: none; }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .homeHeroStats > div { background: none; border-color: transparent; }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .homeHeroStats { align-items: center; }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson::before { display: none; }
+:root:root[data-concept="flow"][data-theme="light"] .appShell .quest .gBar { display: none; }
+@media (min-width: 768px) {
+  :root:root[data-concept="flow"][data-theme="light"] .appShell .homePage .homeQuick .gb { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 14px; }
+  :root:root[data-concept="flow"][data-theme="light"] .appShell .homePage .homeQuick .gIcon { grid-row: span 2; margin: 0; }
+}

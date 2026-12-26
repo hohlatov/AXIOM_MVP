@@ -44,3 +44,10 @@
   :root:root[data-concept="intelligence"][data-theme="light"] .appShell .appSidebar .navList .gb { padding: 9px 12px; font-size: 14.5px; }
 }
 @media (max-width: 767px) { :root:root[data-concept="intelligence"][data-theme="light"] .appShell .mobileTabs a.active { box-shadow: inset 0 3px 0 rgb(var(--signal)); border-radius: 0; } }
+
+/* Кабинет: показатели строкой с разделителями, быстрые переходы – плотный список */
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .homePage .homeHeroStats > div { background: none; border: 0; border-left: 1px solid rgb(var(--hairline)); border-radius: 0; }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .homeHeroStats { align-items: center; }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .homePage .homeQuick .gb { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 12px; padding: 12px; }
+:root:root[data-concept="intelligence"][data-theme="light"] .appShell .homePage .homeQuick .gIcon { grid-row: span 2; margin: 0; }
+@media (max-width: 767px) { :root:root[data-concept="intelligence"][data-theme="light"] .appShell .homePage .homeQuick { grid-template-columns: minmax(0, 1fr); gap: 8px; } }

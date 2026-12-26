@@ -171,6 +171,27 @@ test("no-concepts-in-build", () => {
   expect(files.filter((f) => /data-concept|conceptSwitch|axiom-concept/.test(readFileSync(join(root, f), "utf8")))).toEqual([]);
 });
 
+// Критерий кабинета: на невысоком телефоне главное действие видно без прокрутки. Нынешний вид его не проходит, поэтому только концепции
+for (const [name, action] of [["home", "Начать урок"], ["home-new", "Начать"]] as const) {
+  test(`main-action-${name}`, async ({ browser }) => {
+    test.skip(RECORD || !CONCEPT, "только для концепций");
+    const screen = SCREENS.find((s) => s.name === name)!;
+    const { context, page } = await openContext(browser, screen, "light", 375);
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
+    const unknown = await replay(page, name);
+    await screen.open(page);
+    await expect(page.locator("html")).toHaveAttribute("data-concept", CONCEPT!);
+    await expect(page.locator(".homeHero .gLevel")).toBeVisible(); // шапка догрузилась, кнопка на своём месте
+    await page.evaluate(() => document.fonts.ready);
+    const button = (await page.locator(".homeActions .primary", { hasText: action }).boundingBox())!;
+    const tabs = (await page.locator(".mobileTabs").boundingBox())!;
+    expect(button.y + button.height).toBeLessThanOrEqual(tabs.y);
+    expect(unknown, "запросы, которых нет в записи").toEqual([]);
+    await context.close();
+  });
+}
+
 test("concept-switch", async ({ browser }) => {
   test.skip(RECORD || process.env.NEXT_PUBLIC_CONCEPT_PREVIEW !== "1", "в обычной сборке переключателя нет");
   const context = await browser.newContext({ colorScheme: "dark" });

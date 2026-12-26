@@ -33,3 +33,13 @@
 :root:root[data-concept="universe"][data-theme="light"] .appShell .appSidebar .navList .gb.active { background: rgb(var(--signal)); color: rgb(var(--on-signal)); box-shadow: 0 4px 14px rgb(var(--signal) / var(--glow)); }
 :root:root[data-concept="universe"][data-theme="light"] .appShell .appSidebar .navList .gb.active .gIcon { background: rgb(var(--card)); }
 @media (max-width: 767px) { :root:root[data-concept="universe"][data-theme="light"] .appShell .mobileTabs a.active .gIcon { box-sizing: content-box; padding: 2px 12px; border-radius: 99px; background: rgb(var(--signal-soft)); } }
+
+/* Кабинет: карточка «На сегодня» – цветная, с орбитами; задания дня отмечены кругами, как точки на пути */
+:root:root[data-concept="universe"][data-theme="light"] .appShell .homeLesson { background: linear-gradient(120deg, rgb(var(--card)) 45%, rgb(var(--signal-soft))); }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .homeLesson::before {
+  inset: -56px -56px auto auto; width: 150px; height: 150px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgb(var(--signal) / 0.16) 0 22%, transparent 22.5% 42%, rgb(var(--signal) / 0.14) 42.5% 43.5%, transparent 44% 66%, rgb(var(--signal) / 0.1) 66.5% 67.5%, transparent 68%);
+}
+:root:root[data-concept="universe"][data-theme="light"] .appShell .homeLesson > * { position: relative; }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .homeLesson .homeActions .gb:not(.primary, :hover) { background: rgb(var(--card)); border-color: rgb(var(--hairline)); }
+:root:root[data-concept="universe"][data-theme="light"] .appShell .questCheck { border-radius: 50%; }

@@ -25,7 +25,7 @@ describe.each(CONCEPTS.map((c) => c.id))("концепция %s", (id) => {
   // WCAG AA для обычного текста
   it.each([
     ["--ink", "--paper"], ["--ink", "--card"], ["--ink", "--raised"], ["--ink", "--signal-soft"],
-    ["--muted", "--paper"], ["--muted", "--card"], ["--muted", "--raised"],
+    ["--muted", "--paper"], ["--muted", "--card"], ["--muted", "--raised"], ["--muted", "--signal-soft"],
     ["--on-signal", "--signal"], ["--on-signal", "--signal-hover"],
     ["--sigtext", "--paper"], ["--sigtext", "--card"], ["--sigtext", "--raised"], ["--sigtext", "--signal-soft"],
     ["--good", "--card"], ["--good", "--good-soft"], ["--warn", "--card"], ["--warn", "--warn-soft"],
@@ -49,7 +49,7 @@ it("у концепций один и тот же набор основных т
 });
 
 it("общие стили не задевают нынешний вид и тёмную тему", () => {
-  for (const file of ["components.css", "bridge.css"]) {
+  for (const file of ["components.css", "home.css", "bridge.css"]) {
     const text = css(file).replace(/\/\*[\s\S]*?\*\//g, "");
     const rules = text.replace(/\{[^{}]*\}/g, "|").split(/[|{}]/).map((s) => s.trim())
       .filter((s) => s && !s.startsWith("@") && !s.includes(".conceptSwitch"));
