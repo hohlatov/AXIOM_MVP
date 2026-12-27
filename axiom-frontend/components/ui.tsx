@@ -1,6 +1,6 @@
 "use client";
 
-import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, forwardRef, useEffect, useId, useRef, useState } from "react";
+import { ButtonHTMLAttributes, ChangeEvent, InputHTMLAttributes, ReactNode, RefObject, useEffect, useId, useRef, useState } from "react";
 
 /* Вид классов ui-button* – в styles/components.css. */
 
@@ -33,15 +33,35 @@ export function Button({
   return <button className={`${base} ${styles} ${className}`} {...props} />;
 }
 
-export const TextField = forwardRef<
-  HTMLInputElement,
-  InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }
->(function TextField({ label, error, className = "", ...props }, ref) {
+/** Кнопка отправки формы. До запуска скриптов неактивна: иначе нажатие или Enter перезагрузит страницу и сотрёт введённое. */
+export function SubmitButton({ disabled, ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return <Button type="submit" disabled={disabled || !ready} {...props} />;
+}
+
+/** Страница приходит готовой, и ученик может заполнить поле раньше, чем запустятся скрипты. React о таком вводе не знает
+ * и стирает его, поэтому при запуске передаём форме то, что уже стоит на экране. */
+export function useEarlyInput<E extends HTMLInputElement | HTMLSelectElement>(
+  field: RefObject<E>, state: string | boolean | undefined, onChange?: (e: ChangeEvent<E>) => void,
+) {
+  useEffect(() => {
+    const el = field.current;
+    if (!el || state === undefined) return;
+    const shown = typeof state === "boolean" ? (el as HTMLInputElement).checked : el.value;
+    if (shown !== state) onChange?.({ target: el, currentTarget: el } as unknown as ChangeEvent<E>);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- один раз, при запуске
+  }, []);
+}
+
+export function TextField({ label, error, className = "", ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) {
+  const input = useRef<HTMLInputElement>(null);
+  useEarlyInput(input, props.value as string | undefined, props.onChange);
   return (
     <label className="block">
       <span className="block text-sm font-medium text-ink mb-1.5">{label}</span>
       <input
-        ref={ref}
+        ref={input}
         className={`focus-ring w-full rounded-lg border ${
           error ? "border-brick" : "border-hairline"
         } bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-muted ${className}`}
@@ -50,13 +70,14 @@ export const TextField = forwardRef<
       {error && <span className="mt-1 block text-xs text-brick">{error}</span>}
     </label>
   );
-});
+}
 
 /** Пароль с кнопкой «Показать». Кнопка вне <label>, чтобы не попасть в имя поля; к какому полю она относится, говорит описание. */
 export function PasswordField({ label, ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "id" | "className"> & { label: string }) {
   const id = useId();
   const [visible, setVisible] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  useEarlyInput(input, props.value as string | undefined, props.onChange);
   useEffect(() => {
     const form = input.current?.form, hide = () => setVisible(false);     // после отправки пароль на экране не остаётся
     form?.addEventListener("submit", hide);

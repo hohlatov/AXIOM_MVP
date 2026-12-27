@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth, ApiError } from "@/lib/auth";
 import { AuthPage } from "@/components/AuthPage";
-import { Button, PasswordField, TextField } from "@/components/ui";
+import { PasswordField, SubmitButton, TextField, useEarlyInput } from "@/components/ui";
 import { ConsentText } from "@/components/ConsentText";
 
 export default function RegisterPage() {
@@ -19,6 +19,12 @@ export default function RegisterPage() {
   const [parentEmail, setParentEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  // галочки и класс, выбранные до запуска скриптов (для полей ввода это делают сами TextField и PasswordField)
+  const parentBox = useRef<HTMLInputElement>(null), consentBox = useRef<HTMLInputElement>(null), gradeList = useRef<HTMLSelectElement>(null);
+  useEarlyInput(parentBox, asParent, (e) => setAsParent(e.target.checked));
+  useEarlyInput(consentBox, consent, (e) => setConsent(e.target.checked));
+  useEarlyInput(gradeList, grade, (e) => setGrade(e.target.value));
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -53,7 +59,7 @@ export default function RegisterPage() {
         className="bg-card border border-hairline rounded-card p-6 space-y-4"
       >
         <label className="flex items-center gap-2.5 text-sm text-ink cursor-pointer">
-          <input type="checkbox" checked={asParent} onChange={(e) => setAsParent(e.target.checked)} className="focus-ring" />
+          <input ref={parentBox} type="checkbox" checked={asParent} onChange={(e) => setAsParent(e.target.checked)} className="focus-ring" />
           Я родитель, регистрирую ребёнка
         </label>
         {asParent && (
@@ -89,6 +95,7 @@ export default function RegisterPage() {
         <label className="block">
           <span className="block text-sm font-medium text-ink mb-1.5">Класс</span>
           <select
+            ref={gradeList}
             value={grade}
             onChange={(e) => setGrade(e.target.value)}
             className="focus-ring w-full rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink"
@@ -101,6 +108,7 @@ export default function RegisterPage() {
         </label>
         <label className="flex items-start gap-2.5 text-sm text-ink cursor-pointer">
           <input
+            ref={consentBox}
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
@@ -109,9 +117,9 @@ export default function RegisterPage() {
           <ConsentText />
         </label>
         {error && <p role="alert" className="text-sm text-brick">{error}</p>}
-        <Button type="submit" disabled={submitting} className="w-full">
+        <SubmitButton disabled={submitting} className="w-full">
           {submitting ? "Создаём аккаунт…" : "Создать аккаунт"}
-        </Button>
+        </SubmitButton>
         <p className="text-center text-sm text-muted pt-1">
           <Link href="/login" className="inline-block py-2 -my-2 text-sigtext hover:underline focus-ring rounded">
             Уже есть аккаунт? Войти

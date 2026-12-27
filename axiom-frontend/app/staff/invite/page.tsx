@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Logo } from "@/components/Logo";
-import { Button, TextField } from "@/components/ui";
+import { SubmitButton, TextField } from "@/components/ui";
 import { ApiError, apiFetch } from "@/lib/api";
 
 const ROLE_LABEL: Record<string, string> = { owner: "Владелец", team: "Команда", viewer: "Наблюдатель" };
@@ -62,7 +62,7 @@ function Invite() {
       <TextField label="Пароль ещё раз" type="password" autoComplete="new-password" value={confirm}
                  onChange={(e) => setConfirm(e.target.value)} />
       {error && <p className="text-sm text-brick">{error}</p>}
-      <Button type="submit" disabled={busy} className="w-full">{busy ? "Сохраняем…" : "Задать пароль"}</Button>
+      <SubmitButton disabled={busy} className="w-full">{busy ? "Сохраняем…" : "Задать пароль"}</SubmitButton>
     </form>
   );
 }

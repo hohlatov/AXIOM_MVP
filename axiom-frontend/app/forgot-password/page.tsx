@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { apiFetch, ApiError } from "@/lib/api";
 import { AuthPage } from "@/components/AuthPage";
-import { Button, TextField } from "@/components/ui";
+import { SubmitButton, TextField } from "@/components/ui";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -68,9 +68,9 @@ export default function ForgotPasswordPage() {
               onChange={(e) => setEmail(e.target.value)}
             />
             {error && <p role="alert" className="text-sm text-brick">{error}</p>}
-            <Button type="submit" disabled={submitting} className="w-full">
+            <SubmitButton disabled={submitting} className="w-full">
               {submitting ? "Отправляем…" : "Отправить ссылку"}
-            </Button>
+            </SubmitButton>
             <p className="text-center text-sm text-muted pt-1">
               <Link href="/login" className="inline-block py-2 -my-2 text-sigtext hover:underline focus-ring rounded">
                 Вернуться ко входу

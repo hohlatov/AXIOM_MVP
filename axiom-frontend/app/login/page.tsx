@@ -7,7 +7,7 @@ import { useAuth, ApiError, safeNext } from "@/lib/auth";
 import { apiFetch, API_URL } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { AuthPage } from "@/components/AuthPage";
-import { Button, PasswordField, TextField } from "@/components/ui";
+import { Button, PasswordField, SubmitButton, TextField } from "@/components/ui";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -77,9 +77,9 @@ export default function LoginPage() {
           </Link>
         </div>
         {error && <p role="alert" className="text-sm text-brick">{error}</p>}
-        <Button type="submit" disabled={submitting} className="w-full">
+        <SubmitButton disabled={submitting} className="w-full">
           {submitting ? "Входим…" : "Войти"}
-        </Button>
+        </SubmitButton>
         <Button type="button" variant="secondary" onClick={handleVkLogin} className="w-full">
           Войти через VK ID
         </Button>

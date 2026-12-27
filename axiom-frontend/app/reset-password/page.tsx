@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { apiFetch, ApiError } from "@/lib/api";
 import { AuthPage } from "@/components/AuthPage";
-import { Button, PasswordField } from "@/components/ui";
+import { PasswordField, SubmitButton } from "@/components/ui";
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -93,9 +93,9 @@ function ResetPasswordForm() {
         onChange={(e) => setConfirm(e.target.value)}
       />
       {error && <p role="alert" className="text-sm text-brick">{error}</p>}
-      <Button type="submit" disabled={submitting} className="w-full">
+      <SubmitButton disabled={submitting} className="w-full">
         {submitting ? "Сохраняем…" : "Сохранить новый пароль"}
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

@@ -104,6 +104,49 @@ test("восстановление пароля: сбой связи – оши�
   await expect(page.getByRole("status")).toContainText("отправлена ссылка");
 });
 
+// Страница приходит готовой, и на медленной сети ученик начинает писать раньше, чем загрузятся скрипты.
+for (const { path, button, api, fill, sent } of [
+  { path: "/login", button: "Войти", api: "login", sent: { email: "early@example.com", password: PASSWORD },
+    fill: async (page: Page) => page.getByLabel("Пароль").fill(PASSWORD) },
+  { path: "/register", button: "Создать аккаунт", api: "register", sent: { email: "early@example.com", password: PASSWORD, grade: 8, parental_consent: true },
+    fill: async (page: Page) => {
+      await page.getByLabel("Пароль").fill(PASSWORD);
+      await page.getByRole("combobox").selectOption("8");
+      await page.getByRole("checkbox", { name: /согласие/i }).check();
+    } },
+  { path: "/forgot-password", button: "Отправить ссылку", api: "password-reset/request", sent: { email: "early@example.com" }, fill: async () => {} },
+]) {
+  test(`${path}: введённое до загрузки скриптов не теряется, раньше времени форма не отправляется`, async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => { release = resolve; });
+    await page.route(/\/_next\/static\/.*\.js/, async (route) => { await held; await route.continue(); });
+    await page.route(`**/api/v1/auth/${api}`, (route) => route.abort()); // настоящий запрос не нужен: лимиты по IP
+    await page.goto(path, { waitUntil: "commit" });
+    const submit = page.getByRole("button", { name: button, exact: true });
+    await page.getByLabel("Email").fill("early@example.com");
+    await fill(page);
+    await expect(submit).toBeDisabled();
+    await page.getByLabel("Email").press("Enter"); // раньше перезагружало страницу и стирало поля
+    release();
+    await expect(submit).toBeEnabled();
+    const request = page.waitForRequest((r) => r.method() === "POST" && r.url().endsWith(`/auth/${api}`));
+    await submit.click();
+    expect((await request).postDataJSON()).toMatchObject(sent);
+  });
+}
+
+test("регистрация: галочка «Я родитель», поставленная до загрузки скриптов, остаётся", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\/_next\/static\/.*\.js/, async (route) => { await held; await route.continue(); });
+  await page.goto("/register", { waitUntil: "commit" });
+  const parent = page.getByRole("checkbox", { name: "Я родитель, регистрирую ребёнка" });
+  await parent.check();
+  release();
+  await expect(page.getByLabel("Почта ребёнка (логин)")).toBeVisible();
+  await expect(parent).toBeChecked();
+});
+
 test("регистрация требует согласия родителя", async ({ page }) => {
   await page.goto("/register");
   await page.getByLabel("Email").fill(`e2e_nocheck_${stamp}@example.com`);
