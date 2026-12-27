@@ -197,6 +197,19 @@ test("карточка «поделиться»: открыта без вход�
   expect(await page.evaluate(() => localStorage.getItem("axiom_ref_code"))).toBe("ABCD2345");
 });
 
+test("значок сайта: вкладка, экран «Домой» и /favicon.ico отдают картинку", async ({ page, request }) => {
+  await page.goto("/login");
+  const hrefs = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((links) => links.map((l) => l.getAttribute("href")!));
+  for (const name of ["/icon.svg", "/favicon.ico", "/apple-icon.png"]) {
+    expect(hrefs.some((href) => href.startsWith(name)), `${name} подключён на странице`).toBe(true);
+  }
+  for (const href of [...hrefs, "/favicon.ico"]) {
+    const response = await request.get(href);
+    expect(response.status(), href).toBe(200);
+    expect(response.headers()["content-type"], href).toMatch(/^image\//);
+  }
+});
+
 test("я родитель: форма регистрации ребёнка с почтой для отчёта", async ({ page }) => {
   await page.goto("/register");
   await page.getByRole("checkbox", { name: "Я родитель, регистрирую ребёнка" }).check();
