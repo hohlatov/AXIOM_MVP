@@ -38,6 +38,8 @@ router = APIRouter(prefix="/quiz", tags=["quiz"])
 QUIZ_NUMBERS = (6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18)   # 12 номеров части 1; 17 и 19 — реже решают без подготовки
 TTL = 24 * 3600
 PREFIX = "quiz:"
+# Как у регистрации (auth.py): прогноз открывает класс за одним школьным адресом
+QUIZ_START_PER_IP_HOUR = 40
 PART1_MAX = 19
 
 
@@ -73,7 +75,7 @@ async def _save(quiz_id: str, data: dict) -> None:
 
 
 @router.post("", response_model=QuizOut,
-             dependencies=[Depends(rate_limit_by_ip("quiz-start", max_requests=10, window_seconds=3600))])
+             dependencies=[Depends(rate_limit_by_ip("quiz-start", max_requests=QUIZ_START_PER_IP_HOUR, window_seconds=3600))])
 async def start(db: AsyncSession = Depends(get_db)):
     rows = (await db.scalars(select(TrainerTask).where(
         TrainerTask.source == OGE_SOURCE, TrainerTask.oge_number.in_(QUIZ_NUMBERS), TrainerTask.context_key.is_(None),

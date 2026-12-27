@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Самопроверка сервера (cron каждые 10 минут, ставит deploy.sh): то, чего не видит внешний сторож.
-#   - /health (база и Redis), все сервисы compose запущены, диск < 85 %, ночной бэкап моложе 26 ч, память > 250 МБ.
+#   - /health (база и Redis), все сервисы compose запущены, диск < 85 %, ночной бэкап моложе 26 ч (и вторая копия вне сервера, если настроена), память > 250 МБ.
 # Письмо — только при смене состояния (сломалось / починилось) и повтор раз в 6 ч, пока не починено.
 # Шлёт системный python3 по SMTP из .env (SMTP_HOST и др.), а не backend — письмо уйдёт, даже если backend упал.
 # Кому: ALERT_EMAIL, иначе первая почта из ADMIN_EMAILS. Без SMTP — только запись в selfcheck.log.
@@ -27,6 +27,12 @@ if [ -z "$latest" ]; then
   problems+=("нет ни одного бэкапа")
 elif [ $(( $(date +%s) - $(stat -c %Y "$latest") )) -gt $(( 26 * 3600 )) ]; then
   problems+=("последний бэкап старше 26 ч: $latest")
+fi
+
+# Вторая копия (backup.sh): проверяем, только когда хранилище настроено
+if grep -q '^BACKUP_S3_BUCKET=.' .env 2>/dev/null; then
+  sent=$(stat -c %Y backups/remote-copy.ok 2>/dev/null || echo 0)
+  [ $(( $(date +%s) - sent )) -le $(( 26 * 3600 )) ] || problems+=("вторая копия базы не уходила больше 26 ч: backups/backup.log")
 fi
 
 mem=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)

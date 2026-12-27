@@ -1,3 +1,5 @@
+import asyncio
+import time
 from urllib.parse import parse_qsl
 
 import httpx
@@ -5,7 +7,7 @@ import pytest
 from sqlalchemy import select, update
 
 import app.db.session as db_session
-from app.core import vk_oauth
+from app.core import security, vk_oauth
 from app.core.config import settings
 from app.core.legal import CONSENT_VERSION
 from app.core.redis import get_redis
@@ -368,3 +370,32 @@ async def test_password_change_keeps_vk_linked_when_there_was_a_password(client)
     await _reset_password(client, "kate@example.com", "another-password")
     async with db_session.AsyncSessionLocal() as db:
         assert await db.scalar(select(User.vk_id).where(User.email == "kate@example.com")) == "777004"
+
+
+@pytest.mark.parametrize("path, slow", [("register", "hash_password"), ("login", "verify_password")])
+async def test_password_check_does_not_stop_other_requests(client, monkeypatch, path, slow):
+    """Пока сервер считает пароль одного ученика, остальные не ждут: иначе вход класса останавливает занятия."""
+    account = {"email": f"slow_{path}@example.com", "password": "testpassword123"}
+    form = {**account, "grade": 9, "parental_consent": True}
+    if path == "login":
+        await client.post("/api/v1/auth/register", json=form)
+    real, done = getattr(security, slow), []
+
+    def slowly(*args):
+        time.sleep(1)
+        done.append("пароль")
+        return real(*args)
+
+    monkeypatch.setattr(security, slow, slowly)
+
+    async def enter():
+        return await client.post(f"/api/v1/auth/{path}", json=form if path == "register" else account)
+
+    async def other_pupil():
+        await asyncio.sleep(0.3)            # пароль уже считается
+        await client.get("/health")
+        done.append("другой ученик")
+
+    response, _ = await asyncio.gather(enter(), other_pupil())
+    assert response.status_code < 300
+    assert done == ["другой ученик", "пароль"]

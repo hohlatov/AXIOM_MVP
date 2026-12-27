@@ -1,4 +1,6 @@
+import asyncio
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 from jose import jwt
@@ -15,6 +17,19 @@ def hash_password(password: str) -> str:
 
 def verify_password(plain: str, hashed: str) -> bool:
     return pwd_context.verify(plain, hashed)
+
+
+# bcrypt считает ~0,3 с и занимает ядро целиком. В основном потоке на это время вставали запросы всех учеников: пока класс
+# входил, остальные ждали до 10 с (docs/deploy/prod.md, «Нагрузка»). Поток один: на сервере два ядра, второе остаётся сайту.
+_password_thread = ThreadPoolExecutor(max_workers=1, thread_name_prefix="password")
+
+
+async def hash_password_async(password: str) -> str:
+    return await asyncio.get_running_loop().run_in_executor(_password_thread, hash_password, password)
+
+
+async def verify_password_async(plain: str, hashed: str) -> bool:
+    return await asyncio.get_running_loop().run_in_executor(_password_thread, verify_password, plain, hashed)
 
 
 def _create_token(subject: uuid.UUID, expires_delta: timedelta, token_type: str, version: int) -> str:

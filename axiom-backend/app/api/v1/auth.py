@@ -31,8 +31,8 @@ from app.core.security import (
     create_refresh_token,
     decode_token,
     token_is_current,
-    hash_password,
-    verify_password,
+    hash_password_async,
+    verify_password_async,
 )
 from app.core.vk_oauth import build_authorize_url, exchange_code, new_code_verifier
 from app.db.session import get_db
@@ -84,7 +84,7 @@ async def register(payload: UserRegister, db: AsyncSession = Depends(get_db)):
 
     user = User(
         email=payload.email.lower(),
-        password_hash=hash_password(payload.password),
+        password_hash=await hash_password_async(payload.password),
         grade=payload.grade,
         parental_consent_given=True,
         parental_consent_at=datetime.now(timezone.utc),
@@ -119,7 +119,7 @@ async def login(payload: UserLogin, response: Response, db: AsyncSession = Depen
     await rate_limit_by_key("login-email", payload.email, max_requests=LOGIN_PER_EMAIL_15MIN, window_seconds=900)
 
     user = await db.scalar(select(User).where(email_is(payload.email)))
-    if not user or not user.password_hash or not verify_password(payload.password, user.password_hash):
+    if not user or not user.password_hash or not await verify_password_async(payload.password, user.password_hash):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Неверный email или пароль")
     if user.blocked_at:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=BLOCKED_DETAIL)
@@ -277,7 +277,7 @@ async def delete_account(payload: AccountDeleteIn, user: User = Depends(get_curr
     await rate_limit_by_key("delete-account", str(user.id), max_requests=5, window_seconds=900)
     if payload.confirm.strip().upper() != DELETE_CONFIRMATION:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=f"Введите слово {DELETE_CONFIRMATION}")
-    if user.password_hash and not (payload.password and verify_password(payload.password, user.password_hash)):
+    if user.password_hash and not (payload.password and await verify_password_async(payload.password, user.password_hash)):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Неверный пароль")
 
     await db.execute(delete(AnalyticsEvent).where(AnalyticsEvent.user_id == user.id))
@@ -413,7 +413,7 @@ async def confirm_password_reset(payload: PasswordResetConfirm, db: AsyncSession
         # Пароля не было — аккаунт создан через VK. Ссылка из письма — первое доказательство, чья это почта:
         # привязку VK снимаем, иначе занявший чужой адрес через VK сохранил бы вход.
         user.vk_id = None
-    user.password_hash = hash_password(payload.new_password)
+    user.password_hash = await hash_password_async(payload.new_password)
     user.token_version = (user.token_version or 0) + 1  # отзывает все выданные сессии, в том числе украденные
     await db.commit()
     await redis.delete(key)  # токен одноразовый

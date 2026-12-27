@@ -3,6 +3,7 @@
 (не задают свои — если пороги в коде поменяются, тест должен продолжать
 проверять «превысили лимит → 429», а не конкретное число N)."""
 from app.api.v1 import auth as auth_module
+from app.api.v1 import quiz as quiz_module
 
 
 async def test_login_email_rate_limit_returns_429(client):
@@ -36,6 +37,16 @@ async def test_register_ip_rate_limit_returns_429(client):
         last_status = resp.status_code
 
     assert last_status == 429
+
+
+async def test_quiz_ip_rate_limit_fits_a_class(client):
+    """Прогноз без регистрации открывают классом с одного школьного адреса: 30 человек проходят, сбой скрипта – нет."""
+    limit = quiz_module.QUIZ_START_PER_IP_HOUR
+    assert limit >= 30
+    # банк заданий здесь не нужен: без него ответ 503, а лимит считается раньше
+    statuses = [(await client.post("/api/v1/quiz")).status_code for _ in range(limit + 1)]
+    assert 429 not in statuses[:limit]
+    assert statuses[limit] == 429
 
 
 async def test_password_reset_request_email_rate_limit(client):
