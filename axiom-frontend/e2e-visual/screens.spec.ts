@@ -3,7 +3,8 @@ import { join } from "node:path";
 
 import { expect, test, type APIRequestContext, type Browser, type BrowserContext, type Page } from "@playwright/test";
 
-import { record, replay } from "./api";
+import { flowTokens } from "../lib/look";
+import { record, replay, type TapeLook } from "./api";
 
 /**
  * Эталонные снимки экранов ученика: 3 ширины, 2 темы. Как запускать, обновлять и перезаписывать данные: README.md рядом.
@@ -515,10 +516,10 @@ const topicDone = topicScreen("in_progress");
 const ACCESS_SCREENS: AccessScreen[] = [...SCREENS.map((s) => ({ ...s, tape: s.name })), part2(20), part2(22), part2(23), lessonDone, topicDone];
 
 /** Экран в концепции без анимаций. Если концепция не включилась или ответа нет в записи, тест падает, а не проверяет другую страницу. */
-async function openConcept(browser: Browser, screen: AccessScreen, theme: Theme, width: number) {
+async function openConcept(browser: Browser, screen: AccessScreen, theme: Theme, width: number, look?: TapeLook) {
   const { context, page } = await openContext(browser, screen, theme, width);
   await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
-  const unknown = await replay(page, screen.tape);
+  const unknown = await replay(page, screen.tape, look);
   await screen.open(page);
   await page.waitForLoadState("networkidle");
   await page.addStyleTag({ content: "*, *::before, *::after { animation: none !important; transition: none !important; }" });
@@ -561,6 +562,19 @@ const outside = (page: Page) => page.evaluate(() => [...document.querySelectorAl
   .slice(0, 5).map((e) => `${e.tagName.toLowerCase()}.${String(e.getAttribute("class") ?? "").slice(0, 60)}`).join(" > "));
 
 const axe = () => readFileSync(join(__dirname, "..", "node_modules", "axe-core", "axe.min.js"), "utf8");
+const runAxe = async (page: Page) => {
+  await page.evaluate(axe());
+  return page.evaluate(async () => {
+    type Rule = { id: string; nodes: { target: string[]; failureSummary: string }[] };
+    const r = await (window as unknown as { axe: { run: (c: object, o: object) => Promise<{ violations: Rule[]; incomplete: Rule[] }> } }).axe
+      // прокручиваемые блоки Chrome и Firefox сами делают доступными с клавиатуры, axe этого не учитывает. В Safari не так: там не проверено
+      .run({ exclude: [[".conceptSwitch"]] }, { rules: { "scrollable-region-focusable": { enabled: false } }, runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] });
+    return {
+      bad: r.violations.flatMap((v) => v.nodes.slice(0, 4).map((n) => `${v.id} ${n.target.join(" ")} ${/contrast of [\d.]+/.exec(n.failureSummary)?.[0] ?? ""}`)),
+      unsure: r.incomplete.filter((v) => v.id === "color-contrast").flatMap((v) => v.nodes.map((n) => n.target.join(" "))),
+    };
+  });
+};
 const lines = (found: Found[]) => [...new Set(found.map((f) => `${f.rule}: ${f.what}`))];
 
 for (const theme of THEMES) for (const screen of ACCESS_SCREENS) test(`a11y-${screen.name}-${theme}`, async ({ browser }, info) => {
@@ -577,17 +591,7 @@ for (const theme of THEMES) for (const screen of ACCESS_SCREENS) test(`a11y-${sc
       await page.screenshot({ path: `test-results/concepts/${CONCEPT}/${screen.name}-${theme}-${width}.png`, style: readFileSync(join(__dirname, "hide.css"), "utf8") });
     }
     if (width === 375 || width === 1440) {
-      await page.evaluate(axe());
-      const found = await page.evaluate(async () => {
-        type Rule = { id: string; nodes: { target: string[]; failureSummary: string }[] };
-        const r = await (window as unknown as { axe: { run: (c: object, o: object) => Promise<{ violations: Rule[]; incomplete: Rule[] }> } }).axe
-          // прокручиваемые блоки Chrome и Firefox сами делают доступными с клавиатуры, axe этого не учитывает. В Safari не так: там не проверено
-          .run({ exclude: [[".conceptSwitch"]] }, { rules: { "scrollable-region-focusable": { enabled: false } }, runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] });
-        return {
-          bad: r.violations.flatMap((v) => v.nodes.slice(0, 4).map((n) => `${v.id} ${n.target.join(" ")} ${/contrast of [\d.]+/.exec(n.failureSummary)?.[0] ?? ""}`)),
-          unsure: r.incomplete.filter((v) => v.id === "color-contrast").flatMap((v) => v.nodes.map((n) => n.target.join(" "))),
-        };
-      });
+      const found = await runAxe(page);
       problems.push(...found.bad.map((x) => `${width}: axe ${x}`));
       // контраст на градиенте axe не считает: не ошибка, но список виден в отчёте (--reporter=json)
       for (const x of found.unsure) info.annotations.push({ type: "контраст проверить глазами", description: `${width}: ${x}` });
@@ -650,6 +654,30 @@ for (const theme of THEMES) for (const screen of ACCESS_SCREENS) test(`keyboard-
     await context.close();
   }
   expect([...new Set(problems)]).toEqual([]);
+});
+
+// Купленное оформление: яркий цвет, «Монохром», тёмные и светлые обои, разные стили имени. Контраст самих цветов считает lib/look.test.ts
+const LOOKS: Record<string, TapeLook> = {
+  lime: { accent: "accent.lime", page_wallpaper: "wall.neon", wallpaper: "wall.neon", frame: "frame.glow", name_style: "name.gradient" },
+  mono: { accent: "accent.mono", page_wallpaper: "wall.fog", wallpaper: "wall.cosmos", frame: "frame.holo", name_style: "name.chrome" },
+  red: { accent: "accent.red", page_wallpaper: "wall.cosmos", wallpaper: "wall.dawn", frame: "frame.gold", name_style: "name.rainbow" },
+};
+for (const [id, look] of Object.entries(LOOKS)) for (const theme of THEMES) test(`look-${id}-${theme}`, async ({ browser }) => {
+  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.setTimeout(180_000);
+  const problems: string[] = [];
+  for (const name of ["home", "me", "practice", "result", "lesson-done", "part2-20", "part2-23"]) for (const width of [375, 1440]) {
+    const { context, page } = await openConcept(browser, ACCESS_SCREENS.find((s) => s.name === name)!, theme, width, look);
+    // цвет ученика сильнее цветов дизайна, подложка обоев подобрана
+    const token = (name: string) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
+    expect(await token("--signal")).toBe(flowTokens(look.accent, theme)["--signal"].join(" "));
+    expect(Number(await token("--wall-scrim"))).toBeLessThan(1);
+    await expect(page.locator(".appBackdropImage")).toHaveCSS("background-image", /^url/);
+    problems.push(...(await runAxe(page)).bad.map((x) => `${name} ${width}: ${x}`));
+    await page.screenshot({ path: `test-results/concepts/${CONCEPT}/look-${id}-${name}-${theme}-${width}.png`, style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+    await context.close();
+  }
+  expect(problems).toEqual([]);
 });
 
 // Линия до галочки: впервые освоенная тема, пройденный урок и балл. После повторения её нет, при отключённых анимациях рисунок сразу готов

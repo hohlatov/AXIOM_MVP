@@ -68,10 +68,13 @@
 :root:root[data-concept][data-theme] .appShell :is(.homeHeroText, .lessonHeader, .adaptiveSkillsHero) h1 { font-size: clamp(20px, 5.2vw, var(--title)); font-weight: var(--title-weight); }
 :root:root[data-concept][data-theme] .appShell :is(.gBar:not(.small), .lessonProgress, .lessonProgress i, .variantProgressBar) { height: var(--bar); }
 
+/* полосы и рамка выбранного – цветом линии: он виден на белом и у яркого цвета ученика (лайм, золото, циан) */
+:root:root[data-concept][data-theme] :is(.appShell :is(.lessonProgress, .variantProgressBar) i, div.bg-indigo:is(.h-full, .h-1\.5, .h-2)) { background: rgb(var(--line)); }
+:root:root[data-concept][data-theme] .appShell .gBar:not(.profileCover *) i { background: linear-gradient(90deg, rgb(var(--line)), color-mix(in srgb, rgb(var(--line)) 65%, rgb(var(--signal-tint)))); }
+:root:root[data-concept][data-theme] :is(button.border-indigo, .appShell .practiceTabs a.gb.active, .appShell .profilePage .lookTile.active) { border-color: rgb(var(--line)); }
+
 /* ---------- меню ---------- */
 :root:root[data-concept][data-theme] .appShell .appSidebar .navList .gb { border-radius: var(--radius-control); }
-/* купленные стили имени рассчитаны на нынешний фон меню: в сравнении имя обычное */
-:root:root[data-concept][data-theme] .appShell .navProfile .nick { color: rgb(var(--nav-text)); background: none; filter: none; text-shadow: none; animation: none; }
 
 /* ---------- телефон: главное действие видно без прокрутки, кнопки не уже пальца. Третий :root – чтобы перекрыть файлы концепций ---------- */
 @media (pointer: coarse) { :root:root:root[data-concept][data-theme] { --control-h: 44px; } }

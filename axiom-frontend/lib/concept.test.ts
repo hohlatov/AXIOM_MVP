@@ -44,12 +44,13 @@ describe.each(CONCEPTS.flatMap((c) => ["light", "dark"].map((theme) => [c.id, th
 });
 
 it("Flow: текст и кнопки синей карточки урока читаются", () => {
-  const block = /\.homeLesson\.homeLesson \{([^}]*)\}/.exec(css("concepts/flow.css"))![1];
-  const own = tokens(block);
-  const [card, ink, muted] = ["--card", "--ink", "--muted"].map((n) => own[n].split(" ").map(Number) as RGB);
-  expect(block).toContain(`background: rgb(${own["--card"]});`);
-  // белая кнопка: обычная и при наведении цвета --ink и --muted, подпись цвета карточки
-  for (const light of [ink, muted]) expect(contrast(light, card)).toBeGreaterThanOrEqual(4.5);
+  const text = css("concepts/flow.css"), all = themed(text, ':root:root[data-concept="flow"]', "light");
+  const [lesson, soft, line] = ["--lesson", "--lesson-soft", "--lesson-line"].map((n) => all[n].split(" ").map(Number) as RGB);
+  const block = /\.homeLesson\.homeLesson \{([^}]*)\}/.exec(text)![1];
+  for (const rule of ["background: rgb(var(--lesson));", "--ink: 255 255 255;", "--muted: var(--lesson-soft);"]) expect(block).toContain(rule);
+  // белая кнопка: обычная белая, при наведении --lesson-soft, подпись цвета карточки
+  for (const light of [[255, 255, 255] as RGB, soft]) expect(contrast(light, lesson)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(line, lesson)).toBeGreaterThanOrEqual(3);
 });
 
 it("стили концепции не задевают нынешний вид", () => {

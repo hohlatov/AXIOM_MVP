@@ -44,5 +44,5 @@
 /* ---------- контраст серии дней в меню ---------- */
 :root:root[data-concept][data-theme] .appShell .navStreak.lit { color: rgb(var(--streak)); }
 
-/* ---------- редакторы части 2: в тёмной теме --ai и --sigtext светлые, белая надпись на них не читается ---------- */
-:root:root[data-concept][data-theme="dark"] .appShell .ve :is(.toolbar button.active, .ink-confirm-actions button:not(.secondary)) { color: rgb(var(--paper)); }
+/* ---------- редакторы части 2: фон кнопок там --ai и --sigtext, поэтому надпись цвета страницы, а не --on-signal ---------- */
+:root:root[data-concept][data-theme] .appShell .ve :is(.toolbar button.active, .ink-confirm-actions button:not(.secondary)) { color: rgb(var(--paper)); }

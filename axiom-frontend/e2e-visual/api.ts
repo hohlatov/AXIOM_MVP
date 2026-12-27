@@ -39,8 +39,13 @@ export function record(page: Page, screen: string, signedIn: boolean): () => Pro
   };
 }
 
+/** Оформление ученика в ответах сервера. В записи – значения по умолчанию нынешнего вида, у концепции они свои (FLOW_LOOK в lib/look.ts). */
+export type TapeLook = { accent: string; page_wallpaper: string; [slot: string]: string };
+const conceptLook: TapeLook | undefined = process.env.VISUAL_CONCEPT ? { accent: "accent.flow", page_wallpaper: "wall.none" } : undefined;
+const wear = (body: string, look: TapeLook | undefined) => (look ? body.replace(/"look":(\{[^}]*\})/g, (_, old: string) => `"look":${JSON.stringify({ ...JSON.parse(old), ...look })}`) : body);
+
 /** Воспроизведение: сервер не нужен. Возвращает список запросов, которых нет в записи: он должен остаться пустым. */
-export async function replay(page: Page, screen: string): Promise<string[]> {
+export async function replay(page: Page, screen: string, look = conceptLook): Promise<string[]> {
   if (!existsSync(file(screen))) throw new Error(`Нет записи экрана «${screen}»: см. e2e-visual/README.md`);
   const tape = JSON.parse(readFileSync(file(screen), "utf8")) as Tape;
   const used: Record<string, number> = {};
@@ -64,7 +69,7 @@ export async function replay(page: Page, screen: string): Promise<string[]> {
     const n = used[key] ?? 0;
     used[key] = n + 1;
     const reply = list[Math.min(n, list.length - 1)]; // повторный запрос сверх записи получает последний ответ
-    return route.fulfill({ status: reply.status, headers: { ...headers, "content-type": reply.type }, body: reply.body });
+    return route.fulfill({ status: reply.status, headers: { ...headers, "content-type": reply.type }, body: wear(reply.body, look) });
   });
   return unknown;
 }

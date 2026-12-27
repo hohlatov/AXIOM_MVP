@@ -37,7 +37,7 @@
 :root:root[data-concept][data-theme] .appShell .equationJourneyHeading strong { color: rgb(var(--ink)); }
 :root:root[data-concept][data-theme] .appShell .equationJourneyHeading > b { color: rgb(var(--sigtext)); background: rgb(var(--signal-soft)); border-radius: var(--radius-control); }
 :root:root[data-concept][data-theme] .appShell .equationJourneyScroller { scrollbar-color: rgb(var(--signal) / 0.4) transparent; }
-:root:root[data-concept][data-theme] .appShell .equationJourneyTrack > span { background: rgb(var(--signal)); }
+:root:root[data-concept][data-theme] .appShell .equationJourneyTrack > span { background: rgb(var(--line)); }
 :root:root[data-concept][data-theme] .appShell .isCurrent .equationJourneyNode { color: rgb(var(--sigtext)); box-shadow: 0 0 0 2px rgb(var(--signal)), 0 0 0 6px rgb(var(--signal) / 0.2); }
 :root:root[data-concept][data-theme] .appShell .isComplete .equationJourneyNode { color: rgb(var(--on-signal)); background: rgb(var(--signal)); box-shadow: none; }
 :root:root[data-concept][data-theme] .appShell :is(.isComplete, .isCurrent) .equationJourneyName, :root:root[data-concept][data-theme] .appShell .isCurrent .equationJourneyStatus { color: rgb(var(--sigtext)); }
