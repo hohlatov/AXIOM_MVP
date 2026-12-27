@@ -11,7 +11,7 @@ import { ApiError, apiFetch } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { useHelpEnabled, useRequireAuth } from "@/lib/auth";
 import {
-  capital, STATE_LABELS, type LessonCatalogue, type LessonPick, type LessonState, type Recommendation, type TopicLesson,
+  capital, positionSaved, STATE_LABELS, type LessonCatalogue, type LessonPick, type LessonState, type Recommendation, type TopicLesson,
 } from "@/lib/topicLessons";
 
 /**
@@ -54,6 +54,7 @@ export default function LessonsPage() {
   const open = useCallback(async () => {
     const asked = new URLSearchParams(window.location.search).get("start");
     if (asked) window.history.replaceState(null, "", "/lessons");
+    await positionSaved();
     try {
       const current = await apiFetch<TopicLesson | null>("/api/v1/topic-lessons/current");
       setLesson(current);

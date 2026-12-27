@@ -1,4 +1,5 @@
 /** Раздел «Уроки»: уроки Валентины по темам номеров 6–25 через наш сервер (/api/v1/topic-lessons). */
+import { apiFetch } from "./api";
 import type { PracticeLesson, PracticeTask } from "./practice";
 
 export type LessonState = "new" | "done" | "review" | "mastered";
@@ -74,6 +75,25 @@ export function blockDone(step: { tasks: unknown[]; advance: number | null }, re
 export function afterTask(step: { tasks: unknown[]; advance: number | null }, at: Position, firstTry: boolean): Position {
   const results = [...at.results, firstTry];
   return blockDone(step, results) ? { step: at.step + 1, index: 0, results: [] } : { step: at.step, index: at.index + 1, results };
+}
+
+const saving = new Set<Promise<void>>();
+
+/** Место в уроке уходит на сервер в фоне: ученик не ждёт. keepalive — запрос дойдёт, даже если вкладку закрыли.
+ * Не сохранилось (обрыв) — не страшно: урок продолжится на шаг раньше. */
+export function savePosition(lessonId: string, at: Position): void {
+  const request = apiFetch<void>(`/api/v1/topic-lessons/${lessonId}/position`, { method: "PUT", body: JSON.stringify(at), keepalive: true })
+    .catch(() => {})
+    .finally(() => { saving.delete(request); });
+  saving.add(request);
+}
+
+/** Дождаться незаконченных сохранений перед загрузкой урока, иначе сервер отдаст прошлый шаг. Не дольше limit мс. */
+export async function positionSaved(limit = 3000): Promise<void> {
+  if (!saving.size) return;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([Promise.all(saving), new Promise((done) => { timer = setTimeout(done, limit); })]);
+  clearTimeout(timer);
 }
 
 export const capital = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);

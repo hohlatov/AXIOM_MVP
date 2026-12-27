@@ -270,8 +270,11 @@ async def start(body: StartIn, user: User = Depends(get_current_user), db: Async
 
 @router.put("/{id}/position", status_code=status.HTTP_204_NO_CONTENT)
 async def save_position(id: uuid.UUID, body: Position, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    """Урок идёт только вперёд. Сохранения могут прийти не по порядку: место раньше записанного — опоздавшее, его пропускаем."""
     s = await _own(db, user, id)
-    s.plan = {**s.plan, "position": body.model_dump()}
+    saved = s.plan["position"]
+    if (body.step, body.index) > (saved["step"], saved.get("index", 0)):
+        s.plan = {**s.plan, "position": body.model_dump()}
     await db.commit()
 
 

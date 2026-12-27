@@ -7,7 +7,7 @@ import { answerKey } from "@/lib/answerKey";
 import { track } from "@/lib/analytics";
 import { refreshGame } from "@/lib/game";
 import type { PracticeHint, PracticeTask } from "@/lib/practice";
-import { afterTask, lessonSteps, type Position, type TopicLesson } from "@/lib/topicLessons";
+import { afterTask, lessonSteps, savePosition, type Position, type TopicLesson } from "@/lib/topicLessons";
 import { LessonRule, WorkedCondition, WorkedExample } from "./LessonRule";
 import { StudyTask, type TaskApi } from "./StudyTask";
 
@@ -28,8 +28,7 @@ export function LessonPlayer({ lesson, onPause, onLeave }: { lesson: TopicLesson
     setAt(next);
     setError(null);
     window.scrollTo(0, 0);
-    // место не сохранилось (обрыв) — не страшно: урок продолжится на шаг раньше
-    apiFetch(`${url}/position`, { method: "PUT", body: JSON.stringify(next) }).catch(() => {});
+    savePosition(lesson.id, next);
   }
   const go = () => move({ step: at.step + 1, index: 0, results: [] });
 

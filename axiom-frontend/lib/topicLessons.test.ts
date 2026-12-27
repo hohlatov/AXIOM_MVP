@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PracticeTask } from "./practice";
-import { afterTask, blockDone, lessonSteps, type TopicLesson } from "./topicLessons";
+import { afterTask, blockDone, lessonSteps, positionSaved, savePosition, type TopicLesson } from "./topicLessons";
 
 const t = (id: string) => ({ id }) as PracticeTask;
 const lesson: TopicLesson = {
@@ -48,5 +48,53 @@ describe("тренировочный блок", () => {
     const next = afterTask(block, { step: 4, index: 0, results: [] }, true);
     expect(next).toEqual({ step: 4, index: 1, results: [true] });
     expect(afterTask(block, next, true)).toEqual({ step: 5, index: 0, results: [] });
+  });
+});
+
+describe("сохранение места в уроке", () => {
+  const at = { step: 2, index: 0, results: [] };
+  const settled = async (p: Promise<void>) => {
+    let done = false;
+    void p.then(() => { done = true; });
+    await vi.advanceTimersByTimeAsync(0);
+    return () => done;
+  };
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  it("загрузка урока ждёт все незаконченные сохранения", async () => {
+    vi.useFakeTimers();
+    const answers: (() => void)[] = [];
+    const fetchMock = vi.fn((_url: string, _options: RequestInit) => new Promise<Response>((r) => { answers.push(() => r(new Response(null, { status: 204 }))); }));
+    vi.stubGlobal("fetch", fetchMock);
+    savePosition("7", at);
+    savePosition("7", { ...at, step: 3 });
+    expect(fetchMock.mock.calls[0][0]).toContain("/api/v1/topic-lessons/7/position");
+    expect(fetchMock.mock.calls[0][1]).toMatchObject({ method: "PUT", keepalive: true, body: JSON.stringify(at) });
+    const done = await settled(positionSaved());
+    answers[1]();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(done()).toBe(false);
+    answers[0]();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(done()).toBe(true);
+    expect((await settled(positionSaved()))()).toBe(true);      // ждать больше нечего
+  });
+
+  it("обрыв связи не мешает открыть урок", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new TypeError("Failed to fetch"))));
+    savePosition("7", at);
+    expect((await settled(positionSaved()))()).toBe(true);
+  });
+
+  it("не ждёт дольше трёх секунд", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
+    savePosition("7", at);
+    const done = await settled(positionSaved());
+    await vi.advanceTimersByTimeAsync(2900);
+    expect(done()).toBe(false);
+    await vi.advanceTimersByTimeAsync(200);
+    expect(done()).toBe(true);
   });
 });
