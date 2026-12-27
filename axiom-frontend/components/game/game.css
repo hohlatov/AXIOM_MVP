@@ -1,10 +1,5 @@
 /* Наши дополнения к стилям Валентины (valentina.css): связь с темой сайта, стекло на остальных экранах, телефон. */
-:root {
-  --c-accent: #6e52e8; --c-accent-2: #b3a1ff; --c-accent-deep: #5b3fd6; --c-accent-ink: #fff;
-  --c-accent-soft: rgba(110, 82, 232, .16); --c-accent-glow: rgba(110, 82, 232, .45); --c-accent-grad: linear-gradient(135deg, #6e52e8, #5b3fd6);
-}
-.appShell { --c-faint: #8d87a1; font-family: var(--font-inter), system-ui, "Segoe UI", sans-serif; }
-html[data-theme=light] .appShell { --c-muted: #5c566e; --c-faint: #6f6985; --c-gold: #8a5207; --c-warn: #8a5207; --c-good: #156e36; }
+.appShell { font-family: var(--font-inter), system-ui, "Segoe UI", sans-serif; }
 
 /* Подложка обоев: плотность считает lib/look.ts — ровно столько, чтобы текст на обоях читался */
 .appShell .appBackdropDim { background: rgb(var(--paper) / var(--wall-scrim, 1)); }
@@ -15,8 +10,6 @@ html[data-theme=light] .appShell { --c-muted: #5c566e; --c-faint: #6f6985; --c-g
   background-color: var(--c-surface); -webkit-backdrop-filter: blur(var(--c-blur)) saturate(1.2); backdrop-filter: blur(var(--c-blur)) saturate(1.2); }
 /* Размытие под десятком карточек тормозит слабые телефоны: там карточка просто плотнее */
 @media (max-width: 767px) {
-  .appShell { --c-surface: rgba(19, 17, 29, .86); }
-  html[data-theme=light] .appShell { --c-surface: rgba(255, 255, 255, .92); }
   .appShell main * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 

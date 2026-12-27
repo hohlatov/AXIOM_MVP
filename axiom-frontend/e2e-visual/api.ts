@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import type { Page } from "@playwright/test";
 
-/** Записанные ответы сервера: один файл на экран. Одинаковые данные при каждом прогоне и в каждой концепции. */
+/** Записанные ответы сервера: один файл на экран. Одинаковые данные при каждом прогоне. */
 type Reply = { status: number; type: string; body: string };
 type Tape = { now: string; replies: Record<string, Reply[]> };
 
@@ -39,13 +39,12 @@ export function record(page: Page, screen: string, signedIn: boolean): () => Pro
   };
 }
 
-/** Оформление ученика в ответах сервера. В записи – значения по умолчанию нынешнего вида, у концепции они свои (FLOW_LOOK в lib/look.ts). */
+/** Оформление ученика в ответах сервера; в записи – значения по умолчанию. */
 export type TapeLook = { accent: string; page_wallpaper: string; [slot: string]: string };
-const conceptLook: TapeLook | undefined = process.env.VISUAL_CONCEPT ? { accent: "accent.flow", page_wallpaper: "wall.none" } : undefined;
 const wear = (body: string, look: TapeLook | undefined) => (look ? body.replace(/"look":(\{[^}]*\})/g, (_, old: string) => `"look":${JSON.stringify({ ...JSON.parse(old), ...look })}`) : body);
 
 /** Воспроизведение: сервер не нужен. Возвращает список запросов, которых нет в записи: он должен остаться пустым. */
-export async function replay(page: Page, screen: string, look = conceptLook): Promise<string[]> {
+export async function replay(page: Page, screen: string, look?: TapeLook): Promise<string[]> {
   if (!existsSync(file(screen))) throw new Error(`Нет записи экрана «${screen}»: см. e2e-visual/README.md`);
   const tape = JSON.parse(readFileSync(file(screen), "utf8")) as Tape;
   const used: Record<string, number> = {};

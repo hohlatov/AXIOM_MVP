@@ -5,24 +5,22 @@ import { useEffect, useMemo, useState } from "react";
 import { ANSWER_EVENT } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { LOOK_CACHE, coinsText, ensureGame, onNotices, refreshGame, useGame, type GameNotice, type Look, type NoticeType } from "@/lib/game";
-import { FLOW_LOOK, flowLookCss, lookCss, wallFor } from "@/lib/look";
+import { DEFAULT_LOOK, lookCss, wallFor } from "@/lib/look";
 import { usePhoto } from "@/lib/photos";
 import { useTheme } from "@/lib/theme";
-import { useConcept } from "@/lib/useConcept";
 import { Icon, useWallImage } from "./parts";
 import "./valentina.css";
 import "./game.css";
 import "../study/study.css";
 
 type Saved = { user: string; look: Pick<Look, "accent" | "page_wallpaper">; dim: number; blur: number };
-const FIRST: Saved = { user: "", look: { accent: "accent.violet", page_wallpaper: "wall.midnight" }, dim: 0, blur: 0 };
+const FIRST: Saved = { user: "", look: DEFAULT_LOOK, dim: 0, blur: 0 };
 
 /** Оформление на всех экранах ученика: цвет, обои, уведомления о наградах. Живёт в Shell. */
 export function GameLayer() {
   const { user } = useAuth();
   const game = useGame();
   const theme = useTheme();
-  const flow = useConcept() !== null;
   const [cached, setCached] = useState<Saved | null>(null);
   const userId = user?.id;
 
@@ -42,12 +40,10 @@ export function GameLayer() {
   }, [userId]);
 
   const saved = useMemo<Saved | null>(() => {
-    const first = flow ? { ...FIRST, look: FLOW_LOOK } : FIRST;
     if (game) return { user: userId ?? "", look: { accent: game.profile.look.accent, page_wallpaper: game.profile.look.page_wallpaper },
       dim: game.profile.wall_dim, blur: game.profile.wall_blur };
-    // чужое оформление не показываем; без сохранённого – вид по умолчанию
-    return cached && (!cached.user || (userId && cached.user !== userId)) ? first : cached;
-  }, [game, cached, userId, flow]);
+    return cached && cached.user && userId && cached.user !== userId ? FIRST : cached;      // чужое оформление не показываем
+  }, [game, cached, userId]);
   useEffect(() => {
     if (!game || !userId) return;
     try { localStorage.setItem(LOOK_CACHE, JSON.stringify(saved)); } catch { /* приватный режим */ }
@@ -56,7 +52,7 @@ export function GameLayer() {
   const wall = saved ? wallFor(saved.look.page_wallpaper, theme) : "wall.none";
   const photo = usePhoto(userId, "page", wall === "wall.photo");
   const image = useWallImage(wall, photo);
-  const css = saved ? (flow ? flowLookCss : lookCss)(saved.look, saved.dim, wall === "wall.photo" ? photo?.tone : undefined) : "";
+  const css = saved ? lookCss(saved.look, saved.dim, wall === "wall.photo" ? photo?.tone : undefined) : "";
   const blur = wall === "wall.photo" && photo && saved?.blur ? saved.blur : 0;   // готовые обои и так мягкие, а размытие тяжело для телефонов
 
   return (

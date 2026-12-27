@@ -2,7 +2,7 @@
 
 import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, forwardRef, useEffect, useId, useRef, useState } from "react";
 
-/* Классы ui-button* сами ничего не меняют: по ним дизайн-концепции находят кнопки (styles/components.css). */
+/* Вид классов ui-button* – в styles/components.css. */
 
 /** Ненавязчивая пометка честного статуса функции — используется там, где
  * функциональность пока упрощённая версия того, что заявлено. */

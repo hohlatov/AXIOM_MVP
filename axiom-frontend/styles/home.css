@@ -1,18 +1,17 @@
-/* Личный кабинет (/path) в концепциях: главное – карточка «На сегодня», остальное тише. Порядок блоков и тексты те же, что сейчас.
-   Карточка урока и числа Flow – в styles/concepts/flow.css. */
+/* Личный кабинет (/path): главное – карточка «На сегодня», остальное тише. Карточка урока и крупные числа – в styles/flow.css. */
 
 /* серия, коины и «Оформление» на телефоне повторяют верхнюю полосу и «Профиль», а кнопку урока выталкивают за нижнее меню */
 @media (max-width: 767px) {
-  :root:root[data-concept][data-theme] .appShell .homeHeroStats { display: none; }
-  :root:root[data-concept][data-theme] .appShell .homeHero { align-items: center; }
-  :root:root[data-concept][data-theme] .appShell .homeHeroText h1 { margin-bottom: 8px; }
-  :root:root[data-concept][data-theme] .appShell .homeLesson h2 { margin: 6px 0; font-size: 21px; line-height: 1.25; }
+  :root:root:root[data-theme] .appShell .homeHeroStats { display: none; }
+  :root:root:root[data-theme] .appShell .homeHero { align-items: center; }
+  :root:root:root[data-theme] .appShell .homeHeroText h1 { margin-bottom: 8px; }
+  :root:root:root[data-theme] .appShell .homeLesson h2 { margin: 6px 0; font-size: 21px; line-height: 1.25; }
   /* длинная цель урока и причина не выталкивают кнопку за край; полностью они есть в самом уроке */
-  :root:root[data-concept][data-theme] .appShell .homeLesson p:is(:has(+ .homeReason), .homeReason) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  :root:root[data-concept][data-theme] .appShell .homeLesson .homeReason .gIcon { display: inline-block; vertical-align: -2px; margin-right: 6px; }
-  :root:root[data-concept][data-theme] .appShell .homeActions { gap: 8px; margin-top: 12px; }
-  :root:root[data-concept][data-theme] .appShell .homeActions .gb { flex: 1 1 auto; padding-inline: 12px; }
+  :root:root:root[data-theme] .appShell .homeLesson p:is(:has(+ .homeReason), .homeReason) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  :root:root:root[data-theme] .appShell .homeLesson .homeReason .gIcon { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+  :root:root:root[data-theme] .appShell .homeActions { gap: 8px; margin-top: 12px; }
+  :root:root:root[data-theme] .appShell .homeActions .gb { flex: 1 1 auto; padding-inline: 12px; }
 }
-:root:root[data-concept][data-theme] .appShell .homeLesson .homeReason { background: none; padding: 0; }
+:root:root:root[data-theme] .appShell .homeLesson .homeReason { background: none; padding: 0; }
 /* галочка выполненного задания дня: на зелёном нужна светлая */
-:root:root[data-concept][data-theme] .appShell .quest.done .questCheck { color: rgb(var(--card)); }
+:root:root:root[data-theme] .appShell .quest.done .questCheck { color: rgb(var(--card)); }

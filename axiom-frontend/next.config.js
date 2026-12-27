@@ -30,9 +30,6 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
-  // Сравнение дизайн-концепций (styles/README.md). Пустое значение нужно явно: незаданную переменную Next не подставляет
-  // в код, и сборщик оставил бы концепции в боевой сборке.
-  env: { NEXT_PUBLIC_CONCEPT_PREVIEW: process.env.NEXT_PUBLIC_CONCEPT_PREVIEW ?? "" },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

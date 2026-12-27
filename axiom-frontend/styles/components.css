@@ -1,11 +1,11 @@
-/* Общие компоненты концепций: одна кнопка, одно поле, одна карточка, одно меню на всех экранах. Наши классы (.ui-button, .rounded-card)
-   и классы экранов Валентины (.sb, .gb, .glass) получают один вид; значения – в токенах styles/concepts/flow.css.
-   Действует только при выбранной концепции, поэтому нынешний вид не меняется (styles/README.md). */
+/* Общие компоненты: одна кнопка, одно поле, одна карточка, одно меню на всех экранах. Наши классы (.ui-button, .rounded-card)
+   и классы экранов Валентины (.sb, .gb, .glass) получают один вид; значения – в токенах app/globals.css. */
 
 /* ---------- кнопки ---------- */
-:root:root[data-concept][data-theme] :is(.ui-button, .sb:not(:where(.mathTextToolbar *)), .gb.primary, :is(.homeActions, .homeHeroStats, .homeCallout, .profileSectionTitle, .examToolbar, .pointsColumns) .gb) {
+:root:root:root[data-theme] :is(.ui-button, .sb:not(:where(.mathTextToolbar *)), .gb.primary, :is(.homeActions, .homeHeroStats, .homeCallout, .profileSectionTitle, .examToolbar, .pointsColumns) .gb) {
   display: inline-flex;
   align-items: center;
+  text-align: center; /* надпись в две строки */
   justify-content: center;
   gap: 8px;
   min-height: var(--control-h);
@@ -15,70 +15,70 @@
   font-weight: 600;
   line-height: 1.25;
 }
-:root:root[data-concept][data-theme] :is(.ui-button-secondary, .sb:not(.primary, .active, [aria-pressed="true"]):not(:where(.mathTextToolbar *)), :is(.homeActions, .homeHeroStats, .homeCallout, .profileSectionTitle, .examToolbar, .pointsColumns) .gb:not(.primary)) {
+:root:root:root[data-theme] :is(.ui-button-secondary, .sb:not(.primary, .active, [aria-pressed="true"]):not(:where(.mathTextToolbar *)), :is(.homeActions, .homeHeroStats, .homeCallout, .profileSectionTitle, .examToolbar, .pointsColumns) .gb:not(.primary)) {
   color: rgb(var(--button-text));
   background: rgb(var(--button));
   border: 1px solid rgb(var(--button-line));
 }
-:root:root[data-concept][data-theme] :is(.ui-button-secondary, .sb:not(.primary, .active, [aria-pressed="true"]):not(:where(.mathTextToolbar *)), :is(.homeActions, .homeHeroStats, .homeCallout, .profileSectionTitle, .examToolbar, .pointsColumns) .gb:not(.primary)):hover:not(:disabled) {
+:root:root:root[data-theme] :is(.ui-button-secondary, .sb:not(.primary, .active, [aria-pressed="true"]):not(:where(.mathTextToolbar *)), :is(.homeActions, .homeHeroStats, .homeCallout, .profileSectionTitle, .examToolbar, .pointsColumns) .gb:not(.primary)):hover:not(:disabled) {
   background: rgb(var(--signal-soft));
 }
-:root:root[data-concept][data-theme] :is(.ui-button-primary, .sb.primary, .gb.primary) {
+:root:root:root[data-theme] :is(.ui-button-primary, .sb.primary, .gb.primary) {
   color: rgb(var(--on-signal));
   background: rgb(var(--signal));
   border: 1px solid transparent;
   box-shadow: 0 4px 14px rgb(var(--signal) / var(--glow));
 }
-:root:root[data-concept][data-theme] :is(.ui-button-primary, .sb.primary, .gb.primary):hover:not(:disabled) {
+:root:root:root[data-theme] :is(.ui-button-primary, .sb.primary, .gb.primary):hover:not(:disabled) {
   background: rgb(var(--signal-hover));
   filter: none;
 }
 
 /* ---------- поля: граница видна (не ниже 3 : 1), ошибка остаётся красной ---------- */
-:root:root[data-concept][data-theme] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select):not(.border-brick, :where(.ve *)) {
+:root:root:root[data-theme] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select):not(.border-brick, :where(.ve *)) {
   background-color: rgb(var(--card));
   color: rgb(var(--ink));
   border: 1px solid rgb(var(--field-line));
   border-radius: var(--radius-control);
 }
-:root:root[data-concept][data-theme] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select):not(:where(.ve *)) { min-height: 44px; }
-:root:root[data-concept][data-theme] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select):not(.border-brick, :where(.ve *)):focus { border-color: rgb(var(--signal)); }
+:root:root:root[data-theme] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select):not(:where(.ve *)) { min-height: 44px; }
+:root:root:root[data-theme] :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select):not(.border-brick, :where(.ve *)):focus { border-color: rgb(var(--signal)); }
 
 /* ---------- карточки ---------- */
-:root:root[data-concept][data-theme] :is(.rounded-card.bg-card, .rounded-\[20px\].bg-card, .appShell :is(.glass, .homeHero, .homeLesson, .homeQuests, .homeToday, .homeNext, .homeCallout, .homeQuick .gb, .profileCard, .profileWidgets article, .pointsSummary article, .lookSection, .lookBalance, .ogeSkillsSidebar, .numberPanel, .equationJourney, .numberPracticeCard, .lessonTask, .lessonHeader, .lessonPick, .lessonTheory, .lessonComplete, .lessonList li, .examToolbar, .reviewControls, .practicalBlockHeader, .aiTutorShell > *)) {
+:root:root:root[data-theme] :is(.rounded-card.bg-card, .rounded-\[20px\].bg-card, .appShell :is(.glass, .homeHero, .homeLesson, .homeQuests, .homeToday, .homeNext, .homeCallout, .homeQuick .gb, .profileCard, .profileWidgets article, .pointsSummary article, .lookSection, .lookBalance, .ogeSkillsSidebar, .numberPanel, .equationJourney, .numberPracticeCard, .lessonTask, .lessonHeader, .lessonPick, .lessonTheory, .lessonComplete, .lessonList li, .examToolbar, .reviewControls, .practicalBlockHeader, .aiTutorShell > *)) {
   border-color: rgb(var(--card-line));
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
-:root:root[data-concept][data-theme] .appShell :is(.homeHero, .homeLesson, .homeQuests, .homeToday, .profileCard, .lookSection, .lessonHeader, .lessonPick, .lessonTask, .lessonTheory, .numberPracticeCard, .equationJourney),
-:root:root[data-concept][data-theme] .rounded-card.bg-card:is(.p-5, .p-6) { padding: var(--space-card); }
-:root:root[data-concept][data-theme] .appShell .lessonPick.primary { border-color: rgb(var(--signal)); }
+:root:root:root[data-theme] .appShell :is(.homeHero, .homeLesson, .homeQuests, .homeToday, .profileCard, .lookSection, .lessonHeader, .lessonPick, .lessonTask, .lessonTheory, .numberPracticeCard, .equationJourney),
+:root:root:root[data-theme] .rounded-card.bg-card:is(.p-5, .p-6) { padding: var(--space-card); }
+:root:root:root[data-theme] .appShell .lessonPick.primary { border-color: rgb(var(--signal)); }
 /* цвет рамки, который что-то значит, остаётся: удаление аккаунта, итог пятиминутки, совет на главной */
-:root:root[data-concept][data-theme] .rounded-card.bg-card[class~="border-brick/40"] { border-color: rgb(var(--brick) / 0.4); }
-:root:root[data-concept][data-theme] .rounded-card.bg-card[class~="border-indigo/40"] { border-color: rgb(var(--signal) / 0.4); }
-:root:root[data-concept][data-theme] .appShell .homeCallout.homeCallout { border-color: rgb(var(--warn) / 0.35); }
-:root:root[data-concept][data-theme] .appShell .homeQuick .gb:hover { border-color: rgb(var(--signal)); }
+:root:root:root[data-theme] .rounded-card.bg-card[class~="border-brick/40"] { border-color: rgb(var(--brick) / 0.4); }
+:root:root:root[data-theme] .rounded-card.bg-card[class~="border-indigo/40"] { border-color: rgb(var(--signal) / 0.4); }
+:root:root:root[data-theme] .appShell .homeCallout.homeCallout { border-color: rgb(var(--warn) / 0.35); }
+:root:root:root[data-theme] .appShell .homeQuick .gb:hover { border-color: rgb(var(--signal)); }
 /* боковая колонка узкая: просторные отступы рвут подписи */
-:root:root[data-concept][data-theme] .appShell .homeSide :is(.homeQuests, .homeToday) { padding: min(var(--space-card), 20px); }
+:root:root:root[data-theme] .appShell .homeSide :is(.homeQuests, .homeToday) { padding: min(var(--space-card), 20px); }
 /* вложенные плитки – как кнопки, а не как карточки */
-:root:root[data-concept][data-theme] .appShell :is(.homeHeroStats > div, .homeReason, .questBonus, .homeQuick .gIcon, .achIcon, .widgetIcon, .showcaseItem, .achievement, .practiceAsk, .practiceContext, .practiceHint, .lessonTheoryTask, .variantProgressCard, .trainingSummary, .studyModeTabs button, .numbersGrid :is(a, span), :is(.numberGrid, .skillsNumberGrid) button, .practiceDifficulty button, .studyChoices label) { border-radius: var(--radius-control); }
+:root:root:root[data-theme] .appShell :is(.homeHeroStats > div, .homeReason, .questBonus, .homeQuick .gIcon, .achIcon, .widgetIcon, .showcaseItem, .achievement, .practiceAsk, .practiceContext, .practiceHint, .lessonTheoryTask, .variantProgressCard, .trainingSummary, .studyModeTabs button, .numbersGrid :is(a, span), :is(.numberGrid, .skillsNumberGrid) button, .practiceDifficulty button, .studyChoices label) { border-radius: var(--radius-control); }
 
 /* ---------- ритм, заголовки, полосы прогресса ---------- */
-:root:root[data-concept][data-theme] .appShell :is(.homePage, .homeGrid, .homeMain, .homeSide, .examShell, .examContent, .adaptiveSkillsShell) { gap: var(--space-gap); }
-:root:root[data-concept][data-theme] .appShell :is(.homeHeroText, .lessonHeader, .adaptiveSkillsHero) h1 { font-size: clamp(20px, 5.2vw, var(--title)); font-weight: var(--title-weight); }
-:root:root[data-concept][data-theme] .appShell :is(.gBar:not(.small), .lessonProgress, .lessonProgress i, .variantProgressBar) { height: var(--bar); }
+:root:root:root[data-theme] .appShell :is(.homePage, .homeGrid, .homeMain, .homeSide, .examShell, .examContent, .adaptiveSkillsShell) { gap: var(--space-gap); }
+:root:root:root[data-theme] .appShell :is(.homeHeroText, .lessonHeader, .adaptiveSkillsHero) h1 { font-size: clamp(20px, 5.2vw, var(--title)); font-weight: var(--title-weight); }
+:root:root:root[data-theme] .appShell :is(.gBar:not(.small), .lessonProgress, .lessonProgress i, .variantProgressBar) { height: var(--bar); }
 
 /* полосы и рамка выбранного – цветом линии: он виден на белом и у яркого цвета ученика (лайм, золото, циан) */
-:root:root[data-concept][data-theme] :is(.appShell :is(.lessonProgress, .variantProgressBar) i, div.bg-indigo:is(.h-full, .h-1\.5, .h-2)) { background: rgb(var(--line)); }
-:root:root[data-concept][data-theme] .appShell .gBar:not(.profileCover *) i { background: linear-gradient(90deg, rgb(var(--line)), color-mix(in srgb, rgb(var(--line)) 65%, rgb(var(--signal-tint)))); }
-:root:root[data-concept][data-theme] :is(button.border-indigo, .appShell .practiceTabs a.gb.active, .appShell .profilePage .lookTile.active) { border-color: rgb(var(--line)); }
+:root:root:root[data-theme] :is(.appShell :is(.lessonProgress, .variantProgressBar) i, div.bg-indigo:is(.h-full, .h-1\.5, .h-2)) { background: rgb(var(--line)); }
+:root:root:root[data-theme] .appShell .gBar:not(.profileCover *) i { background: linear-gradient(90deg, rgb(var(--line)), color-mix(in srgb, rgb(var(--line)) 65%, rgb(var(--signal-tint)))); }
+:root:root:root[data-theme] :is(button.border-indigo, .appShell .practiceTabs a.gb.active, .appShell .profilePage .lookTile.active) { border-color: rgb(var(--line)); }
 
 /* ---------- меню ---------- */
-:root:root[data-concept][data-theme] .appShell .appSidebar .navList .gb { border-radius: var(--radius-control); }
+:root:root:root[data-theme] .appShell .appSidebar .navList .gb { border-radius: var(--radius-control); }
 
-/* ---------- телефон: главное действие видно без прокрутки, кнопки не уже пальца. Третий :root – чтобы перекрыть файлы концепций ---------- */
-@media (pointer: coarse) { :root:root:root[data-concept][data-theme] { --control-h: 44px; } }
+/* ---------- телефон: главное действие видно без прокрутки, кнопки не уже пальца ---------- */
+@media (pointer: coarse) { :root:root:root[data-theme] { --control-h: 44px; } }
 @media (max-width: 767px) {
-  :root:root:root[data-concept][data-theme] { --control-h: 44px; --space-card: 16px; --space-gap: 12px; }
-  :root:root[data-concept][data-theme] .appShell .reviewControls .sb { padding-inline: 9px; font-size: 13.5px; }
+  :root:root:root[data-theme] { --control-h: 44px; --space-card: 16px; --space-gap: 12px; }
+  :root:root:root[data-theme] .appShell .reviewControls .sb { padding-inline: 9px; font-size: 13.5px; }
 }

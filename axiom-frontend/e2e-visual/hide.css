@@ -1,4 +1,2 @@
 /* Всплывающие награды живут пару секунд: на снимке они случайны. */
 .gToasts { display: none !important; }
-/* переключатель дизайн-концепций на стенде сравнения */
-.conceptSwitch { display: none !important; }

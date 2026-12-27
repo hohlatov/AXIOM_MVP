@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Токены — CSS-переменные в app/globals.css (тёмная тема по умолчанию, светлая — через data-theme). Имена классов (paper/card/ink/indigo/…) сохранены:
+// Токены — CSS-переменные в app/globals.css (тема – как в системе или по выбору ученика, data-theme). Имена классов (paper/card/ink/indigo/…) сохранены:
 // «indigo» теперь означает основной акцент («сигнал»), «sigtext» — акцент для текста.
 const c = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 

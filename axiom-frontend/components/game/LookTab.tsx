@@ -183,7 +183,7 @@ function WallTools({ game, slot, act, busy }: { game: Game; slot: "wallpaper" | 
       })} />
       {photo && (
         <button type="button" className="ghostDanger" disabled={busy} onClick={() => void act(async () => {
-          if (game.profile.look[slot] === "wall.photo") await patchProfile({ look: { [slot]: "wall.midnight" } });
+          if (game.profile.look[slot] === "wall.photo") await patchProfile({ look: { [slot]: isPage ? "wall.none" : "wall.midnight" } });
           await savePhoto(user!.id, kind, null);
         })}>Удалить своё фото</button>
       )}

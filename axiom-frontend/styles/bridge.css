@@ -1,47 +1,7 @@
-/* Общие токены нового дизайна и мост к экранам Валентины: её переменные --c-* берут значения из общих токенов.
-   valentina.css не меняем. Действует только при выбранной концепции (styles/README.md).
-   :root:root – чтобы концепция была сильнее нынешнего вида. Цвет и обои ученика ещё сильнее: их ставит lib/look.ts. */
-:root:root[data-concept][data-theme] {
-  --on-signal: 255 255 255;
-  --wall-scrim: 1;
-  --font-display: var(--font-manrope);
-  --nav: var(--card);
-  --nav-line: var(--hairline);
-  --nav-text: var(--ink);
-  --nav-muted: var(--muted);
-  --nav-raised: var(--raised);
-  --nav-active: var(--signal-soft);
-  --nav-accent: var(--sigtext);
-}
-
-:root:root[data-concept][data-theme="light"] {
-  --ink: 27 29 66;
-  --card: 255 255 255;
-  --good: 21 110 54;
-  --good-soft: 229 246 236;
-  --ai: 47 85 208;
-  --warn: 138 82 7;
-  --warn-soft: 255 244 214;
-  --brick: 185 28 28;
-  --brick-soft: 253 236 235;
-  --streak: 168 54 10;
-}
-
-:root:root[data-concept][data-theme="dark"] {
-  --ink: 232 236 250;
-  --card: 27 33 56;
-  --good: 110 214 156;
-  --good-soft: 25 54 53;
-  --ai: 159 184 255;
-  --warn: 245 196 92;
-  --warn-soft: 56 47 34;
-  --brick: 255 156 150;
-  --brick-soft: 63 37 50;
-  --streak: 253 164 96;
-}
-
-:root:root[data-concept][data-theme],
-:root:root[data-concept][data-theme] .appShell {
+/* Мост к экранам Валентины: её переменные --c-* берут значения из общих токенов (app/globals.css). valentina.css не меняем.
+   Три :root в правилах этой папки – чтобы они были сильнее valentina.css, game.css и study.css, где бы те ни подключились (styles/README.md). */
+:root:root:root[data-theme],
+:root:root:root[data-theme] .appShell {
   --c-radius: var(--radius-card);
   --c-radius-sm: var(--radius-control);
   --c-blur: 0px;
@@ -74,7 +34,7 @@
 }
 
 /* Меню слева и шапка на телефоне: те же имена, свои значения */
-:root:root[data-concept][data-theme] .appShell :is(.appSidebar, .mobileTop) {
+:root:root:root[data-theme] .appShell :is(.appSidebar, .mobileTop) {
   --c-surface: rgb(var(--nav));
   --c-surface-2: rgb(var(--nav-raised));
   --c-border: rgb(var(--nav-line));
@@ -88,21 +48,10 @@
 }
 
 /* Купленное свечение ника и рамки аватара: в самом Flow свечения нет, а здесь это покупка ученика. На обложке цвета стоят инлайном (components/game/Cover.tsx) */
-:root:root[data-concept][data-theme] .appShell :is(.nick, .gAvatar):not(.profileCover *) { --c-accent-glow: rgb(var(--signal) / 0.45); }
+:root:root:root[data-theme] .appShell :is(.nick, .gAvatar):not(.profileCover *) { --c-accent-glow: rgb(var(--signal) / 0.45); }
 
 /* Обложка тёмная в обеих темах, поэтому ник на ней всегда светлый */
-:root:root[data-concept][data-theme] .appShell .profileCover .name-glow { color: #fff; text-shadow: 0 0 8px var(--c-accent), 0 0 22px var(--c-accent-glow); }
-:root:root[data-concept][data-theme] .appShell .profileCover .name-chrome { background-image: linear-gradient(180deg, #ffffff 0%, #b9bccb 45%, #6b6f80 52%, #e8eaf2 100%); }
+:root:root:root[data-theme] .appShell .profileCover .name-glow { color: #fff; text-shadow: 0 0 8px var(--c-accent), 0 0 22px var(--c-accent-glow); }
+:root:root:root[data-theme] .appShell .profileCover .name-chrome { background-image: linear-gradient(180deg, #ffffff 0%, #b9bccb 45%, #6b6f80 52%, #e8eaf2 100%); }
 
-:root[data-concept][data-theme] .appShell :is(h1, h2, h3) { font-family: var(--font-display), system-ui, sans-serif; }
-
-/* Сам переключатель: одинаков при любой концепции */
-.conceptSwitch { position: fixed; z-index: 1000; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: #14151f; box-shadow: 0 4px 16px rgb(0 0 0 / 0.3); font: 600 12px/1 system-ui, sans-serif; }
-.conceptSwitch button { min-height: 28px; padding: 0 10px; border-radius: 99px; color: #d5d7e5; }
-.conceptSwitch button[aria-pressed="true"] { background: #fff; color: #14151f; }
-/* на телефоне – над нижним меню, чтобы не закрывать шапку; при примерке – ещё выше, над кнопкой «Купить» */
-@media (max-width: 767px) {
-  .conceptSwitch { top: auto; bottom: calc(72px + env(safe-area-inset-bottom)); }
-  html:has(.lookPreview .trialBar) .conceptSwitch { bottom: calc(190px + env(safe-area-inset-bottom)); }
-}
-@media print { .conceptSwitch { display: none; } }
+:root:root[data-theme] .appShell :is(h1, h2, h3) { font-family: var(--font-display), system-ui, sans-serif; }

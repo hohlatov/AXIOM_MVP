@@ -1,27 +1,26 @@
-/* Траектория (components/path/Trajectory.tsx) в новом дизайне: данные и разметка те же, что сейчас.
-   Статус виден трижды: подписью, значком и цветом. Сама линия пути – в styles/concepts/flow.css. */
-:root:root[data-concept][data-theme] .appShell .trajectory { --mark: 36px; padding: 4px 0; }
-:root:root[data-concept][data-theme] .appShell .trajectory > li { position: relative; margin: 0; }
-:root:root[data-concept][data-theme] .appShell .trajectory a { position: relative; border-color: transparent; background: none; }
-:root:root[data-concept][data-theme] .appShell .trajectory a:hover { background: rgb(var(--signal-soft) / 0.6); }
-:root:root[data-concept][data-theme] .appShell .trajectory .trajectoryMark { position: relative; z-index: 1; width: var(--mark); height: var(--mark); background: rgb(var(--card)); font-weight: 700; }
-:root:root[data-concept][data-theme] .appShell .trajectory .trajectoryTitle { font-weight: 600; }
-:root:root[data-concept][data-theme] .appShell .trajectory .trajectoryTime { white-space: nowrap; }
-:root:root[data-concept][data-theme] .appShell .trajectory .trajectoryStatus { font-weight: 600; color: rgb(var(--ink)); }
+/* Траектория (components/path/Trajectory.tsx). Статус виден трижды: подписью, значком и цветом. Сама линия пути – в styles/flow.css. */
+:root:root:root[data-theme] .appShell .trajectory { --mark: 36px; padding: 4px 0; }
+:root:root:root[data-theme] .appShell .trajectory > li { position: relative; margin: 0; }
+:root:root:root[data-theme] .appShell .trajectory a { position: relative; border-color: transparent; background: none; }
+:root:root:root[data-theme] .appShell .trajectory a:hover { background: rgb(var(--signal-soft) / 0.6); }
+:root:root:root[data-theme] .appShell .trajectory .trajectoryMark { position: relative; z-index: 1; width: var(--mark); height: var(--mark); background: rgb(var(--card)); font-weight: 700; }
+:root:root:root[data-theme] .appShell .trajectory .trajectoryTitle { font-weight: 600; }
+:root:root:root[data-theme] .appShell .trajectory .trajectoryTime { white-space: nowrap; }
+:root:root:root[data-theme] .appShell .trajectory .trajectoryStatus { font-weight: 600; color: rgb(var(--ink)); }
 
 /* значок вместо номера: в работе – стрелка, пора повторить – круговая стрелка, закрыта – замок; у доступной темы остаётся номер, у освоенной – галочка */
-:root:root[data-concept][data-theme] .appShell .trajectory li:is([data-status="in_progress"], [data-status="review_due"], [data-status="locked"]) .trajectoryMark { font-size: 0; }
-:root:root[data-concept][data-theme] .appShell .trajectory li:is([data-status="in_progress"], [data-status="review_due"], [data-status="locked"]) .trajectoryMark::before { content: ""; width: 58%; height: 58%; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-:root:root[data-concept][data-theme] .appShell .trajectory li[data-status="in_progress"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l9 6-9 6z' fill='black'/%3E%3C/svg%3E"); }
-:root:root[data-concept][data-theme] .appShell .trajectory li[data-status="review_due"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 1 0-2.3 6M20 5v6h-6'/%3E%3C/svg%3E"); }
-:root:root[data-concept][data-theme] .appShell .trajectory li[data-status="locked"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"); }
-:root:root[data-concept][data-theme] .appShell .trajectory li[data-status="mastered"] .trajectoryMark { background: rgb(var(--signal)); border-color: rgb(var(--signal)); }
-:root:root[data-concept][data-theme] .appShell .trajectory li[data-status="in_progress"] .trajectoryMark { border-color: rgb(var(--signal)); }
-:root:root[data-concept][data-theme] .appShell .trajectory li[data-status="review_due"] .trajectoryMark { color: rgb(var(--warn)); border-color: rgb(var(--warn)); background: rgb(var(--warn-soft)); }
-:root:root[data-concept][data-theme] .appShell .trajectory li:is([data-status="available"], [data-status="locked"]) .trajectoryMark { border-color: rgb(var(--field-line)); }
-:root:root[data-concept][data-theme] .appShell .trajectory li[data-status="in_progress"] .trajectoryStatus { color: rgb(var(--sigtext)); }
-:root:root[data-concept][data-theme] .appShell .trajectory li[data-status="review_due"] .trajectoryStatus { color: rgb(var(--warn)); }
-:root:root[data-concept][data-theme] .appShell .trajectory li[data-status="locked"] .trajectoryStatus { color: rgb(var(--muted)); }
+:root:root:root[data-theme] .appShell .trajectory li:is([data-status="in_progress"], [data-status="review_due"], [data-status="locked"]) .trajectoryMark { font-size: 0; }
+:root:root:root[data-theme] .appShell .trajectory li:is([data-status="in_progress"], [data-status="review_due"], [data-status="locked"]) .trajectoryMark::before { content: ""; width: 58%; height: 58%; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+:root:root:root[data-theme] .appShell .trajectory li[data-status="in_progress"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l9 6-9 6z' fill='black'/%3E%3C/svg%3E"); }
+:root:root:root[data-theme] .appShell .trajectory li[data-status="review_due"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 1 0-2.3 6M20 5v6h-6'/%3E%3C/svg%3E"); }
+:root:root:root[data-theme] .appShell .trajectory li[data-status="locked"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"); }
+:root:root:root[data-theme] .appShell .trajectory li[data-status="mastered"] .trajectoryMark { background: rgb(var(--signal)); border-color: rgb(var(--signal)); }
+:root:root:root[data-theme] .appShell .trajectory li[data-status="in_progress"] .trajectoryMark { border-color: rgb(var(--signal)); }
+:root:root:root[data-theme] .appShell .trajectory li[data-status="review_due"] .trajectoryMark { color: rgb(var(--warn)); border-color: rgb(var(--warn)); background: rgb(var(--warn-soft)); }
+:root:root:root[data-theme] .appShell .trajectory li:is([data-status="available"], [data-status="locked"]) .trajectoryMark { border-color: rgb(var(--field-line)); }
+:root:root:root[data-theme] .appShell .trajectory li[data-status="in_progress"] .trajectoryStatus { color: rgb(var(--sigtext)); }
+:root:root:root[data-theme] .appShell .trajectory li[data-status="review_due"] .trajectoryStatus { color: rgb(var(--warn)); }
+:root:root:root[data-theme] .appShell .trajectory li[data-status="locked"] .trajectoryStatus { color: rgb(var(--muted)); }
 
 /* рекомендация сервера, а не «место» ученика; диктору об этом говорит aria-current, поэтому замена текста пустая */
-:root:root[data-concept][data-theme] .appShell .trajectory a[aria-current] .trajectoryTitle::after { content: "Советуем"; content: "Советуем" / ""; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: rgb(var(--signal)); color: rgb(var(--on-signal)); font-size: 12px; font-weight: 600; white-space: nowrap; }
+:root:root:root[data-theme] .appShell .trajectory a[aria-current] .trajectoryTitle::after { content: "Советуем"; content: "Советуем" / ""; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: rgb(var(--signal)); color: rgb(var(--on-signal)); font-size: 12px; font-weight: 600; white-space: nowrap; }

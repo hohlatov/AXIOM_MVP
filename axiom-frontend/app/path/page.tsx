@@ -22,7 +22,6 @@ import type { Daily } from "@/lib/daily";
 import { MathText } from "@/components/MathText";
 import { Trajectory } from "@/components/path/Trajectory";
 import { capital, type Recommendation } from "@/lib/topicLessons";
-import { useConcept } from "@/lib/useConcept";
 import {
   Goal, lessonHref, PathData, PathStep,
 } from "@/lib/learning";
@@ -47,7 +46,6 @@ export default function HomePage() {
   const [forecast, setForecast] = useState<Forecast | null>(null);
   const [plan, setPlan] = useState<Plan | null>(null);
   const help = useHelpEnabled();
-  const concept = useConcept();
   const [lessons, setLessons] = useState<Recommendation | null | undefined>(undefined);     // null — раздел «Уроки» закрыт или недоступен
   const [error, setError] = useState<string | null>(null);
   const [classInvite, setClassInvite] = useState(false);   // пришёл по ссылке учителя — вступление в профиле
@@ -145,7 +143,7 @@ export default function HomePage() {
                          hint={plan ? `задания ${plan.focus.map((f) => `№${f.number}`).join(", ")}` : "три задания, где быстрее прибавить баллы"}>
                       <PlanCard plan={plan} />
                     </Row>
-                    <Row title="Темы по порядку" open={concept !== null} hint={`пройдено ${path.steps.filter((s) => s.status === "mastered").length} из ${path.steps.length}`}>
+                    <Row title="Темы по порядку" open hint={`пройдено ${path.steps.filter((s) => s.status === "mastered").length} из ${path.steps.length}`}>
                       <Trajectory path={path} />
                     </Row>
                   </div>

@@ -2,51 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Палитра Валентины (её интерфейс: game/game.css, темы dark и light), фиолетовый акцент. Значения — RGB-каналы,
-   чтобы работали модификаторы прозрачности (bg-indigo/10). Тема берётся из системы, ученик может выбрать свою (lib/theme.ts).
-   Другой акцент и затемнение обоев подставляет lib/look.ts. */
+/* Дизайн Flow (docs/DESIGN.md). Цвета – RGB-каналы, чтобы работали модификаторы прозрачности (bg-indigo/10). Тема берётся из системы,
+   ученик может выбрать свою (lib/theme.ts). Его цвет и обои подставляет lib/look.ts. */
 :root {
-  --paper: 11 10 18;
-  --card: 22 20 31;
-  --raised: 36 33 48;
-  --ink: 239 237 247;
-  --muted: 163 157 181;
-  --hairline: 44 41 57;
-  --signal: 110 82 232;
-  --signal-hover: 97 72 204;
-  --signal-soft: 38 31 67;
-  --on-signal: 255 255 255;
-  --sigtext: 179 161 255;
-  --good: 52 211 153;
-  --good-soft: 24 47 46;
-  --ai: 122 162 255;
-  --warn: 251 191 36;
-  --warn-soft: 51 41 31;
-  --brick: 248 113 113;
-  --brick-soft: 54 34 43;
-  /* форма: одинакова в обеих темах, другие значения подставляют дизайн-концепции (styles/README.md) */
+  --glow: 0;
   --radius-card: 16px;
-  --radius-control: 0.5rem;
-  --font-display: var(--font-inter);
+  --radius-control: 12px;
+  --control-h: 44px;
+  --control-x: 18px;
+  --space-card: 26px;
+  --space-gap: 22px;
+  --title: 38px;
+  --title-weight: 800;
+  --bar: 8px;
+  /* линия пути и карточка урока: у ученика со своим цветом их меняет lib/look.ts */
+  --line: var(--signal);
+  --lesson: 47 63 166;
+  --lesson-soft: 224 231 255;
+  --lesson-line: 157 180 255;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");
+  --tick-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121018' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");
+  --on-signal: 255 255 255;
+  --font-display: var(--font-manrope);
+  --nav: var(--card);
+  --nav-line: var(--hairline);
+  --nav-text: var(--ink);
+  --nav-muted: var(--muted);
+  --nav-raised: var(--raised);
+  --nav-active: var(--signal-soft);
+  --nav-accent: var(--sigtext);
+
+  /* тёмная: спокойная тёмно-синяя, а не чёрная; карточка светлее страницы */
+  --paper: 18 22 40;
+  --raised: 37 44 72;
+  --muted: 170 178 208;
+  --hairline: 48 56 88;
+  --signal: 61 103 235;
+  --signal-hover: 47 85 208;
+  --signal-soft: 35 47 92;
+  --signal-tint: 122 155 255;
+  --sigtext: 159 184 255;
+  --shadow-card: 0 8px 28px rgb(0 0 0 / 0.22);
+  --card-line: 38 45 74;
+  --field-line: 126 135 169;
+  --button: 44 53 88;
+  --button-line: 44 53 88;
+  --button-text: 232 236 250;
+  --ink: 232 236 250;
+  --card: 27 33 56;
+  --good: 110 214 156;
+  --good-soft: 25 54 53;
+  --ai: 159 184 255;
+  --warn: 245 196 92;
+  --warn-soft: 56 47 34;
+  --brick: 255 156 150;
+  --brick-soft: 63 37 50;
+  --streak: 253 164 96;
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --paper: 243 242 248;
+  --paper: 248 250 255;
+  --raised: 242 245 253;
+  --muted: 86 92 122;
+  --hairline: 229 234 246;
+  --signal: 61 103 235;
+  --signal-hover: 47 85 208;
+  --signal-soft: 232 239 255;
+  --signal-tint: 79 124 255;
+  --sigtext: 47 85 208;
+  --shadow-card: 0 8px 28px rgb(30 41 90 / 0.07);
+  --card-line: 255 255 255;
+  --field-line: 126 135 169;
+  --button: 234 239 250;
+  --button-line: 234 239 250;
+  --button-text: 27 29 66;
+  --ink: 27 29 66;
   --card: 255 255 255;
-  --raised: 236 234 243;
-  --ink: 27 24 40;
-  --muted: 92 86 110;
-  --hairline: 219 215 230;
-  --signal-soft: 241 238 253;
-  --sigtext: 91 63 214;
   --good: 21 110 54;
   --good-soft: 229 246 236;
-  --ai: 47 84 214;
+  --ai: 47 85 208;
   --warn: 138 82 7;
   --warn-soft: 255 244 214;
   --brick: 185 28 28;
   --brick-soft: 253 236 235;
+  --streak: 168 54 10;
   color-scheme: light;
 }
 

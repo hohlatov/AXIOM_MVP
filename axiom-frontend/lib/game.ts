@@ -111,7 +111,7 @@ export function resetGame(): void {
 }
 
 /** Оформление с прошлого захода: красим экран сразу, не дожидаясь ответа сервера. */
-export const LOOK_CACHE = "axiom-look";
+export const LOOK_CACHE = "axiom-look-flow";
 
 export async function patchProfile(patch: Omit<Partial<GameProfile>, "look" | "title_text" | "avatar_version"> & { look?: Partial<Look>; stickers?: string[] }): Promise<void> {
   setGame(await apiFetch<Game>("/api/v1/game/profile", { method: "PATCH", body: JSON.stringify(patch) }));

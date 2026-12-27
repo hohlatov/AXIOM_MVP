@@ -1,9 +1,9 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { expect, test, type APIRequestContext, type Browser, type BrowserContext, type Page } from "@playwright/test";
 
-import { flowTokens } from "../lib/look";
+import { accentTokens } from "../lib/look";
 import { record, replay, type TapeLook } from "./api";
 
 /**
@@ -13,8 +13,8 @@ import { record, replay, type TapeLook } from "./api";
 const RECORD = process.env.VISUAL_RECORD === "1";
 const API_URL = process.env.VISUAL_API_URL ?? "http://localhost:8001";
 const WIDTHS = [375, 768, 1440];
-/** Дизайн-концепция (styles/README.md): снимки складываются в test-results/concepts для просмотра, с эталоном не сравниваются. */
-const CONCEPT = process.env.VISUAL_CONCEPT;
+/** Состояния, которых нет среди эталонов: снимки для просмотра глазами. */
+const SHOTS = "test-results/shots";
 const THEMES = ["light", "dark"] as const;
 type Theme = (typeof THEMES)[number];
 
@@ -65,10 +65,7 @@ const SCREENS: Screen[] = [
   { name: "home-new", student: "dima", open: goto("/path", heading("Узнать свой уровень")) },
   { name: "me-new", student: "dima", open: goto("/me", sees("Витрина")) },
   { name: "home", student: "masha", open: goto("/path", sees("Задания дня")) },
-  { name: "home-topics", student: "masha", open: goto("/path", async (page) => {
-    if (!CONCEPT) await page.locator("summary", { hasText: "Темы по порядку" }).click(); // в концепциях траектория открыта сразу
-    await expect(page.getByRole("list", { name: "Темы по порядку" })).toBeVisible();
-  }) },
+  { name: "home-topics", student: "masha", open: goto("/path", (page) => expect(page.getByRole("list", { name: "Темы по порядку" })).toBeVisible()) },
   { name: "lessons", student: "masha", open: goto("/lessons", heading("Следующий урок")) },
   { name: "lesson", student: "masha", open: async (page) => {
     await page.goto("/lessons");
@@ -142,7 +139,6 @@ for (const screen of SCREENS) {
       // каждая ширина с чистой страницы: после смены размера в той же вкладке остаются следы прежней отрисовки
       const { context, page } = await openContext(browser, screen, theme, width);
       const unknown = await replay(page, screen.name);
-      if (CONCEPT) await page.addInitScript((id) => sessionStorage.setItem("axiom-concept", id), CONCEPT);
       await screen.open(page);
       await page.waitForLoadState("networkidle");
       await page.mouse.move(0, 0);
@@ -153,37 +149,22 @@ for (const screen of SCREENS) {
       });
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect.soft(over, "прокрутка вбок").toBeLessThanOrEqual(0);
-      if (CONCEPT) {
-        // цвет страницы берётся из концепции: без флага в сборке или при сбое переключателя тест падает, а не снимает нынешний вид
-        expect(await page.locator("html").getAttribute("data-concept")).toBe(CONCEPT);
-        await expect(page.locator(".conceptSwitch")).toHaveCount(1);
-        await page.screenshot({ path: `test-results/concepts/${CONCEPT}/${name}.png`, fullPage: true, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
-      } else await expect.soft(page).toHaveScreenshot(`${name}.png`, { fullPage: true });
+      await expect.soft(page).toHaveScreenshot(`${name}.png`, { fullPage: true });
       expect(unknown, "запросы, которых нет в записи").toEqual([]);
       await context.close();
     });
   }
 }
 
-test("no-concepts-in-build", () => {
-  test.skip(RECORD || !!CONCEPT || process.env.NEXT_PUBLIC_CONCEPT_PREVIEW === "1", "сборка для сравнения концепций");
-  const root = join(__dirname, "..", ".next", "static");
-  const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter((f) => /\.(js|css)$/.test(f));
-  expect(files.length).toBeGreaterThan(0);
-  expect(files.filter((f) => /data-concept|conceptSwitch|axiom-concept/.test(readFileSync(join(root, f), "utf8")))).toEqual([]);
-});
-
-// Критерий кабинета: на невысоком телефоне главное действие видно без прокрутки. Нынешний вид его не проходит, поэтому только концепции
+// Критерий кабинета: на невысоком телефоне главное действие видно без прокрутки.
 for (const [name, action] of [["home", "Начать урок"], ["home-new", "Начать"]] as const) {
   test(`main-action-${name}`, async ({ browser }) => {
-    test.skip(RECORD || !CONCEPT, "только для концепций");
+    test.skip(RECORD, "запись");
     const screen = SCREENS.find((s) => s.name === name)!;
     const { context, page } = await openContext(browser, screen, "light", 375);
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
     const unknown = await replay(page, name);
     await screen.open(page);
-    await expect(page.locator("html")).toHaveAttribute("data-concept", CONCEPT!);
     await expect(page.locator(".homeHero .gLevel")).toBeVisible(); // шапка догрузилась, кнопка на своём месте
     await page.evaluate(() => document.fonts.ready);
     const button = (await page.locator(".homeActions .primary", { hasText: action }).boundingBox())!;
@@ -196,10 +177,9 @@ for (const [name, action] of [["home", "Начать урок"], ["home-new", "�
 
 // Пять статусов различаются подписью и значком, а не только цветом. В записанных данных нет закрытой темы, поэтому подменяем одну
 for (const width of [...WIDTHS, 1024, 1366]) test(`trajectory-statuses-${width}`, async ({ browser }) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   const screen = SCREENS.find((s) => s.name === "home-topics")!;
   const { context, page } = await openContext(browser, screen, "light", width);
-  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
   await replay(page, screen.name);
   await page.route("**/api/v1/path", async (route) => {
     const tape = JSON.parse(readFileSync(join(__dirname, "data", `${screen.name}.json`), "utf8"));
@@ -228,7 +208,7 @@ for (const width of [...WIDTHS, 1024, 1366]) test(`trajectory-statuses-${width}`
   const narrow = await list.evaluate((el) => [...el.querySelectorAll("li a")].filter((x) => getComputedStyle(x).display.startsWith("inline")).map((x) => x.textContent!.trim().slice(0, 40)));
   expect(narrow, "строка темы сжалась по тексту").toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "прокрутка вбок").toBeLessThanOrEqual(0);
-  await list.screenshot({ path: `test-results/concepts/${CONCEPT}/trajectory-${width}.png`, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+  await list.screenshot({ path: `${SHOTS}/trajectory-${width}.png`, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
   await context.close();
 });
 
@@ -248,10 +228,9 @@ const WIDE = [
 ].join(" ");
 for (const [name, field, grid] of [["practice", "statement", ".skillsNumberGrid"], ["task", "question", ".numberGrid"]] as const) for (const options of [false, true]) {
   test(`study-${name}${options ? "-options" : ""}-375`, async ({ browser }) => {
-    test.skip(RECORD || !CONCEPT, "только для концепций");
+    test.skip(RECORD, "запись");
     const screen = SCREENS.find((s) => s.name === name)!;
     const { context, page } = await openContext(browser, screen, "light", 375);
-    await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
     await replay(page, name);
     const key = name === "practice" ? "POST /api/v1/practice/6/next" : "GET /api/v1/oge/numbers/9";
     await answerWith(page, `**${key.split(" ")[1]}`, () => {
@@ -266,7 +245,6 @@ for (const [name, field, grid] of [["practice", "statement", ".skillsNumberGrid"
       await page.goto(name === "practice" ? "/practice" : "/oge?number=9");
       await expect(page.locator("article").getByText("Пары:").nth(1)).toBeVisible();
     } else await screen.open(page);
-    await expect(page.locator("html")).toHaveAttribute("data-concept", CONCEPT!);
     await page.evaluate(() => document.fonts.ready);
 
     await expect(page.locator(`${grid} button`)).toHaveCount(name === "practice" ? 25 : 21);
@@ -285,17 +263,16 @@ for (const [name, field, grid] of [["practice", "statement", ".skillsNumberGrid"
     expect(formulas).toContain("прокрутка"); // широкая формула на месте, иначе проверять нечего
     expect(formulas.filter((x) => !["прокрутка", "целиком"].includes(x))).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "прокрутка вбок").toBeLessThanOrEqual(0);
-    await page.screenshot({ path: `test-results/concepts/${CONCEPT}/study-${name}${options ? "-options" : ""}-375.png`, fullPage: true, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+    await page.screenshot({ path: `${SHOTS}/study-${name}${options ? "-options" : ""}-375.png`, fullPage: true, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
     await context.close();
   });
 }
 
 // Одно главное действие: до ответа «Проверить», после верного ответа «Следующее задание». Вердикт с формулой – с теми же полями, что и без неё
 test("study-next-action", async ({ browser }) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   const screen = SCREENS.find((s) => s.name === "practice")!;
   const { context, page } = await openContext(browser, screen, "light", 1440);
-  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
   await replay(page, screen.name);
   const tape = JSON.parse(readFileSync(join(__dirname, "data", `${screen.name}.json`), "utf8"));
   const progress = JSON.parse(tape.replies["GET /api/v1/practice/6/progress?branch=guided"][0].body);
@@ -316,10 +293,9 @@ test("study-next-action", async ({ browser }) => {
 
 // Диалог «Решаем вместе» с формулами прокручивается вверх, к прежним репликам
 test("study-together", async ({ browser }) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   const screen = SCREENS.find((s) => s.name === "task")!;
   const { context, page } = await openContext(browser, screen, "light", 375);
-  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
   await replay(page, screen.name);
   await answerWith(page, "**/api/v1/oge/together", () => ({ reply: `${WIDE} ${WIDE}`, step_ok: null, done: false, ai_used: true }));
   await screen.open(page);
@@ -332,13 +308,12 @@ test("study-together", async ({ browser }) => {
 
 // Неверный ответ: один спокойный вид в тренажёре и в задании ОГЭ, без красного
 test("result-miss", async ({ browser }) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   const look = (page: Page) => page.locator(".answerMiss").evaluate((p) => { const s = getComputedStyle(p); return [s.color, s.backgroundColor, s.borderColor, s.borderRadius, s.paddingTop, s.fontSize]; });
   const seen: string[][] = [];
   for (const name of ["practice", "task-wrong"]) {
     const screen = SCREENS.find((s) => s.name === name)!;
     const { context, page } = await openContext(browser, screen, "light", 375);
-    await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
     await replay(page, name);
     if (name === "practice") {
       const tape = JSON.parse(readFileSync(join(__dirname, "data", "practice.json"), "utf8"));
@@ -353,7 +328,7 @@ test("result-miss", async ({ browser }) => {
     }
     await expect(page.locator(".answerMiss")).toBeVisible();
     seen.push(await look(page));
-    await page.screenshot({ path: `test-results/concepts/${CONCEPT}/miss-${name}-375.png`, fullPage: true, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+    await page.screenshot({ path: `${SHOTS}/miss-${name}-375.png`, fullPage: true, animations: "disabled", style: readFileSync(join(__dirname, "hide.css"), "utf8") });
     await context.close();
   }
   expect(seen[1]).toEqual(seen[0]);
@@ -362,10 +337,9 @@ test("result-miss", async ({ browser }) => {
 
 // Тренировка по номерам: пока ответа нет, главное – «Проверить», после верного ответа – «Следующий»
 test("result-oge-next", async ({ browser }) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   const screen = SCREENS.find((s) => s.name === "task")!;
   const { context, page } = await openContext(browser, screen, "light", 1440);
-  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
   await replay(page, screen.name);
   const reply = JSON.parse(JSON.parse(readFileSync(join(__dirname, "data", "task-wrong.json"), "utf8")).replies["POST /api/v1/oge/answer"][0].body);
   await answerWith(page, "**/api/v1/oge/answer", () => ({ ...reply, is_correct: true, error_title: null, error_hint: null }));
@@ -396,11 +370,10 @@ const mainButtons = async (page: Page) => {
 
 // После варианта с ошибками главный шаг один – перерешать их; на невысоком телефоне он виден без прокрутки
 test("result-next-step", async ({ browser }) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   const screen = SCREENS.find((s) => s.name === "result")!;
   const { context, page } = await openContext(browser, screen, "light", 375);
   await page.setViewportSize({ width: 375, height: 667 });
-  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
   await replay(page, screen.name);
   await screen.open(page);
   await page.evaluate(() => { window.scrollTo(0, 0); return document.fonts.ready; });
@@ -416,10 +389,9 @@ test("result-next-step", async ({ browser }) => {
 
 // То же для задания с выбором ответа: пока вариант не выбран, «Следующее задание» не зовёт его пропустить
 test("result-retry-options", async ({ browser }) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   const screen = SCREENS.find((s) => s.name === "result")!;
   const { context, page } = await openContext(browser, screen, "light", 1440);
-  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
   await replay(page, screen.name);
   const tape = JSON.parse(readFileSync(join(__dirname, "data", "result.json"), "utf8"));
   const review = JSON.parse(tape.replies[Object.keys(tape.replies).find((k) => k.endsWith("/review"))!][0].body);
@@ -439,10 +411,9 @@ test("result-retry-options", async ({ browser }) => {
 
 // Идущий вариант: «Проверить», после верного ответа и у решённого номера – «Следующее задание», у решённого последнего – «Завершить»
 test("result-variant-next", async ({ browser }) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   const screen = SCREENS.find((s) => s.name === "result")!;
   const { context, page } = await openContext(browser, screen, "light", 1440);
-  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
   await replay(page, screen.name);
   const read = (name: string) => JSON.parse(readFileSync(join(__dirname, "data", `${name}.json`), "utf8")).replies;
   const variant = JSON.parse(read("result")["GET /api/v1/oge/variants/current"][0].body);
@@ -515,16 +486,14 @@ const topicScreen = (before: string): AccessScreen => ({ name: "topic-done", tap
 const topicDone = topicScreen("in_progress");
 const ACCESS_SCREENS: AccessScreen[] = [...SCREENS.map((s) => ({ ...s, tape: s.name })), part2(20), part2(22), part2(23), lessonDone, topicDone];
 
-/** Экран в концепции без анимаций. Если концепция не включилась или ответа нет в записи, тест падает, а не проверяет другую страницу. */
-async function openConcept(browser: Browser, screen: AccessScreen, theme: Theme, width: number, look?: TapeLook) {
+/** Экран без анимаций. Если ответа нет в записи, тест падает, а не проверяет другую страницу. */
+async function openStill(browser: Browser, screen: AccessScreen, theme: Theme, width: number, look?: TapeLook) {
   const { context, page } = await openContext(browser, screen, theme, width);
-  await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
   const unknown = await replay(page, screen.tape, look);
   await screen.open(page);
   await page.waitForLoadState("networkidle");
   await page.addStyleTag({ content: "*, *::before, *::after { animation: none !important; transition: none !important; }" });
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.locator("html").getAttribute("data-concept")).toBe(CONCEPT);
   await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
   expect(unknown, "запросы, которых нет в записи").toEqual([]);
   return { context, page };
@@ -534,7 +503,7 @@ async function openConcept(browser: Browser, screen: AccessScreen, theme: Theme,
 const measure = (page: Page, phone: boolean) => page.evaluate((onPhone): Found[] => {
   const out: Found[] = [];
   const name = (e: Element) => `${e.tagName.toLowerCase()}.${String(e.getAttribute("class") ?? "").split(/\s+/).slice(0, 3).join(".")} «${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 40)}»`;
-  const shown = (e: Element) => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && !e.closest(".conceptSwitch, .sr-only, .katex, svg, [aria-hidden=true]");
+  const shown = (e: Element) => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && !e.closest(".sr-only, .katex, svg, [aria-hidden=true]");
   const min = onPhone ? 44 : 24;
   for (const e of document.querySelectorAll("body *")) {
     if (!shown(e)) continue;
@@ -568,7 +537,7 @@ const runAxe = async (page: Page) => {
     type Rule = { id: string; nodes: { target: string[]; failureSummary: string }[] };
     const r = await (window as unknown as { axe: { run: (c: object, o: object) => Promise<{ violations: Rule[]; incomplete: Rule[] }> } }).axe
       // прокручиваемые блоки Chrome и Firefox сами делают доступными с клавиатуры, axe этого не учитывает. В Safari не так: там не проверено
-      .run({ exclude: [[".conceptSwitch"]] }, { rules: { "scrollable-region-focusable": { enabled: false } }, runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] });
+      .run(document, { rules: { "scrollable-region-focusable": { enabled: false } }, runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] });
     return {
       bad: r.violations.flatMap((v) => v.nodes.slice(0, 4).map((n) => `${v.id} ${n.target.join(" ")} ${/contrast of [\d.]+/.exec(n.failureSummary)?.[0] ?? ""}`)),
       unsure: r.incomplete.filter((v) => v.id === "color-contrast").flatMap((v) => v.nodes.map((n) => n.target.join(" "))),
@@ -578,17 +547,17 @@ const runAxe = async (page: Page) => {
 const lines = (found: Found[]) => [...new Set(found.map((f) => `${f.rule}: ${f.what}`))];
 
 for (const theme of THEMES) for (const screen of ACCESS_SCREENS) test(`a11y-${screen.name}-${theme}`, async ({ browser }, info) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   test.setTimeout(120_000);
   const problems: string[] = [];
   // 720 – это 1440 при масштабе страницы 200 %. Тёмная тема меняет только цвета, поэтому для неё хватает ширин, где считается контраст
   for (const width of theme === "light" ? [320, 375, 720, 768, 1024, 1440] : [375, 1440]) {
-    const { context, page } = await openConcept(browser, screen, theme, width);
+    const { context, page } = await openStill(browser, screen, theme, width);
     const aside = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (await aside() > 0) problems.push(`${width}: прокрутка вбок ${await aside()} px: ${await outside(page)}`);
     problems.push(...lines(await measure(page, width < 768)).map((x) => `${width}: ${x}`));
     if ((width === 375 || width === 1440) && screen.name.endsWith("-done")) { // остальные экраны снимают тесты выше
-      await page.screenshot({ path: `test-results/concepts/${CONCEPT}/${screen.name}-${theme}-${width}.png`, style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+      await page.screenshot({ path: `${SHOTS}/${screen.name}-${theme}-${width}.png`, style: readFileSync(join(__dirname, "hide.css"), "utf8") });
     }
     if (width === 375 || width === 1440) {
       const found = await runAxe(page);
@@ -607,11 +576,11 @@ for (const theme of THEMES) for (const screen of ACCESS_SCREENS) test(`a11y-${sc
 
 // С клавиатуры, от первого элемента до последнего: при фокусе появляется видимая рамка, шапка и нижнее меню элемент не закрывают, фокус не ходит по кругу
 for (const theme of THEMES) for (const screen of ACCESS_SCREENS) test(`keyboard-${screen.name}-${theme}`, async ({ browser }) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   test.setTimeout(120_000);
   const problems: string[] = [];
   for (const width of [375, 1440]) {
-    const { context, page } = await openConcept(browser, screen, theme, width);
+    const { context, page } = await openStill(browser, screen, theme, width);
     await page.evaluate(() => {
       // обход – с начала страницы, а не с места последнего нажатия
       const start = document.createElement("button");
@@ -637,7 +606,7 @@ for (const theme of THEMES) for (const screen of ACCESS_SCREENS) test(`keyboard-
         const seen = (color: string) => (color.match(/(rgba?|color)\([^)]*\)/g) ?? []).some((c) => { const n = c.match(/[\d.]+/g)!; return n.length < 4 || Number(n[3]) > 0.5; });
         const at = document.elementFromPoint(Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), Math.min(Math.max(r.top + r.height / 2, 0), innerHeight - 1));
         const over = at?.closest(".mobileTop, .mobileTabs");
-        return { id: `${e.tagName} «${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 40)}»`, own: !!e.closest(".conceptSwitch, nextjs-portal"), again,
+        return { id: `${e.tagName} «${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 40)}»`, own: !!e.closest("nextjs-portal"), again,
           ring: (now.outline !== was.outline && s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 && seen(s.outlineColor)) || (now.shadow !== was.shadow && seen(now.shadow)),
           hidden: !!over && !over.contains(e) };
       });
@@ -663,35 +632,33 @@ const LOOKS: Record<string, TapeLook> = {
   red: { accent: "accent.red", page_wallpaper: "wall.cosmos", wallpaper: "wall.dawn", frame: "frame.gold", name_style: "name.rainbow" },
 };
 for (const [id, look] of Object.entries(LOOKS)) for (const theme of THEMES) test(`look-${id}-${theme}`, async ({ browser }) => {
-  test.skip(RECORD || !CONCEPT, "только для концепций");
+  test.skip(RECORD, "запись");
   test.setTimeout(180_000);
   const problems: string[] = [];
   for (const name of ["home", "me", "practice", "result", "lesson-done", "part2-20", "part2-23"]) for (const width of [375, 1440]) {
-    const { context, page } = await openConcept(browser, ACCESS_SCREENS.find((s) => s.name === name)!, theme, width, look);
-    // цвет ученика сильнее цветов дизайна, подложка обоев подобрана
+    const { context, page } = await openStill(browser, ACCESS_SCREENS.find((s) => s.name === name)!, theme, width, look);
+    // цвет ученика сильнее цветов сайта, подложка обоев подобрана
     const token = (name: string) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
-    expect(await token("--signal")).toBe(flowTokens(look.accent, theme)["--signal"].join(" "));
+    expect(await token("--signal")).toBe(accentTokens(look.accent, theme)["--signal"].join(" "));
     expect(Number(await token("--wall-scrim"))).toBeLessThan(1);
     await expect(page.locator(".appBackdropImage")).toHaveCSS("background-image", /^url/);
     problems.push(...(await runAxe(page)).bad.map((x) => `${name} ${width}: ${x}`));
-    await page.screenshot({ path: `test-results/concepts/${CONCEPT}/look-${id}-${name}-${theme}-${width}.png`, style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+    await page.screenshot({ path: `${SHOTS}/look-${id}-${name}-${theme}-${width}.png`, style: readFileSync(join(__dirname, "hide.css"), "utf8") });
     await context.close();
   }
   expect(problems).toEqual([]);
 });
 
 // Линия до галочки: впервые освоенная тема, пройденный урок и балл. После повторения её нет, при отключённых анимациях рисунок сразу готов
-test("flow-finish-line", async ({ browser }) => {
-  test.skip(RECORD || CONCEPT !== "flow", "только для Flow");
+test("finish-line", async ({ browser }) => {
+  test.skip(RECORD, "запись");
   test.setTimeout(60_000);
   const line = async (screen: AccessScreen, selector: string, pseudo: string, reducedMotion: "reduce" | "no-preference") => {
     const { context, page } = await openContext(browser, screen, "light", 375);
     await page.emulateMedia({ reducedMotion });
-    await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
     await replay(page, screen.tape);
     await screen.open(page);
-    await page.waitForLoadState("networkidle"); // стили концепции грузятся отдельным файлом
-    await expect(page.locator("html")).toHaveAttribute("data-concept", CONCEPT!);
+    await page.waitForLoadState("networkidle");
     const s = await page.locator(selector).evaluate((e, p) => { const x = getComputedStyle(e, p); return { drawn: x.content !== "none", animation: x.animationName }; }, pseudo);
     await context.close();
     return s;
@@ -702,30 +669,4 @@ test("flow-finish-line", async ({ browser }) => {
     expect(await line(screen, selector, pseudo, "reduce"), selector).toEqual({ drawn: true, animation: "none" });
   }
   expect(await line(topicScreen("review_due"), ".topicMove", "::before", "no-preference")).toEqual({ drawn: false, animation: "none" });
-});
-
-test("concept-switch", async ({ browser }) => {
-  test.skip(RECORD || process.env.NEXT_PUBLIC_CONCEPT_PREVIEW !== "1", "в обычной сборке переключателя нет");
-  const context = await browser.newContext({ colorScheme: "dark" });
-  const page = await context.newPage();
-  await replay(page, "login");
-  await page.goto("/login");
-  const html = page.locator("html");
-  const button = (name: string) => page.getByRole("group", { name: "Дизайн-концепция" }).getByRole("button", { name });
-  await expect(button("Сейчас")).toHaveAttribute("aria-pressed", "true");
-  await button("Flow").click();
-  await expect(html).toHaveAttribute("data-concept", "flow");
-  await expect(html).toHaveAttribute("data-theme", "dark"); // тему выбирает ученик, а не концепция
-  await page.reload();
-  await expect(button("Flow")).toHaveAttribute("aria-pressed", "true");
-  await page.evaluate(() => localStorage.setItem("axiom-theme", "light")); // светлую тему включили в другой вкладке
-  await page.reload();
-  await expect(html).toHaveAttribute("data-theme", "light");
-  const other = await context.newPage(); // у другой вкладки свой выбор
-  await replay(other, "login");
-  await other.goto("/login");
-  await expect(other.locator("html")).not.toHaveAttribute("data-concept", /./);
-  await button("Сейчас").click();
-  await expect(html).not.toHaveAttribute("data-concept", /./);
-  await context.close();
 });

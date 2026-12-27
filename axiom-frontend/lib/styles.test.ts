@@ -1,21 +1,33 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CONCEPTS, isConcept } from "./concept";
 import { contrast } from "./look";
 
 type RGB = [number, number, number];
-const css = (path: string) => readFileSync(join(__dirname, "..", "styles", path), "utf8");
+const css = (path: string) => readFileSync(join(__dirname, "..", path), "utf8");
+const STYLES = ["components.css", "home.css", "trajectory.css", "practice.css", "result.css", "access.css", "bridge.css", "flow.css"];
 const tokens = (block: string) => Object.fromEntries([...block.matchAll(/^\s*(--[\w-]+):\s*(.+);$/gm)].map((m) => [m[1], m[2]]));
-/** Общие токены и токены темы: блоки, где после условия сразу «{». Ниже отдельные карточки могут менять их для себя. */
-const themed = (text: string, prefix: string, theme: string) => Object.assign({}, ...["[data-theme]", `[data-theme="${theme}"]`].map((t) => {
-  const block = text.split(`\n${prefix}${t} {`)[1];
-  expect(block, `${prefix}${t}`).toBeDefined();
-  return tokens(block.split("}")[0]);
-})) as Record<string, string>;
+/** Токены темы из app/globals.css: в :root – тёмная и общее, светлая меняет цвета. */
+const themed = (theme: string) => {
+  const text = css("app/globals.css"), block = (selector: string) => {
+    const found = text.split(`\n${selector} {`)[1];
+    expect(found, selector).toBeDefined();
+    return tokens(found.split("\n}")[0]);
+  };
+  return { ...block(":root"), ...(theme === "light" ? block(':root[data-theme="light"]') : {}) } as Record<string, string>;
+};
 
-describe.each(CONCEPTS.flatMap((c) => ["light", "dark"].map((theme) => [c.id, theme])))("концепция %s, тема %s", (id, theme) => {
-  const all: Record<string, string> = { ...themed(css("bridge.css"), ":root:root[data-concept]", theme), ...themed(css(`concepts/${id}.css`), `:root:root[data-concept="${id}"]`, theme) };
+it("у каждого цвета есть светлое значение, тени и карточки не остаются тёмными", () => {
+  const dark = themed("dark"), light = themed("light");
+  const own = Object.keys(dark).filter((k) => /^\d+ \d+ \d+$/.test(dark[k]) && !k.startsWith("--lesson") && k !== "--on-signal");
+  expect(own.length).toBeGreaterThan(20);
+  const lightBlock = css("app/globals.css").split('\n:root[data-theme="light"] {')[1].split("\n}")[0];
+  expect([...own, "--shadow-card"].filter((k) => !lightBlock.includes(`  ${k}: `))).toEqual([]);
+  expect(light["--card"]).toBe("255 255 255");
+});
+
+describe.each(["light", "dark"])("цвета, тема %s", (theme) => {
+  const all = themed(theme);
   const color = (name: string): RGB => {
     const value = all[name];
     const link = /^var\((--[\w-]+)\)$/.exec(value);
@@ -43,8 +55,8 @@ describe.each(CONCEPTS.flatMap((c) => ["light", "dark"].map((theme) => [c.id, th
   });
 });
 
-it("Flow: текст и кнопки синей карточки урока читаются", () => {
-  const text = css("concepts/flow.css"), all = themed(text, ':root:root[data-concept="flow"]', "light");
+it("текст и кнопки синей карточки урока читаются", () => {
+  const text = css("styles/flow.css"), all = themed("light");
   const [lesson, soft, line] = ["--lesson", "--lesson-soft", "--lesson-line"].map((n) => all[n].split(" ").map(Number) as RGB);
   const block = /\.homeLesson\.homeLesson \{([^}]*)\}/.exec(text)![1];
   for (const rule of ["background: rgb(var(--lesson));", "--ink: 255 255 255;", "--muted: var(--lesson-soft);"]) expect(block).toContain(rule);
@@ -53,16 +65,22 @@ it("Flow: текст и кнопки синей карточки урока чи
   expect(contrast(line, lesson)).toBeGreaterThanOrEqual(3);
 });
 
-it("стили концепции не задевают нынешний вид", () => {
-  for (const file of ["components.css", "home.css", "trajectory.css", "practice.css", "result.css", "access.css", "bridge.css", "concepts/flow.css"]) {
-    const text = css(file).replace(/\/\*[\s\S]*?\*\//g, "");
-    const rules = text.replace(/\{[^{}]*\}/g, "|").split(/[|{}]/).map((s) => s.trim())
-      .filter((s) => s && !s.startsWith("@") && !s.includes(".conceptSwitch") && s !== "from" && s !== "to");
+it("правила styles/ сильнее стилей Валентины, где бы те ни подключились: три :root и условие темы", () => {
+  for (const file of STYLES) {
+    const text = css(`styles/${file}`).replace(/\/\*[\s\S]*?\*\//g, "");
+    const rules = text.replace(/\{[^{}]*\}/g, "|").split(/[|{}]/).map((s) => s.trim()).filter((s) => s && !s.startsWith("@") && s !== "from" && s !== "to");
     expect(rules).not.toHaveLength(0);
     // части списка, кроме запятых внутри скобок
-    const parts = rules.flatMap((rule) => rule.split(/,\s*(?=:root)/));
-    for (const part of parts) expect(part).toMatch(/^(:root)+\[data-concept(="flow")?\]\[data-theme(="light"|="dark")?\]/);
+    for (const part of rules.flatMap((rule) => rule.split(/,\s*(?=:root)/))) {
+      if (part === ":root:root[data-theme] .appShell :is(h1, h2, h3)") continue; // шрифт заголовков: на ступень слабее нарочно, чтобы блоки могли задать свой
+      expect(part, file).toMatch(/^(:root){3,}\[data-theme(="light"|="dark")?\]/);
+    }
   }
+});
+
+it("все стили из styles/ подключены в app/layout.tsx", () => {
+  expect(readdirSync(join(__dirname, "..", "styles")).filter((f) => f.endsWith(".css")).sort()).toEqual([...STYLES].sort());
+  for (const file of STYLES) expect(css("app/layout.tsx")).toContain(`import "@/styles/${file}";`);
 });
 
 it("текст цвета акцента – sigtext: цвет кнопок (indigo) в тёмной теме как текст не читается", () => {
@@ -70,11 +88,4 @@ it("текст цвета акцента – sigtext: цвет кнопок (ind
   const files = ["app", "components"].flatMap((dir) => readdirSync(join(root, dir), { recursive: true, encoding: "utf8" }).map((f) => join(root, dir, f))).filter((f) => f.endsWith(".tsx"));
   expect(files.length).toBeGreaterThan(50);
   expect(files.filter((f) => /\btext-indigo\b/.test(readFileSync(f, "utf8")))).toEqual([]);
-});
-
-it("чужое значение концепцией не считается", () => {
-  expect(isConcept("flow")).toBe(true);
-  expect(isConcept("universe")).toBe(false); // снята с выбора, но могла остаться в sessionStorage вкладки
-  expect(isConcept("pult")).toBe(false);
-  expect(isConcept(undefined)).toBe(false);
 });

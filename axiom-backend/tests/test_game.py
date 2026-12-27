@@ -4,7 +4,7 @@ import base64
 import uuid
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 
 import app.db.session as db_session
 from app.core import game_catalog as C
@@ -89,6 +89,24 @@ async def test_shop_checks_price_level_and_ownership(client):
     assert (await buy("accent.gold")).status_code == 200
     assert (await buy("title.sniper")).status_code == 409 and (await buy("нет такого")).status_code == 404
     assert (await client.patch(f"{URL}/profile", headers=h, json={"look": {"frame": "accent.pink"}})).status_code == 422
+
+
+async def test_look_defaults_apply_until_the_student_chooses(client):
+    h = await login(client, "look@x.ru")
+    wear = lambda look: client.patch(f"{URL}/profile", headers=h, json={"look": look})  # noqa: E731
+    state = await page(client, h)
+    assert (state["profile"]["look"]["accent"], state["profile"]["look"]["page_wallpaper"]) == ("accent.flow", "wall.none")
+    assert {"accent.flow", "accent.violet"} <= set(state["owned"])                # прежний цвет остался бесплатным
+    for item in ("accent.violet", "accent.flow"):
+        assert (await wear({"accent": item})).json()["profile"]["look"]["accent"] == item
+    # в базе цвет, которого у ученика нет: показываем вид по умолчанию, остальной выбор не теряется
+    assert (await wear({"page_wallpaper": "wall.midnight"})).status_code == 200
+    async with db_session.AsyncSessionLocal() as db:
+        user = await db.scalar(select(User.id).where(User.email == "look@x.ru"))
+        await db.execute(update(GameProfile).where(GameProfile.user_id == user).values(look={"accent": "accent.gone", "page_wallpaper": "wall.midnight"}))
+        await db.commit()
+    look = (await page(client, h))["profile"]["look"]
+    assert (look["accent"], look["page_wallpaper"]) == ("accent.flow", "wall.midnight")
 
 
 async def test_freeze_saves_the_streak(client):

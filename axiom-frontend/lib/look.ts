@@ -18,8 +18,9 @@ export const ACCENTS: Record<string, Accent> = {
   "accent.mono": { color: "#e7e5ee", light: "#ffffff", ink: "#121018", deep: "#3f3b4d" },
   "accent.gold": { color: "#f5b301", light: "#fcd34d", ink: "#241800", deep: "#8a5207" },
 };
-export const DEFAULT_ACCENT = "accent.violet";      // его цвета уже стоят в app/globals.css
-export const accentOf = (id: string): Accent => ACCENTS[id] ?? ACCENTS[DEFAULT_ACCENT];
+/** Вид, пока ученик ничего не выбрал: его цвета уже стоят в app/globals.css. Те же значения – в DEFAULT_LOOK на сервере. */
+export const DEFAULT_LOOK = { accent: "accent.flow", page_wallpaper: "wall.none" };
+export const accentOf = (id: string): Accent => ACCENTS[id] ?? ACCENTS[DEFAULT_LOOK.accent];
 
 type RGB = [number, number, number];
 export const rgb = (hex: string): RGB => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as RGB;
@@ -36,41 +37,30 @@ export function contrast(a: RGB, b: RGB): number {
 
 // Цвета тем из app/globals.css, на которых лежит текст
 export const THEME = {
-  dark: { paper: [11, 10, 18] as RGB, card: [22, 20, 31] as RGB, muted: [163, 157, 181] as RGB },
-  light: { paper: [243, 242, 248] as RGB, card: [255, 255, 255] as RGB, muted: [92, 86, 110] as RGB },
+  dark: { paper: [18, 22, 40] as RGB, card: [27, 33, 56] as RGB, muted: [170, 178, 208] as RGB },
+  light: { paper: [248, 250, 255] as RGB, card: [255, 255, 255] as RGB, muted: [86, 92, 122] as RGB },
 };
 type Theme = keyof typeof THEME;
-type Palette = Record<Theme, { paper: RGB; card: RGB; muted: RGB }>;
-/** То же для нового дизайна: styles/bridge.css и styles/concepts/flow.css. Его цвет и чистый фон по умолчанию. */
-export const FLOW: Palette = {
-  dark: { paper: [18, 22, 40], card: [27, 33, 56], muted: [170, 178, 208] },
-  light: { paper: [248, 250, 255], card: [255, 255, 255], muted: [86, 92, 122] },
-};
-export const FLOW_LOOK = { accent: "accent.flow", page_wallpaper: "wall.none" };
 
-/** Цвета кнопок и выделения для акцента в этой теме (имена — из app/globals.css). */
-export function accentTokens(id: string, theme: Theme, palette: Palette = THEME): Record<string, RGB> {
-  const a = accentOf(id);
+/** Цвета для акцента в этой теме (имена – из app/globals.css): кнопки, выделение, линия пути и карточка урока. */
+export function accentTokens(id: string, theme: Theme): Record<string, RGB> {
+  const a = accentOf(id), { card } = THEME[theme];
   const [color, light, ink, deep] = [rgb(a.color), rgb(a.light), rgb(a.ink), rgb(a.deep)];
   // «Монохром» на белой карточке сливался бы с фоном — в светлой теме берём его тёмный вариант
-  const fill = theme === "light" && contrast(color, palette.light.card) < 1.3 ? { bg: deep, on: [255, 255, 255] as RGB } : { bg: color, on: ink };
-  const dark = contrast(fill.on, [255, 255, 255]) > 4;      // надпись на кнопке тёмная → при наведении светлеем, и наоборот
+  const fill = theme === "light" && contrast(color, card) < 1.3 ? { bg: deep, on: WHITE } : { bg: color, on: ink };
+  const dark = contrast(fill.on, WHITE) > 4;      // надпись на кнопке тёмная → при наведении светлеем, и наоборот
+  const text = theme === "dark" ? light : deep;
+  let lesson = deep;      // на карточке урока белый текст, поэтому её цвет темнеет до контраста 7 : 1
+  while (contrast(WHITE, lesson) < 7) lesson = mix(lesson, [0, 0, 0], 0.98);
   return {
     "--signal": fill.bg, "--on-signal": fill.on,
-    "--signal-hover": mix(fill.bg, dark ? [255, 255, 255] : [0, 0, 0], 0.88),
-    "--signal-soft": mix(color, palette[theme].card, theme === "dark" ? 0.18 : 0.1),
-    "--sigtext": theme === "dark" ? light : deep,
+    "--signal-hover": mix(fill.bg, dark ? WHITE : [0, 0, 0], 0.88),
+    "--signal-soft": mix(color, card, theme === "dark" ? 0.18 : 0.1),
+    "--sigtext": text,
+    "--signal-tint": contrast(light, card) < 1.1 ? mix(fill.bg, WHITE, 0.45) : light,   // конец полосы уровня: белый на белом не виден
+    "--line": contrast(fill.bg, card) < 3 ? text : fill.bg,   // лайм и золото на белом не видны
+    "--lesson": lesson, "--lesson-soft": mix(light, WHITE, 0.3), "--lesson-line": light,
   };
-}
-
-/** Во Flow цвет ученика берут ещё линия пути и карточка урока. На карточке белый текст, поэтому её цвет темнеет до контраста 7 : 1. */
-export function flowTokens(id: string, theme: Theme): Record<string, RGB> {
-  const a = accentOf(id), tokens = accentTokens(id, theme, FLOW), light = rgb(a.light);
-  let lesson = rgb(a.deep);
-  while (contrast(WHITE, lesson) < 7) lesson = mix(lesson, [0, 0, 0], 0.98);
-  return { ...tokens, "--signal-tint": contrast(light, FLOW[theme].card) < 1.1 ? mix(tokens["--signal"], WHITE, 0.45) : light,   // конец полосы уровня: белый на белом не виден
-    "--line": contrast(tokens["--signal"], FLOW[theme].card) < 3 ? tokens["--sigtext"] : tokens["--signal"],   // лайм и золото на белом не видны
-    "--lesson": lesson, "--lesson-soft": mix(light, WHITE, 0.3), "--lesson-line": light };
 }
 
 // Самое тёмное и самое светлое место обоев (0–255): от него зависит, сколько затемнения нужно тексту
@@ -80,12 +70,12 @@ export type Tone = { min: number; max: number };
 export const wallTone = (id: string): Tone => (LIGHT_WALLS.has(id) ? { min: 205, max: 255 } : { min: 4, max: DARK_WALLS[id] ?? 130 });
 
 /** Наименьшая плотность подложки цвета темы, при которой серый и цветной (accent) текст прямо на обоях читается (контраст 4,5 : 1). */
-export function scrimFor(tone: Tone, theme: Theme, palette: Palette = THEME, accent?: RGB): number {
-  const { paper, muted } = palette[theme];
+export function scrimFor(tone: Tone, theme: Theme, accent: RGB): number {
+  const { paper, muted } = THEME[theme];
   const worst = theme === "dark" ? tone.max : tone.min;
   for (let a = 0; a < 0.96; a += 0.01) {
     const back = mix(paper, [worst, worst, worst], a);
-    if ([muted, accent ?? muted].every((text) => contrast(text, back) >= 4.5)) return Math.round(a * 100) / 100;
+    if ([muted, accent].every((text) => contrast(text, back) >= 4.5)) return Math.round(a * 100) / 100;
   }
   return 0.96;
 }
@@ -93,41 +83,24 @@ export function scrimFor(tone: Tone, theme: Theme, palette: Palette = THEME, acc
 /** Тёмные обои по умолчанию в светлой теме заменяем на светлые: иначе их пришлось бы забелить почти целиком. */
 export const wallFor = (id: string, theme: Theme): string => (theme === "light" && id === "wall.midnight" ? "wall.fog" : id);
 
-/** Стили оформления для всей страницы: акцент и подложка обоев, отдельно для тёмной и светлой темы. */
+/** Стили оформления для всей страницы: акцент и подложка обоев, отдельно для тёмной и светлой темы. Переменные --c-* выводятся из них же (styles/bridge.css). */
 export function lookCss(look: Pick<Look, "accent" | "page_wallpaper">, dim: number, tone?: Tone): string {
-  const own = look.accent !== DEFAULT_ACCENT && look.accent in ACCENTS;
-  const block = (theme: Theme) => {
-    const vars = own ? Object.entries(accentTokens(look.accent, theme)).map(([k, v]) => `${k}:${v.join(" ")}`) : [];
-    if (own && theme === "dark") vars.push(...Object.entries(accentVars(look.accent)).map(([k, v]) => `${k}:${v}`));
-    if (look.page_wallpaper !== "wall.none") {
-      const base = scrimFor(tone ?? wallTone(wallFor(look.page_wallpaper, theme)), theme);
-      vars.push(theme === "dark" ? "--hairline:58 54 74" : "--hairline:194 189 210");   // рамки видны и на обоях
-      vars.push(`--wall-scrim:${(base + (1 - base) * (dim / 100)).toFixed(3)}`);
-    }
-    return vars.join(";");
-  };
-  const [dark, light] = [block("dark"), block("light")];
-  return dark || light ? `:root:root{${dark}}:root:root[data-theme="light"]{${light}}` : "";
-}
-
-/** То же для Flow. Рамки карточек там свои, а --c-* выводятся из этих же токенов (styles/bridge.css). Четыре :root – сильнее цветов самого дизайна. */
-export function flowLookCss(look: Pick<Look, "accent" | "page_wallpaper">, dim: number, tone?: Tone): string {
-  const own = look.accent !== FLOW_LOOK.accent && look.accent in ACCENTS;
+  const own = look.accent !== DEFAULT_LOOK.accent && look.accent in ACCENTS;
   return (["dark", "light"] as const).map((theme) => {
-    const tokens = flowTokens(look.accent, theme), vars: string[] = [];
+    const tokens = accentTokens(look.accent, theme), vars: string[] = [];
     if (own) {
       vars.push(...Object.entries(tokens).map(([k, v]) => `${k}:${v.join(" ")}`));
       if (contrast(tokens["--on-signal"], WHITE) > 4) vars.push("--tick:var(--tick-dark)");
     }
     if (look.page_wallpaper !== "wall.none") {
-      const base = scrimFor(tone ?? wallTone(wallFor(look.page_wallpaper, theme)), theme, FLOW, tokens["--sigtext"]);
+      const base = scrimFor(tone ?? wallTone(wallFor(look.page_wallpaper, theme)), theme, tokens["--sigtext"]);
       vars.push(`--wall-scrim:${(base + (1 - base) * (dim / 100)).toFixed(3)}`);
     }
-    return vars.length ? `:root:root:root:root[data-theme="${theme}"]{${vars.join(";")}}` : "";
+    return vars.length ? `:root:root[data-theme="${theme}"]{${vars.join(";")}}` : "";
   }).join("");
 }
 
-/** Переменные акцента для стилей Валентины (components/game/valentina.css), как в её theme/look.jsx. */
+/** Переменные акцента для обложки профиля (components/game/Cover.tsx), как у Валентины в theme/look.jsx: на обложке идёт примерка. */
 export function accentVars(accentId: string): Record<string, string> {
   const a = accentOf(accentId), [r, g, b] = rgb(a.color);
   return { "--c-accent": a.color, "--c-accent-2": a.light, "--c-accent-deep": a.deep, "--c-accent-ink": a.ink,

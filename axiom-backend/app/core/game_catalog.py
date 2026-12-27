@@ -23,7 +23,7 @@ def _items(prefix: str, rows: list[tuple]) -> list[Item]:
 
 
 ACCENTS = _items("accent", [
-    ("violet", "Фиолетовый", 0, 1), ("blue", "Синий", 0, 1), ("teal", "Бирюзовый", 0, 1),
+    ("flow", "Синий Flow", 0, 1), ("violet", "Фиолетовый", 0, 1), ("blue", "Синий", 0, 1), ("teal", "Бирюзовый", 0, 1),
     ("pink", "Розовый", 120, 1), ("orange", "Оранжевый", 120, 1), ("red", "Красный", 150, 2), ("cyan", "Циан", 200, 3),
     ("lime", "Лайм", 250, 4),
     ("mono", "Монохром", 300, 5), ("gold", "Золото", 500, 8),
@@ -70,7 +70,7 @@ SLOTS: dict[str, tuple[str, list[Item]]] = {
     "effect": ("Эффект обложки", EFFECTS),
 }
 ITEMS: dict[str, Item] = {i.id: i for _, items in SLOTS.values() for i in items}
-DEFAULT_LOOK = {"accent": "accent.violet", "page_wallpaper": "wall.midnight", "wallpaper": "wall.midnight", "frame": "frame.line",
+DEFAULT_LOOK = {"accent": "accent.flow", "page_wallpaper": "wall.none", "wallpaper": "wall.midnight", "frame": "frame.line",
                 "name_style": "name.plain", "title": "title.level", "effect": "effect.none"}
 WIDGETS = ("level", "coins", "streak", "tasks", "lessons", "achievements", "goal", "numbers")
 DEFAULT_WIDGETS = ["level", "streak", "tasks", "lessons", "achievements", "goal"]
