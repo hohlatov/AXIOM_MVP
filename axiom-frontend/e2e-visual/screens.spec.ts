@@ -14,7 +14,8 @@ const API_URL = process.env.VISUAL_API_URL ?? "http://localhost:8001";
 const WIDTHS = [375, 768, 1440];
 /** Дизайн-концепция (styles/README.md): снимки складываются в test-results/concepts для просмотра, с эталоном не сравниваются. */
 const CONCEPT = process.env.VISUAL_CONCEPT;
-const THEMES = CONCEPT ? (["light"] as const) : (["light", "dark"] as const);
+const THEMES = ["light", "dark"] as const;
+type Theme = (typeof THEMES)[number];
 
 type Student = "masha" | "dima";
 type Screen = { name: string; student?: Student; open: (page: Page) => Promise<void>; prepare?: (api: APIRequestContext) => Promise<void> };
@@ -111,7 +112,7 @@ async function signIn(context: BrowserContext, student: Student) {
   await context.addCookies(sessions[student]!.cookies);
 }
 
-async function openContext(browser: Browser, screen: Screen, theme: "light" | "dark", width: number) {
+async function openContext(browser: Browser, screen: Screen, theme: Theme, width: number) {
   const context = await browser.newContext({
     colorScheme: theme,
     viewport: { width, height: width < 768 ? 812 : 900 },
@@ -514,8 +515,8 @@ const topicDone = topicScreen("in_progress");
 const ACCESS_SCREENS: AccessScreen[] = [...SCREENS.map((s) => ({ ...s, tape: s.name })), part2(20), part2(22), part2(23), lessonDone, topicDone];
 
 /** Экран в концепции без анимаций. Если концепция не включилась или ответа нет в записи, тест падает, а не проверяет другую страницу. */
-async function openConcept(browser: Browser, screen: AccessScreen, width: number) {
-  const { context, page } = await openContext(browser, screen, "light", width);
+async function openConcept(browser: Browser, screen: AccessScreen, theme: Theme, width: number) {
+  const { context, page } = await openContext(browser, screen, theme, width);
   await page.addInitScript((c) => sessionStorage.setItem("axiom-concept", c), CONCEPT!);
   const unknown = await replay(page, screen.tape);
   await screen.open(page);
@@ -523,6 +524,7 @@ async function openConcept(browser: Browser, screen: AccessScreen, width: number
   await page.addStyleTag({ content: "*, *::before, *::after { animation: none !important; transition: none !important; }" });
   await page.evaluate(() => document.fonts.ready);
   expect(await page.locator("html").getAttribute("data-concept")).toBe(CONCEPT);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
   expect(unknown, "запросы, которых нет в записи").toEqual([]);
   return { context, page };
 }
@@ -561,17 +563,18 @@ const outside = (page: Page) => page.evaluate(() => [...document.querySelectorAl
 const axe = () => readFileSync(join(__dirname, "..", "node_modules", "axe-core", "axe.min.js"), "utf8");
 const lines = (found: Found[]) => [...new Set(found.map((f) => `${f.rule}: ${f.what}`))];
 
-for (const screen of ACCESS_SCREENS) test(`a11y-${screen.name}`, async ({ browser }, info) => {
+for (const theme of THEMES) for (const screen of ACCESS_SCREENS) test(`a11y-${screen.name}-${theme}`, async ({ browser }, info) => {
   test.skip(RECORD || !CONCEPT, "только для концепций");
   test.setTimeout(120_000);
   const problems: string[] = [];
-  for (const width of [320, 375, 720, 768, 1024, 1440]) { // 720 – это 1440 при масштабе страницы 200 %
-    const { context, page } = await openConcept(browser, screen, width);
+  // 720 – это 1440 при масштабе страницы 200 %. Тёмная тема меняет только цвета, поэтому для неё хватает ширин, где считается контраст
+  for (const width of theme === "light" ? [320, 375, 720, 768, 1024, 1440] : [375, 1440]) {
+    const { context, page } = await openConcept(browser, screen, theme, width);
     const aside = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (await aside() > 0) problems.push(`${width}: прокрутка вбок ${await aside()} px: ${await outside(page)}`);
     problems.push(...lines(await measure(page, width < 768)).map((x) => `${width}: ${x}`));
     if ((width === 375 || width === 1440) && screen.name.endsWith("-done")) { // остальные экраны снимают тесты выше
-      await page.screenshot({ path: `test-results/concepts/${CONCEPT}/${screen.name}-light-${width}.png`, style: readFileSync(join(__dirname, "hide.css"), "utf8") });
+      await page.screenshot({ path: `test-results/concepts/${CONCEPT}/${screen.name}-${theme}-${width}.png`, style: readFileSync(join(__dirname, "hide.css"), "utf8") });
     }
     if (width === 375 || width === 1440) {
       await page.evaluate(axe());
@@ -599,12 +602,12 @@ for (const screen of ACCESS_SCREENS) test(`a11y-${screen.name}`, async ({ browse
 });
 
 // С клавиатуры, от первого элемента до последнего: при фокусе появляется видимая рамка, шапка и нижнее меню элемент не закрывают, фокус не ходит по кругу
-for (const screen of ACCESS_SCREENS) test(`keyboard-${screen.name}`, async ({ browser }) => {
+for (const theme of THEMES) for (const screen of ACCESS_SCREENS) test(`keyboard-${screen.name}-${theme}`, async ({ browser }) => {
   test.skip(RECORD || !CONCEPT, "только для концепций");
   test.setTimeout(120_000);
   const problems: string[] = [];
   for (const width of [375, 1440]) {
-    const { context, page } = await openConcept(browser, screen, width);
+    const { context, page } = await openConcept(browser, screen, theme, width);
     await page.evaluate(() => {
       // обход – с начала страницы, а не с места последнего нажатия
       const start = document.createElement("button");
@@ -684,10 +687,10 @@ test("concept-switch", async ({ browser }) => {
   await expect(button("Сейчас")).toHaveAttribute("aria-pressed", "true");
   await button("Flow").click();
   await expect(html).toHaveAttribute("data-concept", "flow");
-  await expect(html).toHaveAttribute("data-theme", "light"); // концепции есть только в светлой теме
+  await expect(html).toHaveAttribute("data-theme", "dark"); // тему выбирает ученик, а не концепция
   await page.reload();
   await expect(button("Flow")).toHaveAttribute("aria-pressed", "true");
-  await page.evaluate(() => localStorage.setItem("axiom-theme", "dark")); // тёмную тему включили в другой вкладке
+  await page.evaluate(() => localStorage.setItem("axiom-theme", "light")); // светлую тему включили в другой вкладке
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", "light");
   const other = await context.newPage(); // у другой вкладки свой выбор

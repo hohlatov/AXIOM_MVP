@@ -48,7 +48,7 @@ function Invite() {
     return (
       <div className="space-y-3 text-sm text-ink">
         <p>Пароль задан. Войдите с почтой <b>{info.email}</b>.</p>
-        <Link href="/login" className="text-indigo underline">Войти</Link>
+        <Link href="/login" className="text-sigtext underline">Войти</Link>
       </div>
     );
   }

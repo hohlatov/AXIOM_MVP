@@ -1,40 +1,40 @@
 /* Ошибка и результаты: новый дизайн. Вид балла за вариант – в styles/concepts/flow.css. */
 
 /* ---------- неверный ответ везде выглядит одинаково и спокойно; красный остаётся для сбоев (нет связи, не загрузилось) ---------- */
-:root:root[data-concept][data-theme="light"] .appShell .answerMiss { color: rgb(var(--ink)); background: rgb(var(--raised)); border: 1px solid rgb(var(--hairline)); border-radius: var(--radius-control); padding: 12px 16px; font-size: 15px; }
-:root:root[data-concept][data-theme="light"] .appShell .dayMiss { background: rgb(var(--warn)); }
+:root:root[data-concept][data-theme] .appShell .answerMiss { color: rgb(var(--ink)); background: rgb(var(--raised)); border: 1px solid rgb(var(--hairline)); border-radius: var(--radius-control); padding: 12px 16px; font-size: 15px; }
+:root:root[data-concept][data-theme] .appShell .dayMiss { background: rgb(var(--warn)); }
 
 /* ---------- итог варианта – такая же карточка, как остальные ---------- */
-:root:root[data-concept][data-theme="light"] .appShell .examStart { padding: var(--space-card); border-color: rgb(var(--card-line)); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+:root:root[data-concept][data-theme] .appShell .examStart { padding: var(--space-card); border-color: rgb(var(--card-line)); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 
 /* ---------- разбор варианта: статус номера плашкой ---------- */
-:root:root[data-concept][data-theme="light"] .appShell .reviewStatus { padding: 3px 10px; border-radius: var(--radius-control); color: rgb(var(--ink)); background: rgb(var(--raised)); }
-:root:root[data-concept][data-theme="light"] .appShell .reviewStatus[data-status="correct"] { color: rgb(var(--good)); background: rgb(var(--good-soft)); }
-:root:root[data-concept][data-theme="light"] .appShell .reviewStatus[data-status="wrong"] { color: rgb(var(--warn)); background: rgb(var(--warn-soft)); }
-:root:root[data-concept][data-theme="light"] .appShell .reviewStatus[data-status="partial"] { color: rgb(var(--sigtext)); background: rgb(var(--signal-soft)); }
-:root:root[data-concept][data-theme="light"] .appShell .missText { color: rgb(var(--warn)); }
+:root:root[data-concept][data-theme] .appShell .reviewStatus { padding: 3px 10px; border-radius: var(--radius-control); color: rgb(var(--ink)); background: rgb(var(--raised)); }
+:root:root[data-concept][data-theme] .appShell .reviewStatus[data-status="correct"] { color: rgb(var(--good)); background: rgb(var(--good-soft)); }
+:root:root[data-concept][data-theme] .appShell .reviewStatus[data-status="wrong"] { color: rgb(var(--warn)); background: rgb(var(--warn-soft)); }
+:root:root[data-concept][data-theme] .appShell .reviewStatus[data-status="partial"] { color: rgb(var(--sigtext)); background: rgb(var(--signal-soft)); }
+:root:root[data-concept][data-theme] .appShell .missText { color: rgb(var(--warn)); }
 
 /* ---------- после результата один следующий шаг: есть ошибки – перерешать их, иначе новый вариант; в перерешивании – сначала ответ ---------- */
-:root:root[data-concept][data-theme="light"] .appShell .examStart:is(:has(+ section[aria-label="Разбор варианта"] .sb.primary), :has(+ section[aria-label="Перерешивание ошибок"]), :has(+ [role="status"])) .sb.primary,
-:root:root[data-concept][data-theme="light"] .appShell section[aria-label="Перерешивание ошибок"]:has(article:not([hidden] *) :is(.ui-button-primary, ol[aria-label="Варианты ответа"])) > .sb.primary { color: rgb(var(--button-text)); background: rgb(var(--button)); border-color: rgb(var(--button-line)); box-shadow: none; }
-:root:root[data-concept][data-theme="light"] .appShell .examStart:is(:has(+ section[aria-label="Разбор варианта"] .sb.primary), :has(+ section[aria-label="Перерешивание ошибок"]), :has(+ [role="status"])) .sb.primary:hover:not(:disabled),
-:root:root[data-concept][data-theme="light"] .appShell section[aria-label="Перерешивание ошибок"]:has(article:not([hidden] *) :is(.ui-button-primary, ol[aria-label="Варианты ответа"])) > .sb.primary:hover:not(:disabled) { background: rgb(var(--signal-soft)); }
+:root:root[data-concept][data-theme] .appShell .examStart:is(:has(+ section[aria-label="Разбор варианта"] .sb.primary), :has(+ section[aria-label="Перерешивание ошибок"]), :has(+ [role="status"])) .sb.primary,
+:root:root[data-concept][data-theme] .appShell section[aria-label="Перерешивание ошибок"]:has(article:not([hidden] *) :is(.ui-button-primary, ol[aria-label="Варианты ответа"])) > .sb.primary { color: rgb(var(--button-text)); background: rgb(var(--button)); border-color: rgb(var(--button-line)); box-shadow: none; }
+:root:root[data-concept][data-theme] .appShell .examStart:is(:has(+ section[aria-label="Разбор варианта"] .sb.primary), :has(+ section[aria-label="Перерешивание ошибок"]), :has(+ [role="status"])) .sb.primary:hover:not(:disabled),
+:root:root[data-concept][data-theme] .appShell section[aria-label="Перерешивание ошибок"]:has(article:not([hidden] *) :is(.ui-button-primary, ol[aria-label="Варианты ответа"])) > .sb.primary:hover:not(:disabled) { background: rgb(var(--signal-soft)); }
 
 /* идущий вариант: «Новый вариант» бросает начатый, поэтому не главный; ответ верный – главным становится «Следующее задание» */
-:root:root[data-concept][data-theme="light"] .appShell .examToolbar .gb.primary { color: rgb(var(--button-text)); background: rgb(var(--button)); border-color: rgb(var(--button-line)); box-shadow: none; }
-:root:root[data-concept][data-theme="light"] .appShell .examToolbar .gb.primary:hover:not(:disabled) { background: rgb(var(--signal-soft)); }
-:root:root[data-concept][data-theme="light"] .appShell .examContent:not(:has(article:not([hidden] *, [data-done]) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) > .sb:last-child { color: rgb(var(--on-signal)); background: rgb(var(--signal)); border-color: transparent; }
-:root:root[data-concept][data-theme="light"] .appShell .examContent:not(:has(article:not([hidden] *, [data-done]) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) > .sb:last-child:hover:not(:disabled) { background: rgb(var(--signal-hover)); }
+:root:root[data-concept][data-theme] .appShell .examToolbar .gb.primary { color: rgb(var(--button-text)); background: rgb(var(--button)); border-color: rgb(var(--button-line)); box-shadow: none; }
+:root:root[data-concept][data-theme] .appShell .examToolbar .gb.primary:hover:not(:disabled) { background: rgb(var(--signal-soft)); }
+:root:root[data-concept][data-theme] .appShell .examContent:not(:has(article:not([hidden] *, [data-done]) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) > .sb:last-child { color: rgb(var(--on-signal)); background: rgb(var(--signal)); border-color: transparent; }
+:root:root[data-concept][data-theme] .appShell .examContent:not(:has(article:not([hidden] *, [data-done]) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) > .sb:last-child:hover:not(:disabled) { background: rgb(var(--signal-hover)); }
 /* номер уже решён (data-done) – проверять ещё раз необязательно; решено последнее задание – остаётся «Завершить» */
-:root:root[data-concept][data-theme="light"] .appShell .examContent article[data-done] .ui-button-primary { color: rgb(var(--button-text)); background: rgb(var(--button)); border-color: rgb(var(--button-line)); box-shadow: none; }
-:root:root[data-concept][data-theme="light"] .appShell .examContent article[data-done] .ui-button-primary:hover:not(:disabled) { background: rgb(var(--signal-soft)); }
-:root:root[data-concept][data-theme="light"] .appShell .examToolbar:not(:has(+ .examShell .examContent > .sb)):not(:has(+ .examShell article:not([hidden] *, [data-done]) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) .gb:not(.primary) { color: rgb(var(--on-signal)); background: rgb(var(--signal)); border-color: transparent; }
-:root:root[data-concept][data-theme="light"] .appShell .examToolbar:not(:has(+ .examShell .examContent > .sb)):not(:has(+ .examShell article:not([hidden] *, [data-done]) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) .gb:not(.primary):hover:not(:disabled) { background: rgb(var(--signal-hover)); }
+:root:root[data-concept][data-theme] .appShell .examContent article[data-done] .ui-button-primary { color: rgb(var(--button-text)); background: rgb(var(--button)); border-color: rgb(var(--button-line)); box-shadow: none; }
+:root:root[data-concept][data-theme] .appShell .examContent article[data-done] .ui-button-primary:hover:not(:disabled) { background: rgb(var(--signal-soft)); }
+:root:root[data-concept][data-theme] .appShell .examToolbar:not(:has(+ .examShell .examContent > .sb)):not(:has(+ .examShell article:not([hidden] *, [data-done]) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) .gb:not(.primary) { color: rgb(var(--on-signal)); background: rgb(var(--signal)); border-color: transparent; }
+:root:root[data-concept][data-theme] .appShell .examToolbar:not(:has(+ .examShell .examContent > .sb)):not(:has(+ .examShell article:not([hidden] *, [data-done]) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) .gb:not(.primary):hover:not(:disabled) { background: rgb(var(--signal-hover)); }
 /* последняя ошибка перерешана – возвращаемся к разбору */
-:root:root[data-concept][data-theme="light"] .appShell section[aria-label="Перерешивание ошибок"]:not(:has(> .sb.primary)):not(:has(article:not([hidden] *) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) > div:first-child > .sb { color: rgb(var(--on-signal)); background: rgb(var(--signal)); border-color: transparent; }
-:root:root[data-concept][data-theme="light"] .appShell section[aria-label="Перерешивание ошибок"]:not(:has(> .sb.primary)):not(:has(article:not([hidden] *) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) > div:first-child > .sb:hover:not(:disabled) { background: rgb(var(--signal-hover)); }
+:root:root[data-concept][data-theme] .appShell section[aria-label="Перерешивание ошибок"]:not(:has(> .sb.primary)):not(:has(article:not([hidden] *) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) > div:first-child > .sb { color: rgb(var(--on-signal)); background: rgb(var(--signal)); border-color: transparent; }
+:root:root[data-concept][data-theme] .appShell section[aria-label="Перерешивание ошибок"]:not(:has(> .sb.primary)):not(:has(article:not([hidden] *) :is(.ui-button-primary, ol[aria-label="Варианты ответа"]))) > div:first-child > .sb:hover:not(:disabled) { background: rgb(var(--signal-hover)); }
 
 /* ---------- мелкое ---------- */
-:root:root[data-concept][data-theme="light"] .appShell [class~="text-[11px]"] { font-size: 12px; }
-:root:root[data-concept][data-theme="light"] .appShell [aria-label="Освоенные номера ОГЭ"] button { min-width: 44px; height: 44px; }
-:root:root[data-concept][data-theme="light"] .appShell .examScore { color: rgb(var(--ink)); font-variant-numeric: tabular-nums; }
+:root:root[data-concept][data-theme] .appShell [class~="text-[11px]"] { font-size: 12px; }
+:root:root[data-concept][data-theme] .appShell [aria-label="Освоенные номера ОГЭ"] button { min-width: 44px; height: 44px; }
+:root:root[data-concept][data-theme] .appShell .examScore { color: rgb(var(--ink)); font-variant-numeric: tabular-nums; }

@@ -38,7 +38,7 @@ function Metrics() {
           Ученики, зарегистрированные с
           <input type="date" value={since} onChange={(e) => setSince(e.target.value)}
                  className="rounded-md border border-hairline bg-card px-2 py-1 focus-ring" />
-          {since && <button type="button" onClick={() => setSince("")} className="text-indigo underline">все</button>}
+          {since && <button type="button" onClick={() => setSince("")} className="text-sigtext underline">все</button>}
         </label>
 
         {!data && <div className="mt-6"><Skeleton lines={6} /></div>}

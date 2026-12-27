@@ -2,42 +2,47 @@
    текст 200 %, контраст и разметка (axe), размер целей нажатия, рамка фокуса. */
 
 /* ---------- подписи не мельче 12 px ---------- */
-:root:root[data-concept][data-theme="light"] .appShell :is(.mobileTabs a, .questReward small, .levelEmblem small, .calendarDays, .calendarLegend, .barValue, .pointsChart small, .aiTutorHeader > div > span, .chatRole, .trainingSummary small) { font-size: 12px; }
-@media (max-width: 360px) { :root:root[data-concept][data-theme="light"] .appShell .profileTabs a.gb { font-size: 12px; } }
+:root:root[data-concept][data-theme] .appShell :is(.mobileTabs a, .questReward small, .levelEmblem small, .calendarDays, .calendarLegend, .barValue, .pointsChart small, .aiTutorHeader > div > span, .chatRole, .trainingSummary small) { font-size: 12px; }
+@media (max-width: 360px) { :root:root[data-concept][data-theme] .appShell .profileTabs a.gb { font-size: 12px; } }
 
 /* ---------- цели нажатия: 24 px на компьютере, 44 px на телефоне ---------- */
-:root:root[data-concept][data-theme="light"] .appShell button.focus-ring:is(.text-xs, .font-medium) { min-height: 24px; }
-:root:root[data-concept][data-theme="light"] .appShell .ve button { min-width: 24px; min-height: 24px; }
-:root:root[data-concept][data-theme="light"] .appShell details > summary:not(.h-6, .flex) { padding-block: 2px; }
-:root:root[data-concept][data-theme="light"] .appShell a.focus-ring:is(.font-medium, .inline-block):not(.ui-button, .rounded-lg, .rounded-card) { display: inline-flex; align-items: center; min-height: 24px; }
-:root:root[data-concept][data-theme="light"] label:has(> input[type="checkbox"]) { min-height: 24px; }
+:root:root[data-concept][data-theme] .appShell button.focus-ring:is(.text-xs, .font-medium) { min-height: 24px; }
+:root:root[data-concept][data-theme] .appShell .ve button { min-width: 24px; min-height: 24px; }
+:root:root[data-concept][data-theme] .appShell details > summary:not(.h-6, .flex) { padding-block: 2px; }
+:root:root[data-concept][data-theme] .appShell a.focus-ring:is(.font-medium, .inline-block):not(.ui-button, .rounded-lg, .rounded-card) { display: inline-flex; align-items: center; min-height: 24px; }
+:root:root[data-concept][data-theme] label:has(> input[type="checkbox"]) { min-height: 24px; }
 @media (max-width: 767px) {
-  :root:root[data-concept][data-theme="light"] .appShell :is(button.focus-ring:is(.text-xs, .font-medium), .tutorStarters button) { min-height: 44px; }
-  :root:root[data-concept][data-theme="light"] .appShell details > summary:not(.h-6, .flex) { padding-block: 12px; }
-  :root:root[data-concept][data-theme="light"] .appShell a.focus-ring:is(.font-medium, .inline-block):not(.ui-button, .rounded-lg, .rounded-card) { min-height: 44px; }
-  :root:root[data-concept][data-theme="light"] label:has(> input[type="checkbox"]) { min-height: 44px; align-items: center; }
-  :root:root[data-concept][data-theme="light"] .appShell .ve button { min-width: 44px; min-height: 44px; }
-  :root:root[data-concept][data-theme="light"] .appShell summary.focus-ring.flex { min-height: 44px; align-items: center; }
-  :root:root[data-concept][data-theme="light"] :is(a.focus-ring:is(.py-2, .py-3):not(.block, .flex, .ui-button), header a.focus-ring.rounded-md) { display: inline-flex; align-items: center; min-height: 44px; }
-  :root:root[data-concept][data-theme="light"] .appShell a.navBrand { justify-content: center; min-height: 44px; }
-  :root:root[data-concept][data-theme="light"] .appShell .numbersGrid { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+  :root:root[data-concept][data-theme] .appShell :is(button.focus-ring:is(.text-xs, .font-medium), .tutorStarters button) { min-height: 44px; }
+  :root:root[data-concept][data-theme] .appShell details > summary:not(.h-6, .flex) { padding-block: 12px; }
+  :root:root[data-concept][data-theme] .appShell a.focus-ring:is(.font-medium, .inline-block):not(.ui-button, .rounded-lg, .rounded-card) { min-height: 44px; }
+  :root:root[data-concept][data-theme] label:has(> input[type="checkbox"]) { min-height: 44px; align-items: center; }
+  :root:root[data-concept][data-theme] .appShell .ve button { min-width: 44px; min-height: 44px; }
+  :root:root[data-concept][data-theme] .appShell summary.focus-ring.flex { min-height: 44px; align-items: center; }
+  :root:root[data-concept][data-theme] :is(a.focus-ring:is(.py-2, .py-3):not(.block, .flex, .ui-button), header a.focus-ring.rounded-md) { display: inline-flex; align-items: center; min-height: 44px; }
+  :root:root[data-concept][data-theme] .appShell a.navBrand { justify-content: center; min-height: 44px; }
+  :root:root[data-concept][data-theme] .appShell .numbersGrid { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
   /* «?» остаётся маленьким, нажимать можно вокруг него */
-  :root:root[data-concept][data-theme="light"] .appShell details > summary.h-6.w-6 { position: relative; }
-  :root:root[data-concept][data-theme="light"] .appShell details > summary.h-6.w-6::after { content: ""; position: absolute; inset: -10px; }
+  :root:root[data-concept][data-theme] .appShell details > summary.h-6.w-6 { position: relative; }
+  :root:root[data-concept][data-theme] .appShell details > summary.h-6.w-6::after { content: ""; position: absolute; inset: -10px; }
 }
 
 /* ---------- рамка фокуса у полей ввода: одного полупрозрачного ореола мало ---------- */
-:root:root[data-concept][data-theme="light"] .appShell :is(input:not([type="radio"], [type="checkbox"], [type="file"]), textarea, select, math-field):is(:focus-visible, math-field:focus-within) { outline: 2px solid var(--c-accent); outline-offset: 1px; }
+:root:root[data-concept][data-theme] .appShell :is(input:not([type="radio"], [type="checkbox"], [type="file"]), textarea, select, math-field):is(:focus-visible, math-field:focus-within) { outline: 2px solid rgb(var(--ai)); outline-offset: 1px; }
+/* цвет рамки один на всех экранах: акцент в тёмной теме на подложках бледнее 3 : 1. На карточке урока рамка белая (flow.css) */
+:root:root[data-concept][data-theme] .appShell :focus-visible:not(.homeLesson *) { outline-color: rgb(var(--ai)); }
 
 /* ---------- фокус с клавиатуры не прячется под шапкой и нижним меню телефона ---------- */
-@media (max-width: 767px) { :root:root[data-concept][data-theme="light"] { scroll-padding-block: 72px 80px; } }
+@media (max-width: 767px) { :root:root[data-concept][data-theme] { scroll-padding-block: 72px 80px; } }
 
 /* ---------- крупный текст: строки переносятся, а не раздвигают страницу ---------- */
-:root:root[data-concept][data-theme="light"] .appShell form[class~="min-w-[15rem]"] { min-width: min(15rem, 100%); }
-:root:root[data-concept][data-theme="light"] .appShell .ve :is(.sectionHeader, .sideHeader) { flex-wrap: wrap; }
-:root:root[data-concept][data-theme="light"] .appShell .ve .status-pill { white-space: normal; }
-:root:root[data-concept][data-theme="light"] .appShell .studyModeTabs { grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); }
-:root:root[data-concept][data-theme="light"] .appShell [role="tablist"] { flex-wrap: wrap; max-width: 100%; }
+:root:root[data-concept][data-theme] .appShell form[class~="min-w-[15rem]"] { min-width: min(15rem, 100%); }
+:root:root[data-concept][data-theme] .appShell .ve :is(.sectionHeader, .sideHeader) { flex-wrap: wrap; }
+:root:root[data-concept][data-theme] .appShell .ve .status-pill { white-space: normal; }
+:root:root[data-concept][data-theme] .appShell .studyModeTabs { grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); }
+:root:root[data-concept][data-theme] .appShell [role="tablist"] { flex-wrap: wrap; max-width: 100%; }
 
-/* ---------- контраст серии дней на светлом меню ---------- */
-:root:root[data-concept][data-theme="light"] .appShell .navStreak.lit { color: #a8360a; }
+/* ---------- контраст серии дней в меню ---------- */
+:root:root[data-concept][data-theme] .appShell .navStreak.lit { color: rgb(var(--streak)); }
+
+/* ---------- редакторы части 2: в тёмной теме --ai и --sigtext светлые, белая надпись на них не читается ---------- */
+:root:root[data-concept][data-theme="dark"] .appShell .ve :is(.toolbar button.active, .ink-confirm-actions button:not(.secondary)) { color: rgb(var(--paper)); }

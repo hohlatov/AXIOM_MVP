@@ -51,7 +51,7 @@ function Tasks() {
       <div className="flex flex-wrap gap-2 text-sm" role="tablist">
         {(Object.keys(VIEW_LABEL) as View[]).map((v) => (
           <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => setView(v)}
-                  className={`focus-ring rounded-md border px-3 py-1 ${view === v ? "border-indigo text-indigo" : "border-hairline text-muted"}`}>
+                  className={`focus-ring rounded-md border px-3 py-1 ${view === v ? "border-indigo text-sigtext" : "border-hairline text-muted"}`}>
             {VIEW_LABEL[v]}
           </button>
         ))}

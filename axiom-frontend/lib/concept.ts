@@ -10,9 +10,9 @@ const KEY = "axiom-concept"; // sessionStorage: у каждой вкладки �
 
 export const isConcept = (value: unknown): value is Concept => CONCEPTS.some((c) => c.id === value);
 
-/** Ставит концепцию до отрисовки, чтобы не мелькал нынешний вид. Тема светлая, даже если в другой вкладке включили тёмную. */
+/** Ставит концепцию до отрисовки, чтобы не мелькал нынешний вид. */
 export const CONCEPT_INIT = `(function(){try{var c=sessionStorage.getItem('${KEY}');
-if(${JSON.stringify(CONCEPTS.map((c) => c.id))}.indexOf(c)>=0){var d=document.documentElement.dataset;d.concept=c;d.theme=d.themePref='light'}}catch(e){}})()`;
+if(${JSON.stringify(CONCEPTS.map((c) => c.id))}.indexOf(c)>=0)document.documentElement.dataset.concept=c}catch(e){}})()`;
 
 export const readConcept = (): Concept | null => {
   const value = document.documentElement.dataset.concept;

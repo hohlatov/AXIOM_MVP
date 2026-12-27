@@ -1,17 +1,8 @@
 /* Общие токены нового дизайна и мост к экранам Валентины: её переменные --c-* берут значения из общих токенов.
-   valentina.css не меняем. Действует только при выбранной концепции и только в светлой теме (styles/README.md).
+   valentina.css не меняем. Действует только при выбранной концепции (styles/README.md).
    :root:root – чтобы концепция была сильнее личного акцента и обоев ученика (lib/look.ts): пока Flow сравнивают с нынешним видом, они отключены. */
-:root:root[data-concept][data-theme="light"] {
-  --ink: 27 29 66;
-  --card: 255 255 255;
+:root:root[data-concept][data-theme] {
   --on-signal: 255 255 255;
-  --good: 21 110 54;
-  --good-soft: 229 246 236;
-  --ai: 47 85 208;
-  --warn: 138 82 7;
-  --warn-soft: 255 244 214;
-  --brick: 185 28 28;
-  --brick-soft: 253 236 235;
   --wall-scrim: 1;
   --font-display: var(--font-manrope);
   /* меню: по умолчанию светлое */
@@ -24,8 +15,34 @@
   --nav-accent: var(--sigtext);
 }
 
-:root:root[data-concept][data-theme="light"],
-:root:root[data-concept][data-theme="light"] .appShell {
+:root:root[data-concept][data-theme="light"] {
+  --ink: 27 29 66;
+  --card: 255 255 255;
+  --good: 21 110 54;
+  --good-soft: 229 246 236;
+  --ai: 47 85 208;
+  --warn: 138 82 7;
+  --warn-soft: 255 244 214;
+  --brick: 185 28 28;
+  --brick-soft: 253 236 235;
+  --streak: 168 54 10;
+}
+
+:root:root[data-concept][data-theme="dark"] {
+  --ink: 232 236 250;
+  --card: 27 33 56;
+  --good: 110 214 156;
+  --good-soft: 25 54 53;
+  --ai: 159 184 255;
+  --warn: 245 196 92;
+  --warn-soft: 56 47 34;
+  --brick: 255 156 150;
+  --brick-soft: 63 37 50;
+  --streak: 253 164 96;
+}
+
+:root:root[data-concept][data-theme],
+:root:root[data-concept][data-theme] .appShell {
   --c-radius: var(--radius-card);
   --c-radius-sm: var(--radius-control);
   --c-blur: 0px;
@@ -58,7 +75,7 @@
 }
 
 /* Меню слева и шапка на телефоне: те же имена, свои значения */
-:root:root[data-concept][data-theme="light"] .appShell :is(.appSidebar, .mobileTop) {
+:root:root[data-concept][data-theme] .appShell :is(.appSidebar, .mobileTop) {
   --c-surface: rgb(var(--nav));
   --c-surface-2: rgb(var(--nav-raised));
   --c-border: rgb(var(--nav-line));
@@ -72,7 +89,7 @@
 }
 
 /* Обложка профиля: личный акцент стоит на ней инлайном (components/game/Cover.tsx), иначе его не перекрыть */
-:root:root[data-concept][data-theme="light"] .appShell .profileCover {
+:root:root[data-concept][data-theme] .appShell .profileCover {
   --c-accent: rgb(var(--signal)) !important;
   --c-accent-2: rgb(var(--signal-tint)) !important;
   --c-accent-deep: rgb(var(--sigtext)) !important;
@@ -82,7 +99,7 @@
   --c-accent-grad: linear-gradient(135deg, rgb(var(--signal)), rgb(var(--signal-hover))) !important;
 }
 
-:root[data-concept][data-theme="light"] .appShell :is(h1, h2, h3) { font-family: var(--font-display), system-ui, sans-serif; }
+:root[data-concept][data-theme] .appShell :is(h1, h2, h3) { font-family: var(--font-display), system-ui, sans-serif; }
 
 /* Сам переключатель: одинаков при любой концепции */
 .conceptSwitch { position: fixed; z-index: 1000; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: #14151f; box-shadow: 0 4px 16px rgb(0 0 0 / 0.3); font: 600 12px/1 system-ui, sans-serif; }

@@ -79,7 +79,7 @@ function Reports() {
         <div className="mt-3 flex gap-2 text-sm" role="tablist">
           {(["new", "done", "all"] as const).map((s) => (
             <button key={s} type="button" role="tab" aria-selected={status === s} onClick={() => setStatus(s)}
-                    className={`focus-ring rounded-md border px-3 py-1 ${status === s ? "border-indigo text-indigo" : "border-hairline text-muted"}`}>
+                    className={`focus-ring rounded-md border px-3 py-1 ${status === s ? "border-indigo text-sigtext" : "border-hairline text-muted"}`}>
               {{ new: "Новые", done: "Разобранные", all: "Все" }[s]}
             </button>
           ))}

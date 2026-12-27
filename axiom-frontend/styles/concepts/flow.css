@@ -1,5 +1,18 @@
 /* Flow – спокойствие: почти без границ, мягкая тень, один синий акцент.
    Характер даёт линия пути: на карточке урока, в траектории и на завершении. Условие, поле ответа и ошибка остаются без украшений. */
+:root:root[data-concept="flow"][data-theme] {
+  --glow: 0;
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --control-h: 44px;
+  --control-x: 18px;
+  --space-card: 26px;
+  --space-gap: 22px;
+  --title: 38px;
+  --title-weight: 800;
+  --bar: 8px;
+}
+
 :root:root[data-concept="flow"][data-theme="light"] {
   --paper: 248 250 255;
   --raised: 242 245 253;
@@ -10,63 +23,72 @@
   --signal-soft: 232 239 255;
   --signal-tint: 79 124 255;
   --sigtext: 47 85 208;
-  --glow: 0;
-  --radius-card: 16px;
-  --radius-control: 12px;
   --shadow-card: 0 8px 28px rgb(30 41 90 / 0.07);
   --card-line: 255 255 255;
   --field-line: 126 135 169;
   --button: 234 239 250;
   --button-line: 234 239 250;
   --button-text: 27 29 66;
-  --control-h: 44px;
-  --control-x: 18px;
-  --space-card: 26px;
-  --space-gap: 22px;
-  --title: 38px;
-  --title-weight: 800;
-  --bar: 8px;
+}
+
+/* Тёмная – спокойный тёмно-синий, а не чёрный; карточка светлее страницы, свечения нет */
+:root:root[data-concept="flow"][data-theme="dark"] {
+  --paper: 18 22 40;
+  --raised: 37 44 72;
+  --muted: 170 178 208;
+  --hairline: 48 56 88;
+  --signal: 61 103 235;
+  --signal-hover: 47 85 208;
+  --signal-soft: 35 47 92;
+  --signal-tint: 122 155 255;
+  --sigtext: 159 184 255;
+  --shadow-card: 0 8px 28px rgb(0 0 0 / 0.22);
+  --card-line: 38 45 74;
+  --field-line: 126 135 169;
+  --button: 44 53 88;
+  --button-line: 44 53 88;
+  --button-text: 232 236 250;
 }
 
 /* Меню сливается со страницей, отмечен только текущий раздел */
-:root:root[data-concept="flow"][data-theme="light"] .appShell .appSidebar { background: transparent; border-right-color: transparent; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .appSidebar .navList .gb { padding: 12px 14px; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .appSidebar .navList .gb.active { box-shadow: none; color: rgb(var(--sigtext)); }
+:root:root[data-concept="flow"][data-theme] .appShell .appSidebar { background: transparent; border-right-color: transparent; }
+:root:root[data-concept="flow"][data-theme] .appShell .appSidebar .navList .gb { padding: 12px 14px; }
+:root:root[data-concept="flow"][data-theme] .appShell .appSidebar .navList .gb.active { box-shadow: none; color: rgb(var(--sigtext)); }
 
 /* Кабинет: приветствие без карточки, у заданий дня только счёт без полос, быстрые переходы – спокойные строки */
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homePage .homeHero.homeHero { padding: 4px; background: none; border-color: transparent; box-shadow: none; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeHeroStats > div { background: none; border-color: transparent; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeHeroStats { align-items: center; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .quest .gBar { display: none; }
+:root:root[data-concept="flow"][data-theme] .appShell .homePage .homeHero.homeHero { padding: 4px; background: none; border-color: transparent; box-shadow: none; }
+:root:root[data-concept="flow"][data-theme] .appShell .homeHeroStats > div { background: none; border-color: transparent; }
+:root:root[data-concept="flow"][data-theme] .appShell .homeHeroStats { align-items: center; }
+:root:root[data-concept="flow"][data-theme] .appShell .quest .gBar { display: none; }
 @media (min-width: 768px) {
-  :root:root[data-concept="flow"][data-theme="light"] .appShell .homePage .homeQuick .gb { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 14px; }
-  :root:root[data-concept="flow"][data-theme="light"] .appShell .homePage .homeQuick .gIcon { grid-row: span 2; margin: 0; }
+  :root:root[data-concept="flow"][data-theme] .appShell .homePage .homeQuick .gb { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 14px; }
+  :root:root[data-concept="flow"][data-theme] .appShell .homePage .homeQuick .gIcon { grid-row: span 2; margin: 0; }
 }
 
 /* Траектория – путь: после пройденной темы (и той, что пора повторить) линия сплошная, дальше пунктир; у текущей темы ореол и своя карточка */
-:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory { --mark: 44px; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory a { gap: 18px; align-items: flex-start; padding: 14px; border-radius: var(--radius-card); }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory a[aria-current] { margin-block: 6px; background: rgb(var(--signal-soft)); border-color: rgb(var(--signal) / 0.35); }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory .trajectoryTitle { font-family: var(--font-display), system-ui, sans-serif; font-size: 17px; font-weight: 700; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory a[aria-current] .trajectoryTitle { font-size: 20px; font-weight: 800; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory a[aria-current] .trajectoryTitle::after { font-family: var(--font-inter), system-ui, sans-serif; letter-spacing: 0; vertical-align: 3px; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory a[aria-current] .trajectoryMark { box-shadow: 0 0 0 6px rgb(var(--signal) / 0.18); }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory > li:not(:last-child)::before { content: ""; position: absolute; top: calc(15px + var(--mark) / 2); left: calc(15px + var(--mark) / 2 - 2px); width: 4px; height: 100%; background: radial-gradient(circle, rgb(var(--signal) / 0.4) 2px, transparent 2.5px) center top / 4px 12px repeat-y; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .trajectory > li:is([data-status="mastered"], [data-status="review_due"]):not(:last-child)::before { background: rgb(var(--signal)); }
+:root:root[data-concept="flow"][data-theme] .appShell .trajectory { --mark: 44px; }
+:root:root[data-concept="flow"][data-theme] .appShell .trajectory a { gap: 18px; align-items: flex-start; padding: 14px; border-radius: var(--radius-card); }
+:root:root[data-concept="flow"][data-theme] .appShell .trajectory a[aria-current] { margin-block: 6px; background: rgb(var(--signal-soft)); border-color: rgb(var(--signal) / 0.35); }
+:root:root[data-concept="flow"][data-theme] .appShell .trajectory .trajectoryTitle { font-family: var(--font-display), system-ui, sans-serif; font-size: 17px; font-weight: 700; }
+:root:root[data-concept="flow"][data-theme] .appShell .trajectory a[aria-current] .trajectoryTitle { font-size: 20px; font-weight: 800; }
+:root:root[data-concept="flow"][data-theme] .appShell .trajectory a[aria-current] .trajectoryTitle::after { font-family: var(--font-inter), system-ui, sans-serif; letter-spacing: 0; vertical-align: 3px; }
+:root:root[data-concept="flow"][data-theme] .appShell .trajectory a[aria-current] .trajectoryMark { box-shadow: 0 0 0 6px rgb(var(--signal) / 0.18); }
+:root:root[data-concept="flow"][data-theme] .appShell .trajectory > li:not(:last-child)::before { content: ""; position: absolute; top: calc(15px + var(--mark) / 2); left: calc(15px + var(--mark) / 2 - 2px); width: 4px; height: 100%; background: radial-gradient(circle, rgb(var(--signal) / 0.4) 2px, transparent 2.5px) center top / 4px 12px repeat-y; }
+:root:root[data-concept="flow"][data-theme] .appShell .trajectory > li:is([data-status="mastered"], [data-status="review_due"]):not(:last-child)::before { background: rgb(var(--signal)); }
 
 /* «Твой путь» – одна полоса из отрезков; название этапа – в подписи снизу, для диктора названия остаются */
-:root:root[data-concept="flow"][data-theme="light"] .appShell .equationJourneyScroller { padding: 14px 0 2px; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .equationJourneyStages { grid-template-columns: repeat(var(--stage-count), minmax(0, 1fr)); min-width: 0; gap: 3px; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .equationJourneyStages > li { height: 12px; padding: 0; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .equationJourneyStages > li .equationJourneyTrack { inset: 2px 0; height: 8px; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .equationJourneyStages > li.isCurrent .equationJourneyTrack { inset: 0; height: 12px; box-shadow: inset 0 0 0 2px rgb(var(--signal)); }
-:root:root[data-concept="flow"][data-theme="light"] .appShell :is(.equationJourneyNode, .equationJourneyName, .equationJourneyStatus) { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .equationJourneyCaption { font-size: 14px; color: rgb(var(--ink)); }
+:root:root[data-concept="flow"][data-theme] .appShell .equationJourneyScroller { padding: 14px 0 2px; }
+:root:root[data-concept="flow"][data-theme] .appShell .equationJourneyStages { grid-template-columns: repeat(var(--stage-count), minmax(0, 1fr)); min-width: 0; gap: 3px; }
+:root:root[data-concept="flow"][data-theme] .appShell .equationJourneyStages > li { height: 12px; padding: 0; }
+:root:root[data-concept="flow"][data-theme] .appShell .equationJourneyStages > li .equationJourneyTrack { inset: 2px 0; height: 8px; }
+:root:root[data-concept="flow"][data-theme] .appShell .equationJourneyStages > li.isCurrent .equationJourneyTrack { inset: 0; height: 12px; box-shadow: inset 0 0 0 2px rgb(var(--signal)); }
+:root:root[data-concept="flow"][data-theme] .appShell :is(.equationJourneyNode, .equationJourneyName, .equationJourneyStatus) { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root:root[data-concept="flow"][data-theme] .appShell .equationJourneyCaption { font-size: 14px; color: rgb(var(--ink)); }
 /* на телефоне отрезок уже 10 px, и рамка вокруг него читалась бы как цифра 0 */
-@media (max-width: 767px) { :root:root[data-concept="flow"][data-theme="light"] .appShell .equationJourneyStages > li.isCurrent .equationJourneyTrack { background: rgb(var(--ink)); box-shadow: none; } }
+@media (max-width: 767px) { :root:root[data-concept="flow"][data-theme] .appShell .equationJourneyStages > li.isCurrent .equationJourneyTrack { background: rgb(var(--ink)); box-shadow: none; } }
 
 /* «Урок на сегодня»: единственный цветной блок на главной. Цвета текста – через переменные экрана; рисунок стоит справа, название и описание до него не доходят */
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homePage .homeLesson.homeLesson {
+:root:root[data-concept="flow"][data-theme] .appShell .homePage .homeLesson.homeLesson {
   --card: 47 63 166;
   --card-line: 47 63 166;
   --ink: 255 255 255;
@@ -79,44 +101,44 @@
   border-color: transparent;
   box-shadow: 0 14px 34px rgb(47 63 166 / 0.28);
 }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson > * { position: relative; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson h2 { color: #fff; font-size: 30px; line-height: 1.2; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson::before { inset: 0 0 0 auto; width: 42%; height: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 30%); mask: linear-gradient(90deg, transparent, #000 30%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240' fill='none' stroke='white'%3E%3Cg stroke-opacity='.1'%3E%3Cpath d='M0 200h320M0 140h320M0 80h320M0 20h320M60 0v240M140 0v240M220 0v240M300 0v240'/%3E%3C/g%3E%3Cpath d='M10 222C70 222 92 190 128 156' stroke='%239db4ff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M128 156C172 112 200 118 238 72S292 30 312 14' stroke='%239db4ff' stroke-opacity='.75' stroke-width='5' stroke-linecap='round' stroke-dasharray='1 12'/%3E%3Ccircle cx='46' cy='217' r='9' fill='%239db4ff' stroke='none'/%3E%3Ccircle cx='128' cy='156' r='14' fill='white' stroke='%239db4ff' stroke-width='5'/%3E%3Ccircle cx='238' cy='72' r='9' fill='%232f3fa6' stroke='%239db4ff' stroke-width='4'/%3E%3C/svg%3E") right bottom / auto 100% no-repeat; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson .homeActions .gb.primary { color: rgb(47 63 166); background: #fff; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson .homeActions .gb.primary:hover { background: rgb(224 231 255); }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson .homeActions .gb:not(.primary) { color: #fff; background: transparent; border-color: rgb(255 255 255 / 0.6); }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson .homeActions .gb:not(.primary):hover { background: rgb(255 255 255 / 0.12); }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson .homeActions .gb:focus-visible { outline-color: #fff; }
-@media (min-width: 768px) { :root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson > :is(h2, p) { max-width: 58%; } }
+:root:root[data-concept="flow"][data-theme] .appShell .homeLesson > * { position: relative; }
+:root:root[data-concept="flow"][data-theme] .appShell .homeLesson h2 { color: #fff; font-size: 30px; line-height: 1.2; }
+:root:root[data-concept="flow"][data-theme] .appShell .homeLesson::before { inset: 0 0 0 auto; width: 42%; height: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 30%); mask: linear-gradient(90deg, transparent, #000 30%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240' fill='none' stroke='white'%3E%3Cg stroke-opacity='.1'%3E%3Cpath d='M0 200h320M0 140h320M0 80h320M0 20h320M60 0v240M140 0v240M220 0v240M300 0v240'/%3E%3C/g%3E%3Cpath d='M10 222C70 222 92 190 128 156' stroke='%239db4ff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M128 156C172 112 200 118 238 72S292 30 312 14' stroke='%239db4ff' stroke-opacity='.75' stroke-width='5' stroke-linecap='round' stroke-dasharray='1 12'/%3E%3Ccircle cx='46' cy='217' r='9' fill='%239db4ff' stroke='none'/%3E%3Ccircle cx='128' cy='156' r='14' fill='white' stroke='%239db4ff' stroke-width='5'/%3E%3Ccircle cx='238' cy='72' r='9' fill='%232f3fa6' stroke='%239db4ff' stroke-width='4'/%3E%3C/svg%3E") right bottom / auto 100% no-repeat; }
+:root:root[data-concept="flow"][data-theme] .appShell .homeLesson .homeActions .gb.primary { color: rgb(47 63 166); background: #fff; }
+:root:root[data-concept="flow"][data-theme] .appShell .homeLesson .homeActions .gb.primary:hover { background: rgb(224 231 255); }
+:root:root[data-concept="flow"][data-theme] .appShell .homeLesson .homeActions .gb:not(.primary) { color: #fff; background: transparent; border-color: rgb(255 255 255 / 0.6); }
+:root:root[data-concept="flow"][data-theme] .appShell .homeLesson .homeActions .gb:not(.primary):hover { background: rgb(255 255 255 / 0.12); }
+:root:root[data-concept="flow"][data-theme] .appShell .homeLesson .homeActions .gb:focus-visible { outline-color: #fff; }
+@media (min-width: 768px) { :root:root[data-concept="flow"][data-theme] .appShell .homeLesson > :is(h2, p) { max-width: 58%; } }
 /* на телефоне текст идёт во всю ширину, поэтому путь лежит под кнопкой и не сдвигает её вниз */
 @media (max-width: 767px) {
-  :root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson h2 { font-size: 23px; }
-  :root:root[data-concept="flow"][data-theme="light"] .appShell .homePage .homeLesson.homeLesson { padding-bottom: 62px; }
-  :root:root[data-concept="flow"][data-theme="light"] .appShell .homeLesson::before { inset: auto 0 0; width: auto; height: 54px; -webkit-mask: none; mask: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 54' fill='none' stroke='%239db4ff' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M-20 40C40 44 70 36 112 27'/%3E%3Cpath d='M112 27C170 14 210 40 262 22S330 10 360 8' stroke-dasharray='1 10' stroke-opacity='.8'/%3E%3Ccircle cx='34' cy='41' r='6' fill='%239db4ff' stroke='none'/%3E%3Ccircle cx='112' cy='27' r='9' fill='white'/%3E%3Ccircle cx='262' cy='22' r='6' fill='%232f3fa6' stroke-width='3'/%3E%3C/svg%3E") center / 100% 54px no-repeat; }
-  :root:root[data-concept="flow"][data-theme="light"] .appShell .homeHeroText h1 { font-size: 22px; letter-spacing: -0.03em; }
+  :root:root[data-concept="flow"][data-theme] .appShell .homeLesson h2 { font-size: 23px; }
+  :root:root[data-concept="flow"][data-theme] .appShell .homePage .homeLesson.homeLesson { padding-bottom: 62px; }
+  :root:root[data-concept="flow"][data-theme] .appShell .homeLesson::before { inset: auto 0 0; width: auto; height: 54px; -webkit-mask: none; mask: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 54' fill='none' stroke='%239db4ff' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M-20 40C40 44 70 36 112 27'/%3E%3Cpath d='M112 27C170 14 210 40 262 22S330 10 360 8' stroke-dasharray='1 10' stroke-opacity='.8'/%3E%3Ccircle cx='34' cy='41' r='6' fill='%239db4ff' stroke='none'/%3E%3Ccircle cx='112' cy='27' r='9' fill='white'/%3E%3Ccircle cx='262' cy='22' r='6' fill='%232f3fa6' stroke-width='3'/%3E%3C/svg%3E") center / 100% 54px no-repeat; }
+  :root:root[data-concept="flow"][data-theme] .appShell .homeHeroText h1 { font-size: 22px; letter-spacing: -0.03em; }
 }
 
 /* Заголовки и главные числа – крупнее и плотнее */
-:root:root[data-concept="flow"][data-theme="light"] .appShell :is(h1, h2) { letter-spacing: -0.02em; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell h1 { font-weight: 800; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell :is(.homeToday b, .homeHeroStats b, .examScore, .examScore .font-mono, .topicMove dd) { font-family: var(--font-display), system-ui, sans-serif; font-weight: 800; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .homeToday b { font-size: 28px; line-height: 1.15; }
+:root:root[data-concept="flow"][data-theme] .appShell :is(h1, h2) { letter-spacing: -0.02em; }
+:root:root[data-concept="flow"][data-theme] .appShell h1 { font-weight: 800; }
+:root:root[data-concept="flow"][data-theme] .appShell :is(.homeToday b, .homeHeroStats b, .examScore, .examScore .font-mono, .topicMove dd) { font-family: var(--font-display), system-ui, sans-serif; font-weight: 800; }
+:root:root[data-concept="flow"][data-theme] .appShell .homeToday b { font-size: 28px; line-height: 1.15; }
 
 /* Балл за вариант: крупное число и линия пути, точка стоит на набранном балле */
-:root:root[data-concept="flow"][data-theme="light"] .appShell .examResult .examScore { font-size: 28px; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .examResult .examScore .font-mono { font-size: 60px; line-height: 1; letter-spacing: -0.04em; color: rgb(var(--sigtext)); }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .examResult .examScore::after { content: ""; display: block; height: 20px; margin-top: 14px; border-radius: 999px; background: radial-gradient(circle, #fff 5px, rgb(var(--signal)) 5.5px 10px, transparent 10.5px) calc(100% * var(--share)) 0 / 20px 20px no-repeat, linear-gradient(rgb(var(--signal)) 0 0) 0 50% / calc(20px + (100% - 20px) * var(--share)) 8px no-repeat, linear-gradient(rgb(var(--signal) / 0.18) 0 0) 0 50% / 100% 8px no-repeat; }
+:root:root[data-concept="flow"][data-theme] .appShell .examResult .examScore { font-size: 28px; }
+:root:root[data-concept="flow"][data-theme] .appShell .examResult .examScore .font-mono { font-size: 60px; line-height: 1; letter-spacing: -0.04em; color: rgb(var(--sigtext)); }
+:root:root[data-concept="flow"][data-theme] .appShell .examResult .examScore::after { content: ""; display: block; height: 20px; margin-top: 14px; border-radius: 999px; background: radial-gradient(circle, #fff 5px, rgb(var(--signal)) 5.5px 10px, transparent 10.5px) calc(100% * var(--share)) 0 / 20px 20px no-repeat, linear-gradient(rgb(var(--signal)) 0 0) 0 50% / calc(20px + (100% - 20px) * var(--share)) 8px no-repeat, linear-gradient(rgb(var(--signal) / 0.18) 0 0) 0 50% / 100% 8px no-repeat; }
 
 /* Завершение урока и впервые освоенная тема (data-mastered в app/lesson/page.tsx): линия доходит до узла с галочкой */
-:root:root[data-concept="flow"][data-theme="light"] .appShell :is(.lessonComplete, .topicMove[data-mastered]) { position: relative; padding-top: 104px; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell :is(.lessonComplete, .topicMove[data-mastered])::before { content: ""; position: absolute; top: 36px; left: calc(50% - 124px); width: 224px; height: 44px; background: radial-gradient(circle at 8px 50%, rgb(var(--signal)) 7.5px, transparent 8px), linear-gradient(rgb(var(--signal)) 0 0) 8px 50% / calc(100% - 8px) 5px no-repeat; }
-:root:root[data-concept="flow"][data-theme="light"] .appShell :is(.lessonComplete, .topicMove[data-mastered])::after { content: ""; position: absolute; top: 32px; left: calc(50% + 76px); width: 52px; height: 52px; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 60% no-repeat rgb(var(--signal)); box-shadow: 0 0 0 8px rgb(var(--signal) / 0.16); }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .lessonComplete { box-shadow: var(--shadow-card); }
-:root:root[data-concept="flow"][data-theme="light"] .appShell .lessonComplete h1 { font-size: clamp(20px, 6.2vw, 32px); overflow-wrap: break-word; }
+:root:root[data-concept="flow"][data-theme] .appShell :is(.lessonComplete, .topicMove[data-mastered]) { position: relative; padding-top: 104px; }
+:root:root[data-concept="flow"][data-theme] .appShell :is(.lessonComplete, .topicMove[data-mastered])::before { content: ""; position: absolute; top: 36px; left: calc(50% - 124px); width: 224px; height: 44px; background: radial-gradient(circle at 8px 50%, rgb(var(--signal)) 7.5px, transparent 8px), linear-gradient(rgb(var(--signal)) 0 0) 8px 50% / calc(100% - 8px) 5px no-repeat; }
+:root:root[data-concept="flow"][data-theme] .appShell :is(.lessonComplete, .topicMove[data-mastered])::after { content: ""; position: absolute; top: 32px; left: calc(50% + 76px); width: 52px; height: 52px; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 60% no-repeat rgb(var(--signal)); box-shadow: 0 0 0 8px rgb(var(--signal) / 0.16); }
+:root:root[data-concept="flow"][data-theme] .appShell .lessonComplete { box-shadow: var(--shadow-card); }
+:root:root[data-concept="flow"][data-theme] .appShell .lessonComplete h1 { font-size: clamp(20px, 6.2vw, 32px); overflow-wrap: break-word; }
 @media (prefers-reduced-motion: no-preference) {
-  :root:root[data-concept="flow"][data-theme="light"] .appShell :is(.lessonComplete, .topicMove[data-mastered])::before { animation: flow-draw 0.7s ease-out both; }
-  :root:root[data-concept="flow"][data-theme="light"] .appShell :is(.lessonComplete, .topicMove[data-mastered])::after { animation: flow-node 0.35s 0.6s ease-out both; }
-  :root:root[data-concept="flow"][data-theme="light"] .appShell .examResult .examScore::after { animation: flow-draw 0.8s ease-out both; }
+  :root:root[data-concept="flow"][data-theme] .appShell :is(.lessonComplete, .topicMove[data-mastered])::before { animation: flow-draw 0.7s ease-out both; }
+  :root:root[data-concept="flow"][data-theme] .appShell :is(.lessonComplete, .topicMove[data-mastered])::after { animation: flow-node 0.35s 0.6s ease-out both; }
+  :root:root[data-concept="flow"][data-theme] .appShell .examResult .examScore::after { animation: flow-draw 0.8s ease-out both; }
 }
 @keyframes flow-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes flow-node { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }

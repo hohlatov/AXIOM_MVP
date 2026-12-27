@@ -3,7 +3,6 @@
 import { Manrope } from "next/font/google";
 import { useEffect, useState } from "react";
 import { CONCEPTS, type Concept, readConcept, setConcept } from "@/lib/concept";
-import { setTheme } from "@/lib/theme";
 import "@/styles/bridge.css";
 import "@/styles/components.css";
 import "@/styles/home.css";
@@ -21,7 +20,6 @@ export default function ConceptPreview() {
   useEffect(() => setCurrent(readConcept()), []);
   const choose = (concept: Concept | null) => {
     setConcept(concept);
-    setTheme("light"); // Flow пока сделан только для светлой темы, нынешний вид сравниваем в ней же
     setCurrent(concept);
   };
   return (
