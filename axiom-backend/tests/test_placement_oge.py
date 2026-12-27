@@ -1,6 +1,8 @@
 """Входная диагностика по номерам ОГЭ на движке Валентины (app/core/placement_oge.py, app/api/v1/path.py).
 Её движок подменён: что он выбирает и как проверяет, охраняют её tests/test_placement.py и наш tests/test_placement_api.py
 в axiom-ai; здесь — хранение сида и ответов, показ заданий из нашего банка, итог, отметки тем пути и запасной путь."""
+import re
+
 import pytest
 import pytest_asyncio
 from sqlalchemy import select
@@ -57,7 +59,7 @@ class FakePlacement:
         return {"numbers": numbers, "checked_numbers": len(numbers) - 1, "expected_points": 1.1, "max_points": len(numbers) - 1,
                 "level": {"id": "basic", "title": "Базовый", "share": 0.5}, "geometry": {"expected_points": 0, "checked": 0, "risk": False},
                 "route": [{k: x[k] for k in ("number", "title", "status", "status_title")} for x in route],
-                "summary": "Предварительный уровень — «Базовый».", "mastery_claim": False}
+                "summary": "Вы, вероятно, решите около 1.", "mastery_claim": False}
 
     async def __call__(self, path, payload=None):
         assert path == "placement_step"
@@ -136,6 +138,7 @@ async def test_placement_by_oge_numbers_marks_the_path(client, headers, engine):
     assert result["scores"] == {"Уравнения": 2, "Неравенства": 0} and result["xp_awarded"] == 50
     oge = result["oge"]
     assert oge["level"] == "Базовый" and oge["checked_numbers"] == 2 and result["comment"] == oge["summary"]
+    assert oge["summary"].startswith("Предварительный уровень — «Базовый». Скорее всего, ты решишь около 1 из 2 ")
     route = {x["number"]: x for x in oge["route"]}
     assert route[13]["topic"] == "Неравенства" and route[13]["practice"] is True
     assert {x["number"]: x["topic"] for x in oge["numbers"]}[16] is None
@@ -150,6 +153,20 @@ async def test_placement_by_oge_numbers_marks_the_path(client, headers, engine):
     async with db_session.AsyncSessionLocal() as db:
         s = await db.get(LearningSession, step["id"])
     assert s.status == "completed" and s.active_seconds >= 0
+
+
+def test_summary_speaks_to_the_pupil_informally():
+    """Фраза движка обращается на «вы», сайт — на «ты»: текст итога собираем сами из его чисел."""
+    result = {"level": {"title": "Начальный"}, "expected_points": 1.4, "checked_numbers": 14, "geometry": {"risk": True},
+              "summary": "вы, вероятно, решите"}
+    text = PO.summary(result)
+    assert text.startswith("Предварительный уровень — «Начальный». Скорее всего, ты решишь около 1 из 14 проверенных заданий")
+    assert "Обрати внимание на геометрию" in text
+    assert "геометри" not in PO.summary({**result, "geometry": {"risk": False}})
+    empty = PO.summary({"level": {"title": "Начальный"}, "expected_points": 0, "checked_numbers": 0})
+    assert empty == "Диагностика завершена до первого ответа. Пройди её, чтобы получить свой маршрут."
+    for t in (text, empty):
+        assert not re.search(r"\b(вы|вас|вам|ваш\w*|\w+йте(сь)?|\w+[её]те(сь)?|реш\w*ите)\b", t, re.I)
 
 
 async def test_resume_and_path_brief(client, headers, engine):

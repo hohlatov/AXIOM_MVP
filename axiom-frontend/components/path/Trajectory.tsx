@@ -10,13 +10,14 @@ const STATUS_STYLES: Record<StepStatus, string> = {
   review_due: "border-amber text-amber",
 };
 
-/** Семь тем ОГЭ по порядку; открыть можно любую, даже закрытую. Классы trajectory* сами вид не меняют:
+/** Семь тем ОГЭ по порядку; открыть можно любую, даже закрытую. advise — отметить совет «Пути»: рядом с «Уроком на
+ * сегодня» его не показываем, иначе на главной два разных «начни отсюда». Классы trajectory* сами вид не меняют:
  * по ним новый дизайн Flow рисует линию пути (styles/trajectory.css). */
-export function Trajectory({ path }: { path: PathData }) {
+export function Trajectory({ path, advise }: { path: PathData; advise: boolean }) {
   return (
     <ol aria-label="Темы по порядку" className="trajectory space-y-2">
       {path.steps.map((s) => {
-        const next = s.topic === path.recommended_topic;
+        const next = advise && s.topic === path.recommended_topic;
         return (
           <li key={s.topic} data-status={s.status}>
             <Link href={lessonHref(s.topic, s.status === "review_due" ? "review" : "lesson")} aria-current={next ? "step" : undefined}

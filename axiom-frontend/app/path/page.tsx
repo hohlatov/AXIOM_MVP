@@ -93,6 +93,7 @@ export default function HomePage() {
 
   const loading = !path || !progress;
   const newcomer = !loading && path.placement.state === "none" && !progress.has_answers;
+  const lessonToday = lessons && path?.placement.state !== "in_progress" ? lessons : null;
   const recommended = path?.steps.find((s) => s.topic === path.recommended_topic) ?? null;
 
   return (
@@ -113,7 +114,7 @@ export default function HomePage() {
               {newcomer ? <Newcomer skipHref={help ? "/lessons" : recommended ? lessonHref(recommended.topic, "lesson") : "/daily"} /> : (
                 <>
                   {lessons === undefined ? <div className="homeLesson profileCard"><Skeleton lines={3} label="Подбираю урок по твоим результатам" /></div>
-                    : lessons && path.placement.state !== "in_progress" ? <LessonCard data={lessons} />
+                    : lessonToday ? <LessonCard data={lessonToday} />
                     : <TodayCard path={path} daily={daily} recommended={recommended} />}
                   <QuickLinks mistakes={progress.open_mistakes} />
                   {lessons && daily && !daily.completed && (
@@ -144,7 +145,7 @@ export default function HomePage() {
                       <PlanCard plan={plan} />
                     </Row>
                     <Row title="Темы по порядку" open hint={`пройдено ${path.steps.filter((s) => s.status === "mastered").length} из ${path.steps.length}`}>
-                      <Trajectory path={path} />
+                      <Trajectory path={path} advise={lessons !== undefined && !lessonToday} />
                     </Row>
                   </div>
                   <div className="own [&>*]:mt-0"><MockCard /></div>

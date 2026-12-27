@@ -17,7 +17,8 @@ export function MathText({ text, className = "" }: { text: string; className?: s
     <span className={`whitespace-pre-wrap ${className}`}>
       {parts.map((p, i) =>
         p.math ? (
-          <span key={i} dangerouslySetInnerHTML={{ __html: render(p.text, p.display) }} />
+          // крупным дробям внутри фразы — запас сверху и снизу, чтобы соседние строки не касались
+          <span key={i} className={p.text.startsWith("\\displaystyle") ? "[&_.katex-base]:my-1" : undefined} dangerouslySetInnerHTML={{ __html: render(p.text, p.display) }} />
         ) : (
           <span key={i}>{p.text}</span>
         )

@@ -177,7 +177,7 @@ function AssistantChat() {
                     {studentSources(m.sources).length > 0 && (
                       <p className="chatSources">Использовано: {studentSources(m.sources).map((s) => `${SOURCE_KIND[s.kind] ?? "Источник"}: ${s.title}`).join(" · ")}</p>
                     )}
-                    <ReportProblem kind="assistant" context={{ question: messages[i - 1]?.content ?? "", answer: m.content }} />
+                    <div><ReportProblem kind="assistant" context={{ question: messages[i - 1]?.content ?? "", answer: m.content }} /></div>
                   </>
                 )}
               </article>

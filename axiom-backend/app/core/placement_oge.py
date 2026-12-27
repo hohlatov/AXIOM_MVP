@@ -29,6 +29,20 @@ def topic_scores(result: dict) -> dict[str, int]:
     return scores
 
 
+def summary(result: dict) -> str:
+    """Фраза итога на «ты», как весь сайт. Числа и пороги — движка; его собственная фраза (result["summary"]) — на «вы»."""
+    checked = int(result.get("checked_numbers") or 0)
+    if not checked:
+        return "Диагностика завершена до первого ответа. Пройди её, чтобы получить свой маршрут."
+    level = (result.get("level") or {}).get("title") or ""
+    text = (f"Предварительный уровень — «{level}». Скорее всего, ты решишь около {float(result.get('expected_points') or 0):.0f} "
+            f"из {checked} проверенных заданий первой части (номера 6–19). Это оценка по одному-двум заданиям на номер, "
+            "она уточнится, когда начнёшь тренироваться.")
+    if (result.get("geometry") or {}).get("risk"):
+        text += " Обрати внимание на геометрию: для положительной отметки на ОГЭ нужны баллы за геометрические задания."
+    return text
+
+
 def remaining_minutes(answered: int, max_questions: int = MAX_QUESTIONS) -> int:
     left = max(0, max_questions - answered)
     return max(1, round(left * SECONDS_PER_QUESTION / 60)) if left else 0

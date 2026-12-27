@@ -190,6 +190,14 @@ for (const width of [...WIDTHS, 1024, 1366]) test(`trajectory-statuses-${width}`
   });
   await screen.open(page);
   const list = page.getByRole("list", { name: "Темы по порядку" });
+  const advice = list.locator('[aria-current="step"]');
+  // совет на главной один: рядом с «Уроком на сегодня» отметки «Советуем» нет, а когда «Уроки» недоступны – есть
+  await expect(page.getByText("Урок на сегодня")).toBeVisible();
+  await expect(list.locator("li").first()).toBeVisible();
+  await expect(advice).toHaveCount(0);
+  await page.route("**/api/v1/topic-lessons", (route) => route.abort());
+  await screen.open(page);
+  await expect(advice).toHaveCount(1);
   const seen = await list.locator("li").evaluateAll((items) => items.map((li) => {
     const mark = li.querySelector(".trajectoryMark")!, icon = getComputedStyle(mark, "::before");
     const icons = icon.content === "none" ? (mark.textContent === "✓" ? "✓" : "номер") : icon.maskImage;
@@ -198,7 +206,6 @@ for (const width of [...WIDTHS, 1024, 1366]) test(`trajectory-statuses-${width}`
   const byStatus = new Map(seen.map((s) => [s.status, s]));
   expect(byStatus.size).toBe(5);
   for (const key of ["label", "icons"] as const) expect(new Set([...byStatus.values()].map((s) => s[key])).size, key).toBe(5);
-  await expect(list.locator('[aria-current="step"]')).toHaveCount(1);
   // подписи не налезают друг на друга
   const broken = await list.locator("li").evaluateAll((items) => items.filter((li) => {
     const title = li.querySelector(".trajectoryTitle")!, t = title.getBoundingClientRect(), s = li.querySelector(".trajectoryStatus")!.getBoundingClientRect();
@@ -217,6 +224,22 @@ const answerWith = (page: Page, url: string, body: () => unknown, method?: strin
   if (route.request().method() === "OPTIONS" || (method && route.request().method() !== method)) return route.fallback();
   const origin = (await route.request().headerValue("origin")) ?? "*";
   await route.fulfill({ json: body(), headers: { "access-control-allow-origin": origin, "access-control-allow-credentials": "true" } });
+});
+
+// Ссылка на жалобу стоит под ответом помощника, а не вплотную за последним словом
+test("assistant-report-link", async ({ browser }) => {
+  test.skip(RECORD, "запись");
+  const screen = SCREENS.find((s) => s.name === "assistant")!;
+  const { context, page } = await openContext(browser, screen, "light", 375);
+  await replay(page, screen.name);
+  await answerWith(page, "**/api/v1/assistant/chat", () => ({ session_id: "s", answer: "Это ответ.", sources: [], visual_spec: null, ai_used: true }), "POST");
+  await screen.open(page);
+  await page.getByLabel("Вопрос AI-репетитору").fill("Вопрос");
+  await page.keyboard.press("Enter");
+  const link = (await page.getByRole("button", { name: "Сообщить об ошибке в ответе" }).boundingBox())!;
+  const text = (await page.getByText("Это ответ.").last().boundingBox())!;
+  expect(link.y).toBeGreaterThanOrEqual(text.y + text.height);
+  await context.close();
 });
 
 // Урок и тренажёр на телефоне: по номерам и знакам легко попасть, широкие формулы не обрезаны и не двигают страницу.

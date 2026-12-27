@@ -1,3 +1,4 @@
+import katex from "katex";
 import { describe, expect, it } from "vitest";
 import { normalizeTex, splitMath } from "./mathSplit";
 
@@ -9,15 +10,67 @@ describe("splitMath", () => {
     expect(splitMath("Просто текст")).toEqual([{ math: false, display: false, text: "Просто текст" }]);
   });
 
-  it("строчные и блочные формулы отделяются от текста", () => {
+  it("формулы внутри фразы остаются в строке, какими бы знаками они ни были записаны", () => {
     const parts = splitMath("Решим $x+2=5$ и $$x^2$$ готово");
     expect(parts.map((p) => [p.math, p.display, p.text])).toEqual([
       [false, false, "Решим "],
       [true, false, "x+2=5"],
       [false, false, " и "],
-      [true, true, "x^2"],
+      [true, false, "\\displaystyle x^2"],
       [false, false, " готово"],
     ]);
+  });
+
+  it("знак сразу после $$…$$ внутри фразы держится формулы", () => {
+    expect(splitMath("Вычислите: $$\\frac{9}{10}-\\frac{1}{5}$$.")).toEqual([
+      { math: false, display: false, text: "Вычислите: " },
+      { math: true, display: false, text: "\\displaystyle \\frac{9}{10}-\\frac{1}{5}\\text{.}" },
+    ]);
+    expect(splitMath("(число $$a$$), $$b$$ : 2").map((p) => p.text)).toEqual(
+      ["(число ", "\\displaystyle a\\text{),}", " ", "\\displaystyle b", " : 2"]);
+  });
+
+  it("$$…$$ одна в своей строке — отдельная формула, соседние строки ей не мешают", () => {
+    expect(splitMath("Дано:\n $$d=2r$$ \nНайди r")).toEqual([
+      { math: false, display: false, text: "Дано:\n " },
+      { math: true, display: true, text: "d=2r" },
+      { math: false, display: false, text: " \nНайди r" },
+    ]);
+    expect(splitMath("$$d=2r.$$")).toEqual([{ math: true, display: true, text: "d=2r." }]);
+  });
+
+  it("знак препинания после отдельной формулы входит в неё", () => {
+    expect(splitMath("$$x=1$$,\n\\[y=2\\] .")).toEqual([
+      { math: true, display: true, text: "x=1\\text{,}" },
+      { math: false, display: false, text: "\n" },
+      { math: true, display: true, text: "y=2\\text{.}" },
+    ]);
+  });
+
+  it("после законченной фразы $$…$$ — отдельный шаг, как в примерах уроков; номер шага фразой не считается", () => {
+    const lesson = splitMath("Сложим два угла. $$ 40+50=90. $$ Остаток приходится на третий.");
+    expect(lesson[1]).toEqual({ math: true, display: true, text: "40+50=90." });
+    expect(splitMath("Радиус вдвое меньше. $$r=7$$")[1].display).toBe(true);
+    expect(splitMath("2. $$a=b$$.")[1].display).toBe(false);
+    expect(splitMath("Округлим. $$R$$ — радиус")[1].display).toBe(false);
+  });
+
+  it("запись, которую KaTeX рисует только отдельной строкой, остаётся отдельной и внутри фразы", () => {
+    for (const tex of ["\\begin{align}a&=1\\\\b&=2\\end{align}", "\\begin{gather*}a\\end{gather*}", "a=1 \\tag{1}"]) {
+      const formula = splitMath("Итак $$" + tex + "$$ верно")[1];
+      expect(formula).toEqual({ math: true, display: true, text: tex });
+      expect(() => katex.renderToString(formula.text, { displayMode: formula.display })).not.toThrow();
+    }
+  });
+
+  it("знак не приклеивается, если в формуле он потерялся бы", () => {
+    expect(splitMath("Это $$20%$$.").map((p) => p.text)).toEqual(["Это ", "\\displaystyle 20%", "."]);
+    expect(splitMath("Это $$a_$$.").map((p) => p.text)).toEqual(["Это ", "\\displaystyle a_", "."]);
+    expect(splitMath("Это $$20\\%$$.").map((p) => p.text)).toEqual(["Это ", "\\displaystyle 20\\%\\text{.}"]);
+  });
+
+  it("две формулы в одной строке — фраза, а не две отдельные", () => {
+    expect(splitMath("$$a$$, $$b$$").map((p) => p.display)).toEqual([false, false, false]);
   });
 
   it("одиночный «$» (цена) остаётся текстом, а не открывает формулу", () => {
@@ -29,19 +82,19 @@ describe("splitMath", () => {
     expect(splitMath("$a\nb$").some((p) => p.math)).toBe(false);
   });
 
-  it("LaTeX-разделители банка ОГЭ: \\(...\\) — строчная, \\[...\\] — блочная", () => {
-    const parts = splitMath("Решите \\(4x + 7 = 0\\). Ответ: \\[x = -\\frac{7}{4}\\]");
+  it("LaTeX-разделители банка ОГЭ: \\(...\\) — строчная, \\[...\\] — по тому же правилу, что $$...$$", () => {
+    const parts = splitMath("Решите \\(4x + 7 = 0\\). Ответ:\n\\[x = -\\frac{7}{4}\\]");
     expect(parts.map((p) => [p.math, p.display, p.text])).toEqual([
       [false, false, "Решите "],
       [true, false, "4x + 7 = 0"],
-      [false, false, ". Ответ: "],
+      [false, false, ". Ответ:\n"],
       [true, true, "x = -\\frac{7}{4}"],
     ]);
   });
 
   it("смешанные разделители в одном тексте и многострочная формула в \\[...\\]", () => {
     const parts = splitMath("$$a$$ и \\(b\\) и $c$ и \\[d\ne\\]");
-    expect(parts.filter((p) => p.math).map((p) => p.text)).toEqual(["a", "b", "c", "d\ne"]);
+    expect(parts.filter((p) => p.math).map((p) => p.text)).toEqual(["\\displaystyle a", "b", "c", "\\displaystyle d\ne"]);
   });
 
   it("незакрытый \\( остаётся текстом", () => {
