@@ -56,6 +56,7 @@ router = APIRouter(tags=["lessons"])
 logger = logging.getLogger("axiom.lessons")
 
 STALE_AFTER = timedelta(hours=24)
+PLACEMENT_STALE_AFTER = timedelta(days=7)   # прерванная диагностика (решение 28.12.2026)
 LESSON_MODES = ("lesson", "review")
 XP_TOPIC_CHECK = 20
 XP_LESSON_PASSED = 50
@@ -508,15 +509,24 @@ async def finalize(db: AsyncSession, user: User, session: LearningSession, now: 
     await db.commit()
 
 
+def _placement_answered(plan: dict) -> bool:
+    """В диагностике отвечено на всё, осталось показать итог: по номерам ОГЭ — complete, в прежней — по числу ответов."""
+    return bool(plan.get("complete")) or ("items" in plan and len(plan.get("results", [])) >= len(plan["items"]))
+
+
 async def finalize_stale(db: AsyncSession, user: User, now: datetime) -> None:
-    """Обрыв: занятие без активности 24 часа закрывается само, прогресс остаётся."""
+    """Обрыв: занятие без активности 24 часа закрывается само, прогресс остаётся. Прерванная диагностика ждёт 7 дней,
+    а пройденная до конца — сколько угодно: отметки тем и XP появляются только вместе с итогом (finish_placement)."""
     active = (await db.scalars(
         select(LearningSession).where(LearningSession.user_id == user.id, LearningSession.status == "active",
                                       LearningSession.mode != "topic_lesson")   # урок по теме ждёт ученика сколько угодно
     )).all()
     for session in active:
+        is_placement = session.mode == "placement"
+        if is_placement and _placement_answered(session.plan or {}):
+            continue
         last = max((t for t, _ in await _answer_times(db, session)), default=None)
-        if now - (last or session.started_at) > STALE_AFTER:
+        if now - (last or session.started_at) > (PLACEMENT_STALE_AFTER if is_placement else STALE_AFTER):
             await finalize(db, user, session, now, default_outcome="abandoned")
 
 

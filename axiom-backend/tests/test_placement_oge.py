@@ -2,10 +2,11 @@
 Её движок подменён: что он выбирает и как проверяет, охраняют её tests/test_placement.py и наш tests/test_placement_api.py
 в axiom-ai; здесь — хранение сида и ответов, показ заданий из нашего банка, итог, отметки тем пути и запасной путь."""
 import re
+from datetime import datetime, timedelta
 
 import pytest
 import pytest_asyncio
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 import app.db.session as db_session
 from app.content import oge_import
@@ -13,6 +14,7 @@ from app.core import ai_client
 from app.core import placement_oge as PO
 from app.core.config import settings
 from app.models.session import LearningSession
+from app.models.trainer import TaskAttempt
 from tests.test_learning import _path_tasks  # noqa: F401 — пул нашего банка для прежней диагностики
 
 BANK = oge_import.load_bank()
@@ -186,6 +188,76 @@ async def test_early_finish_asks_engine_and_gives_no_xp(client, headers, engine)
     assert result["xp_awarded"] == 0 and result["scores"] == {"Уравнения": 1}
     path = (await client.get("/api/v1/path", headers=headers)).json()
     assert path["placement"]["state"] == "done"
+
+
+async def rewind(placement_id, days):
+    """Как будто ученик не заходил столько дней: старт и все ответы диагностики сдвигаются в прошлое."""
+    shift = timedelta(days=days)
+    async with db_session.AsyncSessionLocal() as db:
+        s = await db.get(LearningSession, placement_id)
+        s.started_at -= shift
+        if "answers" in s.plan:
+            s.plan = {**s.plan, "answers": [
+                {**a, "at": (datetime.fromisoformat(a["at"]) - shift).isoformat()} for a in s.plan["answers"]]}
+        await db.execute(update(TaskAttempt).where(TaskAttempt.session_id == s.id)
+                         .values(created_at=TaskAttempt.created_at - shift))
+        await db.commit()
+
+
+async def test_finished_placement_waits_for_the_pupil(client, headers, engine):
+    """Связь пропала после последнего ответа, ученик вернулся через неделю с лишним: итог, отметки и XP на месте."""
+    step = await post(client, headers, "/api/v1/placement")
+    for value in ("1", "1", None):
+        step = await answer(client, headers, step, value)
+    assert step["done"] is True
+    await rewind(step["id"], 8)
+
+    path = (await client.get("/api/v1/path", headers=headers)).json()      # главная зовёт за итогом, а не закрывает её молча
+    assert path["placement"]["state"] == "in_progress"
+    back = await post(client, headers, "/api/v1/placement")
+    assert back["id"] == step["id"] and back["done"] is True
+    result = await post(client, headers, f"/api/v1/placement/{back['id']}/finish")
+    assert result["scores"] == {"Уравнения": 2, "Неравенства": 0} and result["xp_awarded"] == 50
+    path = (await client.get("/api/v1/path", headers=headers)).json()
+    assert path["placement"]["state"] == "done"
+    assert {s["topic"]: s["placement"] for s in path["steps"]}["Уравнения"] == "strong"
+
+
+async def test_finished_fallback_placement_waits_too(client, headers, engine):
+    engine.down = True
+    step = await post(client, headers, "/api/v1/placement")
+    while not step["done"]:
+        step = await post(client, headers, f"/api/v1/placement/{step['id']}/answer", {"task_id": step["task"]["id"], "answer": None})
+    await rewind(step["id"], 8)
+    back = await post(client, headers, "/api/v1/placement")
+    assert back["id"] == step["id"] and back["done"] is True
+    assert (await post(client, headers, f"/api/v1/placement/{back['id']}/finish"))["xp_awarded"] == 50
+
+
+@pytest.mark.parametrize("fallback", [False, True])
+async def test_interrupted_placement_is_kept_for_a_week(client, headers, engine, fallback):
+    """Неделя считается от последнего ответа, а не от начала диагностики."""
+    engine.down = fallback
+
+    async def reply(step):
+        if fallback:
+            return await post(client, headers, f"/api/v1/placement/{step['id']}/answer", {"task_id": step["task"]["id"], "answer": None})
+        return await answer(client, headers, step, "1")
+
+    first = await post(client, headers, "/api/v1/placement")
+    step = await reply(first)
+    await rewind(first["id"], 6)
+    back = await post(client, headers, "/api/v1/placement")
+    assert back["id"] == first["id"] and back["answered"] == 1
+    assert (back["task"], back["question"]) == (step["task"], step["question"])      # то же задание
+
+    await reply(back)
+    await rewind(first["id"], 6)                                           # от начала 12 дней, от ответа 6
+    assert (await post(client, headers, "/api/v1/placement"))["id"] == first["id"]
+
+    await rewind(first["id"], 2)                                           # от ответа 8: начинаем заново
+    fresh = await post(client, headers, "/api/v1/placement")
+    assert fresh["id"] != first["id"] and fresh["answered"] == 0
 
 
 async def test_engine_down_midway_keeps_answers(client, headers, engine):

@@ -187,6 +187,30 @@ async def test_import_retires_old_versions_missing_from_bank():
     assert stats["retired"] == 1 and again["retired"] == 0 and reason == oge_import.RETIRED
 
 
+async def test_returned_task_survives_a_restart_until_the_bank_changes():
+    """Импорт идёт при каждом запуске сервера: «Вернуть» в админке не должно сбрасываться, пока банк тот же."""
+    key = next(t["external_id"] for t in BANK["tasks"] if t.get("hidden"))
+    async with db_session.AsyncSessionLocal() as db:
+        task = await db.scalar(select(TrainerTask).where(TrainerTask.external_id == key))
+        assert task.disabled_at is not None                       # новое задание с пометкой снято сразу
+        try:
+            task.disabled_at = task.disabled_reason = None        # как content.enable_task
+            await db.commit()
+            await oge_import.import_oge(db)
+            await db.refresh(task)
+            assert task.disabled_at is None
+
+            task.kb_version = "old"                               # вышла новая версия банка, пометка в ней осталась
+            await db.commit()
+            await oge_import.import_oge(db)
+            await db.refresh(task)
+            assert task.disabled_at is not None and task.disabled_reason
+        finally:
+            task.kb_version = "old"
+            await db.commit()
+            await oge_import.import_oge(db)
+
+
 # --- Изоляция от пути и практики -----------------------------------------------------------------------------------
 
 async def test_oge_tasks_never_appear_in_free_practice(client):

@@ -49,7 +49,7 @@ test("без входа защищённая страница ведёт на /l
 });
 
 /** Диагностика с подставными ответами сервера: одно задание, дальше – по сценарию. */
-async function placement(page: Page, replies: { start: unknown[]; answer?: string; finish: number[] }) {
+async function placement(page: Page, replies: { start: unknown[]; answer?: string; finish: number[]; result?: unknown }) {
   await page.route("**/api/v1/placement**", async (route) => {
     const request = route.request();
     const headers = { "access-control-allow-origin": (await request.headerValue("origin")) ?? "*", "access-control-allow-credentials": "true",
@@ -62,7 +62,7 @@ async function placement(page: Page, replies: { start: unknown[]; answer?: strin
     }
     if (url.endsWith("/finish")) {
       const status = replies.finish.shift()!;
-      return route.fulfill({ status, headers, json: status === 200 ? PLACEMENT_RESULT : { detail: "нет связи" } });
+      return route.fulfill({ status, headers, json: status === 200 ? replies.result ?? PLACEMENT_RESULT : { detail: "нет связи" } });
     }
     return route.fulfill({ headers, json: replies.start.shift() });
   });
@@ -74,6 +74,20 @@ const PLACEMENT_STEP = { id: "p", task: { id: "t", topic: "Уравнения", 
 const PLACEMENT_DONE = { ...PLACEMENT_STEP, task: null, answered: 28, remaining_minutes: 0, done: true };
 const PLACEMENT_RESULT = { id: "p", scores: {}, strong: ["Уравнения"], growth: [], comment: "Готово", xp_awarded: 0, oge: null };
 const PLACEMENT_TITLE = "Вот что мы узнали";
+
+// основной режим – по номерам ОГЭ: вопрос приходит в question, итог – в oge
+const OGE_STEP = { ...PLACEMENT_STEP, task: null, question: { id: "oge:a", kind: "probe", number: 9, number_title: "Уравнения",
+  reason: "Более простое задание.", oge: null, number_index: 4, numbers_total: 14,
+  card: { id: "a", statement: "Реши уравнение x + 1 = 3", difficulty: 1, answer_type: "number", options: [], unit_help: "" } } };
+const OGE_NUMBER = { number: 9, title: "Уравнения", status: "gap", status_title: "Пробел", note: "Нужно повторить", topic: "Уравнения", practice: true };
+const OGE_RESULT = { ...PLACEMENT_RESULT, oge: { level: "Базовый", expected_points: 6, max_points: 14, checked_numbers: 14,
+  geometry_risk: false, summary: "Скорее всего, ты решишь около 6 из 14.", route: [OGE_NUMBER], numbers: [OGE_NUMBER] } };
+const OGE_TITLE = "Твой стартовый уровень";
+
+async function answerPlacement(page: Page) {
+  await page.getByLabel("Ответ", { exact: true }).fill("2");
+  await page.getByRole("button", { name: "Ответить" }).click();
+}
 
 test("неверный пароль: ошибка на форме, ученик остаётся на /login", async ({ page }) => {
   await page.goto("/login");
@@ -791,6 +805,62 @@ test("диагностика: её уже завершили в другой в�
   await page.getByLabel("Ответ").fill("2");
   await page.getByRole("button", { name: "Ответить" }).click();
   await expect(page.getByRole("heading", { name: PLACEMENT_TITLE })).toBeVisible();
+});
+
+test("диагностика по номерам: задание, ответ с id вопроса и итог по номерам", async ({ session: page }) => {
+  await placement(page, { start: [OGE_STEP], finish: [200], result: OGE_RESULT });
+  await expect(page.getByText("Номер 9 · Уравнения")).toBeVisible();
+  await expect(page.getByText("Реши уравнение")).toBeVisible();
+  const sent = page.waitForRequest((r) => r.url().endsWith("/answer") && r.method() === "POST");
+  await answerPlacement(page);
+  expect((await sent).postDataJSON()).toEqual({ question_id: "oge:a", answer: "2" });
+  await expect(page.getByRole("heading", { name: OGE_TITLE })).toBeVisible();
+  await expect(page.getByText("≈ 6 из 14")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Результат по номерам" })).toContainText("№9");
+});
+
+test("диагностика по номерам: задание ОГЭ с рисунком и вариантами, уходит номер варианта", async ({ session: page }) => {
+  const oge = { id: "t7", number: 7, topic: "Числа", subtopic: null, difficulty: 1, question: "Какое утверждение верно?",
+    options: ["первое", "второе"], visual: { points: [[-2.2, "a"]], range: [-3, 1], axis_marks: [-3, -2, -1, 0, 1] },
+    answer_format: null, context_key: null, criteria: null };
+  const step = { ...OGE_STEP, question: { ...OGE_STEP.question, id: "oge:t7", kind: "oge", number: 7, number_title: "Числа", oge, card: null } };
+  await placement(page, { start: [step], finish: [200], result: OGE_RESULT });
+  await expect(page.getByText("Какое утверждение верно?")).toBeVisible();
+  await expect(page.getByRole("img", { name: "Рисунок к заданию" })).toBeVisible();
+  const sent = page.waitForRequest((r) => r.url().endsWith("/answer") && r.method() === "POST");
+  await page.getByRole("list", { name: "Варианты ответа" }).getByRole("button", { name: /второе/ }).click();
+  await page.getByRole("button", { name: "Ответить" }).click();
+  expect((await sent).postDataJSON()).toEqual({ question_id: "oge:t7", answer: "2" });
+  await expect(page.getByRole("heading", { name: OGE_TITLE })).toBeVisible();
+});
+
+test("диагностика по номерам: итог не посчитался с первого раза – его можно открыть кнопкой", async ({ session: page }) => {
+  await placement(page, { start: [OGE_STEP], finish: [500, 200], result: OGE_RESULT });
+  await answerPlacement(page);
+  await expect(page.getByText("Не получилось подвести итог")).toBeVisible();
+  await page.getByRole("button", { name: "Показать итог" }).click();
+  await expect(page.getByRole("heading", { name: OGE_TITLE })).toBeVisible();
+});
+
+test("диагностика по номерам: подтверждение ответа потерялось – проверка продолжается с нужного места", async ({ session: page }) => {
+  const next = { ...OGE_STEP, question: { ...OGE_STEP.question, id: "oge:b", card: { ...OGE_STEP.question.card, statement: "Следующее задание" } } };
+  await placement(page, { start: [OGE_STEP, next], answer: "Это задание сейчас не выдано", finish: [] });
+  await answerPlacement(page);
+  await expect(page.getByText("Следующее задание")).toBeVisible();
+  await expect(page.getByLabel("Ответ", { exact: true })).toHaveValue("");
+});
+
+test("диагностика по номерам: её уже завершили в другой вкладке – ответ открывает итог", async ({ session: page }) => {
+  await placement(page, { start: [OGE_STEP], answer: "Диагностика уже завершена", finish: [200], result: OGE_RESULT });
+  await answerPlacement(page);
+  await expect(page.getByRole("heading", { name: OGE_TITLE })).toBeVisible();
+});
+
+test("диагностика по номерам: проверка обновилась – первый экран с объяснением", async ({ session: page }) => {
+  await placement(page, { start: [OGE_STEP], answer: "Проверка обновилась. Начни её заново", finish: [] });
+  await answerPlacement(page);
+  await expect(page.getByText("Проверка обновилась. Начни её заново")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Поехали" })).toBeEnabled();
 });
 
 test("пятиминутка: с главной одной кнопкой — пять заданий по одному, итог и серия", async ({ session: page }) => {

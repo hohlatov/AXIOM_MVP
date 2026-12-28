@@ -7,7 +7,8 @@
 (id остаётся — на него ссылаются попытки и ошибки). Пропавшие из файла задания не удаляются, а снимаются с выдачи:
 пропадает задание, когда Валентина правит в нём условие или ответ (новое id — новая версия; 22.11.2026 так пришли
 исправленные ответы №17), и старая версия с ошибкой не должна оставаться у учеников. Задания с пометкой hidden
-(нерешаемые по тексту) тоже снимаются с выдачи, если ещё не сняты.
+(нерешаемые по тексту) снимаются с выдачи, когда приходят впервые или с новой версией банка: импорт идёт при каждом
+запуске сервера и не должен отменять «Вернуть» из админки.
 
 Задания ОГЭ (source="oge") живут отдельно от тем пути: в пулы занятий и практики они не попадают (visible_clause),
 а выдаются только экранами «Варианты ОГЭ». OGE_TASKS_ENABLED=false прячет эти экраны, не удаляя банк.
@@ -63,15 +64,16 @@ async def import_oge(db: AsyncSession) -> dict[str, int]:
     for item in bank["tasks"]:
         fields = _task_fields(item, version)
         row = existing.get(item["external_id"])
+        changed = row is None or row.kb_version != version
         if row is None:
             row = TrainerTask(**fields)
             db.add(row)
             added += 1
-        elif row.kb_version != version:
+        elif changed:
             for k, v in fields.items():
                 setattr(row, k, v)
             updated += 1
-        if item.get("hidden") and row.disabled_at is None:
+        if changed and item.get("hidden") and row.disabled_at is None:
             # нерешаемое задание (export_oge.broken_reason): снимаем с выдачи, как кнопкой в админке; вернуть — там же
             row.disabled_at, row.disabled_reason = datetime.now(timezone.utc), item["hidden"]
     in_file = {item["external_id"] for item in bank["tasks"]}

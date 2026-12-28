@@ -400,3 +400,16 @@ async def test_lessons_are_private(client, auth_headers):
 async def test_learning_endpoints_require_auth(client):
     for url in ("/api/v1/path", "/api/v1/progress/goal", "/api/v1/lessons/current"):
         assert (await client.get(url)).status_code == 401
+
+
+async def test_lesson_without_activity_still_closes_in_a_day(client, auth_headers):
+    """Неделю ждёт только диагностика (test_placement_oge.py), обычное занятие закрывается через сутки."""
+    headers, _ = auth_headers
+    lesson = await _post(client, headers, "/api/v1/lessons", {"topic": "Проценты"})
+    for hours, expected in ((23, lesson["id"]), (25, None)):
+        async with AsyncSessionLocal() as db:
+            await db.execute(update(LearningSession).where(LearningSession.id == lesson["id"])
+                             .values(started_at=datetime.now(timezone.utc) - timedelta(hours=hours)))
+            await db.commit()
+        current = await _get(client, headers, "/api/v1/lessons/current")
+        assert (current and current["id"]) == expected
