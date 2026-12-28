@@ -35,6 +35,7 @@ def test_funnel_counts_each_step_against_the_whole_cohort():
     a, b, c = student("a", 10, goal_set=True), student("b", 10, goal_set=True), student("c", 10)
     sessions = [
         Session("a", "placement", NOW - 10 * DAY, NOW - 10 * DAY, None, True),
+        Session("b", "placement", NOW - 10 * DAY, NOW - 3 * DAY, None, False),   # бросил, закрыта по сроку
         lesson("a", NOW - 9 * DAY, "passed"),
         lesson("a", NOW - 2 * DAY, "review_ok", mode="review"),
         lesson("b", NOW - 9 * DAY, "abandoned"),

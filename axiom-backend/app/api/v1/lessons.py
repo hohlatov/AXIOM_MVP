@@ -492,6 +492,8 @@ async def finalize(db: AsyncSession, user: User, session: LearningSession, now: 
         plan["not_counted_reason"] = None
         if session.mode == "placement":
             plan["not_counted_reason"] = "placement"  # диагностика в ритм не идёт
+            if "scores" not in plan:                  # закрыта по сроку без итога (finish_placement): брошена, не пройдена
+                session.status = "abandoned"
         else:
             local_day = local_now(user, times[-1][0]).date()
             completed = plan.get("outcome") in ("passed", "review_ok")

@@ -9,12 +9,14 @@ import pytest_asyncio
 from sqlalchemy import select, update
 
 import app.db.session as db_session
+from app.api.v1.topic_lessons import _evidence
 from app.content import oge_import
 from app.core import ai_client
 from app.core import placement_oge as PO
 from app.core.config import settings
 from app.models.session import LearningSession
 from app.models.trainer import TaskAttempt
+from app.models.user import User
 from tests.test_learning import _path_tasks  # noqa: F401 — пул нашего банка для прежней диагностики
 
 BANK = oge_import.load_bank()
@@ -258,6 +260,87 @@ async def test_interrupted_placement_is_kept_for_a_week(client, headers, engine,
     await rewind(first["id"], 2)                                           # от ответа 8: начинаем заново
     fresh = await post(client, headers, "/api/v1/placement")
     assert fresh["id"] != first["id"] and fresh["answered"] == 0
+
+
+async def status_of(placement_id):
+    async with db_session.AsyncSessionLocal() as db:
+        return (await db.get(LearningSession, placement_id)).status
+
+
+async def knows_level(client, headers):
+    """Выдано ли достижение «Знаю свой уровень»."""
+    game = (await client.get("/api/v1/game", headers=headers)).json()
+    return next(a for a in game["achievements"] if a["id"] == "placement")["unlocked_at"] is not None
+
+
+@pytest.mark.parametrize("fallback", [False, True])
+async def test_placement_closed_by_timeout_is_not_passed(client, headers, engine, fallback):
+    """Бросил и не вернулся: итога нет — это не «прошли диагностику» (метрика пилота) и не достижение."""
+    engine.down = fallback
+    step = await post(client, headers, "/api/v1/placement")
+    if fallback:
+        await post(client, headers, f"/api/v1/placement/{step['id']}/answer", {"task_id": step["task"]["id"], "answer": None})
+    else:
+        await answer(client, headers, step, "1")
+    await rewind(step["id"], 8)
+    path = (await client.get("/api/v1/path", headers=headers)).json()      # здесь сервер её и закрывает
+    assert path["placement"]["state"] == "none"
+    assert await status_of(step["id"]) == "abandoned"
+    assert not await knows_level(client, headers)
+
+
+@pytest.mark.parametrize("fallback", [False, True])
+async def test_placement_finished_early_is_passed(client, headers, engine, fallback):
+    """Ученик сам нажал «Завершить досрочно» и увидел итог — диагностика пройдена."""
+    engine.down = fallback
+    step = await post(client, headers, "/api/v1/placement")
+    if fallback:
+        await post(client, headers, f"/api/v1/placement/{step['id']}/answer", {"task_id": step["task"]["id"], "answer": None})
+    else:
+        await answer(client, headers, step, "1")
+    engine.down = False
+    await post(client, headers, f"/api/v1/placement/{step['id']}/finish")
+    assert await status_of(step["id"]) == "completed"
+    assert await knows_level(client, headers)
+
+
+async def test_early_finish_without_topic_marks_is_passed(client, headers, engine, monkeypatch):
+    """Проверка начинается с №6–8, у них нет темы на пути: отметок тем нет, но итог ученик увидел — пройдена."""
+    result = engine.result([])
+    number = {"number": 6, "title": "Числа", "status": "basic", "status_title": "…", "note": "…"}
+    monkeypatch.setattr(engine, "result", lambda answers: {**result, "numbers": [number], "checked_numbers": 1})
+    step = await post(client, headers, "/api/v1/placement")
+    await answer(client, headers, step, "1")
+    assert (await post(client, headers, f"/api/v1/placement/{step['id']}/finish"))["scores"] == {}
+    assert await status_of(step["id"]) == "completed"
+    assert await knows_level(client, headers)
+    assert (await client.get("/api/v1/path", headers=headers)).json()["placement"]["state"] == "done"
+
+
+async def test_dropped_repeat_keeps_the_earlier_result(client, headers, engine):
+    """Повторную проверку бросили: уроки и отметки тем опираются на прошлую удачную."""
+    step = await post(client, headers, "/api/v1/placement")
+    for value in ("1", "1", None):
+        step = await answer(client, headers, step, value)
+    await post(client, headers, f"/api/v1/placement/{step['id']}/finish")
+
+    async def evidence():
+        async with db_session.AsyncSessionLocal() as db:
+            s = await db.get(LearningSession, step["id"])
+            return (await _evidence(db, await db.get(User, s.user_id)))["placement"]
+
+    before = await evidence()
+    assert before["numbers"]["9"] == "strong"
+
+    repeat = await post(client, headers, "/api/v1/placement")
+    assert repeat["id"] != step["id"]
+    await answer(client, headers, repeat, "0")
+    await rewind(repeat["id"], 8)
+    path = (await client.get("/api/v1/path", headers=headers)).json()
+    assert await status_of(repeat["id"]) == "abandoned"
+    assert await evidence() == before
+    assert path["placement"]["state"] == "done"
+    assert {s["topic"]: s["placement"] for s in path["steps"]}["Уравнения"] == "strong"
 
 
 async def test_engine_down_midway_keeps_answers(client, headers, engine):
