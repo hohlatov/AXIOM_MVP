@@ -9,6 +9,8 @@ user_actions: кто, когда, какой адрес (шаблон маршр
 ошибки приложения нужно знать, что ввёл ученик. Такой ответ (до 120 символов) и причину отказа из ответа сервера
 (до 200 символов) пишем в params: answer, error. Упавший с необработанной ошибкой запрос — строка с кодом 500.
 
+В params.device — устройство: тип, система, браузер, ширина окна (app/core/device.py), без самой строки браузера.
+
 Кто пользователь, знает только проверка авторизации: get_current_user кладёт его id в request.state, и в журнал
 попадает лишь то, что эту проверку прошло. Запись журнала не должна ломать сам запрос — ошибки только в лог.
 """
@@ -24,6 +26,7 @@ from sqlalchemy import delete
 
 import app.db.session as db_session
 from app.core.config import settings
+from app.core.device import device_of
 from app.models.analytics import UserAction
 
 logger = logging.getLogger("axiom.action_log")
@@ -71,6 +74,7 @@ def remember_user(request: Request, user) -> None:
     """Вызывается из проверки авторизации: этот запрос сделал этот пользователь. Группа эксперимента — для
     app/core/experiment.py (что скрыть от контрольной группы)."""
     request.state.action_user_id = user.id
+    request.state.consent_version = user.consent_version
     request.state.experiment_group = user.experiment_group
 
 
@@ -105,6 +109,8 @@ async def _write(request: Request, started: float, status: int, body: bytes, err
             params["answer"] = answer
         if error:
             params["error"] = error
+    if device := device_of(request.headers, getattr(request.state, "consent_version", None)):
+        params["device"] = device
     try:
         async with db_session.AsyncSessionLocal() as db:
             db.add(UserAction(user_id=user_id, method=request.method, route=route[:160], params=params,
