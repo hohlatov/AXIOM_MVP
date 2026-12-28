@@ -366,9 +366,12 @@ async def finish_placement(placement_id: uuid.UUID, user: User = Depends(get_cur
                            db: AsyncSession = Depends(get_db)):
     """Итог диагностики: по каждой ступени 0–2 верных, сильные стороны, точки роста.
     Прерванная на середине диагностика тоже даёт результат — по отвеченным ступеням.
-    Идемпотентно: 50 XP начисляются один раз за всю историю ученика."""
+    Идемпотентно: 50 XP начисляются один раз за всю историю ученика.
+    Закрытая без итога (по сроку или из-за смены версии) — 409: пустой итог выглядел бы как настоящий."""
     s = await _own_placement(db, user, placement_id)
     plan = dict(s.plan)
+    if s.status != "active" and "scores" not in plan:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Эта проверка закрыта без итога. Начни её заново")
     xp_awarded = 0
     if _is_oge(s):
         if s.status == "active":

@@ -37,6 +37,8 @@ export default function PlacementPage() {
   async function start(resync = false) {
     setBusy(true);
     setError(null);
+    setAnswer("");      // от прошлого вопроса или закрытой проверки ничего не остаётся
+    setConfirmFinish(false);
     try {
       const s = await apiFetch<PlacementStep>("/api/v1/placement", { method: "POST" });
       if (!resync && !s.done) track("placement_started", { resumed: s.answered > 0, engine: s.question ? "oge" : "path" });
@@ -88,9 +90,7 @@ export default function PlacementPage() {
         setStep(null);      // версия её диагностики сменилась — начинаем заново с экрана «Поехали»
         setError(err.message);
       } else if (err instanceof ApiError && err.status === 409 && /не выдано/.test(err.message)) {
-        setAnswer("");
-        setConfirmFinish(false);      // ответ сохранился ещё в прошлый раз, до нас не дошло только подтверждение
-        await start(true);
+        await start(true);      // ответ сохранился ещё в прошлый раз, до нас не дошло только подтверждение
       } else if (err instanceof ApiError && err.status === 409 && /уже завершена/.test(err.message)) {
         await finish(step.id);      // завершена раньше или в другой вкладке: повторный запрос отдаёт тот же итог
       } else {
@@ -168,7 +168,7 @@ export default function PlacementPage() {
                     <Button variant="secondary" onClick={() => setConfirmFinish(false)}>Продолжить проверку</Button>
                   </div>
                 </div>
-              ) : (
+              ) : step.answered > 0 && (      // без ответов подводить нечего: уйти можно кнопкой «Прервать»
                 <button onClick={() => setConfirmFinish(true)} className="focus-ring font-medium text-muted hover:text-ink">
                   Завершить досрочно
                 </button>
@@ -330,11 +330,14 @@ function numberAction(n: PlacementNumber): { href: string; label: string } {
 /** Итог диагностики по номерам: уровень, ожидаемые баллы, геометрия, маршрут, отметки по каждому номеру. */
 function OgeResult({ result }: { result: PlacementResult }) {
   const oge = result.oge!;
+  // завершили досрочно: о номерах, которые не проверяли, ничего не утверждаем
+  const partial = oge.numbers.some((n) => n.status === "not_checked");
+  const geometryChecked = oge.numbers.some((n) => n.number >= 15 && n.status !== "not_checked");
   const legend = (["strong", "basic", "partial", "gap", "not_checked"] as const)
     .map((s) => oge.numbers.find((n) => n.status === s)).filter((n): n is PlacementNumber => !!n && !!n.note);
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">Проверка пройдена</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-sigtext">{partial ? "Проверка завершена досрочно" : "Проверка пройдена"}</p>
       <h1 className="mt-2 font-display font-semibold tracking-tight text-2xl text-ink">Твой стартовый уровень</h1>
 
       <section className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -349,7 +352,7 @@ function OgeResult({ result }: { result: PlacementResult }) {
         <div className={`rounded-card border p-4 ${oge.geometry_risk ? "border-brick/40 bg-brick-soft" : "border-hairline bg-card"}`}>
           <p className="text-xs text-muted">Геометрия (15–19)</p>
           <p className={`mt-1 text-lg font-semibold ${oge.geometry_risk ? "text-brick" : "text-ink"}`}>
-            {oge.geometry_risk ? "В зоне риска" : "Без явного риска"}
+            {!geometryChecked ? "Не проверена" : oge.geometry_risk ? "В зоне риска" : "Без явного риска"}
           </p>
         </div>
       </section>
@@ -377,8 +380,12 @@ function OgeResult({ result }: { result: PlacementResult }) {
         </section>
       ) : (
         <section className="mt-5 rounded-card border border-hairline bg-card p-5">
-          <p className="text-sm font-medium text-ink">Первая часть решается уверенно</p>
-          <p className="mt-1 text-sm text-muted">Закрепи результат на вариантах ОГЭ и переходи ко второй части.</p>
+          <p className="text-sm font-medium text-ink">
+            {partial ? "Проверенные номера решены уверенно, остальные пока не проверены" : "Первая часть решается уверенно"}
+          </p>
+          <p className="mt-1 text-sm text-muted">
+            {partial ? "Остальные можно проверить на вариантах ОГЭ." : "Закрепи результат на вариантах ОГЭ и переходи ко второй части."}
+          </p>
         </section>
       )}
 

@@ -62,7 +62,7 @@ async function placement(page: Page, replies: { start: unknown[]; answer?: strin
     }
     if (url.endsWith("/finish")) {
       const status = replies.finish.shift()!;
-      return route.fulfill({ status, headers, json: status === 200 ? replies.result ?? PLACEMENT_RESULT : { detail: "нет связи" } });
+      return route.fulfill({ status, headers, json: status === 200 ? replies.result ?? PLACEMENT_RESULT : { detail: status === 409 ? PLACEMENT_CLOSED : "нет связи" } });
     }
     return route.fulfill({ headers, json: replies.start.shift() });
   });
@@ -76,6 +76,7 @@ const PLACEMENT_RESULT = { id: "p", scores: {}, strong: ["Уравнения"], 
 const PLACEMENT_TITLE = "Вот что мы узнали";
 
 // основной режим – по номерам ОГЭ: вопрос приходит в question, итог – в oge
+const PLACEMENT_CLOSED = "Эта проверка закрыта без итога. Начни её заново";
 const OGE_STEP = { ...PLACEMENT_STEP, task: null, question: { id: "oge:a", kind: "probe", number: 9, number_title: "Уравнения",
   reason: "Более простое задание.", oge: null, number_index: 4, numbers_total: 14,
   card: { id: "a", statement: "Реши уравнение x + 1 = 3", difficulty: 1, answer_type: "number", options: [], unit_help: "" } } };
@@ -83,6 +84,10 @@ const OGE_NUMBER = { number: 9, title: "Уравнения", status: "gap", stat
 const OGE_RESULT = { ...PLACEMENT_RESULT, oge: { level: "Базовый", expected_points: 6, max_points: 14, checked_numbers: 14,
   geometry_risk: false, summary: "Скорее всего, ты решишь около 6 из 14.", route: [OGE_NUMBER], numbers: [OGE_NUMBER] } };
 const OGE_TITLE = "Твой стартовый уровень";
+const OGE_STRONG = { ...OGE_NUMBER, status: "strong", status_title: "Уверенно" };
+const OGE_GEOMETRY = { number: 15, title: "Треугольники", status: "not_checked", status_title: "Не проверено", note: "Диагностика завершена до этого номера.",
+  topic: null, practice: true };
+const ogeResult = (numbers: unknown[]) => ({ ...OGE_RESULT, oge: { ...OGE_RESULT.oge, route: [], numbers } });
 
 async function answerPlacement(page: Page) {
   await page.getByLabel("Ответ", { exact: true }).fill("2");
@@ -861,6 +866,48 @@ test("диагностика по номерам: проверка обнови�
   await answerPlacement(page);
   await expect(page.getByText("Проверка обновилась. Начни её заново")).toBeVisible();
   await expect(page.getByRole("button", { name: "Поехали" })).toBeEnabled();
+});
+
+test("диагностика: закрыта по сроку – старая вкладка зовёт начать заново, а не показывает пустой итог", async ({ session: page }) => {
+  await placement(page, { start: [OGE_STEP], answer: "Диагностика уже завершена", finish: [409] });
+  await answerPlacement(page);
+  await expect(page.getByText(PLACEMENT_CLOSED)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Поехали" })).toBeEnabled();
+  await expect(page.getByText("Проверка пройдена")).toHaveCount(0);
+});
+
+test("диагностика: новая проверка после закрытой начинается с чистого экрана", async ({ session: page }) => {
+  await placement(page, { start: [OGE_STEP, { ...OGE_STEP, answered: 0 }], finish: [409] });
+  await page.getByLabel("Ответ", { exact: true }).fill("2");
+  await page.getByRole("button", { name: "Завершить досрочно" }).click();
+  await page.getByRole("button", { name: "Показать результат" }).click();
+  await expect(page.getByText(PLACEMENT_CLOSED)).toBeVisible();
+  await page.getByRole("button", { name: "Поехали" }).click();
+  await expect(page.getByLabel("Ответ", { exact: true })).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Показать результат" })).toHaveCount(0);
+});
+
+test("диагностика: до первого ответа завершать нечего – есть только «Прервать»", async ({ session: page }) => {
+  await placement(page, { start: [{ ...OGE_STEP, answered: 0 }], finish: [] });
+  await expect(page.getByRole("link", { name: "Прервать" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Завершить досрочно" })).toHaveCount(0);
+});
+
+test("диагностика: завершил досрочно – о непроверенных номерах выводов нет", async ({ session: page }) => {
+  await placement(page, { start: [OGE_STEP], finish: [200], result: ogeResult([OGE_STRONG, OGE_GEOMETRY]) });
+  await page.getByRole("button", { name: "Завершить досрочно" }).click();
+  await page.getByRole("button", { name: "Показать результат" }).click();
+  await expect(page.getByRole("heading", { name: OGE_TITLE })).toBeVisible();
+  await expect(page.getByText("Проверка завершена досрочно")).toBeVisible();
+  await expect(page.getByText("Не проверена", { exact: true })).toBeVisible();
+  await expect(page.getByText("Проверенные номера решены уверенно")).toBeVisible();
+  await expect(page.getByText(/Первая часть решается уверенно|Без явного риска|Проверка пройдена/)).toHaveCount(0);
+});
+
+test("диагностика: пройдена до конца и всё верно – прежний итог", async ({ session: page }) => {
+  await placement(page, { start: [OGE_STEP], finish: [200], result: ogeResult([OGE_STRONG, { ...OGE_GEOMETRY, status: "strong", status_title: "Уверенно" }]) });
+  await answerPlacement(page);
+  for (const text of ["Проверка пройдена", "Первая часть решается уверенно", "Без явного риска"]) await expect(page.getByText(text)).toBeVisible();
 });
 
 test("пятиминутка: с главной одной кнопкой — пять заданий по одному, итог и серия", async ({ session: page }) => {
