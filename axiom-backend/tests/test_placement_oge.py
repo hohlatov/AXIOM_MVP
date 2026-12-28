@@ -311,10 +311,34 @@ async def test_early_finish_without_topic_marks_is_passed(client, headers, engin
     monkeypatch.setattr(engine, "result", lambda answers: {**result, "numbers": [number], "checked_numbers": 1})
     step = await post(client, headers, "/api/v1/placement")
     await answer(client, headers, step, "1")
-    assert (await post(client, headers, f"/api/v1/placement/{step['id']}/finish"))["scores"] == {}
+    first = await post(client, headers, f"/api/v1/placement/{step['id']}/finish")
+    assert first["scores"] == {}
+    assert await post(client, headers, f"/api/v1/placement/{step['id']}/finish") == first      # повтор — тот же итог
     assert await status_of(step["id"]) == "completed"
     assert await knows_level(client, headers)
     assert (await client.get("/api/v1/path", headers=headers)).json()["placement"]["state"] == "done"
+
+
+@pytest.mark.parametrize("fallback", [False, True])
+async def test_placement_closed_by_timeout_has_no_result_to_show(client, headers, engine, fallback):
+    """Старая вкладка: проверку закрыл сервер, итога в ней нет — не выдаём пустой за настоящий."""
+    engine.down = fallback
+    step = await post(client, headers, "/api/v1/placement")
+    task = {"task_id": step["task"]["id"]} if fallback else {"question_id": step["question"]["id"]}
+    step = await post(client, headers, f"/api/v1/placement/{step['id']}/answer", {**task, "answer": None})
+    await rewind(step["id"], 8)
+    await client.get("/api/v1/path", headers=headers)                      # открыл главную на другом устройстве
+    refused = await post(client, headers, f"/api/v1/placement/{step['id']}/finish", expect=409)
+    assert refused["detail"] == "Эта проверка закрыта без итога. Начни её заново"
+    assert await status_of(step["id"]) == "abandoned"
+    assert (await post(client, headers, "/api/v1/placement"))["id"] != step["id"]
+
+
+async def test_outdated_placement_has_no_result_to_show(client, headers, engine):
+    step = await post(client, headers, "/api/v1/placement")
+    engine.version = "placement-v2"
+    await answer(client, headers, step, "1", expect=409)
+    await post(client, headers, f"/api/v1/placement/{step['id']}/finish", expect=409)
 
 
 async def test_dropped_repeat_keeps_the_earlier_result(client, headers, engine):
