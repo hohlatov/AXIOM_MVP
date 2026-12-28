@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 // apiFetch — единственная дверь фронтенда в backend. Сессия живёт в httpOnly-cookie (docs/security/session-cookies.md),
@@ -65,6 +66,23 @@ describe("apiFetch: cookie-сессия", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ ok: true })));
     const { apiFetch } = await load();
     await expect(apiFetch("/api/v1/path")).resolves.toEqual({ ok: true });
+  });
+
+  it("ширина окна уходит только в изменяющих запросах", async () => {
+    installBrowser();
+    vi.stubGlobal("window", { innerWidth: 375.4 });
+    const fetchMock = vi.fn().mockImplementation(async () => json({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { apiFetch } = await load();
+    await apiFetch("/api/v1/path");
+    await apiFetch("/api/v1/placement", { method: "POST" });
+    const sent = fetchMock.mock.calls.map(([, init]) => headersOf(init)["X-Viewport-Width"]);
+    expect(sent).toEqual([undefined, "375"]);
+  });
+
+  it("версия согласия на сайте и на сервере одна", async () => {
+    const { CONSENT_VERSION } = await import("./legal");
+    expect(readFileSync("../axiom-backend/app/core/legal.py", "utf8")).toContain(`\nCONSENT_VERSION = "${CONSENT_VERSION}"`);
   });
 
   it("204 возвращает undefined, а не пытается разбирать тело", async () => {

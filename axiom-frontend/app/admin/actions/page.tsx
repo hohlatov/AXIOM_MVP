@@ -15,6 +15,7 @@ function problem(e: Entry): boolean {
 
 type Entry = {
   at: string; user_id: string | null; user: string | null; group: string | null; kind: string; title: string; details: string;
+  device: string | null;
 };
 type UserRow = { id: string; email: string | null };
 
@@ -116,7 +117,8 @@ function Actions() {
           <table className="w-full text-sm">
             <thead className="text-left text-xs text-muted">
               <tr><th className="px-3 py-2">Когда</th><th className="px-3">Ученик</th><th className="px-3">Вид</th>
-                <th className="px-3">Что</th><th className="px-3">Подробности</th></tr>
+                <th className="px-3">Что</th><th className="px-3">Подробности</th>
+                <th className="px-3">Устройство</th></tr>
             </thead>
             <tbody>
               {entries.map((e, i) => (
@@ -134,6 +136,7 @@ function Actions() {
                   <td className={`px-3 py-2 ${problem(e) ? "text-brick" : ""}`}>{e.title}</td>
                   {/* условия заданий и ответы — с формулами: KaTeX с trust:false, остальное React экранирует сам */}
                   <td className="px-3 py-2 text-xs text-muted"><MathText text={e.details} /></td>
+                  <td className="px-3 py-2 text-xs text-muted">{e.device}</td>
                 </tr>
               ))}
             </tbody>

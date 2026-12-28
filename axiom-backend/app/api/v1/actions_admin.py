@@ -23,6 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.v1.users_admin import mask_email
 from app.core import action_titles as T
 from app.core.admin import Staff, audit, require_permission
+from app.core.device import device_text
 from app.db.session import get_db
 from app.models.analytics import AnalyticsEvent, UserAction
 from app.models.assistant import ChatMessage, ChatSession
@@ -115,6 +116,7 @@ class ActionEntry(BaseModel):
     kind: str
     title: str
     details: str
+    device: str | None = None    # только у действий, которые записал сервер
 
 
 def _window(since: date | None, until: date | None) -> tuple[datetime | None, datetime | None]:
@@ -136,6 +138,7 @@ def _bounded(query, column, user_column, user_id, start, end, limit):
 def _action_line(a: UserAction) -> tuple[str, str]:
     title = ROUTE_TITLES.get(a.route, f"{a.method} {a.route}")
     params = dict(a.params or {})
+    params.pop("device", None)        # отдельным полем ленты
     answer, error = params.pop("answer", None), params.pop("error", None)
     # id из адреса (занятия, сессии, паузы) читать человеку незачем — они остаются в выгрузке user_actions
     parts = [f"№{v}" if k == "number" else f"{k}={v}" for k, v in params.items() if not k.endswith("_id")]
@@ -205,7 +208,7 @@ async def _placement_answers(db: AsyncSession, user_id, start, end, limit) -> li
 async def collect(db: AsyncSession, user_id: uuid.UUID | None, kind: str, since: date | None, until: date | None,
                   limit: int) -> list[ActionEntry]:
     start, end = _window(since, until)
-    rows: list[tuple] = []   # (время, user_id, вид, заголовок, подробности)
+    rows: list[tuple] = []   # (время, user_id, вид, заголовок, подробности[, устройство])
     if kind in ("all", "answer"):
         rows += await _task_answers(db, user_id, start, end, limit)
         rows += await _placement_answers(db, user_id, start, end, limit)
@@ -216,7 +219,7 @@ async def collect(db: AsyncSession, user_id: uuid.UUID | None, kind: str, since:
                 UserAction.route.not_in(ANSWER_ROUTES), and_(UserAction.route.in_(ANSWER_ROUTES), UserAction.status >= 400)))
         for a in (await db.scalars(_bounded(query, UserAction.created_at, UserAction.user_id, user_id,
                                             start, end, limit))).all():
-            rows.append((a.created_at, a.user_id, "action", *_action_line(a)))
+            rows.append((a.created_at, a.user_id, "action", *_action_line(a), device_text((a.params or {}).get("device"))))
     if kind in ("all", "event"):
         query = select(AnalyticsEvent).where(AnalyticsEvent.user_id.is_not(None))
         if kind == "all":
@@ -248,8 +251,9 @@ async def collect(db: AsyncSession, user_id: uuid.UUID | None, kind: str, since:
     people = {uid: (email, group) for uid, email, group in (await db.execute(
         select(User.id, User.email, User.experiment_group).where(User.id.in_(ids)))).all()} if ids else {}
     return [ActionEntry(at=at, user_id=uid, user=mask_email(people.get(uid, (None, None))[0]),
-                        group=people.get(uid, (None, None))[1], kind=k, title=title, details=details)
-            for at, uid, k, title, details in rows]
+                        group=people.get(uid, (None, None))[1], kind=k, title=title, details=details,
+                        device=device[0] if device else None)
+            for at, uid, k, title, details, *device in rows]
 
 
 @router.get("", response_model=list[ActionEntry])
@@ -270,10 +274,11 @@ async def export_actions(user_id: uuid.UUID | None = None, kind: Kind = "all", s
     entries = await collect(db, user_id, kind, since, until, limit)
     out = io.StringIO()
     writer = csv.writer(out, delimiter=";")
-    writer.writerow(["Когда (UTC)", "Ученик", "id ученика", "Группа", "Вид", "Действие", "Подробности"])
+    writer.writerow(["Когда (UTC)", "Ученик", "id ученика", "Группа", "Вид", "Действие", "Подробности",
+                     "Устройство"])
     for e in entries:
         writer.writerow([e.at.isoformat(timespec="seconds"), e.user or "", e.user_id or "", e.group or "", e.kind,
-                         e.title, e.details])
+                         e.title, e.details, e.device or ""])
     audit(db, staff, "actions.export", "user" if user_id else None, user_id, {"kind": kind, "rows": len(entries)})
     await db.commit()
     # BOM — чтобы Excel сразу открыл кириллицу

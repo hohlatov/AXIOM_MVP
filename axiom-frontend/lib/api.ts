@@ -29,6 +29,12 @@ export function isAmbiguousAnswer(e: unknown): e is ApiError {
  */
 const CSRF_HEADERS = { "X-Requested-With": "axiom" } as const;
 
+/** Ширина окна для журнала действий (backend, app/core/device.py): по ней видно, на каком экране случилась ошибка. */
+function viewportHeader(method = "GET"): Record<string, string> {
+  if (typeof window === "undefined" || method.toUpperCase() === "GET") return {};
+  return window.innerWidth > 0 ? { "X-Viewport-Width": String(Math.round(window.innerWidth)) } : {};
+}
+
 /**
  * Есть ли у браузера сессия. Backend рядом с httpOnly-cookie ставит читаемый маркер axiom_session=1 (это не секрет).
  * По нему решаем, стоит ли пробовать /auth/refresh: иначе каждый анонимный посетитель дёргал бы его и съедал лимит
@@ -117,6 +123,7 @@ export async function apiFetch<T>(
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...CSRF_HEADERS,
+    ...viewportHeader(options.method),
     ...(options.headers as Record<string, string> | undefined),
   };
 
