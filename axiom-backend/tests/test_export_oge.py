@@ -34,3 +34,13 @@ def test_tasks_without_the_inequality_are_marked_hidden():
     assert broken_reason(13, "Решите неравенство и укажите номер рисунка, на котором изображено множество его решений.")
     assert broken_reason(13, "Решите неравенство $2x - 3 > 5$ и укажите номер рисунка.") is None
     assert broken_reason(9, "Решите уравнение") is None
+
+
+def test_number_6_with_an_endless_answer_is_marked_hidden():
+    r"""№6: ответ 72/7 записан как 10,285, а об округлении в условии ни слова. На ОГЭ таких ответов нет."""
+    from scripts.export_oge import broken_reason
+
+    text = r"Найдите значение выражения $$\frac{1}{\frac{1}{18} + \frac{1}{24}}$$."
+    assert broken_reason(6, text, r"$$\frac{72}{7} \approx 10,285$$.\nОтвет: 10,285.")
+    assert broken_reason(6, text, r"$$\frac{69}{8} = 8,625$$.\nОтвет: 8,625.") is None
+    assert broken_reason(14, "Ответ округлите до целых.", r"$$x \approx 57$$") is None

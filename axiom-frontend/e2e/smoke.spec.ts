@@ -48,6 +48,33 @@ test("без входа защищённая страница ведёт на /l
   await expect(page).toHaveURL(/\/login$/);
 });
 
+/** Диагностика с подставными ответами сервера: одно задание, дальше – по сценарию. */
+async function placement(page: Page, replies: { start: unknown[]; answer?: string; finish: number[] }) {
+  await page.route("**/api/v1/placement**", async (route) => {
+    const request = route.request();
+    const headers = { "access-control-allow-origin": (await request.headerValue("origin")) ?? "*", "access-control-allow-credentials": "true",
+      "access-control-allow-headers": (await request.headerValue("access-control-request-headers")) ?? "*" };
+    if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers });
+    const url = request.url();
+    if (url.endsWith("/answer")) {
+      return replies.answer ? route.fulfill({ status: 409, headers, json: { detail: replies.answer } })
+        : route.fulfill({ headers, json: PLACEMENT_DONE });
+    }
+    if (url.endsWith("/finish")) {
+      const status = replies.finish.shift()!;
+      return route.fulfill({ status, headers, json: status === 200 ? PLACEMENT_RESULT : { detail: "нет связи" } });
+    }
+    return route.fulfill({ headers, json: replies.start.shift() });
+  });
+  await page.goto("/placement");
+  await page.getByRole("button", { name: "Поехали" }).click();
+}
+const PLACEMENT_STEP = { id: "p", task: { id: "t", topic: "Уравнения", question: "Реши x + 1 = 3", options: null }, question: null,
+  answered: 27, total: 28, remaining_minutes: 1, comment: null, done: false };
+const PLACEMENT_DONE = { ...PLACEMENT_STEP, task: null, answered: 28, remaining_minutes: 0, done: true };
+const PLACEMENT_RESULT = { id: "p", scores: {}, strong: ["Уравнения"], growth: [], comment: "Готово", xp_awarded: 0, oge: null };
+const PLACEMENT_TITLE = "Вот что мы узнали";
+
 test("неверный пароль: ошибка на форме, ученик остаётся на /login", async ({ page }) => {
   await page.goto("/login");
   await page.getByLabel("Email").fill(`e2e_nobody_${stamp}@example.com`);
@@ -733,6 +760,37 @@ test("решаем вместе: пошаговый разбор задания 
   await together.getByLabel("Твой шаг").fill("не знаю, с чего начать");
   await together.getByRole("button", { name: "Дальше" }).click();
   await expect(together.locator("li")).toHaveCount(3, { timeout: 30_000 });   // вопрос, шаг ученика, следующая реплика
+});
+
+test("диагностика: связь пропала после последнего ответа – «Поехали» показывает итог", async ({ session: page }) => {
+  await placement(page, { start: [PLACEMENT_DONE], finish: [200] });
+  await expect(page.getByRole("heading", { name: PLACEMENT_TITLE })).toBeVisible();
+});
+
+test("диагностика: итог не посчитался с первого раза – его можно открыть кнопкой", async ({ session: page }) => {
+  await placement(page, { start: [PLACEMENT_STEP], finish: [500, 200] });
+  await page.getByLabel("Ответ").fill("2");
+  await page.getByRole("button", { name: "Ответить" }).click();
+  await expect(page.getByRole("heading", { name: "Все ответы сохранены" })).toBeVisible();
+  await expect(page.getByText("Не получилось подвести итог")).toBeVisible();
+  await page.getByRole("button", { name: "Показать итог" }).click();
+  await expect(page.getByRole("heading", { name: PLACEMENT_TITLE })).toBeVisible();
+});
+
+test("диагностика: ответ сохранился, а подтверждение потерялось – проверка продолжается с нужного места", async ({ session: page }) => {
+  const next = { ...PLACEMENT_STEP, answered: 26, task: { ...PLACEMENT_STEP.task, id: "t2", question: "Следующее задание" } };
+  await placement(page, { start: [PLACEMENT_STEP, next], answer: "Это задание сейчас не выдано", finish: [] });
+  await page.getByLabel("Ответ").fill("2");
+  await page.getByRole("button", { name: "Ответить" }).click();
+  await expect(page.getByText("Следующее задание")).toBeVisible();
+  await expect(page.getByLabel("Ответ")).toHaveValue("");
+});
+
+test("диагностика: её уже завершили в другой вкладке – ответ открывает итог", async ({ session: page }) => {
+  await placement(page, { start: [PLACEMENT_STEP], answer: "Диагностика уже завершена", finish: [200] });
+  await page.getByLabel("Ответ").fill("2");
+  await page.getByRole("button", { name: "Ответить" }).click();
+  await expect(page.getByRole("heading", { name: PLACEMENT_TITLE })).toBeVisible();
 });
 
 test("пятиминутка: с главной одной кнопкой — пять заданий по одному, итог и серия", async ({ session: page }) => {

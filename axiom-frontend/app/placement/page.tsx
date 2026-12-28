@@ -33,13 +33,15 @@ export default function PlacementPage() {
   const [error, setError] = useState<string | null>(null);
   const [confirmFinish, setConfirmFinish] = useState(false);
 
-  async function start() {
+  /** Начать или продолжить с того места, которое помнит сервер. Все ответы уже там – сразу итог. */
+  async function start(resync = false) {
     setBusy(true);
     setError(null);
     try {
       const s = await apiFetch<PlacementStep>("/api/v1/placement", { method: "POST" });
-      track("placement_started", { resumed: s.answered > 0, engine: s.question ? "oge" : "path" });
+      if (!resync && !s.done) track("placement_started", { resumed: s.answered > 0, engine: s.question ? "oge" : "path" });
       setStep(s);
+      if (s.done) await finish(s.id);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Не получилось начать диагностику");
     } finally {
@@ -79,15 +81,18 @@ export default function PlacementPage() {
       });
       setAnswer("");
       setConfirmFinish(false);
-      if (next.done) {
-        await finish(next.id);
-      } else {
-        setStep(next);
-      }
+      setStep(next);
+      if (next.done) await finish(next.id);
     } catch (err) {
       if (err instanceof ApiError && err.status === 409 && /обновилась/.test(err.message)) {
         setStep(null);      // версия её диагностики сменилась — начинаем заново с экрана «Поехали»
         setError(err.message);
+      } else if (err instanceof ApiError && err.status === 409 && /не выдано/.test(err.message)) {
+        setAnswer("");
+        setConfirmFinish(false);      // ответ сохранился ещё в прошлый раз, до нас не дошло только подтверждение
+        await start(true);
+      } else if (err instanceof ApiError && err.status === 409 && /уже завершена/.test(err.message)) {
+        await finish(step.id);      // завершена раньше или в другой вкладке: повторный запрос отдаёт тот же итог
       } else {
         setError(clarification(err, "placement")
           ?? (err instanceof ApiError && err.status === 503 ? err.message : "Не получилось отправить ответ. Проверь соединение"));
@@ -115,7 +120,7 @@ export default function PlacementPage() {
             </p>
             {error && <p className="mt-3 text-sm text-brick">{error}</p>}
             <div className="mt-5 flex gap-3">
-              <Button onClick={start} disabled={busy}>
+              <Button onClick={() => start()} disabled={busy}>
                 {busy ? "Подбираем задания…" : "Поехали"}
               </Button>
               <Link
@@ -124,6 +129,15 @@ export default function PlacementPage() {
               >
                 Назад
               </Link>
+            </div>
+          </div>
+        ) : step.done ? (
+          <div>
+            <h1 className="font-display font-semibold tracking-tight text-2xl text-ink">Все ответы сохранены</h1>
+            <p className="mt-3 text-base text-muted">Осталось подвести итог.</p>
+            {error && <p role="alert" className="mt-3 text-sm text-brick">{error}</p>}
+            <div className="mt-5">
+              <Button onClick={() => finish(step.id)} disabled={busy}>{busy ? "Подводим итог…" : "Показать итог"}</Button>
             </div>
           </div>
         ) : step.question ? (

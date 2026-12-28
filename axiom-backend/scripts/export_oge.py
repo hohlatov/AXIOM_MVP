@@ -109,11 +109,14 @@ def _grading(t: dict) -> dict:
     return out
 
 
-def broken_reason(number: int, condition: str) -> str | None:
-    """Задание, которое нельзя решить по тексту: у части №13 в банке условие без самого неравенства
-    («Решите неравенство и укажите номер рисунка…»). Такие задания помечаем — импорт снимает их с выдачи."""
+def broken_reason(number: int, condition: str, solution: str = "") -> str | None:
+    """Задание, которое ученику не показываем; импорт снимает такие с выдачи.
+    №13: условие без самого неравенства («Решите неравенство и укажите номер рисунка…»), по тексту его не решить.
+    №6: ответ — бесконечная дробь, округлённая без просьбы в условии (72/7 → 10,285); на ОГЭ таких не бывает."""
     if number == 13 and condition.strip().startswith("Решите неравенство") and not re.search(r"\d", condition):
         return "В условии нет самого неравенства: ждёт правки в банке"
+    if number == 6 and r"\approx" in solution:
+        return "Ответ округлён, а в условии об этом не сказано: ждёт правки в банке"
     return None
 
 
@@ -211,7 +214,7 @@ def build(raw: list[dict], bank_version: str) -> dict:
             "answer": answer_text(t.get("answer")), "solution": clean_signs(plain_tex(t.get("solution", ""))),
             "visual": visual or None, "context_key": None,
             "grading": _grading(t) if part2 else None,
-            **({"hidden": reason} if (reason := broken_reason(n, t.get("condition", ""))) else {}),
+            **({"hidden": reason} if (reason := broken_reason(n, t.get("condition", ""), t.get("solution") or "")) else {}),
         })
     ids = [t["external_id"] for t in tasks]
     duplicates = {i for i in ids if ids.count(i) > 1}

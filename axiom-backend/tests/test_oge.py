@@ -148,6 +148,14 @@ def test_cleaning_keeps_ids_answers_and_grading(monkeypatch):
     assert "oge-9-702d3ebeb3abc339" in {t["external_id"] for t in BANK["tasks"]}     # id, который уже есть у учеников
 
 
+def test_number_6_answers_are_exact_numbers():
+    """Ответ, который не записать конечной десятичной дробью, на ОГЭ в №6 не бывает: такие задания сняты с выдачи."""
+    hidden = {t["answer"] for t in BANK["tasks"] if t["oge_number"] == 6 and t.get("hidden")}
+    assert hidden == {"1.133", "10.285", "2.433", "1.071", "4.381", "12.133", "5.704", "2.393"}
+    shown = [t for t in BANK["tasks"] if t["oge_number"] == 6 and not t.get("hidden")]
+    assert len(shown) == 77 and {"0.125", "8.625", "9.375"} <= {t["answer"] for t in shown}
+
+
 def test_bank_has_every_number_and_complete_blocks():
     numbers = {t["oge_number"] for t in BANK["tasks"]}
     assert numbers == set(range(1, 26))
@@ -320,6 +328,32 @@ async def test_mistake_analog_is_the_same_oge_number(client):
     review = (await client.post(f"/api/v1/mistakes/{mistake_id}/review", headers=headers)).json()
     analog = review["analog_task"]
     assert analog["oge_number"] == 14 and analog["id"] != str(t.id)
+
+
+async def test_mistake_on_a_withdrawn_task_can_still_be_worked_off(client):
+    """Задание сняли с выдачи, а ошибка по нему осталась: журнал её показывает, аналог берётся из неснятых."""
+    headers = await login(client)
+    t = await oge_task(6)
+    answered = await client.post("/api/v1/oge/answer", headers=headers, json={"task_id": str(t.id), "answer": "-99999"})
+    mistake_id = answered.json()["mistake_id"]
+
+    async def set_disabled(value):
+        async with db_session.AsyncSessionLocal() as db:
+            (await db.get(TrainerTask, t.id)).disabled_at = value
+            await db.commit()
+
+    await set_disabled(datetime.now(timezone.utc))
+    try:
+        listed = (await client.get("/api/v1/mistakes", headers=headers)).json()
+        assert [m["id"] for m in listed] == [mistake_id]
+        review = await client.post(f"/api/v1/mistakes/{mistake_id}/review", headers=headers)
+        assert review.status_code == 200
+        analog = review.json()["analog_task"]
+        assert analog["oge_number"] == 6 and analog["id"] != str(t.id)
+        async with db_session.AsyncSessionLocal() as db:
+            assert (await db.get(TrainerTask, uuid.UUID(analog["id"]))).disabled_at is None
+    finally:
+        await set_disabled(None)
 
 
 async def test_similar_task_shares_the_subtopic_hides_the_answer_and_records_nothing(client):
