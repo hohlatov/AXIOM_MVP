@@ -25,6 +25,7 @@ from app.api.v1.practice import (
 from app.core import ai_budget, idempotency
 from app.core import answer_notation as notation
 from app.core import oge_topics
+from app.core import placement_oge as PO
 from app.core.experiment import help_guard
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
@@ -94,7 +95,7 @@ async def _evidence(db: AsyncSession, user: User) -> dict:
         .order_by(LearningSession.finished_at.desc()).limit(1))
     if plan and (result := plan.get("result")):
         placement = {"numbers": {str(x["number"]): x["status"] for x in result.get("numbers") or [] if x.get("status")},
-                     "geometry_risk": bool((result.get("geometry") or {}).get("risk"))}
+                     "geometry_risk": PO.geometry_risk(result)}
     completed = [{"lesson_id": p["topic"], "completed_at": _ms(at), "correct": p.get("correct", 0), "total": p.get("total", 0)}
                  for p, at in await db.execute(
                      select(LearningSession.plan, LearningSession.finished_at)

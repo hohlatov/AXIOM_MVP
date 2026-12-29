@@ -16,6 +16,7 @@ NUMBER_TOPIC: dict[int, str] = {n: t for t, n in CARD_TOPICS.items()}
 # strong — оба задания номера; basic — одно из двух; partial — задание ОГЭ не вышло, проба решена; gap — ничего
 STATUS_SCORE = {"strong": 2, "basic": 1, "partial": 1, "gap": 0}
 MAX_QUESTIONS = 28
+GEOMETRY_NUMBERS = 5               # номера 15–19
 SECONDS_PER_QUESTION = 50          # у неё «20–25 минут» на 28 заданий
 
 
@@ -29,6 +30,13 @@ def topic_scores(result: dict) -> dict[str, int]:
     return scores
 
 
+def geometry_risk(result: dict) -> bool:
+    """Риск по геометрии – только когда проверены все пять номеров. Движок сравнивает с порогом сумму по проверенным,
+    и у завершившего досрочно она мала, даже если решено всё."""
+    geometry = result.get("geometry") or {}
+    return bool(geometry.get("risk")) and int(geometry.get("checked") or 0) >= GEOMETRY_NUMBERS
+
+
 def summary(result: dict) -> str:
     """Фраза итога на «ты», как весь сайт. Числа и пороги — движка; его собственная фраза (result["summary"]) — на «вы»."""
     checked = int(result.get("checked_numbers") or 0)
@@ -38,7 +46,7 @@ def summary(result: dict) -> str:
     text = (f"Предварительный уровень — «{level}». Скорее всего, ты решишь около {float(result.get('expected_points') or 0):.0f} "
             f"из {checked} проверенных заданий первой части (номера 6–19). Это оценка по одному-двум заданиям на номер, "
             "она уточнится, когда начнёшь тренироваться.")
-    if (result.get("geometry") or {}).get("risk"):
+    if geometry_risk(result):
         text += " Обрати внимание на геометрию: для положительной отметки на ОГЭ нужны баллы за геометрические задания."
     return text
 
