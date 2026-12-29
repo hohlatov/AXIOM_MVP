@@ -221,8 +221,9 @@ def _oge_result_out(s: LearningSession, plan: dict, xp_awarded: int) -> Placemen
 
     def number(x: dict) -> PlacementNumberOut:
         n = int(x.get("number") or 0)
+        note = PO.NOT_CHECKED_NOTE if x.get("status") == "not_checked" else str(x.get("note") or "")
         return PlacementNumberOut(number=n, title=str(x.get("title") or ""), status=str(x.get("status") or ""),
-                                  status_title=str(x.get("status_title") or ""), note=str(x.get("note") or ""),
+                                  status_title=str(x.get("status_title") or ""), note=note,
                                   topic=PO.NUMBER_TOPIC.get(n), practice=n in practice)
 
     oge = PlacementOgeOut(
@@ -365,7 +366,8 @@ async def answer_placement(placement_id: uuid.UUID, payload: PlacementAnswerIn,
 async def finish_placement(placement_id: uuid.UUID, user: User = Depends(get_current_user),
                            db: AsyncSession = Depends(get_db)):
     """Итог диагностики: по каждой ступени 0–2 верных, сильные стороны, точки роста.
-    Прерванная на середине диагностика тоже даёт результат — по отвеченным ступеням.
+    Прерванная на середине диагностика тоже даёт результат — по отвеченным ступеням, а по номерам ОГЭ — по законченным
+    номерам; пока не закончен ни один — 409, проверка остаётся открытой.
     Идемпотентно: 50 XP начисляются один раз за всю историю ученика.
     Закрытая без итога (по сроку или из-за смены версии) — 409: пустой итог выглядел бы как настоящий."""
     s = await _own_placement(db, user, placement_id)
@@ -375,8 +377,12 @@ async def finish_placement(placement_id: uuid.UUID, user: User = Depends(get_cur
     xp_awarded = 0
     if _is_oge(s):
         if s.status == "active":
+            finished = PO.finished_answers(plan)
+            if not finished:
+                raise HTTPException(status_code=status.HTTP_409_CONFLICT,
+                                    detail="Пока не проверен ни один номер. Продолжи проверку")
             try:
-                result = plan.get("result") or (await _engine(plan, finish=True)).get("result") or {}
+                result = plan.get("result") or (await _engine({**plan, "answers": finished}, finish=True)).get("result") or {}
             except _Outdated:
                 raise await _close_outdated(db, s)
             plan["result"], plan["scores"] = result, PO.topic_scores(result)
