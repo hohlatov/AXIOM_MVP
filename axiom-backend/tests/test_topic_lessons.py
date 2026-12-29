@@ -1,6 +1,7 @@
 """Раздел «Уроки» (app/api/v1/topic_lessons.py): урок и его токены хранит наш сервер, счёт и зачёт считает он же.
 Движок Валентины подменён: его поведение проверяют её тесты, здесь — наша обвязка."""
 import json
+from datetime import datetime, timezone
 
 import pytest
 from sqlalchemy import select, update
@@ -123,6 +124,18 @@ async def test_recommendation_and_catalogue(client, auth_headers, engine):
     assert engine.last("topic_recommend") == {"attempts": [], "oge": [], "placement": None, "completed": []}
     numbers = (await client.get(f"{URL}/catalogue", headers=headers)).json()["numbers"]
     assert [x["id"] for x in numbers[0]["lessons"]] == ["6-1", "6-2"]
+
+
+@pytest.mark.parametrize("checked, risk", [(2, False), (5, True)])
+async def test_recommendation_gets_geometry_risk_only_when_all_five_are_checked(client, auth_headers, engine, checked, risk):
+    headers, _ = auth_headers
+    result = {"numbers": [{"number": 15, "status": "strong"}], "geometry": {"checked": checked, "risk": True}}
+    async with db_session.AsyncSessionLocal() as db:
+        db.add(LearningSession(user_id=(await db.scalar(select(User))).id, subject="math", mode="placement", status="completed",
+                               plan={"result": result, "scores": {}}, finished_at=datetime.now(timezone.utc)))
+        await db.commit()
+    await client.get(URL, headers=headers)
+    assert engine.last("topic_recommend")["placement"] == {"numbers": {"15": "strong"}, "geometry_risk": risk}
 
 
 async def test_lesson_hides_tokens_and_resumes_on_the_same_step(client, auth_headers, engine):

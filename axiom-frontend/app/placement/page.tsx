@@ -332,7 +332,8 @@ function OgeResult({ result }: { result: PlacementResult }) {
   const oge = result.oge!;
   // завершили досрочно: о номерах, которые не проверяли, ничего не утверждаем
   const partial = oge.numbers.some((n) => n.status === "not_checked");
-  const geometryChecked = oge.numbers.some((n) => n.number >= 15 && n.status !== "not_checked");
+  const geometry = oge.numbers.filter((n) => n.number >= 15);
+  const geometryChecked = geometry.filter((n) => n.status !== "not_checked").length;
   const legend = (["strong", "basic", "partial", "gap", "not_checked"] as const)
     .map((s) => oge.numbers.find((n) => n.status === s)).filter((n): n is PlacementNumber => !!n && !!n.note);
   return (
@@ -352,7 +353,8 @@ function OgeResult({ result }: { result: PlacementResult }) {
         <div className={`rounded-card border p-4 ${oge.geometry_risk ? "border-brick/40 bg-brick-soft" : "border-hairline bg-card"}`}>
           <p className="text-xs text-muted">Геометрия (15–19)</p>
           <p className={`mt-1 text-lg font-semibold ${oge.geometry_risk ? "text-brick" : "text-ink"}`}>
-            {!geometryChecked ? "Не проверена" : oge.geometry_risk ? "В зоне риска" : "Без явного риска"}
+            {!geometryChecked ? "Не проверена" : geometryChecked < geometry.length ? `Проверено ${geometryChecked} из ${geometry.length}`
+              : oge.geometry_risk ? "В зоне риска" : "Без явного риска"}
           </p>
         </div>
       </section>

@@ -228,7 +228,7 @@ def _oge_result_out(s: LearningSession, plan: dict, xp_awarded: int) -> Placemen
     oge = PlacementOgeOut(
         level=str((result.get("level") or {}).get("title") or ""), expected_points=float(result.get("expected_points") or 0),
         max_points=int(result.get("max_points") or 0), checked_numbers=int(result.get("checked_numbers") or 0),
-        geometry_risk=bool((result.get("geometry") or {}).get("risk")), summary=PO.summary(result),
+        geometry_risk=PO.geometry_risk(result), summary=PO.summary(result),
         route=[number(x) for x in result.get("route") or []], numbers=[number(x) for x in result.get("numbers") or []])
     return PlacementResultOut(id=s.id, scores=scores, strong=strong, growth=growth, comment=oge.summary,
                               xp_awarded=xp_awarded, oge=oge)

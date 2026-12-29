@@ -893,6 +893,27 @@ test("диагностика: до первого ответа завершат�
   await expect(page.getByRole("button", { name: "Завершить досрочно" })).toHaveCount(0);
 });
 
+test("диагностика: после первого ответа её можно завершить досрочно", async ({ session: page }) => {
+  await placement(page, { start: [{ ...OGE_STEP, answered: 1 }], finish: [] });
+  await expect(page.getByRole("button", { name: "Завершить досрочно" })).toBeVisible();
+});
+
+test("диагностика: геометрия проверена частично – сколько номеров, а не вывод о риске", async ({ session: page }) => {
+  const strong = [15, 16].map((number) => ({ ...OGE_STRONG, number }));
+  const skipped = [17, 18, 19].map((number) => ({ ...OGE_GEOMETRY, number }));
+  await placement(page, { start: [OGE_STEP], finish: [200], result: ogeResult([...strong, ...skipped]) });
+  await answerPlacement(page);
+  await expect(page.getByText("Проверено 2 из 5")).toBeVisible();
+  await expect(page.getByText(/В зоне риска|Без явного риска|Не проверена/)).toHaveCount(0);
+});
+
+test("диагностика: геометрия проверена целиком и слабая – «В зоне риска»", async ({ session: page }) => {
+  const result = ogeResult([15, 16, 17, 18, 19].map((number) => ({ ...OGE_NUMBER, number })));
+  await placement(page, { start: [OGE_STEP], finish: [200], result: { ...result, oge: { ...result.oge, geometry_risk: true } } });
+  await answerPlacement(page);
+  await expect(page.getByText("В зоне риска")).toBeVisible();
+});
+
 test("диагностика: завершил досрочно – о непроверенных номерах выводов нет", async ({ session: page }) => {
   await placement(page, { start: [OGE_STEP], finish: [200], result: ogeResult([OGE_STRONG, OGE_GEOMETRY]) });
   await page.getByRole("button", { name: "Завершить досрочно" }).click();
@@ -901,11 +922,12 @@ test("диагностика: завершил досрочно – о непр�
   await expect(page.getByText("Проверка завершена досрочно")).toBeVisible();
   await expect(page.getByText("Не проверена", { exact: true })).toBeVisible();
   await expect(page.getByText("Проверенные номера решены уверенно")).toBeVisible();
+  await expect(page.getByText("Остальные можно проверить на вариантах ОГЭ")).toBeVisible();
   await expect(page.getByText(/Первая часть решается уверенно|Без явного риска|Проверка пройдена/)).toHaveCount(0);
 });
 
 test("диагностика: пройдена до конца и всё верно – прежний итог", async ({ session: page }) => {
-  await placement(page, { start: [OGE_STEP], finish: [200], result: ogeResult([OGE_STRONG, { ...OGE_GEOMETRY, status: "strong", status_title: "Уверенно" }]) });
+  await placement(page, { start: [OGE_STEP], finish: [200], result: ogeResult([9, 15, 16, 17, 18, 19].map((number) => ({ ...OGE_STRONG, number }))) });
   await answerPlacement(page);
   for (const text of ["Проверка пройдена", "Первая часть решается уверенно", "Без явного риска"]) await expect(page.getByText(text)).toBeVisible();
 });

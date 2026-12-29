@@ -161,7 +161,7 @@ async def test_placement_by_oge_numbers_marks_the_path(client, headers, engine):
 
 def test_summary_speaks_to_the_pupil_informally():
     """Фраза движка обращается на «вы», сайт — на «ты»: текст итога собираем сами из его чисел."""
-    result = {"level": {"title": "Начальный"}, "expected_points": 1.4, "checked_numbers": 14, "geometry": {"risk": True},
+    result = {"level": {"title": "Начальный"}, "expected_points": 1.4, "checked_numbers": 14, "geometry": {"checked": 5, "risk": True},
               "summary": "вы, вероятно, решите"}
     text = PO.summary(result)
     assert text.startswith("Предварительный уровень — «Начальный». Скорее всего, ты решишь около 1 из 14 проверенных заданий")
@@ -171,6 +171,19 @@ def test_summary_speaks_to_the_pupil_informally():
     assert empty == "Диагностика завершена до первого ответа. Пройди её, чтобы получить свой маршрут."
     for t in (text, empty):
         assert not re.search(r"\b(вы|вас|вам|ваш\w*|\w+йте(сь)?|\w+[её]те(сь)?|реш\w*ите)\b", t, re.I)
+
+
+@pytest.mark.parametrize("checked, engine_risk, risk", [(1, True, False), (4, True, False), (5, True, True), (5, False, False)])
+async def test_geometry_risk_needs_all_five_numbers(client, headers, engine, monkeypatch, checked, engine_risk, risk):
+    """Движок ставит риск по сумме проверенных номеров: у решившего один-два верно она тоже мала. Вывод – только по пяти."""
+    result = {**engine.result([]), "checked_numbers": 9 + checked,
+              "geometry": {"expected_points": 0.95, "checked": checked, "risk": engine_risk}}
+    monkeypatch.setattr(engine, "result", lambda answers: result)
+    step = await post(client, headers, "/api/v1/placement")
+    await answer(client, headers, step, "1")
+    oge = (await post(client, headers, f"/api/v1/placement/{step['id']}/finish"))["oge"]
+    assert oge["geometry_risk"] is risk
+    assert ("геометри" in oge["summary"]) is risk
 
 
 async def test_resume_and_path_brief(client, headers, engine):
