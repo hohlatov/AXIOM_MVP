@@ -17,6 +17,8 @@ NUMBER_TOPIC: dict[int, str] = {n: t for t, n in CARD_TOPICS.items()}
 STATUS_SCORE = {"strong": 2, "basic": 1, "partial": 1, "gap": 0}
 MAX_QUESTIONS = 28
 GEOMETRY_NUMBERS = 5               # номера 15–19
+# её пояснение («завершена до этого номера») неверно для номера, прерванного между двумя заданиями
+NOT_CHECKED_NOTE = "Проверка завершена раньше, чем номер проверен до конца."
 SECONDS_PER_QUESTION = 50          # у неё «20–25 минут» на 28 заданий
 
 
@@ -28,6 +30,16 @@ def topic_scores(result: dict) -> dict[str, int]:
         if topic and item.get("status") in STATUS_SCORE:
             scores[topic] = STATUS_SCORE[item["status"]]
     return scores
+
+
+def finished_answers(plan: dict) -> list[dict]:
+    """Ответы по законченным номерам. Завершили между двумя заданиями номера — его ответ в итог не идёт: движок оценил бы
+    номер по одному заданию, а пояснение говорит о двух."""
+    answers = plan.get("answers") or []
+    question = plan.get("question") or {}
+    if answers and question.get("number") == answers[-1].get("number"):
+        return answers[:-1]
+    return answers
 
 
 def geometry_risk(result: dict) -> bool:

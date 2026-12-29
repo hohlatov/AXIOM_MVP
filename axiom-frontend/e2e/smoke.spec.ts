@@ -887,15 +887,18 @@ test("диагностика: новая проверка после закры�
   await expect(page.getByRole("button", { name: "Показать результат" })).toHaveCount(0);
 });
 
-test("диагностика: до первого ответа завершать нечего – есть только «Прервать»", async ({ session: page }) => {
-  await placement(page, { start: [{ ...OGE_STEP, answered: 0 }], finish: [] });
+const ogeStepAt = (number_index: number, answered: number) => ({ ...OGE_STEP, answered, question: { ...OGE_STEP.question, number_index } });
+
+for (const answered of [0, 1]) test(`диагностика: первый номер не проверен, ответов ${answered} – есть только «Прервать»`, async ({ session: page }) => {
+  await placement(page, { start: [ogeStepAt(1, answered)], finish: [] });
   await expect(page.getByRole("link", { name: "Прервать" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Завершить досрочно" })).toHaveCount(0);
 });
 
-test("диагностика: после первого ответа её можно завершить досрочно", async ({ session: page }) => {
-  await placement(page, { start: [{ ...OGE_STEP, answered: 1 }], finish: [] });
-  await expect(page.getByRole("button", { name: "Завершить досрочно" })).toBeVisible();
+test("диагностика: после первого номера её можно завершить досрочно", async ({ session: page }) => {
+  await placement(page, { start: [ogeStepAt(2, 2)], finish: [] });
+  await page.getByRole("button", { name: "Завершить досрочно" }).click();
+  await expect(page.getByText("Номера, которые не проверены до конца, будут отмечены как «Не проверено»")).toBeVisible();
 });
 
 test("диагностика: геометрия проверена частично – сколько номеров, а не вывод о риске", async ({ session: page }) => {

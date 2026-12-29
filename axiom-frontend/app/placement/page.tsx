@@ -162,13 +162,13 @@ export default function PlacementPage() {
             <div className="mt-4 text-sm">
               {confirmFinish ? (
                 <div className="rounded-lg border border-hairline bg-card p-4">
-                  <p className="text-ink">Завершить сейчас? Непройденные номера будут отмечены как «Не проверено».</p>
+                  <p className="text-ink">Завершить сейчас? Номера, которые не проверены до конца, будут отмечены как «Не проверено».</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Button onClick={() => void finish(step.id)} disabled={busy}>Показать результат</Button>
                     <Button variant="secondary" onClick={() => setConfirmFinish(false)}>Продолжить проверку</Button>
                   </div>
                 </div>
-              ) : step.answered > 0 && (      // без ответов подводить нечего: уйти можно кнопкой «Прервать»
+              ) : step.question.number_index > 1 && (      // пока не закончен первый номер, подводить нечего: есть «Прервать»
                 <button onClick={() => setConfirmFinish(true)} className="focus-ring font-medium text-muted hover:text-ink">
                   Завершить досрочно
                 </button>

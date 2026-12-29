@@ -180,7 +180,8 @@ async def test_geometry_risk_needs_all_five_numbers(client, headers, engine, mon
               "geometry": {"expected_points": 0.95, "checked": checked, "risk": engine_risk}}
     monkeypatch.setattr(engine, "result", lambda answers: result)
     step = await post(client, headers, "/api/v1/placement")
-    await answer(client, headers, step, "1")
+    for _ in range(2):
+        step = await answer(client, headers, step, "1")
     oge = (await post(client, headers, f"/api/v1/placement/{step['id']}/finish"))["oge"]
     assert oge["geometry_risk"] is risk
     assert ("геометри" in oge["summary"]) is risk
@@ -197,12 +198,44 @@ async def test_resume_and_path_brief(client, headers, engine):
 
 async def test_early_finish_asks_engine_and_gives_no_xp(client, headers, engine):
     step = await post(client, headers, "/api/v1/placement")
-    step = await answer(client, headers, step, "1")
+    for _ in range(2):                                  # №9 проверен обоими заданиями
+        step = await answer(client, headers, step, "1")
     result = await post(client, headers, f"/api/v1/placement/{step['id']}/finish")
-    assert engine.calls[-1]["finish"] is True
-    assert result["xp_awarded"] == 0 and result["scores"] == {"Уравнения": 1}
+    assert engine.calls[-1]["finish"] is True and len(engine.calls[-1]["answers"]) == 2
+    assert result["xp_awarded"] == 0 and result["scores"] == {"Уравнения": 2}
+    skipped = next(n for n in result["oge"]["numbers"] if n["status"] == "not_checked")
+    assert skipped["note"] == "Проверка завершена раньше, чем номер проверен до конца."
+    assert result["oge"]["numbers"][0]["note"] == "…"      # пояснения проверенных номеров – движка
     path = (await client.get("/api/v1/path", headers=headers)).json()
     assert path["placement"]["state"] == "done"
+
+
+async def test_interrupted_number_is_not_checked(client, headers, engine):
+    """Завершил между двумя заданиями №13: второго не показали, значит, вывода о номере нет нигде – ни в итоге, ни в теме."""
+    first = {**engine.QUESTIONS[1], "id": "oge:t13", "number": 13, "step": "oge1", "number_title": "Неравенства"}
+    engine.QUESTIONS = [*engine.QUESTIONS[:2], first, engine.QUESTIONS[2]]
+    step = await post(client, headers, "/api/v1/placement")
+    for _ in range(3):
+        step = await answer(client, headers, step, "1")
+    assert step["question"]["number"] == 13 and not step["done"]
+    result = await post(client, headers, f"/api/v1/placement/{step['id']}/finish")
+    assert [a["question_id"] for a in engine.calls[-1]["answers"]] == ["oge:t9a", "oge:t9b"]
+    assert result["scores"] == {"Уравнения": 2} and result["oge"]["checked_numbers"] == 1
+    async with db_session.AsyncSessionLocal() as db:
+        assert len((await db.get(LearningSession, step["id"])).plan["answers"]) == 3       # сам ответ не потерян
+
+
+async def test_finish_waits_for_the_first_checked_number(client, headers, engine):
+    """Страница, открытая до выкладки: итог просят, когда ни один номер не закончен. Проверка остаётся открытой."""
+    step = await post(client, headers, "/api/v1/placement")
+    for expected in (0, 1):                             # без ответов и посреди первого номера
+        refused = await post(client, headers, f"/api/v1/placement/{step['id']}/finish", expect=409)
+        assert refused["detail"] == "Пока не проверен ни один номер. Продолжи проверку"
+        assert await status_of(step["id"]) == "active"
+        step = await post(client, headers, "/api/v1/placement")
+        assert step["answered"] == expected
+        step = await answer(client, headers, step, "1")
+    assert step["answered"] == 2
 
 
 async def rewind(placement_id, days):
@@ -310,7 +343,8 @@ async def test_placement_finished_early_is_passed(client, headers, engine, fallb
     if fallback:
         await post(client, headers, f"/api/v1/placement/{step['id']}/answer", {"task_id": step["task"]["id"], "answer": None})
     else:
-        await answer(client, headers, step, "1")
+        for _ in range(2):
+            step = await answer(client, headers, step, "1")
     engine.down = False
     await post(client, headers, f"/api/v1/placement/{step['id']}/finish")
     assert await status_of(step["id"]) == "completed"
@@ -323,7 +357,8 @@ async def test_early_finish_without_topic_marks_is_passed(client, headers, engin
     number = {"number": 6, "title": "Числа", "status": "basic", "status_title": "…", "note": "…"}
     monkeypatch.setattr(engine, "result", lambda answers: {**result, "numbers": [number], "checked_numbers": 1})
     step = await post(client, headers, "/api/v1/placement")
-    await answer(client, headers, step, "1")
+    for _ in range(2):
+        step = await answer(client, headers, step, "1")
     first = await post(client, headers, f"/api/v1/placement/{step['id']}/finish")
     assert first["scores"] == {}
     assert await post(client, headers, f"/api/v1/placement/{step['id']}/finish") == first      # повтор — тот же итог
