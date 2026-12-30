@@ -11,7 +11,7 @@ Cloud и т. п.) делается конфигом, а не правкой че
                                        По умолчанию: "chat", если задан OPENAI_BASE_URL
                                        (чужие провайдеры чаще всего поддерживают его),
                                        иначе то, что просит вызывающий.
-  AXIOM_LLM_TIMEOUT                    секунд на один вызов, по умолчанию 60
+  AXIOM_LLM_TIMEOUT                    секунд на один вызов, по умолчанию 60, у GigaChat 35
 
   AXIOM_LLM_PROVIDER=gigachat          GigaChat (Сбер) вместо OpenAI-совместимого API: OpenAI отвечает 403
                                        на запросы с российских серверов (14.10). Тогда нужны:
@@ -28,12 +28,15 @@ response_format: схема тоже идёт в промпт, а из отве�
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import ssl
 import threading
 import time
 import uuid
+from collections import deque
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -44,8 +47,15 @@ GIGACHAT_API_URL = "https://api.giga.chat/v1"
 GIGACHAT_CA_DEFAULT = Path(__file__).resolve().parents[1] / "certs" / "russian_trusted_root_ca.pem"
 
 
+log = logging.getLogger("uvicorn.error")
+
+
 class LLMError(RuntimeError):
     pass
+
+
+class LLMBusy(LLMError):
+    """Модель занята другими запросами: повторять сразу бесполезно."""
 
 
 def provider() -> str:
@@ -98,6 +108,7 @@ def complete(
     schema_name: str = "result",
     api: str = "responses",
     json_fields: dict[str, str] | None = None,
+    queue_seconds: float | None = None,
 ) -> str:
     """Один запрос к модели, возвращает текст ответа.
 
@@ -105,13 +116,14 @@ def complete(
     json_fields — поля ответа при json_mode: {"answer": "text", "visual_spec": "json"} — для провайдеров без
     структурного вывода (GigaChat): поля уходят параметрами функции, "json"-поле модель отдаёт строкой, адаптер
     превращает её в объект (или null). OpenAI их не использует.
+    queue_seconds — сколько ждать очереди к GigaChat (по умолчанию GIGACHAT_QUEUE_SECONDS).
     api — какой вызов предпочитает вызывающий; AXIOM_LLM_API его перекрывает."""
     if not has_key():
         raise LLMError("Не задан ключ LLM (AXIOM_LLM_API_KEY, OPENAI_API_KEY или GIGACHAT_AUTH_KEY).")
     if provider() == "gigachat":
         return _gigachat_complete(user=user, system=system, max_tokens=max_tokens, temperature=temperature,
                                   want_json=json_mode or bool(json_schema), json_schema=json_schema,
-                                  json_fields=json_fields)
+                                  json_fields=json_fields, queue_seconds=queue_seconds)
     client = _make_client()
     model = resolve_model(default_model)
     style = _resolve_api(api)
@@ -162,6 +174,62 @@ def complete(
 _gigachat_token: dict[str, Any] = {"value": None, "expires": 0.0}
 _gigachat_lock = threading.Lock()
 
+# Сбер ограничивает число одновременных запросов: физлицу — один, даже с платным пакетом, юрлицу и ИП — десять
+# (developers.sber.ru/docs/ru/gigachat/limitations, 30.12.2026). Лишние ждут своей очереди в памяти процесса:
+# сервис запущен одним процессом. Очередь короткая: пока запрос ждёт, backend держит соединение с базой, а их у него
+# 15 на весь сайт. За 20 с при обычном ответе в 3–4 с больше шести человек всё равно не дождались бы.
+# Очередь и один ответ вместе (20 + 35) укладываются в таймаут чата в backend (60 с). Проверку и подсказки backend
+# ждёт 45 с: если модель отвечает дольше 25 с после полной очереди, он откажет раньше.
+GIGACHAT_QUEUE_SECONDS = 20.0
+GIGACHAT_QUEUE_SIZE = 6
+GIGACHAT_COACH_QUEUE_SECONDS = 5.0   # модули практики через chat_client: у них есть готовый текст, а запросов к модели до двух подряд
+GIGACHAT_TIMEOUT = "35"
+GIGACHAT_SECOND_TRY_SECONDS = 15.0   # если первый способ занял больше, второй не пробуем: ждут и ученик, и очередь
+GIGACHAT_RETRY_PAUSES = (1.0, 2.0)   # после ответа 429: ключ занят не нами, например старым контейнером при выкладке
+_gigachat_turn = threading.Condition()
+_gigachat_waiting: deque[object] = deque()
+_gigachat_active = 0
+
+
+def _gigachat_streams() -> int:
+    return 10 if (os.getenv("GIGACHAT_SCOPE") or "").strip() in ("GIGACHAT_API_B2B", "GIGACHAT_API_CORP") else 1
+
+
+@contextmanager
+def _gigachat_slot(wait_seconds: float | None = None):
+    """Место для одного ответа модели, в порядке прихода."""
+    import httpx
+
+    global _gigachat_active
+    limit = GIGACHAT_QUEUE_SECONDS if wait_seconds is None else wait_seconds
+    ticket = object()
+    with _gigachat_turn:
+        if len(_gigachat_waiting) >= GIGACHAT_QUEUE_SIZE:
+            log.warning("GigaChat: очередь заполнена")
+            raise LLMBusy("GigaChat: очередь заполнена.")
+        _gigachat_waiting.append(ticket)
+        try:
+            ready = _gigachat_turn.wait_for(
+                lambda: _gigachat_waiting[0] is ticket and _gigachat_active < _gigachat_streams(),
+                timeout=limit)
+            if ready:
+                _gigachat_active += 1
+        finally:
+            _gigachat_waiting.remove(ticket)
+            _gigachat_turn.notify_all()   # первым в очереди стал следующий
+        if not ready:
+            log.warning("GigaChat: очередь не дошла за %.0f с", limit)
+            raise LLMBusy("GigaChat: очередь не дошла вовремя.")
+    try:
+        yield
+    except httpx.TimeoutException as exc:   # модель молчит: повтор снова занял бы место, а ученик уже не ждёт
+        log.warning("GigaChat: %s", type(exc).__name__)
+        raise LLMBusy("GigaChat: нет ответа вовремя.") from exc
+    finally:
+        with _gigachat_turn:
+            _gigachat_active -= 1
+            _gigachat_turn.notify_all()
+
 
 def _gigachat_http():
     import httpx
@@ -169,7 +237,7 @@ def _gigachat_http():
     # Сертификаты GigaChat выпущены УЦ Минцифры — его нет в стандартном наборе, добавляем к системным.
     context = ssl.create_default_context()
     context.load_verify_locations(cafile=os.getenv("GIGACHAT_CA_BUNDLE") or str(GIGACHAT_CA_DEFAULT))
-    return httpx.Client(verify=context, timeout=float(os.getenv("AXIOM_LLM_TIMEOUT", "60")))
+    return httpx.Client(verify=context, timeout=float(os.getenv("AXIOM_LLM_TIMEOUT") or GIGACHAT_TIMEOUT))
 
 
 def _gigachat_access_token(http, *, force: bool = False) -> str:
@@ -184,7 +252,8 @@ def _gigachat_access_token(http, *, force: bool = False) -> str:
         )
         if response.status_code != 200:
             # Тело ответа не логируем целиком: в нём бывает эхо заголовков. Код статуса достаточно для диагностики.
-            raise LLMError(f"GigaChat: не удалось получить токен (HTTP {response.status_code}).")
+            error = LLMBusy if response.status_code == 429 else LLMError
+            raise error(f"GigaChat: не удалось получить токен (HTTP {response.status_code}).")
         data = response.json()
         _gigachat_token["value"] = data["access_token"]
         # expires_at — миллисекунды эпохи
@@ -342,7 +411,7 @@ def _gigachat_fields_function(json_fields: dict[str, str]) -> dict[str, Any]:
 
 def _gigachat_complete(*, user: str, system: str | None, max_tokens: int | None, temperature: float | None,
                        want_json: bool, json_schema: dict[str, Any] | None,
-                       json_fields: dict[str, str] | None = None) -> str:
+                       json_fields: dict[str, str] | None = None, queue_seconds: float | None = None) -> str:
     sys_text = system
     if json_schema:
         sys_text = f"{system}\n\n{schema_hint(json_schema)}" if system else schema_hint(json_schema)
@@ -361,8 +430,13 @@ def _gigachat_complete(*, user: str, system: str | None, max_tokens: int | None,
     else:
         attempts = [_GIGACHAT_JSON_FUNCTION]
     result = ""
-    with _gigachat_http() as http:
+    # Одно место на весь ответ: повтор другим способом не встаёт в очередь второй раз
+    with _gigachat_slot(queue_seconds), _gigachat_http() as http:
+        started = time.monotonic()
         for i, function in enumerate(attempts):
+            if i and time.monotonic() - started > GIGACHAT_SECOND_TRY_SECONDS:
+                log.warning("GigaChat: ответ не подошёл, на повтор нет времени")
+                raise LLMBusy("GigaChat: нет годного ответа вовремя.")
             last = i == len(attempts) - 1
             if function:
                 body.update(functions=[function], function_call={"name": function["name"]})
@@ -373,7 +447,9 @@ def _gigachat_complete(*, user: str, system: str | None, max_tokens: int | None,
             if response.status_code == 422 and not last:
                 continue
             if response.status_code != 200:
-                raise LLMError(f"GigaChat: HTTP {response.status_code}.")
+                log.warning("GigaChat: HTTP %s", response.status_code)
+                error = LLMBusy if response.status_code == 429 else LLMError
+                raise error(f"GigaChat: HTTP {response.status_code}.")
             message = response.json()["choices"][0]["message"]
             if not want_json:
                 return message.get("content") or ""
@@ -444,6 +520,16 @@ def _json_field(value: Any) -> Any:
 
 
 def _gigachat_post(http, body: dict[str, Any]):
+    response = _gigachat_send(http, body)
+    for pause in GIGACHAT_RETRY_PAUSES:
+        if response.status_code != 429:
+            break
+        time.sleep(pause)
+        response = _gigachat_send(http, body)
+    return response
+
+
+def _gigachat_send(http, body: dict[str, Any]):
     response = None
     for attempt in range(2):
         token = _gigachat_access_token(http, force=attempt > 0)
@@ -468,7 +554,7 @@ class _Completions:
         schema = ((response_format or {}).get("json_schema") or {}).get("schema") if kind == "json_schema" else None
         text = complete(user=user, system=system, default_model=model or "gpt-4o-mini", temperature=temperature,
                         max_tokens=max_tokens, json_mode=kind in ("json_object", "json_schema"), json_schema=schema,
-                        api="chat")
+                        api="chat", queue_seconds=GIGACHAT_COACH_QUEUE_SECONDS)
         message = type("Message", (), {"content": text})()
         return type("Completion", (), {"choices": [type("Choice", (), {"message": message})()]})()
 

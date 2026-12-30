@@ -340,6 +340,8 @@ class SkillsService:
                 if not isinstance(parsed, dict) or not parsed:
                     raise ValueError("Модель вернула пустой JSON.")
                 return parsed
+            except llm.LLMBusy:   # своё в очереди уже отждали: ещё две попытки продлили бы ожидание до минуты
+                raise
             except Exception as exc:
                 last_error = exc
         raise RuntimeError(f"Модель не вернула корректный JSON после трёх попыток: {last_error}") from last_error

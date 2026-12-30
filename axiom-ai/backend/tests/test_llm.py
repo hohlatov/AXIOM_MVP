@@ -1,5 +1,7 @@
 import json
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
 import pytest
@@ -328,10 +330,294 @@ def test_gigachat_refreshes_revoked_token_once(giga):
     assert giga.calls[-1][1]["headers"]["Authorization"] == "Bearer tok2"
 
 
-def test_gigachat_errors_raise_llm_error_without_body(giga):
-    giga.chat_statuses = [429]
-    with pytest.raises(llm.LLMError, match="429"):
+def _chat_calls(giga):
+    return sum("completions" in c[0] for c in giga.calls)
+
+
+@pytest.mark.parametrize("status", [400, 402, 500, 503])
+def test_gigachat_errors_raise_llm_error_without_retry(giga, status):
+    giga.chat_statuses = [status]
+    with pytest.raises(llm.LLMError, match=str(status)) as error:
+        llm.complete(user="секрет ученика", default_model="m")
+    assert not isinstance(error.value, llm.LLMBusy) and "секрет" not in str(error.value)
+    assert _chat_calls(giga) == 1
+
+
+@pytest.fixture
+def pauses(monkeypatch):
+    seen = []
+    monkeypatch.setattr(llm.time, "sleep", seen.append)
+    return seen
+
+
+def test_gigachat_429_is_retried_after_pauses(giga, pauses):
+    giga.chat_statuses = [429, 429, 200]
+    assert llm.complete(user="u", default_model="m") == "Ответ"
+    assert pauses == [1.0, 2.0]
+
+
+def test_gigachat_constant_429_is_busy(giga, pauses):
+    giga.chat_statuses = [429] * 9
+    with pytest.raises(llm.LLMBusy, match="429"):
         llm.complete(user="u", default_model="m")
+    assert _chat_calls(giga) == 3
+
+
+def test_skills_do_not_repeat_when_model_is_busy(giga, pauses):
+    from pathlib import Path
+
+    from app.skills import SkillsService
+
+    skills = SkillsService(Path(__file__).resolve().parents[1] / "data" / "kb")
+    giga.chat_statuses = [429] * 9
+    with pytest.raises(llm.LLMBusy):
+        skills._chat_json("sys", {"a": 1}, 0.2)
+    assert _chat_calls(giga) == 3   # одна попытка с двумя повторами после 429, а не три попытки
+
+
+class SlowGigaHTTP(FakeGigaHTTP):
+    """Ответ модели длится, пока тест не разрешит: видно, сколько запросов ушло одновременно и в каком порядке."""
+
+    def __init__(self):
+        super().__init__()
+        self.lock, self.gate = threading.Lock(), threading.Semaphore(0)
+        self.now = self.peak = 0
+        self.order = []
+
+    def post(self, url, **kw):
+        if "oauth" in url:
+            return super().post(url, **kw)
+        with self.lock:
+            self.now += 1
+            self.peak = max(self.peak, self.now)
+            self.order.append(kw["json"]["messages"][-1]["content"])
+        try:
+            assert self.gate.acquire(timeout=10)
+            return super().post(url, **kw)
+        finally:
+            with self.lock:
+                self.now -= 1
+
+
+def _until(condition):
+    end = time.time() + 5
+    while not condition():
+        assert time.time() < end, "не дождались"
+        time.sleep(0.005)
+
+
+@pytest.fixture
+def slow(giga, monkeypatch):
+    http = SlowGigaHTTP()
+    monkeypatch.setattr(llm, "_gigachat_http", lambda: http)
+    yield http
+    for _ in range(50):
+        http.gate.release()
+    _until(lambda: llm._gigachat_active == 0 and not llm._gigachat_waiting)
+
+
+def _ask(pool, text):
+    return pool.submit(llm.complete, user=text, default_model="m")
+
+
+def test_queue_sends_one_request_at_a_time_in_order(slow):
+    with ThreadPoolExecutor(5) as pool:
+        futures = [_ask(pool, "0")]
+        _until(lambda: slow.now == 1)
+        for i in range(1, 5):
+            futures.append(_ask(pool, str(i)))
+            _until(lambda: len(llm._gigachat_waiting) == i)
+        for _ in range(5):
+            slow.gate.release()
+        assert [f.result(10) for f in futures] == ["Ответ"] * 5
+    assert slow.peak == 1 and slow.order == ["0", "1", "2", "3", "4"]
+
+
+def test_queue_lets_company_key_run_ten_at_once(slow, monkeypatch):
+    monkeypatch.setenv("GIGACHAT_SCOPE", "GIGACHAT_API_CORP")
+    with ThreadPoolExecutor(12) as pool:
+        futures = [_ask(pool, str(i)) for i in range(12)]
+        _until(lambda: slow.now == 10 and len(llm._gigachat_waiting) == 2)
+        for _ in range(12):
+            slow.gate.release()
+        assert [f.result(10) for f in futures] == ["Ответ"] * 12
+    assert slow.peak == 10
+
+
+def test_queue_gives_up_after_time_limit_and_stays_usable(slow, monkeypatch):
+    monkeypatch.setattr(llm, "GIGACHAT_QUEUE_SECONDS", 0.05)
+    with ThreadPoolExecutor(1) as pool:
+        first = _ask(pool, "0")
+        _until(lambda: slow.now == 1)
+        with pytest.raises(llm.LLMBusy, match="вовремя"):
+            llm.complete(user="1", default_model="m")
+        slow.gate.release()
+        assert first.result(10) == "Ответ"
+    slow.gate.release()
+    assert llm.complete(user="2", default_model="m") == "Ответ"
+    assert slow.order == ["0", "2"]   # не дождавшийся запрос в модель не ушёл
+
+
+def test_practice_modules_wait_less(slow, monkeypatch):
+    """У модулей практики есть готовый текст: они уходят из очереди раньше ассистента."""
+    monkeypatch.setattr(llm, "GIGACHAT_COACH_QUEUE_SECONDS", 0.05)
+    with ThreadPoolExecutor(1) as pool:
+        first = _ask(pool, "0")
+        _until(lambda: slow.now == 1)
+        started = time.time()
+        with pytest.raises(llm.LLMBusy, match="вовремя"):
+            llm.chat_client().chat.completions.create(messages=[{"role": "user", "content": "1"}])
+        assert time.time() - started < 2
+        slow.gate.release()
+        assert first.result(10) == "Ответ"
+
+
+@pytest.mark.parametrize("scope,streams", [("", 1), ("GIGACHAT_API_PERS", 1), ("опечатка", 1),
+                                           ("GIGACHAT_API_B2B", 10), ("GIGACHAT_API_CORP", 10)])
+def test_streams_follow_key_type(monkeypatch, scope, streams):
+    monkeypatch.setenv("GIGACHAT_SCOPE", scope)
+    assert llm._gigachat_streams() == streams
+
+
+def test_silent_model_is_asked_once_and_frees_the_slot(giga, monkeypatch):
+    import httpx
+    from pathlib import Path
+
+    from app.skills import SkillsService
+
+    skills = SkillsService(Path(__file__).resolve().parents[1] / "data" / "kb")
+    tries = []
+
+    class Silent(FakeGigaHTTP):
+        def post(self, url, **kw):
+            if "oauth" in url:
+                return super().post(url, **kw)
+            tries.append(url)
+            raise httpx.ReadTimeout("молчит")
+    with monkeypatch.context() as patch:
+        patch.setattr(llm, "_gigachat_http", lambda: Silent())
+        with pytest.raises(llm.LLMBusy):
+            skills._chat_json("sys", {"a": 1}, 0.2)
+    assert len(tries) == 1
+    assert llm.complete(user="u", default_model="m") == "Ответ"
+
+
+def test_second_answer_format_keeps_the_same_slot(giga, monkeypatch):
+    entered = []
+    slot = llm._gigachat_slot
+    monkeypatch.setattr(llm, "_gigachat_slot", lambda *a: entered.append(1) or slot(*a))
+    giga.chat_statuses = [422, 200]
+    giga.arguments = {"json": '{"answer": "ok"}'}
+    llm.complete(user="u", default_model="m", json_mode=True, json_fields={"answer": "text"})
+    assert _chat_calls(giga) == 2 and len(entered) == 1
+
+
+def test_no_second_format_after_a_slow_first_answer(giga, monkeypatch):
+    monkeypatch.setattr(llm, "GIGACHAT_SECOND_TRY_SECONDS", -1)
+    giga.chat_statuses = [422, 200]
+    with pytest.raises(llm.LLMBusy):
+        llm.complete(user="u", default_model="m", json_mode=True, json_fields={"answer": "text"})
+    assert _chat_calls(giga) == 1 and llm._gigachat_active == 0
+
+
+def test_full_queue_refuses_at_once(slow, monkeypatch):
+    monkeypatch.setattr(llm, "GIGACHAT_QUEUE_SIZE", 1)
+    with ThreadPoolExecutor(2) as pool:
+        futures = [_ask(pool, "0")]
+        _until(lambda: slow.now == 1)
+        futures.append(_ask(pool, "1"))
+        _until(lambda: len(llm._gigachat_waiting) == 1)
+        started = time.time()
+        with pytest.raises(llm.LLMBusy, match="заполнена"):
+            llm.complete(user="2", default_model="m")
+        assert time.time() - started < 1
+        slow.gate.release()
+        slow.gate.release()
+        assert [f.result(10) for f in futures] == ["Ответ"] * 2
+
+
+def test_slot_is_released_after_any_failure(giga, monkeypatch):
+    monkeypatch.setattr(llm, "GIGACHAT_QUEUE_SECONDS", 0.05)
+    giga.chat_statuses = [500]
+    with pytest.raises(llm.LLMError):
+        llm.complete(user="u", default_model="m")
+
+    def broken():
+        raise ConnectionError("обрыв")
+    with monkeypatch.context() as patch:
+        patch.setattr(llm, "_gigachat_http", broken)
+        with pytest.raises(ConnectionError):
+            llm.complete(user="u", default_model="m")
+    assert llm._gigachat_active == 0
+    assert llm.complete(user="u", default_model="m") == "Ответ"
+
+
+def test_leaving_the_queue_wakes_the_next_one(slow, monkeypatch):
+    """Освободилось сразу несколько мест: первый, уходя из очереди, обязан разбудить следующего."""
+    streams = [1]
+    monkeypatch.setattr(llm, "_gigachat_streams", lambda: streams[0])
+    with ThreadPoolExecutor(3) as pool:
+        futures = [_ask(pool, "0")]
+        _until(lambda: slow.now == 1)
+        futures.append(pool.submit(llm.complete, user="1", default_model="m", queue_seconds=1.0))
+        _until(lambda: len(llm._gigachat_waiting) == 1)
+        futures.append(_ask(pool, "2"))
+        _until(lambda: len(llm._gigachat_waiting) == 2)
+        streams[0] = 3   # без уведомления: первый заметит это сам по истечении своего срока
+        try:
+            _until(lambda: slow.now == 3)
+        finally:
+            for _ in range(3):
+                slow.gate.release()
+        assert [f.result(10) for f in futures] == ["Ответ"] * 3
+
+
+def test_default_queue_holds_six(slow):
+    """Каждый ждущий держит соединение backend с базой, их 15 на весь сайт."""
+    with ThreadPoolExecutor(7) as pool:
+        futures = [_ask(pool, "0")]
+        _until(lambda: slow.now == 1)
+        futures += [_ask(pool, str(i)) for i in range(1, 7)]
+        _until(lambda: len(llm._gigachat_waiting) == 6)
+        with pytest.raises(llm.LLMBusy, match="заполнена"):
+            llm.complete(user="7", default_model="m", queue_seconds=0.05)
+        for _ in range(7):
+            slow.gate.release()
+        assert [f.result(10) for f in futures] == ["Ответ"] * 7
+
+
+@pytest.mark.parametrize("value,seconds", [(None, 35), ("", 35), ("12", 12)])
+def test_http_client_timeout(monkeypatch, value, seconds):
+    if value is None:
+        monkeypatch.delenv("AXIOM_LLM_TIMEOUT", raising=False)
+    else:
+        monkeypatch.setenv("AXIOM_LLM_TIMEOUT", value)
+    monkeypatch.delenv("GIGACHAT_CA_BUNDLE", raising=False)
+    with llm._gigachat_http() as http:
+        assert http.timeout.connect == http.timeout.read == seconds
+
+
+def test_wait_limits_by_default():
+    assert llm.GIGACHAT_COACH_QUEUE_SECONDS == 5
+    assert llm.GIGACHAT_QUEUE_SECONDS + float(llm.GIGACHAT_TIMEOUT) < 60   # ai_chat_timeout_seconds в backend
+
+
+@pytest.mark.parametrize("failure", ["429", "timeout"])
+def test_token_failure_is_busy_and_frees_the_slot(giga, monkeypatch, failure):
+    import httpx
+
+    class NoToken(FakeGigaHTTP):
+        def post(self, url, **kw):
+            assert "oauth" in url
+            if failure == "timeout":
+                raise httpx.ConnectTimeout("молчит")
+            return SimpleNamespace(status_code=429, json=dict)
+    with monkeypatch.context() as patch:
+        patch.setattr(llm, "_gigachat_http", lambda: NoToken())
+        with pytest.raises(llm.LLMBusy):
+            llm.complete(user="u", default_model="m")
+    assert llm._gigachat_active == 0
+    assert llm.complete(user="u", default_model="m") == "Ответ"
 
 
 def test_extract_json_object_keeps_text_when_no_json():
