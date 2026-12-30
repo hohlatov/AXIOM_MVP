@@ -64,6 +64,17 @@ app.mount("/task-assets", StaticFiles(directory=ROOT/"assets"), name="task-asset
 
 
 @app.on_event("startup")
+def start_diagnosis_worker():
+    if ai_tutor.enabled:
+        ai_tutor.diagnosis.start()
+
+
+@app.on_event("shutdown")
+def stop_diagnosis_worker():
+    ai_tutor.diagnosis.stop()
+
+
+@app.on_event("startup")
 def warm_up_pedagogy_search():
     """Модель эмбеддингов грузится при первом поиске: на сервере это 11 с + 4 с на первый поиск (замер 02.11), и первый
     вопрос ассистенту не укладывался в тайм-аут backend. Грузим при старте — сервис начинает принимать запросы чуть

@@ -108,6 +108,13 @@ def _clean_sources(raw) -> list[dict]:
     return out[:10]
 
 
+def _clean_diagnosis(raw: object) -> dict | None:
+    """Код типичной ошибки из каталога и шаг объяснения — только для подсчёта в журнале событий."""
+    if not isinstance(raw, dict) or not isinstance(raw.get("step"), int) or not re.fullmatch(r"M-[\d.]{3,12}-\d{2}", str(raw.get("id"))):
+        return None
+    return {"id": raw["id"], "step": raw["step"]}
+
+
 async def get_chat_answer(
     message: str, history: list[dict], student_context: dict | None = None, subtopic_id: str | None = None,
 ) -> dict:
@@ -115,13 +122,13 @@ async def get_chat_answer(
 
     Контракт — docs/architecture/ai-integration.md: POST /api/ai-tutor/chat.
     user_id намеренно не передаём: сервис не хранит профили и не должен знать, кто спрашивает.
-    Возвращает {"answer", "sources": [{"kind","title"}], "visual_spec", "ai_used"}."""
+    Возвращает {"answer", "sources": [{"kind","title"}], "visual_spec", "ai_used", "diagnosis"}."""
     if settings.ai_service_mock:
         # заглушка для локальной разработки/тестов — не настоящий RAG
         return {
             "answer": f"(mock) На вопрос «{message[:60]}» полноценный ответ даст сервис AI. "
                       f"Это тестовая заглушка для проверки интеграции.",
-            "sources": [], "visual_spec": None, "ai_used": False,
+            "sources": [], "visual_spec": None, "ai_used": False, "diagnosis": None,
         }
 
     payload: dict = {"message": message, "history": history[-20:]}
@@ -144,6 +151,7 @@ async def get_chat_answer(
         "sources": _clean_sources(data.get("sources")),
         "visual_spec": sanitize_visual_spec(data.get("visual_spec")),
         "ai_used": bool(data.get("ai_used", True)),
+        "diagnosis": _clean_diagnosis(data.get("diagnosis")),
     }
 
 

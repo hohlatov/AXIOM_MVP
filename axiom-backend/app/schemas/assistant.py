@@ -18,12 +18,18 @@ class Source(BaseModel):
     title: str
 
 
+class Diagnosis(BaseModel):
+    id: str
+    step: int
+
+
 class ChatResponse(BaseModel):
     session_id: uuid.UUID
     answer: str
     sources: list[Source]
     visual_spec: dict[str, Any] | None = None
     ai_used: bool  # False — заглушка или демо-режим сервиса, а не настоящая модель
+    diagnosis: Diagnosis | None = None  # распознанная типичная ошибка: для события AI_message, на экране не показываем
 
 
 class ChatMessageOut(BaseModel):

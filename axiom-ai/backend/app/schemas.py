@@ -241,11 +241,19 @@ class AITutorSource(BaseModel):
     title: str
 
 
+class AITutorDiagnosis(BaseModel):
+    """Распознанная ошибка ученика и текущий шаг плана карточки: платформе для подсчёта, ученику не показывается."""
+    id: str
+    title: str
+    step: int
+
+
 class AITutorResponse(BaseModel):
     answer: str
     sources: list[AITutorSource] = Field(default_factory=list)
     ai_used: bool
     visual_spec: dict[str, Any] | None = None
+    diagnosis: AITutorDiagnosis | None = None
 
 
 class DiagnosticAnswer(BaseModel):
