@@ -115,6 +115,7 @@ async def chat(
         sources=result["sources"],
         visual_spec=result["visual_spec"],
         ai_used=result["ai_used"],
+        diagnosis=result.get("diagnosis"),
     )
 
 

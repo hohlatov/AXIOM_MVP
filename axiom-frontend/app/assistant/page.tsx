@@ -25,6 +25,7 @@ type ChatResponse = {
   sources: Source[];
   visual_spec: Record<string, unknown> | null;
   ai_used: boolean;
+  diagnosis?: { id: string; step: number } | null;
 };
 
 type Known = { weak_topics: string[]; recent_mistakes: string[]; ai_enabled: boolean };
@@ -139,6 +140,9 @@ function AssistantChat() {
         // Сервер говорит, ответила ли настоящая модель: без этого нельзя отличить
         // фиктивные сессии от реальных в ретроспективном анализе.
         is_mock: !res.ai_used,
+        // Типичная ошибка, которую распознали правила, и шаг объяснения: код из каталога, без текста ученика
+        mistake_id: res.diagnosis?.id ?? null,
+        mistake_step: res.diagnosis?.step ?? null,
       });
     } catch (e) {
       // 429 и 503 — дневной лимит вопросов или бюджет ассистента: сервер объясняет сам

@@ -144,6 +144,26 @@ async def test_client_sends_expected_request_without_identity(monkeypatch):
     assert out["answer"] == "ok" and out["sources"] == [{"kind": "pedagogy", "title": "Карточка"}]
 
 
+@pytest.mark.parametrize("raw, expected", [
+    ({"id": "M-2.2.4-01", "title": "Теряет удвоенное произведение", "step": 2}, {"id": "M-2.2.4-01", "step": 2}),
+    ({"id": "M-10.2.5-01", "step": 1}, {"id": "M-10.2.5-01", "step": 1}),
+    (None, None), ("M-2.2.4-01", None), ({"id": "текст ученика", "step": 1}, None),
+    ({"id": "M-2.2.4-01 текст ученика", "step": 1}, None), ({"id": "M-2.2.4-01", "step": "1"}, None),
+])
+async def test_diagnosis_reaches_the_page_only_as_code_and_step(client, auth_headers, monkeypatch, raw, expected):
+    headers, _ = auth_headers
+    _patch_http(monkeypatch, lambda request: httpx.Response(200, json={"answer": "ok", "diagnosis": raw}))
+    out = await ai_client.get_chat_answer("a^2 + 36", [], subtopic_id="2.2.4")
+    assert out["diagnosis"] == expected
+
+    async def answer(*a, **k):
+        return out
+
+    monkeypatch.setattr(assistant_api, "get_chat_answer", answer)
+    resp = await client.post("/api/v1/assistant/chat", headers=headers, json={"subject": "math", "message": "a^2 + 36"})
+    assert resp.status_code == 200 and resp.json()["diagnosis"] == expected
+
+
 @pytest.mark.parametrize("status", [401, 502, 503])
 async def test_client_maps_http_errors_to_service_error(monkeypatch, status):
     _patch_http(monkeypatch, lambda request: httpx.Response(status, json={"detail": "x"}))
