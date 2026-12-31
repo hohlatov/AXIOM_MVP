@@ -30,6 +30,7 @@ class FakeLessonEngine:
         self.down = False
         self.max_seen = 10_000          # больше виденных — «новых карточек навыка нет»
         self.topic_lesson = TOPIC_LESSON
+        self.worked_id = None           # какую карточку показать примером; None — свою, ни с чем не совпадающую
 
     def cards(self) -> list[dict]:
         return [p for path, p in self.calls if path == "lesson_card"]
@@ -55,7 +56,7 @@ class FakeLessonEngine:
             return {"skill_id": payload["skill_id"], "skill": "навык",
                     "theory": {"title": "Линейное уравнение", "rule": "Перенеси и раздели.",
                                "steps": [{"action": "Перенеси числа вправо.", "detail": ""}], "example": ["$x+1=2$"]},
-                    "worked": {"id": f"w-{len(self.calls)}", "statement": "Реши $x+1=2$.", "solution": "$x=1$", "answer": "1"}}
+                    "worked": {"id": self.worked_id or f"w-{len(self.calls)}", "statement": "Реши $x+1=2$.", "solution": "$x=1$", "answer": "1"}}
         if path == "check":
             correct = payload["answer"] == "7"
             return {"correct": correct, "assessment": "correct" if correct else "incorrect",

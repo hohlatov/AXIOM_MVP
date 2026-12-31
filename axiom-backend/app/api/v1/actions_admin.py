@@ -59,6 +59,7 @@ ROUTE_TITLES = {
     "/api/v1/lessons/{lesson_id}/answer": "Ответ: занятие",
     "/api/v1/lessons/{lesson_id}/finish": "Завершил занятие",
     "/api/v1/mistakes/{mistake_id}/review": "Разбор ошибки",
+    "/api/v1/mistakes/{mistake_id}/answer": "Ответ: журнал ошибок",
     "/api/v1/oge/answer": "Ответ: вариант ОГЭ",
     "/api/v1/oge/grade": "Проверка части 2",
     "/api/v1/oge/hint": "Подсказка: вариант ОГЭ",
@@ -102,7 +103,7 @@ ROUTE_TITLES = {
 # Непринятый ответ (код ≥ 400) попытки не оставил: его показываем действием — с тем, что ввёл ученик, и причиной.
 ANSWER_ROUTES = {"/api/v1/practice/{number}/check", "/api/v1/topic-lessons/{id}/check", "/api/v1/trainer/submit", "/api/v1/daily/answer",
                  "/api/v1/oge/answer", "/api/v1/skills/answer", "/api/v1/lessons/{lesson_id}/answer",
-                 "/api/v1/placement/{placement_id}/answer"}
+                 "/api/v1/placement/{placement_id}/answer", "/api/v1/mistakes/{mistake_id}/answer"}
 CHAT_ROUTE = "/api/v1/assistant/chat"     # вопрос ассистенту — своей строкой (без текста)
 
 ASSESSMENT = {"correct": "верно", "partial": "частично", "incorrect": "неверно", "skipped": "пропущено"}
@@ -232,7 +233,9 @@ async def collect(db: AsyncSession, user_id: uuid.UUID | None, kind: str, since:
                                             PracticeAttempt.user_id, user_id, start, end, limit))).all():
             branch = f", ветка {p.branch}" if p.branch else ""
             title = (f"Урок №{p.number}" if p.session_block == "topic" else f"Занятие «Пути» №{p.number} · {T.LESSON_STAGES.get(p.session_block, p.session_block)}"
-                     if p.session_id else f"Практика №{p.number}{branch}")
+                     if p.session_id and p.session_block != "daily"
+                     else f"{T.LESSON_STAGES[p.session_block].capitalize()} №{p.number}" if p.session_block in ("daily", "journal")
+                     else f"Практика №{p.number}{branch}")
             task = f"«{T.task_snippet(p.task_text)}» · " if p.task_text else ""
             rows.append((p.created_at, p.user_id, "practice", title,
                          f"{task}ответ «{p.answer[:80]}» — {ASSESSMENT.get(p.assessment, p.assessment)}"
