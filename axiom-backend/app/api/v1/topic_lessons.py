@@ -64,7 +64,8 @@ async def _receipts(db: AsyncSession, user: User) -> list[dict]:
     times: dict[tuple[int, str], list[datetime]] = {}
     for number, branch, at in await db.execute(
             select(PracticeAttempt.number, PracticeAttempt.branch, PracticeAttempt.created_at)
-            .where(PracticeAttempt.user_id == user.id, PracticeAttempt.session_id.is_(None))
+            .where(PracticeAttempt.user_id == user.id, PracticeAttempt.session_id.is_(None),
+                   PracticeAttempt.session_block.is_(None))      # ответы из журнала ошибок — не тренажёр, квитанций там нет
             .order_by(PracticeAttempt.created_at)):
         times.setdefault((number, branch), []).append(at)
     for s in await db.scalars(select(PracticeState).where(PracticeState.user_id == user.id)):

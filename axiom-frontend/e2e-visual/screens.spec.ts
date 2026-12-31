@@ -507,7 +507,22 @@ const topicScreen = (before: string): AccessScreen => ({ name: "topic-done", tap
   await expect(page.getByRole("link", { name: "Дальше: «Системы»" })).toBeVisible();
 } });
 const topicDone = topicScreen("in_progress");
-const ACCESS_SCREENS: AccessScreen[] = [...SCREENS.map((s) => ({ ...s, tape: s.name })), part2(20), part2(22), part2(23), lessonDone, topicDone];
+/** Журнал: ошибка по карточке занятия, разбор открыт. Записи нет, ответы подставляем. */
+const mistakeCard: AccessScreen = { name: "mistakes-card", tape: "mistakes", student: "masha", open: async (page) => {
+  const card = { id: "kb:1", statement: "Реши уравнение $3x + 5 = 20$.", skill: "решать ax + b = 0", topic: "Уравнения", difficulty: 1, answer_type: "number",
+    workspace_type: "short", requires_solution: false, graph_spec: null, diagram: null, reason: "", options: [], unit_help: "Запиши только число.", option_graphs: [] };
+  const mistake = { id: "m", task_id: null, subject: "math", topic: "Уравнения", status: "open", question: card.statement, submitted_answer: "8",
+    created_at: "2026-12-30T10:00:00Z", reviewed_at: null, fixed_at: null, oge_number: 9, subtopic: card.skill, card };
+  await answerWith(page, "**/api/v1/mistakes?*", () => [mistake]);
+  await answerWith(page, "**/api/v1/mistakes/m/review", () => ({ mistake: { ...mistake, status: "reviewed" }, correct_answer: "", explanation: "", analog_task: null,
+    theory: { title: "Линейное уравнение", rule: "Числа вправо, иксы влево. При переносе меняй знак.", steps: [{ action: "Перенеси $5$ вправо.", detail: "" }, { action: "Раздели на $3$.", detail: "" }], example: ["$3x = 15$"], example_label: "" },
+    example: { question: "Реши $2x + 1 = 7$.", answer: "3", explanation: "$2x = 6$, значит $x = 3$." },
+    analog_card: { ...card, id: "kb:2", statement: "Реши уравнение $4x + 3 = 19$." }, unavailable: false }), "POST");
+  await page.goto("/mistakes");
+  await page.getByRole("button", { name: "Разобрать" }).click();
+  await expect(page.getByText("Похожее задание", { exact: true })).toBeVisible();
+} };
+const ACCESS_SCREENS: AccessScreen[] = [...SCREENS.map((s) => ({ ...s, tape: s.name })), part2(20), part2(22), part2(23), lessonDone, topicDone, mistakeCard];
 
 /** Экран без анимаций. Если ответа нет в записи, тест падает, а не проверяет другую страницу. */
 async function openStill(browser: Browser, screen: AccessScreen, theme: Theme, width: number, look?: TapeLook) {

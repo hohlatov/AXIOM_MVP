@@ -16,7 +16,8 @@ import { Button } from "@/components/ui";
 import { SkillMapTopic } from "@/lib/progress";
 import { Info } from "@/components/Info";
 import { LastError, TutorContext } from "@/components/TutorContext";
-import { LessonCardTask, Theory } from "@/components/lesson/LessonCardTask";
+import { Theory } from "@/components/lesson/CardParts";
+import { LessonCardTask } from "@/components/lesson/LessonCardTask";
 import { LessonIntro, LessonMistake, LessonOpening, LessonTakeaways } from "@/components/lesson/TopicLesson";
 import {
   lessonHref, LessonAnswer, LessonStep, LessonSummary, PathData, PathStep, STEP_STATUS_LABELS, TopicLesson, WorkedExample,
@@ -568,7 +569,7 @@ function TaskCard({ step, onNext, onSkipCheck, onAnswered }: {
               )}
               {result.explanation && <p className="text-ink leading-relaxed"><MathText text={result.explanation} /></p>}
               {result.mistake_id && (
-                <p className="text-muted">Ошибка в журнале. Через день дадим похожее задание. Решишь, и она закроется.</p>
+                <p className="text-muted">Ошибка в журнале. Завтра дадим похожее задание. Решишь, и она закроется.</p>
               )}
             </div>
           )}

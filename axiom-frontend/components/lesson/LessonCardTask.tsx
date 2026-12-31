@@ -1,38 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { AnswerKeys } from "@/components/AnswerKeys";
 import { MathText } from "@/components/MathText";
 import { ReportProblem } from "@/components/ReportProblem";
 import { Button } from "@/components/ui";
-import { PracticeVisual } from "@/components/practice/PracticeVisual";
+import { CardAnswer, CardExplanation, CardStatement } from "@/components/lesson/CardParts";
 import { ApiError, apiFetch } from "@/lib/api";
 import { clarification } from "@/lib/answerNotation";
 import { track } from "@/lib/analytics";
 import { useHelpEnabled } from "@/lib/auth";
 import type { LessonAnswer, LessonStep } from "@/lib/learning";
-import { hintSteps, type PracticeLesson } from "@/lib/practice";
-
-// как записать ответ, если в нём не одно число (её проверка понимает и другие записи)
-const PLACEHOLDER: Record<string, string> = { number_set: "Например: -2; 3", interval: "Например: (-∞; 5]" };
-
-/** Правило навыка, шаги и пример из её движка. Контрольной группе сервер их не присылает. */
-export function Theory({ theory }: { theory: PracticeLesson }) {
-  return (
-    <div className="mt-4 rounded-lg bg-paper p-4 text-sm text-ink">
-      {theory.title && <p className="text-xs font-medium uppercase tracking-wide text-muted">{theory.title}</p>}
-      {theory.rule && <p className="mt-2 leading-relaxed"><MathText text={theory.rule} /></p>}
-      {theory.steps.length > 0 && (
-        <ol className="mt-2 list-decimal space-y-1 pl-5">
-          {theory.steps.map((s, i) => (
-            <li key={i} className="leading-relaxed"><MathText text={s.detail ? `${s.action} ${s.detail}` : s.action} /></li>
-          ))}
-        </ol>
-      )}
-      {theory.example.map((x, i) => <p key={i} className="mt-2 leading-relaxed"><MathText text={typeof x === "string" ? x : `${x.top} ${x.operator} ${x.bottom} = ${x.result}`} /></p>)}
-    </div>
-  );
-}
+import { hintSteps } from "@/lib/practice";
 
 /**
  * Задание занятия из банка Валентины (docs/product/lesson-design-discussion.md). Ход занятия — как у TaskCard на
@@ -97,36 +75,12 @@ export function LessonCardTask({ step, onNext, onSkipCheck, onAnswered }: {
   return (
     <div className="mt-6 rounded-card border border-hairline bg-card p-6">
       <p className="text-xs font-medium uppercase tracking-wide text-sigtext">{headline}</p>
-      <p className="mt-3 text-base leading-relaxed text-ink"><MathText text={card.statement} /></p>
-      {card.graph_spec && <PracticeVisual spec={card.graph_spec} />}
-      {card.diagram && <PracticeVisual spec={card.diagram} />}
+      <CardStatement card={card} />
 
       {!result ? (
         <div className="mt-5">
-          {!!card.options?.length && (
-            <ol aria-label="Варианты" className="mb-3 space-y-2">
-              {card.options.map((o, i) => {
-                const picked = answer.trim() === String(i + 1);
-                return (
-                  <li key={i}>
-                    <button type="button" onClick={() => setAnswer(String(i + 1))} aria-pressed={picked} disabled={busy}
-                            className={`focus-ring flex w-full items-center gap-3 rounded-lg border px-4 py-2.5 text-left text-sm text-ink hover:bg-paper ${picked ? "border-2 border-indigo" : "border-hairline"}`}>
-                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-raised text-xs font-semibold">{i + 1}</span>
-                      <MathText text={o} />
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          )}
-          <AnswerKeys question={card.statement} answerType={card.answer_type} inputId="lesson-card-answer" value={answer} onChange={setAnswer} />
-          <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void submit(answer); }}>
-            <input id="lesson-card-answer" value={answer} onChange={(e) => setAnswer(e.target.value)} autoComplete="off"
-                   aria-label="Ответ" placeholder={PLACEHOLDER[card.answer_type] ?? "Твой ответ"}
-                   className="focus-ring min-w-0 flex-1 rounded-lg border border-hairline bg-card px-3.5 py-2.5 text-sm text-ink" />
-            <Button type="submit" disabled={busy}>{busy ? "Проверяем…" : "Ответить"}</Button>
-          </form>
-          {card.unit_help && <p className="mt-1.5 text-sm text-muted"><MathText text={card.unit_help} /></p>}
+          <CardAnswer card={card} inputId="lesson-card-answer" value={answer} onChange={setAnswer} busy={busy}
+                      onSubmit={() => void submit(answer)} />
           {phase === "check" && (
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
               <button onClick={() => void submit(null)} disabled={busy} className="focus-ring text-sm font-medium text-muted hover:text-ink">
@@ -145,6 +99,9 @@ export function LessonCardTask({ step, onNext, onSkipCheck, onAnswered }: {
             <span className="font-medium text-teal">Верно</span>
             {result.xp_awarded > 0 && <span className="font-mono text-teal">+{result.xp_awarded} XP</span>}
           </div>
+          {result.mistakes_fixed > 0 && (
+            <p className="mt-3 text-sm text-ink">Старая ошибка по этой теме исправлена.</p>
+          )}
           {retried && <p className="mt-3 text-sm text-muted">Со второй попытки: засчитано как решённое с помощью.</p>}
           <Button onClick={onNext} className="mt-4">Дальше</Button>
         </div>
@@ -155,13 +112,9 @@ export function LessonCardTask({ step, onNext, onSkipCheck, onAnswered }: {
           </div>
           {showSolution && (
             <div className="mt-4 space-y-2 text-sm">
-              {steps.length > 0 && (
-                <ol className="list-decimal space-y-1 pl-5 text-ink">
-                  {steps.map((s, i) => <li key={i} className="leading-relaxed"><MathText text={s} /></li>)}
-                </ol>
-              )}
-              {result.lesson && (result.lesson.rule || result.lesson.example.length > 0) && (
-                <Theory theory={{ ...result.lesson, steps: [] }} />
+              <CardExplanation hint={result.hint} lesson={result.lesson} />
+              {result.mistake_id && (
+                <p className="text-muted">Ошибка в журнале. Завтра дадим похожее задание. Решишь, и она закроется.</p>
               )}
             </div>
           )}
@@ -173,6 +126,7 @@ export function LessonCardTask({ step, onNext, onSkipCheck, onAnswered }: {
               <Button variant="secondary" onClick={() => {
                 setShowSolution(true);
                 track("mistake_review_opened", { task_id: card.id, topic: step.topic, source: "lesson_card" });
+                if (result.mistake_id) apiFetch(`/api/v1/mistakes/${result.mistake_id}/review`, { method: "POST" }).catch(() => {});
               }}>
                 Разобрать
               </Button>

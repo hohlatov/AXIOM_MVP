@@ -15,7 +15,7 @@ from statistics import median
 import uuid
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import progress as rules
@@ -78,7 +78,7 @@ def _rate(part: int, whole: int) -> float | None:
 
 
 def _block(block: str | None) -> str:
-    if block is None:
+    if block is None or block == "journal":     # похожая карточка из журнала — как похожее задание нашего банка
         return "trainer"
     return "lesson" if block in LESSON_BLOCKS else block
 
@@ -220,7 +220,7 @@ async def pilot_metrics(
                      for uid, at, assessment, block, number in (await db.execute(
                          select(PracticeAttempt.user_id, PracticeAttempt.created_at, PracticeAttempt.assessment,
                                 PracticeAttempt.session_block, PracticeAttempt.number)
-                         .where(PracticeAttempt.user_id.in_(ids), PracticeAttempt.session_id.is_not(None)))).all()]
+                         .where(PracticeAttempt.user_id.in_(ids), or_(PracticeAttempt.session_id.is_not(None), PracticeAttempt.session_block == "journal")))).all()]
         mistakes = [MistakeRow(*r) for r in (await db.execute(
             select(Mistake.user_id, Mistake.created_at, Mistake.fixed_at).where(Mistake.user_id.in_(ids)))).all()]
         knowledge = [Knowledge(*r) for r in (await db.execute(

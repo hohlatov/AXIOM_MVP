@@ -3,6 +3,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field
 
+from app.schemas.practice import PracticeLessonOut, PracticeTaskOut
 from app.schemas.trainer import TrainerTaskOut
 
 
@@ -23,7 +24,7 @@ class ProgressSettingsIn(BaseModel):
 
 class MistakeOut(BaseModel):
     id: uuid.UUID
-    task_id: uuid.UUID
+    task_id: uuid.UUID | None      # None — ошибка по карточке занятия «Пути» (card)
     subject: str
     topic: str
     status: str  # "open" | "reviewed" | "fixed"
@@ -39,6 +40,14 @@ class MistakeOut(BaseModel):
     # Задания ОГЭ: номер и подтема — точнее, чем topic (в №6 это «Алгебраические выражения» и для дробей)
     oge_number: int | None = None
     subtopic: str | None = None
+    # Карточка занятия «Пути»: условие с рисунком; oge_number и subtopic — её номер и навык
+    card: PracticeTaskOut | None = None
+
+
+class MistakeExample(BaseModel):
+    question: str
+    answer: str
+    explanation: str
 
 
 class MistakeReviewOut(BaseModel):
@@ -46,3 +55,26 @@ class MistakeReviewOut(BaseModel):
     correct_answer: str
     explanation: str
     analog_task: TrainerTaskOut | None  # None — в теме нет других заданий
+    # Ошибка по карточке: правило навыка, разобранный пример и похожая карточка. Ответа на саму карточку её сервис
+    # не отдаёт — correct_answer и explanation пустые.
+    theory: PracticeLessonOut | None = None
+    example: MistakeExample | None = None
+    analog_card: PracticeTaskOut | None = None
+    unavailable: bool = False           # сервис карточек не ответил: разбор и похожее задание — позже
+
+
+class CardAnswerIn(BaseModel):
+    card_id: str = Field(min_length=1, max_length=150)
+    answer: str = Field(min_length=1, max_length=500)
+
+
+class CardAnswerOut(BaseModel):
+    is_correct: bool
+    xp_awarded: int
+    xp_total: int
+    level: int
+    level_up: bool
+    mistakes_fixed: int
+    verdict: str
+    hint: str
+    lesson: PracticeLessonOut | None

@@ -6,33 +6,36 @@ XP и уровень (M04), журнал ошибок (M07), состояния 
 в БД. record_attempt_progress вызывается из POST /trainer/submit — одна точка,
 где попытка превращается в XP, ошибку в журнале или исправление старой ошибки.
 """
+import logging
 import random
 import uuid
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import case, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
+from app.api.v1.practice import _lesson as practice_lesson_out
 from app.content.kb_import import visible_clause
 from app.content.task_edits import active_task
-from app.core import oge_topics, oge_variant
+from app.core import ai_client, card_mistakes, oge_topics, oge_variant
 from app.core.error_match import find_by_code
 from app.core import progress as rules
 from app.core.write_limit import user_write_limit
 from app.db.session import get_db
 from app.models.knowledge import KnowledgeState
+from app.models.practice import PracticeAttempt
 from app.models.progress import Mistake, XpEvent
 from app.models.trainer import TaskAttempt, TrainerTask
 from app.models.user import User
-from app.schemas.progress import MistakeOut, MistakeReviewOut, ProgressOut, ProgressSettingsIn
+from app.schemas.progress import MistakeExample, MistakeOut, MistakeReviewOut, ProgressOut, ProgressSettingsIn
+from app.schemas.practice import PracticeTaskOut
 from app.schemas.trainer import TrainerTaskOut
 
 router = APIRouter(tags=["progress"])
-
-MISTAKE_FIX_DELAY = timedelta(days=1)
+logger = logging.getLogger("axiom.progress")
 
 
 # --- Чтение состояния -------------------------------------------------------
@@ -90,6 +93,20 @@ async def active_seconds_today(
 
 
 # --- Запись результата попытки ------------------------------------------------
+
+
+async def card_answer_xp(db: AsyncSession, user: User, card_id: str, now: datetime,
+                         session_id: uuid.UUID | None = None) -> int:
+    """XP за верный ответ на карточку — те же правила, что на нашем банке. Считается до записи текущей попытки."""
+    previous = (await db.scalars(select(PracticeAttempt.assessment).where(
+        PracticeAttempt.user_id == user.id, PracticeAttempt.task_id == card_id))).all()
+    daily = rules.daily_multiplier(await active_seconds_today(db, user, now))
+    base, bonus = rules.xp_for_answer(is_correct=True, already_solved="correct" in previous,
+                                      first_attempt_on_task=not previous, daily=daily)
+    for amount, reason in ((base, "correct_answer"), (bonus, "first_try_bonus")):
+        if amount:
+            db.add(XpEvent(user_id=user.id, amount=amount, reason=reason, session_id=session_id))
+    return base + bonus
 
 
 @dataclass
@@ -156,7 +173,7 @@ async def record_attempt_progress(
             .where(
                 Mistake.user_id == user.id, Mistake.topic == task.topic, Mistake.subject == task.subject,
                 Mistake.status != "fixed", Mistake.task_id != task.id,
-                Mistake.created_at <= now - MISTAKE_FIX_DELAY,
+                Mistake.created_at < card_mistakes.fixable_before(user, now),
             )
             .order_by(Mistake.created_at)
             .limit(1)
@@ -213,7 +230,17 @@ async def update_progress_settings(
     return await _progress_out(db, user)
 
 
-def _mistake_out(m: Mistake, task: TrainerTask) -> MistakeOut:
+def _card_mistake_out(m: Mistake) -> MistakeOut:
+    return MistakeOut(
+        id=m.id, task_id=None, subject=m.subject, topic=m.topic, status=m.status, question=m.card["statement"],
+        submitted_answer=m.submitted_answer, created_at=m.created_at, reviewed_at=m.reviewed_at, fixed_at=m.fixed_at,
+        oge_number=m.number, subtopic=m.card.get("skill") or None, card=PracticeTaskOut.model_validate(m.card),
+    )
+
+
+def _mistake_out(m: Mistake, task: TrainerTask | None) -> MistakeOut:
+    if m.card is not None:
+        return _card_mistake_out(m)
     error = find_by_code(task.error_hints, m.error_code)
     oge = task.source == "oge" and task.oge_number is not None
     return MistakeOut(
@@ -233,7 +260,7 @@ async def list_mistakes(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    query = select(Mistake, TrainerTask).join(TrainerTask, TrainerTask.id == Mistake.task_id).where(
+    query = select(Mistake, TrainerTask).outerjoin(TrainerTask, TrainerTask.id == Mistake.task_id).where(
         Mistake.user_id == user.id
     )
     if status_filter == "active":
@@ -285,6 +312,36 @@ async def pick_analog_task(db: AsyncSession, user: User, task: TrainerTask) -> T
     return None
 
 
+async def _review_card_mistake(db: AsyncSession, user: User, mistake: Mistake) -> MistakeReviewOut:
+    """Разбор ошибки по карточке: правило, шаги, пример и похожая карточка. Сервис карточек не ответил — журнал
+    открывается без разбора, ошибка остаётся «ждёт разбора»."""
+    theory = example = repeat = None
+    unavailable, explained, shown = False, False, []
+    before = card_mistakes.issued(mistake)
+    try:
+        theory, worked = await card_mistakes.explain(mistake)
+        theory, explained = practice_lesson_out(theory), True
+        if worked:
+            shown = [str(worked["id"])]
+            example = MistakeExample(question=str(worked.get("statement") or ""), answer=str(worked.get("answer") or ""),
+                                     explanation=str(worked.get("solution") or ""))
+        if mistake.status != "fixed":
+            repeat = await card_mistakes.pick_repeat(db, user, mistake, shown)
+    except ai_client.PracticeRejected as e:         # навыка больше нет в банке: ждать и повторять бесполезно
+        logger.warning("card mistake review rejected: %s", e)
+    except ai_client.AIServiceError as e:
+        logger.warning("card mistake review: %s", e)
+        unavailable, repeat = True, before
+    repeat = await card_mistakes.store_repeat(db, mistake, before, repeat, shown)
+    if explained and mistake.status == "open":
+        mistake.status, mistake.reviewed_at = "reviewed", datetime.now(timezone.utc)
+    await db.commit()
+    return MistakeReviewOut(
+        mistake=_card_mistake_out(mistake), correct_answer="", explanation="", analog_task=None, theory=theory,
+        example=example, analog_card=PracticeTaskOut.model_validate(repeat["card"]) if repeat else None,
+        unavailable=unavailable)
+
+
 @router.post("/mistakes/{mistake_id}/review", response_model=MistakeReviewOut, dependencies=[Depends(user_write_limit)])
 async def review_mistake(
     mistake_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)
@@ -293,6 +350,8 @@ async def review_mistake(
     if not mistake or mistake.user_id != user.id:
         # 404, а не 403: не подтверждаем существование чужой ошибки
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ошибка не найдена")
+    if mistake.card is not None:
+        return await _review_card_mistake(db, user, mistake)
     task = await db.get(TrainerTask, mistake.task_id)
     await oge_variant.mark_solution_seen(db, user.id, task)   # решение задания из идущего варианта: дальше без балла
     if mistake.status == "open":

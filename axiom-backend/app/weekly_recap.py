@@ -66,11 +66,13 @@ async def collect_recap(db: AsyncSession, user: User, now: datetime) -> Recap:
         Mistake.user_id == user.id, Mistake.fixed_at >= start, Mistake.fixed_at < end)) or 0
     # Темы открытых ошибок: сначала свежие, без повторов
     topics: list[str] = []
-    for row in (await db.execute(select(Mistake.topic, TrainerTask.source, TrainerTask.oge_number, TrainerTask.subtopic_title)
-                                 .join(TrainerTask, TrainerTask.id == Mistake.task_id)
+    for topic, source, number, subtopic, card_number, card in (await db.execute(
+            select(Mistake.topic, TrainerTask.source, TrainerTask.oge_number, TrainerTask.subtopic_title, Mistake.number, Mistake.card)
+                                 .outerjoin(TrainerTask, TrainerTask.id == Mistake.task_id)
                                  .where(Mistake.user_id == user.id, Mistake.status != "fixed")
                                  .order_by(Mistake.created_at.desc()).limit(50))).all():
-        topic = mistake_label(*row)
+        topic = (mistake_label(topic, "oge", card_number, card.get("skill")) if card is not None
+                 else mistake_label(topic, source, number, subtopic))
         if topic not in topics:
             topics.append(topic)
         if len(topics) == MISTAKES:

@@ -24,12 +24,13 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.auth import get_current_user
+from app.api.v1.mistake_cards import daily_with, settle_daily
 from app.api.v1.practice import _lesson as practice_lesson_out, _task_out as practice_task_out
-from app.api.v1.progress import active_seconds_today, xp_total
+from app.api.v1.progress import active_seconds_today, card_answer_xp, xp_total
 from app.api.v1.rhythm import compute_rhythm, local_now
 from app.api.v1.trainer import record_answer, update_topic_knowledge
 from app.content.kb_import import visible_clause
-from app.core import ai_budget, ai_client
+from app.core import ai_budget, ai_client, card_mistakes
 from app.core import answer_notation as notation
 from app.core import lesson as L
 from app.core import lesson_cards as LC
@@ -195,14 +196,19 @@ async def _recent_cards(db: AsyncSession, user: User, number: int) -> list[str]:
         .order_by(PracticeAttempt.created_at.desc()).limit(100))).all())
 
 
-async def _explain(plan: dict, used: set[str], skill_id: str) -> dict:
-    """Теория навыка и разобранный пример. Разобранная карточка больше не выдаётся заданием — решение уже видно."""
+async def _explain(db: AsyncSession, user: User, plan: dict, used: set[str], skill_id: str) -> dict:
+    """Теория навыка и разобранный пример. Разобранная карточка больше не выдаётся заданием — решение уже видно.
+    Похожую карточку, что ждёт ответа в «Пятиминутке» и журнале, примером не показываем: её решение — это ответ."""
+    waiting = await card_mistakes.waiting_cards(db, user, plan["number"])
     data = await _ai("lesson_explain", {"number": plan["number"], "skill_id": skill_id,
-                                        "seen": sorted(used)[-LC.MAX_SEEN:]})
+                                        "seen": sorted({*used, *waiting})[-LC.MAX_SEEN:]})
     worked = data.get("worked") if isinstance(data.get("worked"), dict) else None
+    if worked and worked.get("id") in waiting:      # seen у движка — пожелание, а не запрет
+        worked = None
     if worked and worked.get("id"):
         used.add(str(worked["id"]))
         plan["used"] = sorted(used)
+        await card_mistakes.remember_shown(db, user, plan["number"], skill_id, str(worked["id"]))
     return {"skill_id": skill_id, "theory": data.get("theory") if isinstance(data.get("theory"), dict) else None,
             "worked": worked}
 
@@ -215,19 +221,6 @@ def _explained(explain: dict | None) -> tuple[WorkedExample | None, object]:
     example = WorkedExample(question=str(w.get("statement") or ""), answer=str(w.get("answer") or ""),
                             explanation=str(w.get("solution") or "")) if w else None
     return example, practice_lesson_out(explain.get("theory"))
-
-
-async def _card_xp(db: AsyncSession, user: User, session: LearningSession, card_id: str, now: datetime) -> int:
-    """XP за верный ответ на карточку — те же правила, что на нашем банке. Считается до записи текущей попытки."""
-    previous = (await db.scalars(select(PracticeAttempt.assessment).where(
-        PracticeAttempt.user_id == user.id, PracticeAttempt.task_id == card_id))).all()
-    daily = progress_rules.daily_multiplier(await active_seconds_today(db, user, now))
-    base, bonus = progress_rules.xp_for_answer(is_correct=True, already_solved="correct" in previous,
-                                               first_attempt_on_task=not previous, daily=daily)
-    for amount, reason in ((base, "correct_answer"), (bonus, "first_try_bonus")):
-        if amount:
-            db.add(XpEvent(user_id=user.id, amount=amount, reason=reason, session_id=session.id))
-    return base + bonus
 
 
 async def _answer_times(db: AsyncSession, session: LearningSession) -> list[tuple[datetime, bool]]:
@@ -313,11 +306,17 @@ async def _serve(db: AsyncSession, user: User, session: LearningSession) -> Less
         request = {"number": plan["number"], "skill_id": skill, "level": level, "related": related,
                    "lesson_id": session.id.hex[:20]}
         recent = await _recent_cards(db, user, plan["number"])
-        raw = None
-        # сначала — карточки, которых ученик не видел нигде; кончились — можно из прошлых занятий, но не из этого
-        for seen in (list(dict.fromkeys([*used, *recent]))[-LC.MAX_SEEN:], sorted(used)[-LC.MAX_SEEN:]):
+        waiting = await card_mistakes.waiting_cards(db, user, plan["number"])
+        raw, tried = None, None
+        # сначала — карточки, которых ученик не видел нигде; кончились — можно из прошлых занятий, но не из этого.
+        # Похожая карточка, что ждёт в «Пятиминутке» и журнале, — самая последняя очередь: иначе её решают дважды
+        for ids in ([*recent, *used, *waiting], [*used, *waiting], [*used]):
+            seen = sorted(list(dict.fromkeys(ids))[-LC.MAX_SEEN:])      # не влезает — забываем самое старое из прошлых занятий
+            if seen == tried:
+                continue
+            tried = seen
             raw = (await _ai("lesson_card", {**request, "seen": seen})).get("task")
-            if raw or not recent:
+            if raw:
                 break
         if not isinstance(raw, dict) or not raw.get("id"):
             return None
@@ -390,7 +389,7 @@ async def _serve(db: AsyncSession, user: User, session: LearningSession) -> Less
             else:
                 skill = plan["skill_id"]
             if not plan.get("explain"):
-                plan["explain"] = await _explain(plan, used, skill)
+                plan["explain"] = await _explain(db, user, plan, used, skill)
                 plan["examples"] = [*plan.get("examples", []), skill]
             example, theory = _explained(plan["explain"])
             actions = (["intro_done"] + (["explain_again"] if len(plan["examples"]) < 2 else [])
@@ -548,13 +547,18 @@ async def _summary(db: AsyncSession, user: User, session: LearningSession, now: 
     after = next((s.status for s in states if s.topic == plan["topic"]), P.AVAILABLE)
     opened = await db.scalar(select(func.count()).select_from(Mistake).where(Mistake.attempt_id.in_(ids))) if ids else 0
     fixed = await db.scalar(select(func.count()).select_from(Mistake).where(Mistake.fixed_by_attempt_id.in_(ids))) if ids else 0
+    cards = select(PracticeAttempt.id).where(PracticeAttempt.session_id == session.id)      # занятие по карточкам
+    opened = (opened or 0) + (await db.scalar(select(func.count()).select_from(Mistake).where(
+        Mistake.practice_attempt_id.in_(cards))) or 0)
+    fixed = (fixed or 0) + (await db.scalar(select(func.count()).select_from(Mistake).where(
+        Mistake.fixed_by_practice_attempt_id.in_(cards))) or 0)
     return LessonSummaryOut(
         id=session.id, topic=plan["topic"], mode=session.mode, outcome=plan.get("outcome") or "partial",
         status_before=plan.get("status_before", P.AVAILABLE), status_after=after,
         tasks_answered=len(times), correct_answers=sum(1 for _, ok in times if ok),
         xp_earned=xp_earned, active_minutes=round(session.active_seconds / 60),
         counted=session.counted, not_counted_reason=plan.get("not_counted_reason"),
-        mistakes_opened=opened or 0, mistakes_fixed=fixed or 0,
+        mistakes_opened=opened, mistakes_fixed=fixed,
         level=level, level_up=progress_rules.level_for_xp(total - xp_earned).level < level,
         postpone_to=plan.get("postpone_to"), next_topic=P.recommended_topic(states),
         rhythm=await compute_rhythm(db, user, now), topic_lesson=_topic_lesson(plan),
@@ -711,15 +715,31 @@ async def _answer_card(db: AsyncSession, user: User, session: LearningSession, p
                                    "context_token": ctx, "help_token": help_token})
         if data.get("ai_used"):
             await ai_budget.record("hint", user.id)
+    # эта же карточка ждёт в «Пятиминутке» (новых не осталось) — второй раз её решать не нужно. Верность ответа в чеке
+    # не раскрываем: карточку просто убираем из набора. Набор блокируем раньше ошибки — как в «Пятиминутке»
+    daily_set = await daily_with(db, user, card["id"])
     correct = bool(data.get("correct"))
+    if daily_set:
+        settle_daily(daily_set, card["id"], None if stage == "check" else correct)
     assessment = data.get("assessment") if data.get("assessment") in ("correct", "partial", "incorrect") else (
         "incorrect" if answer else "skipped")
-    xp = await _card_xp(db, user, session, card["id"], now) if correct and stage != "check" else 0
-    db.add(PracticeAttempt(
-        user_id=user.id, number=plan["number"], branch=plan.get("card_branch") or "", task_id=card["id"],
+    xp = await card_answer_xp(db, user, card["id"], now, session.id) if correct and stage != "check" else 0
+    attempt = PracticeAttempt(
+        id=uuid.uuid4(), user_id=user.id, number=plan["number"], branch=plan.get("card_branch") or "", task_id=card["id"],
         task_text=str(card.get("statement") or "")[:300] or None, skill_id=card.get("skill_id"), difficulty=int(card.get("difficulty") or 1), answer=answer or "не знаю",
         assessment="correct" if correct else assessment, assisted=bool(data.get("assisted")),
-        ai_used=bool(data.get("ai_used")), session_id=session.id, session_block=stage))
+        ai_used=bool(data.get("ai_used")), session_id=session.id, session_block=stage)
+    db.add(attempt)
+    # Журнал ошибок — как на нашем банке: чек только разведка, он не открывает и не закрывает
+    mistake_id, fixed = None, 0
+    if stage != "check":
+        if correct:
+            daily = progress_rules.daily_multiplier(await active_seconds_today(db, user, now))
+            fixed, fix_xp = await card_mistakes.close_mistake(db, user, attempt, now, daily)
+            xp += fix_xp
+        else:
+            mistake_id = await card_mistakes.open_mistake(db, user, attempt, card, session.subject, plan["topic"], now,
+                                                          shown=plan.get("used", []))
     if data.get("receipt"):
         plan["receipts"] = [*plan.get("receipts", []), data["receipt"]][-LC.MAX_RECEIPTS:]
     await update_topic_knowledge(db, user, session.subject, plan["topic"], correct)
@@ -740,7 +760,7 @@ async def _answer_card(db: AsyncSession, user: User, session: LearningSession, p
     return LessonAnswerOut(
         is_correct=None if hide else correct, correct_answer=None, explanation=None,
         xp_awarded=xp, xp_total=total, level=level, level_up=level > level_before,
-        mistake_id=None, mistakes_fixed=0,
+        mistake_id=mistake_id, mistakes_fixed=fixed,
         verdict=None if hide else (str(data.get("verdict") or "")[:1000] or None),
         hint=None if hide else (str(data.get("hint") or "")[:3000] or None),
         lesson=None if hide else practice_lesson_out(data.get("lesson")),
@@ -830,11 +850,11 @@ async def action(lesson_id: uuid.UUID, payload: LessonActionIn,
     elif act == "explain_again" and plan.get("source") == "cards":
         used = set(plan.get("used", []))
         if phase == "branch" and plan["branch"] == L.ZERO and len(plan.get("examples", [])) < 2:
-            plan["explain"] = await _explain(plan, used, plan["skill_id"])
+            plan["explain"] = await _explain(db, user, plan, used, plan["skill_id"])
             plan["examples"] = [*plan.get("examples", []), plan["skill_id"]]
         elif phase == "training" and L.is_stuck(plan["training"]["bad"]) and not plan["training"].get("explain_used"):
             tr = dict(plan["training"])
-            tr.update(explain_used=True, stuck_explain=await _explain(plan, used, tr.get("focus") or plan["skill_id"]))
+            tr.update(explain_used=True, stuck_explain=await _explain(db, user, plan, used, tr.get("focus") or plan["skill_id"]))
             plan["training"] = tr
         else:
             conflict()

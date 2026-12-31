@@ -4,6 +4,7 @@
  * на сервере (axiom-backend/app/core/progress.py, rhythm.py) — здесь только
  * контракт API и тексты для интерфейса.
  */
+import type { PracticeLesson, PracticeTask } from "./practice";
 
 export type SkillState = "not_started" | "intro" | "practice" | "confident" | "mastered";
 
@@ -122,7 +123,8 @@ export type SessionSummary = {
 
 export type Mistake = {
   id: string;
-  task_id: string;
+  /** null — ошибка по карточке занятия «Пути», сама карточка в card. */
+  task_id: string | null;
   subject: string;
   topic: string;
   status: "open" | "reviewed" | "fixed";
@@ -137,6 +139,7 @@ export type Mistake = {
   /** Задания ОГЭ: номер и подтема, точнее чем topic. */
   oge_number?: number | null;
   subtopic?: string | null;
+  card?: PracticeTask | null;
 };
 
 /** Название ошибки в журнале: «№6 · Действия с десятичными дробями», вне ОГЭ — тема. */
@@ -149,6 +152,17 @@ export type MistakeReview = {
   correct_answer: string;
   explanation: string;
   analog_task: Task | null;
+  /** Ошибка по карточке: правило и пример вместо ответа, похожая карточка вместо analog_task. */
+  theory?: PracticeLesson | null;
+  example?: { question: string; answer: string; explanation: string } | null;
+  analog_card?: PracticeTask | null;
+  unavailable?: boolean;
+};
+
+/** Ответ на похожую карточку (POST /mistakes/{id}/answer). */
+export type CardAnswerResult = {
+  is_correct: boolean; xp_awarded: number; xp_total: number; level: number; level_up: boolean; mistakes_fixed: number;
+  verdict: string; hint: string; lesson: PracticeLesson | null;
 };
 
 export const STATE_LABELS: Record<SkillState, string> = {

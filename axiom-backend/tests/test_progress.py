@@ -2,8 +2,10 @@
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import pytest
 from sqlalchemy import select, update
 
+from app.core.progress import local_day_start, resolve_timezone
 from app.db.session import AsyncSessionLocal
 from app.models.progress import Mistake
 from app.models.trainer import TaskAttempt, TrainerTask
@@ -91,6 +93,19 @@ async def test_mistake_fixed_by_other_task_after_a_day(client, auth_headers):
     assert (await client.get("/api/v1/mistakes", headers=headers)).json() == []
     fixed = (await client.get("/api/v1/mistakes", params={"status": "fixed"}, headers=headers)).json()
     assert fixed[0]["status"] == "fixed" and fixed[0]["fixed_at"]
+
+
+@pytest.mark.parametrize("before_midnight,fixed", [(0, 0), (1, 1)])
+async def test_mistake_made_yesterday_is_fixed_before_24_hours_pass(client, auth_headers, before_midnight, fixed):
+    """Правило — следующий календарный день ученика, а не ровно сутки."""
+    headers, _ = auth_headers
+    task_a, task_b = await _tasks()
+    wrong = await _submit(client, headers, task_a.id, "5")
+    made = local_day_start(datetime.now(timezone.utc), resolve_timezone(None)) - timedelta(minutes=before_midnight)
+    async with AsyncSessionLocal() as db:
+        await db.execute(update(Mistake).where(Mistake.id == wrong["mistake_id"]).values(created_at=made))
+        await db.commit()
+    assert (await _submit(client, headers, task_b.id, "6"))["mistakes_fixed"] == fixed
 
 
 async def test_mistake_not_fixed_within_a_day(client, auth_headers):

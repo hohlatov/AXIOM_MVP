@@ -410,6 +410,88 @@ test("занятие: неверный ответ в тренировке поп
   await expect(page.getByText(new RegExp(`Математика · ${topic}`)).first()).toBeVisible();
 });
 
+/** Подставить ответ сервера с заголовками CORS. */
+async function reply(page: Page, url: string, method: string, status: number, json: () => unknown) {
+  await page.route(url, async (route) => {
+    const request = route.request();
+    const headers = { "access-control-allow-origin": (await request.headerValue("origin")) ?? "*", "access-control-allow-credentials": "true",
+      "access-control-allow-headers": (await request.headerValue("access-control-request-headers")) ?? "*" };
+    if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers });
+    return request.method() === method ? route.fulfill({ status, headers, json: json() }) : route.fallback();
+  });
+}
+
+test("занятие по карточкам: ошибка в журнале, там правило, пример и похожее задание", async ({ session: page }) => {
+  await page.goto(`/lesson?topic=${encodeURIComponent("Уравнения")}`);
+  await page.getByRole("button", { name: /^(Начать|Продолжить)$/ }).click();
+  const skipCheck = page.getByRole("button", { name: "Я эту тему совсем не знаю" });
+  await skipCheck.click();
+  await expect(skipCheck).toBeHidden();
+  const forward = page.getByRole("button", { name: /^(Понятно, дальше|Тренироваться)$/ });
+  const answer = page.locator("#lesson-card-answer");
+  await expect(async () => {
+    if (await answer.isVisible()) return;
+    await forward.first().click({ timeout: 2_000 });
+    throw new Error("ещё не тренировка");
+  }).toPass({ timeout: 30_000 });
+  await answer.fill("-99999");
+  await page.getByRole("button", { name: "Ответить" }).click();
+  await page.getByRole("button", { name: "Разобрать" }).click();
+  await expect(page.getByText("Ошибка в журнале. Завтра дадим похожее задание.")).toBeVisible();
+
+  await page.goto("/mistakes");
+  const item = page.getByRole("listitem").filter({ hasText: /Математика · №9 · / });
+  await expect(item).toHaveCount(1);
+  await expect(item.getByText("-99999")).toBeVisible();
+  await item.getByRole("button", { name: "Разобрать" }).click();
+  await expect(item.getByText("Пример", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(item.getByText("Похожее задание", { exact: true })).toBeVisible();
+  await item.getByRole("textbox", { name: "Ответ" }).fill("-99999");
+  await item.getByRole("button", { name: "Проверить" }).click();
+  await expect(item.getByRole("status")).toContainText("неверно");
+  await item.getByRole("button", { name: "Обновить журнал" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: /Математика · №9 · / })).toHaveCount(1);   // ошибка осталась
+});
+
+test("пятиминутка: похожая карточка закрывает ошибку, а сбой проверки не мешает решить остальное", async ({ session: page }) => {
+  const card = { id: "kb:1", statement: "Какой рисунок показывает x > 2?", skill: "читать прямую", topic: "Неравенства", difficulty: 1, answer_type: "choice",
+    workspace_type: "short", requires_solution: false, graph_spec: null, diagram: null, reason: "", options: [], unit_help: "",
+    option_graphs: [1, 2].map((x) => ({ type: "number_line", x_range: [0, 4], ticks: [{ x, label: String(x) }], points: [{ x, filled: false }], shading: [] })) };
+  const own = { id: "11111111-1111-4111-8111-111111111111", source: "bank", reason: "weak", topic: "Проценты", question: "Найди 10% от 50", options: null,
+    oge_number: null, visual: null, answered: null as boolean | null };
+  const similar = { ...own, id: card.id, source: "card", reason: "mistake", topic: "Неравенства", question: card.statement, oge_number: 13, card };
+  let tasks = [similar, { ...similar, id: "kb:2", card: { ...card, id: "kb:2" } }, own];
+  await reply(page, "**/api/v1/daily", "GET", 200, () => ({ date: "2026-12-31", tasks, done: tasks.filter((t) => t.answered !== null).length, completed: false, streak: 0 }));
+  const done = { correct_answer: "", explanation: "", verdict: "Верно!", hint: "", lesson: null, xp_awarded: 35, mistakes_fixed: 1, done: 1, completed: false, streak: 0 };
+  await reply(page, "**/api/v1/daily/answer", "POST", 200, () => ({ ...done, is_correct: true }));
+  await page.goto("/daily");
+  const first = page.getByRole("article", { name: "Задание 1 из 3" });
+  await expect(first).toContainText("Похожее на ошибку");
+  await expect(first.getByRole("list", { name: "Варианты" }).getByRole("img")).toHaveCount(2);      // варианты-рисунки видны
+  await first.getByRole("button", { name: /^2/ }).click();
+  await expect(first.getByRole("textbox", { name: "Ответ" })).toHaveValue("2");
+  await first.getByRole("button", { name: "Ответить" }).click();
+  await expect(first.getByText("Ошибка из журнала закрыта!")).toBeVisible();
+  await first.getByRole("button", { name: "Дальше →" }).click();
+
+  // вторую карточку проверить нельзя: сервер убрал её из набора, страница перечитывает набор и говорит почему
+  await page.unroute("**/api/v1/daily/answer");
+  await reply(page, "**/api/v1/daily/answer", "POST", 409, () => ({ detail: "Это задание сейчас не проверить. Реши остальные." }));
+  tasks = [{ ...similar, answered: true }, own];
+  const second = page.getByRole("article", { name: "Задание 2 из 3" });
+  await second.getByRole("textbox", { name: "Ответ" }).fill("1");
+  await second.getByRole("button", { name: "Ответить" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "сейчас не проверить" })).toBeVisible();
+  const last = page.getByRole("article", { name: "Задание 2 из 2" });
+  await expect(last).toContainText("Найди 10% от 50");
+  await page.unroute("**/api/v1/daily/answer");
+  await reply(page, "**/api/v1/daily/answer", "POST", 200, () => ({ ...done, is_correct: true, mistakes_fixed: 0, done: 2, completed: true, streak: 1 }));
+  await last.getByRole("textbox", { name: "Ответ" }).fill("5");
+  await last.getByRole("button", { name: "Ответить" }).click();
+  await last.getByRole("button", { name: "Готово" }).click();
+  await expect(page.getByRole("region", { name: "Итог пятиминутки" })).toContainText("2 / 2");
+});
+
 test("навыки: номер → тема → подтема, ответ проверяется, старая «Практика» ведёт сюда", async ({ session: page }) => {
   await page.goto("/trainer");
   await expect(page).toHaveURL(/\/skills$/);

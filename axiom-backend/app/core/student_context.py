@@ -7,7 +7,7 @@
 Ответ ученика на задание — свободный текст ребёнка, поэтому он обрезан и
 нужен только как «ответил X».
 """
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.knowledge import KnowledgeState
@@ -38,8 +38,8 @@ async def build_student_context(db: AsyncSession, user: User, subject: str) -> d
     )).all()
 
     rows = (await db.execute(
-        select(Mistake.submitted_answer, TrainerTask.question, TrainerTask.topic)
-        .join(TrainerTask, TrainerTask.id == Mistake.task_id)
+        select(Mistake.submitted_answer, func.coalesce(TrainerTask.question, Mistake.card["statement"].astext), Mistake.topic)
+        .outerjoin(TrainerTask, TrainerTask.id == Mistake.task_id)
         .where(Mistake.user_id == user.id, Mistake.subject == subject, Mistake.status != "fixed")
         .order_by(Mistake.created_at.desc())
         .limit(MAX_MISTAKES)

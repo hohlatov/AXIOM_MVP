@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { AnswerKeys } from "@/components/AnswerKeys";
+import { CardAnswer, CardExplanation, CardStatement } from "@/components/lesson/CardParts";
 import { useEffect, useState } from "react";
 import { MathText } from "@/components/MathText";
 import { ReportProblem } from "@/components/ReportProblem";
@@ -11,7 +12,7 @@ import { VisualSpec } from "@/components/VisualSpec";
 import { Info } from "@/components/Info";
 import { TaskVisual } from "@/components/oge/TaskVisual";
 import { Button } from "@/components/ui";
-import { apiFetch } from "@/lib/api";
+import { ApiError, apiFetch } from "@/lib/api";
 import { clarification } from "@/lib/answerNotation";
 import { track } from "@/lib/analytics";
 import { useRequireAuth } from "@/lib/auth";
@@ -25,6 +26,7 @@ export default function DailyPage() {
   const { user, loading } = useRequireAuth();
   const [daily, setDaily] = useState<Daily | null>(null);
   const [error, setError] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);   // набор на сервере изменился: что случилось с заданием
 
   useEffect(() => {
     if (!user) return;
@@ -36,6 +38,12 @@ export default function DailyPage() {
 
   if (loading || !user) return null;
   const current = daily?.tasks.find((t) => t.answered === null);
+
+  /** Ответ не принят: карточку убрали, на неё уже ответили или наступил новый день. Верим серверу. */
+  async function refresh(why: string) {
+    setNotice(why);
+    try { setDaily(await apiFetch<Daily>("/api/v1/daily")); } catch { setError(true); }
+  }
   return (
     <Shell>
       <div className="mx-auto max-w-2xl">
@@ -56,12 +64,14 @@ export default function DailyPage() {
                 <li key={t.id} className={`h-2 flex-1 rounded-full ${t.answered === true ? "bg-sigtext" : t.answered === false ? "dayMiss bg-brick/70" : t === current ? "bg-indigo/40" : "bg-hairline"}`} />
               ))}
             </ol>
+            {notice && <p role="status" className="mt-4 rounded-lg bg-amber-soft px-4 py-3 text-sm text-ink">{notice}</p>}
             {current ? (
-              <DailyCard key={current.id} task={current} index={daily.tasks.indexOf(current) + 1}
-                onAnswered={(r) => setDaily((d) => d && ({
+              <DailyCard key={current.id} task={current} index={daily.tasks.indexOf(current) + 1} total={daily.tasks.length}
+                onStale={refresh}
+                onAnswered={(r) => { setNotice(null); setDaily((d) => d && ({
                   ...d, done: r.done, completed: r.completed, streak: r.streak,
                   tasks: d.tasks.map((t) => (t.id === current.id ? { ...t, answered: r.is_correct } : t)),
-                }))} />
+                })); }} />
             ) : (
               <Finished daily={daily} />
             )}
@@ -77,7 +87,9 @@ function days(n: number) {
   return m10 === 1 && m100 !== 11 ? "день" : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? "дня" : "дней";
 }
 
-function DailyCard({ task, index, onAnswered }: { task: DailyTask; index: number; onAnswered: (r: DailyAnswer) => void }) {
+function DailyCard({ task, index, total, onAnswered, onStale }: {
+  task: DailyTask; index: number; total: number; onAnswered: (r: DailyAnswer) => void; onStale: (why: string) => Promise<void>;
+}) {
   const [answer, setAnswer] = useState("");
   const [result, setResult] = useState<DailyAnswer | null>(null);
   const [busy, setBusy] = useState(false);
@@ -95,6 +107,7 @@ function DailyCard({ task, index, onAnswered }: { task: DailyTask; index: number
       track(r.is_correct ? "task_completed" : "task_failed", { task_id: task.id, topic: task.topic, source: "daily", reason: task.reason });
       if (r.completed) track("daily_completed", { streak: r.streak });
     } catch (e) {
+      if (e instanceof ApiError && e.status === 409) { await onStale(e.message); return; }
       setError(clarification(e, "daily") ?? "Не получилось проверить. Попробуй ещё раз.");
     } finally {
       setBusy(false);
@@ -102,18 +115,21 @@ function DailyCard({ task, index, onAnswered }: { task: DailyTask; index: number
   }
 
   return (
-    <article aria-label={`Задание ${index} из 5`} className="mt-5 rounded-card border border-hairline bg-card p-5 sm:p-6">
+    <article aria-label={`Задание ${index} из ${total}`} className="mt-5 rounded-card border border-hairline bg-card p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
         <span className="font-medium uppercase tracking-wide text-sigtext">{REASON_LABEL[task.reason]} · {task.topic}</span>
-        <span className="font-mono text-muted">{index} из 5{task.oge_number ? ` · №${task.oge_number} ОГЭ` : ""}</span>
+        <span className="font-mono text-muted">{index} из {total}{task.oge_number ? ` · №${task.oge_number} ОГЭ` : ""}</span>
       </div>
-      <p className="mt-3 text-base leading-relaxed text-ink"><MathText text={task.question} /></p>
+      {task.card ? <CardStatement card={task.card} /> : <p className="mt-3 text-base leading-relaxed text-ink"><MathText text={task.question} /></p>}
       {task.visual && (task.source === "oge"
         ? <TaskVisual number={task.oge_number ?? 0} visual={task.visual} taskId={task.id} />
         : <VisualSpec spec={task.visual} />)}
       {!result ? (
         <div className="mt-5">
-          {task.options ? (
+          {task.card ? (
+            <CardAnswer card={task.card} inputId={`daily-answer-${index}`} value={answer} onChange={setAnswer} busy={busy}
+                        onSubmit={() => void submit(answer)} />
+          ) : task.options ? (
             <ol className="flex flex-col gap-2" aria-label="Варианты ответа">
               {task.options.map((o, i) => (
                 <li key={i}>
@@ -134,25 +150,28 @@ function DailyCard({ task, index, onAnswered }: { task: DailyTask; index: number
             </form>
             </>
           )}
-          {error && <p className="mt-2 text-sm text-brick">{error}</p>}
+          {error && <p role="alert" className="mt-2 text-sm text-brick">{error}</p>}
         </div>
       ) : (
         <div className="mt-5 space-y-3 text-sm">
           <div className={`flex flex-wrap items-baseline justify-between gap-2 rounded-lg px-4 py-3 ${result.is_correct ? "success-pop bg-teal-soft text-teal" : "answerMiss bg-paper text-ink"}`}>
-            <span className="font-medium">{result.is_correct ? "Верно" : "Пока неверно"}</span>
+            <span className="font-medium">{result.is_correct ? "Верно" : result.verdict ? <MathText text={result.verdict} /> : "Пока неверно"}</span>
             {result.xp_awarded > 0 && <span className="delta-pop font-mono">+{result.xp_awarded} XP</span>}
           </div>
           {result.mistakes_fixed > 0 && <p className="font-medium text-teal">Ошибка из журнала закрыта!</p>}
           {!result.is_correct && (
             <div className="space-y-1 text-ink">
               {result.correct_answer && <p>Ответ: <span className="font-semibold"><MathText text={result.correct_answer} /></span></p>}
+              {task.card && <CardExplanation hint={result.hint} lesson={result.lesson} />}
               {result.explanation && <p className="whitespace-pre-line leading-relaxed"><MathText text={result.explanation} /></p>}
             </div>
           )}
           <Button onClick={() => onAnswered(result)}>{result.completed ? "Готово" : "Дальше →"}</Button>
         </div>
       )}
-      <ReportProblem kind="task" taskId={task.id} context={result ? { student_answer: sent } : undefined} />
+      {task.card
+        ? <ReportProblem kind="task" context={{ practice_task: task.id, statement: task.question, ...(result ? { student_answer: sent } : {}) }} />
+        : <ReportProblem kind="task" taskId={task.id} context={result ? { student_answer: sent } : undefined} />}
     </article>
   );
 }
