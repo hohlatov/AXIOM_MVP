@@ -1,10 +1,10 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
 import { OPERATOR } from "@/lib/legal";
+import { publicMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Помощь · AXIOM" };
+export const generateMetadata = () => publicMetadata("/help");
 
 const FAQ: { q: string; a: ReactNode }[] = [
   {

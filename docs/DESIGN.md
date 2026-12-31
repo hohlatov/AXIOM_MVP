@@ -76,6 +76,8 @@
 | `Notice` | `components/ui.tsx` | Честная пометка статуса функции |
 | `StateBadge`, `MasteryBar`, `XpBar`, `WeekDots`, `ReviewDot` | `components/progress.tsx` | Прогресс и состояния владения |
 | `SkillGraph` | `components/SkillGraph.tsx` | Граф навыков (лендинг) |
+| `LandingGate` | `components/landing/LandingGate.tsx` | Главная видна без JavaScript; вошедший вместо неё видит «Загрузка…» и уходит на «Путь» |
+| `Section`, `Worries`, `WhoChecks`, `AboutUs` | `components/landing/sections.tsx` | Разделы главной |
 | `TutorContext` | `components/TutorContext.tsx` | Панель «Что видит система» в занятии |
 | `ErrorHint` | `components/ErrorHint.tsx` | Подсказка о типовой ошибке |
 | `MathText` | `components/MathText.tsx` | Формулы KaTeX в тексте |

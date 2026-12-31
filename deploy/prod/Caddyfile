@@ -10,11 +10,18 @@
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
-		X-Robots-Tag "noindex, nofollow"
 		# HSTS: после первого захода браузер открывает сайт только по HTTPS (по HTTP браузеры заголовок игнорируют)
 		Strict-Transport-Security "max-age=31536000"
 		-Server
 	}
+
+	# Поиск закрыт, пока в .env на сервере нет SEARCH_OPEN=yes (docs/deploy/prod.md, «Поисковые системы»). При открытии
+	# заголовок убираем, а не меняем на разрешающий: тот отменил бы для Яндекса noindex на личных страницах.
+	@search_closed expression `"{$SEARCH_OPEN:no}" != "yes"`
+	header @search_closed X-Robots-Tag "noindex, nofollow"
+	# Рисунки заданий и карточки «Поделиться» закрыты всегда: в картинку метатег noindex не поставить
+	@images path /oge/*.* /s/*/*/card.png
+	header @images X-Robots-Tag "noindex, nofollow"
 
 	# Служебное наружу не отдаём: документация API и оптимизатор картинок Next.js (не используется,
 	# в зависимостях к нему есть уязвимости). handle-блоки выполняются по порядку записи.
