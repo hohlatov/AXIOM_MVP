@@ -48,6 +48,64 @@ test("без входа защищённая страница ведёт на /l
   await expect(page).toHaveURL(/\/login$/);
 });
 
+test("главная читается без JavaScript, вошедшему вместо неё «Загрузка…»", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Знай, где ты стоишь");
+  for (const name of ["Знакомо?", "Как это работает", "Кто проверяет ответы", "Родителям и учителям", "Команда AXIOM"]) {
+    await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+  }
+  await expect(page.getByRole("status")).toHaveCount(0);
+  await page.goto("/?deleted=1");
+  await expect(page.getByRole("status")).toContainText("Аккаунт и все данные удалены");
+
+  await context.addCookies([{ name: "axiom_session", value: "1", url: baseURL! }]);
+  await page.goto("/");
+  await expect(page.getByText("Загрузка…")).toBeVisible();
+  await expect(page.getByRole("heading")).toHaveCount(0);
+  await context.close();
+});
+
+test("посещение главной считается один раз, просроченный вход её не прячет", async ({ page, baseURL }) => {
+  let views = 0;
+  page.on("request", (r) => { if (r.method() === "POST" && r.postData()?.includes('"landing_viewed"')) views += 1; });
+  await page.context().addCookies([{ name: "axiom_session", value: "1", url: baseURL! }]);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  expect(views).toBe(1);
+});
+
+test("метки utm из адреса главной уходят в её просмотр и запоминаются", async ({ page }) => {
+  const viewed = page.waitForRequest((r) => r.method() === "POST" && !!r.postData()?.includes('"landing_viewed"'));
+  await page.goto("/?utm_source=tg&utm_medium=post&utm_campaign=oge");
+  const utm = { utm_source: "tg", utm_medium: "post", utm_campaign: "oge" };
+  expect((await viewed).postDataJSON().properties).toMatchObject(utm);
+  // отсюда их возьмёт событие регистрации
+  expect(JSON.parse((await page.evaluate(() => localStorage.getItem("axiom_utm")))!)).toEqual(utm);
+});
+
+test("в поиск просятся только главная, прогноз и помощь", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  expect(urls).toEqual(["/", "/quiz", "/help"]);
+  expect(await (await request.get("/robots.txt")).text()).toMatch(/Disallow: \/api\/\s+Sitemap: http\S+\/sitemap\.xml/);
+
+  const titles = new Set<string>();
+  for (const url of urls) {
+    const html = await (await request.get(url)).text();
+    expect(html, url).not.toMatch(/<meta name="robots"/);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    expect(new URL(canonical!).pathname).toBe(url);
+    titles.add(html.match(/<title>(.*?)<\/title>/)![1]);
+  }
+  expect(titles.size).toBe(urls.length);
+  for (const url of ["/path", "/account", "/admin", "/login", "/register", "/privacy", "/s/n/20"]) {
+    expect(await (await request.get(url)).text(), url).toMatch(/<meta name="robots" content="noindex/);
+  }
+});
+
 /** Диагностика с подставными ответами сервера: одно задание, дальше – по сценарию. */
 async function placement(page: Page, replies: { start: unknown[]; answer?: string; finish: number[]; result?: unknown }) {
   await page.route("**/api/v1/placement**", async (route) => {

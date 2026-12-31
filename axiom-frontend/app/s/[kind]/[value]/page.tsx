@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { parseShare } from "@/lib/share";
+import { siteOrigin } from "@/lib/site";
 
 type Props = { params: Promise<{ kind: string; value: string }>; searchParams: Promise<{ r?: string }> };
-
-/** Адрес сайта для og:image: ВКонтакте и мессенджеры берут картинку только по абсолютной ссылке. */
-async function origin(): Promise<string> {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "goaxiom.ru";
-  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  return `${proto}://${host}`;
-}
 
 const refCode = (r?: string) => (r ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
 
@@ -21,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kind, value } = await params;
   const card = parseShare(kind, value);
   if (!card) return {};
-  const image = `${await origin()}/s/${kind}/${value}/card.png`;
+  const image = `${await siteOrigin()}/s/${kind}/${value}/card.png`;
   const title = `${card.headline} · AXIOM`;
   return {
     title,

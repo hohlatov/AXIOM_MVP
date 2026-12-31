@@ -19,7 +19,9 @@ const manrope = Manrope({ subsets: ["latin", "cyrillic"], variable: "--font-manr
 
 export const metadata: Metadata = {
   title: "AXIOM · подготовка к ОГЭ по математике",
-  description: "Подготовка к ОГЭ по математике: план на неделю, занятия по 5 минут, разбор ошибок и прогноз баллов",
+  description: "Подготовка к ОГЭ по математике: план на неделю, занятия по 20 минут, разбор ошибок и прогноз баллов",
+  // В поиск попадают только страницы из PUBLIC_PAGES (lib/site.ts), остальные личные или служебные
+  robots: { index: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

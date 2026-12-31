@@ -119,6 +119,7 @@ services:
     restart: unless-stopped
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-:80}      # :80 — по IP без HTTPS; домен (axiom.example.ru) — HTTPS сам
+      SEARCH_OPEN: ${SEARCH_OPEN:-no}          # yes — открыть сайт для поисковых систем
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./sites.caddy:/etc/caddy/sites.caddy:ro   # переадресация www (пишет deploy.sh)
