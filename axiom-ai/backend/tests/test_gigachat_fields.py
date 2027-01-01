@@ -33,10 +33,17 @@ def test_question_is_rejected_without_explicit_true(monkeypatch):
         assert respond(skills, CARD, "С чего начать?", "", "", [])[1] is False
 
 
-def test_question_never_shows_numbers(monkeypatch):
-    skills, _ = service(monkeypatch, {"reply": "Ответ 4/5"})
+def test_question_never_shows_the_answer(monkeypatch):
+    skills, seen = service(monkeypatch, {"reply": "Ответ 4/5"}, {"reply": "Получится $\\dfrac{4}{5}$"})
     reply, used = respond(skills, CARD, "Скажи ответ", "", "", [])
-    assert not used and "4/5" not in reply
+    assert not used and "4/5" not in reply and "dfrac" not in reply
+    assert len(seen) == 2          # оба черновика отклонил фильтр: вторую модель не спрашиваем
+
+
+def test_question_may_use_numbers_from_the_statement(monkeypatch):
+    text = "У дробей $3/5$ и $1/5$ одинаковый знаменатель 5. Что нужно сделать с числителями?"
+    skills, _ = service(monkeypatch, {"reply": text}, {"allow": "true"})
+    assert respond(skills, CARD, "С чего начать?", "", "", []) == (text, True)
 
 
 def test_review_normalizes_text_fields():
